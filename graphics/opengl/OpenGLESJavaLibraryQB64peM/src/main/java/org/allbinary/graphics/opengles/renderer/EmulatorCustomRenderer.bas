@@ -75,48 +75,48 @@ FUNCTION EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO&& (this AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_gl = p_gl
     l_eglConfig = p_eglConfig
-    jdis = jm_putF_3__hSOS(EmulatorCustomRenderer__uget_logUtil((this)), jgetf_START(EmulatorCustomRenderer__uget_commonStrings((this))), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))))
-    IF (jexc <> 0) THEN
-        EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_initEmulatorFactory = InitEmulatorFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0) THEN
-        DO
-            l_WAIT_FOR_EMULATOR = jr_str("Waiting on Emulator Initialization")
-            DO WHILE (jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0)
-                jdis = PreLogUtil__s_put_3__hSOS((l_WAIT_FOR_EMULATOR), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))))
+        jdis = jm_putF_3__hSOS(EmulatorCustomRenderer__uget_logUtil((this)), jgetf_START(EmulatorCustomRenderer__uget_commonStrings((this))), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))))
+        IF (jexc <> 0) THEN
+            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_initEmulatorFactory = InitEmulatorFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0) THEN
+            DO
+                l_WAIT_FOR_EMULATOR = jr_str("Waiting on Emulator Initialization")
+                DO WHILE (jnot(jm_isInitEmulator_0((l_initEmulatorFactory))) <> 0)
+                    jdis = PreLogUtil__s_put_3__hSOS((l_WAIT_FOR_EMULATOR), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = Thread__s_sleep_1__hI(180)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                LOOP
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = Thread__s_sleep_1__hI(180)
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            LOOP
-            IF (jexc <> 0) THEN
                 EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                l_e = jexc
+                jexc = 0
+                jdis = jm_put_4__hSOSU(EmulatorCustomRenderer__uget_logUtil((this)), jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings((this))), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            EXIT DO
-        LOOP
-        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-            l_e = jexc
-            jexc = 0
-            jdis = jm_put_4__hSOSU(EmulatorCustomRenderer__uget_logUtil((this)), jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings((this))), (this), jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings((this))), (l_e))
             IF (jexc <> 0) THEN
                 EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jexc <> 0) THEN
-            EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

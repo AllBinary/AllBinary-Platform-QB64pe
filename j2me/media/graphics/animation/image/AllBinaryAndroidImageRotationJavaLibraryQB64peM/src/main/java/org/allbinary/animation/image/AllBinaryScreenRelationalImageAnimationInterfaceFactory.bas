@@ -43,30 +43,30 @@ FUNCTION AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2&& (this
     DIM l_scale AS _INTEGER64
     l_image = p_image
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, 0, 0, 0, 0, (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryScreenRelationalImageAnimationInterfaceFactory__initFields((this))
-    IF (AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage((this)) <> NullImage__sget_NULL_IMAGE) THEN
-        l_androidImageInterface = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage((this))
-        jdis = jm_recycle_0(jm_getBitmap_0((l_androidImageInterface)))
+        jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, 0, 0, 0, 0, (l_animationBehaviorFactory))
         IF (jexc <> 0) THEN
             AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_scale = jm_getScaleImage_1__hO(ScreenRelationalUtil__s_getInstance_0, (l_image))
-    IF (jexc <> 0) THEN
-        AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uset_lastImage((this), jm_createImage_5__hUUDDZ(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, jm_getImage_0((this)), (l_scale), (l_scale), 0))
-    IF (jexc <> 0) THEN
-        AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryScreenRelationalImageAnimationInterfaceFactory__initFields((this))
+        IF (AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage((this)) <> NullImage__sget_NULL_IMAGE) THEN
+            l_androidImageInterface = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage((this))
+            jdis = jm_recycle_0(jm_getBitmap_0((l_androidImageInterface)))
+            IF (jexc <> 0) THEN
+                AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_scale = jm_getScaleImage_1__hO(ScreenRelationalUtil__s_getInstance_0, (l_image))
+        IF (jexc <> 0) THEN
+            AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uset_lastImage((this), jm_createImage_5__hUUDDZ(ImageScaleUtil__s_getInstance_0, GameFeatureImageCacheFactory__s_getInstance_0, jm_getImage_0((this)), (l_scale), (l_scale), 0))
+        IF (jexc <> 0) THEN
+            AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,8 +85,8 @@ END FUNCTION
 FUNCTION AllBinaryScreenRelationalImageAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    AllBinaryScreenRelationalImageAnimationInterfaceFactory__m_getInstance_1__pI = ImageAnimation__new_2(AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage((this)), jm_getOrCreateInstance_0(AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
-    EXIT FUNCTION
+        AllBinaryScreenRelationalImageAnimationInterfaceFactory__m_getInstance_1__pI = ImageAnimation__new_2(AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage((this)), jm_getOrCreateInstance_0(AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
+        EXIT FUNCTION
     AllBinaryScreenRelationalImageAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

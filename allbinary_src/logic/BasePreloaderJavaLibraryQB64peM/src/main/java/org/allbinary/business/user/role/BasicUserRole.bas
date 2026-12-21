@@ -40,7 +40,7 @@ FUNCTION BasicUserRole__init_4&& (this AS _INTEGER64, p_aRole AS _INTEGER64, p_a
     l_a_int_RoleId = p_a_int_RoleId
     l_aSessionTimeout = p_aSessionTimeout
     l_aSessionInactivityTimeout = p_aSessionInactivityTimeout
-    jdis = BasicUserRole__init_5((this), (l_aRole), (l_aRole), (l_a_int_RoleId), (l_aSessionTimeout), (l_aSessionInactivityTimeout))
+        jdis = BasicUserRole__init_5((this), (l_aRole), (l_aRole), (l_a_int_RoleId), (l_aSessionTimeout), (l_aSessionInactivityTimeout))
     BasicUserRole__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,16 +73,16 @@ FUNCTION BasicUserRole__init_5&& (this AS _INTEGER64, p_aRole AS _INTEGER64, p_a
         EXIT FUNCTION
     END IF
     jdis = BasicUserRole__initFields((this))
-    jdis = BasicUserRole__uset_m_int_RoleId((this), (l_a_int_RoleId))
-    jdis = BasicUserRole__uset_role((this), (l_aRole))
-    jdis = BasicUserRole__uset_displayValue((this), (l_aDisplayValue))
-    jdis = BasicUserRole__uset_sessionTimeout((this), (l_aSessionTimeout))
-    jdis = BasicUserRole__uset_sessionInactivityTimeout((this), (l_aSessionInactivityTimeout))
-    jdis = jm_add_1__hO(jgetf_roleVector(BasicUserRoles__s_getInstance_0), (this))
-    IF (jexc <> 0) THEN
-        BasicUserRole__init_5 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicUserRole__uset_m_int_RoleId((this), (l_a_int_RoleId))
+        jdis = BasicUserRole__uset_role((this), (l_aRole))
+        jdis = BasicUserRole__uset_displayValue((this), (l_aDisplayValue))
+        jdis = BasicUserRole__uset_sessionTimeout((this), (l_aSessionTimeout))
+        jdis = BasicUserRole__uset_sessionInactivityTimeout((this), (l_aSessionInactivityTimeout))
+        jdis = jm_add_1__hO(jgetf_roleVector(BasicUserRoles__s_getInstance_0), (this))
+        IF (jexc <> 0) THEN
+            BasicUserRole__init_5 = 0
+            EXIT FUNCTION
+        END IF
     BasicUserRole__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,44 +99,44 @@ FUNCTION BasicUserRole__new_5&& (p_aRole AS _INTEGER64, p_aDisplayValue AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicUserRole__m_getRoleId_0&& (this AS _INTEGER64)
-    BasicUserRole__m_getRoleId_0 = BasicUserRole__uget_m_int_RoleId((this))
-    EXIT FUNCTION
+        BasicUserRole__m_getRoleId_0 = BasicUserRole__uget_m_int_RoleId((this))
+        EXIT FUNCTION
     BasicUserRole__m_getRoleId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicUserRole__m_getRole_0&& (this AS _INTEGER64)
-    BasicUserRole__m_getRole_0 = BasicUserRole__uget_role((this))
-    EXIT FUNCTION
+        BasicUserRole__m_getRole_0 = BasicUserRole__uget_role((this))
+        EXIT FUNCTION
     BasicUserRole__m_getRole_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicUserRole__m_getSessionTimeout_0&& (this AS _INTEGER64)
-    BasicUserRole__m_getSessionTimeout_0 = BasicUserRole__uget_sessionTimeout((this))
-    EXIT FUNCTION
+        BasicUserRole__m_getSessionTimeout_0 = BasicUserRole__uget_sessionTimeout((this))
+        EXIT FUNCTION
     BasicUserRole__m_getSessionTimeout_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicUserRole__m_getSessionInactivityTimeout_0&& (this AS _INTEGER64)
-    BasicUserRole__m_getSessionInactivityTimeout_0 = BasicUserRole__uget_sessionInactivityTimeout((this))
-    EXIT FUNCTION
+        BasicUserRole__m_getSessionInactivityTimeout_0 = BasicUserRole__uget_sessionInactivityTimeout((this))
+        EXIT FUNCTION
     BasicUserRole__m_getSessionInactivityTimeout_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicUserRole__m_equals_1__pO&& (this AS _INTEGER64, p_basicUserRole AS _INTEGER64)
     DIM l_basicUserRole AS _INTEGER64
     l_basicUserRole = p_basicUserRole
-    IF (jm_getRoleId_0((this)) = jm_getRoleId_0((l_basicUserRole))) THEN
-        BasicUserRole__m_equals_1__pO = 1
+        IF (jm_getRoleId_0((this)) = jm_getRoleId_0((l_basicUserRole))) THEN
+            BasicUserRole__m_equals_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        BasicUserRole__m_equals_1__pO = 0
         EXIT FUNCTION
-    END IF
-    BasicUserRole__m_equals_1__pO = 0
-    EXIT FUNCTION
     BasicUserRole__m_equals_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicUserRole__m_toString_0&& (this AS _INTEGER64)
-    BasicUserRole__m_toString_0 = jm_getRole_0((this))
-    EXIT FUNCTION
+        BasicUserRole__m_toString_0 = jm_getRole_0((this))
+        EXIT FUNCTION
     BasicUserRole__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

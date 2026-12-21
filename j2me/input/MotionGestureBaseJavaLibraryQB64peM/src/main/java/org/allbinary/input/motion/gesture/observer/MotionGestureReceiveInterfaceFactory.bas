@@ -54,18 +54,18 @@ END FUNCTION
 FUNCTION MotionGestureReceiveInterfaceFactory__s_getInstance_0&&
     DIM l_configuration AS _INTEGER64
     jdis = MotionGestureReceiveInterfaceFactory__clinit
-    l_configuration = MotionGestureConfigurationFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MotionGestureReceiveInterfaceFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isExecutingActionsAllowed_0((l_configuration))) <> 0) THEN
-        MotionGestureReceiveInterfaceFactory__s_getInstance_0 = NullCompleteMotionGestureReceiver__new_0
-        EXIT FUNCTION
-    ELSE
-        MotionGestureReceiveInterfaceFactory__s_getInstance_0 = ResolveCompleteMotionGestureListener__new_0
-        EXIT FUNCTION
-    END IF
+        l_configuration = MotionGestureConfigurationFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            MotionGestureReceiveInterfaceFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jnot(jm_isExecutingActionsAllowed_0((l_configuration))) <> 0) THEN
+            MotionGestureReceiveInterfaceFactory__s_getInstance_0 = NullCompleteMotionGestureReceiver__new_0
+            EXIT FUNCTION
+        ELSE
+            MotionGestureReceiveInterfaceFactory__s_getInstance_0 = ResolveCompleteMotionGestureListener__new_0
+            EXIT FUNCTION
+        END IF
     MotionGestureReceiveInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

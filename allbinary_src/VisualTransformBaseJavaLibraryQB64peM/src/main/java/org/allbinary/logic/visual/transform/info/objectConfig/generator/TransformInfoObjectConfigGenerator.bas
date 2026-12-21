@@ -60,11 +60,11 @@ END FUNCTION
 FUNCTION TransformInfoObjectConfigGenerator__m_process_1__pS&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TransformInfoObjectConfigGenerator__m_process_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TransformInfoObjectConfigGenerator__m_process_1__pS = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoObjectConfigGenerator__m_process_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

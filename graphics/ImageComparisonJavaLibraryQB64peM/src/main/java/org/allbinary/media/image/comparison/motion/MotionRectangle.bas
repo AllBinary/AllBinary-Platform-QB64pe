@@ -40,16 +40,16 @@ FUNCTION MotionRectangle__init_1&& (this AS _INTEGER64, p_rectangle AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = MotionRectangle__initFields((this))
-    jdis = jm_setRectangle_1__hO((this), (l_rectangle))
-    IF (jexc <> 0) THEN
-        MotionRectangle__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setPixelDeltaVector_1__hO((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        MotionRectangle__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setRectangle_1__hO((this), (l_rectangle))
+        IF (jexc <> 0) THEN
+            MotionRectangle__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setPixelDeltaVector_1__hO((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            MotionRectangle__init_1 = 0
+            EXIT FUNCTION
+        END IF
     MotionRectangle__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,45 +66,45 @@ FUNCTION MotionRectangle__new_1&& (p_rectangle AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangle__m_getRectangle_0&& (this AS _INTEGER64)
-    MotionRectangle__m_getRectangle_0 = MotionRectangle__uget_rectangle((this))
-    EXIT FUNCTION
+        MotionRectangle__m_getRectangle_0 = MotionRectangle__uget_rectangle((this))
+        EXIT FUNCTION
     MotionRectangle__m_getRectangle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangle__m_setRectangle_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-    jdis = MotionRectangle__uset_rectangle((this), (l_rectangle))
+        jdis = MotionRectangle__uset_rectangle((this), (l_rectangle))
     MotionRectangle__m_setRectangle_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangle__m_getPixelDeltaVector_0&& (this AS _INTEGER64)
-    MotionRectangle__m_getPixelDeltaVector_0 = MotionRectangle__uget_pixelDeltaVector((this))
-    EXIT FUNCTION
+        MotionRectangle__m_getPixelDeltaVector_0 = MotionRectangle__uget_pixelDeltaVector((this))
+        EXIT FUNCTION
     MotionRectangle__m_getPixelDeltaVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangle__m_setPixelDeltaVector_1__pO&& (this AS _INTEGER64, p_pixelDeltaVector AS _INTEGER64)
     DIM l_pixelDeltaVector AS _INTEGER64
     l_pixelDeltaVector = p_pixelDeltaVector
-    jdis = MotionRectangle__uset_pixelDeltaVector((this), (l_pixelDeltaVector))
+        jdis = MotionRectangle__uset_pixelDeltaVector((this), (l_pixelDeltaVector))
     MotionRectangle__m_setPixelDeltaVector_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangle__m_clone_0&& (this AS _INTEGER64)
     DIM l_motionRectangle AS _INTEGER64
-    l_motionRectangle = MotionRectangle__new_1(jm_clone_0(jm_getRectangle_0((this))))
-    IF (jexc <> 0) THEN
-        MotionRectangle__m_clone_0 = 0
+        l_motionRectangle = MotionRectangle__new_1(jm_clone_0(jm_getRectangle_0((this))))
+        IF (jexc <> 0) THEN
+            MotionRectangle__m_clone_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setPixelDeltaVector_1__hO((l_motionRectangle), jm_clone_0(jm_getPixelDeltaVector_0((this))))
+        IF (jexc <> 0) THEN
+            MotionRectangle__m_clone_0 = 0
+            EXIT FUNCTION
+        END IF
+        MotionRectangle__m_clone_0 = l_motionRectangle
         EXIT FUNCTION
-    END IF
-    jdis = jm_setPixelDeltaVector_1__hO((l_motionRectangle), jm_clone_0(jm_getPixelDeltaVector_0((this))))
-    IF (jexc <> 0) THEN
-        MotionRectangle__m_clone_0 = 0
-        EXIT FUNCTION
-    END IF
-    MotionRectangle__m_clone_0 = l_motionRectangle
-    EXIT FUNCTION
     MotionRectangle__m_clone_0 = 0
     EXIT FUNCTION
 END FUNCTION

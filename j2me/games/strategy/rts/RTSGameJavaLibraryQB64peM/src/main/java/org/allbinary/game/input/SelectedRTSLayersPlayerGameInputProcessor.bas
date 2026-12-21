@@ -40,7 +40,7 @@ FUNCTION SelectedRTSLayersPlayerGameInputProcessor__init_1&& (this AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = SelectedRTSLayersPlayerGameInputProcessor__initFields((this))
-    jdis = SelectedRTSLayersPlayerGameInputProcessor__uset_selectedRTSLayersPlayerGameInput((this), (l_selectedRTSLayersPlayerGameInput))
+        jdis = SelectedRTSLayersPlayerGameInputProcessor__uset_selectedRTSLayersPlayerGameInput((this), (l_selectedRTSLayersPlayerGameInput))
     SelectedRTSLayersPlayerGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

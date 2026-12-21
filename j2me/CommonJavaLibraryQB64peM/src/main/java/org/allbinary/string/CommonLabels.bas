@@ -142,8 +142,8 @@ FUNCTION CommonLabels__new_0&&
 END FUNCTION
 FUNCTION CommonLabels__s_getInstance_0&&
     jdis = CommonLabels__clinit
-    CommonLabels__s_getInstance_0 = CommonLabels__sget_instance
-    EXIT FUNCTION
+        CommonLabels__s_getInstance_0 = CommonLabels__sget_instance
+        EXIT FUNCTION
     CommonLabels__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

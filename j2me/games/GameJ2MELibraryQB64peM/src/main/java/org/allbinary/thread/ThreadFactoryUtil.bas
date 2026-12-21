@@ -72,24 +72,24 @@ FUNCTION ThreadFactoryUtil__new_0&&
 END FUNCTION
 FUNCTION ThreadFactoryUtil__s_getInstance_0&&
     jdis = ThreadFactoryUtil__clinit
-    ThreadFactoryUtil__s_getInstance_0 = ThreadFactoryUtil__sget_instance
-    EXIT FUNCTION
+        ThreadFactoryUtil__s_getInstance_0 = ThreadFactoryUtil__sget_instance
+        EXIT FUNCTION
     ThreadFactoryUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
     l_runnable = p_runnable
-    ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO = jm_getInstanceType_2__hOI((this), (l_runnable), jm_getType_0((l_runnable)))
-    EXIT FUNCTION
+        ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO = jm_getInstanceType_2__hOI((this), (l_runnable), jm_getType_0((l_runnable)))
+        EXIT FUNCTION
     ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadFactoryUtil__m_getInstanceForRunnable_1__pO&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
     l_runnable = p_runnable
-    ThreadFactoryUtil__m_getInstanceForRunnable_1__pO = jm_getInstanceType_2__hOI((this), (l_runnable), jm_getType_0((l_runnable)))
-    EXIT FUNCTION
+        ThreadFactoryUtil__m_getInstanceForRunnable_1__pO = jm_getInstanceType_2__hOI((this), (l_runnable), jm_getType_0((l_runnable)))
+        EXIT FUNCTION
     ThreadFactoryUtil__m_getInstanceForRunnable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,74 +102,74 @@ FUNCTION ThreadFactoryUtil__m_getInstanceType_2__pOI&& (this AS _INTEGER64, p_ru
     DIM l_thread AS _INTEGER64
     l_runnable = p_runnable
     l_type = p_type
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    IF (J2MEUtil__s_isHTML_0 <> 0) THEN
-        IF ((l_type = DemoCanvas__sget_TYPE) _ORELSE (l_type = AllBinaryGameCanvas__sget_TYPE)) THEN
-            l_demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable__new_1((l_runnable))
-            IF (jexc <> 0) THEN
-                ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-                EXIT FUNCTION
-            END IF
-            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_runnable)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-            IF (jexc <> 0) THEN
-                ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-                EXIT FUNCTION
-            END IF
-            l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0
-            IF (jexc <> 0) THEN
-                ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_runTask_1__hO((l_primaryThreadPool), (l_demoGameSingleThreadStartRunnable))
-            IF (jexc <> 0) THEN
-                ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-                EXIT FUNCTION
-            END IF
-        ELSE
-            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Using Pseudo Thread for Runnable under PlayN/HTML5: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_runnable)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-            IF (jexc <> 0) THEN
-                ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-                EXIT FUNCTION
-            END IF
-            l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0
-            IF (jexc <> 0) THEN
-                ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_runTask_1__hO((l_primaryThreadPool), (l_runnable))
-            IF (jexc <> 0) THEN
-                ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-                EXIT FUNCTION
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        IF (J2MEUtil__s_isHTML_0 <> 0) THEN
+            IF ((l_type = DemoCanvas__sget_TYPE) _ORELSE (l_type = AllBinaryGameCanvas__sget_TYPE)) THEN
+                l_demoGameSingleThreadStartRunnable = RunnableCanvasSingleThreadStartRunnable__new_1((l_runnable))
+                IF (jexc <> 0) THEN
+                    ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_runnable)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+                IF (jexc <> 0) THEN
+                    ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
+                l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_runTask_1__hO((l_primaryThreadPool), (l_demoGameSingleThreadStartRunnable))
+                IF (jexc <> 0) THEN
+                    ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Using Pseudo Thread for Runnable under PlayN/HTML5: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_runnable)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+                IF (jexc <> 0) THEN
+                    ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
+                l_primaryThreadPool = PrimaryThreadPool__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_runTask_1__hO((l_primaryThreadPool), (l_runnable))
+                IF (jexc <> 0) THEN
+                    ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    l_thread = Thread__new_2((l_runnable), jm_toString_0((l_runnable)))
-    IF (jexc <> 0) THEN
-        ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+        l_thread = Thread__new_2((l_runnable), jm_toString_0((l_runnable)))
+        IF (jexc <> 0) THEN
+            ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(ThreadFactoryUtil__uget_logUtil((this)), jm_toString_0((l_thread)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        ThreadFactoryUtil__m_getInstanceType_2__pOI = l_thread
         EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(ThreadFactoryUtil__uget_logUtil((this)), jm_toString_0((l_thread)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    ThreadFactoryUtil__m_getInstanceType_2__pOI = l_thread
-    EXIT FUNCTION
     ThreadFactoryUtil__m_getInstanceType_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadFactoryUtil__m_start_1__pO&& (this AS _INTEGER64, p_thread AS _INTEGER64)
     DIM l_thread AS _INTEGER64
     l_thread = p_thread
-    jdis = jm_start_0((l_thread))
-    IF (jexc <> 0) THEN
-        ThreadFactoryUtil__m_start_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_start_0((l_thread))
+        IF (jexc <> 0) THEN
+            ThreadFactoryUtil__m_start_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ThreadFactoryUtil__m_start_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

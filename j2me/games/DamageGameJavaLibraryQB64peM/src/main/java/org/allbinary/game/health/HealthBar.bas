@@ -46,19 +46,19 @@ FUNCTION HealthBar__init_4&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = HealthBar__initFields((this))
-    jdis = HealthBar__uset_allbinaryLayer((this), (l_layerInterface))
-    jdis = HealthBar__uset_animationInterface((this), (l_animationInterface))
-    jdis = HealthBar__uset_healthInterface((this), (l_healthInterface))
-    jdis = jm_addListener_1__hO(HealthBar__uget_healthInterface((this)), (this))
-    IF (jexc <> 0) THEN
-        HealthBar__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_onHealthChange_0((this))
-    IF (jexc <> 0) THEN
-        HealthBar__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HealthBar__uset_allbinaryLayer((this), (l_layerInterface))
+        jdis = HealthBar__uset_animationInterface((this), (l_animationInterface))
+        jdis = HealthBar__uset_healthInterface((this), (l_healthInterface))
+        jdis = jm_addListener_1__hO(HealthBar__uget_healthInterface((this)), (this))
+        IF (jexc <> 0) THEN
+            HealthBar__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_onHealthChange_0((this))
+        IF (jexc <> 0) THEN
+            HealthBar__init_4 = 0
+            EXIT FUNCTION
+        END IF
     HealthBar__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,33 +75,33 @@ FUNCTION HealthBar__new_4&& (p_layerInterface AS _INTEGER64, p_healthInterface A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthBar__m_onHealthChange_0&& (this AS _INTEGER64)
-    jdis = jm_onHealthChange_1__hI(HealthBar__uget_animationInterface((this)), jidiv(ji((jm_getHealth_0(HealthBar__uget_healthInterface((this))) * jm_getWidth_0(HealthBar__uget_allbinaryLayer((this))))), jm_getMaxHealth_0(HealthBar__uget_healthInterface((this)))))
-    IF (jexc <> 0) THEN
-        HealthBar__m_onHealthChange_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_onHealthChange_1__hI(HealthBar__uget_animationInterface((this)), jidiv(ji((jm_getHealth_0(HealthBar__uget_healthInterface((this))) * jm_getWidth_0(HealthBar__uget_allbinaryLayer((this))))), jm_getMaxHealth_0(HealthBar__uget_healthInterface((this)))))
+        IF (jexc <> 0) THEN
+            HealthBar__m_onHealthChange_0 = 0
+            EXIT FUNCTION
+        END IF
     HealthBar__m_onHealthChange_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthBar__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paintXY_3__hOII(HealthBar__uget_animationInterface((this)), (l_graphics), 0, 0)
-    IF (jexc <> 0) THEN
-        HealthBar__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paintXY_3__hOII(HealthBar__uget_animationInterface((this)), (l_graphics), 0, 0)
+        IF (jexc <> 0) THEN
+            HealthBar__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HealthBar__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthBar__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paintThreedXYZ_4__hOIII(HealthBar__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
-    IF (jexc <> 0) THEN
-        HealthBar__m_paintThreed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paintThreedXYZ_4__hOIII(HealthBar__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
+        IF (jexc <> 0) THEN
+            HealthBar__m_paintThreed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HealthBar__m_paintThreed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

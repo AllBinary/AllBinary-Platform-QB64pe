@@ -46,12 +46,12 @@ FUNCTION ImageMiniMapLayer__init_2&& (this AS _INTEGER64, p_geographicMapInterfa
     DIM l_viewPosition AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
     l_viewPosition = p_viewPosition
-    jdis = MiniMapLayer__init_2((this), (l_geographicMapInterface), (l_viewPosition))
-    IF (jexc <> 0) THEN
-        ImageMiniMapLayer__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageMiniMapLayer__initFields((this))
+        jdis = MiniMapLayer__init_2((this), (l_geographicMapInterface), (l_viewPosition))
+        IF (jexc <> 0) THEN
+            ImageMiniMapLayer__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageMiniMapLayer__initFields((this))
     ImageMiniMapLayer__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,37 +70,37 @@ END FUNCTION
 FUNCTION ImageMiniMapLayer__m_init_0&& (this AS _INTEGER64)
     DIM l_aWidth AS _INTEGER64
     DIM l_aHeight AS _INTEGER64
-    l_aWidth = jm_getWidth_0(ImageMiniMapLayer__uget_allBinaryTiledLayer((this)))
-    IF (jexc <> 0) THEN
-        ImageMiniMapLayer__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_aHeight = jm_getHeight_0(ImageMiniMapLayer__uget_allBinaryTiledLayer((this)))
-    IF (jexc <> 0) THEN
-        ImageMiniMapLayer__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageMiniMapLayer__uset_image((this), PaintableToImageUtil__s_getImage_3__hUII(ImageMiniMapLayer__uget_allBinaryTiledLayer((this)), (l_aWidth), (l_aHeight)))
-    IF (jexc <> 0) THEN
-        ImageMiniMapLayer__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_aWidth = jm_getWidth_0(ImageMiniMapLayer__uget_allBinaryTiledLayer((this)))
+        IF (jexc <> 0) THEN
+            ImageMiniMapLayer__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_aHeight = jm_getHeight_0(ImageMiniMapLayer__uget_allBinaryTiledLayer((this)))
+        IF (jexc <> 0) THEN
+            ImageMiniMapLayer__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageMiniMapLayer__uset_image((this), PaintableToImageUtil__s_getImage_3__hUII(ImageMiniMapLayer__uget_allBinaryTiledLayer((this)), (l_aWidth), (l_aHeight)))
+        IF (jexc <> 0) THEN
+            ImageMiniMapLayer__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageMiniMapLayer__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageMiniMapLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_drawImage_4__hOUUI((l_graphics), ImageMiniMapLayer__uget_image((this)), ImageMiniMapLayer__uget_x((this)), ImageMiniMapLayer__uget_y((this)), ImageMiniMapLayer__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        ImageMiniMapLayer__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paintDots_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        ImageMiniMapLayer__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawImage_4__hOUUI((l_graphics), ImageMiniMapLayer__uget_image((this)), ImageMiniMapLayer__uget_x((this)), ImageMiniMapLayer__uget_y((this)), ImageMiniMapLayer__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            ImageMiniMapLayer__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paintDots_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            ImageMiniMapLayer__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ImageMiniMapLayer__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

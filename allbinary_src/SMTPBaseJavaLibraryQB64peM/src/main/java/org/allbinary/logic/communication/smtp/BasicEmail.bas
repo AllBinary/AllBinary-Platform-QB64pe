@@ -43,16 +43,16 @@ FUNCTION BasicEmail__init_2&& (this AS _INTEGER64, p_emailInfo AS _INTEGER64, p_
         EXIT FUNCTION
     END IF
     jdis = BasicEmail__initFields((this))
-    l_basicEmailInfo = jm_getBasicEmailInfo_0((l_emailInfo))
-    IF (jexc <> 0) THEN
-        BasicEmail__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicEmail__uset_email((this), AbEmail__new_7(jm_getSmtpServer_0(jm_getEmailServerConfigurationInterface_0((l_basicEmailInfo))), jm_getAccountName_0(jm_getEmailServerConfigurationInterface_0((l_basicEmailInfo))), (l_to), jm_getSubject_0((l_basicEmailInfo)), jm_getTextBody_0((l_basicEmailInfo)), jm_getHtmlAttachment_0((l_emailInfo)), jm_getContentBase_0((l_emailInfo))))
-    IF (jexc <> 0) THEN
-        BasicEmail__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        l_basicEmailInfo = jm_getBasicEmailInfo_0((l_emailInfo))
+        IF (jexc <> 0) THEN
+            BasicEmail__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicEmail__uset_email((this), AbEmail__new_7(jm_getSmtpServer_0(jm_getEmailServerConfigurationInterface_0((l_basicEmailInfo))), jm_getAccountName_0(jm_getEmailServerConfigurationInterface_0((l_basicEmailInfo))), (l_to), jm_getSubject_0((l_basicEmailInfo)), jm_getTextBody_0((l_basicEmailInfo)), jm_getHtmlAttachment_0((l_emailInfo)), jm_getContentBase_0((l_emailInfo))))
+        IF (jexc <> 0) THEN
+            BasicEmail__init_2 = 0
+            EXIT FUNCTION
+        END IF
     BasicEmail__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,46 +69,46 @@ FUNCTION BasicEmail__new_2&& (p_emailInfo AS _INTEGER64, p_to AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_getEmail_0&& (this AS _INTEGER64)
-    BasicEmail__m_getEmail_0 = jm_getEmail_0(BasicEmail__uget_email((this)))
-    EXIT FUNCTION
+        BasicEmail__m_getEmail_0 = jm_getEmail_0(BasicEmail__uget_email((this)))
+        EXIT FUNCTION
     BasicEmail__m_getEmail_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_getMimeMessage_0&& (this AS _INTEGER64)
-    BasicEmail__m_getMimeMessage_0 = jm_getMimeMessage_0(BasicEmail__uget_email((this)))
-    EXIT FUNCTION
+        BasicEmail__m_getMimeMessage_0 = jm_getMimeMessage_0(BasicEmail__uget_email((this)))
+        EXIT FUNCTION
     BasicEmail__m_getMimeMessage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_getDebugInfo_0&& (this AS _INTEGER64)
-    BasicEmail__m_getDebugInfo_0 = jm_getDebugInfo_0(BasicEmail__uget_email((this)))
-    EXIT FUNCTION
+        BasicEmail__m_getDebugInfo_0 = jm_getDebugInfo_0(BasicEmail__uget_email((this)))
+        EXIT FUNCTION
     BasicEmail__m_getDebugInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_log_0&& (this AS _INTEGER64)
-    BasicEmail__m_log_0 = jm_log_0(BasicEmail__uget_email((this)))
-    EXIT FUNCTION
+        BasicEmail__m_log_0 = jm_log_0(BasicEmail__uget_email((this)))
+        EXIT FUNCTION
     BasicEmail__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_toHashMap_0&& (this AS _INTEGER64)
-    BasicEmail__m_toHashMap_0 = jm_toHashMap_0(BasicEmail__uget_email((this)))
-    EXIT FUNCTION
+        BasicEmail__m_toHashMap_0 = jm_toHashMap_0(BasicEmail__uget_email((this)))
+        EXIT FUNCTION
     BasicEmail__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    BasicEmail__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(BasicEmail__uget_email((this)), (l_document))
-    EXIT FUNCTION
+        BasicEmail__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(BasicEmail__uget_email((this)), (l_document))
+        EXIT FUNCTION
     BasicEmail__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicEmail__m_toXmlDoc_0&& (this AS _INTEGER64)
-    BasicEmail__m_toXmlDoc_0 = jm_toXmlDoc_0(BasicEmail__uget_email((this)))
-    EXIT FUNCTION
+        BasicEmail__m_toXmlDoc_0 = jm_toXmlDoc_0(BasicEmail__uget_email((this)))
+        EXIT FUNCTION
     BasicEmail__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -107,8 +107,8 @@ FUNCTION PositionStrings__new_0&&
 END FUNCTION
 FUNCTION PositionStrings__s_getInstance_0&&
     jdis = PositionStrings__clinit
-    PositionStrings__s_getInstance_0 = PositionStrings__sget_instance
-    EXIT FUNCTION
+        PositionStrings__s_getInstance_0 = PositionStrings__sget_instance
+        EXIT FUNCTION
     PositionStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

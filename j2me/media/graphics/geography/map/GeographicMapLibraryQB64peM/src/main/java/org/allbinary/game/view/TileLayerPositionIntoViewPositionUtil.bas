@@ -60,26 +60,26 @@ FUNCTION TileLayerPositionIntoViewPositionUtil__s_init_2__pOO&& (p_gameCanvasInt
     jdis = TileLayerPositionIntoViewPositionUtil__clinit
     l_gameCanvasInterface = p_gameCanvasInterface
     l_viewPosition = p_viewPosition
-    l_geographicMapCompositeInterface = jm_getLayerManager_0((l_gameCanvasInterface))
-    IF (jexc <> 0) THEN
-        TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
-    IF (jexc <> 0) THEN
-        TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
-    IF (jexc <> 0) THEN
-        TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTiledLayer_1__hO((l_viewPosition), (l_tiledLayer))
-    IF (jexc <> 0) THEN
-        TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_geographicMapCompositeInterface = jm_getLayerManager_0((l_gameCanvasInterface))
+        IF (jexc <> 0) THEN
+            TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
+        IF (jexc <> 0) THEN
+            TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
+        IF (jexc <> 0) THEN
+            TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTiledLayer_1__hO((l_viewPosition), (l_tiledLayer))
+        IF (jexc <> 0) THEN
+            TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     TileLayerPositionIntoViewPositionUtil__s_init_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

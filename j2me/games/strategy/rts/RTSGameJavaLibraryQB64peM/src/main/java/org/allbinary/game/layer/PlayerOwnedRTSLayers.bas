@@ -59,23 +59,23 @@ FUNCTION PlayerOwnedRTSLayers__new_0&&
 END FUNCTION
 FUNCTION PlayerOwnedRTSLayers__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        PlayerOwnedRTSLayers__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            PlayerOwnedRTSLayers__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("All: "))
+        IF (jexc <> 0) THEN
+            PlayerOwnedRTSLayers__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(PlayerOwnedRTSLayers__uget_rtsLayerList((this))))
+        IF (jexc <> 0) THEN
+            PlayerOwnedRTSLayers__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        PlayerOwnedRTSLayers__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("All: "))
-    IF (jexc <> 0) THEN
-        PlayerOwnedRTSLayers__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(PlayerOwnedRTSLayers__uget_rtsLayerList((this))))
-    IF (jexc <> 0) THEN
-        PlayerOwnedRTSLayers__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    PlayerOwnedRTSLayers__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     PlayerOwnedRTSLayers__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

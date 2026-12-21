@@ -73,11 +73,11 @@ END FUNCTION
 FUNCTION BasicWeaponPartCircularPool__m_init_1__pO&& (this AS _INTEGER64, p_basicWeaponPartFactoryInterface AS _INTEGER64)
     DIM l_basicWeaponPartFactoryInterface AS _INTEGER64
     l_basicWeaponPartFactoryInterface = p_basicWeaponPartFactoryInterface
-    jdis = BasicWeaponPartCircularPool__uset_basicWeaponPart((this), jm_getInstance_0((l_basicWeaponPartFactoryInterface)))
-    IF (jexc <> 0) THEN
-        BasicWeaponPartCircularPool__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicWeaponPartCircularPool__uset_basicWeaponPart((this), jm_getInstance_0((l_basicWeaponPartFactoryInterface)))
+        IF (jexc <> 0) THEN
+            BasicWeaponPartCircularPool__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicWeaponPartCircularPool__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,13 +90,13 @@ FUNCTION BasicWeaponPartCircularPool__m_getInstance_4__pOOOO&& (this AS _INTEGER
     l_weaponProperties = p_weaponProperties
     l_scoreableInterface = p_scoreableInterface
     l_relativeRelationship = p_relativeRelationship
-    jdis = jm_init_4__hOOOO(BasicWeaponPartCircularPool__uget_basicWeaponPart((this)), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
-    IF (jexc <> 0) THEN
-        BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = 0
+        jdis = jm_init_4__hOOOO(BasicWeaponPartCircularPool__uget_basicWeaponPart((this)), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
+        IF (jexc <> 0) THEN
+            BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
+        BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = BasicWeaponPartCircularPool__uget_basicWeaponPart((this))
         EXIT FUNCTION
-    END IF
-    BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = BasicWeaponPartCircularPool__uget_basicWeaponPart((this))
-    EXIT FUNCTION
     BasicWeaponPartCircularPool__m_getInstance_4__pOOOO = 0
     EXIT FUNCTION
 END FUNCTION

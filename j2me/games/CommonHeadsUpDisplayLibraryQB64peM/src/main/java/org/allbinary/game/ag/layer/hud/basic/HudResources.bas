@@ -56,8 +56,8 @@ FUNCTION HudResources__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HudResources__s_getInstance_0&&
     jdis = HudResources__clinit
-    HudResources__s_getInstance_0 = HudResources__sget_instance
-    EXIT FUNCTION
+        HudResources__s_getInstance_0 = HudResources__sget_instance
+        EXIT FUNCTION
     HudResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

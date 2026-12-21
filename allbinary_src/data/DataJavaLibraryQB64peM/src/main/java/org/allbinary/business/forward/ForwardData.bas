@@ -83,8 +83,8 @@ FUNCTION ForwardData__new_0&&
 END FUNCTION
 FUNCTION ForwardData__s_getInstance_0&&
     jdis = ForwardData__clinit
-    ForwardData__s_getInstance_0 = ForwardData__sget_instance
-    EXIT FUNCTION
+        ForwardData__s_getInstance_0 = ForwardData__sget_instance
+        EXIT FUNCTION
     ForwardData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

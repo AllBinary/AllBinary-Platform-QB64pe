@@ -54,8 +54,8 @@ END FUNCTION
 FUNCTION CustomMapGeneratorFactory__m_create_1__pO&& (this AS _INTEGER64, p_raceTrackGeographicMap AS _INTEGER64)
     DIM l_raceTrackGeographicMap AS _INTEGER64
     l_raceTrackGeographicMap = p_raceTrackGeographicMap
-    CustomMapGeneratorFactory__m_create_1__pO = CustomMapGenerator__new_1((l_raceTrackGeographicMap))
-    EXIT FUNCTION
+        CustomMapGeneratorFactory__m_create_1__pO = CustomMapGenerator__new_1((l_raceTrackGeographicMap))
+        EXIT FUNCTION
     CustomMapGeneratorFactory__m_create_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

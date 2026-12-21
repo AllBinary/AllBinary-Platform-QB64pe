@@ -66,8 +66,8 @@ FUNCTION ImageSwtUtil__new_0&&
 END FUNCTION
 FUNCTION ImageSwtUtil__s_getInstance_0&&
     jdis = ImageSwtUtil__clinit
-    ImageSwtUtil__s_getInstance_0 = ImageSwtUtil__sget_instance
-    EXIT FUNCTION
+        ImageSwtUtil__s_getInstance_0 = ImageSwtUtil__sget_instance
+        EXIT FUNCTION
     ImageSwtUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

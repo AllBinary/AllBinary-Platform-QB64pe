@@ -75,8 +75,8 @@ FUNCTION NotificationBuilder__m_build_5__pOOSOO&& (this AS _INTEGER64, p_context
     l_message = p_message
     l_integer = p_integer
     l_pendingIntent = p_pendingIntent
-    NotificationBuilder__m_build_5__pOOSOO = NullParcelable__sget_NULL_PARCELABLE
-    EXIT FUNCTION
+        NotificationBuilder__m_build_5__pOOSOO = NullParcelable__sget_NULL_PARCELABLE
+        EXIT FUNCTION
     NotificationBuilder__m_build_5__pOOSOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,8 +72,8 @@ FUNCTION LayerCoveringCellPositionsUtil__new_0&&
 END FUNCTION
 FUNCTION LayerCoveringCellPositionsUtil__s_getInstance_0&&
     jdis = LayerCoveringCellPositionsUtil__clinit
-    LayerCoveringCellPositionsUtil__s_getInstance_0 = LayerCoveringCellPositionsUtil__sget_instance
-    EXIT FUNCTION
+        LayerCoveringCellPositionsUtil__s_getInstance_0 = LayerCoveringCellPositionsUtil__sget_instance
+        EXIT FUNCTION
     LayerCoveringCellPositionsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,13 +89,13 @@ FUNCTION LayerCoveringCellPositionsUtil__m_getAllXY_5__pOOIIO&& (this AS _INTEGE
     l_x = p_x
     l_y = p_y
     l_reusableList = p_reusableList
-    l_topLeftGeographicMapCellPosition = jm_getCellPositionAtXY_2__hII((l_geographicMapInterface), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        LayerCoveringCellPositionsUtil__m_getAllXY_5__pOOIIO = 0
+        l_topLeftGeographicMapCellPosition = jm_getCellPositionAtXY_2__hII((l_geographicMapInterface), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            LayerCoveringCellPositionsUtil__m_getAllXY_5__pOOIIO = 0
+            EXIT FUNCTION
+        END IF
+        LayerCoveringCellPositionsUtil__m_getAllXY_5__pOOIIO = jm_getAll_4__hOOOO((this), (l_geographicMapInterface), (l_topLeftGeographicMapCellPosition), (l_layerInterface), (l_reusableList))
         EXIT FUNCTION
-    END IF
-    LayerCoveringCellPositionsUtil__m_getAllXY_5__pOOIIO = jm_getAll_4__hOOOO((this), (l_geographicMapInterface), (l_topLeftGeographicMapCellPosition), (l_layerInterface), (l_reusableList))
-    EXIT FUNCTION
     LayerCoveringCellPositionsUtil__m_getAllXY_5__pOOIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -110,29 +110,29 @@ FUNCTION LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO&& (this AS _INTEGER64
     l_topLeftGeographicMapCellPosition = p_topLeftGeographicMapCellPosition
     l_layerInterface = p_layerInterface
     l_reusableList = p_reusableList
-    jdis = jm_clear_0((l_reusableList))
-    IF (jexc <> 0) THEN
-        LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = 0
+        jdis = jm_clear_0((l_reusableList))
+        IF (jexc <> 0) THEN
+            LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_columns = jidiv(jm_getWidth_0((l_layerInterface)), jm_getCellWidth_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))))
+        IF (jexc <> 0) THEN
+            LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_rows = jidiv(jm_getHeight_0((l_layerInterface)), jm_getCellHeight_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))))
+        IF (jexc <> 0) THEN
+            LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_columns = 0) THEN
+            l_columns = 1
+        END IF
+        IF (l_rows = 0) THEN
+            l_rows = 1
+        END IF
+        LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = jm_getAll_5__hOOIIO(LayerCoveringCellPositionsUtil__uget_cellPositionsUtil((this)), (l_geographicMapInterface), (l_topLeftGeographicMapCellPosition), (l_columns), (l_rows), (l_reusableList))
         EXIT FUNCTION
-    END IF
-    l_columns = jidiv(jm_getWidth_0((l_layerInterface)), jm_getCellWidth_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))))
-    IF (jexc <> 0) THEN
-        LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_rows = jidiv(jm_getHeight_0((l_layerInterface)), jm_getCellHeight_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))))
-    IF (jexc <> 0) THEN
-        LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_columns = 0) THEN
-        l_columns = 1
-    END IF
-    IF (l_rows = 0) THEN
-        l_rows = 1
-    END IF
-    LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = jm_getAll_5__hOOIIO(LayerCoveringCellPositionsUtil__uget_cellPositionsUtil((this)), (l_geographicMapInterface), (l_topLeftGeographicMapCellPosition), (l_columns), (l_rows), (l_reusableList))
-    EXIT FUNCTION
     LayerCoveringCellPositionsUtil__m_getAll_4__pOOOO = 0
     EXIT FUNCTION
 END FUNCTION

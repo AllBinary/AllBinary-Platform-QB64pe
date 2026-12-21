@@ -46,13 +46,13 @@ FUNCTION GeologicalGeographicMapCellPosition__init_7&& (this AS _INTEGER64, p_co
     l_width = p_width
     l_height = p_height
     l_geologicalResource = p_geologicalResource
-    jdis = GeographicMapCellPosition__init_6((this), (l_column), (l_row), (l_columns), (l_rows), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        GeologicalGeographicMapCellPosition__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GeologicalGeographicMapCellPosition__initFields((this))
-    jdis = GeologicalGeographicMapCellPosition__uset_geologicalResource((this), (l_geologicalResource))
+        jdis = GeographicMapCellPosition__init_6((this), (l_column), (l_row), (l_columns), (l_rows), (l_width), (l_height))
+        IF (jexc <> 0) THEN
+            GeologicalGeographicMapCellPosition__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GeologicalGeographicMapCellPosition__initFields((this))
+        jdis = GeologicalGeographicMapCellPosition__uset_geologicalResource((this), (l_geologicalResource))
     GeologicalGeographicMapCellPosition__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,8 +69,8 @@ FUNCTION GeologicalGeographicMapCellPosition__new_7&& (p_column AS _INTEGER64, p
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalGeographicMapCellPosition__m_getGeologicalResource_0&& (this AS _INTEGER64)
-    GeologicalGeographicMapCellPosition__m_getGeologicalResource_0 = GeologicalGeographicMapCellPosition__uget_geologicalResource((this))
-    EXIT FUNCTION
+        GeologicalGeographicMapCellPosition__m_getGeologicalResource_0 = GeologicalGeographicMapCellPosition__uget_geologicalResource((this))
+        EXIT FUNCTION
     GeologicalGeographicMapCellPosition__m_getGeologicalResource_0 = 0
     EXIT FUNCTION
 END FUNCTION

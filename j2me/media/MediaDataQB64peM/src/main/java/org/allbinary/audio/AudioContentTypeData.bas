@@ -40,7 +40,7 @@ FUNCTION AudioContentTypeData__init_1&& (this AS _INTEGER64, p_name AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = AudioContentTypeData__initFields((this))
-    jdis = AudioContentTypeData__uset_name((this), (l_name))
+        jdis = AudioContentTypeData__uset_name((this), (l_name))
     AudioContentTypeData__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION AudioContentTypeData__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AudioContentTypeData__m_getName_0&& (this AS _INTEGER64)
-    AudioContentTypeData__m_getName_0 = AudioContentTypeData__uget_name((this))
-    EXIT FUNCTION
+        AudioContentTypeData__m_getName_0 = AudioContentTypeData__uget_name((this))
+        EXIT FUNCTION
     AudioContentTypeData__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

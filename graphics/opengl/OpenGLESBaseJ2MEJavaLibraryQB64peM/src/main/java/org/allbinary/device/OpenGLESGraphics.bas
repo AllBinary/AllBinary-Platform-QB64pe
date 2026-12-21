@@ -78,8 +78,8 @@ FUNCTION OpenGLESGraphics__m_setCameraMode_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESGraphics__m_getGlP_0&& (this AS _INTEGER64)
-    OpenGLESGraphics__m_getGlP_0 = OpenGLESGraphics__uget_gl((this))
-    EXIT FUNCTION
+        OpenGLESGraphics__m_getGlP_0 = OpenGLESGraphics__uget_gl((this))
+        EXIT FUNCTION
     OpenGLESGraphics__m_getGlP_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,11 +88,11 @@ FUNCTION OpenGLESGraphics__m_setFontDebug_2__pOO&& (this AS _INTEGER64, p_font A
     DIM l_fontDebug AS _INTEGER64
     l_font = p_font
     l_fontDebug = p_fontDebug
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLESGraphics__m_setFontDebug_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLESGraphics__m_setFontDebug_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     OpenGLESGraphics__m_setFontDebug_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -70,8 +70,8 @@ FUNCTION CanvasDrawLineString__init_2&& (this AS _INTEGER64, p_x AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = CanvasDrawLineString__initFields((this))
-    jdis = CanvasDrawLineString__uset_x((this), (l_x))
-    jdis = CanvasDrawLineString__uset_y((this), (l_y))
+        jdis = CanvasDrawLineString__uset_x((this), (l_x))
+        jdis = CanvasDrawLineString__uset_y((this), (l_y))
     CanvasDrawLineString__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,21 +91,21 @@ FUNCTION CanvasDrawLineString__m_updateMeasurement_1__pO&& (this AS _INTEGER64, 
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        CanvasDrawLineString__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CanvasDrawLineString__uset_fontHeight((this), jm_getHeight_0((l_font)))
-    IF (jexc <> 0) THEN
-        CanvasDrawLineString__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CanvasDrawLineString__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CanvasDrawLineString__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_font = jm_getFont_0((l_graphics))
+        IF (jexc <> 0) THEN
+            CanvasDrawLineString__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CanvasDrawLineString__uset_fontHeight((this), jm_getHeight_0((l_font)))
+        IF (jexc <> 0) THEN
+            CanvasDrawLineString__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CanvasDrawLineString__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CanvasDrawLineString__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     CanvasDrawLineString__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -116,16 +116,16 @@ FUNCTION CanvasDrawLineString__m_paint_3__pOSI&& (this AS _INTEGER64, p_graphics
     l_graphics = p_graphics
     l_string = p_string
     l_line = p_line
-    jdis = jm_process_1__hO(CanvasDrawLineString__uget_myFontProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        CanvasDrawLineString__m_paint_3__pOSI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawCenterString_6__hOSIIII(CanvasDrawLineString__uget_drawStringUtil((this)), (l_graphics), (l_string), 0, jm_length_0((l_string)), CanvasDrawLineString__uget_x((this)), ji((CanvasDrawLineString__uget_y((this)) + (ji((l_line * CanvasDrawLineString__uget_fontHeight((this))))))))
-    IF (jexc <> 0) THEN
-        CanvasDrawLineString__m_paint_3__pOSI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_1__hO(CanvasDrawLineString__uget_myFontProcessor((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            CanvasDrawLineString__m_paint_3__pOSI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawCenterString_6__hOSIIII(CanvasDrawLineString__uget_drawStringUtil((this)), (l_graphics), (l_string), 0, jm_length_0((l_string)), CanvasDrawLineString__uget_x((this)), ji((CanvasDrawLineString__uget_y((this)) + (ji((l_line * CanvasDrawLineString__uget_fontHeight((this))))))))
+        IF (jexc <> 0) THEN
+            CanvasDrawLineString__m_paint_3__pOSI = 0
+            EXIT FUNCTION
+        END IF
     CanvasDrawLineString__m_paint_3__pOSI = 0
     EXIT FUNCTION
 END FUNCTION

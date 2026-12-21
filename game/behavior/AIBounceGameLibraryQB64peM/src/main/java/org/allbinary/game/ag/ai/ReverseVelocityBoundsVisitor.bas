@@ -46,13 +46,13 @@ FUNCTION ReverseVelocityBoundsVisitor__init_1&& (this AS _INTEGER64, p_layerInte
         EXIT FUNCTION
     END IF
     jdis = ReverseVelocityBoundsVisitor__initFields((this))
-    jdis = ReverseVelocityBoundsVisitor__uset_layerInterface((this), (l_layerInterface))
-    l_velocityInterfaceCompositeInterface = l_layerInterface
-    jdis = ReverseVelocityBoundsVisitor__uset_velocityInterface((this), jm_getVelocityProperties_0((l_velocityInterfaceCompositeInterface)))
-    IF (jexc <> 0) THEN
-        ReverseVelocityBoundsVisitor__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ReverseVelocityBoundsVisitor__uset_layerInterface((this), (l_layerInterface))
+        l_velocityInterfaceCompositeInterface = l_layerInterface
+        jdis = ReverseVelocityBoundsVisitor__uset_velocityInterface((this), jm_getVelocityProperties_0((l_velocityInterfaceCompositeInterface)))
+        IF (jexc <> 0) THEN
+            ReverseVelocityBoundsVisitor__init_1 = 0
+            EXIT FUNCTION
+        END IF
     ReverseVelocityBoundsVisitor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,58 +69,58 @@ FUNCTION ReverseVelocityBoundsVisitor__new_1&& (p_layerInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ReverseVelocityBoundsVisitor__m_getX_0&& (this AS _INTEGER64)
-    ReverseVelocityBoundsVisitor__m_getX_0 = jm_getXP_0(ReverseVelocityBoundsVisitor__uget_layerInterface((this)))
-    EXIT FUNCTION
+        ReverseVelocityBoundsVisitor__m_getX_0 = jm_getXP_0(ReverseVelocityBoundsVisitor__uget_layerInterface((this)))
+        EXIT FUNCTION
     ReverseVelocityBoundsVisitor__m_getX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ReverseVelocityBoundsVisitor__m_getY_0&& (this AS _INTEGER64)
-    ReverseVelocityBoundsVisitor__m_getY_0 = jm_getYP_0(ReverseVelocityBoundsVisitor__uget_layerInterface((this)))
-    EXIT FUNCTION
+        ReverseVelocityBoundsVisitor__m_getY_0 = jm_getYP_0(ReverseVelocityBoundsVisitor__uget_layerInterface((this)))
+        EXIT FUNCTION
     ReverseVelocityBoundsVisitor__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ReverseVelocityBoundsVisitor__m_minX_0&& (this AS _INTEGER64)
-    IF (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) < 0) THEN
-        jdis = jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), ((-1)))
+        IF (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) < 0) THEN
+            jdis = jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), (-1))
         IF (jexc <> 0) THEN
             ReverseVelocityBoundsVisitor__m_minX_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        END IF
     ReverseVelocityBoundsVisitor__m_minX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ReverseVelocityBoundsVisitor__m_maxX_0&& (this AS _INTEGER64)
-    IF (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) > 0) THEN
-        jdis = jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), ((-1)))
+        IF (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) > 0) THEN
+            jdis = jm_multiplyint_1__hI(jm_getVelocityXBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), (-1))
         IF (jexc <> 0) THEN
             ReverseVelocityBoundsVisitor__m_maxX_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        END IF
     ReverseVelocityBoundsVisitor__m_maxX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ReverseVelocityBoundsVisitor__m_minY_0&& (this AS _INTEGER64)
-    IF (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) < 0) THEN
-        jdis = jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), ((-1)))
+        IF (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) < 0) THEN
+            jdis = jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), (-1))
         IF (jexc <> 0) THEN
             ReverseVelocityBoundsVisitor__m_minY_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        END IF
     ReverseVelocityBoundsVisitor__m_minY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ReverseVelocityBoundsVisitor__m_maxY_0&& (this AS _INTEGER64)
-    IF (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) > 0) THEN
-        jdis = jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), ((-1)))
+        IF (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this)))) > 0) THEN
+            jdis = jm_multiplyint_1__hI(jm_getVelocityYBasicDecimalP_0(ReverseVelocityBoundsVisitor__uget_velocityInterface((this))), (-1))
         IF (jexc <> 0) THEN
             ReverseVelocityBoundsVisitor__m_maxY_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        END IF
     ReverseVelocityBoundsVisitor__m_maxY_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION LineAnimationFactory__init_1&& (this AS _INTEGER64, p_basicColor AS _IN
         EXIT FUNCTION
     END IF
     jdis = LineAnimationFactory__initFields((this))
-    jdis = LineAnimationFactory__uset_basicColor((this), (l_basicColor))
+        jdis = LineAnimationFactory__uset_basicColor((this), (l_basicColor))
     LineAnimationFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,8 +59,8 @@ END FUNCTION
 FUNCTION LineAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    LineAnimationFactory__m_getInstance_1__pI = LineAnimation__new_1(LineAnimationFactory__uget_basicColor((this)))
-    EXIT FUNCTION
+        LineAnimationFactory__m_getInstance_1__pI = LineAnimation__new_1(LineAnimationFactory__uget_basicColor((this)))
+        EXIT FUNCTION
     LineAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

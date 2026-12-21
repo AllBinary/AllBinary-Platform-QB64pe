@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION CompositeSound__init_1&& (this AS _INTEGER64, p_resource AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     l_resource = p_resource
-    jdis = Sound__init_1((this), (l_resource))
-    IF (jexc <> 0) THEN
-        CompositeSound__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CompositeSound__initFields((this))
+        jdis = Sound__init_1((this), (l_resource))
+        IF (jexc <> 0) THEN
+            CompositeSound__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CompositeSound__initFields((this))
     CompositeSound__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,11 +55,11 @@ FUNCTION CompositeSound__new_1&& (p_resource AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompositeSound__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_setPlayerP_1__hO((this), PlayerComposite__new_2(AllBinaryMediaManager__s_createPlayer_1__hU(jm_getResource_0((this))), 570))
-    IF (jexc <> 0) THEN
-        CompositeSound__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setPlayerP_1__hO((this), PlayerComposite__new_2(AllBinaryMediaManager__s_createPlayer_1__hU(jm_getResource_0((this))), 570))
+        IF (jexc <> 0) THEN
+            CompositeSound__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     CompositeSound__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

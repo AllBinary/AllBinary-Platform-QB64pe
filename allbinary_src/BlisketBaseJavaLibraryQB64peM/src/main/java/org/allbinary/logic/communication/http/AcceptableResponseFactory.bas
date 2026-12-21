@@ -82,8 +82,8 @@ FUNCTION AcceptableResponseFactory__new_0&&
 END FUNCTION
 FUNCTION AcceptableResponseFactory__s_getInstance_0&&
     jdis = AcceptableResponseFactory__clinit
-    AcceptableResponseFactory__s_getInstance_0 = AcceptableResponseFactory__sget_instance
-    EXIT FUNCTION
+        AcceptableResponseFactory__s_getInstance_0 = AcceptableResponseFactory__sget_instance
+        EXIT FUNCTION
     AcceptableResponseFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

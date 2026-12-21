@@ -40,11 +40,11 @@ FUNCTION BasicProfileActionScriptProcessorNode__init_1&& (this AS _INTEGER64, p_
         EXIT FUNCTION
     END IF
     jdis = BasicProfileActionScriptProcessorNode__initFields((this))
-    l_actionNode = DomSearchHelper__s_getNode_2__hSU(GenericProfileActionScriptProcessorData__sget_NAME, jm_getChildNodes_0((l_node)))
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptProcessorNode__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        l_actionNode = DomSearchHelper__s_getNode_2__hSU(GenericProfileActionScriptProcessorData__sget_NAME, jm_getChildNodes_0((l_node)))
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptProcessorNode__init_1 = 0
+            EXIT FUNCTION
+        END IF
     BasicProfileActionScriptProcessorNode__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,13 +86,13 @@ FUNCTION BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO&& (this AS _IN
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptProcessorData__sget_NAME)
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO = 0
+        l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptProcessorData__sget_NAME)
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     BasicProfileActionScriptProcessorNode__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

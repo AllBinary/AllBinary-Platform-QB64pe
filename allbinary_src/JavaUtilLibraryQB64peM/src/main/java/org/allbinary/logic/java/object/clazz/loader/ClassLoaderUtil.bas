@@ -57,20 +57,20 @@ FUNCTION ClassLoaderUtil__s_getName_1__pO&& (p_anyType AS _INTEGER64)
     DIM l_classLoader AS _INTEGER64
     jdis = ClassLoaderUtil__clinit
     l_anyType = p_anyType
-    l_classLoader = jm_getClassLoader_0(jr_classNameOf((l_anyType)))
-    IF (jexc <> 0) THEN
-        ClassLoaderUtil__s_getName_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_classLoader <> 0) THEN
-        ClassLoaderUtil__s_getName_1__pO = jr_concat(jr_str("ClassLoader: "), jr_classNameOf((l_classLoader)))
-        EXIT FUNCTION
-    END IF
-    jdis = jthrow(Exception__new_1(jr_str("Unable to get ClassLoader")))
-    IF (jexc <> 0) THEN
-        ClassLoaderUtil__s_getName_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_classLoader = jm_getClassLoader_0(jr_classNameOf((l_anyType)))
+        IF (jexc <> 0) THEN
+            ClassLoaderUtil__s_getName_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_classLoader <> 0) THEN
+            ClassLoaderUtil__s_getName_1__pO = jr_concat(jr_str("ClassLoader: "), jr_classNameOf((l_classLoader)))
+            EXIT FUNCTION
+        END IF
+        jdis = jthrow(Exception__new_1(jr_str("Unable to get ClassLoader")))
+        IF (jexc <> 0) THEN
+            ClassLoaderUtil__s_getName_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ClassLoaderUtil__s_getName_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -63,41 +63,41 @@ FUNCTION PlacedLayerFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlacedLayerFactory__m_clear_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(PlacedLayerFactory__uget_list((this)))
-    IF (jexc <> 0) THEN
-        PlacedLayerFactory__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(PlacedLayerFactory__uget_list((this)))
+        IF (jexc <> 0) THEN
+            PlacedLayerFactory__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     PlacedLayerFactory__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlacedLayerFactory__s_getInstance_0&&
     jdis = PlacedLayerFactory__clinit
-    PlacedLayerFactory__s_getInstance_0 = PlacedLayerFactory__sget_instance
-    EXIT FUNCTION
+        PlacedLayerFactory__s_getInstance_0 = PlacedLayerFactory__sget_instance
+        EXIT FUNCTION
     PlacedLayerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlacedLayerFactory__m_getSize_0&& (this AS _INTEGER64)
-    PlacedLayerFactory__m_getSize_0 = jm_size_0(PlacedLayerFactory__uget_list((this)))
-    EXIT FUNCTION
+        PlacedLayerFactory__m_getSize_0 = jm_size_0(PlacedLayerFactory__uget_list((this)))
+        EXIT FUNCTION
     PlacedLayerFactory__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlacedLayerFactory__m_getRandomInstance_0&& (this AS _INTEGER64)
-    PlacedLayerFactory__m_getRandomInstance_0 = jm_getRandom_1__hO(PlacedLayerFactory__uget_basicArrayListUtil((this)), PlacedLayerFactory__uget_list((this)))
-    EXIT FUNCTION
+        PlacedLayerFactory__m_getRandomInstance_0 = jm_getRandom_1__hO(PlacedLayerFactory__uget_basicArrayListUtil((this)), PlacedLayerFactory__uget_list((this)))
+        EXIT FUNCTION
     PlacedLayerFactory__m_getRandomInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlacedLayerFactory__m_add_1__pO&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-    jdis = jm_add_1__hO(PlacedLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
-    IF (jexc <> 0) THEN
-        PlacedLayerFactory__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(PlacedLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
+        IF (jexc <> 0) THEN
+            PlacedLayerFactory__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlacedLayerFactory__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

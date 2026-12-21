@@ -52,8 +52,8 @@ FUNCTION OpenGLImageUtil__new_0&&
 END FUNCTION
 FUNCTION OpenGLImageUtil__s_getInstance_0&&
     jdis = OpenGLImageUtil__clinit
-    OpenGLImageUtil__s_getInstance_0 = OpenGLImageUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLImageUtil__s_getInstance_0 = OpenGLImageUtil__sget_instance
+        EXIT FUNCTION
     OpenGLImageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

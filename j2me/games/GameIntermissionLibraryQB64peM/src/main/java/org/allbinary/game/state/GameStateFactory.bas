@@ -71,15 +71,15 @@ FUNCTION GameStateFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameStateFactory__s_getInstance_0&&
     jdis = GameStateFactory__clinit
-    IF (GameStateFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = GameStateFactory__sset_instance(GameStateFactory__new_0)
-        IF (jexc <> 0) THEN
-            GameStateFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (GameStateFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = GameStateFactory__sset_instance(GameStateFactory__new_0)
+            IF (jexc <> 0) THEN
+                GameStateFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    GameStateFactory__s_getInstance_0 = GameStateFactory__sget_instance
-    EXIT FUNCTION
+        GameStateFactory__s_getInstance_0 = GameStateFactory__sget_instance
+        EXIT FUNCTION
     GameStateFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,8 +108,8 @@ END FUNCTION
 FUNCTION GameStateFactory__m_createGameState_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    GameStateFactory__m_createGameState_1__pS = GameState__new_2((l_name), ji((GameStateFactory__uset_index((this), ji((GameStateFactory__uget_index((this)) + 1))) - 1)))
-    EXIT FUNCTION
+        GameStateFactory__m_createGameState_1__pS = GameState__new_2((l_name), ji((GameStateFactory__uset_index((this), ji((GameStateFactory__uget_index((this)) + 1))) - 1)))
+        EXIT FUNCTION
     GameStateFactory__m_createGameState_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

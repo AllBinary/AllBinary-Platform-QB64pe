@@ -52,19 +52,19 @@ FUNCTION AbEmail__init_7&& (this AS _INTEGER64, p_server AS _INTEGER64, p_from A
         EXIT FUNCTION
     END IF
     jdis = AbEmail__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = AbEmail__uset_email((this), Email__new_8((l_from), (l_to), (l_subject), (l_server), (l_textBody), (l_htmlAttachment), (l_contentBase), 1))
-        IF (jexc <> 0) THEN
-            AbEmail__init_7 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = AbEmail__uset_email((this), Email__new_8((l_from), (l_to), (l_subject), (l_server), (l_textBody), (l_htmlAttachment), (l_contentBase), 1))
+            IF (jexc <> 0) THEN
+                AbEmail__init_7 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = AbEmail__uset_email((this), Email__new_7((l_from), (l_to), (l_subject), (l_server), (l_textBody), (l_htmlAttachment), (l_contentBase)))
+            IF (jexc <> 0) THEN
+                AbEmail__init_7 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = AbEmail__uset_email((this), Email__new_7((l_from), (l_to), (l_subject), (l_server), (l_textBody), (l_htmlAttachment), (l_contentBase)))
-        IF (jexc <> 0) THEN
-            AbEmail__init_7 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     AbEmail__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,46 +81,46 @@ FUNCTION AbEmail__new_7&& (p_server AS _INTEGER64, p_from AS _INTEGER64, p_to AS
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_getMimeMessage_0&& (this AS _INTEGER64)
-    AbEmail__m_getMimeMessage_0 = jm_getMimeMessage_0(AbEmail__uget_email((this)))
-    EXIT FUNCTION
+        AbEmail__m_getMimeMessage_0 = jm_getMimeMessage_0(AbEmail__uget_email((this)))
+        EXIT FUNCTION
     AbEmail__m_getMimeMessage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_getDebugInfo_0&& (this AS _INTEGER64)
-    AbEmail__m_getDebugInfo_0 = jm_getDebugInfo_0(AbEmail__uget_email((this)))
-    EXIT FUNCTION
+        AbEmail__m_getDebugInfo_0 = jm_getDebugInfo_0(AbEmail__uget_email((this)))
+        EXIT FUNCTION
     AbEmail__m_getDebugInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_log_0&& (this AS _INTEGER64)
-    AbEmail__m_log_0 = jm_log_0(AbEmail__uget_email((this)))
-    EXIT FUNCTION
+        AbEmail__m_log_0 = jm_log_0(AbEmail__uget_email((this)))
+        EXIT FUNCTION
     AbEmail__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_toHashMap_0&& (this AS _INTEGER64)
-    AbEmail__m_toHashMap_0 = jm_toHashMap_0(AbEmail__uget_email((this)))
-    EXIT FUNCTION
+        AbEmail__m_toHashMap_0 = jm_toHashMap_0(AbEmail__uget_email((this)))
+        EXIT FUNCTION
     AbEmail__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    AbEmail__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(AbEmail__uget_email((this)), (l_document))
-    EXIT FUNCTION
+        AbEmail__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(AbEmail__uget_email((this)), (l_document))
+        EXIT FUNCTION
     AbEmail__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_getEmail_0&& (this AS _INTEGER64)
-    AbEmail__m_getEmail_0 = AbEmail__uget_email((this))
-    EXIT FUNCTION
+        AbEmail__m_getEmail_0 = AbEmail__uget_email((this))
+        EXIT FUNCTION
     AbEmail__m_getEmail_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbEmail__m_toXmlDoc_0&& (this AS _INTEGER64)
-    AbEmail__m_toXmlDoc_0 = jm_toXmlDoc_0(AbEmail__uget_email((this)))
-    EXIT FUNCTION
+        AbEmail__m_toXmlDoc_0 = jm_toXmlDoc_0(AbEmail__uget_email((this)))
+        EXIT FUNCTION
     AbEmail__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -71,36 +71,36 @@ FUNCTION AppUrlGlobals__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AppUrlGlobals__m_isTestingMode_0&& (this AS _INTEGER64)
-    AppUrlGlobals__m_isTestingMode_0 = 0
-    EXIT FUNCTION
+        AppUrlGlobals__m_isTestingMode_0 = 0
+        EXIT FUNCTION
     AppUrlGlobals__m_isTestingMode_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AppUrlGlobals__m_getWebappPath_0&& (this AS _INTEGER64)
-    AppUrlGlobals__m_getWebappPath_0 = AppUrlGlobals__uget_path((this))
-    EXIT FUNCTION
+        AppUrlGlobals__m_getWebappPath_0 = AppUrlGlobals__uget_path((this))
+        EXIT FUNCTION
     AppUrlGlobals__m_getWebappPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AppUrlGlobals__m_setWebappPath_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
-    jdis = AppUrlGlobals__uset_path((this), (l_path))
-    IF (jnot(((-((jm_endsWith_1__hS(AppUrlGlobals__uget_path((this)), jr_str("\")) <> 0) _ORELSE (jm_endsWith_1__hS(AppUrlGlobals__uget_path((this)), jr_str("/")) <> 0))))) <> 0) THEN
-        jdis = AppUrlGlobals__uset_path((this), jr_concat(AppUrlGlobals__uget_path((this)), jr_str("\")))
-    END IF
+        jdis = AppUrlGlobals__uset_path((this), (l_path))
+        IF (jnot(((-((jm_endsWith_1__hS(AppUrlGlobals__uget_path((this)), jr_str("\")) <> 0) _ORELSE (jm_endsWith_1__hS(AppUrlGlobals__uget_path((this)), jr_str("/")) <> 0))))) <> 0) THEN
+            jdis = AppUrlGlobals__uset_path((this), jr_concat(AppUrlGlobals__uget_path((this)), jr_str("\")))
+        END IF
     AppUrlGlobals__m_setWebappPath_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AppUrlGlobals__m_getTestHtmlPath_0&& (this AS _INTEGER64)
-    AppUrlGlobals__m_getTestHtmlPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        AppUrlGlobals__m_getTestHtmlPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     AppUrlGlobals__m_getTestHtmlPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AppUrlGlobals__m_getMainPath_0&& (this AS _INTEGER64)
-    AppUrlGlobals__m_getMainPath_0 = AppUrlGlobals__uget_path((this))
-    EXIT FUNCTION
+        AppUrlGlobals__m_getMainPath_0 = AppUrlGlobals__uget_path((this))
+        EXIT FUNCTION
     AppUrlGlobals__m_getMainPath_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION AllBinaryRenderer__new_0&&
 END FUNCTION
 FUNCTION AllBinaryRenderer__s_getInstance_0&&
     jdis = AllBinaryRenderer__clinit
-    AllBinaryRenderer__s_getInstance_0 = AllBinaryRenderer__sget_instance
-    EXIT FUNCTION
+        AllBinaryRenderer__s_getInstance_0 = AllBinaryRenderer__sget_instance
+        EXIT FUNCTION
     AllBinaryRenderer__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

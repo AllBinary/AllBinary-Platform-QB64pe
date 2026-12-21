@@ -66,8 +66,8 @@ FUNCTION LicenseInitInfoUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LicenseInitInfoUtil__s_getInstance_0&&
     jdis = LicenseInitInfoUtil__clinit
-    LicenseInitInfoUtil__s_getInstance_0 = LicenseInitInfoUtil__sget_instance
-    EXIT FUNCTION
+        LicenseInitInfoUtil__s_getInstance_0 = LicenseInitInfoUtil__sget_instance
+        EXIT FUNCTION
     LicenseInitInfoUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,8 +106,8 @@ FUNCTION LicenseInitInfoUtil__m_write_1__pO&& (this AS _INTEGER64, p_initData AS
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseInitInfoUtil__m_read_0&& (this AS _INTEGER64)
-    LicenseInitInfoUtil__m_read_0 = jm_readAgain_1__hI((this), 0)
-    EXIT FUNCTION
+        LicenseInitInfoUtil__m_read_0 = jm_readAgain_1__hI((this), 0)
+        EXIT FUNCTION
     LicenseInitInfoUtil__m_read_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -115,23 +115,23 @@ FUNCTION LicenseInitInfoUtil__m_readAgain_1__pI&& (this AS _INTEGER64, p_initial
     DIM l_initializeCounter AS _INTEGER64
     DIM l_licenseInitInfo AS _INTEGER64
     l_initializeCounter = p_initializeCounter
-    l_licenseInitInfo = LicenseInitInfo__new_0
-    IF (jexc <> 0) THEN
-        LicenseInitInfoUtil__m_readAgain_1__pI = 0
+        l_licenseInitInfo = LicenseInitInfo__new_0
+        IF (jexc <> 0) THEN
+            LicenseInitInfoUtil__m_readAgain_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clearServers_0((l_licenseInitInfo))
+        IF (jexc <> 0) THEN
+            LicenseInitInfoUtil__m_readAgain_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addServer_1__hS((l_licenseInitInfo), LicenseInitInfoUtil__uget_OFFICIAL_ALLBINARY_SERVICES_SERVER((this)))
+        IF (jexc <> 0) THEN
+            LicenseInitInfoUtil__m_readAgain_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        LicenseInitInfoUtil__m_readAgain_1__pI = l_licenseInitInfo
         EXIT FUNCTION
-    END IF
-    jdis = jm_clearServers_0((l_licenseInitInfo))
-    IF (jexc <> 0) THEN
-        LicenseInitInfoUtil__m_readAgain_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addServer_1__hS((l_licenseInitInfo), LicenseInitInfoUtil__uget_OFFICIAL_ALLBINARY_SERVICES_SERVER((this)))
-    IF (jexc <> 0) THEN
-        LicenseInitInfoUtil__m_readAgain_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    LicenseInitInfoUtil__m_readAgain_1__pI = l_licenseInitInfo
-    EXIT FUNCTION
     LicenseInitInfoUtil__m_readAgain_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

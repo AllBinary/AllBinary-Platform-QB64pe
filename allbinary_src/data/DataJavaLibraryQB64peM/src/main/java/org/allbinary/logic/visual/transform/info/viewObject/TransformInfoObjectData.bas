@@ -56,8 +56,8 @@ FUNCTION TransformInfoObjectData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TransformInfoObjectData__s_getInstance_0&&
     jdis = TransformInfoObjectData__clinit
-    TransformInfoObjectData__s_getInstance_0 = TransformInfoObjectData__sget_instance
-    EXIT FUNCTION
+        TransformInfoObjectData__s_getInstance_0 = TransformInfoObjectData__sget_instance
+        EXIT FUNCTION
     TransformInfoObjectData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

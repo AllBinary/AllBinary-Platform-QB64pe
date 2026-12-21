@@ -57,22 +57,22 @@ FUNCTION ProfileActionScriptOutputFactory__s_getInstance_1__pO&& (p_node AS _INT
     DIM l_profileActionScriptOutputInterface AS _INTEGER64
     jdis = ProfileActionScriptOutputFactory__clinit
     l_node = p_node
-    l_profileActionScriptOutputInterface = 0
-    IF (DomSearchHelper__s_getNodeNoThrow_2__hSU(ImageActionScriptOutputData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) THEN
-        l_profileActionScriptOutputInterface = ImageActionScriptOutput__new_1((l_node))
-        IF (jexc <> 0) THEN
-            ProfileActionScriptOutputFactory__s_getInstance_1__pO = 0
-            EXIT FUNCTION
+        l_profileActionScriptOutputInterface = 0
+        IF (DomSearchHelper__s_getNodeNoThrow_2__hSU(ImageActionScriptOutputData__sget_NAME, jm_getChildNodes_0((l_node))) <> 0) THEN
+            l_profileActionScriptOutputInterface = ImageActionScriptOutput__new_1((l_node))
+            IF (jexc <> 0) THEN
+                ProfileActionScriptOutputFactory__s_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jthrow(Exception__new_1(jr_str("No Such ActionScript Output")))
+            IF (jexc <> 0) THEN
+                ProfileActionScriptOutputFactory__s_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_str("No Such ActionScript Output")))
-        IF (jexc <> 0) THEN
-            ProfileActionScriptOutputFactory__s_getInstance_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    ProfileActionScriptOutputFactory__s_getInstance_1__pO = l_profileActionScriptOutputInterface
-    EXIT FUNCTION
+        ProfileActionScriptOutputFactory__s_getInstance_1__pO = l_profileActionScriptOutputInterface
+        EXIT FUNCTION
     ProfileActionScriptOutputFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

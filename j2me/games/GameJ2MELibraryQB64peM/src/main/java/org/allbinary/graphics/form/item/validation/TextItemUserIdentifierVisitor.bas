@@ -66,57 +66,57 @@ FUNCTION TextItemUserIdentifierVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_a
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_anyType = p_anyType
-    l_value = l_anyType
-    IF (jm_length_0((l_value)) < 2) THEN
-        l_charValue = jm_charAt_1__hI((l_value), 0)
-        IF (jexc <> 0) THEN
-            TextItemUserIdentifierVisitor__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0
-        IF (jexc <> 0) THEN
-            TextItemUserIdentifierVisitor__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) THEN
-            TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
-            EXIT FUNCTION
-        ELSEIF (jm_isLetter_1__hC((this), (l_charValue)) <> 0) THEN
-            TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
-            EXIT FUNCTION
-        ELSE
-            DO
-                jdis = jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0, jr_str("Only Letters & Numbers Allowed"))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                EXIT DO
-            LOOP
-            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-                l_e = jexc
-                jexc = 0
-                l_commonStrings = CommonStrings__s_getInstance_0
-                IF (jexc <> 0) THEN
-                    TextItemUserIdentifierVisitor__m_visit_1__pO = 0
-                    EXIT FUNCTION
-                END IF
-                jdis = jm_put_4__hSOSU(TextItemUserIdentifierVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
-                IF (jexc <> 0) THEN
-                    TextItemUserIdentifierVisitor__m_visit_1__pO = 0
-                    EXIT FUNCTION
-                END IF
-            END IF
+        l_value = l_anyType
+        IF (jm_length_0((l_value)) < 2) THEN
+            l_charValue = jm_charAt_1__hI((l_value), 0)
             IF (jexc <> 0) THEN
                 TextItemUserIdentifierVisitor__m_visit_1__pO = 0
                 EXIT FUNCTION
             END IF
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) THEN
+                TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+                EXIT FUNCTION
+            ELSEIF (jm_isLetter_1__hC((this), (l_charValue)) <> 0) THEN
+                TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+                EXIT FUNCTION
+            ELSE
+                DO
+                    jdis = jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0, jr_str("Only Letters & Numbers Allowed"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    EXIT DO
+                LOOP
+                IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                    l_e = jexc
+                    jexc = 0
+                    l_commonStrings = CommonStrings__s_getInstance_0
+                    IF (jexc <> 0) THEN
+                        TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                        EXIT FUNCTION
+                    END IF
+                    jdis = jm_put_4__hSOSU(TextItemUserIdentifierVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
+                    IF (jexc <> 0) THEN
+                        TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
+                IF (jexc <> 0) THEN
+                    TextItemUserIdentifierVisitor__m_visit_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+                EXIT FUNCTION
+            END IF
+        ELSE
             TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
             EXIT FUNCTION
         END IF
-    ELSE
-        TextItemUserIdentifierVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
     TextItemUserIdentifierVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -124,9 +124,9 @@ FUNCTION TextItemUserIdentifierVisitor__m_isLetter_1__pC&& (this AS _INTEGER64, 
     DIM l_charValue AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_charValue = p_charValue
-    l_value = l_charValue
-    TextItemUserIdentifierVisitor__m_isLetter_1__pC = (-(((l_value > 64) _ANDALSO (l_value < 91)) _ORELSE ((l_value > 96) _ANDALSO (l_value < 123))))
-    EXIT FUNCTION
+        l_value = l_charValue
+        TextItemUserIdentifierVisitor__m_isLetter_1__pC = (-((((l_value > 64) _ANDALSO (l_value < 91))) _ORELSE (((l_value > 96) _ANDALSO (l_value < 123)))))
+        EXIT FUNCTION
     TextItemUserIdentifierVisitor__m_isLetter_1__pC = 0
     EXIT FUNCTION
 END FUNCTION

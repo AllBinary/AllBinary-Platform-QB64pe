@@ -58,32 +58,33 @@ FUNCTION PrimitiveArrayToString__s_toString_1__pA&& (p_floats AS _INTEGER64)
     DIM jfirst_N66068 AS _INTEGER64
     jdis = PrimitiveArrayToString__clinit
     l_floats = p_floats
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        PrimitiveArrayToString__s_toString_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66068 = -1
-    DO
-        IF (NOT jfirst_N66068) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66068 = 0
-        IF (NOT (l_index < jr_alen((l_floats)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendfloat_1__hD((l_stringBuffer), jr_aget((l_floats), (l_index)))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            PrimitiveArrayToString__s_toString_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PrimitiveArrayToString__s_toString_1__pA = 0
+        
+            l_index = 0
+            jfirst_N66068 = -1
+            DO
+                IF (NOT jfirst_N66068) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66068 = 0
+                IF (NOT (l_index < jr_alen((l_floats)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_appendfloat_1__hD((l_stringBuffer), jr_aget((l_floats), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            PrimitiveArrayToString__s_toString_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        PrimitiveArrayToString__s_toString_1__pA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    PrimitiveArrayToString__s_toString_1__pA = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     PrimitiveArrayToString__s_toString_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

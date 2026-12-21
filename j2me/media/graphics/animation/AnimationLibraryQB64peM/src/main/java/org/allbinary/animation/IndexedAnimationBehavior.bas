@@ -42,8 +42,8 @@ FUNCTION IndexedAnimationBehavior__init_2&& (this AS _INTEGER64, p_loopTotal AS 
         EXIT FUNCTION
     END IF
     jdis = IndexedAnimationBehavior__initFields((this))
-    jdis = IndexedAnimationBehavior__uset_loopTotal((this), (l_loopTotal))
-    jdis = IndexedAnimationBehavior__uset_frameDelayTime((this), (l_frameDelayTime))
+        jdis = IndexedAnimationBehavior__uset_loopTotal((this), (l_loopTotal))
+        jdis = IndexedAnimationBehavior__uset_frameDelayTime((this), (l_frameDelayTime))
     IndexedAnimationBehavior__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,7 +60,7 @@ FUNCTION IndexedAnimationBehavior__new_2&& (p_loopTotal AS _INTEGER64, p_frameDe
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimationBehavior__m_reset_0&& (this AS _INTEGER64)
-    jdis = IndexedAnimationBehavior__uset_loopIndex((this), 0)
+        jdis = IndexedAnimationBehavior__uset_loopIndex((this), 0)
     IndexedAnimationBehavior__m_reset_0 = 0
     EXIT FUNCTION
 END FUNCTION

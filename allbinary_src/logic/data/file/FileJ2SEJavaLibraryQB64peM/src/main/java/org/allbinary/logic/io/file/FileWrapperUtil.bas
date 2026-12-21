@@ -59,48 +59,49 @@ FUNCTION FileWrapperUtil__s_wrapFiles_1__pA&& (p_files AS _INTEGER64)
     DIM l_e AS _INTEGER64
     jdis = FileWrapperUtil__clinit
     l_files = p_files
-    DO
-        l_abFileArray = jr_newArray(jr_alen((l_files)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_index = ji((jr_alen((l_files)) - 1))
-        jfirst_N67319 = -1
         DO
-            IF (NOT jfirst_N67319) THEN
-                l_index = ji((l_index - 1))
-            END IF
-            jfirst_N67319 = 0
-            IF (NOT (l_index >= 0)) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset((l_abFileArray), (l_index), AbFile__new_1(jr_aget((l_files), (l_index))))
+            l_abFileArray = jr_newArray(jr_alen((l_files)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
+            
+                l_index = ji((jr_alen((l_files)) - 1))
+                jfirst_N67319 = -1
+                DO
+                    IF (NOT jfirst_N67319) THEN
+                        l_index = ji((l_index - 1))
+                    END IF
+                    jfirst_N67319 = 0
+                    IF (NOT (l_index >= 0)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jr_aset((l_abFileArray), (l_index), AbFile__new_1(jr_aget((l_files), (l_index))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileWrapperUtil__s_wrapFiles_1__pA = l_abFileArray
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping Files"), jr_str("FileWrapperUtil"), jr_str("wrapFiles"), (l_e))
+            IF (jexc <> 0) THEN
+                FileWrapperUtil__s_wrapFiles_1__pA = 0
+                EXIT FUNCTION
+            END IF
+            FileWrapperUtil__s_wrapFiles_1__pA = jr_newArray(0)
+            EXIT FUNCTION
         END IF
-        FileWrapperUtil__s_wrapFiles_1__pA = l_abFileArray
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping Files"), jr_str("FileWrapperUtil"), jr_str("wrapFiles"), (l_e))
         IF (jexc <> 0) THEN
             FileWrapperUtil__s_wrapFiles_1__pA = 0
             EXIT FUNCTION
         END IF
-        FileWrapperUtil__s_wrapFiles_1__pA = jr_newArray(0)
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        FileWrapperUtil__s_wrapFiles_1__pA = 0
-        EXIT FUNCTION
-    END IF
     FileWrapperUtil__s_wrapFiles_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,26 +110,26 @@ FUNCTION FileWrapperUtil__s_wrapFile_1__pO&& (p_file AS _INTEGER64)
     DIM l_e AS _INTEGER64
     jdis = FileWrapperUtil__clinit
     l_file = p_file
-    DO
-        FileWrapperUtil__s_wrapFile_1__pO = AbFile__new_1((l_file))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping File"), jr_str("FileWrapperUtil"), jr_str("wrapFile"), (l_e))
+        DO
+            FileWrapperUtil__s_wrapFile_1__pO = AbFile__new_1((l_file))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping File"), jr_str("FileWrapperUtil"), jr_str("wrapFile"), (l_e))
+            IF (jexc <> 0) THEN
+                FileWrapperUtil__s_wrapFile_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            FileWrapperUtil__s_wrapFile_1__pO = AbFile__sget_NULL_FILE
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             FileWrapperUtil__s_wrapFile_1__pO = 0
             EXIT FUNCTION
         END IF
-        FileWrapperUtil__s_wrapFile_1__pO = AbFile__sget_NULL_FILE
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        FileWrapperUtil__s_wrapFile_1__pO = 0
-        EXIT FUNCTION
-    END IF
     FileWrapperUtil__s_wrapFile_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

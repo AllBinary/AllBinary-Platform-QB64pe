@@ -46,23 +46,23 @@ FUNCTION EmailInfo__init_1&& (this AS _INTEGER64, p_basicEmailInfo AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = EmailInfo__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EmailInfo__init_1 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(EmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EmailInfo__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_init_3__hONN((this), (l_basicEmailInfo), 0, 0)
         IF (jexc <> 0) THEN
             EmailInfo__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(EmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EmailInfo__init_1 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_init_3__hONN((this), (l_basicEmailInfo), 0, 0)
-    IF (jexc <> 0) THEN
-        EmailInfo__init_1 = 0
-        EXIT FUNCTION
-    END IF
     EmailInfo__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,23 +92,23 @@ FUNCTION EmailInfo__init_3&& (this AS _INTEGER64, p_basicEmailInfo AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = EmailInfo__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EmailInfo__init_3 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(EmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EmailInfo__init_3 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_init_3__hONN((this), (l_basicEmailInfo), 0, 0)
         IF (jexc <> 0) THEN
             EmailInfo__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(EmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EmailInfo__init_3 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_init_3__hONN((this), (l_basicEmailInfo), 0, 0)
-    IF (jexc <> 0) THEN
-        EmailInfo__init_3 = 0
-        EXIT FUNCTION
-    END IF
     EmailInfo__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,33 +131,33 @@ FUNCTION EmailInfo__m_init_3__pOSS&& (this AS _INTEGER64, p_basicEmailInfo AS _I
     l_basicEmailInfo = p_basicEmailInfo
     l_htmlAttachment = p_htmlAttachment
     l_contentBase = p_contentBase
-    jdis = EmailInfo__uset_basicEmailInfo((this), (l_basicEmailInfo))
-    jdis = EmailInfo__uset_htmlAttachment((this), (l_htmlAttachment))
-    jdis = EmailInfo__uset_contentBase((this), (l_contentBase))
+        jdis = EmailInfo__uset_basicEmailInfo((this), (l_basicEmailInfo))
+        jdis = EmailInfo__uset_htmlAttachment((this), (l_htmlAttachment))
+        jdis = EmailInfo__uset_contentBase((this), (l_contentBase))
     EmailInfo__m_init_3__pOSS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailInfo__m_getBasicEmailInfo_0&& (this AS _INTEGER64)
-    EmailInfo__m_getBasicEmailInfo_0 = EmailInfo__uget_basicEmailInfo((this))
-    EXIT FUNCTION
+        EmailInfo__m_getBasicEmailInfo_0 = EmailInfo__uget_basicEmailInfo((this))
+        EXIT FUNCTION
     EmailInfo__m_getBasicEmailInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailInfo__m_getHtmlAttachment_0&& (this AS _INTEGER64)
-    EmailInfo__m_getHtmlAttachment_0 = EmailInfo__uget_htmlAttachment((this))
-    EXIT FUNCTION
+        EmailInfo__m_getHtmlAttachment_0 = EmailInfo__uget_htmlAttachment((this))
+        EXIT FUNCTION
     EmailInfo__m_getHtmlAttachment_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailInfo__m_getContentBase_0&& (this AS _INTEGER64)
-    EmailInfo__m_getContentBase_0 = EmailInfo__uget_contentBase((this))
-    EXIT FUNCTION
+        EmailInfo__m_getContentBase_0 = EmailInfo__uget_contentBase((this))
+        EXIT FUNCTION
     EmailInfo__m_getContentBase_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailInfo__m_toString_0&& (this AS _INTEGER64)
-    EmailInfo__m_toString_0 = jr_concat(jr_str("Email Info: " + CHR$(10) + " "), jm_toString_0(jm_getBasicEmailInfo_0((this))))
-    EXIT FUNCTION
+        EmailInfo__m_toString_0 = jr_concat(jr_str("Email Info: " + CHR$(10) + " "), jm_toString_0(jm_getBasicEmailInfo_0((this))))
+        EXIT FUNCTION
     EmailInfo__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

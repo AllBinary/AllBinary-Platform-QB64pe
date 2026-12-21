@@ -72,34 +72,34 @@ FUNCTION HighScoreTextBox__init_9&& (this AS _INTEGER64, p_highScoresFactoryInte
     l_highScore = p_highScore
     l_backgrounBasicColor = p_backgrounBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = CustomTextBox__init_8((this), (l_cmdListener), jr_str("New High Score Enter Name:"), (l_name), 12, TextField__sget_ANY, Font__s_getDefaultFont_0, (l_backgrounBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__init_9 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HighScoreTextBox__initFields((this))
-    jdis = HighScoreTextBox__uset_highScoreUtil((this), HighScoreUtil__new_7((l_highScoresFactoryInterface), (l_highScoresHelper), (l_abeClientInformation), (l_gameInfo), (l_cmdListener), (l_name), (l_highScore)))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__init_9 = 0
-        EXIT FUNCTION
-    END IF
-    l_operatingSystemInterface = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__init_9 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isOverScan_0((l_operatingSystemInterface)) <> 0) THEN
-        l_username = jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0)
+        jdis = CustomTextBox__init_8((this), (l_cmdListener), jr_str("New High Score Enter Name:"), (l_name), 12, TextField__sget_ANY, Font__s_getDefaultFont_0, (l_backgrounBasicColor), (l_foregroundBasicColor))
         IF (jexc <> 0) THEN
             HighScoreTextBox__init_9 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setString_1__hS(jm_getTextFieldItem_0((this)), (l_username))
+        jdis = HighScoreTextBox__initFields((this))
+        jdis = HighScoreTextBox__uset_highScoreUtil((this), HighScoreUtil__new_7((l_highScoresFactoryInterface), (l_highScoresHelper), (l_abeClientInformation), (l_gameInfo), (l_cmdListener), (l_name), (l_highScore)))
         IF (jexc <> 0) THEN
             HighScoreTextBox__init_9 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_operatingSystemInterface = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__init_9 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isOverScan_0((l_operatingSystemInterface)) <> 0) THEN
+            l_username = jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                HighScoreTextBox__init_9 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setString_1__hS(jm_getTextFieldItem_0((this)), (l_username))
+            IF (jexc <> 0) THEN
+                HighScoreTextBox__init_9 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     HighScoreTextBox__init_9 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,147 +118,147 @@ END FUNCTION
 FUNCTION HighScoreTextBox__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
-    jdis = jm_removeAllCommands_0((this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_initCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addCommands_1__hO(PostGameCommandFactory__s_getInstance_0, (this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_initCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addCommand_1__hU((this), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND)
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_initCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_initCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_removeAllCommands_0((this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_initCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addCommands_1__hO(PostGameCommandFactory__s_getInstance_0, (this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_initCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addCommand_1__hU((this), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND)
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_initCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_initCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HighScoreTextBox__m_initCommands_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_open_0&& (this AS _INTEGER64)
-    jdis = jm_open_0(HighScoreTextBox__uget_virtualKeyboardEventHandler((this)))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_open_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HighScoreTextBox__uset_paintable((this), NullPaintable__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_open_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CustomTextBox__m_open_0((this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_open_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_open_0(HighScoreTextBox__uget_virtualKeyboardEventHandler((this)))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_open_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HighScoreTextBox__uset_paintable((this), NullPaintable__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_open_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CustomTextBox__m_open_0((this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_open_0 = 0
+            EXIT FUNCTION
+        END IF
     HighScoreTextBox__m_open_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_close_0&& (this AS _INTEGER64)
-    jdis = jm_close_0(HighScoreTextBox__uget_virtualKeyboardEventHandler((this)))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HighScoreTextBox__uset_paintable((this), HighScoreTextBox__uget_pleaseWait((this)))
-    jdis = jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior((this)), (this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CustomTextBox__m_close_0((this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_removeCommand_1__hU((this), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND)
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (HighScoreTextBox__uget_submitted((this)) <> 0) THEN
-        jdis = jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil((this)))
+        jdis = jm_close_0(HighScoreTextBox__uget_virtualKeyboardEventHandler((this)))
         IF (jexc <> 0) THEN
             HighScoreTextBox__m_close_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-    END IF
-    jdis = HighScoreTextBox__uset_paintable((this), NullPaintable__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior((this)), (this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HighScoreTextBox__uset_paintable((this), HighScoreTextBox__uget_pleaseWait((this)))
+        jdis = jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior((this)), (this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CustomTextBox__m_close_0((this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_removeCommand_1__hU((this), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND)
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (HighScoreTextBox__uget_submitted((this)) <> 0) THEN
+            jdis = jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil((this)))
+            IF (jexc <> 0) THEN
+                HighScoreTextBox__m_close_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+        END IF
+        jdis = HighScoreTextBox__uset_paintable((this), NullPaintable__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior((this)), (this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
     HighScoreTextBox__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_update_0&& (this AS _INTEGER64)
     DIM l_name AS _INTEGER64
-    l_name = jm_getString_0(jm_getTextFieldItem_0((this)))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_1__hS(HighScoreTextBox__uget_highScoreUtil((this)), (l_name))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CustomTextBox__m_update_0((this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_name = jm_getString_0(jm_getTextFieldItem_0((this)))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_update_1__hS(HighScoreTextBox__uget_highScoreUtil((this)), (l_name))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CustomTextBox__m_update_0((this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     HighScoreTextBox__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = CustomTextBox__m_paint_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paint_1__hO(HighScoreTextBox__uget_paintable((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CustomTextBox__m_paint_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paint_1__hO(HighScoreTextBox__uget_paintable((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HighScoreTextBox__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_saveHighScore_0&& (this AS _INTEGER64)
-    jdis = jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil((this)))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_saveHighScore_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil((this)))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_saveHighScore_0 = 0
+            EXIT FUNCTION
+        END IF
     HighScoreTextBox__m_saveHighScore_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreTextBox__m_submit_0&& (this AS _INTEGER64)
-    jdis = jm_submit_1__hO(HighScoreTextBox__uget_highScoreUtil((this)), (this))
-    IF (jexc <> 0) THEN
-        HighScoreTextBox__m_submit_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_submit_1__hO(HighScoreTextBox__uget_highScoreUtil((this)), (this))
+        IF (jexc <> 0) THEN
+            HighScoreTextBox__m_submit_0 = 0
+            EXIT FUNCTION
+        END IF
     HighScoreTextBox__m_submit_0 = 0
     EXIT FUNCTION
 END FUNCTION

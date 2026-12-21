@@ -56,8 +56,8 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__initFields&& (this AS _INTEG
 END FUNCTION
 FUNCTION PaymentTransactionInterfaceRequestFactory__s_getInstance_0&&
     jdis = PaymentTransactionInterfaceRequestFactory__clinit
-    PaymentTransactionInterfaceRequestFactory__s_getInstance_0 = PaymentTransactionInterfaceRequestFactory__sget_instance
-    EXIT FUNCTION
+        PaymentTransactionInterfaceRequestFactory__s_getInstance_0 = PaymentTransactionInterfaceRequestFactory__sget_instance
+        EXIT FUNCTION
     PaymentTransactionInterfaceRequestFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -100,103 +100,103 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO&& (this 
     DIM l_paymentTransactionInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    DO
-        l_httpTransformInfoInterface = l_transformInfoInterface
-        l_pageContext = jm_getPageContext_0((l_httpTransformInfoInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_httpServletRequest = jm_getRequest_0((l_pageContext))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_command = jm_getParameter_1__hS((l_httpServletRequest), GLOBALS2__sget_ADMINCOMMAND)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF ((l_command <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR) = 0)) THEN
-            PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = jm_generateFromTestData_1__hO((this), (l_transformInfoInterface))
-            EXIT FUNCTION
-        ELSE
-            l_propertiesHashMap = jm_getPropertiesHashMap_0((l_httpTransformInfoInterface))
+        DO
+            l_httpTransformInfoInterface = l_transformInfoInterface
+            l_pageContext = jm_getPageContext_0((l_httpTransformInfoInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_weblisketSession = WeblisketSession__new_2((l_propertiesHashMap), (l_pageContext))
+            l_httpServletRequest = jm_getRequest_0((l_pageContext))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0((l_weblisketSession)))
+            l_command = jm_getParameter_1__hS((l_httpServletRequest), GLOBALS2__sget_ADMINCOMMAND)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_order = jm_getOrder_0((l_weblisketSession))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_orderId = jm_getId_0((l_order))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_orderHistoryEntityInterface = OrderHistoryEntityFactory__s_getInstance_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_orderReview = jm_getOrder_1__hS((l_orderHistoryEntityInterface), (l_orderId))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_orderPaymentInfo = jm_getPaymentInfo_0((l_orderReview))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setTransactionType_1__hS((l_orderPaymentInfo), jm_toString_0(jgetf_SALE(TransactionTypeFactory__s_getInstance_0)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setTenderType_1__hS((l_orderPaymentInfo), jm_toString_0(jgetf_CREDITCARD(TenderTypeFactory__s_getInstance_0)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setPaymentInfo_1__hO((l_orderReview), (l_orderPaymentInfo))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOS(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jm_getId_0((l_orderReview)), (this), jr_str("getPaymentTransactionInterface()"))
+            IF ((l_command <> 0) _ANDALSO (jm_compareTo_1__hS((l_command), GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR) = 0)) THEN
+                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = jm_generateFromTestData_1__hO((this), (l_transformInfoInterface))
+                EXIT FUNCTION
+            ELSE
+                l_propertiesHashMap = jm_getPropertiesHashMap_0((l_httpTransformInfoInterface))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                l_weblisketSession = WeblisketSession__new_2((l_propertiesHashMap), (l_pageContext))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0((l_weblisketSession)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_order = jm_getOrder_0((l_weblisketSession))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_orderId = jm_getId_0((l_order))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_orderHistoryEntityInterface = OrderHistoryEntityFactory__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_orderReview = jm_getOrder_1__hS((l_orderHistoryEntityInterface), (l_orderId))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_orderPaymentInfo = jm_getPaymentInfo_0((l_orderReview))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setTransactionType_1__hS((l_orderPaymentInfo), jm_toString_0(jgetf_SALE(TransactionTypeFactory__s_getInstance_0)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setTenderType_1__hS((l_orderPaymentInfo), jm_toString_0(jgetf_CREDITCARD(TenderTypeFactory__s_getInstance_0)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setPaymentInfo_1__hO((l_orderReview), (l_orderPaymentInfo))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    jdis = jm_putF_3__hSOS(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jm_getId_0((l_orderReview)), (this), jr_str("getPaymentTransactionInterface()"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = l_paymentTransactionInterface
+                EXIT FUNCTION
             END IF
-            l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
-            IF (jexc <> 0) THEN
-                EXIT DO
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("getPaymentTransactionInterface()"), (l_e))
+                IF (jexc <> 0) THEN
+                    PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = l_paymentTransactionInterface
-            EXIT FUNCTION
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("getPaymentTransactionInterface()"), (l_e))
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
     PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -232,245 +232,245 @@ FUNCTION PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO
     DIM l_paymentTransactionInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    DO
-        l_httpTransformInfoInterface = l_transformInfoInterface
-        l_propertiesHashMap = jm_getPropertiesHashMap_0((l_httpTransformInfoInterface))
-        IF (jexc <> 0) THEN
+        DO
+            l_httpTransformInfoInterface = l_transformInfoInterface
+            l_propertiesHashMap = jm_getPropertiesHashMap_0((l_httpTransformInfoInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_pageContext = jm_getPageContext_0((l_httpTransformInfoInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_weblisketSession = WeblisketSession__new_2((l_propertiesHashMap), (l_pageContext))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0((l_weblisketSession)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_httpServletRequest = jm_getRequest_0((l_pageContext))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_gatewayName = jm_getPaymentMethod_0((l_weblisketSession))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_gatewayName)) <> 0) THEN
+                l_gatewayName = jm_getParameter_1__hS((l_httpServletRequest), jm_toString_0(PaymentGatewayData__sget_NAME))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            l_transactionType = jm_getParameter_1__hS((l_httpServletRequest), PaymentData__sget_TRANSACTIONTYPE)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_tenderType = jm_getParameter_1__hS((l_httpServletRequest), PaymentData__sget_TENDERTYPE)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_payment = Payment__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setTransactionType_1__hS((l_payment), (l_transactionType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setTenderType_1__hS((l_payment), (l_tenderType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_orderReview = OrderHistory__new_1(Basket__new_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setStoreName_1__hS((l_orderReview), jm_getName_0((l_storeFrontInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setPaymentMethod_1__hS((l_orderReview), (l_gatewayName))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setUserName_1__hS((l_orderReview), jr_str("testing"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_orderId = jm_getParameter_1__hS((l_httpServletRequest), jr_str("orderNumber"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((l_orderId = 0) _ORELSE (jm_compareTo_1__hS((l_orderId), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0)) THEN
+                l_orderId = jm_getNext_0(OrderIdGenerator__new_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setId_1__hS((l_orderReview), (l_orderId))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_account = jm_getParameter_1__hS((l_httpServletRequest), jr_str("account"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_expirationDate = jm_getParameter_1__hS((l_httpServletRequest), jr_str("expirationDate"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_checkNumber = jm_getParameter_1__hS((l_httpServletRequest), jr_str("checkNumber"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_driversLicense = jm_getParameter_1__hS((l_httpServletRequest), jr_str("driversLicense"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_magneticInkCheckReader = jm_getParameter_1__hS((l_httpServletRequest), jr_str("magneticInkCheckReader"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_aba = jm_getParameter_1__hS((l_httpServletRequest), jr_str("aba"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_accountType = jm_getParameter_1__hS((l_httpServletRequest), jr_str("accountType"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_name = jm_getParameter_1__hS((l_httpServletRequest), jr_str("name"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setName_1__hS((l_payment), (l_name))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setNumber_1__hS((l_payment), (l_account))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setExpiration_1__hS((l_payment), (l_expirationDate))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setCheckNumber_1__hS((l_payment), (l_checkNumber))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setDriversLicense_1__hS((l_payment), (l_driversLicense))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setMagneticInkCheckReader_1__hS((l_payment), (l_magneticInkCheckReader))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setAba_1__hS((l_payment), (l_aba))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setAccountType_1__hS((l_payment), (l_accountType))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_street = jm_getParameter_1__hS((l_httpServletRequest), jr_str("street"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_city = jm_getParameter_1__hS((l_httpServletRequest), jr_str("city"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_state = jm_getParameter_1__hS((l_httpServletRequest), jr_str("state"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_zip = jm_getParameter_1__hS((l_httpServletRequest), jr_str("zip"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_streetAddress = StreetAddress__new_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setName_1__hS((l_streetAddress), (l_name))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setStreet_1__hS((l_streetAddress), (l_street))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setCity_1__hS((l_streetAddress), (l_city))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setState_1__hS((l_streetAddress), (l_state))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setCode_1__hS((l_streetAddress), (l_zip))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_email = jm_getParameter_1__hS((l_httpServletRequest), jr_str("email"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_amount = jm_getParameter_1__hS((l_httpServletRequest), jr_str("amount"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setTotal_1__hO((l_orderReview), Money__new_1((l_amount)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setBillingAddress_1__hO((l_orderReview), (l_streetAddress))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jm_setId_1__hS((l_orderReview), (l_orderId))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            jdis = jm_setPaymentInfo_1__hO((l_orderReview), (l_payment))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = l_paymentTransactionInterface
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_pageContext = jm_getPageContext_0((l_httpTransformInfoInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_weblisketSession = WeblisketSession__new_2((l_propertiesHashMap), (l_pageContext))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_storeFrontInterface = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0((l_weblisketSession)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_httpServletRequest = jm_getRequest_0((l_pageContext))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_gatewayName = jm_getPaymentMethod_0((l_weblisketSession))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_gatewayName)) <> 0) THEN
-            l_gatewayName = jm_getParameter_1__hS((l_httpServletRequest), jm_toString_0(PaymentGatewayData__sget_NAME))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("generatePaymentTransactionInterfaceFromTestData()"), (l_e))
+                IF (jexc <> 0) THEN
+                    PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-        END IF
-        l_transactionType = jm_getParameter_1__hS((l_httpServletRequest), PaymentData__sget_TRANSACTIONTYPE)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_tenderType = jm_getParameter_1__hS((l_httpServletRequest), PaymentData__sget_TENDERTYPE)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_payment = Payment__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setTransactionType_1__hS((l_payment), (l_transactionType))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setTenderType_1__hS((l_payment), (l_tenderType))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_orderReview = OrderHistory__new_1(Basket__new_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setStoreName_1__hS((l_orderReview), jm_getName_0((l_storeFrontInterface)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setPaymentMethod_1__hS((l_orderReview), (l_gatewayName))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setUserName_1__hS((l_orderReview), jr_str("testing"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_orderId = jm_getParameter_1__hS((l_httpServletRequest), jr_str("orderNumber"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF ((l_orderId = 0) _ORELSE (jm_compareTo_1__hS((l_orderId), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)) = 0)) THEN
-            l_orderId = jm_getNext_0(OrderIdGenerator__new_0)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setId_1__hS((l_orderReview), (l_orderId))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_account = jm_getParameter_1__hS((l_httpServletRequest), jr_str("account"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_expirationDate = jm_getParameter_1__hS((l_httpServletRequest), jr_str("expirationDate"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_checkNumber = jm_getParameter_1__hS((l_httpServletRequest), jr_str("checkNumber"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_driversLicense = jm_getParameter_1__hS((l_httpServletRequest), jr_str("driversLicense"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_magneticInkCheckReader = jm_getParameter_1__hS((l_httpServletRequest), jr_str("magneticInkCheckReader"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_aba = jm_getParameter_1__hS((l_httpServletRequest), jr_str("aba"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_accountType = jm_getParameter_1__hS((l_httpServletRequest), jr_str("accountType"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_name = jm_getParameter_1__hS((l_httpServletRequest), jr_str("name"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setName_1__hS((l_payment), (l_name))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setNumber_1__hS((l_payment), (l_account))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setExpiration_1__hS((l_payment), (l_expirationDate))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setCheckNumber_1__hS((l_payment), (l_checkNumber))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setDriversLicense_1__hS((l_payment), (l_driversLicense))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setMagneticInkCheckReader_1__hS((l_payment), (l_magneticInkCheckReader))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setAba_1__hS((l_payment), (l_aba))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setAccountType_1__hS((l_payment), (l_accountType))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_street = jm_getParameter_1__hS((l_httpServletRequest), jr_str("street"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_city = jm_getParameter_1__hS((l_httpServletRequest), jr_str("city"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_state = jm_getParameter_1__hS((l_httpServletRequest), jr_str("state"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_zip = jm_getParameter_1__hS((l_httpServletRequest), jr_str("zip"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_streetAddress = StreetAddress__new_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setName_1__hS((l_streetAddress), (l_name))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setStreet_1__hS((l_streetAddress), (l_street))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setCity_1__hS((l_streetAddress), (l_city))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setState_1__hS((l_streetAddress), (l_state))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setCode_1__hS((l_streetAddress), (l_zip))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_email = jm_getParameter_1__hS((l_httpServletRequest), jr_str("email"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_amount = jm_getParameter_1__hS((l_httpServletRequest), jr_str("amount"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setTotal_1__hO((l_orderReview), Money__new_1((l_amount)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setBillingAddress_1__hO((l_orderReview), (l_streetAddress))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        ELSE
-            jdis = jm_setId_1__hS((l_orderReview), (l_orderId))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-        jdis = jm_setPaymentInfo_1__hO((l_orderReview), (l_payment))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_paymentTransactionInterface = jm_getInstance_1__hO(PaymentTransactionInterfaceFactory__s_getInstance_0, (l_orderReview))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = l_paymentTransactionInterface
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(PaymentTransactionInterfaceRequestFactory__uget_logUtil((this)), jgetf_EXCEPTION(PaymentTransactionInterfaceRequestFactory__uget_commonStrings((this))), (this), jr_str("generatePaymentTransactionInterfaceFromTestData()"), (l_e))
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
-        EXIT FUNCTION
-    END IF
     PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

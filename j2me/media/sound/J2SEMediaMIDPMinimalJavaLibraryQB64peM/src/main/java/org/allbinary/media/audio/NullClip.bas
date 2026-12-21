@@ -83,14 +83,14 @@ FUNCTION NullClip__m_open_1__pO&& (this AS _INTEGER64, p_stream AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getFrameLength_0&& (this AS _INTEGER64)
-    NullClip__m_getFrameLength_0 = 0
-    EXIT FUNCTION
+        NullClip__m_getFrameLength_0 = 0
+        EXIT FUNCTION
     NullClip__m_getFrameLength_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getMicrosecondLength_0&& (this AS _INTEGER64)
-    NullClip__m_getMicrosecondLength_0 = 0
-    EXIT FUNCTION
+        NullClip__m_getMicrosecondLength_0 = 0
+        EXIT FUNCTION
     NullClip__m_getMicrosecondLength_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -137,62 +137,62 @@ FUNCTION NullClip__m_stop_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_isRunning_0&& (this AS _INTEGER64)
-    NullClip__m_isRunning_0 = 0
-    EXIT FUNCTION
+        NullClip__m_isRunning_0 = 0
+        EXIT FUNCTION
     NullClip__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_isActive_0&& (this AS _INTEGER64)
-    NullClip__m_isActive_0 = 0
-    EXIT FUNCTION
+        NullClip__m_isActive_0 = 0
+        EXIT FUNCTION
     NullClip__m_isActive_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getFormat_0&& (this AS _INTEGER64)
-    NullClip__m_getFormat_0 = NullAudioFormat__sget_NULL_AUDIO_FORMAT
-    EXIT FUNCTION
+        NullClip__m_getFormat_0 = NullAudioFormat__sget_NULL_AUDIO_FORMAT
+        EXIT FUNCTION
     NullClip__m_getFormat_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getBufferSize_0&& (this AS _INTEGER64)
-    NullClip__m_getBufferSize_0 = 0
-    EXIT FUNCTION
+        NullClip__m_getBufferSize_0 = 0
+        EXIT FUNCTION
     NullClip__m_getBufferSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_available_0&& (this AS _INTEGER64)
-    NullClip__m_available_0 = 0
-    EXIT FUNCTION
+        NullClip__m_available_0 = 0
+        EXIT FUNCTION
     NullClip__m_available_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getFramePosition_0&& (this AS _INTEGER64)
-    NullClip__m_getFramePosition_0 = 0
-    EXIT FUNCTION
+        NullClip__m_getFramePosition_0 = 0
+        EXIT FUNCTION
     NullClip__m_getFramePosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getLongFramePosition_0&& (this AS _INTEGER64)
-    NullClip__m_getLongFramePosition_0 = 0
-    EXIT FUNCTION
+        NullClip__m_getLongFramePosition_0 = 0
+        EXIT FUNCTION
     NullClip__m_getLongFramePosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getMicrosecondPosition_0&& (this AS _INTEGER64)
-    NullClip__m_getMicrosecondPosition_0 = 0
-    EXIT FUNCTION
+        NullClip__m_getMicrosecondPosition_0 = 0
+        EXIT FUNCTION
     NullClip__m_getMicrosecondPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getLevel_0&& (this AS _INTEGER64)
-    NullClip__m_getLevel_0 = jd(0.0#)
-    EXIT FUNCTION
+        NullClip__m_getLevel_0 = jd(0.0#)
+        EXIT FUNCTION
     NullClip__m_getLevel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getLineInfo_0&& (this AS _INTEGER64)
-    NullClip__m_getLineInfo_0 = Info__new_2(jr_classNameOf((this)), NullAudioFormat__sget_NULL_AUDIO_FORMAT)
-    EXIT FUNCTION
+        NullClip__m_getLineInfo_0 = Info__new_2(jr_classNameOf((this)), NullAudioFormat__sget_NULL_AUDIO_FORMAT)
+        EXIT FUNCTION
     NullClip__m_getLineInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -205,30 +205,30 @@ FUNCTION NullClip__m_close_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_isOpen_0&& (this AS _INTEGER64)
-    NullClip__m_isOpen_0 = 0
-    EXIT FUNCTION
+        NullClip__m_isOpen_0 = 0
+        EXIT FUNCTION
     NullClip__m_isOpen_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getControls_0&& (this AS _INTEGER64)
-    NullClip__m_getControls_0 = jr_newArray(0)
-    EXIT FUNCTION
+        NullClip__m_getControls_0 = jr_newArray(0)
+        EXIT FUNCTION
     NullClip__m_getControls_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_isControlSupported_1__pO&& (this AS _INTEGER64, p_control AS _INTEGER64)
     DIM l_control AS _INTEGER64
     l_control = p_control
-    NullClip__m_isControlSupported_1__pO = 0
-    EXIT FUNCTION
+        NullClip__m_isControlSupported_1__pO = 0
+        EXIT FUNCTION
     NullClip__m_isControlSupported_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullClip__m_getControl_1__pO&& (this AS _INTEGER64, p_control AS _INTEGER64)
     DIM l_control AS _INTEGER64
     l_control = p_control
-    NullClip__m_getControl_1__pO = NullClip__sget_NULL_CONTROL
-    EXIT FUNCTION
+        NullClip__m_getControl_1__pO = NullClip__sget_NULL_CONTROL
+        EXIT FUNCTION
     NullClip__m_getControl_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

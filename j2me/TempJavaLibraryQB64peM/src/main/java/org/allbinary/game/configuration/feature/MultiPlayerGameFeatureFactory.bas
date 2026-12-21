@@ -31,8 +31,8 @@ FUNCTION MultiPlayerGameFeatureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION MultiPlayerGameFeatureFactory__s_getInstance_0&&
     jdis = MultiPlayerGameFeatureFactory__clinit
-    MultiPlayerGameFeatureFactory__s_getInstance_0 = MultiPlayerGameFeatureFactory__sget_instance
-    EXIT FUNCTION
+        MultiPlayerGameFeatureFactory__s_getInstance_0 = MultiPlayerGameFeatureFactory__sget_instance
+        EXIT FUNCTION
     MultiPlayerGameFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION MineLayerFactory__init_1&& (this AS _INTEGER64, p_viewPositionFactoryIn
         EXIT FUNCTION
     END IF
     jdis = MineLayerFactory__initFields((this))
-    jdis = MineLayerFactory__uset_viewPositionFactoryInterface((this), (l_viewPositionFactoryInterface))
+        jdis = MineLayerFactory__uset_viewPositionFactoryInterface((this), (l_viewPositionFactoryInterface))
     MineLayerFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION MineLayerFactory__new_1&& (p_viewPositionFactoryInterface AS _INTEGER64
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MineLayerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    MineLayerFactory__m_getInstance_0 = MineLayer__new_1(jm_getInstance_0(MineLayerFactory__uget_viewPositionFactoryInterface((this))))
-    EXIT FUNCTION
+        MineLayerFactory__m_getInstance_0 = MineLayer__new_1(jm_getInstance_0(MineLayerFactory__uget_viewPositionFactoryInterface((this))))
+        EXIT FUNCTION
     MineLayerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

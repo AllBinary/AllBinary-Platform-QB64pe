@@ -41,40 +41,40 @@ FUNCTION DownloadableItem__init_1&& (this AS _INTEGER64, p_id AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = DownloadableItem__initFields((this))
-    l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_id((this), jm_getNext_0(ProductIdGenerator__new_0))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_basicItemId((this), (l_id))
-    jdis = DownloadableItem__uset_enabled((this), jgetf_YES(EntryData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_system((this), jr_str("Java"))
-    jdis = DownloadableItem__uset_platform((this), jr_str("Android"))
-    jdis = DownloadableItem__uset_specialName((this), (l_EMPTY_STRING))
-    jdis = DownloadableItem__uset_version((this), (l_EMPTY_STRING))
-    jdis = DownloadableItem__uset_changes((this), (l_EMPTY_STRING))
-    jdis = DownloadableItem__uset_licenseFile((this), (l_EMPTY_STRING))
-    jdis = DownloadableItem__uset_file((this), (l_EMPTY_STRING))
-    jdis = DownloadableItem__uset_size((this), Long__s_valueOf_1__hI(0))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_validTime((this), Long__s_valueOf_1__hI(0))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_retries((this), (l_EMPTY_STRING))
+        l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            DownloadableItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DownloadableItem__uset_id((this), jm_getNext_0(ProductIdGenerator__new_0))
+        IF (jexc <> 0) THEN
+            DownloadableItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DownloadableItem__uset_basicItemId((this), (l_id))
+        jdis = DownloadableItem__uset_enabled((this), jgetf_YES(EntryData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            DownloadableItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DownloadableItem__uset_system((this), jr_str("Java"))
+        jdis = DownloadableItem__uset_platform((this), jr_str("Android"))
+        jdis = DownloadableItem__uset_specialName((this), (l_EMPTY_STRING))
+        jdis = DownloadableItem__uset_version((this), (l_EMPTY_STRING))
+        jdis = DownloadableItem__uset_changes((this), (l_EMPTY_STRING))
+        jdis = DownloadableItem__uset_licenseFile((this), (l_EMPTY_STRING))
+        jdis = DownloadableItem__uset_file((this), (l_EMPTY_STRING))
+        jdis = DownloadableItem__uset_size((this), Long__s_valueOf_1__hI(0))
+        IF (jexc <> 0) THEN
+            DownloadableItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DownloadableItem__uset_validTime((this), Long__s_valueOf_1__hI(0))
+        IF (jexc <> 0) THEN
+            DownloadableItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DownloadableItem__uset_retries((this), (l_EMPTY_STRING))
     DownloadableItem__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,132 +108,132 @@ FUNCTION DownloadableItem__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = DownloadableItem__initFields((this))
-    jdis = DownloadableItem__uset_id((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_ID))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_basicItemId((this), jm_get_1__hS((l_hashMap), jgetf_ID(BasicItemData__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_enabled((this), jm_get_1__hS((l_hashMap), jgetf_ENABLE(EntryData__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_system((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_SYSTEM))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_platform((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_PLATFORM))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_specialName((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_SPECIAL_NAME))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_version((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_VERSION))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_changes((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_CHANGES))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_licenseFile((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_LICENSE_FILE))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownloadableItem__uset_file((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_FILE))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_value = jm_get_1__hS((l_hashMap), DownloadItemData__sget_SIZE)
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_value))) <> 0) THEN
-        jdis = DownloadableItem__uset_size((this), Long__s_valueOf_1__hS((l_value)))
+        jdis = DownloadableItem__uset_id((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_ID))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = DownloadableItem__uset_size((this), Long__new_1(0))
+        jdis = DownloadableItem__uset_basicItemId((this), jm_get_1__hS((l_hashMap), jgetf_ID(BasicItemData__s_getInstance_0)))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_validTime = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME)
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_validTime))) <> 0) THEN
-        jdis = DownloadableItem__uset_validTime((this), Long__s_valueOf_1__hS((l_validTime)))
+        jdis = DownloadableItem__uset_enabled((this), jm_get_1__hS((l_hashMap), jgetf_ENABLE(EntryData__s_getInstance_0)))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        l_totalYears = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_YEARS)
+        jdis = DownloadableItem__uset_system((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_SYSTEM))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        l_totalMonths = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_MONTHS)
+        jdis = DownloadableItem__uset_platform((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_PLATFORM))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        l_totalDays = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_DAYS)
+        jdis = DownloadableItem__uset_specialName((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_SPECIAL_NAME))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        l_totalHours = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_HOURS)
+        jdis = DownloadableItem__uset_version((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_VERSION))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        l_totalMinutes = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_MINUTES)
+        jdis = DownloadableItem__uset_changes((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_CHANGES))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        l_totalSeconds = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_SECONDS)
+        jdis = DownloadableItem__uset_licenseFile((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_LICENSE_FILE))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        l_totalTime = jm_getTotalTime_6__hSSSSSS(TimeUtil__s_getInstance_0, (l_totalYears), (l_totalMonths), (l_totalDays), (l_totalHours), (l_totalMinutes), (l_totalSeconds))
+        jdis = DownloadableItem__uset_file((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_FILE))
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = DownloadableItem__uset_validTime((this), Long__new_1((l_totalTime)))
+        l_value = jm_get_1__hS((l_hashMap), DownloadItemData__sget_SIZE)
         IF (jexc <> 0) THEN
             DownloadableItem__init_b_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = DownloadableItem__uset_retries((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_RETRIES))
-    IF (jexc <> 0) THEN
-        DownloadableItem__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_value))) <> 0) THEN
+            jdis = DownloadableItem__uset_size((this), Long__s_valueOf_1__hS((l_value)))
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = DownloadableItem__uset_size((this), Long__new_1(0))
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_validTime = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME)
+        IF (jexc <> 0) THEN
+            DownloadableItem__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_validTime))) <> 0) THEN
+            jdis = DownloadableItem__uset_validTime((this), Long__s_valueOf_1__hS((l_validTime)))
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            l_totalYears = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_YEARS)
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+            l_totalMonths = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_MONTHS)
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+            l_totalDays = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_DAYS)
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+            l_totalHours = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_HOURS)
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+            l_totalMinutes = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_MINUTES)
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+            l_totalSeconds = jm_get_1__hS((l_hashMap), DownloadItemData__sget_VALID_TIME_SECONDS)
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+            l_totalTime = jm_getTotalTime_6__hSSSSSS(TimeUtil__s_getInstance_0, (l_totalYears), (l_totalMonths), (l_totalDays), (l_totalHours), (l_totalMinutes), (l_totalSeconds))
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = DownloadableItem__uset_validTime((this), Long__new_1((l_totalTime)))
+            IF (jexc <> 0) THEN
+                DownloadableItem__init_b_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = DownloadableItem__uset_retries((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_RETRIES))
+        IF (jexc <> 0) THEN
+            DownloadableItem__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
     DownloadableItem__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -253,98 +253,98 @@ FUNCTION DownloadableItem__m_toVector_0&& (this AS _INTEGER64)
     DIM l_calendar AS _INTEGER64
     DIM l_time AS _INTEGER64
     DIM l_values AS _INTEGER64
-    l_calendar = Calendar__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
+        l_calendar = Calendar__s_getInstance_0
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_time = jm_toString_0(Long__new_1(jm_getTimeInMillis_0((l_calendar))))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_values = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), DownloadableItem__u_getId_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_values), DownloadableItem__uget_basicItemId((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_values), DownloadableItem__uget_enabled((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getSpecialName_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getVersion_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getChanges_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getSystem_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getPlatform_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getLicenseFile_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getFile_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_values), jm_toString_0(jm_getSize_0((this))))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_values), jm_toString_0(jm_getValidTime_0((this))))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_values), jm_getRetries_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_values), (l_time))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_values), (l_time))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        DownloadableItem__m_toVector_0 = l_values
         EXIT FUNCTION
-    END IF
-    l_time = jm_toString_0(Long__new_1(jm_getTimeInMillis_0((l_calendar))))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_values = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), DownloadableItem__u_getId_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_values), DownloadableItem__uget_basicItemId((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_values), DownloadableItem__uget_enabled((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getSpecialName_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getVersion_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getChanges_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getSystem_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getPlatform_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getLicenseFile_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getFile_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_values), jm_toString_0(jm_getSize_0((this))))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_values), jm_toString_0(jm_getValidTime_0((this))))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_values), jm_getRetries_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_values), (l_time))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_values), (l_time))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    DownloadableItem__m_toVector_0 = l_values
-    EXIT FUNCTION
     DownloadableItem__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -352,159 +352,159 @@ FUNCTION DownloadableItem__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_values AS _INTEGER64
     DIM l_calendar AS _INTEGER64
     DIM l_time AS _INTEGER64
-    l_values = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
+        l_values = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_ID, jm_getId_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_values), jgetf_ID(BasicItemData__s_getInstance_0), DownloadableItem__uget_basicItemId((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_values), jgetf_ENABLE(EntryData__s_getInstance_0), DownloadableItem__uget_enabled((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_SYSTEM, jm_getSystem_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_PLATFORM, jm_getPlatform_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_SPECIAL_NAME, jm_getSpecialName_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_VERSION, jm_getVersion_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_CHANGES, jm_getChanges_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_LICENSE_FILE, jm_getLicenseFile_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_FILE, jm_getFile_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_SIZE, jm_toString_0(jm_getSize_0((this))))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_VALID_TIME, jm_toString_0(jm_getValidTime_0((this))))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_RETRIES, jm_getRetries_0((this)))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_calendar = Calendar__s_getInstance_0
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0((l_calendar)))))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_values), jgetf_LASTMODIFIED(EntryData__s_getInstance_0), (l_time))
+        IF (jexc <> 0) THEN
+            DownloadableItem__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        DownloadableItem__m_toHashMap_0 = l_values
         EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_ID, jm_getId_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_values), jgetf_ID(BasicItemData__s_getInstance_0), DownloadableItem__uget_basicItemId((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_values), jgetf_ENABLE(EntryData__s_getInstance_0), DownloadableItem__uget_enabled((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_SYSTEM, jm_getSystem_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_PLATFORM, jm_getPlatform_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_SPECIAL_NAME, jm_getSpecialName_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_VERSION, jm_getVersion_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_CHANGES, jm_getChanges_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_LICENSE_FILE, jm_getLicenseFile_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_FILE, jm_getFile_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_SIZE, jm_toString_0(jm_getSize_0((this))))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_values), DownloadItemData__sget_VALID_TIME, jm_toString_0(jm_getValidTime_0((this))))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO((l_values), DownloadItemData__sget_RETRIES, jm_getRetries_0((this)))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_calendar = Calendar__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_time = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0((l_calendar)))))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_values), jgetf_LASTMODIFIED(EntryData__s_getInstance_0), (l_time))
-    IF (jexc <> 0) THEN
-        DownloadableItem__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    DownloadableItem__m_toHashMap_0 = l_values
-    EXIT FUNCTION
     DownloadableItem__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getId_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getId_0 = DownloadableItem__uget_id((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getId_0 = DownloadableItem__uget_id((this))
+        EXIT FUNCTION
     DownloadableItem__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getSystem_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getSystem_0 = DownloadableItem__uget_system((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getSystem_0 = DownloadableItem__uget_system((this))
+        EXIT FUNCTION
     DownloadableItem__m_getSystem_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getPlatform_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getPlatform_0 = DownloadableItem__uget_platform((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getPlatform_0 = DownloadableItem__uget_platform((this))
+        EXIT FUNCTION
     DownloadableItem__m_getPlatform_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getSpecialName_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getSpecialName_0 = DownloadableItem__uget_specialName((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getSpecialName_0 = DownloadableItem__uget_specialName((this))
+        EXIT FUNCTION
     DownloadableItem__m_getSpecialName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getVersion_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getVersion_0 = DownloadableItem__uget_version((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getVersion_0 = DownloadableItem__uget_version((this))
+        EXIT FUNCTION
     DownloadableItem__m_getVersion_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getChanges_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getChanges_0 = DownloadableItem__uget_changes((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getChanges_0 = DownloadableItem__uget_changes((this))
+        EXIT FUNCTION
     DownloadableItem__m_getChanges_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getLicenseFile_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getLicenseFile_0 = DownloadableItem__uget_licenseFile((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getLicenseFile_0 = DownloadableItem__uget_licenseFile((this))
+        EXIT FUNCTION
     DownloadableItem__m_getLicenseFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getFile_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getFile_0 = DownloadableItem__uget_file((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getFile_0 = DownloadableItem__uget_file((this))
+        EXIT FUNCTION
     DownloadableItem__m_getFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getSize_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getSize_0 = DownloadableItem__uget_size((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getSize_0 = DownloadableItem__uget_size((this))
+        EXIT FUNCTION
     DownloadableItem__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getValidTime_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getValidTime_0 = DownloadableItem__uget_validTime((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getValidTime_0 = DownloadableItem__uget_validTime((this))
+        EXIT FUNCTION
     DownloadableItem__m_getValidTime_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadableItem__m_getRetries_0&& (this AS _INTEGER64)
-    DownloadableItem__m_getRetries_0 = DownloadableItem__uget_retries((this))
-    EXIT FUNCTION
+        DownloadableItem__m_getRetries_0 = DownloadableItem__uget_retries((this))
+        EXIT FUNCTION
     DownloadableItem__m_getRetries_0 = 0
     EXIT FUNCTION
 END FUNCTION

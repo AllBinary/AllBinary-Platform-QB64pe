@@ -35,12 +35,12 @@ FUNCTION ABCustomImageItem__init_6&& (this AS _INTEGER64, p_label AS _INTEGER64,
     l_altText = p_altText
     l_basicColor = p_basicColor
     l_yOffset = p_yOffset
-    jdis = ABCustomItem__init_3((this), (l_label), (l_basicColor), (l_basicColor))
-    IF (jexc <> 0) THEN
-        ABCustomImageItem__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ABCustomImageItem__initFields((this))
+        jdis = ABCustomItem__init_3((this), (l_label), (l_basicColor), (l_basicColor))
+        IF (jexc <> 0) THEN
+            ABCustomImageItem__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ABCustomImageItem__initFields((this))
     ABCustomImageItem__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION ABCustomImageItem__new_6&& (p_label AS _INTEGER64, p_image AS _INTEGER6
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomImageItem__m_getImage_0&& (this AS _INTEGER64)
-    ABCustomImageItem__m_getImage_0 = NullImage__sget_NULL_IMAGE
-    EXIT FUNCTION
+        ABCustomImageItem__m_getImage_0 = NullImage__sget_NULL_IMAGE
+        EXIT FUNCTION
     ABCustomImageItem__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION

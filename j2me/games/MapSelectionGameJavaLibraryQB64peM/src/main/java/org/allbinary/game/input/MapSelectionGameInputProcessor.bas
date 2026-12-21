@@ -61,15 +61,15 @@ FUNCTION MapSelectionGameInputProcessor__init_4&& (this AS _INTEGER64, p_gameCan
         EXIT FUNCTION
     END IF
     jdis = MapSelectionGameInputProcessor__initFields((this))
-    jdis = MapSelectionGameInputProcessor__uset_gameCanvas((this), (l_gameCanvas))
-    jdis = MapSelectionGameInputProcessor__uset_raceTrackGeographicMapInterfaceFactoryInterface((this), (l_raceTrackGeographicMapInterfaceFactoryInterface))
-    jdis = MapSelectionGameInputProcessor__uset_preGameSelectorPaintable((this), (l_mapSelectorPaintable))
-    jdis = MapSelectionGameInputProcessor__uset_playerGameInput((this), GameInputProcessorComposite__new_2(jr_str("Map Selection"), (this)))
-    IF (jexc <> 0) THEN
-        MapSelectionGameInputProcessor__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MapSelectionGameInputProcessor__uset_lockedIndex((this), (l_lockedIndex))
+        jdis = MapSelectionGameInputProcessor__uset_gameCanvas((this), (l_gameCanvas))
+        jdis = MapSelectionGameInputProcessor__uset_raceTrackGeographicMapInterfaceFactoryInterface((this), (l_raceTrackGeographicMapInterfaceFactoryInterface))
+        jdis = MapSelectionGameInputProcessor__uset_preGameSelectorPaintable((this), (l_mapSelectorPaintable))
+        jdis = MapSelectionGameInputProcessor__uset_playerGameInput((this), GameInputProcessorComposite__new_2(jr_str("Map Selection"), (this)))
+        IF (jexc <> 0) THEN
+            MapSelectionGameInputProcessor__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MapSelectionGameInputProcessor__uset_lockedIndex((this), (l_lockedIndex))
     MapSelectionGameInputProcessor__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,11 +86,11 @@ FUNCTION MapSelectionGameInputProcessor__new_4&& (p_gameCanvas AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MapSelectionGameInputProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_update_0(jm_getPlayerGameInput_0((this)))
-    IF (jexc <> 0) THEN
-        MapSelectionGameInputProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_update_0(jm_getPlayerGameInput_0((this)))
+        IF (jexc <> 0) THEN
+            MapSelectionGameInputProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     MapSelectionGameInputProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,74 +103,75 @@ FUNCTION MapSelectionGameInputProcessor__m_onInput_1__pO&& (this AS _INTEGER64, 
     DIM l_key AS _INTEGER64
     DIM l_selectedIndex AS _INTEGER64
     l_list = p_list
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        MapSelectionGameInputProcessor__m_onInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N85961 = -1
-    DO
-        IF (NOT jfirst_N85961) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N85961 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_anyType = jm_get_1__hI((l_list), (l_index))
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            MapSelectionGameInputProcessor__m_onInput_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_key = GameKeyEventUtil__s_getKey_1__hO((l_anyType))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF ((((l_key = Canvas__sget_LEFT) _ORELSE (l_key = Canvas__sget_RIGHT)) _ORELSE (l_key = Canvas__sget_UP)) _ORELSE (l_key = Canvas__sget_DOWN)) THEN
-            IF (jm_isTimeTNT_0(MapSelectionGameInputProcessor__uget_inputTimeHelper((this))) <> 0) THEN
-                jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
-                IF (jexc <> 0) THEN
+        
+            l_index = 0
+            jfirst_N85961 = -1
+            DO
+                IF (NOT jfirst_N85961) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N85961 = 0
+                IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-                jdis = jm_processInputKey_1__hI(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable((this))), (l_key))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                EXIT DO
-            END IF
-        ELSEIF (l_key = Canvas__sget_KEY_NUM0) THEN
-            l_selectedIndex = jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable((this))))
+            l_anyType = jm_get_1__hI((l_list), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF ((l_selectedIndex < MapSelectionGameInputProcessor__uget_lockedIndex((this))) _ORELSE (jnot(jm_isLocked_0(LockedUtil__s_getInstance_0)) <> 0)) THEN
-                IF (jnot(jm_isRunning_0(MapSelectionGameInputProcessor__uget_abRunnable((this)))) <> 0) THEN
-                    jdis = jm_setRunning_1__hZ(MapSelectionGameInputProcessor__uget_abRunnable((this)), 1)
-                    IF (jexc <> 0) THEN
-                        EXIT DO
-                    END IF
-                    jdis = jm_processThread_1__hO(ThreadObjectUtil__s_getInstance_0, MapSelectionGameInputProcessor__uget_abRunnable((this)))
-                    IF (jexc <> 0) THEN
-                        EXIT DO
-                    END IF
-                END IF
+            l_key = GameKeyEventUtil__s_getKey_1__hO((l_anyType))
+            IF (jexc <> 0) THEN
                 EXIT DO
-            ELSE
-                jdis = jm_fire_0(LockedFeatureNotificationUtil__s_getInstance_0)
+            END IF
+            IF ((((l_key = Canvas__sget_LEFT) _ORELSE (l_key = Canvas__sget_RIGHT)) _ORELSE (l_key = Canvas__sget_UP)) _ORELSE (l_key = Canvas__sget_DOWN)) THEN
+                IF (jm_isTimeTNT_0(MapSelectionGameInputProcessor__uget_inputTimeHelper((this))) <> 0) THEN
+                    jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_processInputKey_1__hI(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable((this))), (l_key))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    EXIT DO
+                END IF
+            ELSEIF (l_key = Canvas__sget_KEY_NUM0) THEN
+                l_selectedIndex = jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable((this))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                IF ((l_selectedIndex < MapSelectionGameInputProcessor__uget_lockedIndex((this))) _ORELSE (jnot(jm_isLocked_0(LockedUtil__s_getInstance_0)) <> 0)) THEN
+                    IF (jnot(jm_isRunning_0(MapSelectionGameInputProcessor__uget_abRunnable((this)))) <> 0) THEN
+                        jdis = jm_setRunning_1__hZ(MapSelectionGameInputProcessor__uget_abRunnable((this)), 1)
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        jdis = jm_processThread_1__hO(ThreadObjectUtil__s_getInstance_0, MapSelectionGameInputProcessor__uget_abRunnable((this)))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                    END IF
+                    EXIT DO
+                ELSE
+                    jdis = jm_fire_0(LockedFeatureNotificationUtil__s_getInstance_0)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
             END IF
-        END IF
-        jdis = jm_clear_0((l_list))
+            jdis = jm_clear_0((l_list))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            MapSelectionGameInputProcessor__m_onInput_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MapSelectionGameInputProcessor__m_onInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
     MapSelectionGameInputProcessor__m_onInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -185,18 +186,18 @@ FUNCTION MapSelectionGameInputProcessor__m_initInputProcessors_0&& (this AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MapSelectionGameInputProcessor__m_getName_0&& (this AS _INTEGER64)
-    MapSelectionGameInputProcessor__m_getName_0 = jm_toString_0((this))
-    EXIT FUNCTION
+        MapSelectionGameInputProcessor__m_getName_0 = jm_toString_0((this))
+        EXIT FUNCTION
     MapSelectionGameInputProcessor__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MapSelectionGameInputProcessor__m_getPlayerGameInput_0&& (this AS _INTEGER64)
-    MapSelectionGameInputProcessor__m_getPlayerGameInput_0 = MapSelectionGameInputProcessor__uget_playerGameInput((this))
-    EXIT FUNCTION
+        MapSelectionGameInputProcessor__m_getPlayerGameInput_0 = MapSelectionGameInputProcessor__uget_playerGameInput((this))
+        EXIT FUNCTION
     MapSelectionGameInputProcessor__m_getPlayerGameInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass MapSelectionRunnable extends Processor
+' jclass MapSelectionRunnable extends ABRunnable
 ' jfield MapSelectionRunnable jouter inputProcessor
 ' jouter MapSelectionRunnable MapSelectionGameInputProcessor
 DIM SHARED MapSelectionRunnable__sinit AS _INTEGER64
@@ -206,7 +207,7 @@ FUNCTION MapSelectionRunnable__clinit&&
         EXIT FUNCTION
     END IF
     MapSelectionRunnable__sinit = 1
-    jdis = Processor__clinit
+    jdis = ABRunnable__clinit
     MapSelectionRunnable__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -214,101 +215,102 @@ FUNCTION MapSelectionRunnable__initFields&& (this AS _INTEGER64)
     MapSelectionRunnable__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MapSelectionGameInputProcessor__init_1&& (this AS _INTEGER64, p_inputProcessor AS _INTEGER64)
+FUNCTION MapSelectionRunnable__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_inputProcessor AS _INTEGER64)
     DIM l_inputProcessor AS _INTEGER64
+    jdis = MapSelectionRunnable__uset_jouter((this), (p_jouter))
     l_inputProcessor = p_inputProcessor
-    jdis = Processor__init_0((this))
+    jdis = ABRunnable__init_0((this))
     IF (jexc <> 0) THEN
-        MapSelectionGameInputProcessor__init_1 = 0
+        MapSelectionRunnable__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = MapSelectionGameInputProcessor__initFields((this))
-    jdis = MapSelectionGameInputProcessor__uset_inputProcessor((this), (l_inputProcessor))
-    MapSelectionGameInputProcessor__init_1 = 0
+    jdis = MapSelectionRunnable__initFields((this))
+            jdis = MapSelectionRunnable__uset_inputProcessor((this), (l_inputProcessor))
+    MapSelectionRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MapSelectionGameInputProcessor__new_1&& (p_inputProcessor AS _INTEGER64)
+FUNCTION MapSelectionRunnable__new_2&& (p_jouter AS _INTEGER64, p_inputProcessor AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = MapSelectionGameInputProcessor__clinit
-    this = jnew((jcid_MapSelectionGameInputProcessor), (jsize_MapSelectionGameInputProcessor))
-    jdis = MapSelectionGameInputProcessor__init_1((this), (p_inputProcessor))
+    jdis = MapSelectionRunnable__clinit
+    this = jnew((jcid_MapSelectionRunnable), (jsize_MapSelectionRunnable))
+    jdis = MapSelectionRunnable__init_2((this), (p_jouter), (p_inputProcessor))
     IF (jexc <> 0) THEN
-        MapSelectionGameInputProcessor__new_1 = 0
+        MapSelectionRunnable__new_2 = 0
         EXIT FUNCTION
     END IF
-    MapSelectionGameInputProcessor__new_1 = this
+    MapSelectionRunnable__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION MapSelectionGameInputProcessor__m_run_0&& (this AS _INTEGER64)
+FUNCTION MapSelectionRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_track AS _INTEGER64
     DIM l_wave AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        jdis = jm_setRunning_1__hZ((this), 1)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_track = ji((jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(jgetf_preGameSelectorPaintable(MapSelectionGameInputProcessor__uget_inputProcessor((this))))) + 1))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_wave = jm_getFirstWaveWithTrack_1__hI(jgetf_raceTrackGeographicMapInterfaceFactoryInterface(MapSelectionGameInputProcessor__uget_inputProcessor((this))), (l_track))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setCurrentLevel_1__hI(jm_getGameInfo_0(jm_getLayerManager_0(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor((this))))), (l_wave))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_buildGameInit_1__hZ(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor((this))), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_removeListener_1__hU(GameKeyEventHandler__s_getInstance_0, jm_getPlayerGameInput_0(MapSelectionGameInputProcessor__uget_inputProcessor((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setRunning_1__hZ((this), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_setRunning_1__hZ((this), 0)
-        IF (jexc <> 0) THEN
-            MapSelectionGameInputProcessor__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-        l_logUtil = LogUtil__s_getInstance_0
-        IF (jexc <> 0) THEN
-            MapSelectionGameInputProcessor__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            MapSelectionGameInputProcessor__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            MapSelectionGameInputProcessor__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MapSelectionGameInputProcessor__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    MapSelectionGameInputProcessor__m_run_0 = 0
+            DO
+                jdis = jm_setRunning_1__hZ((this), 1)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_1__hU(SecondaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_track = ji((jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(jgetf_preGameSelectorPaintable(MapSelectionRunnable__uget_inputProcessor((this))))) + 1))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_wave = jm_getFirstWaveWithTrack_1__hI(jgetf_raceTrackGeographicMapInterfaceFactoryInterface(MapSelectionRunnable__uget_inputProcessor((this))), (l_track))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setCurrentLevel_1__hI(jm_getGameInfo_0(jm_getLayerManager_0(jgetf_gameCanvas(MapSelectionRunnable__uget_inputProcessor((this))))), (l_wave))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_buildGameInit_1__hZ(jgetf_gameCanvas(MapSelectionRunnable__uget_inputProcessor((this))), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_removeListener_1__hU(GameKeyEventHandler__s_getInstance_0, jm_getPlayerGameInput_0(MapSelectionRunnable__uget_inputProcessor((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setRunning_1__hZ((this), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                l_e = jexc
+                jexc = 0
+                jdis = jm_setRunning_1__hZ((this), 0)
+                IF (jexc <> 0) THEN
+                    MapSelectionRunnable__m_run_0 = 0
+                    EXIT FUNCTION
+                END IF
+                l_logUtil = LogUtil__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    MapSelectionRunnable__m_run_0 = 0
+                    EXIT FUNCTION
+                END IF
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    MapSelectionRunnable__m_run_0 = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    MapSelectionRunnable__m_run_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            IF (jexc <> 0) THEN
+                MapSelectionRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+    MapSelectionRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
 

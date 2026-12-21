@@ -83,68 +83,68 @@ FUNCTION TransformHttpRequestDocument__init_2&& (this AS _INTEGER64, p_pageConte
         EXIT FUNCTION
     END IF
     jdis = TransformHttpRequestDocument__initFields((this))
-    DO
-        l_contentType = jm_get_1__hO(AcceptableResponseGenerator__s_getInstance_0, jm_getRequest_0((l_pageContext)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = TransformHttpRequestDocument__uset_document((this), DomDocumentHelper__s_create_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_contentTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), (l_contentType))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_languageTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_language((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_localTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_local((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = TransformHttpRequestDocument__uset_baseNode((this), (l_localTypeNode))
-        jdis = jm_appendChild_1__hO((l_languageTypeNode), (l_localTypeNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendChild_1__hO((l_contentTypeNode), (l_languageTypeNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendChild_1__hO(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hOOS(TransformHttpRequestDocument__uget_logUtil((this)), jm_log_0((this)), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))))
+        DO
+            l_contentType = jm_get_1__hO(AcceptableResponseGenerator__s_getInstance_0, jm_getRequest_0((l_pageContext)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(TransformHttpRequestDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformHttpRequestDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))), (l_e))
+            jdis = TransformHttpRequestDocument__uset_document((this), DomDocumentHelper__s_create_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_contentTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), (l_contentType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_languageTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_language((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_localTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_local((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = TransformHttpRequestDocument__uset_baseNode((this), (l_localTypeNode))
+            jdis = jm_appendChild_1__hO((l_languageTypeNode), (l_localTypeNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hO((l_contentTypeNode), (l_languageTypeNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hO(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hOOS(TransformHttpRequestDocument__uget_logUtil((this)), jm_log_0((this)), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(TransformHttpRequestDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformHttpRequestDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformHttpRequestDocument__init_2 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 TransformHttpRequestDocument__init_2 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             TransformHttpRequestDocument__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TransformHttpRequestDocument__init_2 = 0
-        EXIT FUNCTION
-    END IF
     TransformHttpRequestDocument__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -174,62 +174,62 @@ FUNCTION TransformHttpRequestDocument__init_1&& (this AS _INTEGER64, p_searchReq
         EXIT FUNCTION
     END IF
     jdis = TransformHttpRequestDocument__initFields((this))
-    DO
-        l_contentType = jm_getContentType_0((l_searchRequest))
-        IF (jexc <> 0) THEN
+        DO
+            l_contentType = jm_getContentType_0((l_searchRequest))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = TransformHttpRequestDocument__uset_document((this), DomDocumentHelper__s_create_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_contentTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), (l_contentType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_languageTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_language((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_localTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_local((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = TransformHttpRequestDocument__uset_baseNode((this), (l_localTypeNode))
+            jdis = jm_appendChild_1__hO((l_languageTypeNode), (l_localTypeNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hO((l_contentTypeNode), (l_languageTypeNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hO(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
-        END IF
-        jdis = TransformHttpRequestDocument__uset_document((this), DomDocumentHelper__s_create_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_contentTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), (l_contentType))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_languageTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_language((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_localTypeNode = jm_createElement_1__hS(TransformHttpRequestDocument__uget_document((this)), TransformHttpRequestDocument__uget_local((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = TransformHttpRequestDocument__uset_baseNode((this), (l_localTypeNode))
-        jdis = jm_appendChild_1__hO((l_languageTypeNode), (l_localTypeNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendChild_1__hO((l_contentTypeNode), (l_languageTypeNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendChild_1__hO(TransformHttpRequestDocument__uget_document((this)), (l_contentTypeNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(TransformHttpRequestDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformHttpRequestDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(TransformHttpRequestDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformHttpRequestDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformHttpRequestDocument__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformHttpRequestDocument__init_1 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 TransformHttpRequestDocument__init_1 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             TransformHttpRequestDocument__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TransformHttpRequestDocument__init_1 = 0
-        EXIT FUNCTION
-    END IF
     TransformHttpRequestDocument__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -246,54 +246,54 @@ FUNCTION TransformHttpRequestDocument__new_1&& (p_searchRequest AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformHttpRequestDocument__m_getBaseNode_0&& (this AS _INTEGER64)
-    TransformHttpRequestDocument__m_getBaseNode_0 = TransformHttpRequestDocument__uget_baseNode((this))
-    EXIT FUNCTION
+        TransformHttpRequestDocument__m_getBaseNode_0 = TransformHttpRequestDocument__uget_baseNode((this))
+        EXIT FUNCTION
     TransformHttpRequestDocument__m_getBaseNode_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformHttpRequestDocument__m_getDoc_0&& (this AS _INTEGER64)
-    TransformHttpRequestDocument__m_getDoc_0 = TransformHttpRequestDocument__uget_document((this))
-    EXIT FUNCTION
+        TransformHttpRequestDocument__m_getDoc_0 = TransformHttpRequestDocument__uget_document((this))
+        EXIT FUNCTION
     TransformHttpRequestDocument__m_getDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformHttpRequestDocument__m_log_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        TransformHttpRequestDocument__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (TransformHttpRequestDocument__uget_baseNode((this)) <> 0) THEN
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("BaseNode: "))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             TransformHttpRequestDocument__m_log_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_getNodeName_0(TransformHttpRequestDocument__uget_baseNode((this))))
+        IF (TransformHttpRequestDocument__uget_baseNode((this)) <> 0) THEN
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("BaseNode: "))
+            IF (jexc <> 0) THEN
+                TransformHttpRequestDocument__m_log_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hU((l_stringBuffer), jm_getNodeName_0(TransformHttpRequestDocument__uget_baseNode((this))))
+            IF (jexc <> 0) THEN
+                TransformHttpRequestDocument__m_log_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Log-Error: BaseNode is Null"))
+            IF (jexc <> 0) THEN
+                TransformHttpRequestDocument__m_log_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Document: "))
         IF (jexc <> 0) THEN
             TransformHttpRequestDocument__m_log_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Log-Error: BaseNode is Null"))
+        jdis = jm_append_1__hS((l_stringBuffer), XmlDocumentHelper__s_toString_1__hO(TransformHttpRequestDocument__uget_document((this))))
         IF (jexc <> 0) THEN
             TransformHttpRequestDocument__m_log_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Document: "))
-    IF (jexc <> 0) THEN
-        TransformHttpRequestDocument__m_log_0 = 0
+        TransformHttpRequestDocument__m_log_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), XmlDocumentHelper__s_toString_1__hO(TransformHttpRequestDocument__uget_document((this))))
-    IF (jexc <> 0) THEN
-        TransformHttpRequestDocument__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    TransformHttpRequestDocument__m_log_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     TransformHttpRequestDocument__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION

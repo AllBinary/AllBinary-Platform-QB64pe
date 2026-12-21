@@ -52,8 +52,8 @@ FUNCTION DesktopGameInputMapping__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DesktopGameInputMapping__m_getDefault_0&& (this AS _INTEGER64)
-    DesktopGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(DesktopDefaultGameInputMapping__new_0)
-    EXIT FUNCTION
+        DesktopGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(DesktopDefaultGameInputMapping__new_0)
+        EXIT FUNCTION
     DesktopGameInputMapping__m_getDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION

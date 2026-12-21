@@ -135,23 +135,23 @@ FUNCTION DocumentToNode__s_convertDocumentToNodeString_1__pS&& (p_documentString
     DIM l_replaceXmlRoot AS _INTEGER64
     jdis = DocumentToNode__clinit
     l_documentString = p_documentString
-    l_documentString = DocumentToNode__s_remove_3__hSSS((l_documentString), DocumentToNode__sget_XMLJSPROOTSTART, DocumentToNode__sget_XMLEND)
-    IF (jexc <> 0) THEN
-        DocumentToNode__s_convertDocumentToNodeString_1__pS = 0
+        l_documentString = DocumentToNode__s_remove_3__hSSS((l_documentString), DocumentToNode__sget_XMLJSPROOTSTART, DocumentToNode__sget_XMLEND)
+        IF (jexc <> 0) THEN
+            DocumentToNode__s_convertDocumentToNodeString_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_documentString = DocumentToNode__s_remove_3__hSSS((l_documentString), DocumentToNode__sget_XMLJSPROOTENDSTART, DocumentToNode__sget_XMLEND)
+        IF (jexc <> 0) THEN
+            DocumentToNode__s_convertDocumentToNodeString_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_replaceXmlRoot = Replace__new_2(DocumentToNode__uget_XMLROOT(0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            DocumentToNode__s_convertDocumentToNodeString_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        DocumentToNode__s_convertDocumentToNodeString_1__pS = jm_all_1__hS((l_replaceXmlRoot), (l_documentString))
         EXIT FUNCTION
-    END IF
-    l_documentString = DocumentToNode__s_remove_3__hSSS((l_documentString), DocumentToNode__sget_XMLJSPROOTENDSTART, DocumentToNode__sget_XMLEND)
-    IF (jexc <> 0) THEN
-        DocumentToNode__s_convertDocumentToNodeString_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_replaceXmlRoot = Replace__new_2(DocumentToNode__uget_XMLROOT(0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        DocumentToNode__s_convertDocumentToNodeString_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    DocumentToNode__s_convertDocumentToNodeString_1__pS = jm_all_1__hS((l_replaceXmlRoot), (l_documentString))
-    EXIT FUNCTION
     DocumentToNode__s_convertDocumentToNodeString_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -159,8 +159,8 @@ FUNCTION DocumentToNode__s_removeXmlDefinitionFromDocumentString_1__pS&& (p_docu
     DIM l_documentString AS _INTEGER64
     jdis = DocumentToNode__clinit
     l_documentString = p_documentString
-    DocumentToNode__s_removeXmlDefinitionFromDocumentString_1__pS = DocumentToNode__s_remove_3__hSSS((l_documentString), DocumentToNode__uget_XMLROOTSTART(0), DocumentToNode__uget_XMLROOTEND(0))
-    EXIT FUNCTION
+        DocumentToNode__s_removeXmlDefinitionFromDocumentString_1__pS = DocumentToNode__s_remove_3__hSSS((l_documentString), DocumentToNode__uget_XMLROOTSTART(0), DocumentToNode__uget_XMLROOTEND(0))
+        EXIT FUNCTION
     DocumentToNode__s_removeXmlDefinitionFromDocumentString_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -176,33 +176,33 @@ FUNCTION DocumentToNode__s_remove_3__pSSS&& (p_documentString AS _INTEGER64, p_s
     l_documentString = p_documentString
     l_start = p_start
     l_end = p_end
-    l_startIndex = 0
-    DO WHILE ((jasg(l_startIndex, jm_indexOf_1__hS((l_documentString), (l_start)))) <> ((-1)))
-        IF (l_startIndex >= 0) THEN
-            l_endIndex = jm_indexOf_2__hSI((l_documentString), (l_end), (l_startIndex))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (l_endIndex >= 0) THEN
-                l_startString = jm_substring_2__hII((l_documentString), 0, (l_startIndex))
+        l_startIndex = 0
+        DO WHILE ((jasg(l_startIndex, jm_indexOf_1__hS((l_documentString), (l_start)))) <> (-1))
+            IF (l_startIndex >= 0) THEN
+                l_endIndex = jm_indexOf_2__hSI((l_documentString), (l_end), (l_startIndex))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_resultString = jm_substring_1__hI((l_documentString), ji((l_endIndex + 1)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
+                IF (l_endIndex >= 0) THEN
+                    l_startString = jm_substring_2__hII((l_documentString), 0, (l_startIndex))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_resultString = jm_substring_1__hI((l_documentString), ji((l_endIndex + 1)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    DocumentToNode__s_remove_3__pSSS = jr_concat((l_startString), (l_resultString))
+                    EXIT FUNCTION
                 END IF
-                DocumentToNode__s_remove_3__pSSS = jr_concat((l_startString), (l_resultString))
-                EXIT FUNCTION
             END IF
+        LOOP
+        IF (jexc <> 0) THEN
+            DocumentToNode__s_remove_3__pSSS = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DocumentToNode__s_remove_3__pSSS = 0
+        DocumentToNode__s_remove_3__pSSS = l_documentString
         EXIT FUNCTION
-    END IF
-    DocumentToNode__s_remove_3__pSSS = l_documentString
-    EXIT FUNCTION
     DocumentToNode__s_remove_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION

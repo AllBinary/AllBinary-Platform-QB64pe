@@ -65,29 +65,29 @@ FUNCTION PickedUpLayerInterfaceFactoryBase__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickedUpLayerInterfaceFactoryBase__m_getIconLayer_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PickedUpLayerInterfaceFactoryBase__m_getIconLayer_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PickedUpLayerInterfaceFactoryBase__m_getIconLayer_0 = 0
+            EXIT FUNCTION
+        END IF
     PickedUpLayerInterfaceFactoryBase__m_getIconLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickedUpLayerInterfaceFactoryBase__m_getAnimationInterface_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PickedUpLayerInterfaceFactoryBase__m_getAnimationInterface_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PickedUpLayerInterfaceFactoryBase__m_getAnimationInterface_0 = 0
+            EXIT FUNCTION
+        END IF
     PickedUpLayerInterfaceFactoryBase__m_getAnimationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickedUpLayerInterfaceFactoryBase__m_getPickedUpLayerType_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PickedUpLayerInterfaceFactoryBase__m_getPickedUpLayerType_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PickedUpLayerInterfaceFactoryBase__m_getPickedUpLayerType_0 = 0
+            EXIT FUNCTION
+        END IF
     PickedUpLayerInterfaceFactoryBase__m_getPickedUpLayerType_0 = 0
     EXIT FUNCTION
 END FUNCTION

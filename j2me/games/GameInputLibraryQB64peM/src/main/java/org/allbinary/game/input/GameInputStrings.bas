@@ -147,8 +147,8 @@ FUNCTION GameInputStrings__new_0&&
 END FUNCTION
 FUNCTION GameInputStrings__s_getInstance_0&&
     jdis = GameInputStrings__clinit
-    GameInputStrings__s_getInstance_0 = GameInputStrings__sget_instance
-    EXIT FUNCTION
+        GameInputStrings__s_getInstance_0 = GameInputStrings__sget_instance
+        EXIT FUNCTION
     GameInputStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -37,7 +37,7 @@ FUNCTION WindowsOS__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = WindowsOS__initFields((this))
-    jdis = WindowsOS__uset_scalable((this), 1)
+        jdis = WindowsOS__uset_scalable((this), 1)
     WindowsOS__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -54,8 +54,8 @@ FUNCTION WindowsOS__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WindowsOS__m_isAutoHide_0&& (this AS _INTEGER64)
-    WindowsOS__m_isAutoHide_0 = 1
-    EXIT FUNCTION
+        WindowsOS__m_isAutoHide_0 = 1
+        EXIT FUNCTION
     WindowsOS__m_isAutoHide_0 = 0
     EXIT FUNCTION
 END FUNCTION

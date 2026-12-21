@@ -45,8 +45,8 @@ FUNCTION TimeStampUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TimeStampUtil__s_getInstance_0&&
     jdis = TimeStampUtil__clinit
-    TimeStampUtil__s_getInstance_0 = TimeStampUtil__sget_instance
-    EXIT FUNCTION
+        TimeStampUtil__s_getInstance_0 = TimeStampUtil__sget_instance
+        EXIT FUNCTION
     TimeStampUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,18 +75,18 @@ END FUNCTION
 FUNCTION TimeStampUtil__m_getAsString_0&& (this AS _INTEGER64)
     DIM l_calendar AS _INTEGER64
     DIM l_date AS _INTEGER64
-    l_calendar = Calendar__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TimeStampUtil__m_getAsString_0 = 0
+        l_calendar = Calendar__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TimeStampUtil__m_getAsString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_date = jm_getTime_0((l_calendar))
+        IF (jexc <> 0) THEN
+            TimeStampUtil__m_getAsString_0 = 0
+            EXIT FUNCTION
+        END IF
+        TimeStampUtil__m_getAsString_0 = jm_toString_0((l_date))
         EXIT FUNCTION
-    END IF
-    l_date = jm_getTime_0((l_calendar))
-    IF (jexc <> 0) THEN
-        TimeStampUtil__m_getAsString_0 = 0
-        EXIT FUNCTION
-    END IF
-    TimeStampUtil__m_getAsString_0 = jm_toString_0((l_date))
-    EXIT FUNCTION
     TimeStampUtil__m_getAsString_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION StoreFrontInventoryStatisticsView__init_1&& (this AS _INTEGER64, p_stor
         EXIT FUNCTION
     END IF
     jdis = StoreFrontInventoryStatisticsView__initFields((this))
-    jdis = StoreFrontInventoryStatisticsView__uset_storeFrontInventoryStatisticsInterface((this), (l_storeFrontInventoryStatisticsInterface))
+        jdis = StoreFrontInventoryStatisticsView__uset_storeFrontInventoryStatisticsInterface((this), (l_storeFrontInventoryStatisticsInterface))
     StoreFrontInventoryStatisticsView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,18 +61,18 @@ FUNCTION StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO&& (this AS _INTEGE
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_hashMap = jm_toHashMap_0(StoreFrontInventoryStatisticsView__uget_storeFrontInventoryStatisticsInterface((this)))
-    IF (jexc <> 0) THEN
-        StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
+        l_hashMap = jm_toHashMap_0(StoreFrontInventoryStatisticsView__uget_storeFrontInventoryStatisticsInterface((this)))
+        IF (jexc <> 0) THEN
+            StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontInventoryStatisticsData__s_getInstance_0), (l_hashMap))
+        IF (jexc <> 0) THEN
+            StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontInventoryStatisticsData__s_getInstance_0), (l_hashMap))
-    IF (jexc <> 0) THEN
-        StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

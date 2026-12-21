@@ -41,12 +41,12 @@ FUNCTION PopupCommandFormInputProcessor__init_5&& (this AS _INTEGER64, p_gameKey
     l_gameCanvas = p_gameCanvas
     l_form = p_form
     l_popupMenuInputProcessor = p_popupMenuInputProcessor
-    jdis = CommandFormInputProcessor__init_4((this), (l_gameKeyEventList), (l_playerInputId), (l_gameCanvas), (l_form))
-    IF (jexc <> 0) THEN
-        PopupCommandFormInputProcessor__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PopupCommandFormInputProcessor__initFields((this))
+        jdis = CommandFormInputProcessor__init_4((this), (l_gameKeyEventList), (l_playerInputId), (l_gameCanvas), (l_form))
+        IF (jexc <> 0) THEN
+            PopupCommandFormInputProcessor__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PopupCommandFormInputProcessor__initFields((this))
     PopupCommandFormInputProcessor__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,19 +65,19 @@ END FUNCTION
 FUNCTION PopupCommandFormInputProcessor__m_processInput_1__pI&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    PopupCommandFormInputProcessor__m_processInput_1__pI = CommandFormInputProcessor__m_processInput_1__hI((this), (l_key))
-    EXIT FUNCTION
+        PopupCommandFormInputProcessor__m_processInput_1__pI = CommandFormInputProcessor__m_processInput_1__hI((this), (l_key))
+        EXIT FUNCTION
     PopupCommandFormInputProcessor__m_processInput_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PopupCommandFormInputProcessor__m_processMotionInput_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-    jdis = CommandFormInputProcessor__m_processMotionInput_1__hO((this), (l_motionGestureEvent))
-    IF (jexc <> 0) THEN
-        PopupCommandFormInputProcessor__m_processMotionInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CommandFormInputProcessor__m_processMotionInput_1__hO((this), (l_motionGestureEvent))
+        IF (jexc <> 0) THEN
+            PopupCommandFormInputProcessor__m_processMotionInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PopupCommandFormInputProcessor__m_processMotionInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

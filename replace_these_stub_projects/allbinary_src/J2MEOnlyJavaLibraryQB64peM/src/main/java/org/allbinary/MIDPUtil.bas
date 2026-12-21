@@ -66,8 +66,8 @@ FUNCTION MIDPUtil__new_0&&
 END FUNCTION
 FUNCTION MIDPUtil__s_getInstance_0&&
     jdis = MIDPUtil__clinit
-    MIDPUtil__s_getInstance_0 = MIDPUtil__sget_instance
-    EXIT FUNCTION
+        MIDPUtil__s_getInstance_0 = MIDPUtil__sget_instance
+        EXIT FUNCTION
     MIDPUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,8 +76,8 @@ FUNCTION MIDPUtil__m_createImageWH_2__pII&& (this AS _INTEGER64, p_width AS _INT
     DIM l_height AS _INTEGER64
     l_width = p_width
     l_height = p_height
-    MIDPUtil__m_createImageWH_2__pII = Image__s_createImageWH_2((l_width), (l_height))
-    EXIT FUNCTION
+        MIDPUtil__m_createImageWH_2__pII = Image__s_createImageWH_2((l_width), (l_height))
+        EXIT FUNCTION
     MIDPUtil__m_createImageWH_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,16 +88,16 @@ FUNCTION MIDPUtil__m_createImageFromByteArray_3__pAII&& (this AS _INTEGER64, p_i
     l_imageData = p_imageData
     l_imageOffset = p_imageOffset
     l_imageLength = p_imageLength
-    MIDPUtil__m_createImageFromByteArray_3__pAII = Image__s_createImageFromByteArray_3((l_imageData), (l_imageOffset), (l_imageLength))
-    EXIT FUNCTION
+        MIDPUtil__m_createImageFromByteArray_3__pAII = Image__s_createImageFromByteArray_3((l_imageData), (l_imageOffset), (l_imageLength))
+        EXIT FUNCTION
     MIDPUtil__m_createImageFromByteArray_3__pAII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MIDPUtil__m_createImageFromInputStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
-    MIDPUtil__m_createImageFromInputStream_1__pO = Image__s_createImageFromInputStream_1((l_inputStream))
-    EXIT FUNCTION
+        MIDPUtil__m_createImageFromInputStream_1__pO = Image__s_createImageFromInputStream_1((l_inputStream))
+        EXIT FUNCTION
     MIDPUtil__m_createImageFromInputStream_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,8 +106,8 @@ FUNCTION MIDPUtil__m_createPlayerFromInputStream_2__pOS&& (this AS _INTEGER64, p
     DIM l_type AS _INTEGER64
     l_inputStream = p_inputStream
     l_type = p_type
-    MIDPUtil__m_createPlayerFromInputStream_2__pOS = Manager__s_createPlayerFromInputStream_2((l_inputStream), (l_type))
-    EXIT FUNCTION
+        MIDPUtil__m_createPlayerFromInputStream_2__pOS = Manager__s_createPlayerFromInputStream_2((l_inputStream), (l_type))
+        EXIT FUNCTION
     MIDPUtil__m_createPlayerFromInputStream_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -116,8 +116,8 @@ FUNCTION MIDPUtil__m_appendItem_2__pOO&& (this AS _INTEGER64, p_form AS _INTEGER
     DIM l_item AS _INTEGER64
     l_form = p_form
     l_item = p_item
-    MIDPUtil__m_appendItem_2__pOO = jm_appendItem_1((l_form), (l_item))
-    EXIT FUNCTION
+        MIDPUtil__m_appendItem_2__pOO = jm_appendItem_1((l_form), (l_item))
+        EXIT FUNCTION
     MIDPUtil__m_appendItem_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

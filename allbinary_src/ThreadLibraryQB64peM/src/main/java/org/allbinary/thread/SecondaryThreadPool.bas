@@ -45,8 +45,8 @@ FUNCTION SecondaryThreadPool__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SecondaryThreadPool__s_getInstance_0&&
     jdis = SecondaryThreadPool__clinit
-    SecondaryThreadPool__s_getInstance_0 = SecondaryThreadPool__sget_instance
-    EXIT FUNCTION
+        SecondaryThreadPool__s_getInstance_0 = SecondaryThreadPool__sget_instance
+        EXIT FUNCTION
     SecondaryThreadPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,12 +57,12 @@ FUNCTION SecondaryThreadPool__init_3&& (this AS _INTEGER64, p_poolName AS _INTEG
     l_poolName = p_poolName
     l_numThreads = p_numThreads
     l_priority = p_priority
-    jdis = ThreadPool__init_3((this), (l_poolName), (l_numThreads), (l_priority))
-    IF (jexc <> 0) THEN
-        SecondaryThreadPool__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SecondaryThreadPool__initFields((this))
+        jdis = ThreadPool__init_3((this), (l_poolName), (l_numThreads), (l_priority))
+        IF (jexc <> 0) THEN
+            SecondaryThreadPool__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SecondaryThreadPool__initFields((this))
     SecondaryThreadPool__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,38 +81,38 @@ END FUNCTION
 FUNCTION SecondaryThreadPool__m_runTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    jdis = jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0, jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task))), System__s_currentTimeMillis_0)), (this), jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings((this))))
-    IF (jexc <> 0) THEN
-        SecondaryThreadPool__m_runTask_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
-    IF (jexc <> 0) THEN
-        SecondaryThreadPool__m_runTask_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0, jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task))), System__s_currentTimeMillis_0)), (this), jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings((this))))
+        IF (jexc <> 0) THEN
+            SecondaryThreadPool__m_runTask_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
+        IF (jexc <> 0) THEN
+            SecondaryThreadPool__m_runTask_1__pO = 0
+            EXIT FUNCTION
+        END IF
     SecondaryThreadPool__m_runTask_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SecondaryThreadPool__m_startTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    jdis = jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task))), System__s_currentTimeMillis_0)), (this), jgetf_RUN(SecondaryThreadPool__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        SecondaryThreadPool__m_startTask_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task))), System__s_currentTimeMillis_0)), (this), jgetf_RUN(SecondaryThreadPool__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            SecondaryThreadPool__m_startTask_1__pO = 0
+            EXIT FUNCTION
+        END IF
     SecondaryThreadPool__m_startTask_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SecondaryThreadPool__m_completedTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    jdis = jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task))), System__s_currentTimeMillis_0)), (this), jgetf_RUN(SecondaryThreadPool__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        SecondaryThreadPool__m_completedTask_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(SecondaryThreadPool__uget_logUtil((this)), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task))), System__s_currentTimeMillis_0)), (this), jgetf_RUN(SecondaryThreadPool__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            SecondaryThreadPool__m_completedTask_1__pO = 0
+            EXIT FUNCTION
+        END IF
     SecondaryThreadPool__m_completedTask_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

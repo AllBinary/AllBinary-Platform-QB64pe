@@ -57,38 +57,38 @@ FUNCTION OrderHistoryEntityFactory__s_getInstance_0&&
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     jdis = OrderHistoryEntityFactory__clinit
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        OrderHistoryEntityFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        OrderHistoryEntityFactory__s_getInstance_0 = OrderHistoryEntity__new_0
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             OrderHistoryEntityFactory__s_getInstance_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("OrderHistoryEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        DO
+            OrderHistoryEntityFactory__s_getInstance_0 = OrderHistoryEntity__new_0
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 OrderHistoryEntityFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("OrderHistoryEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderHistoryEntityFactory__s_getInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            OrderHistoryEntityFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        OrderHistoryEntityFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderHistoryEntityFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderHistoryEntityFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryEntityFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

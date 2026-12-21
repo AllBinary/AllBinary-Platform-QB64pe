@@ -66,8 +66,8 @@ FUNCTION TechEventHandler__new_0&&
 END FUNCTION
 FUNCTION TechEventHandler__s_getInstance_0&&
     jdis = TechEventHandler__clinit
-    TechEventHandler__s_getInstance_0 = TechEventHandler__sget_eventHandler
-    EXIT FUNCTION
+        TechEventHandler__s_getInstance_0 = TechEventHandler__sget_eventHandler
+        EXIT FUNCTION
     TechEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,12 +77,12 @@ FUNCTION TechEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObject
     DIM l_techEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_techEventListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onTechEvent_1__hO((l_techEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        TechEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_techEventListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onTechEvent_1__hO((l_techEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            TechEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     TechEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

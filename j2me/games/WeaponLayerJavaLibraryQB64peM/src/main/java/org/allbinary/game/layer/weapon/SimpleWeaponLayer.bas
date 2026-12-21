@@ -32,8 +32,8 @@ FUNCTION SimpleWeaponLayer__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SimpleWeaponLayer__s_createDestroyed_0&&
     jdis = SimpleWeaponLayer__clinit
-    SimpleWeaponLayer__s_createDestroyed_0 = jm_getInstanceAnimation_1__hU(jm_getProcedural_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_THIRD_EXPLOSION_RESOURCE(ExplosionResources__s_getInstance_0)), jm_getInstance_1__hI(NullIndexedAnimationFactory__s_getFactoryInstance_0, 0))
-    EXIT FUNCTION
+        SimpleWeaponLayer__s_createDestroyed_0 = jm_getInstanceAnimation_1__hU(jm_getProcedural_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_THIRD_EXPLOSION_RESOURCE(ExplosionResources__s_getInstance_0)), jm_getInstance_1__hI(NullIndexedAnimationFactory__s_getFactoryInstance_0, 0))
+        EXIT FUNCTION
     SimpleWeaponLayer__s_createDestroyed_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -54,17 +54,17 @@ FUNCTION SimpleWeaponLayer__init_8&& (this AS _INTEGER64, p_name AS _INTEGER64, 
     l_destroyedAnimationInterface = p_destroyedAnimationInterface
     l_rectangle = p_rectangle
     l_viewPosition = p_viewPosition
-    jdis = WeaponLayer__init_8((this), (l_name), (l_remoteInfo), (l_multiPlayerType), (l_movement), (l_animationInterface), (l_destroyedAnimationInterface), (l_rectangle), (l_viewPosition))
-    IF (jexc <> 0) THEN
-        SimpleWeaponLayer__init_8 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SimpleWeaponLayer__initFields((this))
-    jdis = jm_setCollidableInferface_1__hO((this), CollidableWeaponBehavior__new_1(1))
-    IF (jexc <> 0) THEN
-        SimpleWeaponLayer__init_8 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = WeaponLayer__init_8((this), (l_name), (l_remoteInfo), (l_multiPlayerType), (l_movement), (l_animationInterface), (l_destroyedAnimationInterface), (l_rectangle), (l_viewPosition))
+        IF (jexc <> 0) THEN
+            SimpleWeaponLayer__init_8 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SimpleWeaponLayer__initFields((this))
+        jdis = jm_setCollidableInferface_1__hO((this), CollidableWeaponBehavior__new_1(1))
+        IF (jexc <> 0) THEN
+            SimpleWeaponLayer__init_8 = 0
+            EXIT FUNCTION
+        END IF
     SimpleWeaponLayer__init_8 = 0
     EXIT FUNCTION
 END FUNCTION

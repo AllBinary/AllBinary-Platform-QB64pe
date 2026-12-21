@@ -71,20 +71,20 @@ FUNCTION NullGameCanvasRunnable__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getTitle_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_getTitle_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_getTitle_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_getTitle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_isInitialized_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_isInitialized_0 = 0
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_isInitialized_0 = 0
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_isInitialized_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_isPaused_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_isPaused_0 = 0
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_isPaused_0 = 0
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_isPaused_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,8 +97,8 @@ FUNCTION NullGameCanvasRunnable__m_pause_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_isHighScoreSubmitted_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_isHighScoreSubmitted_0 = 0
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_isHighScoreSubmitted_0 = 0
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_isHighScoreSubmitted_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -113,8 +113,8 @@ FUNCTION NullGameCanvasRunnable__m_processGameOver_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_isGameOver_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_isGameOver_0 = 0
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_isGameOver_0 = 0
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_isGameOver_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -125,14 +125,14 @@ FUNCTION NullGameCanvasRunnable__m_initCommands_1__pO&& (this AS _INTEGER64, p_c
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getCurrentStateHashtable_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_getCurrentStateHashtable_0 = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_getCurrentStateHashtable_0 = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_getCurrentStateHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getLoadStateHashtable_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_getLoadStateHashtable_0 = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_getLoadStateHashtable_0 = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_getLoadStateHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,8 +143,8 @@ FUNCTION NullGameCanvasRunnable__m_setLoadStateHashtable_1__pO&& (this AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getType_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_getType_0 = ((-1))
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_getType_0 = (-1)
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -155,8 +155,8 @@ FUNCTION NullGameCanvasRunnable__m_setGameState_1__pO&& (this AS _INTEGER64, p_g
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_getGameState_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_getGameState_0 = jgetf_NO_GAME_STATE(NullGameCanvasRunnable__uget_gameStateFactory((this)))
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_getGameState_0 = jgetf_NO_GAME_STATE(NullGameCanvasRunnable__uget_gameStateFactory((this)))
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_getGameState_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -179,8 +179,8 @@ FUNCTION NullGameCanvasRunnable__m_paintThreed_1__pO&& (this AS _INTEGER64, p_gr
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullGameCanvasRunnable__m_isRunning_0&& (this AS _INTEGER64)
-    NullGameCanvasRunnable__m_isRunning_0 = 0
-    EXIT FUNCTION
+        NullGameCanvasRunnable__m_isRunning_0 = 0
+        EXIT FUNCTION
     NullGameCanvasRunnable__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,16 +52,16 @@ FUNCTION GameInputMapping__init_2&& (this AS _INTEGER64, p_name AS _INTEGER64, p
         EXIT FUNCTION
     END IF
     jdis = GameInputMapping__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GameInputMapping__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hO((this), (l_gameKey))
-    IF (jexc <> 0) THEN
-        GameInputMapping__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GameInputMapping__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hO((this), (l_gameKey))
+        IF (jexc <> 0) THEN
+            GameInputMapping__init_2 = 0
+            EXIT FUNCTION
+        END IF
     GameInputMapping__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,26 +80,26 @@ END FUNCTION
 FUNCTION GameInputMapping__m_setGameKey_1__pO&& (this AS _INTEGER64, p_gameKey AS _INTEGER64)
     DIM l_gameKey AS _INTEGER64
     l_gameKey = p_gameKey
-    jdis = GameInputMapping__uset_gameKey((this), (l_gameKey))
+        jdis = GameInputMapping__uset_gameKey((this), (l_gameKey))
     GameInputMapping__m_setGameKey_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputMapping__m_getGameKey_0&& (this AS _INTEGER64)
-    GameInputMapping__m_getGameKey_0 = GameInputMapping__uget_gameKey((this))
-    EXIT FUNCTION
+        GameInputMapping__m_getGameKey_0 = GameInputMapping__uget_gameKey((this))
+        EXIT FUNCTION
     GameInputMapping__m_getGameKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputMapping__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = GameInputMapping__uset_name((this), (l_name))
+        jdis = GameInputMapping__uset_name((this), (l_name))
     GameInputMapping__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputMapping__m_getName_0&& (this AS _INTEGER64)
-    GameInputMapping__m_getName_0 = GameInputMapping__uget_name((this))
-    EXIT FUNCTION
+        GameInputMapping__m_getName_0 = GameInputMapping__uget_name((this))
+        EXIT FUNCTION
     GameInputMapping__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION ABHashtable__init_1&& (this AS _INTEGER64, p_initialCapacity AS _INTEGER64)
     DIM l_initialCapacity AS _INTEGER64
     l_initialCapacity = p_initialCapacity
-    jdis = Hashtable__init_1((this), (l_initialCapacity))
-    IF (jexc <> 0) THEN
-        ABHashtable__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ABHashtable__initFields((this))
+        jdis = Hashtable__init_1((this), (l_initialCapacity))
+        IF (jexc <> 0) THEN
+            ABHashtable__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ABHashtable__initFields((this))
     ABHashtable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,12 +55,12 @@ FUNCTION ABHashtable__new_1&& (p_initialCapacity AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABHashtable__init_0&& (this AS _INTEGER64)
-    jdis = Hashtable__init_0((this))
-    IF (jexc <> 0) THEN
-        ABHashtable__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ABHashtable__initFields((this))
+        jdis = Hashtable__init_0((this))
+        IF (jexc <> 0) THEN
+            ABHashtable__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ABHashtable__initFields((this))
     ABHashtable__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

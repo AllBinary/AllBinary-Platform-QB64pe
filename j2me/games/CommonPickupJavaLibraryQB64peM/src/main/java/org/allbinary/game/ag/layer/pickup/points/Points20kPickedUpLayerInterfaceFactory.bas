@@ -51,21 +51,21 @@ FUNCTION Points20kPickedUpLayerInterfaceFactory__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION Points20kPickedUpLayerInterfaceFactory__s_init_0&&
     jdis = Points20kPickedUpLayerInterfaceFactory__clinit
-    jdis = Points20kPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(Points20kPickedUpLayerInterfaceFactory__new_0)
-    IF (jexc <> 0) THEN
-        Points20kPickedUpLayerInterfaceFactory__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Points20kPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(Points20kPickedUpLayerInterfaceFactory__new_0)
+        IF (jexc <> 0) THEN
+            Points20kPickedUpLayerInterfaceFactory__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
     Points20kPickedUpLayerInterfaceFactory__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points20kPickedUpLayerInterfaceFactory__init_0&& (this AS _INTEGER64)
-    jdis = PickedUpLayerInterfaceFactory__init_3((this), jgetf_POINTS(PickedUpLayerTypeFactory__s_getInstance_0), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE_2(PointsResources__s_getInstance_0)), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE_2(PointsResources__s_getInstance_0)), 0))
-    IF (jexc <> 0) THEN
-        Points20kPickedUpLayerInterfaceFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Points20kPickedUpLayerInterfaceFactory__initFields((this))
+        jdis = PickedUpLayerInterfaceFactory__init_3((this), jgetf_POINTS(PickedUpLayerTypeFactory__s_getInstance_0), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE_2(PointsResources__s_getInstance_0)), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE_2(PointsResources__s_getInstance_0)), 0))
+        IF (jexc <> 0) THEN
+            Points20kPickedUpLayerInterfaceFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Points20kPickedUpLayerInterfaceFactory__initFields((this))
     Points20kPickedUpLayerInterfaceFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,26 +82,26 @@ FUNCTION Points20kPickedUpLayerInterfaceFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points20kPickedUpLayerInterfaceFactory__m_getTotal_0&& (this AS _INTEGER64)
-    Points20kPickedUpLayerInterfaceFactory__m_getTotal_0 = 1
-    EXIT FUNCTION
+        Points20kPickedUpLayerInterfaceFactory__m_getTotal_0 = 1
+        EXIT FUNCTION
     Points20kPickedUpLayerInterfaceFactory__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points20kPickedUpLayerInterfaceFactory__s_getInstance_0&&
     jdis = Points20kPickedUpLayerInterfaceFactory__clinit
-    Points20kPickedUpLayerInterfaceFactory__s_getInstance_0 = Points20kPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface
-    EXIT FUNCTION
+        Points20kPickedUpLayerInterfaceFactory__s_getInstance_0 = Points20kPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface
+        EXIT FUNCTION
     Points20kPickedUpLayerInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points20kPickedUpLayerInterfaceFactory__m_process_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
-    jdis = jm_visit_1__hO(Points20kPickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
-    IF (jexc <> 0) THEN
-        Points20kPickedUpLayerInterfaceFactory__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_visit_1__hO(Points20kPickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
+        IF (jexc <> 0) THEN
+            Points20kPickedUpLayerInterfaceFactory__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     Points20kPickedUpLayerInterfaceFactory__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

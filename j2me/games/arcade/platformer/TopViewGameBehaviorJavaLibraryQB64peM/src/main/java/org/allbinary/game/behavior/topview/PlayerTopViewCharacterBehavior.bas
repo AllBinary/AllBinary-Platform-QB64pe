@@ -70,11 +70,11 @@ FUNCTION PlayerTopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO&& (this AS _I
     l_y = p_y
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    jdis = jm_fireEvent_1__hU(TrackingEventHandler__s_getInstance_0, jm_getNextInstance_1__hO(TrackingEventCircularStaticPool__s_getInstance_0, (l_layer)))
-    IF (jexc <> 0) THEN
-        PlayerTopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_fireEvent_1__hU(TrackingEventHandler__s_getInstance_0, jm_getNextInstance_1__hO(TrackingEventCircularStaticPool__s_getInstance_0, (l_layer)))
+        IF (jexc <> 0) THEN
+            PlayerTopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO = 0
+            EXIT FUNCTION
+        END IF
     PlayerTopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,16 +88,16 @@ FUNCTION PlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII&& (this AS _INTE
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_x = p_x
     l_y = p_y
-    l_basicGeographicMapUtil = BasicGeographicMapUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setPosition_3__hAII((l_basicGeographicMapUtil), (l_geographicMapInterfaceArray), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        PlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
-        EXIT FUNCTION
-    END IF
+        l_basicGeographicMapUtil = BasicGeographicMapUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setPosition_3__hAII((l_basicGeographicMapUtil), (l_geographicMapInterfaceArray), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            PlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
+            EXIT FUNCTION
+        END IF
     PlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,8 +118,8 @@ FUNCTION PlayerTopViewCharacterBehavior__m_isTiledLayerMoveable_3__pOII&& (this 
     l_terrainTiledLayer = p_terrainTiledLayer
     l_x = p_x
     l_y = p_y
-    PlayerTopViewCharacterBehavior__m_isTiledLayerMoveable_3__pOII = (-(((ji((jm_getXP_0((l_terrainTiledLayer)) + jm_getLastWidth_0(DisplayInfoSingleton__s_getInstance_0))) < jm_getWidth_0((l_terrainTiledLayer))) _ORELSE (l_x < 0)) _ANDALSO ((jm_getXP_0((l_terrainTiledLayer)) > 0) _ORELSE (l_x > 0))))
-    EXIT FUNCTION
+        PlayerTopViewCharacterBehavior__m_isTiledLayerMoveable_3__pOII = (-((((ji((jm_getXP_0((l_terrainTiledLayer)) + jm_getLastWidth_0(DisplayInfoSingleton__s_getInstance_0))) < jm_getWidth_0((l_terrainTiledLayer))) _ORELSE (l_x < 0))) _ANDALSO (((jm_getXP_0((l_terrainTiledLayer)) > 0) _ORELSE (l_x > 0)))))
+        EXIT FUNCTION
     PlayerTopViewCharacterBehavior__m_isTiledLayerMoveable_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

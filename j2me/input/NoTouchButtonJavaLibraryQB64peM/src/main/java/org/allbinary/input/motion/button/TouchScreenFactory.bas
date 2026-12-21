@@ -73,14 +73,14 @@ FUNCTION TouchScreenFactory__new_0&&
 END FUNCTION
 FUNCTION TouchScreenFactory__s_getInstance_0&&
     jdis = TouchScreenFactory__clinit
-    TouchScreenFactory__s_getInstance_0 = TouchScreenFactory__sget_SINGLETON
-    EXIT FUNCTION
+        TouchScreenFactory__s_getInstance_0 = TouchScreenFactory__sget_SINGLETON
+        EXIT FUNCTION
     TouchScreenFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchScreenFactory__m_isMultiTouch_0&& (this AS _INTEGER64)
-    TouchScreenFactory__m_isMultiTouch_0 = TouchScreenFactory__uget_multiTouch((this))
-    EXIT FUNCTION
+        TouchScreenFactory__m_isMultiTouch_0 = TouchScreenFactory__uget_multiTouch((this))
+        EXIT FUNCTION
     TouchScreenFactory__m_isMultiTouch_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,14 +91,14 @@ FUNCTION TouchScreenFactory__m_setTouch_1__pZ&& (this AS _INTEGER64, p_touch AS 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchScreenFactory__m_isTouch_0&& (this AS _INTEGER64)
-    TouchScreenFactory__m_isTouch_0 = TouchScreenFactory__uget_touch((this))
-    EXIT FUNCTION
+        TouchScreenFactory__m_isTouch_0 = TouchScreenFactory__uget_touch((this))
+        EXIT FUNCTION
     TouchScreenFactory__m_isTouch_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchScreenFactory__m_getTouchScreenType_0&& (this AS _INTEGER64)
-    TouchScreenFactory__m_getTouchScreenType_0 = TouchScreenFactory__uget_touchScreenType((this))
-    EXIT FUNCTION
+        TouchScreenFactory__m_getTouchScreenType_0 = TouchScreenFactory__uget_touchScreenType((this))
+        EXIT FUNCTION
     TouchScreenFactory__m_getTouchScreenType_0 = 0
     EXIT FUNCTION
 END FUNCTION

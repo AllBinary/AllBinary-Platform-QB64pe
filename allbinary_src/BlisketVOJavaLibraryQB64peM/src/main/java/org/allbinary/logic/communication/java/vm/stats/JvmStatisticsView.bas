@@ -31,12 +31,12 @@ FUNCTION JvmStatisticsView__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JvmStatisticsView__init_0&& (this AS _INTEGER64)
-    jdis = JvmStatisticsMapping__init_0((this))
-    IF (jexc <> 0) THEN
-        JvmStatisticsView__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = JvmStatisticsView__initFields((this))
+        jdis = JvmStatisticsMapping__init_0((this))
+        IF (jexc <> 0) THEN
+            JvmStatisticsView__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = JvmStatisticsView__initFields((this))
     JvmStatisticsView__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,18 +57,18 @@ FUNCTION JvmStatisticsView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document 
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_hashMap = jm_toHashMap_0((this))
-    IF (jexc <> 0) THEN
-        JvmStatisticsView__m_toXmlNode_1__pO = 0
+        l_hashMap = jm_toHashMap_0((this))
+        IF (jexc <> 0) THEN
+            JvmStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), JvmStatisticsData__sget_NAME, (l_hashMap))
+        IF (jexc <> 0) THEN
+            JvmStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        JvmStatisticsView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), JvmStatisticsData__sget_NAME, (l_hashMap))
-    IF (jexc <> 0) THEN
-        JvmStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    JvmStatisticsView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     JvmStatisticsView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

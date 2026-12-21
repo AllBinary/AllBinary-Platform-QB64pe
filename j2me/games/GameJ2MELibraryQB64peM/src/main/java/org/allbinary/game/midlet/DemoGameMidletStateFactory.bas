@@ -88,8 +88,8 @@ FUNCTION DemoGameMidletStateFactory__new_0&&
 END FUNCTION
 FUNCTION DemoGameMidletStateFactory__s_getInstance_0&&
     jdis = DemoGameMidletStateFactory__clinit
-    DemoGameMidletStateFactory__s_getInstance_0 = DemoGameMidletStateFactory__sget_STATE
-    EXIT FUNCTION
+        DemoGameMidletStateFactory__s_getInstance_0 = DemoGameMidletStateFactory__sget_STATE
+        EXIT FUNCTION
     DemoGameMidletStateFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

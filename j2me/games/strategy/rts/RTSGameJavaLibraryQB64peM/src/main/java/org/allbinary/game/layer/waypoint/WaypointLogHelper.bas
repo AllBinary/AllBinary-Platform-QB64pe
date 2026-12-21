@@ -66,8 +66,8 @@ FUNCTION WaypointLogHelper__new_0&&
 END FUNCTION
 FUNCTION WaypointLogHelper__s_getInstance_0&&
     jdis = WaypointLogHelper__clinit
-    WaypointLogHelper__s_getInstance_0 = WaypointLogHelper__sget_instance
-    EXIT FUNCTION
+        WaypointLogHelper__s_getInstance_0 = WaypointLogHelper__sget_instance
+        EXIT FUNCTION
     WaypointLogHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,11 +40,11 @@ FUNCTION InputAutomationRobotService__init_1&& (this AS _INTEGER64, p_inputRobot
         EXIT FUNCTION
     END IF
     jdis = InputAutomationRobotService__initFields((this))
-    jdis = jm_setInputRobotInterfaceArray_1__hA((this), (l_inputRobotInterfaceArray))
-    IF (jexc <> 0) THEN
-        InputAutomationRobotService__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setInputRobotInterfaceArray_1__hA((this), (l_inputRobotInterfaceArray))
+        IF (jexc <> 0) THEN
+            InputAutomationRobotService__init_1 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationRobotService__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,15 +61,15 @@ FUNCTION InputAutomationRobotService__new_1&& (p_inputRobotInterfaceArray AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationRobotService__m_getInputRobotInterfaceArray_0&& (this AS _INTEGER64)
-    InputAutomationRobotService__m_getInputRobotInterfaceArray_0 = InputAutomationRobotService__uget_inputRobotInterfaceArray((this))
-    EXIT FUNCTION
+        InputAutomationRobotService__m_getInputRobotInterfaceArray_0 = InputAutomationRobotService__uget_inputRobotInterfaceArray((this))
+        EXIT FUNCTION
     InputAutomationRobotService__m_getInputRobotInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationRobotService__m_setInputRobotInterfaceArray_1__pA&& (this AS _INTEGER64, p_inputRobotInterfaceArray AS _INTEGER64)
     DIM l_inputRobotInterfaceArray AS _INTEGER64
     l_inputRobotInterfaceArray = p_inputRobotInterfaceArray
-    jdis = InputAutomationRobotService__uset_inputRobotInterfaceArray((this), (l_inputRobotInterfaceArray))
+        jdis = InputAutomationRobotService__uset_inputRobotInterfaceArray((this), (l_inputRobotInterfaceArray))
     InputAutomationRobotService__m_setInputRobotInterfaceArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

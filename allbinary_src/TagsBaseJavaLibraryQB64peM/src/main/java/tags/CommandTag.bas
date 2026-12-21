@@ -61,13 +61,13 @@ END FUNCTION
 FUNCTION CommandTag__m_setCommand_1__pS&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-    jdis = CommandTag__uset_command((this), (l_command))
+        jdis = CommandTag__uset_command((this), (l_command))
     CommandTag__m_setCommand_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CommandTag__m_getCommand_0&& (this AS _INTEGER64)
-    CommandTag__m_getCommand_0 = CommandTag__uget_command((this))
-    EXIT FUNCTION
+        CommandTag__m_getCommand_0 = CommandTag__uget_command((this))
+        EXIT FUNCTION
     CommandTag__m_getCommand_0 = 0
     EXIT FUNCTION
 END FUNCTION

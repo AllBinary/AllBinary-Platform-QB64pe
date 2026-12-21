@@ -42,12 +42,12 @@ FUNCTION BufferedImageFrameCacheable__init_2&& (this AS _INTEGER64, p_bufferedIm
         EXIT FUNCTION
     END IF
     jdis = BufferedImageFrameCacheable__initFields((this))
-    jdis = BufferedImageFrameCacheable__uset_frame((this), (l_frame))
-    jdis = jm_setBufferedImage_1__hO((this), (l_bufferedImage))
-    IF (jexc <> 0) THEN
-        BufferedImageFrameCacheable__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BufferedImageFrameCacheable__uset_frame((this), (l_frame))
+        jdis = jm_setBufferedImage_1__hO((this), (l_bufferedImage))
+        IF (jexc <> 0) THEN
+            BufferedImageFrameCacheable__init_2 = 0
+            EXIT FUNCTION
+        END IF
     BufferedImageFrameCacheable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,61 +64,61 @@ FUNCTION BufferedImageFrameCacheable__new_2&& (p_bufferedImage AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_getKey_0&& (this AS _INTEGER64)
-    BufferedImageFrameCacheable__m_getKey_0 = BufferedImageFrameCacheable__uget_frame((this))
-    EXIT FUNCTION
+        BufferedImageFrameCacheable__m_getKey_0 = BufferedImageFrameCacheable__uget_frame((this))
+        EXIT FUNCTION
     BufferedImageFrameCacheable__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_getBufferedImage_0&& (this AS _INTEGER64)
-    BufferedImageFrameCacheable__m_getBufferedImage_0 = BufferedImageFrameCacheable__uget_bufferedImage((this))
-    EXIT FUNCTION
+        BufferedImageFrameCacheable__m_getBufferedImage_0 = BufferedImageFrameCacheable__uget_bufferedImage((this))
+        EXIT FUNCTION
     BufferedImageFrameCacheable__m_getBufferedImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_setBufferedImage_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
-    jdis = BufferedImageFrameCacheable__uset_bufferedImage((this), (l_bufferedImage))
+        jdis = BufferedImageFrameCacheable__uset_bufferedImage((this), (l_bufferedImage))
     BufferedImageFrameCacheable__m_setBufferedImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_getFrame_0&& (this AS _INTEGER64)
-    BufferedImageFrameCacheable__m_getFrame_0 = BufferedImageFrameCacheable__uget_frame((this))
-    EXIT FUNCTION
+        BufferedImageFrameCacheable__m_getFrame_0 = BufferedImageFrameCacheable__uget_frame((this))
+        EXIT FUNCTION
     BufferedImageFrameCacheable__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_setFrame_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
-    jdis = BufferedImageFrameCacheable__uset_frame((this), (l_frame))
+        jdis = BufferedImageFrameCacheable__uset_frame((this), (l_frame))
     BufferedImageFrameCacheable__m_setFrame_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageFrameCacheable__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        BufferedImageFrameCacheable__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            BufferedImageFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
+        IF (jexc <> 0) THEN
+            BufferedImageFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Frame: "))
+        IF (jexc <> 0) THEN
+            BufferedImageFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hO((l_stringBuffer), jm_getFrame_0((this)))
+        IF (jexc <> 0) THEN
+            BufferedImageFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        BufferedImageFrameCacheable__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
-    IF (jexc <> 0) THEN
-        BufferedImageFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Frame: "))
-    IF (jexc <> 0) THEN
-        BufferedImageFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hO((l_stringBuffer), jm_getFrame_0((this)))
-    IF (jexc <> 0) THEN
-        BufferedImageFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    BufferedImageFrameCacheable__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     BufferedImageFrameCacheable__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

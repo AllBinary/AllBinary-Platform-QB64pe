@@ -51,8 +51,8 @@ FUNCTION BasicPaymentTypeUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicPaymentTypeUtil__s_getInstance_0&&
     jdis = BasicPaymentTypeUtil__clinit
-    BasicPaymentTypeUtil__s_getInstance_0 = BasicPaymentTypeUtil__sget_instance
-    EXIT FUNCTION
+        BasicPaymentTypeUtil__s_getInstance_0 = BasicPaymentTypeUtil__sget_instance
+        EXIT FUNCTION
     BasicPaymentTypeUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,11 +81,11 @@ END FUNCTION
 FUNCTION BasicPaymentTypeUtil__m_add_1__pO&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_paymentType AS _INTEGER64
     l_paymentType = p_paymentType
-    jdis = jm_add_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
-    IF (jexc <> 0) THEN
-        BasicPaymentTypeUtil__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
+        IF (jexc <> 0) THEN
+            BasicPaymentTypeUtil__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicPaymentTypeUtil__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,47 +96,48 @@ FUNCTION BasicPaymentTypeUtil__m_get_1__pS&& (this AS _INTEGER64, p_paymentTypeS
     DIM jfirst_N67760 AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     l_paymentTypeString = p_paymentTypeString
-    l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector((this)))
-    IF (jexc <> 0) THEN
-        BasicPaymentTypeUtil__m_get_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N67760 = -1
-    DO
-        IF (NOT jfirst_N67760) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N67760 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_paymentType = jm_get_1__hI(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_i))
+        l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_compareTo_1__hS(jm_getName_0((l_paymentType)), (l_paymentTypeString)) = 0) THEN
-            BasicPaymentTypeUtil__m_get_1__pS = l_paymentType
+            BasicPaymentTypeUtil__m_get_1__pS = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicPaymentTypeUtil__m_get_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unknown PaymentType: "), (l_paymentTypeString))))
-    IF (jexc <> 0) THEN
-        BasicPaymentTypeUtil__m_get_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_i = 0
+            jfirst_N67760 = -1
+            DO
+                IF (NOT jfirst_N67760) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N67760 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_paymentType = jm_get_1__hI(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_compareTo_1__hS(jm_getName_0((l_paymentType)), (l_paymentTypeString)) = 0) THEN
+                BasicPaymentTypeUtil__m_get_1__pS = l_paymentType
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            BasicPaymentTypeUtil__m_get_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unknown PaymentType: "), (l_paymentTypeString))))
+        IF (jexc <> 0) THEN
+            BasicPaymentTypeUtil__m_get_1__pS = 0
+            EXIT FUNCTION
+        END IF
     BasicPaymentTypeUtil__m_get_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPaymentTypeUtil__m_isContain_1__pO&& (this AS _INTEGER64, p_paymentType AS _INTEGER64)
     DIM l_paymentType AS _INTEGER64
     l_paymentType = p_paymentType
-    BasicPaymentTypeUtil__m_isContain_1__pO = jm_contains_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
-    EXIT FUNCTION
+        BasicPaymentTypeUtil__m_isContain_1__pO = jm_contains_1__hO(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_paymentType))
+        EXIT FUNCTION
     BasicPaymentTypeUtil__m_isContain_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -148,43 +149,44 @@ FUNCTION BasicPaymentTypeUtil__m_difference_1__pO&& (this AS _INTEGER64, p_a_Pay
     DIM jfirst_N68228 AS _INTEGER64
     DIM l_paymentType AS _INTEGER64
     l_a_PaymentTypeVector = p_a_PaymentTypeVector
-    l_diff = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        BasicPaymentTypeUtil__m_difference_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector((this)))
-    IF (jexc <> 0) THEN
-        BasicPaymentTypeUtil__m_difference_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N68228 = -1
-    DO
-        IF (NOT jfirst_N68228) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N68228 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_paymentType = jm_get_1__hI(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_i))
+        l_diff = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicPaymentTypeUtil__m_difference_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (jnot(jm_contains_1__hO((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
-            jdis = jm_add_1__hO((l_diff), (l_paymentType))
+        l_size = jm_size_0(BasicPaymentTypeUtil__uget_paymentTypeVector((this)))
+        IF (jexc <> 0) THEN
+            BasicPaymentTypeUtil__m_difference_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_i = 0
+            jfirst_N68228 = -1
+            DO
+                IF (NOT jfirst_N68228) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N68228 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_paymentType = jm_get_1__hI(BasicPaymentTypeUtil__uget_paymentTypeVector((this)), (l_i))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            IF (jnot(jm_contains_1__hO((l_a_PaymentTypeVector), (l_paymentType))) <> 0) THEN
+                jdis = jm_add_1__hO((l_diff), (l_paymentType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            BasicPaymentTypeUtil__m_difference_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicPaymentTypeUtil__m_difference_1__pO = 0
+        BasicPaymentTypeUtil__m_difference_1__pO = l_diff
         EXIT FUNCTION
-    END IF
-    BasicPaymentTypeUtil__m_difference_1__pO = l_diff
-    EXIT FUNCTION
     BasicPaymentTypeUtil__m_difference_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

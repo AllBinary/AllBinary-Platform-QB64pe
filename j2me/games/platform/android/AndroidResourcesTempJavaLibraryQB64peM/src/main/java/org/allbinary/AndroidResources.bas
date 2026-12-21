@@ -78,8 +78,8 @@ FUNCTION AndroidResources__new_0&&
 END FUNCTION
 FUNCTION AndroidResources__s_getInstance_0&&
     jdis = AndroidResources__clinit
-    AndroidResources__s_getInstance_0 = AndroidResources__sget_instance
-    EXIT FUNCTION
+        AndroidResources__s_getInstance_0 = AndroidResources__sget_instance
+        EXIT FUNCTION
     AndroidResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -57,16 +57,16 @@ END FUNCTION
 FUNCTION TrueTypeFontUtilBase__m_getAsTextureSize_1__pI&& (this AS _INTEGER64, p_textureSize AS _INTEGER64)
     DIM l_textureSize AS _INTEGER64
     l_textureSize = p_textureSize
-    TrueTypeFontUtilBase__m_getAsTextureSize_1__pI = ((-1))
-    EXIT FUNCTION
+        TrueTypeFontUtilBase__m_getAsTextureSize_1__pI = (-1)
+        EXIT FUNCTION
     TrueTypeFontUtilBase__m_getAsTextureSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtilBase__m_getCellSize_1__pI&& (this AS _INTEGER64, p_cellSize AS _INTEGER64)
     DIM l_cellSize AS _INTEGER64
     l_cellSize = p_cellSize
-    TrueTypeFontUtilBase__m_getCellSize_1__pI = ((-1))
-    EXIT FUNCTION
+        TrueTypeFontUtilBase__m_getCellSize_1__pI = (-1)
+        EXIT FUNCTION
     TrueTypeFontUtilBase__m_getCellSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

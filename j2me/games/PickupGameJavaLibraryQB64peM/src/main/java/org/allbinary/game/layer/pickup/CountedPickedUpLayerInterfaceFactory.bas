@@ -52,27 +52,27 @@ FUNCTION CountedPickedUpLayerInterfaceFactory__init_3&& (this AS _INTEGER64, p_p
     l_pickeUpLayerType = p_pickeUpLayerType
     l_iconLayer = p_iconLayer
     l_animationInterface = p_animationInterface
-    jdis = PickedUpLayerInterfaceFactory__init_3((this), (l_pickeUpLayerType), (l_iconLayer), (l_animationInterface))
-    IF (jexc <> 0) THEN
-        CountedPickedUpLayerInterfaceFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CountedPickedUpLayerInterfaceFactory__initFields((this))
-    l_list = jm_getList_0(CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CountedPickedUpLayerInterfaceFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CountedPickedUpLayerInterfaceFactory__uset_id((this), jm_size_0((l_list)))
-    IF (jexc <> 0) THEN
-        CountedPickedUpLayerInterfaceFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((l_list), (this))
-    IF (jexc <> 0) THEN
-        CountedPickedUpLayerInterfaceFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PickedUpLayerInterfaceFactory__init_3((this), (l_pickeUpLayerType), (l_iconLayer), (l_animationInterface))
+        IF (jexc <> 0) THEN
+            CountedPickedUpLayerInterfaceFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CountedPickedUpLayerInterfaceFactory__initFields((this))
+        l_list = jm_getList_0(CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CountedPickedUpLayerInterfaceFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CountedPickedUpLayerInterfaceFactory__uset_id((this), jm_size_0((l_list)))
+        IF (jexc <> 0) THEN
+            CountedPickedUpLayerInterfaceFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((l_list), (this))
+        IF (jexc <> 0) THEN
+            CountedPickedUpLayerInterfaceFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
     CountedPickedUpLayerInterfaceFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,23 +97,23 @@ FUNCTION CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII&& (thi
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
     CountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CountedPickedUpLayerInterfaceFactory__m_getTotal_0&& (this AS _INTEGER64)
-    CountedPickedUpLayerInterfaceFactory__m_getTotal_0 = ((-1))
-    EXIT FUNCTION
+        CountedPickedUpLayerInterfaceFactory__m_getTotal_0 = (-1)
+        EXIT FUNCTION
     CountedPickedUpLayerInterfaceFactory__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CountedPickedUpLayerInterfaceFactory__m_getId_0&& (this AS _INTEGER64)
-    CountedPickedUpLayerInterfaceFactory__m_getId_0 = CountedPickedUpLayerInterfaceFactory__uget_id((this))
-    EXIT FUNCTION
+        CountedPickedUpLayerInterfaceFactory__m_getId_0 = CountedPickedUpLayerInterfaceFactory__uget_id((this))
+        EXIT FUNCTION
     CountedPickedUpLayerInterfaceFactory__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION

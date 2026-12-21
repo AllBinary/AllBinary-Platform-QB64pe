@@ -54,21 +54,21 @@ FUNCTION InputAutomationGenericModuleBundleActivator__new_0&&
 END FUNCTION
 FUNCTION InputAutomationGenericModuleBundleActivator__m_init_0&& (this AS _INTEGER64)
     DIM l_inputAutomationGenericModuleServiceFactory AS _INTEGER64
-    l_inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        InputAutomationGenericModuleBundleActivator__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setInputAutomationModuleInterface_1__hU((this), jm_getInputAutomationModuleInterfaceArray_0((l_inputAutomationGenericModuleServiceFactory)))
-    IF (jexc <> 0) THEN
-        InputAutomationGenericModuleBundleActivator__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setServiceFactory_1__hO((this), (l_inputAutomationGenericModuleServiceFactory))
-    IF (jexc <> 0) THEN
-        InputAutomationGenericModuleBundleActivator__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            InputAutomationGenericModuleBundleActivator__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setInputAutomationModuleInterface_1__hU((this), jm_getInputAutomationModuleInterfaceArray_0((l_inputAutomationGenericModuleServiceFactory)))
+        IF (jexc <> 0) THEN
+            InputAutomationGenericModuleBundleActivator__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setServiceFactory_1__hO((this), (l_inputAutomationGenericModuleServiceFactory))
+        IF (jexc <> 0) THEN
+            InputAutomationGenericModuleBundleActivator__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationGenericModuleBundleActivator__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

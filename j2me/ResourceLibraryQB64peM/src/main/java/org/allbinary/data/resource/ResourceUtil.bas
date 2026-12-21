@@ -64,8 +64,8 @@ FUNCTION ResourceUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ResourceUtil__s_getInstance_0&&
     jdis = ResourceUtil__clinit
-    ResourceUtil__s_getInstance_0 = ResourceUtil__sget_instance
-    EXIT FUNCTION
+        ResourceUtil__s_getInstance_0 = ResourceUtil__sget_instance
+        EXIT FUNCTION
     ResourceUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,23 +96,23 @@ FUNCTION ResourceUtil__m_setLoadingPaths_2__pSS&& (this AS _INTEGER64, p_path AS
     DIM l_ext AS _INTEGER64
     l_path = p_path
     l_ext = p_ext
-    jdis = jm_putF_3__hSOS(ResourceUtil__uget_logUtil((this)), jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0), (this), jr_str("setLoadingPaths"))
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_setLoadingPaths_2__pSS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(ResourceUtil__uget_logUtil((this)), jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0), (this), jr_str("setLoadingPaths"))
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_setLoadingPaths_2__pSS = 0
+            EXIT FUNCTION
+        END IF
     ResourceUtil__m_setLoadingPaths_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceUtil__m_setClassLoader_1__pO&& (this AS _INTEGER64, p_classLoader AS _INTEGER64)
     DIM l_classLoader AS _INTEGER64
     l_classLoader = p_classLoader
-    jdis = jm_putF_3__hSOS(ResourceUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Resource Loader: ")), jr_classNameOf((l_classLoader)))), (this), jr_str("setClassLoader"))
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_setClassLoader_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ResourceUtil__sset_classLoader((l_classLoader))
+        jdis = jm_putF_3__hSOS(ResourceUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Resource Loader: ")), jr_classNameOf((l_classLoader)))), (this), jr_str("setClassLoader"))
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_setClassLoader_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ResourceUtil__sset_classLoader((l_classLoader))
     ResourceUtil__m_setClassLoader_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -120,27 +120,27 @@ FUNCTION ResourceUtil__m_getResourceAsStream_1__pS&& (this AS _INTEGER64, p_reso
     DIM l_resource AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
     l_resource = p_resource
-    l_inputStream = jm_getResourceAsStreamAtStart_2__hSI((this), (l_resource), 2)
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_getResourceAsStream_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_inputStream = 0) THEN
-        l_inputStream = jm_getResourceAsStreamAtStart_2__hSI((this), (l_resource), 1)
+        l_inputStream = jm_getResourceAsStreamAtStart_2__hSI((this), (l_resource), 2)
         IF (jexc <> 0) THEN
             ResourceUtil__m_getResourceAsStream_1__pS = 0
             EXIT FUNCTION
         END IF
         IF (l_inputStream = 0) THEN
-            jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Unable to obtain: ")), (l_resource)))))
+            l_inputStream = jm_getResourceAsStreamAtStart_2__hSI((this), (l_resource), 1)
             IF (jexc <> 0) THEN
                 ResourceUtil__m_getResourceAsStream_1__pS = 0
                 EXIT FUNCTION
             END IF
+            IF (l_inputStream = 0) THEN
+                jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Unable to obtain: ")), (l_resource)))))
+                IF (jexc <> 0) THEN
+                    ResourceUtil__m_getResourceAsStream_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
         END IF
-    END IF
-    ResourceUtil__m_getResourceAsStream_1__pS = l_inputStream
-    EXIT FUNCTION
+        ResourceUtil__m_getResourceAsStream_1__pS = l_inputStream
+        EXIT FUNCTION
     ResourceUtil__m_getResourceAsStream_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -154,51 +154,51 @@ FUNCTION ResourceUtil__m_getResourceAsStreamAtStart_2__pSI&& (this AS _INTEGER64
     DIM l_classLoader AS _INTEGER64
     l_resource = p_resource
     l_startIndex = p_startIndex
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
-        EXIT FUNCTION
-    END IF
-    l_index = jm_indexOf_1__hS((l_resource), jgetf_COLON((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
-        EXIT FUNCTION
-    END IF
-    l_resourcePath = jm_substring_1__hI((l_resource), ji((l_index + l_startIndex)))
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
-        EXIT FUNCTION
-    END IF
-    l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf((l_resource)), (l_resourcePath))
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_inputStream <> 0) THEN
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
+            EXIT FUNCTION
+        END IF
+        l_index = jm_indexOf_1__hS((l_resource), jgetf_COLON((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
+            EXIT FUNCTION
+        END IF
+        l_resourcePath = jm_substring_1__hI((l_resource), ji((l_index + l_startIndex)))
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
+            EXIT FUNCTION
+        END IF
+        l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf((l_resource)), (l_resourcePath))
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_inputStream <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = l_inputStream
+            EXIT FUNCTION
+        END IF
+        l_classLoader = ResourceUtil__sget_classLoader
+        l_inputStream = jm_getResourceAsStream_1__hS((l_classLoader), (l_resourcePath))
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_inputStream <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = l_inputStream
+            EXIT FUNCTION
+        END IF
+        l_inputStream = jm_getResourceAsStream_1__hS(jm_getContextClassLoader_0(Thread__s_currentThread_0), (l_resourcePath))
+        IF (jexc <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_inputStream <> 0) THEN
+            ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = l_inputStream
+            EXIT FUNCTION
+        END IF
         ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = l_inputStream
         EXIT FUNCTION
-    END IF
-    l_classLoader = ResourceUtil__sget_classLoader
-    l_inputStream = jm_getResourceAsStream_1__hS((l_classLoader), (l_resourcePath))
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_inputStream <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = l_inputStream
-        EXIT FUNCTION
-    END IF
-    l_inputStream = jm_getResourceAsStream_1__hS(jm_getContextClassLoader_0(Thread__s_currentThread_0), (l_resourcePath))
-    IF (jexc <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_inputStream <> 0) THEN
-        ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = l_inputStream
-        EXIT FUNCTION
-    END IF
-    ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = l_inputStream
-    EXIT FUNCTION
     ResourceUtil__m_getResourceAsStreamAtStart_2__pSI = 0
     EXIT FUNCTION
 END FUNCTION

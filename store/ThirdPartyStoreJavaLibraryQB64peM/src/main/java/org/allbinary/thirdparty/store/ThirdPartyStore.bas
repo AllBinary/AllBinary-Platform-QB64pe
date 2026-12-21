@@ -40,7 +40,7 @@ FUNCTION ThirdPartyStore__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ThirdPartyStore__initFields((this))
-    jdis = ThirdPartyStore__uset_name((this), (l_name))
+        jdis = ThirdPartyStore__uset_name((this), (l_name))
     ThirdPartyStore__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,21 +63,21 @@ FUNCTION ThirdPartyStore__m_authorize_1__pO&& (this AS _INTEGER64, p_clientInfor
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyStore__m_isAuthorized_0&& (this AS _INTEGER64)
-    ThirdPartyStore__m_isAuthorized_0 = ThirdPartyStore__uget_authorized((this))
-    EXIT FUNCTION
+        ThirdPartyStore__m_isAuthorized_0 = ThirdPartyStore__uget_authorized((this))
+        EXIT FUNCTION
     ThirdPartyStore__m_isAuthorized_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyStore__m_setAuthorized_1__pZ&& (this AS _INTEGER64, p_authorized AS _INTEGER64)
     DIM l_authorized AS _INTEGER64
     l_authorized = p_authorized
-    jdis = ThirdPartyStore__uset_authorized((this), (l_authorized))
+        jdis = ThirdPartyStore__uset_authorized((this), (l_authorized))
     ThirdPartyStore__m_setAuthorized_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyStore__m_getName_0&& (this AS _INTEGER64)
-    ThirdPartyStore__m_getName_0 = ThirdPartyStore__uget_name((this))
-    EXIT FUNCTION
+        ThirdPartyStore__m_getName_0 = ThirdPartyStore__uget_name((this))
+        EXIT FUNCTION
     ThirdPartyStore__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

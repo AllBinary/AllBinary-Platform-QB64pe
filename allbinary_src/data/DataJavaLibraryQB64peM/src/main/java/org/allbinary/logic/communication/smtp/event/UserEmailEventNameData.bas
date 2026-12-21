@@ -378,17 +378,17 @@ FUNCTION UserEmailEventNameData__init_1&& (this AS _INTEGER64, p_eventHandlerNam
         EXIT FUNCTION
     END IF
     jdis = UserEmailEventNameData__initFields((this))
-    jdis = UserEmailEventNameData__uset_eventHandlerName((this), (l_eventHandlerName))
-    jdis = jm_initNextId_0((this))
-    IF (jexc <> 0) THEN
-        UserEmailEventNameData__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO(UserEmailEventNameData__sget_userNameEvenNameHashMap, UserEmailEventNameData__uget_eventHandlerName((this)), (this))
-    IF (jexc <> 0) THEN
-        UserEmailEventNameData__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = UserEmailEventNameData__uset_eventHandlerName((this), (l_eventHandlerName))
+        jdis = jm_initNextId_0((this))
+        IF (jexc <> 0) THEN
+            UserEmailEventNameData__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO(UserEmailEventNameData__sget_userNameEvenNameHashMap, UserEmailEventNameData__uget_eventHandlerName((this)), (this))
+        IF (jexc <> 0) THEN
+            UserEmailEventNameData__init_1 = 0
+            EXIT FUNCTION
+        END IF
     UserEmailEventNameData__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -405,16 +405,16 @@ FUNCTION UserEmailEventNameData__new_1&& (p_eventHandlerName AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventNameData__m_initNextId_0&& (this AS _INTEGER64)
-    jdis = UserEmailEventNameData__uset_eventNameId((this), UserEmailEventNameData__sget_nextId)
-    jdis = UserEmailEventNameData__sset_nextId(ji((UserEmailEventNameData__sget_nextId + 1)))
+        jdis = UserEmailEventNameData__uset_eventNameId((this), UserEmailEventNameData__sget_nextId)
+        jdis = UserEmailEventNameData__sset_nextId(ji((UserEmailEventNameData__sget_nextId + 1)))
     UserEmailEventNameData__m_initNextId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventNameData__m_isEvent_1__pS&& (this AS _INTEGER64, p_userEmailEventNameString AS _INTEGER64)
     DIM l_userEmailEventNameString AS _INTEGER64
     l_userEmailEventNameString = p_userEmailEventNameString
-    UserEmailEventNameData__m_isEvent_1__pS = jm_containsKey_1__hS(UserEmailEventNameData__sget_userNameEvenNameHashMap, (l_userEmailEventNameString))
-    EXIT FUNCTION
+        UserEmailEventNameData__m_isEvent_1__pS = jm_containsKey_1__hS(UserEmailEventNameData__sget_userNameEvenNameHashMap, (l_userEmailEventNameString))
+        EXIT FUNCTION
     UserEmailEventNameData__m_isEvent_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -423,27 +423,27 @@ FUNCTION UserEmailEventNameData__s_getInstance_1__pS&& (p_userEmailEventNameStri
     DIM l_userEmailEventNameData AS _INTEGER64
     jdis = UserEmailEventNameData__clinit
     l_userEmailEventNameString = p_userEmailEventNameString
-    l_userEmailEventNameData = jm_get_1__hS(UserEmailEventNameData__sget_userNameEvenNameHashMap, (l_userEmailEventNameString))
-    IF (jexc <> 0) THEN
-        UserEmailEventNameData__s_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_userEmailEventNameData = 0) THEN
-        jdis = jthrow(Exception__new_0)
+        l_userEmailEventNameData = jm_get_1__hS(UserEmailEventNameData__sget_userNameEvenNameHashMap, (l_userEmailEventNameString))
         IF (jexc <> 0) THEN
             UserEmailEventNameData__s_getInstance_1__pS = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        UserEmailEventNameData__s_getInstance_1__pS = l_userEmailEventNameData
-        EXIT FUNCTION
-    END IF
+        IF (l_userEmailEventNameData = 0) THEN
+            jdis = jthrow(Exception__new_0)
+            IF (jexc <> 0) THEN
+                UserEmailEventNameData__s_getInstance_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            UserEmailEventNameData__s_getInstance_1__pS = l_userEmailEventNameData
+            EXIT FUNCTION
+        END IF
     UserEmailEventNameData__s_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventNameData__m_toString_0&& (this AS _INTEGER64)
-    UserEmailEventNameData__m_toString_0 = UserEmailEventNameData__uget_eventHandlerName((this))
-    EXIT FUNCTION
+        UserEmailEventNameData__m_toString_0 = UserEmailEventNameData__uget_eventHandlerName((this))
+        EXIT FUNCTION
     UserEmailEventNameData__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

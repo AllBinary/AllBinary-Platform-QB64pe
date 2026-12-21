@@ -66,8 +66,8 @@ FUNCTION ChangeColorProcessor__new_0&&
 END FUNCTION
 FUNCTION ChangeColorProcessor__s_getInstance_0&&
     jdis = ChangeColorProcessor__clinit
-    ChangeColorProcessor__s_getInstance_0 = ChangeColorProcessor__sget_instanceC
-    EXIT FUNCTION
+        ChangeColorProcessor__s_getInstance_0 = ChangeColorProcessor__sget_instanceC
+        EXIT FUNCTION
     ChangeColorProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,11 +82,11 @@ FUNCTION ChangeColorProcessor__m_updateColor_5__pOOOIO&& (this AS _INTEGER64, p_
     l_imageToShow = p_imageToShow
     l_index = p_index
     l_basicColor = p_basicColor
-    jdis = jm_changeColor_4__hOOIO((l_imageModifierUtil), (l_originalImage), (l_imageToShow), (l_index), (l_basicColor))
-    IF (jexc <> 0) THEN
-        ChangeColorProcessor__m_updateColor_5__pOOOIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_changeColor_4__hOOIO((l_imageModifierUtil), (l_originalImage), (l_imageToShow), (l_index), (l_basicColor))
+        IF (jexc <> 0) THEN
+            ChangeColorProcessor__m_updateColor_5__pOOOIO = 0
+            EXIT FUNCTION
+        END IF
     ChangeColorProcessor__m_updateColor_5__pOOOIO = 0
     EXIT FUNCTION
 END FUNCTION

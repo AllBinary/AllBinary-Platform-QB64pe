@@ -56,8 +56,8 @@ FUNCTION InputAutomationConfigurationFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION InputAutomationConfigurationFactory__s_getInstance_0&&
     jdis = InputAutomationConfigurationFactory__clinit
-    InputAutomationConfigurationFactory__s_getInstance_0 = InputAutomationConfigurationFactory__sget_instance
-    EXIT FUNCTION
+        InputAutomationConfigurationFactory__s_getInstance_0 = InputAutomationConfigurationFactory__sget_instance
+        EXIT FUNCTION
     InputAutomationConfigurationFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,108 +96,109 @@ FUNCTION InputAutomationConfigurationFactory__m_init_1__pO&& (this AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78304 AS _INTEGER64
+    DIM jfirst_N78414 AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        InputAutomationConfigurationFactory__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        InputAutomationConfigurationFactory__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_INPUT_AUTOMATION_CONFIGURATION = jr_str("InputAutomationConfiguration")
-    l_file = InputAutomationConfiguration__s_getFile_0
-    IF (jexc <> 0) THEN
-        InputAutomationConfigurationFactory__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFile_0((l_file)) <> 0) THEN
-        jdis = jm_putF_3__hSSS((l_logUtil), jr_str("LoadingConfiguration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             InputAutomationConfigurationFactory__m_init_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_jaxbContext = JAXBContext__s_newInstance_1__hU(jr_str("InputAutomationConfiguration"))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             InputAutomationConfigurationFactory__m_init_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_unmarshaller = jm_createUnmarshaller_0((l_jaxbContext))
+        l_INPUT_AUTOMATION_CONFIGURATION = jr_str("InputAutomationConfiguration")
+        l_file = InputAutomationConfiguration__s_getFile_0
         IF (jexc <> 0) THEN
             InputAutomationConfigurationFactory__m_init_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_root = jm_unmarshal_2__hOU((l_unmarshaller), StreamSource__new_1(FileInputStream__new_1((l_file))), jr_str("InputAutomationConfiguration"))
-        IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = InputAutomationConfigurationFactory__uset_inputAutomationConfiguration((this), jm_getValue_0((l_root)))
-        IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_inputAutomationModuleConfigurationList = jm_getInputAutomationModuleConfigurationList_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration((this)))
-        IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_putF_3__hSSS((l_logUtil), jr_concat(jr_concat(jr_concat(jr_str("isInstalled: "), jr_strOfBool(jm_isInstalled_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration((this))))), jr_str(" inputAutomationModuleConfigurationList: ")), jr_strOf((l_inputAutomationModuleConfigurationList))), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_inputAutomationModuleConfigurationList <> 0) THEN
-            l_size = jm_size_0((l_inputAutomationModuleConfigurationList))
+        IF (jm_isFile_0((l_file)) <> 0) THEN
+            jdis = jm_putF_3__hSSS((l_logUtil), jr_str("LoadingConfiguration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
             IF (jexc <> 0) THEN
                 InputAutomationConfigurationFactory__m_init_1__pO = 0
                 EXIT FUNCTION
             END IF
-            l_inputAutomationModuleConfiguration = 0
-            l_index = 0
-            jfirst_N78304 = -1
-            DO
-                IF (NOT jfirst_N78304) THEN
-                    l_index = ji((l_index + 1))
-                END IF
-                jfirst_N78304 = 0
-                IF (NOT (l_index < l_size)) THEN
-                    EXIT DO
-                END IF
-                l_inputAutomationModuleConfiguration = jm_get_1__hI((l_inputAutomationModuleConfigurationList), (l_index))
+            l_jaxbContext = JAXBContext__s_newInstance_1__hU(jr_str("InputAutomationConfiguration"))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_unmarshaller = jm_createUnmarshaller_0((l_jaxbContext))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_root = jm_unmarshal_2__hOU((l_unmarshaller), StreamSource__new_1(FileInputStream__new_1((l_file))), jr_str("InputAutomationConfiguration"))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = InputAutomationConfigurationFactory__uset_inputAutomationConfiguration((this), jm_getValue_0((l_root)))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_inputAutomationModuleConfigurationList = jm_getInputAutomationModuleConfigurationList_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration((this)))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSSS((l_logUtil), jr_concat(jr_concat(jr_concat(jr_str("isInstalled: "), jr_strOfBool(jm_isInstalled_0(InputAutomationConfigurationFactory__uget_inputAutomationConfiguration((this))))), jr_str(" inputAutomationModuleConfigurationList: ")), jr_strOf((l_inputAutomationModuleConfigurationList))), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_inputAutomationModuleConfigurationList <> 0) THEN
+                l_size = jm_size_0((l_inputAutomationModuleConfigurationList))
                 IF (jexc <> 0) THEN
-                    EXIT DO
+                    InputAutomationConfigurationFactory__m_init_1__pO = 0
+                    EXIT FUNCTION
                 END IF
-                jdis = jm_init_1__hO((l_inputAutomationModuleConfiguration), (l_abeClientInformation))
+                l_inputAutomationModuleConfiguration = 0
+                
+                    l_index = 0
+                    jfirst_N78414 = -1
+                    DO
+                        IF (NOT jfirst_N78414) THEN
+                            l_index = ji((l_index + 1))
+                        END IF
+                        jfirst_N78414 = 0
+                        IF (NOT (l_index < l_size)) THEN
+                            EXIT DO
+                        END IF
+                    l_inputAutomationModuleConfiguration = jm_get_1__hI((l_inputAutomationModuleConfigurationList), (l_index))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_init_1__hO((l_inputAutomationModuleConfiguration), (l_abeClientInformation))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    LOOP
                 IF (jexc <> 0) THEN
-                    EXIT DO
+                    InputAutomationConfigurationFactory__m_init_1__pO = 0
+                    EXIT FUNCTION
                 END IF
-            LOOP
+            END IF
+            jdis = jm_putF_3__hSSS((l_logUtil), jr_str("LoadedConfiguration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_putF_3__hSSS((l_logUtil), jr_str("New Configuration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                InputAutomationConfigurationFactory__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = InputAutomationConfigurationFactory__uset_inputAutomationConfiguration((this), InputAutomationConfiguration__new_0)
             IF (jexc <> 0) THEN
                 InputAutomationConfigurationFactory__m_init_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_putF_3__hSSS((l_logUtil), jr_str("LoadedConfiguration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = jm_putF_3__hSSS((l_logUtil), jr_str("New Configuration"), (l_INPUT_AUTOMATION_CONFIGURATION), jgetf_INIT((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = InputAutomationConfigurationFactory__uset_inputAutomationConfiguration((this), InputAutomationConfiguration__new_0)
-        IF (jexc <> 0) THEN
-            InputAutomationConfigurationFactory__m_init_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     InputAutomationConfigurationFactory__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

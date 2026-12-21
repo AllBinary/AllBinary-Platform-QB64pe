@@ -75,7 +75,7 @@ FUNCTION FormInputProcessor__init_1&& (this AS _INTEGER64, p_allBinaryGameCanvas
         EXIT FUNCTION
     END IF
     jdis = FormInputProcessor__initFields((this))
-    jdis = FormInputProcessor__uset_allBinaryGameCanvas((this), (l_allBinaryGameCanvas))
+        jdis = FormInputProcessor__uset_allBinaryGameCanvas((this), (l_allBinaryGameCanvas))
     FormInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,38 +99,38 @@ FUNCTION FormInputProcessor__m_keyPressedByDevice_2__pII&& (this AS _INTEGER64, 
     DIM l_e AS _INTEGER64
     l_keyCode = p_keyCode
     l_deviceId = p_deviceId
-    DO
-        jdis = PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_PRESSED(FormInputProcessor__uget_gameInputStrings((this))))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_PRESSED(FormInputProcessor__uget_gameInputStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory((this)), (l_keyCode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory((this)), FormInputProcessor__uget_allBinaryGameCanvas((this)), (l_input))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_fireEventForGameKeyEvent_1__hO(FormInputProcessor__uget_downKeyEventHandler((this)), (l_gameKeyEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(FormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings((this))), (this), jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                FormInputProcessor__m_keyPressedByDevice_2__pII = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory((this)), (l_keyCode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory((this)), FormInputProcessor__uget_allBinaryGameCanvas((this)), (l_input))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_fireEventForGameKeyEvent_1__hO(FormInputProcessor__uget_downKeyEventHandler((this)), (l_gameKeyEvent))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(FormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings((this))), (this), jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             FormInputProcessor__m_keyPressedByDevice_2__pII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        FormInputProcessor__m_keyPressedByDevice_2__pII = 0
-        EXIT FUNCTION
-    END IF
     FormInputProcessor__m_keyPressedByDevice_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -146,49 +146,49 @@ FUNCTION FormInputProcessor__m_keyReleasedByDevice_3__pOII&& (this AS _INTEGER64
     l_canvas = p_canvas
     l_keyCode = p_keyCode
     l_deviceId = p_deviceId
-    DO
-        l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory((this)), (l_keyCode))
-        IF (jexc <> 0) THEN
+        DO
+            l_input = jm_getInstanceById_1__hI(FormInputProcessor__uget_inputFactory((this)), (l_keyCode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory((this)), (l_input)) <> 0) THEN
+                jdis = PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_gameKey = jgetf_KEY_NUM0(GameKeyFactory__s_getInstance_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_gameKeyEventSourceInterface = l_canvas
+                l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory((this)), (l_gameKeyEventSourceInterface), (l_gameKey))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_fireEvent_1__hO(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             EXIT DO
-        END IF
-        IF (jm_isEnter_1__hO(FormInputProcessor__uget_platformKeyFactory((this)), (l_input)) <> 0) THEN
-            jdis = PreLogUtil__s_put_3__hSOU(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hU(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_KEY_CODE_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_keyCode)), jgetf_SPACE(CommonSeps__s_getInstance_0)), jgetf_DEVICE_ID_LABEL(FormInputProcessor__uget_inputFactory((this)))), (l_deviceId))), (this), jgetf_KEY_RELEASED(FormInputProcessor__uget_gameInputStrings((this))))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(FormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings((this))), (this), jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_gameKey = jgetf_KEY_NUM0(GameKeyFactory__s_getInstance_0)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_gameKeyEventSourceInterface = l_canvas
-            l_gameKeyEvent = jm_getInstanceForInput_2__hOO(FormInputProcessor__uget_gameKeyEventFactory((this)), (l_gameKeyEventSourceInterface), (l_gameKey))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_fireEvent_1__hO(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_gameKeyEvent))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(FormInputProcessor__uget_upGameKeyEventHandler((this)), (l_deviceId)), (l_gameKeyEvent))
-            IF (jexc <> 0) THEN
-                EXIT DO
+                FormInputProcessor__m_keyReleasedByDevice_3__pOII = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(FormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(FormInputProcessor__uget_commonStrings((this))), (this), jgetf_ADD_KEY_EVENT(FormInputProcessor__uget_gameInputStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             FormInputProcessor__m_keyReleasedByDevice_3__pOII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        FormInputProcessor__m_keyReleasedByDevice_3__pOII = 0
-        EXIT FUNCTION
-    END IF
     FormInputProcessor__m_keyReleasedByDevice_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

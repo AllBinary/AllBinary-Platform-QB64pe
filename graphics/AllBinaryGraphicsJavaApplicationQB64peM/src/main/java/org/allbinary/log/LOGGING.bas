@@ -300,12 +300,12 @@ FUNCTION LOGGING__init_1&& (this AS _INTEGER64, p_value AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LOGGING__initFields((this))
-    jdis = LOGGING__uset_name((this), (l_value))
-    jdis = jm_add_1__hS(LOGGING__sget_logging, (l_value))
-    IF (jexc <> 0) THEN
-        LOGGING__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LOGGING__uset_name((this), (l_value))
+        jdis = jm_add_1__hS(LOGGING__sget_logging, (l_value))
+        IF (jexc <> 0) THEN
+            LOGGING__init_1 = 0
+            EXIT FUNCTION
+        END IF
     LOGGING__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -325,14 +325,14 @@ FUNCTION LOGGING__s_contains_1__pO&& (p_logType AS _INTEGER64)
     DIM l_logType AS _INTEGER64
     jdis = LOGGING__clinit
     l_logType = p_logType
-    LOGGING__s_contains_1__pO = jm_contains_1__hS(LOGGING__sget_logging, jm_toString_0((l_logType)))
-    EXIT FUNCTION
+        LOGGING__s_contains_1__pO = jm_contains_1__hS(LOGGING__sget_logging, jm_toString_0((l_logType)))
+        EXIT FUNCTION
     LOGGING__s_contains_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LOGGING__m_toString_0&& (this AS _INTEGER64)
-    LOGGING__m_toString_0 = LOGGING__uget_name((this))
-    EXIT FUNCTION
+        LOGGING__m_toString_0 = LOGGING__uget_name((this))
+        EXIT FUNCTION
     LOGGING__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

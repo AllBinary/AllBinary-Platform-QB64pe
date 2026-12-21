@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION InputMappingEvent__init_1&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = AllBinaryEventObject__init_1((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        InputMappingEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = InputMappingEvent__initFields((this))
+        jdis = AllBinaryEventObject__init_1((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            InputMappingEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = InputMappingEvent__initFields((this))
     InputMappingEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,13 +63,13 @@ END FUNCTION
 FUNCTION InputMappingEvent__m_setInputToGameKeyMapping_1__pO&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_inputToGameKeyMapping AS _INTEGER64
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
-    jdis = InputMappingEvent__uset_inputToGameKeyMapping((this), (l_inputToGameKeyMapping))
+        jdis = InputMappingEvent__uset_inputToGameKeyMapping((this), (l_inputToGameKeyMapping))
     InputMappingEvent__m_setInputToGameKeyMapping_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMappingEvent__m_getInputToGameKeyMapping_0&& (this AS _INTEGER64)
-    InputMappingEvent__m_getInputToGameKeyMapping_0 = InputMappingEvent__uget_inputToGameKeyMapping((this))
-    EXIT FUNCTION
+        InputMappingEvent__m_getInputToGameKeyMapping_0 = InputMappingEvent__uget_inputToGameKeyMapping((this))
+        EXIT FUNCTION
     InputMappingEvent__m_getInputToGameKeyMapping_0 = 0
     EXIT FUNCTION
 END FUNCTION

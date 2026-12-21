@@ -45,11 +45,11 @@ FUNCTION RootStoreCategoryPropertiesFactory__init_1&& (this AS _INTEGER64, p_tra
         EXIT FUNCTION
     END IF
     jdis = RootStoreCategoryPropertiesFactory__initFields((this))
-    jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_1((l_transformInfoInterface)))
-    IF (jexc <> 0) THEN
-        RootStoreCategoryPropertiesFactory__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_1((l_transformInfoInterface)))
+        IF (jexc <> 0) THEN
+            RootStoreCategoryPropertiesFactory__init_1 = 0
+            EXIT FUNCTION
+        END IF
     RootStoreCategoryPropertiesFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,11 +76,11 @@ FUNCTION RootStoreCategoryPropertiesFactory__init_2&& (this AS _INTEGER64, p_tra
         EXIT FUNCTION
     END IF
     jdis = RootStoreCategoryPropertiesFactory__initFields((this))
-    jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_2((l_transformInfoInterface), (l_abPath)))
-    IF (jexc <> 0) THEN
-        RootStoreCategoryPropertiesFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_2((l_transformInfoInterface), (l_abPath)))
+        IF (jexc <> 0) THEN
+            RootStoreCategoryPropertiesFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
     RootStoreCategoryPropertiesFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,11 +107,11 @@ FUNCTION RootStoreCategoryPropertiesFactory__init_b_2&& (this AS _INTEGER64, p_t
         EXIT FUNCTION
     END IF
     jdis = RootStoreCategoryPropertiesFactory__initFields((this))
-    jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_2((l_transformInfoInterface), (l_node)))
-    IF (jexc <> 0) THEN
-        RootStoreCategoryPropertiesFactory__init_b_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_2((l_transformInfoInterface), (l_node)))
+        IF (jexc <> 0) THEN
+            RootStoreCategoryPropertiesFactory__init_b_2 = 0
+            EXIT FUNCTION
+        END IF
     RootStoreCategoryPropertiesFactory__init_b_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -138,11 +138,11 @@ FUNCTION RootStoreCategoryPropertiesFactory__init_c_2&& (this AS _INTEGER64, p_t
         EXIT FUNCTION
     END IF
     jdis = RootStoreCategoryPropertiesFactory__initFields((this))
-    jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_2((l_transformInfoInterface), (l_categoryPropertiesHashMap)))
-    IF (jexc <> 0) THEN
-        RootStoreCategoryPropertiesFactory__init_c_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RootStoreCategoryPropertiesFactory__uset_categoryPropertiesInterface((this), RootStoreCategoryProperties__new_2((l_transformInfoInterface), (l_categoryPropertiesHashMap)))
+        IF (jexc <> 0) THEN
+            RootStoreCategoryPropertiesFactory__init_c_2 = 0
+            EXIT FUNCTION
+        END IF
     RootStoreCategoryPropertiesFactory__init_c_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -161,33 +161,33 @@ END FUNCTION
 FUNCTION RootStoreCategoryPropertiesFactory__m_getInstance_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        RootStoreCategoryPropertiesFactory__m_getInstance_0 = RootStoreCategoryPropertiesFactory__uget_categoryPropertiesInterface((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
+        DO
+            RootStoreCategoryPropertiesFactory__m_getInstance_0 = RootStoreCategoryPropertiesFactory__uget_categoryPropertiesInterface((this))
             EXIT FUNCTION
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(RootStoreCategoryPropertiesFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(RootStoreCategoryPropertiesFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     RootStoreCategoryPropertiesFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

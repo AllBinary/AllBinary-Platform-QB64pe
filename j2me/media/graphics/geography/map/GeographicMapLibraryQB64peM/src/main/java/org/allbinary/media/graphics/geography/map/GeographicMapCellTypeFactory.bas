@@ -77,60 +77,60 @@ FUNCTION GeographicMapCellTypeFactory__new_0&&
 END FUNCTION
 FUNCTION GeographicMapCellTypeFactory__s_getInstance_0&&
     jdis = GeographicMapCellTypeFactory__clinit
-    GeographicMapCellTypeFactory__s_getInstance_0 = GeographicMapCellTypeFactory__sget_instance
-    EXIT FUNCTION
+        GeographicMapCellTypeFactory__s_getInstance_0 = GeographicMapCellTypeFactory__sget_instance
+        EXIT FUNCTION
     GeographicMapCellTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellTypeFactory__m_get_1__pI&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-    GeographicMapCellTypeFactory__m_get_1__pI = jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray((this)), (l_type))
-    EXIT FUNCTION
+        GeographicMapCellTypeFactory__m_get_1__pI = jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray((this)), (l_type))
+        EXIT FUNCTION
     GeographicMapCellTypeFactory__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellTypeFactory__m_getGeographicMapCellTypeArray_0&& (this AS _INTEGER64)
-    GeographicMapCellTypeFactory__m_getGeographicMapCellTypeArray_0 = GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray((this))
-    EXIT FUNCTION
+        GeographicMapCellTypeFactory__m_getGeographicMapCellTypeArray_0 = GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray((this))
+        EXIT FUNCTION
     GeographicMapCellTypeFactory__m_getGeographicMapCellTypeArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellTypeFactory__m_getStartType_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellTypeFactory__m_getStartType_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellTypeFactory__m_getStartType_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellTypeFactory__m_getStartType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellTypeFactory__m_getEndType_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellTypeFactory__m_getEndType_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellTypeFactory__m_getEndType_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellTypeFactory__m_getEndType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellTypeFactory__m_getEmptyType_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellTypeFactory__m_getEmptyType_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellTypeFactory__m_getEmptyType_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellTypeFactory__m_getEmptyType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellTypeFactory__m_isPath_1__pO&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
     DIM l_cellType AS _INTEGER64
     l_cellType = p_cellType
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellTypeFactory__m_isPath_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellTypeFactory__m_isPath_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellTypeFactory__m_isPath_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

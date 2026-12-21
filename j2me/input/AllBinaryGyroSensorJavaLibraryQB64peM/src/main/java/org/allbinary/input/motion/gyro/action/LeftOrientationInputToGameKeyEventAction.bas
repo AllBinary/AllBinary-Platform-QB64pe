@@ -45,25 +45,25 @@ FUNCTION LeftOrientationInputToGameKeyEventAction__initFields&& (this AS _INTEGE
 END FUNCTION
 FUNCTION LeftOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = LeftOrientationInputToGameKeyEventAction__clinit
-    IF (LeftOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = LeftOrientationInputToGameKeyEventAction__sset_instance(LeftOrientationInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            LeftOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (LeftOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = LeftOrientationInputToGameKeyEventAction__sset_instance(LeftOrientationInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                LeftOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    LeftOrientationInputToGameKeyEventAction__s_getInstance_0 = LeftOrientationInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        LeftOrientationInputToGameKeyEventAction__s_getInstance_0 = LeftOrientationInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     LeftOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LeftOrientationInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Left Action"), jgetf_LEFT(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        LeftOrientationInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LeftOrientationInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Left Action"), jgetf_LEFT(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            LeftOrientationInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LeftOrientationInputToGameKeyEventAction__initFields((this))
     LeftOrientationInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

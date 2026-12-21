@@ -51,21 +51,21 @@ FUNCTION HealPickedUpLayerInterfaceFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HealPickedUpLayerInterfaceFactory__s_init_0&&
     jdis = HealPickedUpLayerInterfaceFactory__clinit
-    jdis = HealPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(HealPickedUpLayerInterfaceFactory__new_0)
-    IF (jexc <> 0) THEN
-        HealPickedUpLayerInterfaceFactory__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HealPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(HealPickedUpLayerInterfaceFactory__new_0)
+        IF (jexc <> 0) THEN
+            HealPickedUpLayerInterfaceFactory__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
     HealPickedUpLayerInterfaceFactory__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealPickedUpLayerInterfaceFactory__init_0&& (this AS _INTEGER64)
-    jdis = PickedUpLayerInterfaceFactory__init_3((this), jgetf_HEAL(PickedUpLayerTypeFactory__s_getInstance_0), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(HealthResources__s_getInstance_0)), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(HealthResources__s_getInstance_0)), 0))
-    IF (jexc <> 0) THEN
-        HealPickedUpLayerInterfaceFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HealPickedUpLayerInterfaceFactory__initFields((this))
+        jdis = PickedUpLayerInterfaceFactory__init_3((this), jgetf_HEAL(PickedUpLayerTypeFactory__s_getInstance_0), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(HealthResources__s_getInstance_0)), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(HealthResources__s_getInstance_0)), 0))
+        IF (jexc <> 0) THEN
+            HealPickedUpLayerInterfaceFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HealPickedUpLayerInterfaceFactory__initFields((this))
     HealPickedUpLayerInterfaceFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,26 +82,26 @@ FUNCTION HealPickedUpLayerInterfaceFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealPickedUpLayerInterfaceFactory__m_getTotal_0&& (this AS _INTEGER64)
-    HealPickedUpLayerInterfaceFactory__m_getTotal_0 = 1
-    EXIT FUNCTION
+        HealPickedUpLayerInterfaceFactory__m_getTotal_0 = 1
+        EXIT FUNCTION
     HealPickedUpLayerInterfaceFactory__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealPickedUpLayerInterfaceFactory__s_getInstance_0&&
     jdis = HealPickedUpLayerInterfaceFactory__clinit
-    HealPickedUpLayerInterfaceFactory__s_getInstance_0 = HealPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface
-    EXIT FUNCTION
+        HealPickedUpLayerInterfaceFactory__s_getInstance_0 = HealPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface
+        EXIT FUNCTION
     HealPickedUpLayerInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealPickedUpLayerInterfaceFactory__m_process_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
-    jdis = jm_visit_1__hO(HealPickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
-    IF (jexc <> 0) THEN
-        HealPickedUpLayerInterfaceFactory__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_visit_1__hO(HealPickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
+        IF (jexc <> 0) THEN
+            HealPickedUpLayerInterfaceFactory__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HealPickedUpLayerInterfaceFactory__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

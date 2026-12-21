@@ -51,41 +51,41 @@ FUNCTION AdvancedRTSLayerFormFactory__init_2&& (this AS _INTEGER64, p_label AS _
         EXIT FUNCTION
     END IF
     jdis = AdvancedRTSLayerFormFactory__initFields((this))
-    l_scrollSelectionForm = ScrollSelectionForm__s_getNullScrollSelectionForm_0
-    IF (jexc <> 0) THEN
-        AdvancedRTSLayerFormFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        l_items = jm_getItems_0((l_itemArrayFactoryInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_scrollSelectionForm = RTSScrollSelectionFormFactory__s_getInstance_2__hSA((l_label), (l_items))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        l_scrollSelectionForm = ScrollSelectionForm__s_getNullScrollSelectionForm_0
         IF (jexc <> 0) THEN
             AdvancedRTSLayerFormFactory__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(AdvancedRTSLayerFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+        DO
+            l_items = jm_getItems_0((l_itemArrayFactoryInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_scrollSelectionForm = RTSScrollSelectionFormFactory__s_getInstance_2__hSA((l_label), (l_items))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AdvancedRTSLayerFormFactory__init_2 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(AdvancedRTSLayerFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                AdvancedRTSLayerFormFactory__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
         IF (jexc <> 0) THEN
             AdvancedRTSLayerFormFactory__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AdvancedRTSLayerFormFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdvancedRTSLayerFormFactory__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
+        jdis = AdvancedRTSLayerFormFactory__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
     AdvancedRTSLayerFormFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -104,8 +104,8 @@ END FUNCTION
 FUNCTION AdvancedRTSLayerFormFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_rtsLayer AS _INTEGER64)
     DIM l_rtsLayer AS _INTEGER64
     l_rtsLayer = p_rtsLayer
-    AdvancedRTSLayerFormFactory__m_getInstance_1__pO = AdvancedRTSLayerFormFactory__uget_scrollSelectionForm((this))
-    EXIT FUNCTION
+        AdvancedRTSLayerFormFactory__m_getInstance_1__pO = AdvancedRTSLayerFormFactory__uget_scrollSelectionForm((this))
+        EXIT FUNCTION
     AdvancedRTSLayerFormFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

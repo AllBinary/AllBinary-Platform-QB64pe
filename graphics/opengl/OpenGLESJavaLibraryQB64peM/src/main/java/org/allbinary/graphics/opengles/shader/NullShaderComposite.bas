@@ -45,8 +45,8 @@ FUNCTION NullShaderComposite__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NullShaderComposite__s_getInstance_0&&
     jdis = NullShaderComposite__clinit
-    NullShaderComposite__s_getInstance_0 = NullShaderComposite__sget_instance
-    EXIT FUNCTION
+        NullShaderComposite__s_getInstance_0 = NullShaderComposite__sget_instance
+        EXIT FUNCTION
     NullShaderComposite__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,17 +67,17 @@ FUNCTION NullShaderComposite__init_8&& (this AS _INTEGER64, p_requiresOpenGLVers
     l_colorOpenGLProcessor = p_colorOpenGLProcessor
     l_vertexOpenGLProcessor = p_vertexOpenGLProcessor
     l_disableProgramShaderOpenGLProcessor = p_disableProgramShaderOpenGLProcessor
-    jdis = ShaderComposite__init_8((this), (l_requiresOpenGLVersion), (l_shaderArray), (l_compositeShaderUpdater), (l_shaderInitializer), (l_modelViewProjection), (l_colorOpenGLProcessor), (l_vertexOpenGLProcessor), (l_disableProgramShaderOpenGLProcessor))
-    IF (jexc <> 0) THEN
-        NullShaderComposite__init_8 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullShaderComposite__initFields((this))
-    jdis = NullShaderComposite__uset_useProgramShaderOpenGLProcessor((this), NullOpenGLProcessorFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        NullShaderComposite__init_8 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ShaderComposite__init_8((this), (l_requiresOpenGLVersion), (l_shaderArray), (l_compositeShaderUpdater), (l_shaderInitializer), (l_modelViewProjection), (l_colorOpenGLProcessor), (l_vertexOpenGLProcessor), (l_disableProgramShaderOpenGLProcessor))
+        IF (jexc <> 0) THEN
+            NullShaderComposite__init_8 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullShaderComposite__initFields((this))
+        jdis = NullShaderComposite__uset_useProgramShaderOpenGLProcessor((this), NullOpenGLProcessorFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            NullShaderComposite__init_8 = 0
+            EXIT FUNCTION
+        END IF
     NullShaderComposite__init_8 = 0
     EXIT FUNCTION
 END FUNCTION

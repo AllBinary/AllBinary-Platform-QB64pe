@@ -45,25 +45,25 @@ FUNCTION LeftTouchInputToGameKeyEventAction__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LeftTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = LeftTouchInputToGameKeyEventAction__clinit
-    IF (LeftTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = LeftTouchInputToGameKeyEventAction__sset_instance(LeftTouchInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            LeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (LeftTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = LeftTouchInputToGameKeyEventAction__sset_instance(LeftTouchInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                LeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    LeftTouchInputToGameKeyEventAction__s_getInstance_0 = LeftTouchInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        LeftTouchInputToGameKeyEventAction__s_getInstance_0 = LeftTouchInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     LeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LeftTouchInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Left Action"), jgetf_LEFT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        LeftTouchInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LeftTouchInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Left Action"), jgetf_LEFT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            LeftTouchInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LeftTouchInputToGameKeyEventAction__initFields((this))
     LeftTouchInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

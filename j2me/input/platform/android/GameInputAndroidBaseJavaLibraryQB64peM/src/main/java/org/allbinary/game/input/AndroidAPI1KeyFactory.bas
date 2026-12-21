@@ -31,15 +31,15 @@ FUNCTION AndroidAPI1KeyFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AndroidAPI1KeyFactory__s_getInstance_0&&
     jdis = AndroidAPI1KeyFactory__clinit
-    IF (AndroidAPI1KeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = AndroidAPI1KeyFactory__sset_instance(AndroidAPI1KeyFactory__new_0)
-        IF (jexc <> 0) THEN
-            AndroidAPI1KeyFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (AndroidAPI1KeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = AndroidAPI1KeyFactory__sset_instance(AndroidAPI1KeyFactory__new_0)
+            IF (jexc <> 0) THEN
+                AndroidAPI1KeyFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    AndroidAPI1KeyFactory__s_getInstance_0 = AndroidAPI1KeyFactory__sget_instance
-    EXIT FUNCTION
+        AndroidAPI1KeyFactory__s_getInstance_0 = AndroidAPI1KeyFactory__sget_instance
+        EXIT FUNCTION
     AndroidAPI1KeyFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,20 +52,20 @@ FUNCTION MediaIOUtil__new_0&&
 END FUNCTION
 FUNCTION MediaIOUtil__s_getInstance_0&&
     jdis = MediaIOUtil__clinit
-    MediaIOUtil__s_getInstance_0 = MediaIOUtil__sget_instance
-    EXIT FUNCTION
+        MediaIOUtil__s_getInstance_0 = MediaIOUtil__sget_instance
+        EXIT FUNCTION
     MediaIOUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaIOUtil__m_getReaderFormatNames_0&& (this AS _INTEGER64)
-    MediaIOUtil__m_getReaderFormatNames_0 = ImageIO__s_getReaderFormatNames_0
-    EXIT FUNCTION
+        MediaIOUtil__m_getReaderFormatNames_0 = ImageIO__s_getReaderFormatNames_0
+        EXIT FUNCTION
     MediaIOUtil__m_getReaderFormatNames_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaIOUtil__m_getWriterFormatNames_0&& (this AS _INTEGER64)
-    MediaIOUtil__m_getWriterFormatNames_0 = ImageIO__s_getWriterFormatNames_0
-    EXIT FUNCTION
+        MediaIOUtil__m_getWriterFormatNames_0 = ImageIO__s_getWriterFormatNames_0
+        EXIT FUNCTION
     MediaIOUtil__m_getWriterFormatNames_0 = 0
     EXIT FUNCTION
 END FUNCTION

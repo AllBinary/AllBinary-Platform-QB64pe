@@ -21,12 +21,12 @@ FUNCTION XmlRpcException__init_2&& (this AS _INTEGER64, p_code AS _INTEGER64, p_
     DIM l_message AS _INTEGER64
     l_code = p_code
     l_message = p_message
-    jdis = Exception__init_1((this), (l_message))
-    IF (jexc <> 0) THEN
-        XmlRpcException__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = XmlRpcException__initFields((this))
+        jdis = Exception__init_1((this), (l_message))
+        IF (jexc <> 0) THEN
+            XmlRpcException__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = XmlRpcException__initFields((this))
     XmlRpcException__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

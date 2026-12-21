@@ -40,7 +40,7 @@ FUNCTION GenericProfile__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71119 AS _INTEGER64
+    DIM jfirst_N72417 AS _INTEGER64
     DIM l_profileNode AS _INTEGER64
     DIM l_genericProfileDataWorkerType AS _INTEGER64
     l_node = p_node
@@ -50,59 +50,60 @@ FUNCTION GenericProfile__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GenericProfile__initFields((this))
-    jdis = jm_setName_1__hS((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_node)))
-    IF (jexc <> 0) THEN
-        GenericProfile__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GenericProfile__uset_vector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        GenericProfile__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_nodeList = jm_getChildNodes_0((l_node))
-    IF (jexc <> 0) THEN
-        GenericProfile__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(GenericProfile__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Name: "), jm_getName_0((this))), jr_str(" Child Nodes: ")), jr_strOf(jm_getLength_0((l_nodeList)))), (this), jr_str("Contructor"))
-    IF (jexc <> 0) THEN
-        GenericProfile__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71119 = -1
-    DO
-        IF (NOT jfirst_N71119) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71119 = 0
-        IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
-            EXIT DO
-        END IF
-        l_profileNode = jm_item_1__hI((l_nodeList), (l_index))
+        jdis = jm_setName_1__hS((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_node)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfile__init_1 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_compareTo_1__hS(jm_getNodeName_0((l_profileNode)), GenericProfileDataWorkerData__sget_NAME) = 0) THEN
-            l_genericProfileDataWorkerType = GenericProfileDataWorkerType__s_getInstance_1__hO((l_profileNode))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_putF_3__hSOS(GenericProfile__uget_logUtil((this)), jr_concat(jr_str("Adding GenericProfileDataWorkerType: "), jm_toString_0((l_genericProfileDataWorkerType))), (this), jr_str("Contructor"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
+        jdis = GenericProfile__uset_vector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            GenericProfile__init_1 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GenericProfile__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        l_nodeList = jm_getChildNodes_0((l_node))
+        IF (jexc <> 0) THEN
+            GenericProfile__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(GenericProfile__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("Name: "), jm_getName_0((this))), jr_str(" Child Nodes: ")), jr_strOf(jm_getLength_0((l_nodeList)))), (this), jr_str("Contructor"))
+        IF (jexc <> 0) THEN
+            GenericProfile__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N72417 = -1
+            DO
+                IF (NOT jfirst_N72417) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N72417 = 0
+                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    EXIT DO
+                END IF
+            l_profileNode = jm_item_1__hI((l_nodeList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_profileNode)), GenericProfileDataWorkerData__sget_NAME) = 0) THEN
+                l_genericProfileDataWorkerType = GenericProfileDataWorkerType__s_getInstance_1__hO((l_profileNode))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_putF_3__hSOS(GenericProfile__uget_logUtil((this)), jr_concat(jr_str("Adding GenericProfileDataWorkerType: "), jm_toString_0((l_genericProfileDataWorkerType))), (this), jr_str("Contructor"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GenericProfile__init_1 = 0
+            EXIT FUNCTION
+        END IF
     GenericProfile__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -127,16 +128,16 @@ FUNCTION GenericProfile__init_b_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GenericProfile__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GenericProfile__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GenericProfile__uset_vector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        GenericProfile__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GenericProfile__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GenericProfile__uset_vector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            GenericProfile__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
     GenericProfile__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -153,32 +154,32 @@ FUNCTION GenericProfile__new_b_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfile__m_getGenericProfileDataWorkerTypeVector_0&& (this AS _INTEGER64)
-    GenericProfile__m_getGenericProfileDataWorkerTypeVector_0 = GenericProfile__uget_vector((this))
-    EXIT FUNCTION
+        GenericProfile__m_getGenericProfileDataWorkerTypeVector_0 = GenericProfile__uget_vector((this))
+        EXIT FUNCTION
     GenericProfile__m_getGenericProfileDataWorkerTypeVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfile__m_add_1__pO&& (this AS _INTEGER64, p_genericProfileDataWorkerType AS _INTEGER64)
     DIM l_genericProfileDataWorkerType AS _INTEGER64
     l_genericProfileDataWorkerType = p_genericProfileDataWorkerType
-    IF (jnot(jm_contains_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))) <> 0) THEN
-        jdis = jm_add_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))
+        IF (jnot(jm_contains_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))) <> 0) THEN
+            jdis = jm_add_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))
         IF (jexc <> 0) THEN
             GenericProfile__m_add_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        END IF
     GenericProfile__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfile__m_remove_1__pO&& (this AS _INTEGER64, p_genericProfileDataWorkerType AS _INTEGER64)
     DIM l_genericProfileDataWorkerType AS _INTEGER64
     l_genericProfileDataWorkerType = p_genericProfileDataWorkerType
-    jdis = jm_remove_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))
-    IF (jexc <> 0) THEN
-        GenericProfile__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_remove_1__hO(GenericProfile__uget_vector((this)), (l_genericProfileDataWorkerType))
+        IF (jexc <> 0) THEN
+            GenericProfile__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GenericProfile__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -187,70 +188,71 @@ FUNCTION GenericProfile__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71978 AS _INTEGER64
+    DIM jfirst_N73276 AS _INTEGER64
     DIM l_genericProfileDataWorkerType AS _INTEGER64
     l_document = p_document
-    l_node = ModDomHelper__s_createTextNode_3__hOSS((l_document), GenericProfileData__sget_NAME, GenericProfile__uget_name((this)))
-    IF (jexc <> 0) THEN
-        GenericProfile__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(GenericProfile__uget_vector((this)))
-    IF (jexc <> 0) THEN
-        GenericProfile__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71978 = -1
-    DO
-        IF (NOT jfirst_N71978) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71978 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_genericProfileDataWorkerType = jm_get_1__hI(GenericProfile__uget_vector((this)), (l_index))
+        l_node = ModDomHelper__s_createTextNode_3__hOSS((l_document), GenericProfileData__sget_NAME, GenericProfile__uget_name((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfile__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_genericProfileDataWorkerType), (l_document)))
+        l_size = jm_size_0(GenericProfile__uget_vector((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfile__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GenericProfile__m_toXmlNode_1__pO = 0
+        
+            l_index = 0
+            jfirst_N73276 = -1
+            DO
+                IF (NOT jfirst_N73276) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N73276 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_genericProfileDataWorkerType = jm_get_1__hI(GenericProfile__uget_vector((this)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_genericProfileDataWorkerType), (l_document)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GenericProfile__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GenericProfile__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    GenericProfile__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     GenericProfile__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfile__m_getName_0&& (this AS _INTEGER64)
-    GenericProfile__m_getName_0 = GenericProfile__uget_name((this))
-    EXIT FUNCTION
+        GenericProfile__m_getName_0 = GenericProfile__uget_name((this))
+        EXIT FUNCTION
     GenericProfile__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfile__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = GenericProfile__uset_name((this), (l_name))
+        jdis = GenericProfile__uset_name((this), (l_name))
     GenericProfile__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfile__m_getGenericProfileActions_0&& (this AS _INTEGER64)
-    GenericProfile__m_getGenericProfileActions_0 = GenericProfile__uget_genericProfileActions((this))
-    EXIT FUNCTION
+        GenericProfile__m_getGenericProfileActions_0 = GenericProfile__uget_genericProfileActions((this))
+        EXIT FUNCTION
     GenericProfile__m_getGenericProfileActions_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfile__m_setGenericProfileActions_1__pO&& (this AS _INTEGER64, p_genericProfileActions AS _INTEGER64)
     DIM l_genericProfileActions AS _INTEGER64
     l_genericProfileActions = p_genericProfileActions
-    jdis = GenericProfile__uset_genericProfileActions((this), (l_genericProfileActions))
+        jdis = GenericProfile__uset_genericProfileActions((this), (l_genericProfileActions))
     GenericProfile__m_setGenericProfileActions_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

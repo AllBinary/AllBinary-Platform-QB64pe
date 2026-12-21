@@ -60,43 +60,44 @@ FUNCTION InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0&&
     DIM l_index AS _INTEGER64
     DIM jfirst_N67200 AS _INTEGER64
     jdis = InputAutomationTypeDefaultComboBoxModelFactory__clinit
-    l_defaultComboBoxModel = DefaultComboBoxModel__new_0
-    IF (jexc <> 0) THEN
-        InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_set = jm_keySet_0(jm_get_0(InputRobotFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_nameArray = jm_toArray_0((l_set))
-    IF (jexc <> 0) THEN
-        InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_nameArray))
-    l_index = 0
-    jfirst_N67200 = -1
-    DO
-        IF (NOT jfirst_N67200) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67200 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addElement_1__hO((l_defaultComboBoxModel), jr_aget((l_nameArray), (l_index)))
+        l_defaultComboBoxModel = DefaultComboBoxModel__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
+        l_set = jm_keySet_0(jm_get_0(InputRobotFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_nameArray = jm_toArray_0((l_set))
+        IF (jexc <> 0) THEN
+            InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jr_alen((l_nameArray))
+        
+            l_index = 0
+            jfirst_N67200 = -1
+            DO
+                IF (NOT jfirst_N67200) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67200 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_addElement_1__hO((l_defaultComboBoxModel), jr_aget((l_nameArray), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = l_defaultComboBoxModel
         EXIT FUNCTION
-    END IF
-    InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = l_defaultComboBoxModel
-    EXIT FUNCTION
     InputAutomationTypeDefaultComboBoxModelFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

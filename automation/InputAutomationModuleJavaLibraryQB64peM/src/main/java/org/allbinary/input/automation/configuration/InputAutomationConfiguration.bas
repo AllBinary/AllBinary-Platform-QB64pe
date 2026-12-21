@@ -73,32 +73,32 @@ FUNCTION InputAutomationConfiguration__new_0&&
 END FUNCTION
 FUNCTION InputAutomationConfiguration__s_getFile_0&&
     jdis = InputAutomationConfiguration__clinit
-    InputAutomationConfiguration__s_getFile_0 = File__new_1(InputAutomationConfiguration__uget_FILENAME(0))
-    EXIT FUNCTION
+        InputAutomationConfiguration__s_getFile_0 = File__new_1(InputAutomationConfiguration__uget_FILENAME(0))
+        EXIT FUNCTION
     InputAutomationConfiguration__s_getFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationConfiguration__m_isInstalled_0&& (this AS _INTEGER64)
-    InputAutomationConfiguration__m_isInstalled_0 = InputAutomationConfiguration__uget_installed((this))
-    EXIT FUNCTION
+        InputAutomationConfiguration__m_isInstalled_0 = InputAutomationConfiguration__uget_installed((this))
+        EXIT FUNCTION
     InputAutomationConfiguration__m_isInstalled_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationConfiguration__m_setInstalled_1__pZ&& (this AS _INTEGER64, p_installed AS _INTEGER64)
     DIM l_installed AS _INTEGER64
     l_installed = p_installed
-    jdis = InputAutomationConfiguration__uset_installed((this), (l_installed))
-    jdis = jm_putF_3__hSOS(InputAutomationConfiguration__uget_logUtil((this)), jr_concat(jr_str("Installed: "), jr_strOfBool((l_installed))), (this), jr_str("setIntalled"))
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_setInstalled_1__pZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = InputAutomationConfiguration__uset_installed((this), (l_installed))
+        jdis = jm_putF_3__hSOS(InputAutomationConfiguration__uget_logUtil((this)), jr_concat(jr_str("Installed: "), jr_strOfBool((l_installed))), (this), jr_str("setIntalled"))
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_setInstalled_1__pZ = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationConfiguration__m_setInstalled_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationConfiguration__m_getInputAutomationModuleConfigurationList_0&& (this AS _INTEGER64)
-    InputAutomationConfiguration__m_getInputAutomationModuleConfigurationList_0 = InputAutomationConfiguration__uget_inputAutomationModuleConfigurationList((this))
-    EXIT FUNCTION
+        InputAutomationConfiguration__m_getInputAutomationModuleConfigurationList_0 = InputAutomationConfiguration__uget_inputAutomationModuleConfigurationList((this))
+        EXIT FUNCTION
     InputAutomationConfiguration__m_getInputAutomationModuleConfigurationList_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,46 +107,46 @@ FUNCTION InputAutomationConfiguration__m_save_0&& (this AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_jaxbContext AS _INTEGER64
     DIM l_marshaller AS _INTEGER64
-    l_document = DomDocumentHelper__s_create_0
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_file = File__new_1(InputAutomationConfiguration__uget_FILENAME((this)))
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_copy_2__hOO(FileUtil__s_getInstance_0, AbPath__new_2(jm_getAbsolutePath_0((l_file)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)), AbPath__new_2(jr_concat(jm_getAbsolutePath_0((l_file)), jr_str(".bak.xml")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_jaxbContext = JAXBContext__s_newInstance_1__hU(jr_str("InputAutomationConfiguration"))
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_marshaller = jm_createMarshaller_0((l_jaxbContext))
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setProperty_2__hUZ((l_marshaller), Marshaller__sget_JAXB_FORMATTED_OUTPUT, 1)
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_marshal_2__hOO((l_marshaller), (this), (l_document))
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DomDocumentFileHelper__s_save_2__hUO(FileWrapperUtil__s_wrapFile_1__hO((l_file)), (l_document))
-    IF (jexc <> 0) THEN
-        InputAutomationConfiguration__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_document = DomDocumentHelper__s_create_0
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_file = File__new_1(InputAutomationConfiguration__uget_FILENAME((this)))
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_copy_2__hOO(FileUtil__s_getInstance_0, AbPath__new_2(jm_getAbsolutePath_0((l_file)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)), AbPath__new_2(jr_concat(jm_getAbsolutePath_0((l_file)), jr_str(".bak.xml")), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_jaxbContext = JAXBContext__s_newInstance_1__hU(jr_str("InputAutomationConfiguration"))
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_marshaller = jm_createMarshaller_0((l_jaxbContext))
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setProperty_2__hUZ((l_marshaller), Marshaller__sget_JAXB_FORMATTED_OUTPUT, 1)
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_marshal_2__hOO((l_marshaller), (this), (l_document))
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DomDocumentFileHelper__s_save_2__hUO(FileWrapperUtil__s_wrapFile_1__hO((l_file)), (l_document))
+        IF (jexc <> 0) THEN
+            InputAutomationConfiguration__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationConfiguration__m_save_0 = 0
     EXIT FUNCTION
 END FUNCTION

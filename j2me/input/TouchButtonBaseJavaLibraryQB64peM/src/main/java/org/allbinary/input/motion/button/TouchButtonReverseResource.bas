@@ -45,18 +45,18 @@ FUNCTION TouchButtonReverseResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonReverseResource__s_getInstance_0&&
     jdis = TouchButtonReverseResource__clinit
-    TouchButtonReverseResource__s_getInstance_0 = TouchButtonReverseResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonReverseResource__s_getInstance_0 = TouchButtonReverseResource__sget_instance
+        EXIT FUNCTION
     TouchButtonReverseResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonReverseResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_reverse_64_by_64.png"), jr_str("/touch_button_reverse_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonReverseResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonReverseResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_reverse_64_by_64.png"), jr_str("/touch_button_reverse_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonReverseResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonReverseResource__initFields((this))
     TouchButtonReverseResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -62,58 +62,58 @@ FUNCTION LicenseRegistrationUtil__s_process_2__pOS&& (p_abeClientInformation AS 
     jdis = LicenseRegistrationUtil__clinit
     l_abeClientInformation = p_abeClientInformation
     l_registrationId = p_registrationId
-    DO
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
+        DO
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = PreLogUtil__s_put_3__hSSS(jr_concat(jgetf_START_LABEL(CommonLabels__s_getInstance_0), jr_str("License Registration")), jr_str("LicenseRegistrationUtil"), jgetf_PROCESS((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_registrationConfiguration = RegistrationConfiguration__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setRegistrationCode_1__hS((l_registrationConfiguration), (l_registrationId))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_write_0((l_registrationConfiguration))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_hashtable = jm_toHashtable_0((l_abeClientInformation))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_2__hSS((l_hashtable), jgetf_NAME(RegistrationConfiguration__s_getInstance_0), (l_registrationId))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_2__hSS((l_hashtable), jr_str("message"), jm_get_0(SpecialMessageUtil__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_get_1__hO(XmlRpcRemoteLicenseRegistrationClient__new_1((l_abeClientInformation)), (l_hashtable))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_putOE_4__hSSSU(jr_str("License Registration Exception"), jr_str("LicenseRegistrationUtil"), jr_str("License Registration"), (l_e))
+            IF (jexc <> 0) THEN
+                LicenseRegistrationUtil__s_process_2__pOS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = PreLogUtil__s_put_3__hSSS(jr_concat(jgetf_START_LABEL(CommonLabels__s_getInstance_0), jr_str("License Registration")), jr_str("LicenseRegistrationUtil"), jgetf_PROCESS((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_registrationConfiguration = RegistrationConfiguration__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setRegistrationCode_1__hS((l_registrationConfiguration), (l_registrationId))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_write_0((l_registrationConfiguration))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_hashtable = jm_toHashtable_0((l_abeClientInformation))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_put_2__hSS((l_hashtable), jgetf_NAME(RegistrationConfiguration__s_getInstance_0), (l_registrationId))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_put_2__hSS((l_hashtable), jr_str("message"), jm_get_0(SpecialMessageUtil__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_get_1__hO(XmlRpcRemoteLicenseRegistrationClient__new_1((l_abeClientInformation)), (l_hashtable))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_putOE_4__hSSSU(jr_str("License Registration Exception"), jr_str("LicenseRegistrationUtil"), jr_str("License Registration"), (l_e))
         IF (jexc <> 0) THEN
             LicenseRegistrationUtil__s_process_2__pOS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        LicenseRegistrationUtil__s_process_2__pOS = 0
-        EXIT FUNCTION
-    END IF
     LicenseRegistrationUtil__s_process_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION

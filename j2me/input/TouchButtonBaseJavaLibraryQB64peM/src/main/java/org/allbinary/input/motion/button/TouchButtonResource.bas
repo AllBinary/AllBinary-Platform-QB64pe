@@ -34,8 +34,8 @@ FUNCTION TouchButtonResource__init_2&& (this AS _INTEGER64, p_resource AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = TouchButtonResource__initFields((this))
-    jdis = TouchButtonResource__uset_RESOURCE((this), (l_resource))
-    jdis = TouchButtonResource__uset_HINT((this), (l_hint))
+        jdis = TouchButtonResource__uset_RESOURCE((this), (l_resource))
+        jdis = TouchButtonResource__uset_HINT((this), (l_hint))
     TouchButtonResource__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

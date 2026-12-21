@@ -40,7 +40,7 @@ FUNCTION PreGameLockableFormPaintableFactory__init_1&& (this AS _INTEGER64, p_lo
         EXIT FUNCTION
     END IF
     jdis = PreGameLockableFormPaintableFactory__initFields((this))
-    jdis = PreGameLockableFormPaintableFactory__uset_lockedIndex((this), (l_lockedIndex))
+        jdis = PreGameLockableFormPaintableFactory__uset_lockedIndex((this), (l_lockedIndex))
     PreGameLockableFormPaintableFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,8 +59,8 @@ END FUNCTION
 FUNCTION PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
     DIM l_paintableForm AS _INTEGER64
     l_paintableForm = p_paintableForm
-    PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = PreGameLockablePaintable__new_2((l_paintableForm), PreGameLockableFormPaintableFactory__uget_lockedIndex((this)))
-    EXIT FUNCTION
+        PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = PreGameLockablePaintable__new_2((l_paintableForm), PreGameLockableFormPaintableFactory__uget_lockedIndex((this)))
+        EXIT FUNCTION
     PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

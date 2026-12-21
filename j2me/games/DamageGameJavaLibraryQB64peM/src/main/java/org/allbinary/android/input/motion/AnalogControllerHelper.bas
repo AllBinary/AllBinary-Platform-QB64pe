@@ -65,7 +65,7 @@ FUNCTION AnalogControllerHelper__init_1&& (this AS _INTEGER64, p_reduceTimeFacto
         EXIT FUNCTION
     END IF
     jdis = AnalogControllerHelper__initFields((this))
-    jdis = AnalogControllerHelper__uset_reduceTimeFactor((this), (l_reduceTimeFactor))
+        jdis = AnalogControllerHelper__uset_reduceTimeFactor((this), (l_reduceTimeFactor))
     AnalogControllerHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,14 +86,14 @@ FUNCTION AnalogControllerHelper__m_right_2__pOI&& (this AS _INTEGER64, p_collida
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     l_xAnalogValue = p_xAnalogValue
-    jdis = jsetf_delay(AnalogControllerHelper__uget_rightTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) - l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
-    IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_rightTimeElapsedHelper((this))) <> 0) THEN
-        jdis = jm_right_0((l_collidableDestroyableDamageableLayer))
-        IF (jexc <> 0) THEN
-            AnalogControllerHelper__m_right_2__pOI = 0
-            EXIT FUNCTION
+        jdis = jsetf_delay(AnalogControllerHelper__uget_rightTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) - l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
+        IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_rightTimeElapsedHelper((this))) <> 0) THEN
+            jdis = jm_right_0((l_collidableDestroyableDamageableLayer))
+            IF (jexc <> 0) THEN
+                AnalogControllerHelper__m_right_2__pOI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     AnalogControllerHelper__m_right_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,14 +102,14 @@ FUNCTION AnalogControllerHelper__m_left_2__pOI&& (this AS _INTEGER64, p_collidab
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     l_xAnalogValue = p_xAnalogValue
-    jdis = jsetf_delay(AnalogControllerHelper__uget_leftTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) + l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
-    IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_leftTimeElapsedHelper((this))) <> 0) THEN
-        jdis = jm_left_0((l_collidableDestroyableDamageableLayer))
-        IF (jexc <> 0) THEN
-            AnalogControllerHelper__m_left_2__pOI = 0
-            EXIT FUNCTION
+        jdis = jsetf_delay(AnalogControllerHelper__uget_leftTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) + l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
+        IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_leftTimeElapsedHelper((this))) <> 0) THEN
+            jdis = jm_left_0((l_collidableDestroyableDamageableLayer))
+            IF (jexc <> 0) THEN
+                AnalogControllerHelper__m_left_2__pOI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     AnalogControllerHelper__m_left_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,14 +118,14 @@ FUNCTION AnalogControllerHelper__m_up_2__pOI&& (this AS _INTEGER64, p_collidable
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     l_xAnalogValue = p_xAnalogValue
-    jdis = jsetf_delay(AnalogControllerHelper__uget_upTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) - l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
-    IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_upTimeElapsedHelper((this))) <> 0) THEN
-        jdis = jm_up_0((l_collidableDestroyableDamageableLayer))
-        IF (jexc <> 0) THEN
-            AnalogControllerHelper__m_up_2__pOI = 0
-            EXIT FUNCTION
+        jdis = jsetf_delay(AnalogControllerHelper__uget_upTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) - l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
+        IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_upTimeElapsedHelper((this))) <> 0) THEN
+            jdis = jm_up_0((l_collidableDestroyableDamageableLayer))
+            IF (jexc <> 0) THEN
+                AnalogControllerHelper__m_up_2__pOI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     AnalogControllerHelper__m_up_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -134,14 +134,14 @@ FUNCTION AnalogControllerHelper__m_down_2__pOI&& (this AS _INTEGER64, p_collidab
     DIM l_xAnalogValue AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
     l_xAnalogValue = p_xAnalogValue
-    jdis = jsetf_delay(AnalogControllerHelper__uget_downTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) + l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
-    IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_downTimeElapsedHelper((this))) <> 0) THEN
-        jdis = jm_down_0((l_collidableDestroyableDamageableLayer))
-        IF (jexc <> 0) THEN
-            AnalogControllerHelper__m_down_2__pOI = 0
-            EXIT FUNCTION
+        jdis = jsetf_delay(AnalogControllerHelper__uget_downTimeElapsedHelper((this)), (jishr((ji((AnalogControllerHelper__uget_SCALE_VALUE((this)) + l_xAnalogValue))), AnalogControllerHelper__uget_reduceTimeFactor((this)))))
+        IF (jm_isTimeTNT_0(AnalogControllerHelper__uget_downTimeElapsedHelper((this))) <> 0) THEN
+            jdis = jm_down_0((l_collidableDestroyableDamageableLayer))
+            IF (jexc <> 0) THEN
+                AnalogControllerHelper__m_down_2__pOI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     AnalogControllerHelper__m_down_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION

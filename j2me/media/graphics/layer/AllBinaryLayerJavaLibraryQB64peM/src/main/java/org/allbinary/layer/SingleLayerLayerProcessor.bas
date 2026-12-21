@@ -31,12 +31,12 @@ FUNCTION SingleLayerLayerProcessor__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SingleLayerLayerProcessor__init_0&& (this AS _INTEGER64)
-    jdis = LayerProcessor__init_1((this), SingleLayerLayerManager__new_0)
-    IF (jexc <> 0) THEN
-        SingleLayerLayerProcessor__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SingleLayerLayerProcessor__initFields((this))
+        jdis = LayerProcessor__init_1((this), SingleLayerLayerManager__new_0)
+        IF (jexc <> 0) THEN
+            SingleLayerLayerProcessor__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SingleLayerLayerProcessor__initFields((this))
     SingleLayerLayerProcessor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -56,16 +56,16 @@ FUNCTION SingleLayerLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_all
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_layerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_layerManager = jm_getLayerManager_0((this))
-    IF (jexc <> 0) THEN
-        SingleLayerLayerProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_processAt_3__hOOI((this), (l_allBinaryLayerManager), jm_getLayerAt_1__hI((l_layerManager), 0), 0)
-    IF (jexc <> 0) THEN
-        SingleLayerLayerProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_layerManager = jm_getLayerManager_0((this))
+        IF (jexc <> 0) THEN
+            SingleLayerLayerProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_processAt_3__hOOI((this), (l_allBinaryLayerManager), jm_getLayerAt_1__hI((l_layerManager), 0), 0)
+        IF (jexc <> 0) THEN
+            SingleLayerLayerProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     SingleLayerLayerProcessor__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

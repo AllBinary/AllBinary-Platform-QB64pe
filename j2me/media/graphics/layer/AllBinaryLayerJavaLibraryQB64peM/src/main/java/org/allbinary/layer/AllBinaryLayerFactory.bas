@@ -40,7 +40,7 @@ FUNCTION AllBinaryLayerFactory__init_1&& (this AS _INTEGER64, p_rectangle AS _IN
         EXIT FUNCTION
     END IF
     jdis = AllBinaryLayerFactory__initFields((this))
-    jdis = AllBinaryLayerFactory__uset_rectangle((this), (l_rectangle))
+        jdis = AllBinaryLayerFactory__uset_rectangle((this), (l_rectangle))
     AllBinaryLayerFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION AllBinaryLayerFactory__new_1&& (p_rectangle AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryLayerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    AllBinaryLayerFactory__m_getInstance_0 = AllBinaryLayer__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), AllBinaryLayerFactory__uget_rectangle((this)), ViewPosition__s_getInstanceD_0)
-    EXIT FUNCTION
+        AllBinaryLayerFactory__m_getInstance_0 = AllBinaryLayer__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), AllBinaryLayerFactory__uget_rectangle((this)), ViewPosition__s_getInstanceD_0)
+        EXIT FUNCTION
     AllBinaryLayerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -60,11 +60,11 @@ FUNCTION PreLogUtil__s_put_3__pSOS&& (p_specialMessage AS _INTEGER64, p_anyType 
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    jdis = PreLogUtil__s_putOE_4__hSOSU((l_specialMessage), (l_anyType), (l_functionName), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_put_3__pSOS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PreLogUtil__s_putOE_4__hSOSU((l_specialMessage), (l_anyType), (l_functionName), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_put_3__pSOS = 0
+            EXIT FUNCTION
+        END IF
     PreLogUtil__s_put_3__pSOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,11 +78,11 @@ FUNCTION PreLogUtil__s_putOE_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyTy
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putOE_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putOE_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
     PreLogUtil__s_putOE_4__pSOSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,11 +96,11 @@ FUNCTION PreLogUtil__s_putSE_4__pSSSO&& (p_specialMessage AS _INTEGER64, p_class
     l_className = p_className
     l_functionName = p_functionName
     l_exception = p_exception
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putSE_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putSE_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
     PreLogUtil__s_putSE_4__pSSSO = 0
     EXIT FUNCTION
 END FUNCTION

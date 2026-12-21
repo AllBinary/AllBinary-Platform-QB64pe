@@ -53,7 +53,7 @@ FUNCTION CreditCardType__init_1&& (this AS _INTEGER64, p_cardType AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CreditCardType__initFields((this))
-    jdis = CreditCardType__uset_name((this), (l_cardType))
+        jdis = CreditCardType__uset_name((this), (l_cardType))
     CreditCardType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,8 +70,8 @@ FUNCTION CreditCardType__new_1&& (p_cardType AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CreditCardType__m_toString_0&& (this AS _INTEGER64)
-    CreditCardType__m_toString_0 = CreditCardType__uget_name((this))
-    EXIT FUNCTION
+        CreditCardType__m_toString_0 = CreditCardType__uget_name((this))
+        EXIT FUNCTION
     CreditCardType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

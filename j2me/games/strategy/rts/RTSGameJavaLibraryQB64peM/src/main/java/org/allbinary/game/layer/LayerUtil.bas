@@ -77,78 +77,78 @@ FUNCTION LayerUtil__s_toString_4__pOIII&& (p_hashtable AS _INTEGER64, p_x AS _IN
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        l_positionStrings = PositionStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), LayerUtil__sget_HASHTABLE)
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_hashtable)))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_x))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_y))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_z))
+        IF (jexc <> 0) THEN
+            LayerUtil__s_toString_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        LayerUtil__s_toString_4__pOIII = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    l_positionStrings = PositionStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), LayerUtil__sget_HASHTABLE)
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_hashtable)))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_x))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_y))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_z))
-    IF (jexc <> 0) THEN
-        LayerUtil__s_toString_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    LayerUtil__s_toString_4__pOIII = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     LayerUtil__s_toString_4__pOIII = 0
     EXIT FUNCTION
 END FUNCTION

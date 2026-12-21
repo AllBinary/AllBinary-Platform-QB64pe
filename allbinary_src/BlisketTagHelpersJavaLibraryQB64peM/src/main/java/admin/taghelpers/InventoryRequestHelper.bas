@@ -54,21 +54,21 @@ FUNCTION InventoryRequestHelper__init_2&& (this AS _INTEGER64, p_propertiesHashM
         EXIT FUNCTION
     END IF
     jdis = InventoryRequestHelper__initFields((this))
-    l_inventoryTag = jm_get_1__hS((l_propertiesHashMap), AbTagData__sget_PARENT)
-    IF (jexc <> 0) THEN
-        InventoryRequestHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_itemView = jm_getInventoryItemView_1__hO(InventoryItemViewParentTagHelper__s_getInstance_0, (l_inventoryTag))
-    IF (jexc <> 0) THEN
-        InventoryRequestHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = InventoryRequestHelper__uset_itemInterface((this), jm_getItemInterface_0((l_itemView)))
-    IF (jexc <> 0) THEN
-        InventoryRequestHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        l_inventoryTag = jm_get_1__hS((l_propertiesHashMap), AbTagData__sget_PARENT)
+        IF (jexc <> 0) THEN
+            InventoryRequestHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        l_itemView = jm_getInventoryItemView_1__hO(InventoryItemViewParentTagHelper__s_getInstance_0, (l_inventoryTag))
+        IF (jexc <> 0) THEN
+            InventoryRequestHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = InventoryRequestHelper__uset_itemInterface((this), jm_getItemInterface_0((l_itemView)))
+        IF (jexc <> 0) THEN
+            InventoryRequestHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
     InventoryRequestHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,48 +90,48 @@ FUNCTION InventoryRequestHelper__m_insert_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_dataMappingInterface = jm_getItemInterface_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_values = jm_toVector_0((l_dataMappingInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_insert_1__hO(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), (l_values))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_success = jr_str("Successfully Added Product")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
+        DO
+            l_dataMappingInterface = jm_getItemInterface_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        InventoryRequestHelper__m_insert_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to add item to Inventory")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings((this))), (this), jr_str("insert()"), (l_e))
+            l_values = jm_toVector_0((l_dataMappingInterface))
             IF (jexc <> 0) THEN
-                InventoryRequestHelper__m_insert_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
+            jdis = jm_insert_1__hO(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), (l_values))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_success = jr_str("Successfully Added Product")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("insert()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            InventoryRequestHelper__m_insert_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to add item to Inventory")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings((this))), (this), jr_str("insert()"), (l_e))
+                IF (jexc <> 0) THEN
+                    InventoryRequestHelper__m_insert_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            InventoryRequestHelper__m_insert_0 = l_error
+            EXIT FUNCTION
         END IF
-        InventoryRequestHelper__m_insert_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InventoryRequestHelper__m_insert_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            InventoryRequestHelper__m_insert_0 = 0
+            EXIT FUNCTION
+        END IF
     InventoryRequestHelper__m_insert_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -142,75 +142,75 @@ FUNCTION InventoryRequestHelper__m_delete_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_dataMappingInterface = jm_getItemInterface_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_id = jm_getKey_0((l_dataMappingInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_deleteWhere_2__hSS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), jgetf_ID(InventoryRequestHelper__uget_basicItemData((this))), (l_id))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Successfully Removed the item with "))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_ID(InventoryRequestHelper__uget_basicItemData((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("="))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_id))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" from to the Inventory table"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_success = jm_toString_0((l_stringBuffer))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil((this)), (l_success), (this), jgetf_DO_START_TAG(InventoryRequestHelper__uget_tagStrings((this))))
+        DO
+            l_dataMappingInterface = jm_getItemInterface_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        InventoryRequestHelper__m_delete_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to remove item with from Inventory")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings((this))), (this), jgetf_DO_START_TAG(InventoryRequestHelper__uget_tagStrings((this))), (l_e))
+            l_id = jm_getKey_0((l_dataMappingInterface))
             IF (jexc <> 0) THEN
-                InventoryRequestHelper__m_delete_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
+            jdis = jm_deleteWhere_2__hSS(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), jgetf_ID(InventoryRequestHelper__uget_basicItemData((this))), (l_id))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_stringBuffer = StringMaker__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Successfully Removed the item with "))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_ID(InventoryRequestHelper__uget_basicItemData((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("="))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_id))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" from to the Inventory table"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_success = jm_toString_0((l_stringBuffer))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil((this)), (l_success), (this), jgetf_DO_START_TAG(InventoryRequestHelper__uget_tagStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            InventoryRequestHelper__m_delete_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to remove item with from Inventory")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings((this))), (this), jgetf_DO_START_TAG(InventoryRequestHelper__uget_tagStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    InventoryRequestHelper__m_delete_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            InventoryRequestHelper__m_delete_0 = l_error
+            EXIT FUNCTION
         END IF
-        InventoryRequestHelper__m_delete_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InventoryRequestHelper__m_delete_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            InventoryRequestHelper__m_delete_0 = 0
+            EXIT FUNCTION
+        END IF
     InventoryRequestHelper__m_delete_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -218,50 +218,50 @@ FUNCTION InventoryRequestHelper__m_update_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        jdis = jm_delete_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_insert_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_success = jr_str("Item Successfully Updated")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("update()"))
+        DO
+            jdis = jm_delete_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        InventoryRequestHelper__m_update_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed To Update Item")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
+            jdis = jm_insert_0((this))
             IF (jexc <> 0) THEN
-                InventoryRequestHelper__m_update_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
+            l_success = jr_str("Item Successfully Updated")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(InventoryRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("update()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            InventoryRequestHelper__m_update_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed To Update Item")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(InventoryRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(InventoryRequestHelper__uget_commonStrings((this))), (this), jr_str("update()"), (l_e))
+                IF (jexc <> 0) THEN
+                    InventoryRequestHelper__m_update_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            InventoryRequestHelper__m_update_0 = l_error
+            EXIT FUNCTION
         END IF
-        InventoryRequestHelper__m_update_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InventoryRequestHelper__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            InventoryRequestHelper__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     InventoryRequestHelper__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventoryRequestHelper__m_getItemInterface_0&& (this AS _INTEGER64)
-    InventoryRequestHelper__m_getItemInterface_0 = InventoryRequestHelper__uget_itemInterface((this))
-    EXIT FUNCTION
+        InventoryRequestHelper__m_getItemInterface_0 = InventoryRequestHelper__uget_itemInterface((this))
+        EXIT FUNCTION
     InventoryRequestHelper__m_getItemInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

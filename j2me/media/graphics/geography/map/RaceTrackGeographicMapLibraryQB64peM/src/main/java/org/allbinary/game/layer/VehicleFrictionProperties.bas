@@ -46,26 +46,26 @@ FUNCTION VehicleFrictionProperties__init_4&& (this AS _INTEGER64, p_tireFriction
         EXIT FUNCTION
     END IF
     jdis = VehicleFrictionProperties__initFields((this))
-    jdis = VehicleFrictionProperties__uset_TIRE_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_tireFriction)))
-    IF (jexc <> 0) THEN
-        VehicleFrictionProperties__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VehicleFrictionProperties__uset_BRAKE_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_brakeFriction)))
-    IF (jexc <> 0) THEN
-        VehicleFrictionProperties__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VehicleFrictionProperties__uset_AIR_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_airFriction)))
-    IF (jexc <> 0) THEN
-        VehicleFrictionProperties__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VehicleFrictionProperties__uset_CRASH_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_crashFriction)))
-    IF (jexc <> 0) THEN
-        VehicleFrictionProperties__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = VehicleFrictionProperties__uset_TIRE_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_tireFriction)))
+        IF (jexc <> 0) THEN
+            VehicleFrictionProperties__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VehicleFrictionProperties__uset_BRAKE_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_brakeFriction)))
+        IF (jexc <> 0) THEN
+            VehicleFrictionProperties__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VehicleFrictionProperties__uset_AIR_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_airFriction)))
+        IF (jexc <> 0) THEN
+            VehicleFrictionProperties__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VehicleFrictionProperties__uset_CRASH_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_crashFriction)))
+        IF (jexc <> 0) THEN
+            VehicleFrictionProperties__init_4 = 0
+            EXIT FUNCTION
+        END IF
     VehicleFrictionProperties__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,26 +82,26 @@ FUNCTION VehicleFrictionProperties__new_4&& (p_tireFriction AS _INTEGER64, p_bra
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleFrictionProperties__m_getTireFrictionNominator_0&& (this AS _INTEGER64)
-    VehicleFrictionProperties__m_getTireFrictionNominator_0 = VehicleFrictionProperties__uget_TIRE_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        VehicleFrictionProperties__m_getTireFrictionNominator_0 = VehicleFrictionProperties__uget_TIRE_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     VehicleFrictionProperties__m_getTireFrictionNominator_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleFrictionProperties__m_getBrakeFrictionNominator_0&& (this AS _INTEGER64)
-    VehicleFrictionProperties__m_getBrakeFrictionNominator_0 = VehicleFrictionProperties__uget_BRAKE_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        VehicleFrictionProperties__m_getBrakeFrictionNominator_0 = VehicleFrictionProperties__uget_BRAKE_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     VehicleFrictionProperties__m_getBrakeFrictionNominator_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleFrictionProperties__m_getAirFrictionNominator_0&& (this AS _INTEGER64)
-    VehicleFrictionProperties__m_getAirFrictionNominator_0 = VehicleFrictionProperties__uget_AIR_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        VehicleFrictionProperties__m_getAirFrictionNominator_0 = VehicleFrictionProperties__uget_AIR_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     VehicleFrictionProperties__m_getAirFrictionNominator_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleFrictionProperties__m_getCrashFrictionNominator_0&& (this AS _INTEGER64)
-    VehicleFrictionProperties__m_getCrashFrictionNominator_0 = VehicleFrictionProperties__uget_CRASH_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        VehicleFrictionProperties__m_getCrashFrictionNominator_0 = VehicleFrictionProperties__uget_CRASH_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     VehicleFrictionProperties__m_getCrashFrictionNominator_0 = 0
     EXIT FUNCTION
 END FUNCTION

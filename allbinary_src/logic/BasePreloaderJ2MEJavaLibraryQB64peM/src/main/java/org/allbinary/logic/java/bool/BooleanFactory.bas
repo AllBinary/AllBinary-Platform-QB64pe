@@ -97,21 +97,21 @@ FUNCTION BooleanFactory__new_0&&
 END FUNCTION
 FUNCTION BooleanFactory__s_getInstance_0&&
     jdis = BooleanFactory__clinit
-    BooleanFactory__s_getInstance_0 = BooleanFactory__sget_instance
-    EXIT FUNCTION
+        BooleanFactory__s_getInstance_0 = BooleanFactory__sget_instance
+        EXIT FUNCTION
     BooleanFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BooleanFactory__m_toStringb_1__pZ&& (this AS _INTEGER64, p_bool AS _INTEGER64)
     DIM l_bool AS _INTEGER64
     l_bool = p_bool
-    IF (l_bool <> 0) THEN
-        BooleanFactory__m_toStringb_1__pZ = BooleanFactory__uget_TRUE_STRING((this))
-        EXIT FUNCTION
-    ELSE
-        BooleanFactory__m_toStringb_1__pZ = BooleanFactory__uget_FALSE_STRING((this))
-        EXIT FUNCTION
-    END IF
+        IF (l_bool <> 0) THEN
+            BooleanFactory__m_toStringb_1__pZ = BooleanFactory__uget_TRUE_STRING((this))
+            EXIT FUNCTION
+        ELSE
+            BooleanFactory__m_toStringb_1__pZ = BooleanFactory__uget_FALSE_STRING((this))
+            EXIT FUNCTION
+        END IF
     BooleanFactory__m_toStringb_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION

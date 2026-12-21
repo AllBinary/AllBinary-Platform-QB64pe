@@ -45,8 +45,8 @@ FUNCTION GeographicMapCellHistoryProgressBase__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GeographicMapCellHistoryProgressBase__s_getInstance_0&&
     jdis = GeographicMapCellHistoryProgressBase__clinit
-    GeographicMapCellHistoryProgressBase__s_getInstance_0 = GeographicMapCellHistoryProgressBase__sget_instance
-    EXIT FUNCTION
+        GeographicMapCellHistoryProgressBase__s_getInstance_0 = GeographicMapCellHistoryProgressBase__sget_instance
+        EXIT FUNCTION
     GeographicMapCellHistoryProgressBase__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,20 +73,20 @@ FUNCTION GeographicMapCellHistoryProgressBase__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistoryProgressBase__m_init_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellHistoryProgressBase__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellHistoryProgressBase__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellHistoryProgressBase__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellHistoryProgressBase__m_isAnyProgress_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellHistoryProgressBase__m_isAnyProgress_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellHistoryProgressBase__m_isAnyProgress_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellHistoryProgressBase__m_isAnyProgress_0 = 0
     EXIT FUNCTION
 END FUNCTION

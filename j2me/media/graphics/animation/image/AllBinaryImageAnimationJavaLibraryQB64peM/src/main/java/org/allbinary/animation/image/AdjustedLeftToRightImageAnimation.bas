@@ -42,17 +42,17 @@ FUNCTION AdjustedLeftToRightImageAnimation__init_5&& (this AS _INTEGER64, p_imag
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = LeftToRightImageAnimation__init_3((this), (l_image), (l_sequenceArray), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AdjustedLeftToRightImageAnimation__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdjustedLeftToRightImageAnimation__initFields((this))
-    jdis = jm_init_2__hII((this), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AdjustedLeftToRightImageAnimation__init_5 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LeftToRightImageAnimation__init_3((this), (l_image), (l_sequenceArray), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AdjustedLeftToRightImageAnimation__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdjustedLeftToRightImageAnimation__initFields((this))
+        jdis = jm_init_2__hII((this), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AdjustedLeftToRightImageAnimation__init_5 = 0
+            EXIT FUNCTION
+        END IF
     AdjustedLeftToRightImageAnimation__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,8 +73,8 @@ FUNCTION AdjustedLeftToRightImageAnimation__m_init_2__pII&& (this AS _INTEGER64,
     DIM l_dy AS _INTEGER64
     l_dx = p_dx
     l_dy = p_dy
-    jdis = AdjustedLeftToRightImageAnimation__uset_dx((this), (l_dx))
-    jdis = AdjustedLeftToRightImageAnimation__uset_dy((this), (l_dy))
+        jdis = AdjustedLeftToRightImageAnimation__uset_dx((this), (l_dx))
+        jdis = AdjustedLeftToRightImageAnimation__uset_dy((this), (l_dy))
     AdjustedLeftToRightImageAnimation__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,11 +85,11 @@ FUNCTION AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGE
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = LeftToRightImageAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedLeftToRightImageAnimation__uget_dx((this)))), ji((l_y + AdjustedLeftToRightImageAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LeftToRightImageAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedLeftToRightImageAnimation__uget_dx((this)))), ji((l_y + AdjustedLeftToRightImageAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AdjustedLeftToRightImageAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -46,15 +46,15 @@ FUNCTION TouchMotionGestureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchMotionGestureFactory__s_getInstance_0&&
     jdis = TouchMotionGestureFactory__clinit
-    IF (TouchMotionGestureFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0)
-        IF (jexc <> 0) THEN
-            TouchMotionGestureFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (TouchMotionGestureFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = TouchMotionGestureFactory__sset_instance(TouchMotionGestureFactory__new_0)
+            IF (jexc <> 0) THEN
+                TouchMotionGestureFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    TouchMotionGestureFactory__s_getInstance_0 = TouchMotionGestureFactory__sget_instance
-    EXIT FUNCTION
+        TouchMotionGestureFactory__s_getInstance_0 = TouchMotionGestureFactory__sget_instance
+        EXIT FUNCTION
     TouchMotionGestureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,81 +66,81 @@ FUNCTION TouchMotionGestureFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TouchMotionGestureFactory__initFields((this))
-    l_MAX = jgetf_MAX(InputFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_LEFT((this), MotionGestureInput__new_2(ji((l_MAX - 3)), jr_str("Left Touch")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_RIGHT((this), MotionGestureInput__new_2(ji((l_MAX - 4)), jr_str("Right Touch")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_UP((this), MotionGestureInput__new_2(ji((l_MAX - 5)), jr_str("Up Touch")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_DOWN((this), MotionGestureInput__new_2(ji((l_MAX - 6)), jr_str("Down Touch")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_PRESSED((this), MotionGestureInput__new_2(ji((l_MAX - 7)), jr_str("Screen Press")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_RELEASED((this), MotionGestureInput__new_2(ji((l_MAX - 8)), jr_str("Released")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_DIAGONAL_DOWN_RIGHT((this), MotionGestureInput__new_2(ji((l_MAX - 9)), jr_str("Diagonal Dn R")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_DIAGONAL_DOWN_LEFT((this), MotionGestureInput__new_2(ji((l_MAX - 10)), jr_str("Diagonal Dn L")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_DIAGONAL_UP_RIGHT((this), MotionGestureInput__new_2(ji((l_MAX - 11)), jr_str("Diagonal Up R")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_DIAGONAL_UP_LEFT((this), MotionGestureInput__new_2(ji((l_MAX - 12)), jr_str("Diagonal Up L")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_SCROLL_UP((this), MotionGestureInput__new_2(ji((l_MAX - 13)), jr_str("Scroll Up")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_SCROLL_DOWN((this), MotionGestureInput__new_2(ji((l_MAX - 14)), jr_str("Scroll Down")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_NO_MOTION((this), MotionGestureInput__new_2(ji((l_MAX - 2)), jr_str("No Motion")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchMotionGestureFactory__uset_LAST_MOTION((this), MotionGestureInput__new_2(ji((l_MAX - 19)), jr_str("Last Motion")))
-    IF (jexc <> 0) THEN
-        TouchMotionGestureFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_MAX = jgetf_MAX(InputFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_LEFT((this), MotionGestureInput__new_2(ji((l_MAX - 3)), jr_str("Left Touch")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_RIGHT((this), MotionGestureInput__new_2(ji((l_MAX - 4)), jr_str("Right Touch")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_UP((this), MotionGestureInput__new_2(ji((l_MAX - 5)), jr_str("Up Touch")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_DOWN((this), MotionGestureInput__new_2(ji((l_MAX - 6)), jr_str("Down Touch")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_PRESSED((this), MotionGestureInput__new_2(ji((l_MAX - 7)), jr_str("Screen Press")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_RELEASED((this), MotionGestureInput__new_2(ji((l_MAX - 8)), jr_str("Released")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_DIAGONAL_DOWN_RIGHT((this), MotionGestureInput__new_2(ji((l_MAX - 9)), jr_str("Diagonal Dn R")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_DIAGONAL_DOWN_LEFT((this), MotionGestureInput__new_2(ji((l_MAX - 10)), jr_str("Diagonal Dn L")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_DIAGONAL_UP_RIGHT((this), MotionGestureInput__new_2(ji((l_MAX - 11)), jr_str("Diagonal Up R")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_DIAGONAL_UP_LEFT((this), MotionGestureInput__new_2(ji((l_MAX - 12)), jr_str("Diagonal Up L")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_SCROLL_UP((this), MotionGestureInput__new_2(ji((l_MAX - 13)), jr_str("Scroll Up")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_SCROLL_DOWN((this), MotionGestureInput__new_2(ji((l_MAX - 14)), jr_str("Scroll Down")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_NO_MOTION((this), MotionGestureInput__new_2(ji((l_MAX - 2)), jr_str("No Motion")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchMotionGestureFactory__uset_LAST_MOTION((this), MotionGestureInput__new_2(ji((l_MAX - 19)), jr_str("Last Motion")))
+        IF (jexc <> 0) THEN
+            TouchMotionGestureFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TouchMotionGestureFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

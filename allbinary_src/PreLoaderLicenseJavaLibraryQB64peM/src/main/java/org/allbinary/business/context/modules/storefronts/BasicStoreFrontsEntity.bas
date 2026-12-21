@@ -42,17 +42,17 @@ FUNCTION BasicStoreFrontsEntity__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicStoreFrontsEntity__init_0&& (this AS _INTEGER64)
-    jdis = InitSql__init_1((this), UserDbInitInfo__new_0)
-    IF (jexc <> 0) THEN
-        BasicStoreFrontsEntity__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicStoreFrontsEntity__initFields((this))
-    jdis = jm_setTable_1__hS((this), BasicStoreFrontsEntity__uget_tableName((this)))
-    IF (jexc <> 0) THEN
-        BasicStoreFrontsEntity__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = InitSql__init_1((this), UserDbInitInfo__new_0)
+        IF (jexc <> 0) THEN
+            BasicStoreFrontsEntity__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicStoreFrontsEntity__initFields((this))
+        jdis = jm_setTable_1__hS((this), BasicStoreFrontsEntity__uget_tableName((this)))
+        IF (jexc <> 0) THEN
+            BasicStoreFrontsEntity__init_0 = 0
+            EXIT FUNCTION
+        END IF
     BasicStoreFrontsEntity__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,37 +73,37 @@ FUNCTION BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS&& (this AS _INTE
     DIM l_keysAndValues AS _INTEGER64
     DIM l_storeHashMap AS _INTEGER64
     l_name = p_name
-    l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_keysAndValues), jgetf_NAME(StoreFrontData__s_getInstance_0), (l_name))
-    IF (jexc <> 0) THEN
-        BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_storeHashMap = InitSql__m_getRow_1__hO((this), (l_keysAndValues))
-    IF (jexc <> 0) THEN
-        BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_storeHashMap = 0) THEN
-        jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such Store: "), (l_name))))
+        l_keysAndValues = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
             BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(BasicStoreFrontsEntity__uget_logUtil((this)), jr_concat(jr_str("StoreFront: "), jm_toString_0((l_storeHashMap))), (this), jr_str("getStore()"))
+        jdis = jm_put_2__hSS((l_keysAndValues), jgetf_NAME(StoreFrontData__s_getInstance_0), (l_name))
         IF (jexc <> 0) THEN
             BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = BasicStoreFront__new_1((l_storeHashMap))
-    EXIT FUNCTION
+        l_storeHashMap = InitSql__m_getRow_1__hO((this), (l_keysAndValues))
+        IF (jexc <> 0) THEN
+            BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_storeHashMap = 0) THEN
+            jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such Store: "), (l_name))))
+        IF (jexc <> 0) THEN
+            BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        END IF
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(BasicStoreFrontsEntity__uget_logUtil((this)), jr_concat(jr_str("StoreFront: "), jm_toString_0((l_storeHashMap))), (this), jr_str("getStore()"))
+            IF (jexc <> 0) THEN
+                BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = BasicStoreFront__new_1((l_storeHashMap))
+        EXIT FUNCTION
     BasicStoreFrontsEntity__m_getStoreFrontInterface_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

@@ -41,21 +41,21 @@ FUNCTION AdvertisementAreaConstraints__init_1&& (this AS _INTEGER64, p_document 
         EXIT FUNCTION
     END IF
     jdis = AdvertisementAreaConstraints__initFields((this))
-    l_node = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(AdvertisementAreaData__s_getInstance_0), jm_getChildNodes_0((l_document)))
-    IF (jexc <> 0) THEN
-        AdvertisementAreaConstraints__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdvertisementAreaConstraints__uset_displayInBrowserContraintsInterface((this), DisplayInBrowserContraints__new_1((l_node)))
-    IF (jexc <> 0) THEN
-        AdvertisementAreaConstraints__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdvertisementAreaConstraints__uset_twoDimensionConstraintsInterface((this), TwoDimensionalConstraint__new_1((l_node)))
-    IF (jexc <> 0) THEN
-        AdvertisementAreaConstraints__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        l_node = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME(AdvertisementAreaData__s_getInstance_0), jm_getChildNodes_0((l_document)))
+        IF (jexc <> 0) THEN
+            AdvertisementAreaConstraints__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdvertisementAreaConstraints__uset_displayInBrowserContraintsInterface((this), DisplayInBrowserContraints__new_1((l_node)))
+        IF (jexc <> 0) THEN
+            AdvertisementAreaConstraints__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdvertisementAreaConstraints__uset_twoDimensionConstraintsInterface((this), TwoDimensionalConstraint__new_1((l_node)))
+        IF (jexc <> 0) THEN
+            AdvertisementAreaConstraints__init_1 = 0
+            EXIT FUNCTION
+        END IF
     AdvertisementAreaConstraints__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,26 +74,26 @@ END FUNCTION
 FUNCTION AdvertisementAreaConstraints__m_setDisplayInBrowserContraints_1__pO&& (this AS _INTEGER64, p_displayInBrowserContraintsInterface AS _INTEGER64)
     DIM l_displayInBrowserContraintsInterface AS _INTEGER64
     l_displayInBrowserContraintsInterface = p_displayInBrowserContraintsInterface
-    jdis = AdvertisementAreaConstraints__uset_displayInBrowserContraintsInterface((this), (l_displayInBrowserContraintsInterface))
+        jdis = AdvertisementAreaConstraints__uset_displayInBrowserContraintsInterface((this), (l_displayInBrowserContraintsInterface))
     AdvertisementAreaConstraints__m_setDisplayInBrowserContraints_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementAreaConstraints__m_getTwoDimensionContraints_1__pO&& (this AS _INTEGER64, p_twoDimensionConstraintsInterface AS _INTEGER64)
     DIM l_twoDimensionConstraintsInterface AS _INTEGER64
     l_twoDimensionConstraintsInterface = p_twoDimensionConstraintsInterface
-    jdis = AdvertisementAreaConstraints__uset_twoDimensionConstraintsInterface((this), (l_twoDimensionConstraintsInterface))
+        jdis = AdvertisementAreaConstraints__uset_twoDimensionConstraintsInterface((this), (l_twoDimensionConstraintsInterface))
     AdvertisementAreaConstraints__m_getTwoDimensionContraints_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementAreaConstraints__m_getDisplayInBrowserContraints_0&& (this AS _INTEGER64)
-    AdvertisementAreaConstraints__m_getDisplayInBrowserContraints_0 = AdvertisementAreaConstraints__uget_displayInBrowserContraintsInterface((this))
-    EXIT FUNCTION
+        AdvertisementAreaConstraints__m_getDisplayInBrowserContraints_0 = AdvertisementAreaConstraints__uget_displayInBrowserContraintsInterface((this))
+        EXIT FUNCTION
     AdvertisementAreaConstraints__m_getDisplayInBrowserContraints_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementAreaConstraints__m_getTwoDimensionContraints_0&& (this AS _INTEGER64)
-    AdvertisementAreaConstraints__m_getTwoDimensionContraints_0 = AdvertisementAreaConstraints__uget_twoDimensionConstraintsInterface((this))
-    EXIT FUNCTION
+        AdvertisementAreaConstraints__m_getTwoDimensionContraints_0 = AdvertisementAreaConstraints__uget_twoDimensionConstraintsInterface((this))
+        EXIT FUNCTION
     AdvertisementAreaConstraints__m_getTwoDimensionContraints_0 = 0
     EXIT FUNCTION
 END FUNCTION

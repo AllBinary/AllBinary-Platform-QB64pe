@@ -59,23 +59,23 @@ FUNCTION RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO&& (this AS _
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    l_artificialIntelligenceInterface = jr_newArray(2)
-    IF (jexc <> 0) THEN
-        RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = 0
+        l_artificialIntelligenceInterface = jr_newArray(2)
+        IF (jexc <> 0) THEN
+            RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_artificialIntelligenceInterface), 0, RandomPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput)))
+        IF (jexc <> 0) THEN
+            RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_artificialIntelligenceInterface), 1, TimedFireAI__new_3(1800, (l_ownerLayerInterface), (l_gameInput)))
+        IF (jexc <> 0) THEN
+            RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = ArrayAI__new_3((l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
         EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_artificialIntelligenceInterface), 0, RandomPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput)))
-    IF (jexc <> 0) THEN
-        RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_artificialIntelligenceInterface), 1, TimedFireAI__new_3(1800, (l_ownerLayerInterface), (l_gameInput)))
-    IF (jexc <> 0) THEN
-        RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = ArrayAI__new_3((l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
     RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

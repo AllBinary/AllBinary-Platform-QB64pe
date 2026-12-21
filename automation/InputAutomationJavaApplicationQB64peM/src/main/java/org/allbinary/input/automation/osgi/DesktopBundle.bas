@@ -58,55 +58,56 @@ FUNCTION DesktopBundle__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = DesktopBundle__initFields((this))
-    l_bundleContext = InputAutomationBundleActivator__s_getBundleContext_0
-    IF (jexc <> 0) THEN
-        DesktopBundle__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_bundleContext <> 0) THEN
-        l_bundleArray = jm_getBundles_0((l_bundleContext))
+        l_bundleContext = InputAutomationBundleActivator__s_getBundleContext_0
         IF (jexc <> 0) THEN
             DesktopBundle__init_0 = 0
             EXIT FUNCTION
         END IF
-        l_index = 0
-        jfirst_N67271 = -1
-        DO
-            IF (NOT jfirst_N67271) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N67271 = 0
-            IF (NOT (l_index < jr_alen((l_bundleArray)))) THEN
-                EXIT DO
-            END IF
-            l_bundle = jr_aget((l_bundleArray), (l_index))
+        IF (l_bundleContext <> 0) THEN
+            l_bundleArray = jm_getBundles_0((l_bundleContext))
             IF (jexc <> 0) THEN
-                EXIT DO
+                DesktopBundle__init_0 = 0
+                EXIT FUNCTION
             END IF
-            l_symbolicName = jm_getSymbolicName_0((l_bundle))
+            
+                l_index = 0
+                jfirst_N67271 = -1
+                DO
+                    IF (NOT jfirst_N67271) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N67271 = 0
+                    IF (NOT (l_index < jr_alen((l_bundleArray)))) THEN
+                        EXIT DO
+                    END IF
+                l_bundle = jr_aget((l_bundleArray), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_symbolicName = jm_getSymbolicName_0((l_bundle))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (jm_compareTo_1__hS((l_symbolicName), DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME) = 0) THEN
+                    jdis = DesktopBundle__uset_bundle((this), (l_bundle))
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
-                EXIT DO
+                DesktopBundle__init_0 = 0
+                EXIT FUNCTION
             END IF
-            IF (jm_compareTo_1__hS((l_symbolicName), DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME) = 0) THEN
-                jdis = DesktopBundle__uset_bundle((this), (l_bundle))
+        ELSE
+            l_textJDialog = BasicTextJDialog__new_1(jr_str("BundlContext is Null"))
+            IF (jexc <> 0) THEN
+                DesktopBundle__init_0 = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            DesktopBundle__init_0 = 0
-            EXIT FUNCTION
+            jdis = jm_setVisible_1__hZ((l_textJDialog), 1)
+            IF (jexc <> 0) THEN
+                DesktopBundle__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        l_textJDialog = BasicTextJDialog__new_1(jr_str("BundlContext is Null"))
-        IF (jexc <> 0) THEN
-            DesktopBundle__init_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setVisible_1__hZ((l_textJDialog), 1)
-        IF (jexc <> 0) THEN
-            DesktopBundle__init_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     DesktopBundle__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,11 +124,11 @@ FUNCTION DesktopBundle__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DesktopBundle__m_start_0&& (this AS _INTEGER64)
-    jdis = jm_start_0(DesktopBundle__uget_bundle((this)))
-    IF (jexc <> 0) THEN
-        DesktopBundle__m_start_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_start_0(DesktopBundle__uget_bundle((this)))
+        IF (jexc <> 0) THEN
+            DesktopBundle__m_start_0 = 0
+            EXIT FUNCTION
+        END IF
     DesktopBundle__m_start_0 = 0
     EXIT FUNCTION
 END FUNCTION

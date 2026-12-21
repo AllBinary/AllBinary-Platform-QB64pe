@@ -45,16 +45,16 @@ END FUNCTION
 FUNCTION CryptFileReader__m_get_1__pO&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64)
     DIM l_fileAbPath AS _INTEGER64
     l_fileAbPath = p_fileAbPath
-    CryptFileReader__m_get_1__pO = 0
-    EXIT FUNCTION
+        CryptFileReader__m_get_1__pO = 0
+        EXIT FUNCTION
     CryptFileReader__m_get_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CryptFileReader__m_getInputStream_1__pO&& (this AS _INTEGER64, p_fileAbPath AS _INTEGER64)
     DIM l_fileAbPath AS _INTEGER64
     l_fileAbPath = p_fileAbPath
-    CryptFileReader__m_getInputStream_1__pO = 0
-    EXIT FUNCTION
+        CryptFileReader__m_getInputStream_1__pO = 0
+        EXIT FUNCTION
     CryptFileReader__m_getInputStream_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

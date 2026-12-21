@@ -136,35 +136,35 @@ FUNCTION HtmlTable__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64, p_cell
         EXIT FUNCTION
     END IF
     jdis = HtmlTable__initFields((this))
-    jdis = HtmlTable__uset_before((this), (l_before))
-    jdis = HtmlTable__uset_cellpadding((this), (l_cellpadding))
-    jdis = HtmlTable__uset_cellspacing((this), (l_cellspacing))
-    jdis = HtmlTable__uset_after((this), (l_after))
-    jdis = HtmlTable__uset_htmlRowsVector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        HtmlTable__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_BORDER((this)), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        HtmlTable__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_CELLPADDING((this)), HtmlTable__uget_cellpadding((this)))
-    IF (jexc <> 0) THEN
-        HtmlTable__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_CELLSPACING((this)), HtmlTable__uget_cellspacing((this)))
-    IF (jexc <> 0) THEN
-        HtmlTable__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_STYLE((this)), HtmlTable__uget_BORDERCOLLAPSE((this)))
-    IF (jexc <> 0) THEN
-        HtmlTable__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlTable__uset_before((this), (l_before))
+        jdis = HtmlTable__uset_cellpadding((this), (l_cellpadding))
+        jdis = HtmlTable__uset_cellspacing((this), (l_cellspacing))
+        jdis = HtmlTable__uset_after((this), (l_after))
+        jdis = HtmlTable__uset_htmlRowsVector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            HtmlTable__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_BORDER((this)), jgetf_ZERO(CommonPhoneStrings__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            HtmlTable__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_CELLPADDING((this)), HtmlTable__uget_cellpadding((this)))
+        IF (jexc <> 0) THEN
+            HtmlTable__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_CELLSPACING((this)), HtmlTable__uget_cellspacing((this)))
+        IF (jexc <> 0) THEN
+            HtmlTable__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlTable__u_addAttribute_2__hSS((this), HtmlTable__uget_STYLE((this)), HtmlTable__uget_BORDERCOLLAPSE((this)))
+        IF (jexc <> 0) THEN
+            HtmlTable__init_4 = 0
+            EXIT FUNCTION
+        END IF
     HtmlTable__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -183,18 +183,18 @@ END FUNCTION
 FUNCTION HtmlTable__m_addRow_1__pO&& (this AS _INTEGER64, p_htmlRow AS _INTEGER64)
     DIM l_htmlRow AS _INTEGER64
     l_htmlRow = p_htmlRow
-    IF (HtmlTable__uget_numberOfColumns((this)) < jm_getNumberOfColumns_0((l_htmlRow))) THEN
-        jdis = HtmlTable__uset_numberOfColumns((this), jm_getNumberOfColumns_0((l_htmlRow)))
+        IF (HtmlTable__uget_numberOfColumns((this)) < jm_getNumberOfColumns_0((l_htmlRow))) THEN
+            jdis = HtmlTable__uset_numberOfColumns((this), jm_getNumberOfColumns_0((l_htmlRow)))
         IF (jexc <> 0) THEN
             HtmlTable__m_addRow_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_add_1__hO(HtmlTable__uget_htmlRowsVector((this)), (l_htmlRow))
-    IF (jexc <> 0) THEN
-        HtmlTable__m_addRow_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        END IF
+        jdis = jm_add_1__hO(HtmlTable__uget_htmlRowsVector((this)), (l_htmlRow))
+        IF (jexc <> 0) THEN
+            HtmlTable__m_addRow_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HtmlTable__m_addRow_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -208,79 +208,81 @@ FUNCTION HtmlTable__m_toString_0&& (this AS _INTEGER64)
     DIM l_value AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM jfirst_N70003 AS _INTEGER64
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HtmlTable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_result = jgetf_EMPTY_STRING((l_stringUtil))
-    l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlTable__uget_otherAttributes((this))))
-    IF (jexc <> 0) THEN
-        HtmlTable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_result = HtmlTable__uget_before((this))
-    l_result = jr_concat((l_result), HtmlTable__uget_START((this)))
-    l_result = jr_concat((l_result), jr_str(" "))
-    l_i = 0
-    jfirst_N69551 = -1
-    DO
-        IF (NOT jfirst_N69551) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N69551 = 0
-        IF (NOT (l_i < jr_alen((l_attributeKeys)))) THEN
-            EXIT DO
-        END IF
-        l_key = jr_aget((l_attributeKeys), (l_i))
+        l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            HtmlTable__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        l_value = jm_get_1__hS(HtmlTable__uget_otherAttributes((this)), (l_key))
+        l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlTable__uget_otherAttributes((this))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HtmlTable__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
-            l_result = jr_concat((l_result), (l_key))
-            l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
-            l_result = jr_concat((l_result), (l_value))
-            l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        HtmlTable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_result = jr_concat((l_result), HtmlTable__uget_END((this)))
-    l_size = jm_size_0(HtmlTable__uget_htmlRowsVector((this)))
-    IF (jexc <> 0) THEN
-        HtmlTable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N70003 = -1
-    DO
-        IF (NOT jfirst_N70003) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N70003 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_result = jr_concat((l_result), jm_toString_0(jm_get_1__hI(HtmlTable__uget_htmlRowsVector((this)), (l_i))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
+        l_result = HtmlTable__uget_before((this))
+        l_result = jr_concat((l_result), HtmlTable__uget_START((this)))
         l_result = jr_concat((l_result), jr_str(" "))
-    LOOP
-    IF (jexc <> 0) THEN
-        HtmlTable__m_toString_0 = 0
+        
+            l_i = 0
+            jfirst_N69551 = -1
+            DO
+                IF (NOT jfirst_N69551) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N69551 = 0
+                IF (NOT (l_i < jr_alen((l_attributeKeys)))) THEN
+                    EXIT DO
+                END IF
+            l_key = jr_aget((l_attributeKeys), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_value = jm_get_1__hS(HtmlTable__uget_otherAttributes((this)), (l_key))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+                l_result = jr_concat((l_result), (l_key))
+                l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
+                l_result = jr_concat((l_result), (l_value))
+                l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            HtmlTable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_result = jr_concat((l_result), HtmlTable__uget_END((this)))
+        l_size = jm_size_0(HtmlTable__uget_htmlRowsVector((this)))
+        IF (jexc <> 0) THEN
+            HtmlTable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_i = 0
+            jfirst_N70003 = -1
+            DO
+                IF (NOT jfirst_N70003) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N70003 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_result = jr_concat((l_result), jm_toString_0(jm_get_1__hI(HtmlTable__uget_htmlRowsVector((this)), (l_i))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jr_concat((l_result), jr_str(" "))
+            LOOP
+        IF (jexc <> 0) THEN
+            HtmlTable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_result = jr_concat((l_result), HtmlTable__uget_ENDTAG((this)))
+        l_result = jr_concat((l_result), HtmlTable__uget_after((this)))
+        HtmlTable__m_toString_0 = l_result
         EXIT FUNCTION
-    END IF
-    l_result = jr_concat((l_result), HtmlTable__uget_ENDTAG((this)))
-    l_result = jr_concat((l_result), HtmlTable__uget_after((this)))
-    HtmlTable__m_toString_0 = l_result
-    EXIT FUNCTION
     HtmlTable__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

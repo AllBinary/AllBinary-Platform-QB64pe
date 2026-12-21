@@ -71,7 +71,7 @@ END FUNCTION
 FUNCTION Animation__m_setAlpha_1__pI&& (this AS _INTEGER64, p_alpha AS _INTEGER64)
     DIM l_alpha AS _INTEGER64
     l_alpha = p_alpha
-    jdis = Animation__uset_alphaP((this), (l_alpha))
+        jdis = Animation__uset_alphaP((this), (l_alpha))
     Animation__m_setAlpha_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,11 +86,11 @@ FUNCTION Animation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INTE
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_setBasicColorP3_3__hOOI(Animation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
-    IF (jexc <> 0) THEN
-        Animation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setBasicColorP3_3__hOOI(Animation__uget_basicSetColorUtil((this)), (l_graphics), jm_getBasicColorP_0((this)), jm_getColor_0((this)))
+        IF (jexc <> 0) THEN
+            Animation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     Animation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,26 +107,26 @@ FUNCTION Animation__m_paintThreedXYZ_4__pOIII&& (this AS _INTEGER64, p_graphics 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_isThreed_0&& (this AS _INTEGER64)
-    Animation__m_isThreed_0 = 0
-    EXIT FUNCTION
+        Animation__m_isThreed_0 = 0
+        EXIT FUNCTION
     Animation__m_isThreed_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getBasicColorP_0&& (this AS _INTEGER64)
-    Animation__m_getBasicColorP_0 = Animation__uget_basicColor((this))
-    EXIT FUNCTION
+        Animation__m_getBasicColorP_0 = Animation__uget_basicColor((this))
+        EXIT FUNCTION
     Animation__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-    jdis = Animation__uset_basicColor((this), (l_basicColor))
-    jdis = Animation__uset_colorP((this), jm_intValue_0(Animation__uget_basicColor((this))))
-    IF (jexc <> 0) THEN
-        Animation__m_setBasicColorP_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Animation__uset_basicColor((this), (l_basicColor))
+        jdis = Animation__uset_colorP((this), jm_intValue_0(Animation__uget_basicColor((this))))
+        IF (jexc <> 0) THEN
+            Animation__m_setBasicColorP_1__pO = 0
+            EXIT FUNCTION
+        END IF
     Animation__m_setBasicColorP_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -137,32 +137,32 @@ FUNCTION Animation__m_setBackgroundBasicColorP_1__pO&& (this AS _INTEGER64, p_ba
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getChangeBasicColor_0&& (this AS _INTEGER64)
-    Animation__m_getChangeBasicColor_0 = Animation__uget_changeBasicColorP((this))
-    EXIT FUNCTION
+        Animation__m_getChangeBasicColor_0 = Animation__uget_changeBasicColorP((this))
+        EXIT FUNCTION
     Animation__m_getChangeBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_changeBasicColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-    jdis = Animation__uset_changeBasicColorP((this), (l_basicColor))
-    jdis = Animation__uset_changeColorP((this), jm_intValue_0(Animation__uget_changeBasicColorP((this))))
-    IF (jexc <> 0) THEN
-        Animation__m_changeBasicColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Animation__uset_changeBasicColorP((this), (l_basicColor))
+        jdis = Animation__uset_changeColorP((this), jm_intValue_0(Animation__uget_changeBasicColorP((this))))
+        IF (jexc <> 0) THEN
+            Animation__m_changeBasicColor_1__pO = 0
+            EXIT FUNCTION
+        END IF
     Animation__m_changeBasicColor_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getChangeColor_0&& (this AS _INTEGER64)
-    Animation__m_getChangeColor_0 = Animation__uget_changeColorP((this))
-    EXIT FUNCTION
+        Animation__m_getChangeColor_0 = Animation__uget_changeColorP((this))
+        EXIT FUNCTION
     Animation__m_getChangeColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getColor_0&& (this AS _INTEGER64)
-    Animation__m_getColor_0 = Animation__uget_colorP((this))
-    EXIT FUNCTION
+        Animation__m_getColor_0 = Animation__uget_colorP((this))
+        EXIT FUNCTION
     Animation__m_getColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -195,8 +195,8 @@ FUNCTION Animation__m_setDx_1__pI&& (this AS _INTEGER64, p_dx AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getDx_0&& (this AS _INTEGER64)
-    Animation__m_getDx_0 = 0
-    EXIT FUNCTION
+        Animation__m_getDx_0 = 0
+        EXIT FUNCTION
     Animation__m_getDx_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -207,8 +207,8 @@ FUNCTION Animation__m_setDy_1__pI&& (this AS _INTEGER64, p_dy AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Animation__m_getDy_0&& (this AS _INTEGER64)
-    Animation__m_getDy_0 = 0
-    EXIT FUNCTION
+        Animation__m_getDy_0 = 0
+        EXIT FUNCTION
     Animation__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION

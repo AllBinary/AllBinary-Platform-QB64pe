@@ -61,41 +61,41 @@ END FUNCTION
 FUNCTION BasicQueue__m_offer_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_add_1__hO(BasicQueue__uget_queueVector((this)), (l_anyType))
-    IF (jexc <> 0) THEN
-        BasicQueue__m_offer_1__pO = 0
+        jdis = jm_add_1__hO(BasicQueue__uget_queueVector((this)), (l_anyType))
+        IF (jexc <> 0) THEN
+            BasicQueue__m_offer_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        BasicQueue__m_offer_1__pO = 1
         EXIT FUNCTION
-    END IF
-    BasicQueue__m_offer_1__pO = 1
-    EXIT FUNCTION
     BasicQueue__m_offer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicQueue__m_remove_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_remove_1__hO(BasicQueue__uget_queueVector((this)), (l_anyType))
-    IF (jexc <> 0) THEN
-        BasicQueue__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_remove_1__hO(BasicQueue__uget_queueVector((this)), (l_anyType))
+        IF (jexc <> 0) THEN
+            BasicQueue__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicQueue__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicQueue__m_removeLast_0&& (this AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
-    l_anyType = jm_get_1__hI(BasicQueue__uget_queueVector((this)), ji((jm_size_0(BasicQueue__uget_queueVector((this))) - 1)))
-    IF (jexc <> 0) THEN
-        BasicQueue__m_removeLast_0 = 0
+        l_anyType = jm_get_1__hI(BasicQueue__uget_queueVector((this)), ji((jm_size_0(BasicQueue__uget_queueVector((this))) - 1)))
+        IF (jexc <> 0) THEN
+            BasicQueue__m_removeLast_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_remove_1__hO(BasicQueue__uget_queueVector((this)), (l_anyType))
+        IF (jexc <> 0) THEN
+            BasicQueue__m_removeLast_0 = 0
+            EXIT FUNCTION
+        END IF
+        BasicQueue__m_removeLast_0 = l_anyType
         EXIT FUNCTION
-    END IF
-    jdis = jm_remove_1__hO(BasicQueue__uget_queueVector((this)), (l_anyType))
-    IF (jexc <> 0) THEN
-        BasicQueue__m_removeLast_0 = 0
-        EXIT FUNCTION
-    END IF
-    BasicQueue__m_removeLast_0 = l_anyType
-    EXIT FUNCTION
     BasicQueue__m_removeLast_0 = 0
     EXIT FUNCTION
 END FUNCTION

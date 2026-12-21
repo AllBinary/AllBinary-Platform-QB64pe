@@ -39,19 +39,19 @@ END FUNCTION
 FUNCTION TrackingEvent__init_1&& (this AS _INTEGER64, p_allBinaryLayerInterface AS _INTEGER64)
     DIM l_allBinaryLayerInterface AS _INTEGER64
     l_allBinaryLayerInterface = p_allBinaryLayerInterface
-    jdis = AllBinaryEventObject__init_1((this), (l_allBinaryLayerInterface))
-    IF (jexc <> 0) THEN
-        TrackingEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TrackingEvent__initFields((this))
-    IF (l_allBinaryLayerInterface <> TrackingEventHandler__s_getInstance_0) THEN
-        jdis = jm_setLayerInterface_1__hO((this), (l_allBinaryLayerInterface))
+        jdis = AllBinaryEventObject__init_1((this), (l_allBinaryLayerInterface))
         IF (jexc <> 0) THEN
             TrackingEvent__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = TrackingEvent__initFields((this))
+        IF (l_allBinaryLayerInterface <> TrackingEventHandler__s_getInstance_0) THEN
+            jdis = jm_setLayerInterface_1__hO((this), (l_allBinaryLayerInterface))
+            IF (jexc <> 0) THEN
+                TrackingEvent__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     TrackingEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,58 +70,58 @@ END FUNCTION
 FUNCTION TrackingEvent__m_init_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_setSource_1__hO((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        TrackingEvent__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setSource_1__hO((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            TrackingEvent__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TrackingEvent__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrackingEvent__m_getLayerInterface_0&& (this AS _INTEGER64)
-    TrackingEvent__m_getLayerInterface_0 = TrackingEvent__uget_layerInterface((this))
-    EXIT FUNCTION
+        TrackingEvent__m_getLayerInterface_0 = TrackingEvent__uget_layerInterface((this))
+        EXIT FUNCTION
     TrackingEvent__m_getLayerInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrackingEvent__m_setLayerInterface_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    jdis = TrackingEvent__uset_layerInterface((this), (l_layerInterface))
+        jdis = TrackingEvent__uset_layerInterface((this), (l_layerInterface))
     TrackingEvent__m_setLayerInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrackingEvent__m_setLayerInterfaceForCircularStaticPool_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    jdis = TrackingEvent__uset_layerInterface((this), (l_layerInterface))
+        jdis = TrackingEvent__uset_layerInterface((this), (l_layerInterface))
     TrackingEvent__m_setLayerInterfaceForCircularStaticPool_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrackingEvent__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        TrackingEvent__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            TrackingEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("TrackingEvent: " + CHR$(10)))
+        IF (jexc <> 0) THEN
+            TrackingEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("LayerInterface: "))
+        IF (jexc <> 0) THEN
+            TrackingEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(TrackingEvent__uget_layerInterface((this))))
+        IF (jexc <> 0) THEN
+            TrackingEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        TrackingEvent__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("TrackingEvent: " + CHR$(10)))
-    IF (jexc <> 0) THEN
-        TrackingEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("LayerInterface: "))
-    IF (jexc <> 0) THEN
-        TrackingEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(TrackingEvent__uget_layerInterface((this))))
-    IF (jexc <> 0) THEN
-        TrackingEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    TrackingEvent__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     TrackingEvent__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

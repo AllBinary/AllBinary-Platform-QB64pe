@@ -72,27 +72,27 @@ FUNCTION AbIOSystem__new_0&&
 END FUNCTION
 FUNCTION AbIOSystem__s_getInstance_0&&
     jdis = AbIOSystem__clinit
-    AbIOSystem__s_getInstance_0 = AbIOSystem__sget_instance
-    EXIT FUNCTION
+        AbIOSystem__s_getInstance_0 = AbIOSystem__sget_instance
+        EXIT FUNCTION
     AbIOSystem__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbIOSystem__m_getType_0&& (this AS _INTEGER64)
-    AbIOSystem__m_getType_0 = AbIOSystem__uget_type((this))
-    EXIT FUNCTION
+        AbIOSystem__m_getType_0 = AbIOSystem__uget_type((this))
+        EXIT FUNCTION
     AbIOSystem__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbIOSystem__m_isType_1__pS&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-    IF (jm_compareTo_1__hS(AbIOSystem__uget_type((this)), (l_type)) = 0) THEN
-        AbIOSystem__m_isType_1__pS = 1
-        EXIT FUNCTION
-    ELSE
-        AbIOSystem__m_isType_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_compareTo_1__hS(AbIOSystem__uget_type((this)), (l_type)) = 0) THEN
+            AbIOSystem__m_isType_1__pS = 1
+            EXIT FUNCTION
+        ELSE
+            AbIOSystem__m_isType_1__pS = 0
+            EXIT FUNCTION
+        END IF
     AbIOSystem__m_isType_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

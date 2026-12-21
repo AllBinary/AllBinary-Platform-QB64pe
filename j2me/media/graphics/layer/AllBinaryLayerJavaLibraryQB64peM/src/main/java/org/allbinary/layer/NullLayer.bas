@@ -45,18 +45,18 @@ FUNCTION NullLayer__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NullLayer__s_getInstance_0&&
     jdis = NullLayer__clinit
-    NullLayer__s_getInstance_0 = NullLayer__sget_instance
-    EXIT FUNCTION
+        NullLayer__s_getInstance_0 = NullLayer__sget_instance
+        EXIT FUNCTION
     NullLayer__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullLayer__init_0&& (this AS _INTEGER64)
-    jdis = Layer__init_2((this), 0, 0)
-    IF (jexc <> 0) THEN
-        NullLayer__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullLayer__initFields((this))
+        jdis = Layer__init_2((this), 0, 0)
+        IF (jexc <> 0) THEN
+            NullLayer__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullLayer__initFields((this))
     NullLayer__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -63,38 +63,38 @@ FUNCTION TimeTypeUtil__new_0&&
 END FUNCTION
 FUNCTION TimeTypeUtil__s_getInstance_0&&
     jdis = TimeTypeUtil__clinit
-    TimeTypeUtil__s_getInstance_0 = TimeTypeUtil__sget_instance
-    EXIT FUNCTION
+        TimeTypeUtil__s_getInstance_0 = TimeTypeUtil__sget_instance
+        EXIT FUNCTION
     TimeTypeUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeTypeUtil__m_isNight_0&& (this AS _INTEGER64)
     DIM l_hoursOfDay AS _INTEGER64
-    l_hoursOfDay = jm_getHourOfDay_0((this))
-    IF (jexc <> 0) THEN
-        TimeTypeUtil__m_isNight_0 = 0
+        l_hoursOfDay = jm_getHourOfDay_0((this))
+        IF (jexc <> 0) THEN
+            TimeTypeUtil__m_isNight_0 = 0
+            EXIT FUNCTION
+        END IF
+        TimeTypeUtil__m_isNight_0 = (-((l_hoursOfDay < 6) _ORELSE (l_hoursOfDay > 18)))
         EXIT FUNCTION
-    END IF
-    TimeTypeUtil__m_isNight_0 = (-((l_hoursOfDay < 6) _ORELSE (l_hoursOfDay > 18)))
-    EXIT FUNCTION
     TimeTypeUtil__m_isNight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeTypeUtil__m_getHourOfDay_0&& (this AS _INTEGER64)
     DIM l_calendar AS _INTEGER64
-    l_calendar = Calendar__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TimeTypeUtil__m_getHourOfDay_0 = 0
+        l_calendar = Calendar__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TimeTypeUtil__m_getHourOfDay_0 = 0
+            EXIT FUNCTION
+        END IF
+        TimeTypeUtil__m_getHourOfDay_0 = jm_get_1__hI((l_calendar), Calendar__sget_HOUR_OF_DAY)
         EXIT FUNCTION
-    END IF
-    TimeTypeUtil__m_getHourOfDay_0 = jm_get_1__hI((l_calendar), Calendar__sget_HOUR_OF_DAY)
-    EXIT FUNCTION
     TimeTypeUtil__m_getHourOfDay_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeTypeUtil__m_getNightOrDay_0&& (this AS _INTEGER64)
-    TimeTypeUtil__m_getNightOrDay_0 = _IIF((jm_isNight_0((this)) <> 0), TimeTypeUtil__uget_NIGHT((this)), TimeTypeUtil__uget_DAY((this)))
-    EXIT FUNCTION
+        TimeTypeUtil__m_getNightOrDay_0 = _IIF((jm_isNight_0((this)) <> 0), TimeTypeUtil__uget_NIGHT((this)), TimeTypeUtil__uget_DAY((this)))
+        EXIT FUNCTION
     TimeTypeUtil__m_getNightOrDay_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,18 +102,18 @@ FUNCTION TimeTypeUtil__m_getHourOfDay_1__pL&& (this AS _INTEGER64, p_timeInMilli
     DIM l_timeInMillis AS _INTEGER64
     DIM l_calendar AS _INTEGER64
     l_timeInMillis = p_timeInMillis
-    l_calendar = Calendar__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TimeTypeUtil__m_getHourOfDay_1__pL = 0
+        l_calendar = Calendar__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TimeTypeUtil__m_getHourOfDay_1__pL = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTimeInMillis_1__hL((l_calendar), (l_timeInMillis))
+        IF (jexc <> 0) THEN
+            TimeTypeUtil__m_getHourOfDay_1__pL = 0
+            EXIT FUNCTION
+        END IF
+        TimeTypeUtil__m_getHourOfDay_1__pL = jm_get_1__hI((l_calendar), Calendar__sget_HOUR_OF_DAY)
         EXIT FUNCTION
-    END IF
-    jdis = jm_setTimeInMillis_1__hL((l_calendar), (l_timeInMillis))
-    IF (jexc <> 0) THEN
-        TimeTypeUtil__m_getHourOfDay_1__pL = 0
-        EXIT FUNCTION
-    END IF
-    TimeTypeUtil__m_getHourOfDay_1__pL = jm_get_1__hI((l_calendar), Calendar__sget_HOUR_OF_DAY)
-    EXIT FUNCTION
     TimeTypeUtil__m_getHourOfDay_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
@@ -121,21 +121,21 @@ FUNCTION TimeTypeUtil__m_isNight_1__pL&& (this AS _INTEGER64, p_timeInMillis AS 
     DIM l_timeInMillis AS _INTEGER64
     DIM l_hoursOfDay AS _INTEGER64
     l_timeInMillis = p_timeInMillis
-    l_hoursOfDay = jm_getHourOfDay_1__hL((this), (l_timeInMillis))
-    IF (jexc <> 0) THEN
-        TimeTypeUtil__m_isNight_1__pL = 0
+        l_hoursOfDay = jm_getHourOfDay_1__hL((this), (l_timeInMillis))
+        IF (jexc <> 0) THEN
+            TimeTypeUtil__m_isNight_1__pL = 0
+            EXIT FUNCTION
+        END IF
+        TimeTypeUtil__m_isNight_1__pL = (-((l_hoursOfDay < 6) _ORELSE (l_hoursOfDay > 18)))
         EXIT FUNCTION
-    END IF
-    TimeTypeUtil__m_isNight_1__pL = (-((l_hoursOfDay < 6) _ORELSE (l_hoursOfDay > 18)))
-    EXIT FUNCTION
     TimeTypeUtil__m_isNight_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeTypeUtil__m_getNightOrDay_1__pL&& (this AS _INTEGER64, p_timeInMillis AS _INTEGER64)
     DIM l_timeInMillis AS _INTEGER64
     l_timeInMillis = p_timeInMillis
-    TimeTypeUtil__m_getNightOrDay_1__pL = _IIF((jm_isNight_1__hL((this), (l_timeInMillis)) <> 0), TimeTypeUtil__uget_NIGHT((this)), TimeTypeUtil__uget_DAY((this)))
-    EXIT FUNCTION
+        TimeTypeUtil__m_getNightOrDay_1__pL = _IIF((jm_isNight_1__hL((this), (l_timeInMillis)) <> 0), TimeTypeUtil__uget_NIGHT((this)), TimeTypeUtil__uget_DAY((this)))
+        EXIT FUNCTION
     TimeTypeUtil__m_getNightOrDay_1__pL = 0
     EXIT FUNCTION
 END FUNCTION

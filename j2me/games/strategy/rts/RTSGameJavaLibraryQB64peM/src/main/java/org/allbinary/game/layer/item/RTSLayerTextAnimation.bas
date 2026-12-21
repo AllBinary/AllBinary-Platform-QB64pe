@@ -52,8 +52,8 @@ FUNCTION RTSLayerTextAnimation__init_2&& (this AS _INTEGER64, p_text AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = RTSLayerTextAnimation__initFields((this))
-    jdis = RTSLayerTextAnimation__uset_text((this), (l_text))
-    jdis = RTSLayerTextAnimation__uset_image((this), (l_image))
+        jdis = RTSLayerTextAnimation__uset_text((this), (l_text))
+        jdis = RTSLayerTextAnimation__uset_image((this), (l_image))
     RTSLayerTextAnimation__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,21 +73,21 @@ FUNCTION RTSLayerTextAnimation__m_updateMeasurement_1__pO&& (this AS _INTEGER64,
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        RTSLayerTextAnimation__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RTSLayerTextAnimation__uset_fontHeight((this), jm_getHeight_0((l_font)))
-    IF (jexc <> 0) THEN
-        RTSLayerTextAnimation__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RTSLayerTextAnimation__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        RTSLayerTextAnimation__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_font = jm_getFont_0((l_graphics))
+        IF (jexc <> 0) THEN
+            RTSLayerTextAnimation__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RTSLayerTextAnimation__uset_fontHeight((this), jm_getHeight_0((l_font)))
+        IF (jexc <> 0) THEN
+            RTSLayerTextAnimation__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RTSLayerTextAnimation__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            RTSLayerTextAnimation__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayerTextAnimation__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,26 +99,26 @@ FUNCTION RTSLayerTextAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graph
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_process_1__hO(RTSLayerTextAnimation__uget_myFontProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        RTSLayerTextAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Animation__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        RTSLayerTextAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    l_adjustedCostY = ji((jm_getHeight_0(RTSLayerTextAnimation__uget_image((this))) - RTSLayerTextAnimation__uget_fontHeight((this))))
-    IF (jexc <> 0) THEN
-        RTSLayerTextAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIII((l_graphics), RTSLayerTextAnimation__uget_text((this)), (l_x), ji((l_y + l_adjustedCostY)), 0)
-    IF (jexc <> 0) THEN
-        RTSLayerTextAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_1__hO(RTSLayerTextAnimation__uget_myFontProcessor((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            RTSLayerTextAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Animation__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            RTSLayerTextAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        l_adjustedCostY = ji((jm_getHeight_0(RTSLayerTextAnimation__uget_image((this))) - RTSLayerTextAnimation__uget_fontHeight((this))))
+        IF (jexc <> 0) THEN
+            RTSLayerTextAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), RTSLayerTextAnimation__uget_text((this)), (l_x), ji((l_y + l_adjustedCostY)), 0)
+        IF (jexc <> 0) THEN
+            RTSLayerTextAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     RTSLayerTextAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

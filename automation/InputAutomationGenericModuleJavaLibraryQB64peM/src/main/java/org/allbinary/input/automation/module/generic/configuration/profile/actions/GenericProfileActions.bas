@@ -65,21 +65,21 @@ FUNCTION GenericProfileActions__init_2&& (this AS _INTEGER64, p_genericProfileAc
         EXIT FUNCTION
     END IF
     jdis = GenericProfileActions__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_1__hO((this), (l_genericProfileActionsJPanel))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_load_0((this))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_1__hO((this), (l_genericProfileActionsJPanel))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_load_0((this))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_2 = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,21 +108,21 @@ FUNCTION GenericProfileActions__init_3&& (this AS _INTEGER64, p_genericProfileAc
         EXIT FUNCTION
     END IF
     jdis = GenericProfileActions__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_1__hO((this), (l_genericProfileActionsJPanel))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_load_0((this))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_1__hO((this), (l_genericProfileActionsJPanel))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_load_0((this))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_3 = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -151,21 +151,21 @@ FUNCTION GenericProfileActions__init_b_3&& (this AS _INTEGER64, p_genericProfile
         EXIT FUNCTION
     END IF
     jdis = GenericProfileActions__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_b_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_1__hO((this), (l_genericProfileActionsJPanel))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_b_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fileInit_1__hO((this), (l_fileInputStream))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__init_b_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_b_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_1__hO((this), (l_genericProfileActionsJPanel))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_b_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fileInit_1__hO((this), (l_fileInputStream))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__init_b_3 = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__init_b_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -184,42 +184,42 @@ END FUNCTION
 FUNCTION GenericProfileActions__m_init_1__pO&& (this AS _INTEGER64, p_genericProfileActionsJPanel AS _INTEGER64)
     DIM l_genericProfileActionsJPanel AS _INTEGER64
     l_genericProfileActionsJPanel = p_genericProfileActionsJPanel
-    jdis = jm_setGenericProfileActionsJPanel_1__hO((this), (l_genericProfileActionsJPanel))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GenericProfileActions__uset_actionsDefaultListModelHelper((this), DefaultListModelHelper__new_0)
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setGenericProfileActionsJPanel_1__hO((this), (l_genericProfileActionsJPanel))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GenericProfileActions__uset_actionsDefaultListModelHelper((this), DefaultListModelHelper__new_0)
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_save_0&& (this AS _INTEGER64)
     DIM l_idFile AS _INTEGER64
     DIM l_idOutData AS _INTEGER64
-    l_idFile = FileOutputStream__new_1(jr_concat(jr_concat(GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH, GenericProfileActions__u_getName_0((this))), jgetf__XML(GenericProfileActions__uget_commonFileStrings((this)))))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_idOutData = DataOutputStream__new_1((l_idFile))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_writeBytes_1__hS((l_idOutData), XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0((this))))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_idFile = FileOutputStream__new_1(jr_concat(jr_concat(GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH, GenericProfileActions__u_getName_0((this))), jgetf__XML(GenericProfileActions__uget_commonFileStrings((this)))))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_idOutData = DataOutputStream__new_1((l_idFile))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_writeBytes_1__hS((l_idOutData), XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0((this))))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__m_save_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -227,38 +227,38 @@ FUNCTION GenericProfileActions__m_getFile_1__pS&& (this AS _INTEGER64, p_name AS
     DIM l_name AS _INTEGER64
     DIM l_fileName AS _INTEGER64
     l_name = p_name
-    l_fileName = jr_concat(jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH((this)), (l_name)), jgetf__XML(GenericProfileActions__uget_commonFileStrings((this))))
-    GenericProfileActions__m_getFile_1__pS = File__new_1((l_fileName))
-    EXIT FUNCTION
+        l_fileName = jr_concat(jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH((this)), (l_name)), jgetf__XML(GenericProfileActions__uget_commonFileStrings((this))))
+        GenericProfileActions__m_getFile_1__pS = File__new_1((l_fileName))
+        EXIT FUNCTION
     GenericProfileActions__m_getFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_load_0&& (this AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_idFile AS _INTEGER64
-    l_file = jm_getFile_1__hS((this), GenericProfileActions__u_getName_0((this)))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_load_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFile_0((l_file)) <> 0) THEN
-        l_idFile = FileInputStream__new_1((l_file))
+        l_file = jm_getFile_1__hS((this), GenericProfileActions__u_getName_0((this)))
         IF (jexc <> 0) THEN
             GenericProfileActions__m_load_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fileInit_1__hO((this), (l_idFile))
-        IF (jexc <> 0) THEN
-            GenericProfileActions__m_load_0 = 0
-            EXIT FUNCTION
+        IF (jm_isFile_0((l_file)) <> 0) THEN
+            l_idFile = FileInputStream__new_1((l_file))
+            IF (jexc <> 0) THEN
+                GenericProfileActions__m_load_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_fileInit_1__hO((this), (l_idFile))
+            IF (jexc <> 0) THEN
+                GenericProfileActions__m_load_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_str("No Profile: "), jr_strOf(jm_getAbsolutePath_0((l_file)))), (this), jr_str("Contructor"))
+            IF (jexc <> 0) THEN
+                GenericProfileActions__m_load_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_str("No Profile: "), jr_strOf(jm_getAbsolutePath_0((l_file)))), (this), jr_str("Contructor"))
-        IF (jexc <> 0) THEN
-            GenericProfileActions__m_load_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     GenericProfileActions__m_load_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -271,151 +271,153 @@ FUNCTION GenericProfileActions__m_fileInit_1__pO&& (this AS _INTEGER64, p_fileIn
     DIM l_document AS _INTEGER64
     DIM l_nameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74138 AS _INTEGER64
+    DIM jfirst_N75436 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     l_fileInputStream = p_fileInputStream
-    l_bytes = jr_newArray(100000&&)
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_length = jm_read_1__hA((l_fileInputStream), (l_bytes))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_data = jr_newString1((l_bytes))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_endIndex = String__m_lastIndexOfChar_1((l_data), 62)
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII((l_data), 0, ji((l_endIndex + 1))))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_nameNodeList = jm_getElementsByTagName_1__hS((l_document), GenericProfileActionsData__sget_NAME)
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_str("Number Of Profiles Specified: "), jr_strOf(jm_getLength_0((l_nameNodeList)))), (this), jr_str("Contructor"))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N74138 = -1
-    DO
-        IF (NOT jfirst_N74138) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N74138 = 0
-        IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
-            EXIT DO
-        END IF
-        l_node = jm_item_1__hI((l_nameNodeList), (l_index))
+        l_bytes = jr_newArray(100000&&)
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_nodeList = jm_getChildNodes_0((l_node))
+        l_length = jm_read_1__hA((l_fileInputStream), (l_bytes))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (l_nodeList <> 0) THEN
-            jdis = jm_initActions_1__hO((this), (l_nodeList))
+        l_data = jr_newString1((l_bytes))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_endIndex = String__m_lastIndexOfChar_1((l_data), 62)
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII((l_data), 0, ji((l_endIndex + 1))))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_nameNodeList = jm_getElementsByTagName_1__hS((l_document), GenericProfileActionsData__sget_NAME)
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_str("Number Of Profiles Specified: "), jr_strOf(jm_getLength_0((l_nameNodeList)))), (this), jr_str("Contructor"))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N75436 = -1
+            DO
+                IF (NOT jfirst_N75436) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N75436 = 0
+                IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
+                    EXIT DO
+                END IF
+            l_node = jm_item_1__hI((l_nameNodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        ELSE
-            jdis = jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME, jr_str(" Name Node Node Children"))))
+            l_nodeList = jm_getChildNodes_0((l_node))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            IF (l_nodeList <> 0) THEN
+                jdis = jm_initActions_1__hO((this), (l_nodeList))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME, jr_str(" Name Node Node Children"))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_concat(jr_str("Loaded: "), jr_strOfLong(jm_size_0(jm_getHashMap_0((this))))), jr_str(" Configuration Profile Action(s)")), (this), jr_str("Contructor"))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0((this)))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_fileInit_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_concat(jr_str("Loaded: "), jr_strOfLong(jm_size_0(jm_getHashMap_0((this))))), jr_str(" Configuration Profile Action(s)")), (this), jr_str("Contructor"))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0((this)))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_fileInit_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__m_fileInit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_initActions_1__pO&& (this AS _INTEGER64, p_nodeList AS _INTEGER64)
     DIM l_nodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74570 AS _INTEGER64
+    DIM jfirst_N75868 AS _INTEGER64
     DIM l_actionNode AS _INTEGER64
     DIM l_genericConfigurationProfileAction AS _INTEGER64
     l_nodeList = p_nodeList
-    l_index = 0
-    jfirst_N74570 = -1
-    DO
-        IF (NOT jfirst_N74570) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N74570 = 0
-        IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
-            EXIT DO
-        END IF
-        l_actionNode = jm_item_1__hI((l_nodeList), (l_index))
+        
+            l_index = 0
+            jfirst_N75868 = -1
+            DO
+                IF (NOT jfirst_N75868) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N75868 = 0
+                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    EXIT DO
+                END IF
+            l_actionNode = jm_item_1__hI((l_nodeList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_actionNode <> 0) THEN
+                l_genericConfigurationProfileAction = GenericProfileAction__new_2(jm_getGenericProfileActionJPanel_0(jm_getGenericProfileActionsJPanel_0((this))), (l_actionNode))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_put_2__hSO(jm_getHashMap_0((this)), jm_getName_0((l_genericConfigurationProfileAction)), (l_genericConfigurationProfileAction))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_1__hS(jm_getDefaultListModelHelper_0((this)), jm_getName_0((l_genericConfigurationProfileAction)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME, jr_str(" Node Null"))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfileActions__m_initActions_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (l_actionNode <> 0) THEN
-            l_genericConfigurationProfileAction = GenericProfileAction__new_2(jm_getGenericProfileActionJPanel_0(jm_getGenericProfileActionsJPanel_0((this))), (l_actionNode))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_put_2__hSO(jm_getHashMap_0((this)), jm_getName_0((l_genericConfigurationProfileAction)), (l_genericConfigurationProfileAction))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_1__hS(jm_getDefaultListModelHelper_0((this)), jm_getName_0((l_genericConfigurationProfileAction)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        ELSE
-            jdis = jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME, jr_str(" Node Null"))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_initActions_1__pO = 0
-        EXIT FUNCTION
-    END IF
     GenericProfileActions__m_initActions_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_getDefaultListModelHelper_0&& (this AS _INTEGER64)
-    GenericProfileActions__m_getDefaultListModelHelper_0 = GenericProfileActions__uget_actionsDefaultListModelHelper((this))
-    EXIT FUNCTION
+        GenericProfileActions__m_getDefaultListModelHelper_0 = GenericProfileActions__uget_actionsDefaultListModelHelper((this))
+        EXIT FUNCTION
     GenericProfileActions__m_getDefaultListModelHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_getAction_1__pS&& (this AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_string AS _INTEGER64
     l_string = p_string
-    GenericProfileActions__m_getAction_1__pS = jm_get_1__hS(jm_getHashMap_0((this)), (l_string))
-    EXIT FUNCTION
+        GenericProfileActions__m_getAction_1__pS = jm_get_1__hS(jm_getHashMap_0((this)), (l_string))
+        EXIT FUNCTION
     GenericProfileActions__m_getAction_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -423,74 +425,74 @@ FUNCTION GenericProfileActions__m_add_1__pS&& (this AS _INTEGER64, p_name AS _IN
     DIM l_name AS _INTEGER64
     DIM l_genericProfileAction AS _INTEGER64
     l_name = p_name
-    l_genericProfileAction = GenericProfileAction__new_1((l_name))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_add_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO(jm_getHashMap_0((this)), jm_getName_0((l_genericProfileAction)), (l_genericProfileAction))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_add_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS(jm_getDefaultListModelHelper_0((this)), jm_getName_0((l_genericProfileAction)))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_add_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0((this)))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_add_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_save_0((this))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_add_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        l_genericProfileAction = GenericProfileAction__new_1((l_name))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_add_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO(jm_getHashMap_0((this)), jm_getName_0((l_genericProfileAction)), (l_genericProfileAction))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_add_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS(jm_getDefaultListModelHelper_0((this)), jm_getName_0((l_genericProfileAction)))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_add_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0((this)))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_add_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_save_0((this))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_add_1__pS = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__m_add_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_remove_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = jm_remove_1__hS(jm_getHashMap_0((this)), (l_name))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_remove_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_remove_1__hS(jm_getDefaultListModelHelper_0((this)), (l_name))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_remove_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0((this)))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_remove_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_save_0((this))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_remove_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_remove_1__hS(jm_getHashMap_0((this)), (l_name))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_remove_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_remove_1__hS(jm_getDefaultListModelHelper_0((this)), (l_name))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_remove_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0((this)))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_remove_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_save_0((this))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_remove_1__pS = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileActions__m_remove_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toHashMap_0 = 0
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_str("HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toHashMap()"))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        GenericProfileActions__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(GenericProfileActions__uget_logUtil((this)), jr_concat(jr_str("HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toHashMap()"))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    GenericProfileActions__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     GenericProfileActions__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -501,117 +503,118 @@ FUNCTION GenericProfileActions__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
     DIM l_actionNameArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75904 AS _INTEGER64
+    DIM jfirst_N77202 AS _INTEGER64
     DIM l_nextActionName AS _INTEGER64
     DIM l_nextGenericProfileAction AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), GenericProfileActionsData__sget_NAME)
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_set = jm_keySet_0(jm_getHashMap_0((this)))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_actionNameArray = jm_toArray_0((l_set))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_actionNameArray))
-    l_index = 0
-    jfirst_N75904 = -1
-    DO
-        IF (NOT jfirst_N75904) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N75904 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextActionName = jr_aget((l_actionNameArray), (l_index))
+        l_node = jm_createElement_1__hS((l_document), GenericProfileActionsData__sget_NAME)
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfileActions__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_nextGenericProfileAction = jm_getAction_1__hS((this), (l_nextActionName))
+        l_set = jm_keySet_0(jm_getHashMap_0((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfileActions__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_nextGenericProfileAction), (l_document)))
+        l_actionNameArray = jm_toArray_0((l_set))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GenericProfileActions__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toXmlNode_1__pO = 0
+        l_size = jr_alen((l_actionNameArray))
+        
+            l_index = 0
+            jfirst_N77202 = -1
+            DO
+                IF (NOT jfirst_N77202) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N77202 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextActionName = jr_aget((l_actionNameArray), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_nextGenericProfileAction = jm_getAction_1__hS((this), (l_nextActionName))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_nextGenericProfileAction), (l_document)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GenericProfileActions__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    GenericProfileActions__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     GenericProfileActions__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_toXmlDoc_0&& (this AS _INTEGER64)
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
-    l_document = DomDocumentHelper__s_create_0
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toXmlDoc_0 = 0
+        l_document = DomDocumentHelper__s_create_0
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_toXmlDoc_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_node = jm_toXmlNode_1__hO((this), (l_document))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_toXmlDoc_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendChild_1__hO((l_document), (l_node))
+        IF (jexc <> 0) THEN
+            GenericProfileActions__m_toXmlDoc_0 = 0
+            EXIT FUNCTION
+        END IF
+        GenericProfileActions__m_toXmlDoc_0 = l_document
         EXIT FUNCTION
-    END IF
-    l_node = jm_toXmlNode_1__hO((this), (l_document))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toXmlDoc_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendChild_1__hO((l_document), (l_node))
-    IF (jexc <> 0) THEN
-        GenericProfileActions__m_toXmlDoc_0 = 0
-        EXIT FUNCTION
-    END IF
-    GenericProfileActions__m_toXmlDoc_0 = l_document
-    EXIT FUNCTION
     GenericProfileActions__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_getGenericProfileActionsJPanel_0&& (this AS _INTEGER64)
-    GenericProfileActions__m_getGenericProfileActionsJPanel_0 = GenericProfileActions__uget_genericProfileActionsJPanel((this))
-    EXIT FUNCTION
+        GenericProfileActions__m_getGenericProfileActionsJPanel_0 = GenericProfileActions__uget_genericProfileActionsJPanel((this))
+        EXIT FUNCTION
     GenericProfileActions__m_getGenericProfileActionsJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_setGenericProfileActionsJPanel_1__pO&& (this AS _INTEGER64, p_genericProfileActionsJPanel AS _INTEGER64)
     DIM l_genericProfileActionsJPanel AS _INTEGER64
     l_genericProfileActionsJPanel = p_genericProfileActionsJPanel
-    jdis = GenericProfileActions__uset_genericProfileActionsJPanel((this), (l_genericProfileActionsJPanel))
+        jdis = GenericProfileActions__uset_genericProfileActionsJPanel((this), (l_genericProfileActionsJPanel))
     GenericProfileActions__m_setGenericProfileActionsJPanel_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_getHashMap_0&& (this AS _INTEGER64)
-    GenericProfileActions__m_getHashMap_0 = GenericProfileActions__uget_hashMap((this))
-    EXIT FUNCTION
+        GenericProfileActions__m_getHashMap_0 = GenericProfileActions__uget_hashMap((this))
+        EXIT FUNCTION
     GenericProfileActions__m_getHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_setHashMap_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    jdis = GenericProfileActions__uset_hashMap((this), (l_hashMap))
+        jdis = GenericProfileActions__uset_hashMap((this), (l_hashMap))
     GenericProfileActions__m_setHashMap_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_getName_0&& (this AS _INTEGER64)
-    GenericProfileActions__m_getName_0 = GenericProfileActions__uget_name((this))
-    EXIT FUNCTION
+        GenericProfileActions__m_getName_0 = GenericProfileActions__uget_name((this))
+        EXIT FUNCTION
     GenericProfileActions__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileActions__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = GenericProfileActions__uset_name((this), (l_name))
+        jdis = GenericProfileActions__uset_name((this), (l_name))
     GenericProfileActions__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

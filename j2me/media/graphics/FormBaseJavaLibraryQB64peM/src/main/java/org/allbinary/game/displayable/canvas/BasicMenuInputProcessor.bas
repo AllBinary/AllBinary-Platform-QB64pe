@@ -48,13 +48,13 @@ FUNCTION BasicMenuInputProcessor__init_3&& (this AS _INTEGER64, p_gameKeyEventLi
     l_gameKeyEventList = p_gameKeyEventList
     l_playerInputId = p_playerInputId
     l_gameCanvas = p_gameCanvas
-    jdis = PlayerGameInput__init_3((this), (l_gameKeyEventList), BasicArrayListD__new_0, (l_playerInputId))
-    IF (jexc <> 0) THEN
-        BasicMenuInputProcessor__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicMenuInputProcessor__initFields((this))
-    jdis = BasicMenuInputProcessor__uset_canvas((this), (l_gameCanvas))
+        jdis = PlayerGameInput__init_3((this), (l_gameKeyEventList), BasicArrayListD__new_0, (l_playerInputId))
+        IF (jexc <> 0) THEN
+            BasicMenuInputProcessor__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicMenuInputProcessor__initFields((this))
+        jdis = BasicMenuInputProcessor__uset_canvas((this), (l_gameCanvas))
     BasicMenuInputProcessor__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,11 +73,11 @@ END FUNCTION
 FUNCTION BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-    jdis = jm_add_1__hO(BasicMenuInputProcessor__uget_motionGestureEventList((this)), (l_motionGestureEvent))
-    IF (jexc <> 0) THEN
-        BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(BasicMenuInputProcessor__uget_motionGestureEventList((this)), (l_motionGestureEvent))
+        IF (jexc <> 0) THEN
+            BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicMenuInputProcessor__m_onMotionGestureEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,19 +90,19 @@ END FUNCTION
 FUNCTION BasicMenuInputProcessor__m_setCanvas_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     l_canvas = p_canvas
-    jdis = BasicMenuInputProcessor__uset_canvas((this), (l_canvas))
+        jdis = BasicMenuInputProcessor__uset_canvas((this), (l_canvas))
     BasicMenuInputProcessor__m_setCanvas_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicMenuInputProcessor__m_getCanvas_0&& (this AS _INTEGER64)
-    BasicMenuInputProcessor__m_getCanvas_0 = BasicMenuInputProcessor__uget_canvas((this))
-    EXIT FUNCTION
+        BasicMenuInputProcessor__m_getCanvas_0 = BasicMenuInputProcessor__uget_canvas((this))
+        EXIT FUNCTION
     BasicMenuInputProcessor__m_getCanvas_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicMenuInputProcessor__m_processInputList_0&& (this AS _INTEGER64)
-    BasicMenuInputProcessor__m_processInputList_0 = ((-1))
-    EXIT FUNCTION
+        BasicMenuInputProcessor__m_processInputList_0 = (-1)
+        EXIT FUNCTION
     BasicMenuInputProcessor__m_processInputList_0 = 0
     EXIT FUNCTION
 END FUNCTION

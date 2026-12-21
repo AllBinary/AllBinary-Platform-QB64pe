@@ -45,7 +45,7 @@ FUNCTION CategoryView__init_1&& (this AS _INTEGER64, p_categoryInterface AS _INT
         EXIT FUNCTION
     END IF
     jdis = CategoryView__initFields((this))
-    jdis = CategoryView__uset_categoryInterface((this), (l_categoryInterface))
+        jdis = CategoryView__uset_categoryInterface((this), (l_categoryInterface))
     CategoryView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,8 +62,8 @@ FUNCTION CategoryView__new_1&& (p_categoryInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CategoryView__m_getCategoryInterface_0&& (this AS _INTEGER64)
-    CategoryView__m_getCategoryInterface_0 = CategoryView__uget_categoryInterface((this))
-    EXIT FUNCTION
+        CategoryView__m_getCategoryInterface_0 = CategoryView__uget_categoryInterface((this))
+        EXIT FUNCTION
     CategoryView__m_getCategoryInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,83 +73,84 @@ FUNCTION CategoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _I
     DIM l_childCategoryVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N69977 AS _INTEGER64
+    DIM jfirst_N71105 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     DIM l_categoryPropertiesInterface AS _INTEGER64
     DIM l_categoryInterface AS _INTEGER64
     DIM l_isImpl AS _INTEGER64
     DIM l_childCategoryNode AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), jgetf_NAME(CategoryData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        CategoryView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_childCategoryVector = jm_getChildNodes_0(CategoryView__uget_categoryInterface((this)))
-    IF (jexc <> 0) THEN
-        CategoryView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(CategoryView__uget_logUtil((this)), jr_concat(jr_str("Number Of Children: "), jr_strOfLong(jm_size_0((l_childCategoryVector)))), (this), jr_str("toXmlNode"))
+        l_node = jm_createElement_1__hS((l_document), jgetf_NAME(CategoryData__s_getInstance_0))
         IF (jexc <> 0) THEN
             CategoryView__m_toXmlNode_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_size = jm_size_0((l_childCategoryVector))
-    IF (jexc <> 0) THEN
-        CategoryView__m_toXmlNode_1__pO = 0
+        l_childCategoryVector = jm_getChildNodes_0(CategoryView__uget_categoryInterface((this)))
+        IF (jexc <> 0) THEN
+            CategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(CategoryView__uget_logUtil((this)), jr_concat(jr_str("Number Of Children: "), jr_strOfLong(jm_size_0((l_childCategoryVector)))), (this), jr_str("toXmlNode"))
+            IF (jexc <> 0) THEN
+                CategoryView__m_toXmlNode_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_size = jm_size_0((l_childCategoryVector))
+        IF (jexc <> 0) THEN
+            CategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_i = 0
+            jfirst_N71105 = -1
+            DO
+                IF (NOT jfirst_N71105) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N71105 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_anyType = jm_get_1__hI((l_childCategoryVector), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_categoryPropertiesInterface = 0
+            IF (InterfaceUtil__s_isImplemented_2__hSO(jr_str("CategoryPropertiesInterface"), (l_anyType)) <> 0) THEN
+                l_categoryPropertiesInterface = l_anyType
+            ELSEIF (InterfaceUtil__s_isImplemented_2__hSO(jr_str("CategoryInterface"), (l_anyType)) <> 0) THEN
+                l_categoryInterface = l_anyType
+                l_categoryPropertiesInterface = jm_getProperties_0((l_categoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                l_isImpl = InterfaceUtil__s_viewAll_2__hUS(jr_classNameOf((l_anyType)), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jthrow(Exception__new_1(jr_concat(jr_concat(jr_str("CategoryView found unknown object." + CHR$(10)), jr_str("Show Testing:")), (l_isImpl))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            l_childCategoryNode = jm_toXmlNode_1__hO(CategoryPropertiesView__new_1((l_categoryPropertiesInterface)), (l_document))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hO((l_node), (l_childCategoryNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        CategoryView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N69977 = -1
-    DO
-        IF (NOT jfirst_N69977) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N69977 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_anyType = jm_get_1__hI((l_childCategoryVector), (l_i))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_categoryPropertiesInterface = 0
-        IF (InterfaceUtil__s_isImplemented_2__hSO(jr_str("CategoryPropertiesInterface"), (l_anyType)) <> 0) THEN
-            l_categoryPropertiesInterface = l_anyType
-        ELSEIF (InterfaceUtil__s_isImplemented_2__hSO(jr_str("CategoryInterface"), (l_anyType)) <> 0) THEN
-            l_categoryInterface = l_anyType
-            l_categoryPropertiesInterface = jm_getProperties_0((l_categoryInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        ELSE
-            l_isImpl = InterfaceUtil__s_viewAll_2__hUS(jr_classNameOf((l_anyType)), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jthrow(Exception__new_1(jr_concat(jr_concat(jr_str("CategoryView found unknown object." + CHR$(10)), jr_str("Show Testing:")), (l_isImpl))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-        l_childCategoryNode = jm_toXmlNode_1__hO(CategoryPropertiesView__new_1((l_categoryPropertiesInterface)), (l_document))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_childCategoryNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CategoryView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    CategoryView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     CategoryView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

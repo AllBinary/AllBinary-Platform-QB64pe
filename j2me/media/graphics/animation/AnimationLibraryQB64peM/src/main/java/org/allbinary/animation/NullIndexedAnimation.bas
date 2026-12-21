@@ -19,12 +19,12 @@ END FUNCTION
 FUNCTION NullIndexedAnimation__init_1&& (this AS _INTEGER64, p_animationBehavior AS _INTEGER64)
     DIM l_animationBehavior AS _INTEGER64
     l_animationBehavior = p_animationBehavior
-    jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        NullIndexedAnimation__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullIndexedAnimation__initFields((this))
+        jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            NullIndexedAnimation__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullIndexedAnimation__initFields((this))
     NullIndexedAnimation__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -41,8 +41,8 @@ FUNCTION NullIndexedAnimation__new_1&& (p_animationBehavior AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullIndexedAnimation__m_getAnimationSize_0&& (this AS _INTEGER64)
-    NullIndexedAnimation__m_getAnimationSize_0 = 0
-    EXIT FUNCTION
+        NullIndexedAnimation__m_getAnimationSize_0 = 0
+        EXIT FUNCTION
     NullIndexedAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION

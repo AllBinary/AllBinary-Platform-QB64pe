@@ -56,47 +56,48 @@ FUNCTION CssPropertiesValidationFactory__s_getInstance_1__pO&& (p_nodeList AS _I
     DIM l_nodeList AS _INTEGER64
     DIM l_propertiesVector AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68124 AS _INTEGER64
+    DIM jfirst_N69422 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_cssPropertyValidationInterface AS _INTEGER64
     jdis = CssPropertiesValidationFactory__clinit
     l_nodeList = p_nodeList
-    l_propertiesVector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        CssPropertiesValidationFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68124 = -1
-    DO
-        IF (NOT jfirst_N68124) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68124 = 0
-        IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
-            EXIT DO
-        END IF
-        l_node = jm_item_1__hI((l_nodeList), (l_index))
+        l_propertiesVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssPropertiesValidationFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), jgetf_NAME(CssPropertyData__s_getInstance_0)) = 0) THEN
-            l_cssPropertyValidationInterface = CssPropertyValidationFactory__s_getInstance_1__hO((l_node))
+        
+            l_index = 0
+            jfirst_N69422 = -1
+            DO
+                IF (NOT jfirst_N69422) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69422 = 0
+                IF (NOT (l_index < jm_getLength_0((l_nodeList)))) THEN
+                    EXIT DO
+                END IF
+            l_node = jm_item_1__hI((l_nodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((l_propertiesVector), (l_cssPropertyValidationInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
+            IF (jm_compareTo_1__hS(jm_getNodeName_0((l_node)), jgetf_NAME(CssPropertyData__s_getInstance_0)) = 0) THEN
+                l_cssPropertyValidationInterface = CssPropertyValidationFactory__s_getInstance_1__hO((l_node))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_1__hO((l_propertiesVector), (l_cssPropertyValidationInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CssPropertiesValidationFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CssPropertiesValidationFactory__s_getInstance_1__pO = 0
+        CssPropertiesValidationFactory__s_getInstance_1__pO = l_propertiesVector
         EXIT FUNCTION
-    END IF
-    CssPropertiesValidationFactory__s_getInstance_1__pO = l_propertiesVector
-    EXIT FUNCTION
     CssPropertiesValidationFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,13 +106,13 @@ FUNCTION CssPropertiesValidationFactory__s_getInstance_1__pO&& (p_hashMap AS _IN
     DIM l_styles AS _INTEGER64
     jdis = CssPropertiesValidationFactory__clinit
     l_hashMap = p_hashMap
-    l_styles = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        CssPropertiesValidationFactory__s_getInstance_1__pO = 0
+        l_styles = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            CssPropertiesValidationFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        CssPropertiesValidationFactory__s_getInstance_1__pO = l_styles
         EXIT FUNCTION
-    END IF
-    CssPropertiesValidationFactory__s_getInstance_1__pO = l_styles
-    EXIT FUNCTION
     CssPropertiesValidationFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SpecialAnalogRightTriggerGameInputProcessor__init_1&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
-    jdis = SpecialGameInputProcessor__init_1((this), (l_collidableDestroyableDamageableLayer))
-    IF (jexc <> 0) THEN
-        SpecialAnalogRightTriggerGameInputProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SpecialAnalogRightTriggerGameInputProcessor__initFields((this))
+        jdis = SpecialGameInputProcessor__init_1((this), (l_collidableDestroyableDamageableLayer))
+        IF (jexc <> 0) THEN
+            SpecialAnalogRightTriggerGameInputProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SpecialAnalogRightTriggerGameInputProcessor__initFields((this))
     SpecialAnalogRightTriggerGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,11 +61,11 @@ FUNCTION SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI&& 
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
     l_yAnalogValue = p_yAnalogValue
-    jdis = jm_rightTrigger_3__hOOI(SpecialAnalogRightTriggerGameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent), (l_yAnalogValue))
-    IF (jexc <> 0) THEN
-        SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_rightTrigger_3__hOOI(SpecialAnalogRightTriggerGameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent), (l_yAnalogValue))
+        IF (jexc <> 0) THEN
+            SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
     SpecialAnalogRightTriggerGameInputProcessor__m_processAnalog_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION

@@ -35,27 +35,27 @@ FUNCTION PlayerGameInputGameLayer__init_1&& (this AS _INTEGER64, p_playerInputId
     DIM l_playerInputId AS _INTEGER64
     DIM l_canvasStrings AS _INTEGER64
     l_playerInputId = p_playerInputId
-    jdis = AllBinaryGameLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), StaticViewPosition__new_3(0, 0, 0))
-    IF (jexc <> 0) THEN
-        PlayerGameInputGameLayer__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PlayerGameInputGameLayer__initFields((this))
-    jdis = PlayerGameInputGameLayer__uset_playerGameInput((this), PlayerGameInput__new_3(jm_getGameKeyEventList_0((this)), BasicArrayListD__new_0, (l_playerInputId)))
-    IF (jexc <> 0) THEN
-        PlayerGameInputGameLayer__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_canvasStrings = CanvasStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PlayerGameInputGameLayer__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(PlayerGameInputGameLayer__uget_logUtil((this)), jr_str("Danger Danger Danger: Should Not Be Called Except For Testing Input"), (this), jgetf_PAINT((l_canvasStrings)))
-    IF (jexc <> 0) THEN
-        PlayerGameInputGameLayer__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryGameLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), StaticViewPosition__new_3(0, 0, 0))
+        IF (jexc <> 0) THEN
+            PlayerGameInputGameLayer__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PlayerGameInputGameLayer__initFields((this))
+        jdis = PlayerGameInputGameLayer__uset_playerGameInput((this), PlayerGameInput__new_3(jm_getGameKeyEventList_0((this)), BasicArrayListD__new_0, (l_playerInputId)))
+        IF (jexc <> 0) THEN
+            PlayerGameInputGameLayer__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_canvasStrings = CanvasStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PlayerGameInputGameLayer__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(PlayerGameInputGameLayer__uget_logUtil((this)), jr_str("Danger Danger Danger: Should Not Be Called Except For Testing Input"), (this), jgetf_PAINT((l_canvasStrings)))
+        IF (jexc <> 0) THEN
+            PlayerGameInputGameLayer__init_1 = 0
+            EXIT FUNCTION
+        END IF
     PlayerGameInputGameLayer__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,8 +72,8 @@ FUNCTION PlayerGameInputGameLayer__new_1&& (p_playerInputId AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameInputGameLayer__m_getPlayerGameInput_0&& (this AS _INTEGER64)
-    PlayerGameInputGameLayer__m_getPlayerGameInput_0 = PlayerGameInputGameLayer__uget_playerGameInput((this))
-    EXIT FUNCTION
+        PlayerGameInputGameLayer__m_getPlayerGameInput_0 = PlayerGameInputGameLayer__uget_playerGameInput((this))
+        EXIT FUNCTION
     PlayerGameInputGameLayer__m_getPlayerGameInput_0 = 0
     EXIT FUNCTION
 END FUNCTION

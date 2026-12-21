@@ -54,8 +54,8 @@ FUNCTION PrimitiveFloatUtil__new_0&&
 END FUNCTION
 FUNCTION PrimitiveFloatUtil__s_getArrayInstance_0&&
     jdis = PrimitiveFloatUtil__clinit
-    PrimitiveFloatUtil__s_getArrayInstance_0 = jr_newArray(0)
-    EXIT FUNCTION
+        PrimitiveFloatUtil__s_getArrayInstance_0 = jr_newArray(0)
+        EXIT FUNCTION
     PrimitiveFloatUtil__s_getArrayInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -71,18 +71,18 @@ FUNCTION PointHelper__s_getCenterPoint_1__pO&& (p_rectangle AS _INTEGER64)
     DIM l_y AS _INTEGER64
     jdis = PointHelper__clinit
     l_rectangle = p_rectangle
-    l_x = jd((jf(jl2d(jm_getX_0((l_rectangle)))) + jf(jd((jf(jl2d(jm_getWidth_0((l_rectangle)))) / jf(PointHelper__sget_two))))))
-    IF (jexc <> 0) THEN
-        PointHelper__s_getCenterPoint_1__pO = 0
+        l_x = jd((jf(jl2d(jm_getX_0((l_rectangle)))) + jf(jd((jf(jl2d(jm_getWidth_0((l_rectangle)))) / jf(PointHelper__sget_two))))))
+        IF (jexc <> 0) THEN
+            PointHelper__s_getCenterPoint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_y = jd((jf(jl2d(jm_getY_0((l_rectangle)))) + jf(jd((jf(jl2d(jm_getHeight_0((l_rectangle)))) / jf(PointHelper__sget_two))))))
+        IF (jexc <> 0) THEN
+            PointHelper__s_getCenterPoint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        PointHelper__s_getCenterPoint_1__pO = PointFactory__s_getInstance_2__hII(jr_d2i((l_x)), jr_d2i((l_y)))
         EXIT FUNCTION
-    END IF
-    l_y = jd((jf(jl2d(jm_getY_0((l_rectangle)))) + jf(jd((jf(jl2d(jm_getHeight_0((l_rectangle)))) / jf(PointHelper__sget_two))))))
-    IF (jexc <> 0) THEN
-        PointHelper__s_getCenterPoint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    PointHelper__s_getCenterPoint_1__pO = PointFactory__s_getInstance_2__hII(jr_d2i((l_x)), jr_d2i((l_y)))
-    EXIT FUNCTION
     PointHelper__s_getCenterPoint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

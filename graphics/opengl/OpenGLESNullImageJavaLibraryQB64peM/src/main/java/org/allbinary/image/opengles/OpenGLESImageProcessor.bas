@@ -66,8 +66,8 @@ FUNCTION OpenGLESImageProcessor__new_0&&
 END FUNCTION
 FUNCTION OpenGLESImageProcessor__s_getInstance_0&&
     jdis = OpenGLESImageProcessor__clinit
-    OpenGLESImageProcessor__s_getInstance_0 = OpenGLESImageProcessor__sget_instance
-    EXIT FUNCTION
+        OpenGLESImageProcessor__s_getInstance_0 = OpenGLESImageProcessor__sget_instance
+        EXIT FUNCTION
     OpenGLESImageProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

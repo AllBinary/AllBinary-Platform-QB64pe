@@ -77,15 +77,15 @@ FUNCTION InGameOptionsFormFactory__new_0&&
 END FUNCTION
 FUNCTION InGameOptionsFormFactory__s_getInstance_0&&
     jdis = InGameOptionsFormFactory__clinit
-    IF (InGameOptionsFormFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = InGameOptionsFormFactory__sset_instance(InGameOptionsFormFactory__new_0)
-        IF (jexc <> 0) THEN
-            InGameOptionsFormFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (InGameOptionsFormFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = InGameOptionsFormFactory__sset_instance(InGameOptionsFormFactory__new_0)
+            IF (jexc <> 0) THEN
+                InGameOptionsFormFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    InGameOptionsFormFactory__s_getInstance_0 = InGameOptionsFormFactory__sget_instance
-    EXIT FUNCTION
+        InGameOptionsFormFactory__s_getInstance_0 = InGameOptionsFormFactory__sget_instance
+        EXIT FUNCTION
     InGameOptionsFormFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,43 +102,43 @@ FUNCTION InGameOptionsFormFactory__m_init_5__pOOSOO&& (this AS _INTEGER64, p_com
     l_title = p_title
     l_backgrounBasicColor = p_backgrounBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    DO
-        IF (InGameOptionsFormFactory__uget_SINGLETON((this)) = CommandForm__s_getNullCommandForm_0) THEN
-            jdis = jm_init_0((l_initInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        DO
+            IF (InGameOptionsFormFactory__uget_SINGLETON((this)) = CommandForm__s_getNullCommandForm_0) THEN
+                jdis = jm_init_0((l_initInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = InGameOptionsFormFactory__uset_SINGLETON((this), InGameOptionsForm__new_4((l_commandListener), (l_title), (l_backgrounBasicColor), (l_foregroundBasicColor)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-            jdis = InGameOptionsFormFactory__uset_SINGLETON((this), InGameOptionsForm__new_4((l_commandListener), (l_title), (l_backgrounBasicColor), (l_foregroundBasicColor)))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                InGameOptionsFormFactory__m_init_5__pOOSOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(InGameOptionsFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                InGameOptionsFormFactory__m_init_5__pOOSOO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             InGameOptionsFormFactory__m_init_5__pOOSOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(InGameOptionsFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            InGameOptionsFormFactory__m_init_5__pOOSOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        InGameOptionsFormFactory__m_init_5__pOOSOO = 0
-        EXIT FUNCTION
-    END IF
     InGameOptionsFormFactory__m_init_5__pOOSOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InGameOptionsFormFactory__m_get_0&& (this AS _INTEGER64)
-    InGameOptionsFormFactory__m_get_0 = InGameOptionsFormFactory__uget_SINGLETON((this))
-    EXIT FUNCTION
+        InGameOptionsFormFactory__m_get_0 = InGameOptionsFormFactory__uget_SINGLETON((this))
+        EXIT FUNCTION
     InGameOptionsFormFactory__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION

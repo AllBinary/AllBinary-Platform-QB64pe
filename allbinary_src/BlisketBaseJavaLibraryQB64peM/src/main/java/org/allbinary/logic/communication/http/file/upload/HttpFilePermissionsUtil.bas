@@ -66,8 +66,8 @@ FUNCTION HttpFilePermissionsUtil__new_0&&
 END FUNCTION
 FUNCTION HttpFilePermissionsUtil__s_getInstance_0&&
     jdis = HttpFilePermissionsUtil__clinit
-    HttpFilePermissionsUtil__s_getInstance_0 = HttpFilePermissionsUtil__sget_instance
-    EXIT FUNCTION
+        HttpFilePermissionsUtil__s_getInstance_0 = HttpFilePermissionsUtil__sget_instance
+        EXIT FUNCTION
     HttpFilePermissionsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,18 +75,18 @@ FUNCTION HttpFilePermissionsUtil__m_create_1__pO&& (this AS _INTEGER64, p_path A
     DIM l_path AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_path = p_path
-    l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_path))
-    IF (jexc <> 0) THEN
-        HttpFilePermissionsUtil__m_create_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isFile_0((l_file))) <> 0) THEN
-        jdis = jm_createNewFile_0((l_file))
+        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_path))
         IF (jexc <> 0) THEN
             HttpFilePermissionsUtil__m_create_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (jnot(jm_isFile_0((l_file))) <> 0) THEN
+            jdis = jm_createNewFile_0((l_file))
+            IF (jexc <> 0) THEN
+                HttpFilePermissionsUtil__m_create_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     HttpFilePermissionsUtil__m_create_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

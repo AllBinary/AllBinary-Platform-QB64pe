@@ -23,11 +23,11 @@ FUNCTION EGLConfig__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = EGLConfig__initFields((this))
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        EGLConfig__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            EGLConfig__init_0 = 0
+            EXIT FUNCTION
+        END IF
     EGLConfig__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

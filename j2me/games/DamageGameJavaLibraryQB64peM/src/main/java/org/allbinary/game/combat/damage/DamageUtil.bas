@@ -56,8 +56,8 @@ FUNCTION DamageUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION DamageUtil__s_getInstance_0&&
     jdis = DamageUtil__clinit
-    DamageUtil__s_getInstance_0 = DamageUtil__sget_instance
-    EXIT FUNCTION
+        DamageUtil__s_getInstance_0 = DamageUtil__sget_instance
+        EXIT FUNCTION
     DamageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,11 +88,11 @@ FUNCTION DamageUtil__m_process_2__pOO&& (this AS _INTEGER64, p_damageableInterfa
     DIM l_damageableInterface2 AS _INTEGER64
     l_damageableInterface = p_damageableInterface
     l_damageableInterface2 = p_damageableInterface2
-    jdis = jm_damage_2__hII((l_damageableInterface), jm_getDamage_1__hI((l_damageableInterface2), 0), 0)
-    IF (jexc <> 0) THEN
-        DamageUtil__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_damage_2__hII((l_damageableInterface), jm_getDamage_1__hI((l_damageableInterface2), 0), 0)
+        IF (jexc <> 0) THEN
+            DamageUtil__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     DamageUtil__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -104,54 +104,54 @@ FUNCTION DamageUtil__m_debugDamage_2__pOO&& (this AS _INTEGER64, p_collidableInt
     DIM l_stringBuffer AS _INTEGER64
     l_collidableInterfaceCompositeInterface1 = p_collidableInterfaceCompositeInterface1
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    l_collidableDestroyableDamageableLayer = l_collidableInterfaceCompositeInterface
-    l_damage = jm_getDamage_1__hI((l_collidableDestroyableDamageableLayer), 0)
-    IF (jexc <> 0) THEN
-        DamageUtil__m_debugDamage_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_damage > 20000&&) THEN
-        l_stringBuffer = StringMaker__new_0
+        l_collidableDestroyableDamageableLayer = l_collidableInterfaceCompositeInterface
+        l_damage = jm_getDamage_1__hI((l_collidableDestroyableDamageableLayer), 0)
         IF (jexc <> 0) THEN
             DamageUtil__m_debugDamage_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Collision "))
-        IF (jexc <> 0) THEN
-            DamageUtil__m_debugDamage_2__pOO = 0
-            EXIT FUNCTION
+        IF (l_damage > 20000&&) THEN
+            l_stringBuffer = StringMaker__new_0
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Collision "))
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_collidableInterfaceCompositeInterface1)))
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" with: "))
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_collidableInterfaceCompositeInterface)))
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" damage: "))
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), (l_damage))
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(DamageUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (l_collidableInterfaceCompositeInterface1), DamageUtil__uget_COLLIDE((this)))
+            IF (jexc <> 0) THEN
+                DamageUtil__m_debugDamage_2__pOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_collidableInterfaceCompositeInterface1)))
-        IF (jexc <> 0) THEN
-            DamageUtil__m_debugDamage_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" with: "))
-        IF (jexc <> 0) THEN
-            DamageUtil__m_debugDamage_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_collidableInterfaceCompositeInterface)))
-        IF (jexc <> 0) THEN
-            DamageUtil__m_debugDamage_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" damage: "))
-        IF (jexc <> 0) THEN
-            DamageUtil__m_debugDamage_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), (l_damage))
-        IF (jexc <> 0) THEN
-            DamageUtil__m_debugDamage_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_putF_3__hSOS(DamageUtil__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (l_collidableInterfaceCompositeInterface1), DamageUtil__uget_COLLIDE((this)))
-        IF (jexc <> 0) THEN
-            DamageUtil__m_debugDamage_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     DamageUtil__m_debugDamage_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

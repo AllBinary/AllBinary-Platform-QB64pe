@@ -61,8 +61,8 @@ FUNCTION SystemHardwareFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SystemHardwareFactory__s_getInstance_0&&
     jdis = SystemHardwareFactory__clinit
-    SystemHardwareFactory__s_getInstance_0 = SystemHardwareFactory__sget_instance
-    EXIT FUNCTION
+        SystemHardwareFactory__s_getInstance_0 = SystemHardwareFactory__sget_instance
+        EXIT FUNCTION
     SystemHardwareFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,34 +92,34 @@ FUNCTION SystemHardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_ope
     DIM l_operatingSystemInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_operatingSystemInterface = p_operatingSystemInterface
-    DO
-        IF (SystemHardwareFactory__uget_hardwareInterface((this)) = NoHardware__s_getInstance_0) THEN
-            jdis = SystemHardwareFactory__uset_hardwareInterface((this), jm_getInstance_1__hO(HardwareFactory__s_getInstance_0, (l_operatingSystemInterface)))
+        DO
+            IF (SystemHardwareFactory__uget_hardwareInterface((this)) = NoHardware__s_getInstance_0) THEN
+                jdis = SystemHardwareFactory__uset_hardwareInterface((this), jm_getInstance_1__hO(HardwareFactory__s_getInstance_0, (l_operatingSystemInterface)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            jdis = jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil((this)), jr_str("Found Hardware"), (this), jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        jdis = jm_putF_3__hSOS(SystemHardwareFactory__uget_logUtil((this)), jr_str("Found Hardware"), (this), jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil((this)), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                SystemHardwareFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(SystemHardwareFactory__uget_logUtil((this)), jgetf_EXCEPTION(SystemHardwareFactory__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(SystemHardwareFactory__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             SystemHardwareFactory__m_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        SystemHardwareFactory__m_getInstance_1__pO = 0
+        SystemHardwareFactory__m_getInstance_1__pO = SystemHardwareFactory__uget_hardwareInterface((this))
         EXIT FUNCTION
-    END IF
-    SystemHardwareFactory__m_getInstance_1__pO = SystemHardwareFactory__uget_hardwareInterface((this))
-    EXIT FUNCTION
     SystemHardwareFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -127,36 +127,36 @@ FUNCTION SystemHardwareFactory__s_static_toString_0&&
     DIM l_systemHardwareFactory AS _INTEGER64
     DIM l_osBuffer AS _INTEGER64
     jdis = SystemHardwareFactory__clinit
-    l_systemHardwareFactory = SystemHardwareFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        SystemHardwareFactory__s_static_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_osBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        SystemHardwareFactory__s_static_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_osBuffer), jr_str("Hardware Info: " + CHR$(10)))
-    IF (jexc <> 0) THEN
-        SystemHardwareFactory__s_static_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jgetf_hardwareInterface((l_systemHardwareFactory)) <> 0) THEN
-        jdis = jm_append_1__hS((l_osBuffer), jm_toString_0(jgetf_hardwareInterface((l_systemHardwareFactory))))
+        l_systemHardwareFactory = SystemHardwareFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             SystemHardwareFactory__s_static_toString_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jm_append_1__hS((l_osBuffer), jgetf_NULL_STRING(StringUtil__s_getInstance_0))
+        l_osBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             SystemHardwareFactory__s_static_toString_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    SystemHardwareFactory__s_static_toString_0 = jm_toString_0((l_osBuffer))
-    EXIT FUNCTION
+        jdis = jm_append_1__hS((l_osBuffer), jr_str("Hardware Info: " + CHR$(10)))
+        IF (jexc <> 0) THEN
+            SystemHardwareFactory__s_static_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jgetf_hardwareInterface((l_systemHardwareFactory)) <> 0) THEN
+            jdis = jm_append_1__hS((l_osBuffer), jm_toString_0(jgetf_hardwareInterface((l_systemHardwareFactory))))
+            IF (jexc <> 0) THEN
+                SystemHardwareFactory__s_static_toString_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_append_1__hS((l_osBuffer), jgetf_NULL_STRING(StringUtil__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                SystemHardwareFactory__s_static_toString_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        SystemHardwareFactory__s_static_toString_0 = jm_toString_0((l_osBuffer))
+        EXIT FUNCTION
     SystemHardwareFactory__s_static_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

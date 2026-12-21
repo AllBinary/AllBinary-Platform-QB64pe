@@ -59,32 +59,32 @@ FUNCTION FilePathUtil__s_adjust_1__pS&& (p_path AS _INTEGER64)
     DIM l_filePathData AS _INTEGER64
     jdis = FilePathUtil__clinit
     l_path = p_path
-    l_abPathData = AbPathData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FilePathUtil__s_adjust_1__pS = 0
+        l_abPathData = AbPathData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FilePathUtil__s_adjust_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_stringValidationUtil = StringValidationUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FilePathUtil__s_adjust_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_filePathData = FilePathData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FilePathUtil__s_adjust_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) THEN
+            FilePathUtil__s_adjust_1__pS = jgetf_PATH_START((l_filePathData))
+            EXIT FUNCTION
+        END IF
+        l_path = String__m_replaceChar_2((l_path), jgetf_SEPARATORCHAR((l_abPathData)), jgetf_SEPARATORCHAR((l_filePathData)))
+        IF (jexc <> 0) THEN
+            FilePathUtil__s_adjust_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        FilePathUtil__s_adjust_1__pS = l_path
         EXIT FUNCTION
-    END IF
-    l_stringValidationUtil = StringValidationUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FilePathUtil__s_adjust_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_filePathData = FilePathData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FilePathUtil__s_adjust_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isEmpty_1__hS((l_stringValidationUtil), (l_path)) <> 0) THEN
-        FilePathUtil__s_adjust_1__pS = jgetf_PATH_START((l_filePathData))
-        EXIT FUNCTION
-    END IF
-    l_path = String__m_replaceChar_2((l_path), jgetf_SEPARATORCHAR((l_abPathData)), jgetf_SEPARATORCHAR((l_filePathData)))
-    IF (jexc <> 0) THEN
-        FilePathUtil__s_adjust_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    FilePathUtil__s_adjust_1__pS = l_path
-    EXIT FUNCTION
     FilePathUtil__s_adjust_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

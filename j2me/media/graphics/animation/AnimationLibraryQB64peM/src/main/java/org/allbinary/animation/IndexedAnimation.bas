@@ -50,7 +50,7 @@ FUNCTION IndexedAnimation__init_1&& (this AS _INTEGER64, p_animationBehavior AS 
         EXIT FUNCTION
     END IF
     jdis = IndexedAnimation__initFields((this))
-    jdis = IndexedAnimation__uset_animationBehaviorP((this), (l_animationBehavior))
+        jdis = IndexedAnimation__uset_animationBehaviorP((this), (l_animationBehavior))
     IndexedAnimation__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,22 +67,22 @@ FUNCTION IndexedAnimation__new_1&& (p_animationBehavior AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getAnimationBehavior_0&& (this AS _INTEGER64)
-    IndexedAnimation__m_getAnimationBehavior_0 = IndexedAnimation__uget_animationBehaviorP((this))
-    EXIT FUNCTION
+        IndexedAnimation__m_getAnimationBehavior_0 = IndexedAnimation__uget_animationBehaviorP((this))
+        EXIT FUNCTION
     IndexedAnimation__m_getAnimationBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_reset_0&& (this AS _INTEGER64)
-    jdis = jm_reset_0(IndexedAnimation__uget_animationBehaviorP((this)))
-    IF (jexc <> 0) THEN
-        IndexedAnimation__m_reset_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setFrame_1__hI((this), 0)
-    IF (jexc <> 0) THEN
-        IndexedAnimation__m_reset_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_reset_0(IndexedAnimation__uget_animationBehaviorP((this)))
+        IF (jexc <> 0) THEN
+            IndexedAnimation__m_reset_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setFrame_1__hI((this), 0)
+        IF (jexc <> 0) THEN
+            IndexedAnimation__m_reset_0 = 0
+            EXIT FUNCTION
+        END IF
     IndexedAnimation__m_reset_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -93,23 +93,23 @@ FUNCTION IndexedAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _I
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getFrame_0&& (this AS _INTEGER64)
-    IndexedAnimation__m_getFrame_0 = 0
-    EXIT FUNCTION
+        IndexedAnimation__m_getFrame_0 = 0
+        EXIT FUNCTION
     IndexedAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getAnimationSize_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(IndexedAnimation__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        IndexedAnimation__m_getAnimationSize_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(IndexedAnimation__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            IndexedAnimation__m_getAnimationSize_0 = 0
+            EXIT FUNCTION
+        END IF
     IndexedAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getSize_0&& (this AS _INTEGER64)
-    IndexedAnimation__m_getSize_0 = 0
-    EXIT FUNCTION
+        IndexedAnimation__m_getSize_0 = 0
+        EXIT FUNCTION
     IndexedAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,13 +118,13 @@ FUNCTION IndexedAnimation__m_previousFrame_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_isLastFrame_0&& (this AS _INTEGER64)
-    IF (jm_getFrame_0((this)) = ji((jm_getSize_0((this)) - 1))) THEN
-        IndexedAnimation__m_isLastFrame_0 = 1
-        EXIT FUNCTION
-    ELSE
-        IndexedAnimation__m_isLastFrame_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_getFrame_0((this)) = ji((jm_getSize_0((this)) - 1))) THEN
+            IndexedAnimation__m_isLastFrame_0 = 1
+            EXIT FUNCTION
+        ELSE
+            IndexedAnimation__m_isLastFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     IndexedAnimation__m_isLastFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -135,41 +135,41 @@ FUNCTION IndexedAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getSequence_0&& (this AS _INTEGER64)
-    IndexedAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
-    EXIT FUNCTION
+        IndexedAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
+        EXIT FUNCTION
     IndexedAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_setState_1__pO&& (this AS _INTEGER64, p_indexedAnimation AS _INTEGER64)
     DIM l_indexedAnimation AS _INTEGER64
     l_indexedAnimation = p_indexedAnimation
-    jdis = jm_setFrame_1__hI((this), jm_getFrame_0((l_indexedAnimation)))
-    IF (jexc <> 0) THEN
-        IndexedAnimation__m_setState_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setDx_1__hI((this), jm_getDx_0((l_indexedAnimation)))
-    IF (jexc <> 0) THEN
-        IndexedAnimation__m_setState_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setDy_1__hI((this), jm_getDy_0((l_indexedAnimation)))
-    IF (jexc <> 0) THEN
-        IndexedAnimation__m_setState_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setFrame_1__hI((this), jm_getFrame_0((l_indexedAnimation)))
+        IF (jexc <> 0) THEN
+            IndexedAnimation__m_setState_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setDx_1__hI((this), jm_getDx_0((l_indexedAnimation)))
+        IF (jexc <> 0) THEN
+            IndexedAnimation__m_setState_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setDy_1__hI((this), jm_getDy_0((l_indexedAnimation)))
+        IF (jexc <> 0) THEN
+            IndexedAnimation__m_setState_1__pO = 0
+            EXIT FUNCTION
+        END IF
     IndexedAnimation__m_setState_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getWidth_0&& (this AS _INTEGER64)
-    IndexedAnimation__m_getWidth_0 = 0
-    EXIT FUNCTION
+        IndexedAnimation__m_getWidth_0 = 0
+        EXIT FUNCTION
     IndexedAnimation__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimation__m_getHeight_0&& (this AS _INTEGER64)
-    IndexedAnimation__m_getHeight_0 = 0
-    EXIT FUNCTION
+        IndexedAnimation__m_getHeight_0 = 0
+        EXIT FUNCTION
     IndexedAnimation__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -47,11 +47,11 @@ FUNCTION OrderHistoryHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = OrderHistoryHelper__initFields((this))
-    jdis = OrderHistoryHelper__uset_portion((this), Portion__new_1((l_hashMap)))
-    IF (jexc <> 0) THEN
-        OrderHistoryHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = OrderHistoryHelper__uset_portion((this), Portion__new_1((l_hashMap)))
+        IF (jexc <> 0) THEN
+            OrderHistoryHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,39 +71,39 @@ FUNCTION OrderHistoryHelper__m_drop_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jm_dropTable_0(OrderHistoryEntityFactory__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(OrderHistoryHelper__uget_commonStrings((this))))
+        DO
+            l_success = jm_dropTable_0(OrderHistoryEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        OrderHistoryHelper__m_drop_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to drop order history table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jgetf_DROP(OrderHistoryHelper__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                OrderHistoryHelper__m_drop_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(OrderHistoryHelper__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            OrderHistoryHelper__m_drop_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to drop order history table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jgetf_DROP(OrderHistoryHelper__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderHistoryHelper__m_drop_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            OrderHistoryHelper__m_drop_0 = l_error
+            EXIT FUNCTION
         END IF
-        OrderHistoryHelper__m_drop_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderHistoryHelper__m_drop_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderHistoryHelper__m_drop_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryHelper__m_drop_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -111,39 +111,39 @@ FUNCTION OrderHistoryHelper__m_create_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jm_createTable_0(OrderHistoryEntityFactory__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
+        DO
+            l_success = jm_createTable_0(OrderHistoryEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        OrderHistoryHelper__m_create_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to create new order history table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
-            IF (jexc <> 0) THEN
-                OrderHistoryHelper__m_create_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            OrderHistoryHelper__m_create_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to create new order history table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderHistoryHelper__m_create_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            OrderHistoryHelper__m_create_0 = l_error
+            EXIT FUNCTION
         END IF
-        OrderHistoryHelper__m_create_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderHistoryHelper__m_create_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderHistoryHelper__m_create_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryHelper__m_create_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -152,40 +152,40 @@ FUNCTION OrderHistoryHelper__m_restore_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("Restore Successful")
-        l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0, OrderHistoryEntityFactory__s_getInstance_0, OrderHistoryHelper__uget_portion((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
+        DO
+            l_success = jr_str("Restore Successful")
+            l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0, OrderHistoryEntityFactory__s_getInstance_0, OrderHistoryHelper__uget_portion((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        OrderHistoryHelper__m_restore_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to restore backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
-            IF (jexc <> 0) THEN
-                OrderHistoryHelper__m_restore_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            OrderHistoryHelper__m_restore_0 = l_result
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to restore backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderHistoryHelper__m_restore_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            OrderHistoryHelper__m_restore_0 = l_error
+            EXIT FUNCTION
         END IF
-        OrderHistoryHelper__m_restore_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderHistoryHelper__m_restore_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderHistoryHelper__m_restore_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryHelper__m_restore_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -194,40 +194,40 @@ FUNCTION OrderHistoryHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("Restore Successful")
-        l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, OrderHistoryEntityFactory__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
+        DO
+            l_success = jr_str("Restore Successful")
+            l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, OrderHistoryEntityFactory__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        OrderHistoryHelper__m_backup_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to make backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
-            IF (jexc <> 0) THEN
-                OrderHistoryHelper__m_backup_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(OrderHistoryHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            OrderHistoryHelper__m_backup_0 = l_result
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to make backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(OrderHistoryHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderHistoryHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderHistoryHelper__m_backup_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            OrderHistoryHelper__m_backup_0 = l_error
+            EXIT FUNCTION
         END IF
-        OrderHistoryHelper__m_backup_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderHistoryHelper__m_backup_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderHistoryHelper__m_backup_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryHelper__m_backup_0 = 0
     EXIT FUNCTION
 END FUNCTION

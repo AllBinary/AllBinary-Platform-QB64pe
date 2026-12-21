@@ -54,18 +54,18 @@ END FUNCTION
 FUNCTION PooledThread__init_1&& (this AS _INTEGER64, p_threadPool AS _INTEGER64)
     DIM l_threadPool AS _INTEGER64
     l_threadPool = p_threadPool
-    jdis = Thread__init_1((this), jm_createName_0((l_threadPool)))
-    IF (jexc <> 0) THEN
-        PooledThread__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PooledThread__initFields((this))
-    jdis = jm_putF_3__hSOS(PooledThread__uget_logUtil((this)), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        PooledThread__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PooledThread__uset_threadPool((this), (l_threadPool))
+        jdis = Thread__init_1((this), jm_createName_0((l_threadPool)))
+        IF (jexc <> 0) THEN
+            PooledThread__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PooledThread__initFields((this))
+        jdis = jm_putF_3__hSOS(PooledThread__uget_logUtil((this)), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            PooledThread__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PooledThread__uset_threadPool((this), (l_threadPool))
     PooledThread__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,81 +86,81 @@ FUNCTION PooledThread__m_run_0&& (this AS _INTEGER64)
     DIM l_ex AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     DIM l_e AS _INTEGER64
-    jdis = jm_threadStarted_0(PooledThread__uget_threadPool((this)))
-    IF (jexc <> 0) THEN
-        PooledThread__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO WHILE (1 <> 0)
-        l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil((this)))
-        DO
-            l_task2 = jm_getTask_0(PooledThread__uget_threadPool((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jsetf_runningTask(PooledThread__uget_threadPool((this)), 1)
-            jdis = jm_startTask_1__hO(PooledThread__uget_threadPool((this)), (l_task2))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            EXIT DO
-        LOOP
-        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_InterruptedException)))) THEN
-            l_ex = jexc
-            jexc = 0
-            l_logUtil = LogUtil__s_getInstance_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_putF_3__hSOS((l_logUtil), PooledThread__uget_INTERRUPT_EXCEPTION((this)), (this), jgetf_RUN(PooledThread__uget_commonStrings((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            EXIT DO
-        END IF
+        jdis = jm_threadStarted_0(PooledThread__uget_threadPool((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            PooledThread__m_run_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil((this)))) THEN
-            EXIT DO
-        END IF
-        DO
-            jdis = jm_run_0((l_task2))
+        DO WHILE (1 <> 0)
+            l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil((this)))
+            DO
+                l_task2 = jm_getTask_0(PooledThread__uget_threadPool((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jsetf_runningTask(PooledThread__uget_threadPool((this)), 1)
+                jdis = jm_startTask_1__hO(PooledThread__uget_threadPool((this)), (l_task2))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_InterruptedException)))) THEN
+                l_ex = jexc
+                jexc = 0
+                l_logUtil = LogUtil__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_putF_3__hSOS((l_logUtil), PooledThread__uget_INTERRUPT_EXCEPTION((this)), (this), jgetf_RUN(PooledThread__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                EXIT DO
+            END IF
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_completedTask_1__hO(PooledThread__uget_threadPool((this)), (l_task2))
+            IF (l_task2 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil((this)))) THEN
+                EXIT DO
+            END IF
+            DO
+                jdis = jm_run_0((l_task2))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_completedTask_1__hO(PooledThread__uget_threadPool((this)), (l_task2))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jsetf_runningTask(PooledThread__uget_threadPool((this)), 0)
+                EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                l_e = jexc
+                jexc = 0
+                l_logUtil = LogUtil__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_put_4__hSOSU((l_logUtil), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task2)))), (this), jgetf_RUN(PooledThread__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jsetf_runningTask(PooledThread__uget_threadPool((this)), 0)
-            EXIT DO
         LOOP
-        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-            l_e = jexc
-            jexc = 0
-            l_logUtil = LogUtil__s_getInstance_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_put_4__hSOSU((l_logUtil), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_task2)))), (this), jgetf_RUN(PooledThread__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
         IF (jexc <> 0) THEN
-            EXIT DO
+            PooledThread__m_run_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PooledThread__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_threadStopped_0(PooledThread__uget_threadPool((this)))
-    IF (jexc <> 0) THEN
-        PooledThread__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_threadStopped_0(PooledThread__uget_threadPool((this)))
+        IF (jexc <> 0) THEN
+            PooledThread__m_run_0 = 0
+            EXIT FUNCTION
+        END IF
     PooledThread__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION

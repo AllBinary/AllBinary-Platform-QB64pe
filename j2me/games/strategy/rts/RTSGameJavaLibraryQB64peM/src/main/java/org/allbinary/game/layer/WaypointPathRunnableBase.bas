@@ -73,15 +73,15 @@ FUNCTION WaypointPathRunnableBase__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointPathRunnableBase__m_isRunning_0&& (this AS _INTEGER64)
-    WaypointPathRunnableBase__m_isRunning_0 = WaypointPathRunnableBase__uget_runningP((this))
-    EXIT FUNCTION
+        WaypointPathRunnableBase__m_isRunning_0 = WaypointPathRunnableBase__uget_runningP((this))
+        EXIT FUNCTION
     WaypointPathRunnableBase__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointPathRunnableBase__m_setRunning_1__pZ&& (this AS _INTEGER64, p_isRunning AS _INTEGER64)
     DIM l_isRunning AS _INTEGER64
     l_isRunning = p_isRunning
-    jdis = WaypointPathRunnableBase__uset_runningP((this), (l_isRunning))
+        jdis = WaypointPathRunnableBase__uset_runningP((this), (l_isRunning))
     WaypointPathRunnableBase__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,12 +94,12 @@ END FUNCTION
 FUNCTION WaypointPathRunnableBase__m_setTargetLayer_1__pO&& (this AS _INTEGER64, p_waypointLayer AS _INTEGER64)
     DIM l_waypointLayer AS _INTEGER64
     l_waypointLayer = p_waypointLayer
-    jdis = WaypointPathRunnableBase__uset_targetPathFindingLayer((this), (l_waypointLayer))
-    jdis = jm_setPriority_0((this))
-    IF (jexc <> 0) THEN
-        WaypointPathRunnableBase__m_setTargetLayer_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = WaypointPathRunnableBase__uset_targetPathFindingLayer((this), (l_waypointLayer))
+        jdis = jm_setPriority_0((this))
+        IF (jexc <> 0) THEN
+            WaypointPathRunnableBase__m_setTargetLayer_1__pO = 0
+            EXIT FUNCTION
+        END IF
     WaypointPathRunnableBase__m_setTargetLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,42 +108,42 @@ FUNCTION WaypointPathRunnableBase__m_setPriority_0&& (this AS _INTEGER64)
     DIM l_targetLayer AS _INTEGER64
     DIM l_distance AS _INTEGER64
     DIM l_distanceCategory AS _INTEGER64
-    l_pathFindingLayer = WaypointPathRunnableBase__uget_pathFindingLayer((this))
-    l_targetLayer = WaypointPathRunnableBase__uget_targetPathFindingLayer((this))
-    IF (l_targetLayer <> 0) THEN
-        l_distance = jm_getDistance_2__hOO(WaypointPathRunnableBase__uget_layerDistanceUtil((this)), (l_targetLayer), (l_pathFindingLayer))
-        IF (jexc <> 0) THEN
-            WaypointPathRunnableBase__m_setPriority_0 = 0
-            EXIT FUNCTION
+        l_pathFindingLayer = WaypointPathRunnableBase__uget_pathFindingLayer((this))
+        l_targetLayer = WaypointPathRunnableBase__uget_targetPathFindingLayer((this))
+        IF (l_targetLayer <> 0) THEN
+            l_distance = jm_getDistance_2__hOO(WaypointPathRunnableBase__uget_layerDistanceUtil((this)), (l_targetLayer), (l_pathFindingLayer))
+            IF (jexc <> 0) THEN
+                WaypointPathRunnableBase__m_setPriority_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_distanceCategory = jidiv((l_distance), 70)
+            jdis = WaypointPathRunnableBase__uset_priorityP((this), (l_distanceCategory))
         END IF
-        l_distanceCategory = jidiv((l_distance), 70)
-        jdis = WaypointPathRunnableBase__uset_priorityP((this), (l_distanceCategory))
-    END IF
     WaypointPathRunnableBase__m_setPriority_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointPathRunnableBase__m_getTargetLayer_0&& (this AS _INTEGER64)
-    WaypointPathRunnableBase__m_getTargetLayer_0 = WaypointPathRunnableBase__uget_targetPathFindingLayer((this))
-    EXIT FUNCTION
+        WaypointPathRunnableBase__m_getTargetLayer_0 = WaypointPathRunnableBase__uget_targetPathFindingLayer((this))
+        EXIT FUNCTION
     WaypointPathRunnableBase__m_getTargetLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointPathRunnableBase__m_setUnitLayer_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTEGER64)
     DIM l_unitLayer AS _INTEGER64
     l_unitLayer = p_unitLayer
-    jdis = WaypointPathRunnableBase__uset_pathFindingLayer((this), (l_unitLayer))
+        jdis = WaypointPathRunnableBase__uset_pathFindingLayer((this), (l_unitLayer))
     WaypointPathRunnableBase__m_setUnitLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointPathRunnableBase__m_getPriority_0&& (this AS _INTEGER64)
-    WaypointPathRunnableBase__m_getPriority_0 = WaypointPathRunnableBase__uget_priorityP((this))
-    EXIT FUNCTION
+        WaypointPathRunnableBase__m_getPriority_0 = WaypointPathRunnableBase__uget_priorityP((this))
+        EXIT FUNCTION
     WaypointPathRunnableBase__m_getPriority_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointPathRunnableBase__m_isDone_0&& (this AS _INTEGER64)
-    WaypointPathRunnableBase__m_isDone_0 = 1
-    EXIT FUNCTION
+        WaypointPathRunnableBase__m_isDone_0 = 1
+        EXIT FUNCTION
     WaypointPathRunnableBase__m_isDone_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION PathFindingInfoFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PathFindingInfoFactory__s_getInstance_0&&
     jdis = PathFindingInfoFactory__clinit
-    PathFindingInfoFactory__s_getInstance_0 = PathFindingInfoFactory__sget_instance
-    EXIT FUNCTION
+        PathFindingInfoFactory__s_getInstance_0 = PathFindingInfoFactory__sget_instance
+        EXIT FUNCTION
     PathFindingInfoFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,33 +79,33 @@ FUNCTION PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA&& (this AS 
     DIM l_pathFindingInfo AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
     l_graphArray = p_graphArray
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PreLogUtil__s_put_3__hSOS(jgetf_START((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            EXIT FUNCTION
+        END IF
+        l_pathFindingInfo = PathFindingInfo__new_3(PathFindingNodeCostInfoFactoryBase__new_0, BasicArrayListS__new_1(1), BasicArrayListS__new_1(1))
+        IF (jexc <> 0) THEN
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_0(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_3__hOOA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_graphArray))
+        IF (jexc <> 0) THEN
+            PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
+            EXIT FUNCTION
+        END IF
+        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = l_pathFindingInfo
         EXIT FUNCTION
-    END IF
-    jdis = PreLogUtil__s_put_3__hSOS(jgetf_START((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    l_pathFindingInfo = PathFindingInfo__new_3(PathFindingNodeCostInfoFactoryBase__new_0, BasicArrayListS__new_1(1), BasicArrayListS__new_1(1))
-    IF (jexc <> 0) THEN
-        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_0(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_3__hOOA((this), (l_geographicMapInterface), (l_pathFindingInfo), (l_graphArray))
-    IF (jexc <> 0) THEN
-        PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = l_pathFindingInfo
-    EXIT FUNCTION
     PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA = 0
     EXIT FUNCTION
 END FUNCTION

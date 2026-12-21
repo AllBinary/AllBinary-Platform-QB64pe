@@ -107,8 +107,8 @@ FUNCTION BasicTopViewGeographicMapStrings__new_0&&
 END FUNCTION
 FUNCTION BasicTopViewGeographicMapStrings__s_getInstance_0&&
     jdis = BasicTopViewGeographicMapStrings__clinit
-    BasicTopViewGeographicMapStrings__s_getInstance_0 = BasicTopViewGeographicMapStrings__sget_instance
-    EXIT FUNCTION
+        BasicTopViewGeographicMapStrings__s_getInstance_0 = BasicTopViewGeographicMapStrings__sget_instance
+        EXIT FUNCTION
     BasicTopViewGeographicMapStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

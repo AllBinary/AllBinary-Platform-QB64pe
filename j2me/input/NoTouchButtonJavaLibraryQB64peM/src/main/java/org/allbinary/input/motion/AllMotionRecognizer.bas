@@ -51,7 +51,7 @@ FUNCTION AllMotionRecognizer__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = AllMotionRecognizer__initFields((this))
-    jdis = AllMotionRecognizer__uset_id((this), ji((AllMotionRecognizer__sset_index(ji((AllMotionRecognizer__sget_index + 1))) - 1)))
+        jdis = AllMotionRecognizer__uset_id((this), ji((AllMotionRecognizer__sset_index(ji((AllMotionRecognizer__sget_index + 1))) - 1)))
     AllMotionRecognizer__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -128,8 +128,8 @@ FUNCTION AllMotionRecognizer__m_processScrolledMotionEvent_4__pIIII&& (this AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllMotionRecognizer__m_getId_0&& (this AS _INTEGER64)
-    AllMotionRecognizer__m_getId_0 = AllMotionRecognizer__uget_id((this))
-    EXIT FUNCTION
+        AllMotionRecognizer__m_getId_0 = AllMotionRecognizer__uget_id((this))
+        EXIT FUNCTION
     AllMotionRecognizer__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION

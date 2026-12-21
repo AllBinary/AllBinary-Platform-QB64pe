@@ -66,8 +66,8 @@ FUNCTION AbXslHelper__new_0&&
 END FUNCTION
 FUNCTION AbXslHelper__s_getInstance_0&&
     jdis = AbXslHelper__clinit
-    AbXslHelper__s_getInstance_0 = AbXslHelper__sget_instance
-    EXIT FUNCTION
+        AbXslHelper__s_getInstance_0 = AbXslHelper__sget_instance
+        EXIT FUNCTION
     AbXslHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,8 +76,8 @@ FUNCTION AbXslHelper__m_translate_2__pOO&& (this AS _INTEGER64, p_xslFile AS _IN
     DIM l_xmlFile AS _INTEGER64
     l_xslFile = p_xslFile
     l_xmlFile = p_xmlFile
-    AbXslHelper__m_translate_2__pOO = jm_translate_2__hSS((this), jm_getAbsolutePath_0((l_xslFile)), jm_getAbsolutePath_0((l_xmlFile)))
-    EXIT FUNCTION
+        AbXslHelper__m_translate_2__pOO = jm_translate_2__hSS((this), jm_getAbsolutePath_0((l_xslFile)), jm_getAbsolutePath_0((l_xmlFile)))
+        EXIT FUNCTION
     AbXslHelper__m_translate_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,8 +86,8 @@ FUNCTION AbXslHelper__m_translate_2__pOO&& (this AS _INTEGER64, p_xslPath AS _IN
     DIM l_xmlPath AS _INTEGER64
     l_xslPath = p_xslPath
     l_xmlPath = p_xmlPath
-    AbXslHelper__m_translate_2__pOO = jm_translate_2__hSS((this), jm_getPath_0((l_xslPath)), jm_getPath_0((l_xmlPath)))
-    EXIT FUNCTION
+        AbXslHelper__m_translate_2__pOO = jm_translate_2__hSS((this), jm_getPath_0((l_xslPath)), jm_getPath_0((l_xmlPath)))
+        EXIT FUNCTION
     AbXslHelper__m_translate_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,28 +98,28 @@ FUNCTION AbXslHelper__m_translate_2__pSS&& (this AS _INTEGER64, p_xsltFilePath A
     DIM l_e AS _INTEGER64
     l_xsltFilePath = p_xsltFilePath
     l_xmlFilePath = p_xmlFilePath
-    DO
-        l_outputStream = ByteArrayOutputStream__new_0
-        IF (jexc <> 0) THEN
+        DO
+            l_outputStream = ByteArrayOutputStream__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            AbXslHelper__m_translate_2__pSS = jm_toString_0(jm_translate_3__hOOO(XslHelper__s_getInstance_0, StreamSource__new_1((l_xsltFilePath)), StreamSource__new_1((l_xmlFilePath)), StreamResult__new_1((l_outputStream))))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow((l_e))
+            IF (jexc <> 0) THEN
+                AbXslHelper__m_translate_2__pSS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        AbXslHelper__m_translate_2__pSS = jm_toString_0(jm_translate_3__hOOO(XslHelper__s_getInstance_0, StreamSource__new_1((l_xsltFilePath)), StreamSource__new_1((l_xmlFilePath)), StreamResult__new_1((l_outputStream))))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             AbXslHelper__m_translate_2__pSS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AbXslHelper__m_translate_2__pSS = 0
-        EXIT FUNCTION
-    END IF
     AbXslHelper__m_translate_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION

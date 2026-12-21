@@ -35,12 +35,12 @@ FUNCTION HealthBarTwodAnimation__init_2&& (this AS _INTEGER64, p_layerInterface 
     DIM l_location AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_location = p_location
-    jdis = HealthBarAnimation__init_2((this), (l_layerInterface), (l_location))
-    IF (jexc <> 0) THEN
-        HealthBarTwodAnimation__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HealthBarTwodAnimation__initFields((this))
+        jdis = HealthBarAnimation__init_2((this), (l_layerInterface), (l_location))
+        IF (jexc <> 0) THEN
+            HealthBarTwodAnimation__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HealthBarTwodAnimation__initFields((this))
     HealthBarTwodAnimation__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,21 +64,21 @@ FUNCTION HealthBarTwodAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_grap
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    l_ax = jm_getX_0(jm_getViewPosition_0(HealthBarTwodAnimation__uget_allbinaryLayer((this))))
-    IF (jexc <> 0) THEN
-        HealthBarTwodAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setBasicColorP3_3__hOUU(HealthBarTwodAnimation__uget_basicSetColorUtil((this)), (l_graphics), HealthBarTwodAnimation__uget_basicColor((this)), HealthBarTwodAnimation__uget_colorP((this)))
-    IF (jexc <> 0) THEN
-        HealthBarTwodAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fillRect_4__hIIUU((l_graphics), (l_ax), ji((jm_getY_0((this)) - 1)), HealthBarTwodAnimation__uget_x2((this)), HealthBarTwodAnimation__uget_thickness((this)))
-    IF (jexc <> 0) THEN
-        HealthBarTwodAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        l_ax = jm_getX_0(jm_getViewPosition_0(HealthBarTwodAnimation__uget_allbinaryLayer((this))))
+        IF (jexc <> 0) THEN
+            HealthBarTwodAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setBasicColorP3_3__hOUU(HealthBarTwodAnimation__uget_basicSetColorUtil((this)), (l_graphics), HealthBarTwodAnimation__uget_basicColor((this)), HealthBarTwodAnimation__uget_colorP((this)))
+        IF (jexc <> 0) THEN
+            HealthBarTwodAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fillRect_4__hIIUU((l_graphics), (l_ax), ji((jm_getY_0((this)) - 1)), HealthBarTwodAnimation__uget_x2((this)), HealthBarTwodAnimation__uget_thickness((this)))
+        IF (jexc <> 0) THEN
+            HealthBarTwodAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     HealthBarTwodAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

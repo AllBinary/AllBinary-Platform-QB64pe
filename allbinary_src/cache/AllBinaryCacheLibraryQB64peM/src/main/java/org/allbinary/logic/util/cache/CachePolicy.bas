@@ -44,17 +44,17 @@ FUNCTION CachePolicy__init_3&& (this AS _INTEGER64, p_name AS _INTEGER64, p_maxT
         EXIT FUNCTION
     END IF
     jdis = CachePolicy__initFields((this))
-    jdis = CachePolicy__uset_name((this), (l_name))
-    jdis = jm_setMaxTime_1__hL((this), (l_maxTime))
-    IF (jexc <> 0) THEN
-        CachePolicy__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMaxSize_1__hL((this), (l_maxSize))
-    IF (jexc <> 0) THEN
-        CachePolicy__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CachePolicy__uset_name((this), (l_name))
+        jdis = jm_setMaxTime_1__hL((this), (l_maxTime))
+        IF (jexc <> 0) THEN
+            CachePolicy__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMaxSize_1__hL((this), (l_maxSize))
+        IF (jexc <> 0) THEN
+            CachePolicy__init_3 = 0
+            EXIT FUNCTION
+        END IF
     CachePolicy__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,34 +71,34 @@ FUNCTION CachePolicy__new_3&& (p_name AS _INTEGER64, p_maxTime AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CachePolicy__m_getMaxTime_0&& (this AS _INTEGER64)
-    CachePolicy__m_getMaxTime_0 = CachePolicy__uget_maxTime((this))
-    EXIT FUNCTION
+        CachePolicy__m_getMaxTime_0 = CachePolicy__uget_maxTime((this))
+        EXIT FUNCTION
     CachePolicy__m_getMaxTime_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CachePolicy__m_setMaxTime_1__pL&& (this AS _INTEGER64, p_maxTime AS _INTEGER64)
     DIM l_maxTime AS _INTEGER64
     l_maxTime = p_maxTime
-    jdis = CachePolicy__uset_maxTime((this), (l_maxTime))
+        jdis = CachePolicy__uset_maxTime((this), (l_maxTime))
     CachePolicy__m_setMaxTime_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CachePolicy__m_getMaxSize_0&& (this AS _INTEGER64)
-    CachePolicy__m_getMaxSize_0 = CachePolicy__uget_maxSize((this))
-    EXIT FUNCTION
+        CachePolicy__m_getMaxSize_0 = CachePolicy__uget_maxSize((this))
+        EXIT FUNCTION
     CachePolicy__m_getMaxSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CachePolicy__m_setMaxSize_1__pL&& (this AS _INTEGER64, p_maxSize AS _INTEGER64)
     DIM l_maxSize AS _INTEGER64
     l_maxSize = p_maxSize
-    jdis = CachePolicy__uset_maxSize((this), (l_maxSize))
+        jdis = CachePolicy__uset_maxSize((this), (l_maxSize))
     CachePolicy__m_setMaxSize_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CachePolicy__m_getName_0&& (this AS _INTEGER64)
-    CachePolicy__m_getName_0 = CachePolicy__uget_name((this))
-    EXIT FUNCTION
+        CachePolicy__m_getName_0 = CachePolicy__uget_name((this))
+        EXIT FUNCTION
     CachePolicy__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

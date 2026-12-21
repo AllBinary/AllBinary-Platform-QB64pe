@@ -51,8 +51,8 @@ FUNCTION StoreFrontAdvertisementsStatisticsData__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION StoreFrontAdvertisementsStatisticsData__s_getInstance_0&&
     jdis = StoreFrontAdvertisementsStatisticsData__clinit
-    StoreFrontAdvertisementsStatisticsData__s_getInstance_0 = StoreFrontAdvertisementsStatisticsData__sget_instance
-    EXIT FUNCTION
+        StoreFrontAdvertisementsStatisticsData__s_getInstance_0 = StoreFrontAdvertisementsStatisticsData__sget_instance
+        EXIT FUNCTION
     StoreFrontAdvertisementsStatisticsData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

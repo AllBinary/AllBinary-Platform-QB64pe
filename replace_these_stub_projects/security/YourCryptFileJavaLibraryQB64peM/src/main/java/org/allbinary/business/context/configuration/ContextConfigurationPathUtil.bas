@@ -41,8 +41,8 @@ FUNCTION ContextConfigurationPathUtil__s_getAbFile_1__pS&& (p_contextName AS _IN
     DIM l_contextName AS _INTEGER64
     jdis = ContextConfigurationPathUtil__clinit
     l_contextName = p_contextName
-    ContextConfigurationPathUtil__s_getAbFile_1__pS = 0
-    EXIT FUNCTION
+        ContextConfigurationPathUtil__s_getAbFile_1__pS = 0
+        EXIT FUNCTION
     ContextConfigurationPathUtil__s_getAbFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -50,15 +50,15 @@ FUNCTION ContextConfigurationPathUtil__s_getAbPath_1__pS&& (p_contextName AS _IN
     DIM l_contextName AS _INTEGER64
     jdis = ContextConfigurationPathUtil__clinit
     l_contextName = p_contextName
-    ContextConfigurationPathUtil__s_getAbPath_1__pS = 0
-    EXIT FUNCTION
+        ContextConfigurationPathUtil__s_getAbPath_1__pS = 0
+        EXIT FUNCTION
     ContextConfigurationPathUtil__s_getAbPath_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ContextConfigurationPathUtil__s_getPath_0&&
     jdis = ContextConfigurationPathUtil__clinit
-    ContextConfigurationPathUtil__s_getPath_0 = 0
-    EXIT FUNCTION
+        ContextConfigurationPathUtil__s_getPath_0 = 0
+        EXIT FUNCTION
     ContextConfigurationPathUtil__s_getPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION ContextConfigurationPathUtil__s_getFileName_1__pS&& (p_contextName AS _
     DIM l_contextName AS _INTEGER64
     jdis = ContextConfigurationPathUtil__clinit
     l_contextName = p_contextName
-    ContextConfigurationPathUtil__s_getFileName_1__pS = 0
-    EXIT FUNCTION
+        ContextConfigurationPathUtil__s_getFileName_1__pS = 0
+        EXIT FUNCTION
     ContextConfigurationPathUtil__s_getFileName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

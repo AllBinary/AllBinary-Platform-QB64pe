@@ -61,8 +61,8 @@ FUNCTION LogConfigData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogConfigData__s_getInstance_0&&
     jdis = LogConfigData__clinit
-    LogConfigData__s_getInstance_0 = LogConfigData__sget_instance
-    EXIT FUNCTION
+        LogConfigData__s_getInstance_0 = LogConfigData__sget_instance
+        EXIT FUNCTION
     LogConfigData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

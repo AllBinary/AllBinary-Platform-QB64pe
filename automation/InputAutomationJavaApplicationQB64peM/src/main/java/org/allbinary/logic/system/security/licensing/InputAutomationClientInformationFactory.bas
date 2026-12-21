@@ -66,8 +66,8 @@ FUNCTION InputAutomationClientInformationFactory__new_0&&
 END FUNCTION
 FUNCTION InputAutomationClientInformationFactory__s_getInstance_0&&
     jdis = InputAutomationClientInformationFactory__clinit
-    InputAutomationClientInformationFactory__s_getInstance_0 = InputAutomationClientInformationFactory__sget_instance
-    EXIT FUNCTION
+        InputAutomationClientInformationFactory__s_getInstance_0 = InputAutomationClientInformationFactory__sget_instance
+        EXIT FUNCTION
     InputAutomationClientInformationFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION ThemePropertiesView__init_1&& (this AS _INTEGER64, p_themeInterface AS 
         EXIT FUNCTION
     END IF
     jdis = ThemePropertiesView__initFields((this))
-    jdis = ThemePropertiesView__uset_themeInterface((this), (l_themeInterface))
+        jdis = ThemePropertiesView__uset_themeInterface((this), (l_themeInterface))
     ThemePropertiesView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,13 +60,13 @@ FUNCTION ThemePropertiesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_documen
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSU((l_document), jgetf_NAME(ThemeData__s_getInstance_0), jm_toHashMap_0(ThemePropertiesView__uget_themeInterface((this))))
-    IF (jexc <> 0) THEN
-        ThemePropertiesView__m_toXmlNode_1__pO = 0
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSU((l_document), jgetf_NAME(ThemeData__s_getInstance_0), jm_toHashMap_0(ThemePropertiesView__uget_themeInterface((this))))
+        IF (jexc <> 0) THEN
+            ThemePropertiesView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        ThemePropertiesView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    ThemePropertiesView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     ThemePropertiesView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

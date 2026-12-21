@@ -66,32 +66,32 @@ FUNCTION TsUtil__new_0&&
 END FUNCTION
 FUNCTION TsUtil__s_getInstance_0&&
     jdis = TsUtil__clinit
-    TsUtil__s_getInstance_0 = TsUtil__sget_instance
-    EXIT FUNCTION
+        TsUtil__s_getInstance_0 = TsUtil__sget_instance
+        EXIT FUNCTION
     TsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TsUtil__m_longBitsToDouble_1__pL&& (this AS _INTEGER64, p_bits AS _INTEGER64)
     DIM l_bits AS _INTEGER64
     l_bits = p_bits
-    TsUtil__m_longBitsToDouble_1__pL = Double__s_longBitsToDouble_1__hL((l_bits))
-    EXIT FUNCTION
+        TsUtil__m_longBitsToDouble_1__pL = Double__s_longBitsToDouble_1__hL((l_bits))
+        EXIT FUNCTION
     TsUtil__m_longBitsToDouble_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TsUtil__m_intBitsToFloat_1__pI&& (this AS _INTEGER64, p_bits AS _INTEGER64)
     DIM l_bits AS _INTEGER64
     l_bits = p_bits
-    TsUtil__m_intBitsToFloat_1__pI = Float__s_intBitsToFloat_1__hI((l_bits))
-    EXIT FUNCTION
+        TsUtil__m_intBitsToFloat_1__pI = Float__s_intBitsToFloat_1__hI((l_bits))
+        EXIT FUNCTION
     TsUtil__m_intBitsToFloat_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TsUtil__m_hashCode_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    TsUtil__m_hashCode_1__pO = jm_hashCode_0((l_anyType))
-    EXIT FUNCTION
+        TsUtil__m_hashCode_1__pO = jm_hashCode_0((l_anyType))
+        EXIT FUNCTION
     TsUtil__m_hashCode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -101,12 +101,12 @@ FUNCTION TsUtil__m_waitFor_2__pOL&& (this AS _INTEGER64, p_any AS _INTEGER64, p_
     DIM l_anyType AS _INTEGER64
     l_any = p_any
     l_timeoutMillis = p_timeoutMillis
-    l_anyType = l_any
-    jdis = jm_wait_1__hL((l_anyType), (l_timeoutMillis))
-    IF (jexc <> 0) THEN
-        TsUtil__m_waitFor_2__pOL = 0
-        EXIT FUNCTION
-    END IF
+        l_anyType = l_any
+        jdis = jm_wait_1__hL((l_anyType), (l_timeoutMillis))
+        IF (jexc <> 0) THEN
+            TsUtil__m_waitFor_2__pOL = 0
+            EXIT FUNCTION
+        END IF
     TsUtil__m_waitFor_2__pOL = 0
     EXIT FUNCTION
 END FUNCTION
@@ -115,8 +115,8 @@ FUNCTION TsUtil__m_compareTo_2__pSS&& (this AS _INTEGER64, p_a AS _INTEGER64, p_
     DIM l_b AS _INTEGER64
     l_a = p_a
     l_b = p_b
-    TsUtil__m_compareTo_2__pSS = jm_compareTo_1__hS((l_a), (l_b))
-    EXIT FUNCTION
+        TsUtil__m_compareTo_2__pSS = jm_compareTo_1__hS((l_a), (l_b))
+        EXIT FUNCTION
     TsUtil__m_compareTo_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION

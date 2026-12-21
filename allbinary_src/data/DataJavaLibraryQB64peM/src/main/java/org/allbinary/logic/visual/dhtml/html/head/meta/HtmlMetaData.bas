@@ -83,8 +83,8 @@ FUNCTION HtmlMetaData__new_0&&
 END FUNCTION
 FUNCTION HtmlMetaData__s_getInstance_0&&
     jdis = HtmlMetaData__clinit
-    HtmlMetaData__s_getInstance_0 = HtmlMetaData__sget_instance
-    EXIT FUNCTION
+        HtmlMetaData__s_getInstance_0 = HtmlMetaData__sget_instance
+        EXIT FUNCTION
     HtmlMetaData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

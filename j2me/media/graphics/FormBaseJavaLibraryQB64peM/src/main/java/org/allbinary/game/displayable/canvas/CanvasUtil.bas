@@ -57,29 +57,29 @@ FUNCTION CanvasUtil__s_getKeyName_1__pI&& (p_key AS _INTEGER64)
     DIM l_commonPhoneStrings AS _INTEGER64
     jdis = CanvasUtil__clinit
     l_key = p_key
-    l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CanvasUtil__s_getKeyName_1__pI = 0
+        l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            CanvasUtil__s_getKeyName_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_key = Canvas__sget_UP) THEN
+            CanvasUtil__s_getKeyName_1__pI = jgetf_UP((l_commonPhoneStrings))
+            EXIT FUNCTION
+        ELSEIF (l_key = Canvas__sget_DOWN) THEN
+            CanvasUtil__s_getKeyName_1__pI = jgetf_DOWN((l_commonPhoneStrings))
+            EXIT FUNCTION
+        ELSEIF (l_key = Canvas__sget_RIGHT) THEN
+            CanvasUtil__s_getKeyName_1__pI = jgetf_RIGHT((l_commonPhoneStrings))
+            EXIT FUNCTION
+        ELSEIF (l_key = Canvas__sget_LEFT) THEN
+            CanvasUtil__s_getKeyName_1__pI = jgetf_LEFT((l_commonPhoneStrings))
+            EXIT FUNCTION
+        ELSEIF (l_key = Canvas__sget_FIRE) THEN
+            CanvasUtil__s_getKeyName_1__pI = jgetf_FIRE((l_commonPhoneStrings))
+            EXIT FUNCTION
+        END IF
+        CanvasUtil__s_getKeyName_1__pI = jr_str("UNKNOWN KEY")
         EXIT FUNCTION
-    END IF
-    IF (l_key = Canvas__sget_UP) THEN
-        CanvasUtil__s_getKeyName_1__pI = jgetf_UP((l_commonPhoneStrings))
-        EXIT FUNCTION
-    ELSEIF (l_key = Canvas__sget_DOWN) THEN
-        CanvasUtil__s_getKeyName_1__pI = jgetf_DOWN((l_commonPhoneStrings))
-        EXIT FUNCTION
-    ELSEIF (l_key = Canvas__sget_RIGHT) THEN
-        CanvasUtil__s_getKeyName_1__pI = jgetf_RIGHT((l_commonPhoneStrings))
-        EXIT FUNCTION
-    ELSEIF (l_key = Canvas__sget_LEFT) THEN
-        CanvasUtil__s_getKeyName_1__pI = jgetf_LEFT((l_commonPhoneStrings))
-        EXIT FUNCTION
-    ELSEIF (l_key = Canvas__sget_FIRE) THEN
-        CanvasUtil__s_getKeyName_1__pI = jgetf_FIRE((l_commonPhoneStrings))
-        EXIT FUNCTION
-    END IF
-    CanvasUtil__s_getKeyName_1__pI = jr_str("UNKNOWN KEY")
-    EXIT FUNCTION
     CanvasUtil__s_getKeyName_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

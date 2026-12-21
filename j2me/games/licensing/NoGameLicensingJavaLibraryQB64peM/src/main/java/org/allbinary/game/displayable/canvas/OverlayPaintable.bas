@@ -61,27 +61,27 @@ END FUNCTION
 FUNCTION OverlayPaintable__m_update_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        DO
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                OverlayPaintable__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(OverlayPaintable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_UPDATE((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                OverlayPaintable__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
         IF (jexc <> 0) THEN
             OverlayPaintable__m_update_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(OverlayPaintable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_UPDATE((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            OverlayPaintable__m_update_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        OverlayPaintable__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
     OverlayPaintable__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION

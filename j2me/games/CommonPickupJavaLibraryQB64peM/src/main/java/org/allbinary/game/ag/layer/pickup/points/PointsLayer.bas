@@ -34,13 +34,13 @@ END FUNCTION
 FUNCTION PointsLayer__init_1&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = AllBinaryLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), ViewPosition__s_getInstanceD_0)
-    IF (jexc <> 0) THEN
-        PointsLayer__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PointsLayer__initFields((this))
-    jdis = PointsLayer__uset_points((this), (l_points))
+        jdis = AllBinaryLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), ViewPosition__s_getInstanceD_0)
+        IF (jexc <> 0) THEN
+            PointsLayer__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PointsLayer__initFields((this))
+        jdis = PointsLayer__uset_points((this), (l_points))
     PointsLayer__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,11 +65,11 @@ END FUNCTION
 FUNCTION PointsLayer__m_visit_1__pO&& (this AS _INTEGER64, p_scoreableInterface AS _INTEGER64)
     DIM l_scoreableInterface AS _INTEGER64
     l_scoreableInterface = p_scoreableInterface
-    jdis = jm_addPoints_1__hI((l_scoreableInterface), PointsLayer__uget_points((this)))
-    IF (jexc <> 0) THEN
-        PointsLayer__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addPoints_1__hI((l_scoreableInterface), PointsLayer__uget_points((this)))
+        IF (jexc <> 0) THEN
+            PointsLayer__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PointsLayer__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -14,7 +14,7 @@ FUNCTION TempExplosionWeaponLayer__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TempExplosionWeaponLayer__initFields&& (this AS _INTEGER64)
-    jdis = TempExplosionWeaponLayer__uset_weaponProperties((this), WeaponProperties__new_5(((-1)), ((-1)), 0, 1000, jr_i16(0)))
+    jdis = TempExplosionWeaponLayer__uset_weaponProperties((this), WeaponProperties__new_5((-1), (-1), 0, 1000, jr_i16(0)))
     IF (jexc <> 0) THEN
         TempExplosionWeaponLayer__initFields = 0
         EXIT FUNCTION
@@ -40,13 +40,13 @@ FUNCTION TempExplosionWeaponLayer__init_6&& (this AS _INTEGER64, p_name AS _INTE
     l_rectangle = p_rectangle
     l_viewPosition = p_viewPosition
     l_timeDelay = p_timeDelay
-    jdis = SimpleWeaponLayer__init_8((this), (l_name), RemoteInfo__sget_REMOTE_INFO, ((-1)), (l_movement), (l_animationInterface), SimpleWeaponLayer__s_createDestroyed_0, (l_rectangle), (l_viewPosition))
-    IF (jexc <> 0) THEN
-        TempExplosionWeaponLayer__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TempExplosionWeaponLayer__initFields((this))
-    jdis = jsetf_delay(TempExplosionWeaponLayer__uget_timeDelayHelper((this)), (l_timeDelay))
+        jdis = SimpleWeaponLayer__init_8((this), (l_name), RemoteInfo__sget_REMOTE_INFO, (-1), (l_movement), (l_animationInterface), SimpleWeaponLayer__s_createDestroyed_0, (l_rectangle), (l_viewPosition))
+        IF (jexc <> 0) THEN
+            TempExplosionWeaponLayer__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TempExplosionWeaponLayer__initFields((this))
+        jdis = jsetf_delay(TempExplosionWeaponLayer__uget_timeDelayHelper((this)), (l_timeDelay))
     TempExplosionWeaponLayer__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,23 +65,23 @@ END FUNCTION
 FUNCTION TempExplosionWeaponLayer__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    IF (jm_isTime_1__hL(TempExplosionWeaponLayer__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_collide_2__hOO(jm_getCollidableInferface_0((this)), (this), (this))
+        IF (jm_isTime_1__hL(TempExplosionWeaponLayer__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_collide_2__hOO(jm_getCollidableInferface_0((this)), (this), (this))
+            IF (jexc <> 0) THEN
+                TempExplosionWeaponLayer__m_processTick_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = TempExplosionWeaponLayer__uset_totalDamage((this), ji((jm_getInitDamage_0((this)) + 1)))
+            IF (jexc <> 0) THEN
+                TempExplosionWeaponLayer__m_processTick_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = SimpleWeaponLayer__m_processTick_1__hO((this), (l_allBinaryLayerManager))
         IF (jexc <> 0) THEN
             TempExplosionWeaponLayer__m_processTick_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = TempExplosionWeaponLayer__uset_totalDamage((this), ji((jm_getInitDamage_0((this)) + 1)))
-        IF (jexc <> 0) THEN
-            TempExplosionWeaponLayer__m_processTick_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = SimpleWeaponLayer__m_processTick_1__hO((this), (l_allBinaryLayerManager))
-    IF (jexc <> 0) THEN
-        TempExplosionWeaponLayer__m_processTick_1__pO = 0
-        EXIT FUNCTION
-    END IF
     TempExplosionWeaponLayer__m_processTick_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

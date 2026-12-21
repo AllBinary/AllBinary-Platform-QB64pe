@@ -71,36 +71,36 @@ FUNCTION HtmlCell__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64, p_width
         EXIT FUNCTION
     END IF
     jdis = HtmlCell__initFields((this))
-    jdis = HtmlCell__uset_before((this), jr_newString1((l_before)))
-    IF (jexc <> 0) THEN
-        HtmlCell__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlCell__uset_after((this), jr_newString1((l_after)))
-    IF (jexc <> 0) THEN
-        HtmlCell__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlCell__uset_height((this), jr_newString1((l_height)))
-    IF (jexc <> 0) THEN
-        HtmlCell__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlCell__uset_width((this), jr_newString1((l_width)))
-    IF (jexc <> 0) THEN
-        HtmlCell__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlCell__u_addAttribute_2__hSS((this), HtmlCell__uget_HEIGHT((this)), HtmlCell__uget_height((this)))
-    IF (jexc <> 0) THEN
-        HtmlCell__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlCell__u_addAttribute_2__hSS((this), HtmlCell__uget_WIDTH((this)), HtmlCell__uget_width((this)))
-    IF (jexc <> 0) THEN
-        HtmlCell__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlCell__uset_before((this), jr_newString1((l_before)))
+        IF (jexc <> 0) THEN
+            HtmlCell__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlCell__uset_after((this), jr_newString1((l_after)))
+        IF (jexc <> 0) THEN
+            HtmlCell__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlCell__uset_height((this), jr_newString1((l_height)))
+        IF (jexc <> 0) THEN
+            HtmlCell__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlCell__uset_width((this), jr_newString1((l_width)))
+        IF (jexc <> 0) THEN
+            HtmlCell__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlCell__u_addAttribute_2__hSS((this), HtmlCell__uget_HEIGHT((this)), HtmlCell__uget_height((this)))
+        IF (jexc <> 0) THEN
+            HtmlCell__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlCell__u_addAttribute_2__hSS((this), HtmlCell__uget_WIDTH((this)), HtmlCell__uget_width((this)))
+        IF (jexc <> 0) THEN
+            HtmlCell__init_4 = 0
+            EXIT FUNCTION
+        END IF
     HtmlCell__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -119,7 +119,7 @@ END FUNCTION
 FUNCTION HtmlCell__m_addText_1__pS&& (this AS _INTEGER64, p_body AS _INTEGER64)
     DIM l_body AS _INTEGER64
     l_body = p_body
-    jdis = HtmlCell__uset_body((this), (l_body))
+        jdis = HtmlCell__uset_body((this), (l_body))
     HtmlCell__m_addText_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -132,56 +132,57 @@ FUNCTION HtmlCell__m_toString_0&& (this AS _INTEGER64)
     DIM jfirst_N67293 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HtmlCell__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_result = jgetf_EMPTY_STRING((l_stringUtil))
-    l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlCell__uget_otherAttributes((this))))
-    IF (jexc <> 0) THEN
-        HtmlCell__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_attributeSize = jr_alen((l_attributeKeys))
-    l_result = HtmlCell__uget_before((this))
-    l_result = jr_concat((l_result), HtmlCell__uget_START((this)))
-    l_result = jr_concat((l_result), jr_str(" "))
-    l_i = 0
-    jfirst_N67293 = -1
-    DO
-        IF (NOT jfirst_N67293) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N67293 = 0
-        IF (NOT (l_i < l_attributeSize)) THEN
-            EXIT DO
-        END IF
-        l_key = jr_aget((l_attributeKeys), (l_i))
+        l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            HtmlCell__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        l_value = jm_get_1__hS(HtmlCell__uget_otherAttributes((this)), (l_key))
+        l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlCell__uget_otherAttributes((this))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HtmlCell__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
-            l_result = jr_concat((l_result), (l_key))
-            l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
-            l_result = jr_concat((l_result), (l_value))
-            l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+        l_attributeSize = jr_alen((l_attributeKeys))
+        l_result = HtmlCell__uget_before((this))
+        l_result = jr_concat((l_result), HtmlCell__uget_START((this)))
+        l_result = jr_concat((l_result), jr_str(" "))
+        
+            l_i = 0
+            jfirst_N67293 = -1
+            DO
+                IF (NOT jfirst_N67293) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N67293 = 0
+                IF (NOT (l_i < l_attributeSize)) THEN
+                    EXIT DO
+                END IF
+            l_key = jr_aget((l_attributeKeys), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_value = jm_get_1__hS(HtmlCell__uget_otherAttributes((this)), (l_key))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+                l_result = jr_concat((l_result), (l_key))
+                l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
+                l_result = jr_concat((l_result), (l_value))
+                l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            HtmlCell__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        HtmlCell__m_toString_0 = 0
+        l_result = jr_concat((l_result), HtmlCell__uget_END((this)))
+        l_result = jr_concat((l_result), HtmlCell__uget_body((this)))
+        l_result = jr_concat((l_result), HtmlCell__uget_ENDTAG((this)))
+        l_result = jr_concat((l_result), HtmlCell__uget_after((this)))
+        HtmlCell__m_toString_0 = l_result
         EXIT FUNCTION
-    END IF
-    l_result = jr_concat((l_result), HtmlCell__uget_END((this)))
-    l_result = jr_concat((l_result), HtmlCell__uget_body((this)))
-    l_result = jr_concat((l_result), HtmlCell__uget_ENDTAG((this)))
-    l_result = jr_concat((l_result), HtmlCell__uget_after((this)))
-    HtmlCell__m_toString_0 = l_result
-    EXIT FUNCTION
     HtmlCell__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

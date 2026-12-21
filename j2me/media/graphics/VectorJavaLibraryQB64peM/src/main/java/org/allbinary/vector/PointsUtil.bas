@@ -66,8 +66,8 @@ FUNCTION PointsUtil__new_0&&
 END FUNCTION
 FUNCTION PointsUtil__s_getInstance_0&&
     jdis = PointsUtil__clinit
-    PointsUtil__s_getInstance_0 = PointsUtil__sget_instance
-    EXIT FUNCTION
+        PointsUtil__s_getInstance_0 = PointsUtil__sget_instance
+        EXIT FUNCTION
     PointsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,70 +85,72 @@ FUNCTION PointsUtil__m_adjustXY_3__pAII&& (this AS _INTEGER64, p_points AS _INTE
     l_points = p_points
     l_x = p_x
     l_y = p_y
-    l_size = jr_alen((l_points))
-    l_newPoints = jr_newArray3((l_size), 0, 0)
-    IF (jexc <> 0) THEN
-        PointsUtil__m_adjustXY_3__pAII = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66026 = -1
-    DO
-        IF (NOT jfirst_N66026) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66026 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_size2 = jr_alen(jr_aget((l_points), (l_index)))
+        l_size = jr_alen((l_points))
+        l_newPoints = jr_newArray3((l_size), 0, 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            PointsUtil__m_adjustXY_3__pAII = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset((l_newPoints), (l_index), jr_newArray2((l_size2), 2))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_index2 = 0
-        jfirst_N66152 = -1
-        DO
-            IF (NOT jfirst_N66152) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N66152 = 0
-            IF (NOT (l_index2 < l_size2)) THEN
+        
+            l_index = 0
+            jfirst_N66026 = -1
+            DO
+                IF (NOT jfirst_N66026) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66026 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_size2 = jr_alen(jr_aget((l_points), (l_index)))
+            IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 0) <> 1000) THEN
-                jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 0, ji((jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 0) + l_x)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 1, ji((jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 1) + l_y)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            ELSE
-                jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 0, 1000)
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 1, 1000)
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
+            jdis = jr_aset((l_newPoints), (l_index), jr_newArray2((l_size2), 2))
+            IF (jexc <> 0) THEN
+                EXIT DO
             END IF
-        LOOP
+            
+                l_index2 = 0
+                jfirst_N66152 = -1
+                DO
+                    IF (NOT jfirst_N66152) THEN
+                        l_index2 = ji((l_index2 + 1))
+                    END IF
+                    jfirst_N66152 = 0
+                    IF (NOT (l_index2 < l_size2)) THEN
+                        EXIT DO
+                    END IF
+                IF (jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 0) <> 1000) THEN
+                    jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 0, ji((jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 0) + l_x)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 1, ji((jr_aget(jr_aget(jr_aget((l_points), (l_index)), (l_index2)), 1) + l_y)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                ELSE
+                    jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 0, 1000)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jr_aset(jr_aget(jr_aget((l_newPoints), (l_index)), (l_index2)), 1, 1000)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            PointsUtil__m_adjustXY_3__pAII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PointsUtil__m_adjustXY_3__pAII = 0
+        PointsUtil__m_adjustXY_3__pAII = l_newPoints
         EXIT FUNCTION
-    END IF
-    PointsUtil__m_adjustXY_3__pAII = l_newPoints
-    EXIT FUNCTION
     PointsUtil__m_adjustXY_3__pAII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -157,8 +159,8 @@ FUNCTION PointsUtil__m_adjust_2__pAI&& (this AS _INTEGER64, p_points AS _INTEGER
     DIM l_both AS _INTEGER64
     l_points = p_points
     l_both = p_both
-    PointsUtil__m_adjust_2__pAI = jm_adjust_3__hAII((this), (l_points), (l_both), (l_both))
-    EXIT FUNCTION
+        PointsUtil__m_adjust_2__pAI = jm_adjust_3__hAII((this), (l_points), (l_both), (l_both))
+        EXIT FUNCTION
     PointsUtil__m_adjust_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -172,47 +174,48 @@ FUNCTION PointsUtil__m_adjust_3__pAII&& (this AS _INTEGER64, p_points AS _INTEGE
     l_points = p_points
     l_x = p_x
     l_y = p_y
-    l_newPoints = jr_newArray2(jr_alen((l_points)), 2)
-    IF (jexc <> 0) THEN
-        PointsUtil__m_adjust_3__pAII = 0
+        l_newPoints = jr_newArray2(jr_alen((l_points)), 2)
+        IF (jexc <> 0) THEN
+            PointsUtil__m_adjust_3__pAII = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index2 = 0
+            jfirst_N67001 = -1
+            DO
+                IF (NOT jfirst_N67001) THEN
+                    l_index2 = ji((l_index2 + 1))
+                END IF
+                jfirst_N67001 = 0
+                IF (NOT (l_index2 < jr_alen((l_points)))) THEN
+                    EXIT DO
+                END IF
+            IF (jr_aget(jr_aget((l_points), (l_index2)), 0) <> 1000) THEN
+                jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 0, ji((jr_aget(jr_aget((l_points), (l_index2)), 0) + l_x)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 1, ji((jr_aget(jr_aget((l_points), (l_index2)), 1) + l_y)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 0, 1000)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 1, 1000)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            PointsUtil__m_adjust_3__pAII = 0
+            EXIT FUNCTION
+        END IF
+        PointsUtil__m_adjust_3__pAII = l_newPoints
         EXIT FUNCTION
-    END IF
-    l_index2 = 0
-    jfirst_N67001 = -1
-    DO
-        IF (NOT jfirst_N67001) THEN
-            l_index2 = ji((l_index2 + 1))
-        END IF
-        jfirst_N67001 = 0
-        IF (NOT (l_index2 < jr_alen((l_points)))) THEN
-            EXIT DO
-        END IF
-        IF (jr_aget(jr_aget((l_points), (l_index2)), 0) <> 1000) THEN
-            jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 0, ji((jr_aget(jr_aget((l_points), (l_index2)), 0) + l_x)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 1, ji((jr_aget(jr_aget((l_points), (l_index2)), 1) + l_y)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        ELSE
-            jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 0, 1000)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_newPoints), (l_index2)), 1, 1000)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PointsUtil__m_adjust_3__pAII = 0
-        EXIT FUNCTION
-    END IF
-    PointsUtil__m_adjust_3__pAII = l_newPoints
-    EXIT FUNCTION
     PointsUtil__m_adjust_3__pAII = 0
     EXIT FUNCTION
 END FUNCTION

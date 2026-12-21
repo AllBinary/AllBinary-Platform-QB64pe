@@ -72,8 +72,8 @@ FUNCTION NullTickable__new_0&&
 END FUNCTION
 FUNCTION NullTickable__s_getInstance_0&&
     jdis = NullTickable__clinit
-    NullTickable__s_getInstance_0 = NullTickable__sget_SINGLETON
-    EXIT FUNCTION
+        NullTickable__s_getInstance_0 = NullTickable__sget_SINGLETON
+        EXIT FUNCTION
     NullTickable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,8 +84,8 @@ FUNCTION NullTickable__m_processTick_1__pO&& (this AS _INTEGER64, p_allBinaryLay
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullTickable__m_getName_0&& (this AS _INTEGER64)
-    NullTickable__m_getName_0 = NullTickable__uget_NAME((this))
-    EXIT FUNCTION
+        NullTickable__m_getName_0 = NullTickable__uget_NAME((this))
+        EXIT FUNCTION
     NullTickable__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

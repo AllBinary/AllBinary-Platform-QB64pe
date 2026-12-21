@@ -66,8 +66,8 @@ FUNCTION DamageFloaters__new_0&&
 END FUNCTION
 FUNCTION DamageFloaters__s_getInstance_0&&
     jdis = DamageFloaters__clinit
-    DamageFloaters__s_getInstance_0 = DamageFloaters__sget_SINGLETON
-    EXIT FUNCTION
+        DamageFloaters__s_getInstance_0 = DamageFloaters__sget_SINGLETON
+        EXIT FUNCTION
     DamageFloaters__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

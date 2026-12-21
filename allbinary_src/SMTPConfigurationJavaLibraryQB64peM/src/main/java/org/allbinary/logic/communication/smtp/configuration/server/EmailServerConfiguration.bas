@@ -44,23 +44,23 @@ FUNCTION EmailServerConfiguration__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = EmailServerConfiguration__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EmailServerConfiguration__init_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EmailServerConfiguration__init_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_setSmtpServer_1__hS((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EmailServerConfiguration__init_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_setSmtpServer_1__hS((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
     EmailServerConfiguration__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,38 +86,38 @@ FUNCTION EmailServerConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _I
         EXIT FUNCTION
     END IF
     jdis = EmailServerConfiguration__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EmailServerConfiguration__init_1 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jr_str("EmailServerConfiguration(HashMap)"))
+            IF (jexc <> 0) THEN
+                EmailServerConfiguration__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_setAccountName_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_ACCOUNT))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jr_str("EmailServerConfiguration(HashMap)"))
+        jdis = jm_setPassword_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_PASSWORD))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_setAccountName_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_ACCOUNT))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setPassword_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_PASSWORD))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSmtpServer_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_SERVER))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_log_0((this))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setSmtpServer_1__hO((this), jm_get_1__hS((l_hashMap), EmailServerConfigurationData__sget_SERVER))
+        IF (jexc <> 0) THEN
+            EmailServerConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_log_0((this))
+        IF (jexc <> 0) THEN
+            EmailServerConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
     EmailServerConfiguration__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -147,38 +147,38 @@ FUNCTION EmailServerConfiguration__init_3&& (this AS _INTEGER64, p_account AS _I
         EXIT FUNCTION
     END IF
     jdis = EmailServerConfiguration__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EmailServerConfiguration__init_3 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jr_str("EmailServerConfiguration(HashMap)"))
+            IF (jexc <> 0) THEN
+                EmailServerConfiguration__init_3 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_setAccountName_1__hS((this), (l_account))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jr_str("EmailServerConfiguration(HashMap)"))
+        jdis = jm_setPassword_1__hS((this), (l_password))
         IF (jexc <> 0) THEN
             EmailServerConfiguration__init_3 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_setAccountName_1__hS((this), (l_account))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setPassword_1__hS((this), (l_password))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSmtpServer_1__hS((this), (l_server))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_log_0((this))
-    IF (jexc <> 0) THEN
-        EmailServerConfiguration__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setSmtpServer_1__hS((this), (l_server))
+        IF (jexc <> 0) THEN
+            EmailServerConfiguration__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_log_0((this))
+        IF (jexc <> 0) THEN
+            EmailServerConfiguration__init_3 = 0
+            EXIT FUNCTION
+        END IF
     EmailServerConfiguration__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -197,56 +197,56 @@ END FUNCTION
 FUNCTION EmailServerConfiguration__m_setSmtpServer_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = EmailServerConfiguration__uset_smtpServer((this), (l_value))
+        jdis = EmailServerConfiguration__uset_smtpServer((this), (l_value))
     EmailServerConfiguration__m_setSmtpServer_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_getSmtpServer_0&& (this AS _INTEGER64)
-    EmailServerConfiguration__m_getSmtpServer_0 = EmailServerConfiguration__uget_smtpServer((this))
-    EXIT FUNCTION
+        EmailServerConfiguration__m_getSmtpServer_0 = EmailServerConfiguration__uget_smtpServer((this))
+        EXIT FUNCTION
     EmailServerConfiguration__m_getSmtpServer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_getAccountName_0&& (this AS _INTEGER64)
-    EmailServerConfiguration__m_getAccountName_0 = EmailServerConfiguration__uget_accountName((this))
-    EXIT FUNCTION
+        EmailServerConfiguration__m_getAccountName_0 = EmailServerConfiguration__uget_accountName((this))
+        EXIT FUNCTION
     EmailServerConfiguration__m_getAccountName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_setAccountName_1__pS&& (this AS _INTEGER64, p_accountName AS _INTEGER64)
     DIM l_accountName AS _INTEGER64
     l_accountName = p_accountName
-    jdis = EmailServerConfiguration__uset_accountName((this), (l_accountName))
+        jdis = EmailServerConfiguration__uset_accountName((this), (l_accountName))
     EmailServerConfiguration__m_setAccountName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_getPassword_0&& (this AS _INTEGER64)
-    EmailServerConfiguration__m_getPassword_0 = EmailServerConfiguration__uget_password((this))
-    EXIT FUNCTION
+        EmailServerConfiguration__m_getPassword_0 = EmailServerConfiguration__uget_password((this))
+        EXIT FUNCTION
     EmailServerConfiguration__m_getPassword_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_setPassword_1__pS&& (this AS _INTEGER64, p_password AS _INTEGER64)
     DIM l_password AS _INTEGER64
     l_password = p_password
-    jdis = EmailServerConfiguration__uset_password((this), (l_password))
+        jdis = EmailServerConfiguration__uset_password((this), (l_password))
     EmailServerConfiguration__m_setPassword_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_log_0&& (this AS _INTEGER64)
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jm_toString_0((this)), (this), jr_str("EmailServerConfiguration"))
-        IF (jexc <> 0) THEN
-            EmailServerConfiguration__m_log_0 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(EmailServerConfiguration__uget_logUtil((this)), jm_toString_0((this)), (this), jr_str("EmailServerConfiguration"))
+            IF (jexc <> 0) THEN
+                EmailServerConfiguration__m_log_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     EmailServerConfiguration__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfiguration__m_toString_0&& (this AS _INTEGER64)
-    EmailServerConfiguration__m_toString_0 = jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Email Server Configuration:" + CHR$(10)), jr_str("Smtp Server: " + CHR$(10))), jr_strOf(jm_getSmtpServer_0((this)))), jr_str(CHR$(10) + "Account Name: ")), jr_strOf(jm_getAccountName_0((this)))), jr_str(CHR$(10) + "Password: ")), jr_strOf(jm_getPassword_0((this))))
-    EXIT FUNCTION
+        EmailServerConfiguration__m_toString_0 = jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("Email Server Configuration:" + CHR$(10)), jr_str("Smtp Server: " + CHR$(10))), jr_strOf(jm_getSmtpServer_0((this)))), jr_str(CHR$(10) + "Account Name: ")), jr_strOf(jm_getAccountName_0((this)))), jr_str(CHR$(10) + "Password: ")), jr_strOf(jm_getPassword_0((this))))
+        EXIT FUNCTION
     EmailServerConfiguration__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

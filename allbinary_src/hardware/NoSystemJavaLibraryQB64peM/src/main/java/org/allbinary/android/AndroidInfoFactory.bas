@@ -72,14 +72,14 @@ FUNCTION AndroidInfoFactory__new_0&&
 END FUNCTION
 FUNCTION AndroidInfoFactory__s_getInstance_0&&
     jdis = AndroidInfoFactory__clinit
-    AndroidInfoFactory__s_getInstance_0 = AndroidInfoFactory__sget_instance
-    EXIT FUNCTION
+        AndroidInfoFactory__s_getInstance_0 = AndroidInfoFactory__sget_instance
+        EXIT FUNCTION
     AndroidInfoFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidInfoFactory__m_getVersion_0&& (this AS _INTEGER64)
-    AndroidInfoFactory__m_getVersion_0 = AndroidInfoFactory__uget_version((this))
-    EXIT FUNCTION
+        AndroidInfoFactory__m_getVersion_0 = AndroidInfoFactory__uget_version((this))
+        EXIT FUNCTION
     AndroidInfoFactory__m_getVersion_0 = 0
     EXIT FUNCTION
 END FUNCTION

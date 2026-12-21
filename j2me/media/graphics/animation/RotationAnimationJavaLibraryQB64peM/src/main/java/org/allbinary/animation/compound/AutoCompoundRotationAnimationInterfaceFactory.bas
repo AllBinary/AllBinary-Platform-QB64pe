@@ -35,12 +35,12 @@ FUNCTION AutoCompoundRotationAnimationInterfaceFactory__init_2&& (this AS _INTEG
     DIM l_animationBehaviorFactory AS _INTEGER64
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = CompoundAnimationInterfaceFactory__init_2((this), (l_basicAnimationInterfaceFactoryInterfaceArray), (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        AutoCompoundRotationAnimationInterfaceFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AutoCompoundRotationAnimationInterfaceFactory__initFields((this))
+        jdis = CompoundAnimationInterfaceFactory__init_2((this), (l_basicAnimationInterfaceFactoryInterfaceArray), (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            AutoCompoundRotationAnimationInterfaceFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AutoCompoundRotationAnimationInterfaceFactory__initFields((this))
     AutoCompoundRotationAnimationInterfaceFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,16 +59,16 @@ END FUNCTION
 FUNCTION AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI&& (this AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_size AS _INTEGER64
     l_size = p_size
-    AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = jr_newArray((l_size))
-    EXIT FUNCTION
+        AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = jr_newArray((l_size))
+        EXIT FUNCTION
     AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
-    AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = AutoCompoundRotationAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(AutoCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
-    EXIT FUNCTION
+        AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = AutoCompoundRotationAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(AutoCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
+        EXIT FUNCTION
     AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

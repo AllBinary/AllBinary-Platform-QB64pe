@@ -40,7 +40,7 @@ FUNCTION DestroyEventFactory__init_1&& (this AS _INTEGER64, p_combatGameCanvas A
         EXIT FUNCTION
     END IF
     jdis = DestroyEventFactory__initFields((this))
-    jdis = DestroyEventFactory__uset_combatGameCanvas((this), (l_combatGameCanvas))
+        jdis = DestroyEventFactory__uset_combatGameCanvas((this), (l_combatGameCanvas))
     DestroyEventFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION DestroyEventFactory__new_1&& (p_combatGameCanvas AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DestroyEventFactory__m_getInstance_0&& (this AS _INTEGER64)
-    DestroyEventFactory__m_getInstance_0 = DestroyedEvent__new_1(DestroyEventFactory__uget_combatGameCanvas((this)))
-    EXIT FUNCTION
+        DestroyEventFactory__m_getInstance_0 = DestroyedEvent__new_1(DestroyEventFactory__uget_combatGameCanvas((this)))
+        EXIT FUNCTION
     DestroyEventFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -50,12 +50,12 @@ FUNCTION TouchButtonsPaintable__init_1&& (this AS _INTEGER64, p_basicColor AS _I
         EXIT FUNCTION
     END IF
     jdis = TouchButtonsPaintable__initFields((this))
-    jdis = TouchButtonsPaintable__uset_foregroundBasicColor((this), (l_basicColor))
-    jdis = TouchButtonsPaintable__uset_foregroundColor((this), jm_intValue_0((l_basicColor)))
-    IF (jexc <> 0) THEN
-        TouchButtonsPaintable__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TouchButtonsPaintable__uset_foregroundBasicColor((this), (l_basicColor))
+        jdis = TouchButtonsPaintable__uset_foregroundColor((this), jm_intValue_0((l_basicColor)))
+        IF (jexc <> 0) THEN
+            TouchButtonsPaintable__init_1 = 0
+            EXIT FUNCTION
+        END IF
     TouchButtonsPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,60 +76,62 @@ FUNCTION TouchButtonsPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics 
     DIM l_list AS _INTEGER64
     DIM l_touchButton AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68955 AS _INTEGER64
-    DIM jfirst_N69114 AS _INTEGER64
+    DIM jfirst_N68982 AS _INTEGER64
+    DIM jfirst_N69141 AS _INTEGER64
     l_graphics = p_graphics
-    l_list = jm_getList_0(TouchButtonsPaintable__uget_touchButtonFactory((this)))
-    IF (jexc <> 0) THEN
-        TouchButtonsPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setBasicColorP3_3__hOOI(TouchButtonsPaintable__uget_basicSetColorUtil((this)), (l_graphics), TouchButtonsPaintable__uget_foregroundBasicColor((this)), TouchButtonsPaintable__uget_foregroundColor((this)))
-    IF (jexc <> 0) THEN
-        TouchButtonsPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_touchButton = 0
-    l_index = jm_size_0((l_list))
-    jfirst_N68955 = -1
-    DO
-        jfirst_N68955 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))
+        l_list = jm_getList_0(TouchButtonsPaintable__uget_touchButtonFactory((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            TouchButtonsPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_paint_1__hO((l_touchButton), (l_graphics))
+        jdis = jm_setBasicColorP3_3__hOOI(TouchButtonsPaintable__uget_basicSetColorUtil((this)), (l_graphics), TouchButtonsPaintable__uget_foregroundBasicColor((this)), TouchButtonsPaintable__uget_foregroundColor((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            TouchButtonsPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        TouchButtonsPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = jm_size_0((l_list))
-    jfirst_N69114 = -1
-    DO
-        jfirst_N69114 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))
+        l_touchButton = 0
+        
+            l_index = jm_size_0((l_list))
+            jfirst_N68982 = -1
+            DO
+                jfirst_N68982 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_paint_1__hO((l_touchButton), (l_graphics))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            TouchButtonsPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_paintHint_1__hO((l_touchButton), (l_graphics))
+        
+            l_index = jm_size_0((l_list))
+            jfirst_N69141 = -1
+            DO
+                jfirst_N69141 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_touchButton = jr_aget(jgetf_objectArray((l_list)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_paintHint_1__hO((l_touchButton), (l_graphics))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            TouchButtonsPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        TouchButtonsPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
     TouchButtonsPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

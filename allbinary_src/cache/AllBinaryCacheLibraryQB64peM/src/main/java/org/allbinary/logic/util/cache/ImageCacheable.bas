@@ -63,14 +63,14 @@ FUNCTION ImageCacheable__new_2&& (p_name AS _INTEGER64, p_anyType AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCacheable__m_getKey_0&& (this AS _INTEGER64)
-    ImageCacheable__m_getKey_0 = ImageCacheable__uget_name((this))
-    EXIT FUNCTION
+        ImageCacheable__m_getKey_0 = ImageCacheable__uget_name((this))
+        EXIT FUNCTION
     ImageCacheable__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCacheable__m_toString_0&& (this AS _INTEGER64)
-    ImageCacheable__m_toString_0 = ImageCacheable__uget_name((this))
-    EXIT FUNCTION
+        ImageCacheable__m_toString_0 = ImageCacheable__uget_name((this))
+        EXIT FUNCTION
     ImageCacheable__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

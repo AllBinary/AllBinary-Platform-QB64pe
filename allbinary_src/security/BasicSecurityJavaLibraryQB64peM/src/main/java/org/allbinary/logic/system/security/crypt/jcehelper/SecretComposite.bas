@@ -49,9 +49,9 @@ FUNCTION SecretComposite__init_3&& (this AS _INTEGER64, p_secretKey AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = SecretComposite__initFields((this))
-    jdis = SecretComposite__uset_secretKey((this), (l_secretKey))
-    jdis = SecretComposite__uset_cipher((this), (l_cipher))
-    jdis = SecretComposite__uset_key((this), (l_key))
+        jdis = SecretComposite__uset_secretKey((this), (l_secretKey))
+        jdis = SecretComposite__uset_cipher((this), (l_cipher))
+        jdis = SecretComposite__uset_key((this), (l_key))
     SecretComposite__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,31 +70,31 @@ END FUNCTION
 FUNCTION SecretComposite__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-    l_array = jm_mutilate_1__hA((this), (l_array))
-    IF (jexc <> 0) THEN
-        SecretComposite__m_encrypt_1__pA = 0
+        l_array = jm_mutilate_1__hA((this), (l_array))
+        IF (jexc <> 0) THEN
+            SecretComposite__m_encrypt_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_2__hUO(SecretComposite__uget_cipher((this)), Cipher__sget_ENCRYPT_MODE, SecretComposite__uget_secretKey((this)))
+        IF (jexc <> 0) THEN
+            SecretComposite__m_encrypt_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        SecretComposite__m_encrypt_1__pA = jm_doFinal_1__hA(SecretComposite__uget_cipher((this)), (l_array))
         EXIT FUNCTION
-    END IF
-    jdis = jm_init_2__hUO(SecretComposite__uget_cipher((this)), Cipher__sget_ENCRYPT_MODE, SecretComposite__uget_secretKey((this)))
-    IF (jexc <> 0) THEN
-        SecretComposite__m_encrypt_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    SecretComposite__m_encrypt_1__pA = jm_doFinal_1__hA(SecretComposite__uget_cipher((this)), (l_array))
-    EXIT FUNCTION
     SecretComposite__m_encrypt_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SecretComposite__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-    jdis = jm_init_2__hUO(SecretComposite__uget_cipher((this)), Cipher__sget_DECRYPT_MODE, SecretComposite__uget_secretKey((this)))
-    IF (jexc <> 0) THEN
-        SecretComposite__m_decrypt_1__pA = 0
+        jdis = jm_init_2__hUO(SecretComposite__uget_cipher((this)), Cipher__sget_DECRYPT_MODE, SecretComposite__uget_secretKey((this)))
+        IF (jexc <> 0) THEN
+            SecretComposite__m_decrypt_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        SecretComposite__m_decrypt_1__pA = jm_mutilate_1__hU((this), jm_doFinal_1__hA(SecretComposite__uget_cipher((this)), (l_array)))
         EXIT FUNCTION
-    END IF
-    SecretComposite__m_decrypt_1__pA = jm_mutilate_1__hU((this), jm_doFinal_1__hA(SecretComposite__uget_cipher((this)), (l_array)))
-    EXIT FUNCTION
     SecretComposite__m_decrypt_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -104,33 +104,34 @@ FUNCTION SecretComposite__m_mutilate_1__pA&& (this AS _INTEGER64, p_array AS _IN
     DIM jfirst_N66844 AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_array = p_array
-    l_index = 0
-    jfirst_N66844 = -1
-    DO
-        IF (NOT jfirst_N66844) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66844 = 0
-        IF (NOT (l_index < jr_alen(SecretComposite__uget_key((this))))) THEN
-            EXIT DO
-        END IF
-        l_value = jr_aget(SecretComposite__uget_key((this)), (l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF ((l_value < 8) _ANDALSO (l_value > 0)) THEN
-            l_array = jm_xorByte_2__hAI(SecretComposite__uget_byteUtil((this)), (l_array), (l_value))
+        
+            l_index = 0
+            jfirst_N66844 = -1
+            DO
+                IF (NOT jfirst_N66844) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66844 = 0
+                IF (NOT (l_index < jr_alen(SecretComposite__uget_key((this))))) THEN
+                    EXIT DO
+                END IF
+            l_value = jr_aget(SecretComposite__uget_key((this)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            IF ((l_value < 8) _ANDALSO (l_value > 0)) THEN
+                l_array = jm_xorByte_2__hAI(SecretComposite__uget_byteUtil((this)), (l_array), (l_value))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            SecretComposite__m_mutilate_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        SecretComposite__m_mutilate_1__pA = 0
+        SecretComposite__m_mutilate_1__pA = l_array
         EXIT FUNCTION
-    END IF
-    SecretComposite__m_mutilate_1__pA = l_array
-    EXIT FUNCTION
     SecretComposite__m_mutilate_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

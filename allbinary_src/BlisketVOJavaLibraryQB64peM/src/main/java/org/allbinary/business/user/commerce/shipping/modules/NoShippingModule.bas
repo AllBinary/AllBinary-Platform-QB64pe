@@ -71,20 +71,20 @@ END FUNCTION
 FUNCTION NoShippingModule__m_getCost_1__pO&& (this AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_order AS _INTEGER64
     l_order = p_order
-    NoShippingModule__m_getCost_1__pO = Money__new_0
-    EXIT FUNCTION
+        NoShippingModule__m_getCost_1__pO = Money__new_0
+        EXIT FUNCTION
     NoShippingModule__m_getCost_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoShippingModule__m_getDescription_0&& (this AS _INTEGER64)
-    NoShippingModule__m_getDescription_0 = NoShippingModule__uget_description((this))
-    EXIT FUNCTION
+        NoShippingModule__m_getDescription_0 = NoShippingModule__uget_description((this))
+        EXIT FUNCTION
     NoShippingModule__m_getDescription_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoShippingModule__m_getName_0&& (this AS _INTEGER64)
-    NoShippingModule__m_getName_0 = NoShippingModule__uget_name((this))
-    EXIT FUNCTION
+        NoShippingModule__m_getName_0 = NoShippingModule__uget_name((this))
+        EXIT FUNCTION
     NoShippingModule__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

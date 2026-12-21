@@ -45,8 +45,8 @@ FUNCTION NullRTSGameLayerPositionFinder__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NullRTSGameLayerPositionFinder__s_getInstance_0&&
     jdis = NullRTSGameLayerPositionFinder__clinit
-    NullRTSGameLayerPositionFinder__s_getInstance_0 = NullRTSGameLayerPositionFinder__sget_instance
-    EXIT FUNCTION
+        NullRTSGameLayerPositionFinder__s_getInstance_0 = NullRTSGameLayerPositionFinder__sget_instance
+        EXIT FUNCTION
     NullRTSGameLayerPositionFinder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,13 +76,13 @@ FUNCTION NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO&& (this AS _I
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    l_layerInterface = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
-    IF (jexc <> 0) THEN
-        NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
+        l_layerInterface = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
+        IF (jexc <> 0) THEN
+            NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = l_layerInterface
         EXIT FUNCTION
-    END IF
-    NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = l_layerInterface
-    EXIT FUNCTION
     NullRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

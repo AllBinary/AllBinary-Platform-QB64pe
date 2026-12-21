@@ -56,15 +56,15 @@ FUNCTION ToDomHelper__s_convertNull_1__pS&& (p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     jdis = ToDomHelper__clinit
     l_value = p_value
-    IF (l_value = 0) THEN
-        l_value = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            ToDomHelper__s_convertNull_1__pS = 0
-            EXIT FUNCTION
+        IF (l_value = 0) THEN
+            l_value = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                ToDomHelper__s_convertNull_1__pS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    ToDomHelper__s_convertNull_1__pS = l_value
-    EXIT FUNCTION
+        ToDomHelper__s_convertNull_1__pS = l_value
+        EXIT FUNCTION
     ToDomHelper__s_convertNull_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

@@ -127,8 +127,8 @@ FUNCTION CommonStateStrings__new_0&&
 END FUNCTION
 FUNCTION CommonStateStrings__s_getInstance_0&&
     jdis = CommonStateStrings__clinit
-    CommonStateStrings__s_getInstance_0 = CommonStateStrings__sget_instance
-    EXIT FUNCTION
+        CommonStateStrings__s_getInstance_0 = CommonStateStrings__sget_instance
+        EXIT FUNCTION
     CommonStateStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

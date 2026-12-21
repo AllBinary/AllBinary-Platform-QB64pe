@@ -67,8 +67,8 @@ FUNCTION JavaHelpSetNotifier__new_0&&
 END FUNCTION
 FUNCTION JavaHelpSetNotifier__s_get_0&&
     jdis = JavaHelpSetNotifier__clinit
-    JavaHelpSetNotifier__s_get_0 = JavaHelpSetNotifier__sget_vector
-    EXIT FUNCTION
+        JavaHelpSetNotifier__s_get_0 = JavaHelpSetNotifier__sget_vector
+        EXIT FUNCTION
     JavaHelpSetNotifier__s_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,51 +83,52 @@ FUNCTION JavaHelpSetNotifier__s_isNotified_1__pO&& (p_helpSet AS _INTEGER64)
     DIM l_nextURL AS _INTEGER64
     jdis = JavaHelpSetNotifier__clinit
     l_helpSet = p_helpSet
-    l_isNotified = 0
-    l_url = jm_getHelpSetURL_0((l_helpSet))
-    IF (jexc <> 0) THEN
-        JavaHelpSetNotifier__s_isNotified_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(JavaHelpSetNotifier__sget_vector)
-    IF (jexc <> 0) THEN
-        JavaHelpSetNotifier__s_isNotified_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_urlArray = jm_toArray_0(JavaHelpSetNotifier__sget_vector)
-    IF (jexc <> 0) THEN
-        JavaHelpSetNotifier__s_isNotified_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N67186 = -1
-    DO
-        IF (NOT jfirst_N67186) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N67186 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextURL = jr_aget((l_urlArray), (l_i))
+        l_isNotified = 0
+        l_url = jm_getHelpSetURL_0((l_helpSet))
         IF (jexc <> 0) THEN
-            EXIT DO
+            JavaHelpSetNotifier__s_isNotified_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_compareTo_1__hS(jm_toString_0((l_url)), jm_toString_0((l_nextURL))) = 0) THEN
-            l_isNotified = 1
+        l_size = jm_size_0(JavaHelpSetNotifier__sget_vector)
+        IF (jexc <> 0) THEN
+            JavaHelpSetNotifier__s_isNotified_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        JavaHelpSetNotifier__s_isNotified_1__pO = 0
+        l_urlArray = jm_toArray_0(JavaHelpSetNotifier__sget_vector)
+        IF (jexc <> 0) THEN
+            JavaHelpSetNotifier__s_isNotified_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_i = 0
+            jfirst_N67186 = -1
+            DO
+                IF (NOT jfirst_N67186) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N67186 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextURL = jr_aget((l_urlArray), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_compareTo_1__hS(jm_toString_0((l_url)), jm_toString_0((l_nextURL))) = 0) THEN
+                l_isNotified = 1
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            JavaHelpSetNotifier__s_isNotified_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(JavaHelpSetNotifier__sget_vector, (l_url))
+        IF (jexc <> 0) THEN
+            JavaHelpSetNotifier__s_isNotified_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        JavaHelpSetNotifier__s_isNotified_1__pO = l_isNotified
         EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(JavaHelpSetNotifier__sget_vector, (l_url))
-    IF (jexc <> 0) THEN
-        JavaHelpSetNotifier__s_isNotified_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    JavaHelpSetNotifier__s_isNotified_1__pO = l_isNotified
-    EXIT FUNCTION
     JavaHelpSetNotifier__s_isNotified_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -73,29 +73,29 @@ FUNCTION ImageWaitCompleteUtil__m_waitForImage_2__pOS&& (this AS _INTEGER64, p_i
     DIM l_name AS _INTEGER64
     l_image = p_image
     l_name = p_name
-    jdis = jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper((this)))
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForImage_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_waitForATime_3__hOSO((this), (l_image), (l_name), ImageWaitCompleteUtil__uget_timeDelayHelper((this)))
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForImage_2__pOS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper((this)))
+        IF (jexc <> 0) THEN
+            ImageWaitCompleteUtil__m_waitForImage_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_waitForATime_3__hOSO((this), (l_image), (l_name), ImageWaitCompleteUtil__uget_timeDelayHelper((this)))
+        IF (jexc <> 0) THEN
+            ImageWaitCompleteUtil__m_waitForImage_2__pOS = 0
+            EXIT FUNCTION
+        END IF
     ImageWaitCompleteUtil__m_waitForImage_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageWaitCompleteUtil__m_handleTimeout_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    IF (jm_isTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper((this))) <> 0) THEN
-        jdis = jthrow(Exception__new_1(jr_concat(jr_str("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), (l_name))))
-        IF (jexc <> 0) THEN
-            ImageWaitCompleteUtil__m_handleTimeout_1__pS = 0
-            EXIT FUNCTION
+        IF (jm_isTimeTNT_0(ImageWaitCompleteUtil__uget_timeDelayHelper((this))) <> 0) THEN
+            jdis = jthrow(Exception__new_1(jr_concat(jr_str("isReady: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), (l_name))))
+            IF (jexc <> 0) THEN
+                ImageWaitCompleteUtil__m_handleTimeout_1__pS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     ImageWaitCompleteUtil__m_handleTimeout_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,31 +108,31 @@ FUNCTION ImageWaitCompleteUtil__m_waitForATime_3__pOSO&& (this AS _INTEGER64, p_
     l_image = p_image
     l_name = p_name
     l_timeDelayHelper = p_timeDelayHelper
-    l_playnImage = l_image
-    l_playnCoreImage = jm_getImage_0((l_playnImage))
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForATime_3__pOSO = 0
-        EXIT FUNCTION
-    END IF
-    DO WHILE ((jnot(jm_isReady_0((l_playnCoreImage))) <> 0) _ORELSE (jladd(jm_width_0((l_playnCoreImage)), jm_height_0((l_playnCoreImage))) <= 0))
-        IF (jm_isTimeTNT_0((l_timeDelayHelper)) <> 0) THEN
-            jdis = jthrow(Exception__new_1(jr_concat(jr_str("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), (l_name))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForATime_3__pOSO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isReady_0((l_image))) <> 0) THEN
-        jdis = jm_init_1__hU((l_image), jm_getImage_0((l_image)))
+        l_playnImage = l_image
+        l_playnCoreImage = jm_getImage_0((l_playnImage))
         IF (jexc <> 0) THEN
             ImageWaitCompleteUtil__m_waitForATime_3__pOSO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        DO WHILE ((jnot(jm_isReady_0((l_playnCoreImage))) <> 0) _ORELSE (jladd(jm_width_0((l_playnCoreImage)), jm_height_0((l_playnCoreImage))) <= 0))
+            IF (jm_isTimeTNT_0((l_timeDelayHelper)) <> 0) THEN
+                jdis = jthrow(Exception__new_1(jr_concat(jr_str("waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: "), (l_name))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+        LOOP
+        IF (jexc <> 0) THEN
+            ImageWaitCompleteUtil__m_waitForATime_3__pOSO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jnot(jm_isReady_0((l_image))) <> 0) THEN
+            jdis = jm_init_1__hU((l_image), jm_getImage_0((l_image)))
+            IF (jexc <> 0) THEN
+                ImageWaitCompleteUtil__m_waitForATime_3__pOSO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     ImageWaitCompleteUtil__m_waitForATime_3__pOSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -141,47 +141,48 @@ FUNCTION ImageWaitCompleteUtil__m_waitForAll_0&& (this AS _INTEGER64)
     DIM l_objectArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73918 AS _INTEGER64
-    jdis = jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_allTimeDelayHelper((this)))
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForAll_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_hashtable = jm_getHashtableP_0(GameFeatureImageCacheFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForAll_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForAll_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_objectArray))
-    jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Image Total: "), jr_strOfLong((l_size))), (this), jr_str("waitForAll"))
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForAll_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N73918 = -1
-    DO
-        IF (NOT jfirst_N73918) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N73918 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_waitForATime_3__hOOO((this), jm_get_1__hO((l_hashtable), jr_aget((l_objectArray), (l_index))), jr_aget((l_objectArray), (l_index)), ImageWaitCompleteUtil__uget_allTimeDelayHelper((this)))
+    DIM jfirst_N73988 AS _INTEGER64
+        jdis = jm_setStartTimeTNT_0(ImageWaitCompleteUtil__uget_allTimeDelayHelper((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageWaitCompleteUtil__m_waitForAll_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageWaitCompleteUtil__m_waitForAll_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_hashtable = jm_getHashtableP_0(GameFeatureImageCacheFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            ImageWaitCompleteUtil__m_waitForAll_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
+        IF (jexc <> 0) THEN
+            ImageWaitCompleteUtil__m_waitForAll_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jr_alen((l_objectArray))
+        jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Image Total: "), jr_strOfLong((l_size))), (this), jr_str("waitForAll"))
+        IF (jexc <> 0) THEN
+            ImageWaitCompleteUtil__m_waitForAll_0 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N73988 = -1
+            DO
+                IF (NOT jfirst_N73988) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N73988 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_waitForATime_3__hOOO((this), jm_get_1__hO((l_hashtable), jr_aget((l_objectArray), (l_index))), jr_aget((l_objectArray), (l_index)), ImageWaitCompleteUtil__uget_allTimeDelayHelper((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageWaitCompleteUtil__m_waitForAll_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageWaitCompleteUtil__m_waitForAll_0 = 0
     EXIT FUNCTION
 END FUNCTION

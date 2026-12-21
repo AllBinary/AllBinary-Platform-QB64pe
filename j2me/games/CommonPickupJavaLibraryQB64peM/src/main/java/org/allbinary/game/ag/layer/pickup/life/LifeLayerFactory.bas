@@ -52,8 +52,8 @@ FUNCTION LifeLayerFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LifeLayerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    LifeLayerFactory__m_getInstance_0 = LifeLayer__new_0
-    EXIT FUNCTION
+        LifeLayerFactory__m_getInstance_0 = LifeLayer__new_0
+        EXIT FUNCTION
     LifeLayerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

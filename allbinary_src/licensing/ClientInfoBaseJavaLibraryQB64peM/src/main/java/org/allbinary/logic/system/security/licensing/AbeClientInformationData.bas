@@ -126,8 +126,8 @@ FUNCTION AbeClientInformationData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AbeClientInformationData__s_getInstance_0&&
     jdis = AbeClientInformationData__clinit
-    AbeClientInformationData__s_getInstance_0 = AbeClientInformationData__sget_instance
-    EXIT FUNCTION
+        AbeClientInformationData__s_getInstance_0 = AbeClientInformationData__sget_instance
+        EXIT FUNCTION
     AbeClientInformationData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

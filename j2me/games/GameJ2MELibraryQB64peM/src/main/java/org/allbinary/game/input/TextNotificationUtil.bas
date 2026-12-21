@@ -82,56 +82,56 @@ FUNCTION TextNotificationUtil__new_0&&
 END FUNCTION
 FUNCTION TextNotificationUtil__s_getInstance_0&&
     jdis = TextNotificationUtil__clinit
-    TextNotificationUtil__s_getInstance_0 = TextNotificationUtil__sget_instance
-    EXIT FUNCTION
+        TextNotificationUtil__s_getInstance_0 = TextNotificationUtil__sget_instance
+        EXIT FUNCTION
     TextNotificationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TextNotificationUtil__m_fireError_1__pS&& (this AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_message AS _INTEGER64
     l_message = p_message
-    jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fireError_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fire_1__hS((this), (l_message))
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fireError_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fireError_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fire_1__hS((this), (l_message))
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fireError_1__pS = 0
+            EXIT FUNCTION
+        END IF
     TextNotificationUtil__m_fireError_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TextNotificationUtil__m_fireNew_1__pS&& (this AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_message AS _INTEGER64
     l_message = p_message
-    jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fireNew_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fire_1__hS((this), (l_message))
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fireNew_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fireNew_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fire_1__hS((this), (l_message))
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fireNew_1__pS = 0
+            EXIT FUNCTION
+        END IF
     TextNotificationUtil__m_fireNew_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TextNotificationUtil__m_fireSuccess_1__pS&& (this AS _INTEGER64, p_message AS _INTEGER64)
     DIM l_message AS _INTEGER64
     l_message = p_message
-    jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fireSuccess_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fire_1__hS((this), (l_message))
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fireSuccess_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, SelectSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fireSuccess_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fire_1__hS((this), (l_message))
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fireSuccess_1__pS = 0
+            EXIT FUNCTION
+        END IF
     TextNotificationUtil__m_fireSuccess_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -139,16 +139,16 @@ FUNCTION TextNotificationUtil__m_fire_1__pS&& (this AS _INTEGER64, p_message AS 
     DIM l_message AS _INTEGER64
     DIM l_gameNotificationEvent AS _INTEGER64
     l_message = p_message
-    l_gameNotificationEvent = GameNotificationEvent__new_5((this), (l_message), TextNotificationUtil__uget_TWO((this)), jgetf_RED(BasicColorFactory__s_getInstance_0), TextNotificationUtil__uget_FALSE((this)))
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fire_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fireEvent_1__hO(TextNotificationUtil__uget_gameNotificationEventHandler((this)), (l_gameNotificationEvent))
-    IF (jexc <> 0) THEN
-        TextNotificationUtil__m_fire_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        l_gameNotificationEvent = GameNotificationEvent__new_5((this), (l_message), TextNotificationUtil__uget_TWO((this)), jgetf_RED(BasicColorFactory__s_getInstance_0), TextNotificationUtil__uget_FALSE((this)))
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fire_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fireEvent_1__hO(TextNotificationUtil__uget_gameNotificationEventHandler((this)), (l_gameNotificationEvent))
+        IF (jexc <> 0) THEN
+            TextNotificationUtil__m_fire_1__pS = 0
+            EXIT FUNCTION
+        END IF
     TextNotificationUtil__m_fire_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

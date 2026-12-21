@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SpecialStrafeRightGameInputInterfaceProcessor__init_1&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
-    jdis = SpecialGameInputInterfaceProcessor__init_1((this), (l_collidableDestroyableDamageableLayer))
-    IF (jexc <> 0) THEN
-        SpecialStrafeRightGameInputInterfaceProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SpecialStrafeRightGameInputInterfaceProcessor__initFields((this))
+        jdis = SpecialGameInputInterfaceProcessor__init_1((this), (l_collidableDestroyableDamageableLayer))
+        IF (jexc <> 0) THEN
+            SpecialStrafeRightGameInputInterfaceProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SpecialStrafeRightGameInputInterfaceProcessor__initFields((this))
     SpecialStrafeRightGameInputInterfaceProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ FUNCTION SpecialStrafeRightGameInputInterfaceProcessor__m_processEvent_2__pOO&& 
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_strafeRight_0(SpecialStrafeRightGameInputInterfaceProcessor__uget_specialGameInputInterface((this)))
-    IF (jexc <> 0) THEN
-        SpecialStrafeRightGameInputInterfaceProcessor__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_strafeRight_0(SpecialStrafeRightGameInputInterfaceProcessor__uget_specialGameInputInterface((this)))
+        IF (jexc <> 0) THEN
+            SpecialStrafeRightGameInputInterfaceProcessor__m_processEvent_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     SpecialStrafeRightGameInputInterfaceProcessor__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

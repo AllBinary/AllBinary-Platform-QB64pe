@@ -40,7 +40,7 @@ FUNCTION TenderType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TenderType__initFields((this))
-    jdis = TenderType__uset_name((this), (l_name))
+        jdis = TenderType__uset_name((this), (l_name))
     TenderType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,19 +59,19 @@ END FUNCTION
 FUNCTION TenderType__m_isEqual_1__pO&& (this AS _INTEGER64, p_tenderType AS _INTEGER64)
     DIM l_tenderType AS _INTEGER64
     l_tenderType = p_tenderType
-    IF (jm_compareTo_1__hS(jm_toString_0((this)), jm_toString_0((l_tenderType))) = 0) THEN
-        TenderType__m_isEqual_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        TenderType__m_isEqual_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_compareTo_1__hS(jm_toString_0((this)), jm_toString_0((l_tenderType))) = 0) THEN
+            TenderType__m_isEqual_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            TenderType__m_isEqual_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TenderType__m_isEqual_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TenderType__m_toString_0&& (this AS _INTEGER64)
-    TenderType__m_toString_0 = TenderType__uget_name((this))
-    EXIT FUNCTION
+        TenderType__m_toString_0 = TenderType__uget_name((this))
+        EXIT FUNCTION
     TenderType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

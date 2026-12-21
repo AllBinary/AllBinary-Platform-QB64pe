@@ -66,44 +66,44 @@ FUNCTION TopUBoundBounceAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, 
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    l_velocityInterfaceCompositeInterface = l_ownerLayerInterface
-    l_velocityInterface = jm_getVelocityProperties_0((l_velocityInterfaceCompositeInterface))
-    IF (jexc <> 0) THEN
-        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+        l_velocityInterfaceCompositeInterface = l_ownerLayerInterface
+        l_velocityInterface = jm_getVelocityProperties_0((l_velocityInterfaceCompositeInterface))
+        IF (jexc <> 0) THEN
+            TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_maxDistancePerTick = (jishr(jm_getMaxForwardVelocity_0((l_velocityInterface)), jm_getScaledFactor_0(jm_getVelocityXBasicDecimalP_0((l_velocityInterface)))))
+        IF (jexc <> 0) THEN
+            TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_halfWidth = ji((ji((ji((jm_getWidth_0((l_ownerLayerInterface)) * 2)) + l_maxDistancePerTick)) + 1))
+        IF (jexc <> 0) THEN
+            TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_halfHeight = ji((ji((ji((jm_getHeight_0((l_ownerLayerInterface)) * 2)) + l_maxDistancePerTick)) + 1))
+        IF (jexc <> 0) THEN
+            TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0, (l_halfWidth), ji((l_halfHeight + 60)))
+        IF (jexc <> 0) THEN
+            TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_rectangle = Rectangle__new_3((l_point), (ji((ji((jm_getLastWidth_0((l_displayInfo)) - l_halfWidth)) - jm_getX_0((l_point))))), (ji((ji((jm_getLastHeight_0((l_displayInfo)) - l_halfHeight)) - jm_getY_0((l_point))))))
+        IF (jexc <> 0) THEN
+            TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = BoundBounceAI__new_4((l_ownerLayerInterface), (l_gameInput), TopULayerBounds__new_1((l_rectangle)), ReverseVelocityBoundsVisitor__new_1((l_ownerLayerInterface)))
         EXIT FUNCTION
-    END IF
-    l_maxDistancePerTick = (jishr(jm_getMaxForwardVelocity_0((l_velocityInterface)), jm_getScaledFactor_0(jm_getVelocityXBasicDecimalP_0((l_velocityInterface)))))
-    IF (jexc <> 0) THEN
-        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_halfWidth = ji((ji((ji((jm_getWidth_0((l_ownerLayerInterface)) * 2)) + l_maxDistancePerTick)) + 1))
-    IF (jexc <> 0) THEN
-        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_halfHeight = ji((ji((ji((jm_getHeight_0((l_ownerLayerInterface)) * 2)) + l_maxDistancePerTick)) + 1))
-    IF (jexc <> 0) THEN
-        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0, (l_halfWidth), ji((l_halfHeight + 60)))
-    IF (jexc <> 0) THEN
-        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_displayInfo = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_rectangle = Rectangle__new_3((l_point), (ji((ji((jm_getLastWidth_0((l_displayInfo)) - l_halfWidth)) - jm_getX_0((l_point))))), (ji((ji((jm_getLastHeight_0((l_displayInfo)) - l_halfHeight)) - jm_getY_0((l_point))))))
-    IF (jexc <> 0) THEN
-        TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    TopUBoundBounceAIFactory__m_getInstance_3__pOOO = BoundBounceAI__new_4((l_ownerLayerInterface), (l_gameInput), TopULayerBounds__new_1((l_rectangle)), ReverseVelocityBoundsVisitor__new_1((l_ownerLayerInterface)))
-    EXIT FUNCTION
     TopUBoundBounceAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

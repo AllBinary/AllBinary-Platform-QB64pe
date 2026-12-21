@@ -58,24 +58,24 @@ FUNCTION FixedPoint__new_0&&
 END FUNCTION
 FUNCTION FixedPoint__s_getInstance_0&&
     jdis = FixedPoint__clinit
-    FixedPoint__s_getInstance_0 = FixedPoint__sget_instance
-    EXIT FUNCTION
+        FixedPoint__s_getInstance_0 = FixedPoint__sget_instance
+        EXIT FUNCTION
     FixedPoint__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FixedPoint__m_toFixed_1__pD&& (this AS _INTEGER64, p_val AS _INTEGER64)
     DIM l_val AS _INTEGER64
     l_val = p_val
-    FixedPoint__m_toFixed_1__pD = jr_d2i((jd((jf((l_val)) * jf(jd(65536.0#))))))
-    EXIT FUNCTION
+        FixedPoint__m_toFixed_1__pD = jr_d2i((jd((jf((l_val)) * jf(jd(65536.0#))))))
+        EXIT FUNCTION
     FixedPoint__m_toFixed_1__pD = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FixedPoint__m_toFixed_1__pD&& (this AS _INTEGER64, p_val AS _INTEGER64)
     DIM l_val AS _INTEGER64
     l_val = p_val
-    FixedPoint__m_toFixed_1__pD = jr_d2i((jd2f(jd((jf((l_val)) * jf(jd(65536.0#)))))))
-    EXIT FUNCTION
+        FixedPoint__m_toFixed_1__pD = jr_d2i((jd2f(jd((jf((l_val)) * jf(jd(65536.0#)))))))
+        EXIT FUNCTION
     FixedPoint__m_toFixed_1__pD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,8 +84,8 @@ FUNCTION FixedPoint__m_mul_2__pII&& (this AS _INTEGER64, p_a AS _INTEGER64, p_b 
     DIM l_b AS _INTEGER64
     l_a = p_a
     l_b = p_b
-    FixedPoint__m_mul_2__pII = ji((jlshr((jlmul((l_a), (l_b))), 16)))
-    EXIT FUNCTION
+        FixedPoint__m_mul_2__pII = ji((jlshr((jlmul((l_a), (l_b))), 16)))
+        EXIT FUNCTION
     FixedPoint__m_mul_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,16 +94,16 @@ FUNCTION FixedPoint__m_div_2__pII&& (this AS _INTEGER64, p_a AS _INTEGER64, p_b 
     DIM l_b AS _INTEGER64
     l_a = p_a
     l_b = p_b
-    FixedPoint__m_div_2__pII = ji((jldiv((jlshl((l_a), 16)), (l_b))))
-    EXIT FUNCTION
+        FixedPoint__m_div_2__pII = ji((jldiv((jlshl((l_a), 16)), (l_b))))
+        EXIT FUNCTION
     FixedPoint__m_div_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FixedPoint__m_toInt_1__pI&& (this AS _INTEGER64, p_fixed AS _INTEGER64)
     DIM l_fixed AS _INTEGER64
     l_fixed = p_fixed
-    FixedPoint__m_toInt_1__pI = jishr((l_fixed), 16)
-    EXIT FUNCTION
+        FixedPoint__m_toInt_1__pI = jishr((l_fixed), 16)
+        EXIT FUNCTION
     FixedPoint__m_toInt_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

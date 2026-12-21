@@ -65,40 +65,40 @@ FUNCTION GeographicMapCellPositionAreaBase__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionAreaBase__m_getNextSurroundingGeographicMapCellPosition_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionAreaBase__m_getNextSurroundingGeographicMapCellPosition_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionAreaBase__m_getNextSurroundingGeographicMapCellPosition_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionAreaBase__m_getNextSurroundingGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionAreaBase__m_getOccupyingGeographicMapCellPositionList_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionAreaBase__m_getOccupyingGeographicMapCellPositionList_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionAreaBase__m_getOccupyingGeographicMapCellPositionList_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionAreaBase__m_getOccupyingGeographicMapCellPositionList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionAreaBase__m_getSurroundingGeographicMapCellPositionList_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionAreaBase__m_getSurroundingGeographicMapCellPositionList_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionAreaBase__m_getSurroundingGeographicMapCellPositionList_0 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionAreaBase__m_getSurroundingGeographicMapCellPositionList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionAreaBase__m_update_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionAreaBase__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionAreaBase__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionAreaBase__m_update_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -65,11 +65,11 @@ END FUNCTION
 FUNCTION ResourceRelativeRelationshipFactory__m_init_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_level AS _INTEGER64
     l_level = p_level
-    jdis = jm_setInitialized_1__hZ((this), 1)
-    IF (jexc <> 0) THEN
-        ResourceRelativeRelationshipFactory__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setInitialized_1__hZ((this), 1)
+        IF (jexc <> 0) THEN
+            ResourceRelativeRelationshipFactory__m_init_1__pI = 0
+            EXIT FUNCTION
+        END IF
     ResourceRelativeRelationshipFactory__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,17 +77,17 @@ FUNCTION ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipL
     DIM l_resource AS _INTEGER64
     DIM l_listCanBeNull AS _INTEGER64
     l_resource = p_resource
-    l_listCanBeNull = jm_get_1__hS(ResourceRelativeRelationshipFactory__uget_hashtable((this)), (l_resource))
-    IF (jexc <> 0) THEN
-        ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = 0
+        l_listCanBeNull = jm_get_1__hS(ResourceRelativeRelationshipFactory__uget_hashtable((this)), (l_resource))
+        IF (jexc <> 0) THEN
+            ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_listCanBeNull = 0) THEN
+            ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))
+            EXIT FUNCTION
+        END IF
+        ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = l_listCanBeNull
         EXIT FUNCTION
-    END IF
-    IF (l_listCanBeNull = 0) THEN
-        ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))
-        EXIT FUNCTION
-    END IF
-    ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = l_listCanBeNull
-    EXIT FUNCTION
     ResourceRelativeRelationshipFactory__m_getResourceRelativeRelationshipList_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,55 +97,55 @@ FUNCTION ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_
     DIM l_list AS _INTEGER64
     l_resource = p_resource
     l_hardPoint = p_hardPoint
-    l_list = jm_getResourceRelativeRelationshipList_1__hS((this), (l_resource))
-    IF (jexc <> 0) THEN
-        ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_list = jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
-        l_list = BasicArrayListD__new_0
+        l_list = jm_getResourceRelativeRelationshipList_1__hS((this), (l_resource))
         IF (jexc <> 0) THEN
             ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_add_1__hO((l_list), (l_hardPoint))
-    IF (jexc <> 0) THEN
-        ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO(ResourceRelativeRelationshipFactory__uget_hashtable((this)), (l_resource), (l_list))
-    IF (jexc <> 0) THEN
-        ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
-        EXIT FUNCTION
-    END IF
+        IF (l_list = jm_getImmutableInstance_0(ResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_add_1__hO((l_list), (l_hardPoint))
+        IF (jexc <> 0) THEN
+            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO(ResourceRelativeRelationshipFactory__uget_hashtable((this)), (l_resource), (l_list))
+        IF (jexc <> 0) THEN
+            ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
+            EXIT FUNCTION
+        END IF
     ResourceRelativeRelationshipFactory__m_addResourceRelativeRelationship_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceRelativeRelationshipFactory__m_isLoadingLevel_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_level AS _INTEGER64
     l_level = p_level
-    ResourceRelativeRelationshipFactory__m_isLoadingLevel_1__pI = 0
-    EXIT FUNCTION
+        ResourceRelativeRelationshipFactory__m_isLoadingLevel_1__pI = 0
+        EXIT FUNCTION
     ResourceRelativeRelationshipFactory__m_isLoadingLevel_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceRelativeRelationshipFactory__m_isFeature_0&& (this AS _INTEGER64)
-    ResourceRelativeRelationshipFactory__m_isFeature_0 = 0
-    EXIT FUNCTION
+        ResourceRelativeRelationshipFactory__m_isFeature_0 = 0
+        EXIT FUNCTION
     ResourceRelativeRelationshipFactory__m_isFeature_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceRelativeRelationshipFactory__m_setInitialized_1__pZ&& (this AS _INTEGER64, p_initialized AS _INTEGER64)
     DIM l_initialized AS _INTEGER64
     l_initialized = p_initialized
-    jdis = ResourceRelativeRelationshipFactory__uset_initialized((this), (l_initialized))
+        jdis = ResourceRelativeRelationshipFactory__uset_initialized((this), (l_initialized))
     ResourceRelativeRelationshipFactory__m_setInitialized_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceRelativeRelationshipFactory__m_isInitialized_0&& (this AS _INTEGER64)
-    ResourceRelativeRelationshipFactory__m_isInitialized_0 = ResourceRelativeRelationshipFactory__uget_initialized((this))
-    EXIT FUNCTION
+        ResourceRelativeRelationshipFactory__m_isInitialized_0 = ResourceRelativeRelationshipFactory__uget_initialized((this))
+        EXIT FUNCTION
     ResourceRelativeRelationshipFactory__m_isInitialized_0 = 0
     EXIT FUNCTION
 END FUNCTION

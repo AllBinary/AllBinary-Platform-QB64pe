@@ -54,22 +54,22 @@ FUNCTION Capital__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Capital__m_getTotalMoney_0&& (this AS _INTEGER64)
-    Capital__m_getTotalMoney_0 = Capital__uget_value((this))
-    EXIT FUNCTION
+        Capital__m_getTotalMoney_0 = Capital__uget_value((this))
+        EXIT FUNCTION
     Capital__m_getTotalMoney_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Capital__m_removeMoney_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Capital__uset_value((this), ji((Capital__uget_value((this)) - l_points)))
+        jdis = Capital__uset_value((this), ji((Capital__uget_value((this)) - l_points)))
     Capital__m_removeMoney_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Capital__m_addMoney_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Capital__uset_value((this), ji((Capital__uget_value((this)) + l_points)))
+        jdis = Capital__uset_value((this), ji((Capital__uget_value((this)) + l_points)))
     Capital__m_addMoney_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

@@ -78,8 +78,8 @@ FUNCTION StoreFrontUsersStatisticsData__new_0&&
 END FUNCTION
 FUNCTION StoreFrontUsersStatisticsData__s_getInstance_0&&
     jdis = StoreFrontUsersStatisticsData__clinit
-    StoreFrontUsersStatisticsData__s_getInstance_0 = StoreFrontUsersStatisticsData__sget_instance
-    EXIT FUNCTION
+        StoreFrontUsersStatisticsData__s_getInstance_0 = StoreFrontUsersStatisticsData__sget_instance
+        EXIT FUNCTION
     StoreFrontUsersStatisticsData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

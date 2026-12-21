@@ -35,37 +35,37 @@ FUNCTION AbFilePath__init_1&& (this AS _INTEGER64, p_aPath AS _INTEGER64)
     DIM l_pathData AS _INTEGER64
     DIM l_abPathUtil AS _INTEGER64
     l_aPath = p_aPath
-    jdis = AbPath__init_2((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        AbFilePath__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbFilePath__initFields((this))
-    l_pathData = AbPathData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AbFilePath__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_abPathUtil = PathUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AbFilePath__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbFilePath__uset_schema((this), jm_getSchema_1__hS((this), (l_aPath)))
-    IF (jexc <> 0) THEN
-        AbFilePath__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setName_1__hS((this), jm_getNameFromPath_1__hS((l_pathData), (l_aPath)))
-    IF (jexc <> 0) THEN
-        AbFilePath__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setPath_1__hS((this), jm_adjust_1__hU((l_abPathUtil), jm_getPathFromPath_1__hS((this), jm_toString_0(jm_removeNameFromPath_1__hS((l_abPathUtil), (l_aPath))))))
-    IF (jexc <> 0) THEN
-        AbFilePath__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AbPath__init_2((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            AbFilePath__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbFilePath__initFields((this))
+        l_pathData = AbPathData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AbFilePath__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_abPathUtil = PathUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AbFilePath__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbFilePath__uset_schema((this), jm_getSchema_1__hS((this), (l_aPath)))
+        IF (jexc <> 0) THEN
+            AbFilePath__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setName_1__hS((this), jm_getNameFromPath_1__hS((l_pathData), (l_aPath)))
+        IF (jexc <> 0) THEN
+            AbFilePath__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setPath_1__hS((this), jm_adjust_1__hU((l_abPathUtil), jm_getPathFromPath_1__hS((this), jm_toString_0(jm_removeNameFromPath_1__hS((l_abPathUtil), (l_aPath))))))
+        IF (jexc <> 0) THEN
+            AbFilePath__init_1 = 0
+            EXIT FUNCTION
+        END IF
     AbFilePath__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

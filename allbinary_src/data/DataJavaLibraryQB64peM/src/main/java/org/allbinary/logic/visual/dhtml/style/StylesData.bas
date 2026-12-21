@@ -51,8 +51,8 @@ FUNCTION StylesData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION StylesData__s_getInstance_0&&
     jdis = StylesData__clinit
-    StylesData__s_getInstance_0 = StylesData__sget_instance
-    EXIT FUNCTION
+        StylesData__s_getInstance_0 = StylesData__sget_instance
+        EXIT FUNCTION
     StylesData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

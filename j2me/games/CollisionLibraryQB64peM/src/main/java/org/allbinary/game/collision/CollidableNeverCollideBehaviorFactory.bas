@@ -72,14 +72,14 @@ FUNCTION CollidableNeverCollideBehaviorFactory__new_0&&
 END FUNCTION
 FUNCTION CollidableNeverCollideBehaviorFactory__s_getInstance_0&&
     jdis = CollidableNeverCollideBehaviorFactory__clinit
-    CollidableNeverCollideBehaviorFactory__s_getInstance_0 = CollidableNeverCollideBehaviorFactory__sget_instanceC
-    EXIT FUNCTION
+        CollidableNeverCollideBehaviorFactory__s_getInstance_0 = CollidableNeverCollideBehaviorFactory__sget_instanceC
+        EXIT FUNCTION
     CollidableNeverCollideBehaviorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableNeverCollideBehaviorFactory__m_createBehavior_0&& (this AS _INTEGER64)
-    CollidableNeverCollideBehaviorFactory__m_createBehavior_0 = CollidableNeverCollideBehaviorFactory__uget_instance((this))
-    EXIT FUNCTION
+        CollidableNeverCollideBehaviorFactory__m_createBehavior_0 = CollidableNeverCollideBehaviorFactory__uget_instance((this))
+        EXIT FUNCTION
     CollidableNeverCollideBehaviorFactory__m_createBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION

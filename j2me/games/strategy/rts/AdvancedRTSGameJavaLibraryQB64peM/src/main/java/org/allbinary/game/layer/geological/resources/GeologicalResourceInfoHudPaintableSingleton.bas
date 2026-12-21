@@ -66,8 +66,8 @@ FUNCTION GeologicalResourceInfoHudPaintableSingleton__new_0&&
 END FUNCTION
 FUNCTION GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0&&
     jdis = GeologicalResourceInfoHudPaintableSingleton__clinit
-    GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0 = GeologicalResourceInfoHudPaintableSingleton__sget_instance
-    EXIT FUNCTION
+        GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0 = GeologicalResourceInfoHudPaintableSingleton__sget_instance
+        EXIT FUNCTION
     GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

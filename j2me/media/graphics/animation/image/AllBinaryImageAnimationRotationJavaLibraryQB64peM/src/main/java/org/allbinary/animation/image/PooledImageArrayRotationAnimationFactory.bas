@@ -44,18 +44,18 @@ FUNCTION PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO&& (p_i
     jdis = PooledImageArrayRotationAnimationFactory__clinit
     l_image = p_image
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO = 0
+        l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_angleIncrement = (jidiv((l_totalAngle), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO = PooledImageArrayRotationAnimationFactory__new_7((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), ji((0 - (jishr(jm_getWidth_0((l_image)), 2)))), ji((0 - (jishr(jm_getHeight_0((l_image)), 2)))), (l_angleIncrement), (l_animationBehaviorFactory))
         EXIT FUNCTION
-    END IF
-    l_angleIncrement = (jidiv((l_totalAngle), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO = PooledImageArrayRotationAnimationFactory__new_7((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), ji((0 - (jishr(jm_getWidth_0((l_image)), 2)))), ji((0 - (jishr(jm_getHeight_0((l_image)), 2)))), (l_angleIncrement), (l_animationBehaviorFactory))
-    EXIT FUNCTION
     PooledImageArrayRotationAnimationFactory__s_createFactory_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,18 +71,18 @@ FUNCTION PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO&& (p_ima
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO = 0
+        l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO = 0
+            EXIT FUNCTION
+        END IF
+        l_angleIncrement = (jidiv((l_totalAngle), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO = 0
+            EXIT FUNCTION
+        END IF
+        PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO = PooledImageArrayRotationAnimationFactory__new_7((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), (l_dx), (l_dy), (l_angleIncrement), (l_animationBehaviorFactory))
         EXIT FUNCTION
-    END IF
-    l_angleIncrement = (jidiv((l_totalAngle), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO = 0
-        EXIT FUNCTION
-    END IF
-    PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO = PooledImageArrayRotationAnimationFactory__new_7((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), (l_dx), (l_dy), (l_angleIncrement), (l_animationBehaviorFactory))
-    EXIT FUNCTION
     PooledImageArrayRotationAnimationFactory__s_createDXY_4__pOIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,22 +109,22 @@ FUNCTION PooledImageArrayRotationAnimationFactory__init_7&& (this AS _INTEGER64,
         EXIT FUNCTION
     END IF
     jdis = PooledImageArrayRotationAnimationFactory__initFields((this))
-    jdis = PooledImageArrayRotationAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
-    l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PooledImageArrayRotationAnimationFactory__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    l_imageArray = jm_generate_3__hOII(ImageToRotationImageArrayUtil__s_getInstance_0, (l_image), (l_angleIncrement), (l_totalAngle))
-    IF (jexc <> 0) THEN
-        PooledImageArrayRotationAnimationFactory__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PooledImageArrayRotationAnimationFactory__uset_allBinaryImageRotationAnimationInfo((this), ImageArrayRotationAnimationInfo__new_5((l_imageArray), (l_angleIncrement), (l_totalAngle), (l_dx), (l_dy)))
-    IF (jexc <> 0) THEN
-        PooledImageArrayRotationAnimationFactory__init_7 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PooledImageArrayRotationAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
+        l_totalAngle = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            PooledImageArrayRotationAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        l_imageArray = jm_generate_3__hOII(ImageToRotationImageArrayUtil__s_getInstance_0, (l_image), (l_angleIncrement), (l_totalAngle))
+        IF (jexc <> 0) THEN
+            PooledImageArrayRotationAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PooledImageArrayRotationAnimationFactory__uset_allBinaryImageRotationAnimationInfo((this), ImageArrayRotationAnimationInfo__new_5((l_imageArray), (l_angleIncrement), (l_totalAngle), (l_dx), (l_dy)))
+        IF (jexc <> 0) THEN
+            PooledImageArrayRotationAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
     PooledImageArrayRotationAnimationFactory__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,8 +143,8 @@ END FUNCTION
 FUNCTION PooledImageArrayRotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    PooledImageArrayRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__s_createAdjustedImageArrayRotationAnimationInfo_2__hOU(PooledImageArrayRotationAnimationFactory__uget_allBinaryImageRotationAnimationInfo((this)), jm_getOrCreateInstance_0(PooledImageArrayRotationAnimationFactory__uget_animationBehaviorFactory((this))))
-    EXIT FUNCTION
+        PooledImageArrayRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__s_createAdjustedImageArrayRotationAnimationInfo_2__hOU(PooledImageArrayRotationAnimationFactory__uget_allBinaryImageRotationAnimationInfo((this)), jm_getOrCreateInstance_0(PooledImageArrayRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+        EXIT FUNCTION
     PooledImageArrayRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

@@ -43,11 +43,11 @@ FUNCTION LogBuffer__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LogBuffer__initFields((this))
-    jdis = LogBuffer__uset_logEntryVector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        LogBuffer__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LogBuffer__uset_logEntryVector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            LogBuffer__init_0 = 0
+            EXIT FUNCTION
+        END IF
     LogBuffer__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,11 +66,11 @@ END FUNCTION
 FUNCTION LogBuffer__m_add_1__pO&& (this AS _INTEGER64, p_log AS _INTEGER64)
     DIM l_log AS _INTEGER64
     l_log = p_log
-    jdis = jm_add_1__hO(LogBuffer__uget_logEntryVector((this)), (l_log))
-    IF (jexc <> 0) THEN
-        LogBuffer__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(LogBuffer__uget_logEntryVector((this)), (l_log))
+        IF (jexc <> 0) THEN
+            LogBuffer__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LogBuffer__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,34 +79,35 @@ FUNCTION LogBuffer__m_logAll_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM jfirst_N68526 AS _INTEGER64
     DIM l_log AS _INTEGER64
-    l_size = jm_size_0(LogBuffer__uget_logEntryVector((this)))
-    IF (jexc <> 0) THEN
-        LogBuffer__m_logAll_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68526 = -1
-    DO
-        IF (NOT jfirst_N68526) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68526 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_log = jm_get_1__hI(LogBuffer__uget_logEntryVector((this)), (l_index))
+        l_size = jm_size_0(LogBuffer__uget_logEntryVector((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            LogBuffer__m_logAll_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_putL_1__hO(LogBuffer__uget_logUtil((this)), (l_log))
+        
+            l_index = 0
+            jfirst_N68526 = -1
+            DO
+                IF (NOT jfirst_N68526) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68526 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_log = jm_get_1__hI(LogBuffer__uget_logEntryVector((this)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putL_1__hO(LogBuffer__uget_logUtil((this)), (l_log))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            LogBuffer__m_logAll_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        LogBuffer__m_logAll_0 = 0
-        EXIT FUNCTION
-    END IF
     LogBuffer__m_logAll_0 = 0
     EXIT FUNCTION
 END FUNCTION

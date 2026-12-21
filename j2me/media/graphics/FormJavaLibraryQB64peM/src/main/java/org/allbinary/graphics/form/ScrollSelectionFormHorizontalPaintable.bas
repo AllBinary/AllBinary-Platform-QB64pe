@@ -40,7 +40,7 @@ FUNCTION ScrollSelectionFormHorizontalPaintable__init_1&& (this AS _INTEGER64, p
         EXIT FUNCTION
     END IF
     jdis = ScrollSelectionFormHorizontalPaintable__initFields((this))
-    jdis = ScrollSelectionFormHorizontalPaintable__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
+        jdis = ScrollSelectionFormHorizontalPaintable__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
     ScrollSelectionFormHorizontalPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII&& (this AS _I
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = jm_paintItemHorizontal_5__hOIOII(ScrollSelectionFormHorizontalPaintable__uget_scrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
-    EXIT FUNCTION
+        ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = jm_paintItemHorizontal_5__hOIOII(ScrollSelectionFormHorizontalPaintable__uget_scrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
+        EXIT FUNCTION
     ScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = 0
     EXIT FUNCTION
 END FUNCTION

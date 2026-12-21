@@ -45,8 +45,8 @@ FUNCTION ImageScaleUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageScaleUtil__s_getInstance_0&&
     jdis = ImageScaleUtil__clinit
-    ImageScaleUtil__s_getInstance_0 = ImageScaleUtil__sget_instance
-    EXIT FUNCTION
+        ImageScaleUtil__s_getInstance_0 = ImageScaleUtil__sget_instance
+        EXIT FUNCTION
     ImageScaleUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,8 +87,8 @@ FUNCTION ImageScaleUtil__m_createImage2_7__pOODDDDZ&& (this AS _INTEGER64, p_ima
     l_scaleNominatorY = p_scaleNominatorY
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
-    ImageScaleUtil__m_createImage2_7__pOODDDDZ = jm_createImage3_8__hOODDDDZZ((this), (l_imageCache), (l_originalImage), (l_scaleNominatorX), (l_scaleDenominatorX), (l_scaleNominatorY), (l_scaleDenominatorY), (l_cached), 1)
-    EXIT FUNCTION
+        ImageScaleUtil__m_createImage2_7__pOODDDDZ = jm_createImage3_8__hOODDDDZZ((this), (l_imageCache), (l_originalImage), (l_scaleNominatorX), (l_scaleDenominatorX), (l_scaleNominatorY), (l_scaleDenominatorY), (l_cached), 1)
+        EXIT FUNCTION
     ImageScaleUtil__m_createImage2_7__pOODDDDZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,8 +109,8 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ&& (this AS _INTEGER64, p_im
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
     l_mutable = p_mutable
-    ImageScaleUtil__m_createImage3_8__pOODDDDZZ = l_originalImage
-    EXIT FUNCTION
+        ImageScaleUtil__m_createImage3_8__pOODDDDZZ = l_originalImage
+        EXIT FUNCTION
     ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
     EXIT FUNCTION
 END FUNCTION

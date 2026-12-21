@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION BasicGravityConstantVelocityMovement__init_1&& (this AS _INTEGER64, p_speedBasicDecimal AS _INTEGER64)
     DIM l_speedBasicDecimal AS _INTEGER64
     l_speedBasicDecimal = p_speedBasicDecimal
-    jdis = BasicConstantVelocityMovement__init_2((this), (l_speedBasicDecimal), VelocityProperties__new_2(ji(jm_getUnscaled_0((l_speedBasicDecimal))), ji(jm_getUnscaled_0((l_speedBasicDecimal)))))
-    IF (jexc <> 0) THEN
-        BasicGravityConstantVelocityMovement__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicGravityConstantVelocityMovement__initFields((this))
+        jdis = BasicConstantVelocityMovement__init_2((this), (l_speedBasicDecimal), VelocityProperties__new_2(ji(jm_getUnscaled_0((l_speedBasicDecimal))), ji(jm_getUnscaled_0((l_speedBasicDecimal)))))
+        IF (jexc <> 0) THEN
+            BasicGravityConstantVelocityMovement__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicGravityConstantVelocityMovement__initFields((this))
     BasicGravityConstantVelocityMovement__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,16 +63,16 @@ END FUNCTION
 FUNCTION BasicGravityConstantVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
-    jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
-    IF (jexc <> 0) THEN
-        BasicGravityConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_process_2__hUI(BasicGravityConstantVelocityMovement__uget_gravityUtil((this)), jm_getVelocityProperties_0((this)), jgetf_GAME_GRAVITY_VELOCITY(BasicGravityConstantVelocityMovement__uget_gravityUtil((this))))
-    IF (jexc <> 0) THEN
-        BasicGravityConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
+        IF (jexc <> 0) THEN
+            BasicGravityConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_process_2__hUI(BasicGravityConstantVelocityMovement__uget_gravityUtil((this)), jm_getVelocityProperties_0((this)), jgetf_GAME_GRAVITY_VELOCITY(BasicGravityConstantVelocityMovement__uget_gravityUtil((this))))
+        IF (jexc <> 0) THEN
+            BasicGravityConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicGravityConstantVelocityMovement__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

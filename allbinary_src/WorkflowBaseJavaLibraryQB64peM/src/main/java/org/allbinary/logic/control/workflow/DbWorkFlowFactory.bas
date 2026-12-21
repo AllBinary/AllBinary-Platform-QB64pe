@@ -51,8 +51,8 @@ FUNCTION DbWorkFlowFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION DbWorkFlowFactory__s_getInstance_0&&
     jdis = DbWorkFlowFactory__clinit
-    DbWorkFlowFactory__s_getInstance_0 = DbWorkFlowFactory__sget_instance
-    EXIT FUNCTION
+        DbWorkFlowFactory__s_getInstance_0 = DbWorkFlowFactory__sget_instance
+        EXIT FUNCTION
     DbWorkFlowFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,80 +89,80 @@ FUNCTION DbWorkFlowFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeCli
     DIM l_commonStrings AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_hashMap = p_hashMap
-    DO
-        l_className = jm_get_1__hS((l_hashMap), DynamicObjectData__sget_NAME)
-        IF (jexc <> 0) THEN
+        DO
+            l_className = jm_get_1__hS((l_hashMap), DynamicObjectData__sget_NAME)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_params = jr_newArray(1)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_classes = jr_newArray(1)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_classes), 0, jr_classNameOf((l_hashMap)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_params), 0, (l_hashMap))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_anyType = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className), (l_classes), (l_params))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            DbWorkFlowFactory__m_getInstance_2__pOO = WorkFlowWrapper__new_1((l_anyType))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_params = jr_newArray(1)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_classes = jr_newArray(1)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_classes), 0, jr_classNameOf((l_hashMap)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_params), 0, (l_hashMap))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_anyType = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className), (l_classes), (l_params))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        DbWorkFlowFactory__m_getInstance_2__pOO = WorkFlowWrapper__new_1((l_anyType))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    DbWorkFlowFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(DbWorkFlowFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getInstance(HashMap)"), (l_e))
+                IF (jexc <> 0) THEN
+                    DbWorkFlowFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 DbWorkFlowFactory__m_getInstance_2__pOO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_put_4__hSOSU(DbWorkFlowFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getInstance(HashMap)"), (l_e))
+        ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    DbWorkFlowFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(DbWorkFlowFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getInstance(HashMap)"), (l_e))
+                IF (jexc <> 0) THEN
+                    DbWorkFlowFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 DbWorkFlowFactory__m_getInstance_2__pOO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             DbWorkFlowFactory__m_getInstance_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                DbWorkFlowFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_put_4__hSOSU(DbWorkFlowFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getInstance(HashMap)"), (l_e))
-            IF (jexc <> 0) THEN
-                DbWorkFlowFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        jdis = jthrow((l_e))
-        IF (jexc <> 0) THEN
-            DbWorkFlowFactory__m_getInstance_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        DbWorkFlowFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     DbWorkFlowFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

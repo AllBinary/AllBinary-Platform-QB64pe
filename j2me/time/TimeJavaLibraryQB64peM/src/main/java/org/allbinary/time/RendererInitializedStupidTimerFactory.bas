@@ -66,8 +66,8 @@ FUNCTION RendererInitializedStupidTimerFactory__new_0&&
 END FUNCTION
 FUNCTION RendererInitializedStupidTimerFactory__s_getInstance_0&&
     jdis = RendererInitializedStupidTimerFactory__clinit
-    RendererInitializedStupidTimerFactory__s_getInstance_0 = RendererInitializedStupidTimerFactory__sget_instance
-    EXIT FUNCTION
+        RendererInitializedStupidTimerFactory__s_getInstance_0 = RendererInitializedStupidTimerFactory__sget_instance
+        EXIT FUNCTION
     RendererInitializedStupidTimerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

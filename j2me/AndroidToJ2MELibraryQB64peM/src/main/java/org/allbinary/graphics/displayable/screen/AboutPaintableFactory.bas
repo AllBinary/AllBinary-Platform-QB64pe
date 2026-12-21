@@ -72,8 +72,8 @@ FUNCTION AboutPaintableFactory__new_0&&
 END FUNCTION
 FUNCTION AboutPaintableFactory__s_getInstance_0&&
     jdis = AboutPaintableFactory__clinit
-    AboutPaintableFactory__s_getInstance_0 = AboutPaintableFactory__sget_instance
-    EXIT FUNCTION
+        AboutPaintableFactory__s_getInstance_0 = AboutPaintableFactory__sget_instance
+        EXIT FUNCTION
     AboutPaintableFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

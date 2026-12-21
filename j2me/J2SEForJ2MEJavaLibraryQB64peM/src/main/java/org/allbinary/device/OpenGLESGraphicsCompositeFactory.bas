@@ -72,21 +72,21 @@ FUNCTION OpenGLESGraphicsCompositeFactory__new_0&&
 END FUNCTION
 FUNCTION OpenGLESGraphicsCompositeFactory__s_getInstance_0&&
     jdis = OpenGLESGraphicsCompositeFactory__clinit
-    OpenGLESGraphicsCompositeFactory__s_getInstance_0 = OpenGLESGraphicsCompositeFactory__sget_instance
-    EXIT FUNCTION
+        OpenGLESGraphicsCompositeFactory__s_getInstance_0 = OpenGLESGraphicsCompositeFactory__sget_instance
+        EXIT FUNCTION
     OpenGLESGraphicsCompositeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESGraphicsCompositeFactory__m_set_1__pO&& (this AS _INTEGER64, p_openGLESGraphicsFactory AS _INTEGER64)
     DIM l_openGLESGraphicsFactory AS _INTEGER64
     l_openGLESGraphicsFactory = p_openGLESGraphicsFactory
-    jdis = OpenGLESGraphicsCompositeFactory__uset_openGLESGraphicsFactory((this), (l_openGLESGraphicsFactory))
+        jdis = OpenGLESGraphicsCompositeFactory__uset_openGLESGraphicsFactory((this), (l_openGLESGraphicsFactory))
     OpenGLESGraphicsCompositeFactory__m_set_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESGraphicsCompositeFactory__m_get_0&& (this AS _INTEGER64)
-    OpenGLESGraphicsCompositeFactory__m_get_0 = OpenGLESGraphicsCompositeFactory__uget_openGLESGraphicsFactory((this))
-    EXIT FUNCTION
+        OpenGLESGraphicsCompositeFactory__m_get_0 = OpenGLESGraphicsCompositeFactory__uget_openGLESGraphicsFactory((this))
+        EXIT FUNCTION
     OpenGLESGraphicsCompositeFactory__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION

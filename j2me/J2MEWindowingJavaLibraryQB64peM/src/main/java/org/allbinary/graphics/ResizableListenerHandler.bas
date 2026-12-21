@@ -66,8 +66,8 @@ FUNCTION ResizableListenerHandler__new_0&&
 END FUNCTION
 FUNCTION ResizableListenerHandler__s_getInstance_0&&
     jdis = ResizableListenerHandler__clinit
-    ResizableListenerHandler__s_getInstance_0 = ResizableListenerHandler__sget_instance
-    EXIT FUNCTION
+        ResizableListenerHandler__s_getInstance_0 = ResizableListenerHandler__sget_instance
+        EXIT FUNCTION
     ResizableListenerHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

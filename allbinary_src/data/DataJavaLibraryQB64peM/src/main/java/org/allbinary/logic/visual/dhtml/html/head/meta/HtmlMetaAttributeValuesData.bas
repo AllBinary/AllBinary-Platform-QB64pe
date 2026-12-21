@@ -61,8 +61,8 @@ FUNCTION HtmlMetaAttributeValuesData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HtmlMetaAttributeValuesData__s_getInstance_0&&
     jdis = HtmlMetaAttributeValuesData__clinit
-    HtmlMetaAttributeValuesData__s_getInstance_0 = HtmlMetaAttributeValuesData__sget_instance
-    EXIT FUNCTION
+        HtmlMetaAttributeValuesData__s_getInstance_0 = HtmlMetaAttributeValuesData__sget_instance
+        EXIT FUNCTION
     HtmlMetaAttributeValuesData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

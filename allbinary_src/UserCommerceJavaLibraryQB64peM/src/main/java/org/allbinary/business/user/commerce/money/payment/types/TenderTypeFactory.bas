@@ -82,8 +82,8 @@ FUNCTION TenderTypeFactory__new_0&&
 END FUNCTION
 FUNCTION TenderTypeFactory__s_getInstance_0&&
     jdis = TenderTypeFactory__clinit
-    TenderTypeFactory__s_getInstance_0 = TenderTypeFactory__sget_instance
-    EXIT FUNCTION
+        TenderTypeFactory__s_getInstance_0 = TenderTypeFactory__sget_instance
+        EXIT FUNCTION
     TenderTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

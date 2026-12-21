@@ -67,8 +67,8 @@ FUNCTION BuildingEventHandler__new_0&&
 END FUNCTION
 FUNCTION BuildingEventHandler__s_getInstance_0&&
     jdis = BuildingEventHandler__clinit
-    BuildingEventHandler__s_getInstance_0 = BuildingEventHandler__sget_eventHandler
-    EXIT FUNCTION
+        BuildingEventHandler__s_getInstance_0 = BuildingEventHandler__sget_eventHandler
+        EXIT FUNCTION
     BuildingEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION BuildingEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventOb
     DIM l_buildingEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_buildingEventListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onBuildingEvent_1__hO((l_buildingEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        BuildingEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_buildingEventListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onBuildingEvent_1__hO((l_buildingEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            BuildingEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     BuildingEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -37,27 +37,27 @@ FUNCTION LurchRotationAI__init_2&& (this AS _INTEGER64, p_ownerLayerInterface AS
     DIM l_rotationAnimationInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = LurchAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        LurchRotationAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LurchRotationAI__initFields((this))
-    l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
-    IF (jexc <> 0) THEN
-        LurchRotationAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LurchRotationAI__uset_rotationAnimationInterface((this), jm_getRotationAnimationInterface_0((l_rotationAnimationInterfaceCompositeInterface)))
-    IF (jexc <> 0) THEN
-        LurchRotationAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        LurchRotationAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LurchAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            LurchRotationAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LurchRotationAI__initFields((this))
+        l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
+        IF (jexc <> 0) THEN
+            LurchRotationAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LurchRotationAI__uset_rotationAnimationInterface((this), jm_getRotationAnimationInterface_0((l_rotationAnimationInterfaceCompositeInterface)))
+        IF (jexc <> 0) THEN
+            LurchRotationAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            LurchRotationAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
     LurchRotationAI__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,16 +74,16 @@ FUNCTION LurchRotationAI__new_2&& (p_ownerLayerInterface AS _INTEGER64, p_gameIn
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LurchRotationAI__m_reverse_0&& (this AS _INTEGER64)
-    jdis = LurchAI__m_reverse_0((this))
-    IF (jexc <> 0) THEN
-        LurchRotationAI__m_reverse_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        LurchRotationAI__m_reverse_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LurchAI__m_reverse_0((this))
+        IF (jexc <> 0) THEN
+            LurchRotationAI__m_reverse_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            LurchRotationAI__m_reverse_0 = 0
+            EXIT FUNCTION
+        END IF
     LurchRotationAI__m_reverse_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,41 +91,41 @@ FUNCTION LurchRotationAI__m_update_0&& (this AS _INTEGER64)
     DIM l_rotationAnimationInterface AS _INTEGER64
     DIM l_angleIncrementInfo AS _INTEGER64
     DIM l_rotationAnimationInterfaceCompositeInterface AS _INTEGER64
-    IF (LurchRotationAI__uget_currentRelativeAngle((this)) = 0) THEN
-        l_rotationAnimationInterface = LurchRotationAI__uget_rotationAnimationInterface((this))
-        l_angleIncrementInfo = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0((l_rotationAnimationInterface)))
-        IF (jexc <> 0) THEN
-            LurchRotationAI__m_update_0 = 0
-            EXIT FUNCTION
+        IF (LurchRotationAI__uget_currentRelativeAngle((this)) = 0) THEN
+            l_rotationAnimationInterface = LurchRotationAI__uget_rotationAnimationInterface((this))
+            l_angleIncrementInfo = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0((l_rotationAnimationInterface)))
+            IF (jexc <> 0) THEN
+                LurchRotationAI__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
+            IF (jexc <> 0) THEN
+                LurchRotationAI__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setFrame_1__hI((l_rotationAnimationInterfaceCompositeInterface), jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo))))
+            IF (jexc <> 0) THEN
+                LurchRotationAI__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (LurchRotationAI__uget_currentRelativeAngle((this)) = 180) THEN
+            l_rotationAnimationInterface = LurchRotationAI__uget_rotationAnimationInterface((this))
+            l_angleIncrementInfo = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0((l_rotationAnimationInterface)))
+            IF (jexc <> 0) THEN
+                LurchRotationAI__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
+            IF (jexc <> 0) THEN
+                LurchRotationAI__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setFrame_1__hI((l_rotationAnimationInterfaceCompositeInterface), jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo))))
+            IF (jexc <> 0) THEN
+                LurchRotationAI__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
-        IF (jexc <> 0) THEN
-            LurchRotationAI__m_update_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setFrame_1__hI((l_rotationAnimationInterfaceCompositeInterface), jm_intValue_0(jgetf_RIGHT_FRAME((l_angleIncrementInfo))))
-        IF (jexc <> 0) THEN
-            LurchRotationAI__m_update_0 = 0
-            EXIT FUNCTION
-        END IF
-    ELSEIF (LurchRotationAI__uget_currentRelativeAngle((this)) = 180) THEN
-        l_rotationAnimationInterface = LurchRotationAI__uget_rotationAnimationInterface((this))
-        l_angleIncrementInfo = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0((l_rotationAnimationInterface)))
-        IF (jexc <> 0) THEN
-            LurchRotationAI__m_update_0 = 0
-            EXIT FUNCTION
-        END IF
-        l_rotationAnimationInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
-        IF (jexc <> 0) THEN
-            LurchRotationAI__m_update_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setFrame_1__hI((l_rotationAnimationInterfaceCompositeInterface), jm_intValue_0(jgetf_LEFT_FRAME((l_angleIncrementInfo))))
-        IF (jexc <> 0) THEN
-            LurchRotationAI__m_update_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     LurchRotationAI__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,18 +52,18 @@ FUNCTION StoreTagWorkFlowHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INT
         EXIT FUNCTION
     END IF
     jdis = StoreTagWorkFlowHelper__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil((this)), jr_concat(jr_str("Properties: "), jm_toString_0((l_hashMap))), (this), jr_str("StoreTagWorkFlowHelper()"))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil((this)), jr_concat(jr_str("Properties: "), jm_toString_0((l_hashMap))), (this), jr_str("StoreTagWorkFlowHelper()"))
+            IF (jexc <> 0) THEN
+                StoreTagWorkFlowHelper__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = StoreTagWorkFlowHelper__uset_storeWorkFlowInterface((this), jm_getInstance_3__hOOO(StoreTagWorkFlowFactory__s_getInstance_0, StoreTagWorkFlowHelper__uget_abeClientInformation((this)), (l_hashMap), (l_pageContext)))
         IF (jexc <> 0) THEN
             StoreTagWorkFlowHelper__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = StoreTagWorkFlowHelper__uset_storeWorkFlowInterface((this), jm_getInstance_3__hOOO(StoreTagWorkFlowFactory__s_getInstance_0, StoreTagWorkFlowHelper__uget_abeClientInformation((this)), (l_hashMap), (l_pageContext)))
-    IF (jexc <> 0) THEN
-        StoreTagWorkFlowHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
     StoreTagWorkFlowHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,38 +82,38 @@ END FUNCTION
 FUNCTION StoreTagWorkFlowHelper__m_process_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil((this)), jr_str("Process"), (this), jgetf_PROCESS(StoreTagWorkFlowHelper__uget_commonStrings((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        DO
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreTagWorkFlowHelper__uget_logUtil((this)), jr_str("Process"), (this), jgetf_PROCESS(StoreTagWorkFlowHelper__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-        END IF
-        StoreTagWorkFlowHelper__m_process_0 = jm_process_0(StoreTagWorkFlowHelper__uget_storeWorkFlowInterface((this)))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to process workflow: ")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(StoreTagWorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreTagWorkFlowHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+            StoreTagWorkFlowHelper__m_process_0 = jm_process_0(StoreTagWorkFlowHelper__uget_storeWorkFlowInterface((this)))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to process workflow: ")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(StoreTagWorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreTagWorkFlowHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    StoreTagWorkFlowHelper__m_process_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 StoreTagWorkFlowHelper__m_process_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             StoreTagWorkFlowHelper__m_process_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        StoreTagWorkFlowHelper__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
     StoreTagWorkFlowHelper__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

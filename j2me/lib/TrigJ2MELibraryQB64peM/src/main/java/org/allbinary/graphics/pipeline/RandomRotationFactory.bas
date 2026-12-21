@@ -77,8 +77,8 @@ FUNCTION RandomRotationFactory__new_0&&
 END FUNCTION
 FUNCTION RandomRotationFactory__s_getInstance_0&&
     jdis = RandomRotationFactory__clinit
-    RandomRotationFactory__s_getInstance_0 = RandomRotationFactory__sget_instance
-    EXIT FUNCTION
+        RandomRotationFactory__s_getInstance_0 = RandomRotationFactory__sget_instance
+        EXIT FUNCTION
     RandomRotationFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,31 +88,31 @@ FUNCTION RandomRotationFactory__m_getInstanceList_2__pOI&& (this AS _INTEGER64, 
     DIM l_graphicsPipe AS _INTEGER64
     l_vector = p_vector
     l_howMuch = p_howMuch
-    l_graphicsPipe = BasicGraphicsPipeline__new_1((l_vector))
-    IF (jexc <> 0) THEN
-        RandomRotationFactory__m_getInstanceList_2__pOI = 0
+        l_graphicsPipe = BasicGraphicsPipeline__new_1((l_vector))
+        IF (jexc <> 0) THEN
+            RandomRotationFactory__m_getInstanceList_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_createMatrix_0((l_graphicsPipe))
+        IF (jexc <> 0) THEN
+            RandomRotationFactory__m_getInstanceList_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_rotateToAngle_1__hU((l_graphicsPipe), jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory((this)), jm_getNextRandomAngle_1__hI((this), (l_howMuch))))
+        IF (jexc <> 0) THEN
+            RandomRotationFactory__m_getInstanceList_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        RandomRotationFactory__m_getInstanceList_2__pOI = jm_getMatrix_0((l_graphicsPipe))
         EXIT FUNCTION
-    END IF
-    jdis = jm_createMatrix_0((l_graphicsPipe))
-    IF (jexc <> 0) THEN
-        RandomRotationFactory__m_getInstanceList_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_rotateToAngle_1__hU((l_graphicsPipe), jm_getAt_1__hI(RandomRotationFactory__uget_angleFactory((this)), jm_getNextRandomAngle_1__hI((this), (l_howMuch))))
-    IF (jexc <> 0) THEN
-        RandomRotationFactory__m_getInstanceList_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    RandomRotationFactory__m_getInstanceList_2__pOI = jm_getMatrix_0((l_graphicsPipe))
-    EXIT FUNCTION
     RandomRotationFactory__m_getInstanceList_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RandomRotationFactory__m_getNextRandomAngle_1__pI&& (this AS _INTEGER64, p_howMuch AS _INTEGER64)
     DIM l_howMuch AS _INTEGER64
     l_howMuch = p_howMuch
-    RandomRotationFactory__m_getNextRandomAngle_1__pI = jm_getNextInt_1__hI(RandomRotationFactory__uget_myRandomFactory((this)), ji((l_howMuch * 10)))
-    EXIT FUNCTION
+        RandomRotationFactory__m_getNextRandomAngle_1__pI = jm_getNextInt_1__hI(RandomRotationFactory__uget_myRandomFactory((this)), ji((l_howMuch * 10)))
+        EXIT FUNCTION
     RandomRotationFactory__m_getNextRandomAngle_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

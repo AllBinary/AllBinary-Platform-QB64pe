@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SelectExistingValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        SelectExistingValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SelectExistingValidationView__initFields((this))
+        jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            SelectExistingValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SelectExistingValidationView__initFields((this))
     SelectExistingValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,57 +55,57 @@ FUNCTION SelectExistingValidationView__new_1&& (p_transformInfoInterface AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_isValid_0&& (this AS _INTEGER64)
-    SelectExistingValidationView__m_isValid_0 = 1
-    EXIT FUNCTION
+        SelectExistingValidationView__m_isValid_0 = 1
+        EXIT FUNCTION
     SelectExistingValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    SelectExistingValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        SelectExistingValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     SelectExistingValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    SelectExistingValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        SelectExistingValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     SelectExistingValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_validationInfo_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jr_str("validationInfo")))
-    IF (jexc <> 0) THEN
-        SelectExistingValidationView__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("validationInfo")))
+        IF (jexc <> 0) THEN
+            SelectExistingValidationView__m_validationInfo_0 = 0
+            EXIT FUNCTION
+        END IF
     SelectExistingValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_toXmlDoc_0&& (this AS _INTEGER64)
-    SelectExistingValidationView__m_toXmlDoc_0 = 0
-    EXIT FUNCTION
+        SelectExistingValidationView__m_toXmlDoc_0 = 0
+        EXIT FUNCTION
     SelectExistingValidationView__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    SelectExistingValidationView__m_toXmlNode_1__pO = 0
-    EXIT FUNCTION
+        SelectExistingValidationView__m_toXmlNode_1__pO = 0
+        EXIT FUNCTION
     SelectExistingValidationView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_view_0&& (this AS _INTEGER64)
-    SelectExistingValidationView__m_view_0 = jm_view_0(SelectExistingView__new_1(jm_getTransformInfoInterface_0((this))))
-    EXIT FUNCTION
+        SelectExistingValidationView__m_view_0 = jm_view_0(SelectExistingView__new_1(jm_getTransformInfoInterface_0((this))))
+        EXIT FUNCTION
     SelectExistingValidationView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectExistingValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    SelectExistingValidationView__m_getTransformInfoInterface_0 = HttpStoreComponentView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        SelectExistingValidationView__m_getTransformInfoInterface_0 = HttpStoreComponentView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     SelectExistingValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

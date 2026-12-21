@@ -45,25 +45,25 @@ FUNCTION DiagonalDownRightTouchInputToGameKeyEventAction__initFields&& (this AS 
 END FUNCTION
 FUNCTION DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DiagonalDownRightTouchInputToGameKeyEventAction__clinit
-    IF (DiagonalDownRightTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = DiagonalDownRightTouchInputToGameKeyEventAction__sset_instance(DiagonalDownRightTouchInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (DiagonalDownRightTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = DiagonalDownRightTouchInputToGameKeyEventAction__sset_instance(DiagonalDownRightTouchInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = DiagonalDownRightTouchInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = DiagonalDownRightTouchInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DiagonalDownRightTouchInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Diagonal Down Right Action"), jgetf_DIAGONAL_DOWN_RIGHT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        DiagonalDownRightTouchInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DiagonalDownRightTouchInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Diagonal Down Right Action"), jgetf_DIAGONAL_DOWN_RIGHT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            DiagonalDownRightTouchInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DiagonalDownRightTouchInputToGameKeyEventAction__initFields((this))
     DiagonalDownRightTouchInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

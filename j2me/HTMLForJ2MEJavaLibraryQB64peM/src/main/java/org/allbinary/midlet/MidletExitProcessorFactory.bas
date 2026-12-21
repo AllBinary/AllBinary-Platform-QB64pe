@@ -66,21 +66,21 @@ FUNCTION MidletExitProcessorFactory__new_0&&
 END FUNCTION
 FUNCTION MidletExitProcessorFactory__s_getInstance_0&&
     jdis = MidletExitProcessorFactory__clinit
-    MidletExitProcessorFactory__s_getInstance_0 = MidletExitProcessorFactory__sget_instance
-    EXIT FUNCTION
+        MidletExitProcessorFactory__s_getInstance_0 = MidletExitProcessorFactory__sget_instance
+        EXIT FUNCTION
     MidletExitProcessorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MidletExitProcessorFactory__m_getExitInstance_1__pO&& (this AS _INTEGER64, p_midlet AS _INTEGER64)
     DIM l_midlet AS _INTEGER64
     l_midlet = p_midlet
-    IF ((AppletUtil__s_isAppletLoader_1__hO((l_midlet)) <> 0) _ORELSE (J2MEUtil__s_isJ2ME_0 <> 0)) THEN
-        MidletExitProcessorFactory__m_getExitInstance_1__pO = Processor__s_getInstance_0
-        EXIT FUNCTION
-    ELSE
-        MidletExitProcessorFactory__m_getExitInstance_1__pO = MidletExitProcessor__new_1((l_midlet))
-        EXIT FUNCTION
-    END IF
+        IF ((AppletUtil__s_isAppletLoader_1__hO((l_midlet)) <> 0) _ORELSE (J2MEUtil__s_isJ2ME_0 <> 0)) THEN
+            MidletExitProcessorFactory__m_getExitInstance_1__pO = Processor__s_getInstance_0
+            EXIT FUNCTION
+        ELSE
+            MidletExitProcessorFactory__m_getExitInstance_1__pO = MidletExitProcessor__new_1((l_midlet))
+            EXIT FUNCTION
+        END IF
     MidletExitProcessorFactory__m_getExitInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

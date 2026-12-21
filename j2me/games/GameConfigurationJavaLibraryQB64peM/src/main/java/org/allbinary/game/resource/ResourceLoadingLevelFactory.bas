@@ -66,7 +66,7 @@ FUNCTION ResourceLoadingLevelFactory__initFields&& (this AS _INTEGER64)
         ResourceLoadingLevelFactory__initFields = 0
         EXIT FUNCTION
     END IF
-    jdis = ResourceLoadingLevelFactory__uset_LOAD_ALL((this), ResourceLoadingLevel__new_2(jr_str("Load All"), ((-1))))
+    jdis = ResourceLoadingLevelFactory__uset_LOAD_ALL((this), ResourceLoadingLevel__new_2(jr_str("Load All"), (-1)))
     IF (jexc <> 0) THEN
         ResourceLoadingLevelFactory__initFields = 0
         EXIT FUNCTION
@@ -102,8 +102,8 @@ FUNCTION ResourceLoadingLevelFactory__new_0&&
 END FUNCTION
 FUNCTION ResourceLoadingLevelFactory__s_getInstance_0&&
     jdis = ResourceLoadingLevelFactory__clinit
-    ResourceLoadingLevelFactory__s_getInstance_0 = ResourceLoadingLevelFactory__sget_instance
-    EXIT FUNCTION
+        ResourceLoadingLevelFactory__s_getInstance_0 = ResourceLoadingLevelFactory__sget_instance
+        EXIT FUNCTION
     ResourceLoadingLevelFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,27 +112,28 @@ FUNCTION ResourceLoadingLevelFactory__m_getLevelString_1__pI&& (this AS _INTEGER
     DIM l_index AS _INTEGER64
     DIM jfirst_N66737 AS _INTEGER64
     l_level = p_level
-    l_index = 0
-    jfirst_N66737 = -1
-    DO
-        IF (NOT jfirst_N66737) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66737 = 0
-        IF (NOT (l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this))))) THEN
-            EXIT DO
-        END IF
-        IF (l_level = jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)), (l_index)))) THEN
-            ResourceLoadingLevelFactory__m_getLevelString_1__pI = jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)), (l_index)))
+        
+            l_index = 0
+            jfirst_N66737 = -1
+            DO
+                IF (NOT jfirst_N66737) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66737 = 0
+                IF (NOT (l_index < jr_alen(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this))))) THEN
+                    EXIT DO
+                END IF
+            IF (l_level = jm_getLevel_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)), (l_index)))) THEN
+                ResourceLoadingLevelFactory__m_getLevelString_1__pI = jm_getName_0(jr_aget(ResourceLoadingLevelFactory__uget_RESOURCE_LOADING_LEVEL_ARRAY((this)), (l_index)))
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ResourceLoadingLevelFactory__m_getLevelString_1__pI = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ResourceLoadingLevelFactory__m_getLevelString_1__pI = 0
+        ResourceLoadingLevelFactory__m_getLevelString_1__pI = jr_strOfLong((l_level))
         EXIT FUNCTION
-    END IF
-    ResourceLoadingLevelFactory__m_getLevelString_1__pI = jr_strOfLong((l_level))
-    EXIT FUNCTION
     ResourceLoadingLevelFactory__m_getLevelString_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

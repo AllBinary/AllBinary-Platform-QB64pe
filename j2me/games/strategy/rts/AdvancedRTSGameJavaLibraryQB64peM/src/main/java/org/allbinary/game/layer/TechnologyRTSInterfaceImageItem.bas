@@ -79,18 +79,18 @@ FUNCTION TechnologyRTSInterfaceImageItem__init_6&& (this AS _INTEGER64, p_label 
     l_altText = p_altText
     l_basicColor = p_basicColor
     l_rtsInterface = p_rtsInterface
-    jdis = ABCustomImageItem__init_6((this), (l_label), (l_img), (l_layout), (l_altText), (l_basicColor), 0)
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TechnologyRTSInterfaceImageItem__initFields((this))
-    jdis = TechnologyRTSInterfaceImageItem__uset_rtsInterface((this), (l_rtsInterface))
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__init_6 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ABCustomImageItem__init_6((this), (l_label), (l_img), (l_layout), (l_altText), (l_basicColor), 0)
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TechnologyRTSInterfaceImageItem__initFields((this))
+        jdis = TechnologyRTSInterfaceImageItem__uset_rtsInterface((this), (l_rtsInterface))
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__init_6 = 0
+            EXIT FUNCTION
+        END IF
     TechnologyRTSInterfaceImageItem__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -113,67 +113,67 @@ FUNCTION TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO&& (this AS _
     DIM l_imageHeight AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_graphics = p_graphics
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_fontHeight = jm_getHeight_0((l_font))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_imageHeight = 0
-    l_image = jm_getImage_0((this))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_image <> NullImage__sget_NULL_IMAGE) THEN
-        l_imageHeight = jm_getHeight_0((l_image))
+        l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
             TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = TechnologyRTSInterfaceImageItem__uset_adjustedCostLabelY((this), ji((ji((ji((0 - TechnologyRTSInterfaceImageItem__uget_yOffset((this)))) + l_imageHeight)) - (ji((3 * l_fontHeight))))))
-    jdis = TechnologyRTSInterfaceImageItem__uset_adjustedCostY((this), ji((ji((ji((0 - TechnologyRTSInterfaceImageItem__uget_yOffset((this)))) + l_imageHeight)) - (ji((2 * l_fontHeight))))))
-    jdis = TechnologyRTSInterfaceImageItem__uset_adjustedCostX((this), ji((2 + (ji((jm_length_0(TechnologyRTSInterfaceImageItem__uget_DOLLAR((this))) * (ji((l_fontHeight - 1)))))))))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TechnologyRTSInterfaceImageItem__uset_adjustedLevelY((this), ji((ji((ji((0 - TechnologyRTSInterfaceImageItem__uget_yOffset((this)))) + l_imageHeight)) - l_fontHeight)))
-    jdis = TechnologyRTSInterfaceImageItem__uset_adjustedLevelX((this), ji((2 + (ji((jm_length_0(TechnologyRTSInterfaceImageItem__uget_LEVEL((this))) * (ji((l_fontHeight - 1)))))))))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TechnologyRTSInterfaceImageItem__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_fontHeight = jm_getHeight_0((l_font))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_imageHeight = 0
+        l_image = jm_getImage_0((this))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_image <> NullImage__sget_NULL_IMAGE) THEN
+            l_imageHeight = jm_getHeight_0((l_image))
+            IF (jexc <> 0) THEN
+                TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = TechnologyRTSInterfaceImageItem__uset_adjustedCostLabelY((this), ji((ji((ji((0 - TechnologyRTSInterfaceImageItem__uget_yOffset((this)))) + l_imageHeight)) - (ji((3 * l_fontHeight))))))
+        jdis = TechnologyRTSInterfaceImageItem__uset_adjustedCostY((this), ji((ji((ji((0 - TechnologyRTSInterfaceImageItem__uget_yOffset((this)))) + l_imageHeight)) - (ji((2 * l_fontHeight))))))
+        jdis = TechnologyRTSInterfaceImageItem__uset_adjustedCostX((this), ji((2 + (ji((jm_length_0(TechnologyRTSInterfaceImageItem__uget_DOLLAR((this))) * (ji((l_fontHeight - 1)))))))))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TechnologyRTSInterfaceImageItem__uset_adjustedLevelY((this), ji((ji((ji((0 - TechnologyRTSInterfaceImageItem__uget_yOffset((this)))) + l_imageHeight)) - l_fontHeight)))
+        jdis = TechnologyRTSInterfaceImageItem__uset_adjustedLevelX((this), ji((2 + (ji((jm_length_0(TechnologyRTSInterfaceImageItem__uget_LEVEL((this))) * (ji((l_fontHeight - 1)))))))))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TechnologyRTSInterfaceImageItem__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TechnologyRTSInterfaceImageItem__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TechnologyRTSInterfaceImageItem__m_getRtsInterface_0&& (this AS _INTEGER64)
-    TechnologyRTSInterfaceImageItem__m_getRtsInterface_0 = TechnologyRTSInterfaceImageItem__uget_rtsInterface((this))
-    EXIT FUNCTION
+        TechnologyRTSInterfaceImageItem__m_getRtsInterface_0 = TechnologyRTSInterfaceImageItem__uget_rtsInterface((this))
+        EXIT FUNCTION
     TechnologyRTSInterfaceImageItem__m_getRtsInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TechnologyRTSInterfaceImageItem__m_update_0&& (this AS _INTEGER64)
-    jdis = TechnologyRTSInterfaceImageItem__uset_costString((this), jm_getCharArray_1__hI(TechnologyRTSInterfaceImageItem__uget_primitiveLongUtil((this)), jm_getUpgradeCost_0(jm_getRtsInterface_0((this)))))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TechnologyRTSInterfaceImageItem__uset_levelString((this), jm_getCharArray_1__hI(TechnologyRTSInterfaceImageItem__uget_primitiveLongUtil((this)), jm_getLevel_0(jm_getRtsInterface_0((this)))))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TechnologyRTSInterfaceImageItem__uset_costString((this), jm_getCharArray_1__hI(TechnologyRTSInterfaceImageItem__uget_primitiveLongUtil((this)), jm_getUpgradeCost_0(jm_getRtsInterface_0((this)))))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TechnologyRTSInterfaceImageItem__uset_levelString((this), jm_getCharArray_1__hI(TechnologyRTSInterfaceImageItem__uget_primitiveLongUtil((this)), jm_getLevel_0(jm_getRtsInterface_0((this)))))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     TechnologyRTSInterfaceImageItem__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -185,42 +185,42 @@ FUNCTION TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII&& (this AS _INTEGER6
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_process_1__hO(TechnologyRTSInterfaceImageItem__uget_myFontProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ABCustomImageItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    l_xa = ji((l_x + 2))
-    jdis = jm_drawString_4__hSIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_COST((this)), (l_xa), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedCostLabelY((this)))), 0)
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_DOLLAR((this)), (l_xa), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedCostY((this)))), 0)
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawChars_6__hAIIIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_costString((this)), 0, TechnologyRTSInterfaceImageItem__uget_costLength((this)), ji((l_x + TechnologyRTSInterfaceImageItem__uget_adjustedCostX((this)))), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedCostY((this)))), 0)
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_LEVEL((this)), (l_xa), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedLevelY((this)))), 0)
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawChars_6__hAIIIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_levelString((this)), 0, TechnologyRTSInterfaceImageItem__uget_levelLength((this)), ji((l_x + TechnologyRTSInterfaceImageItem__uget_adjustedLevelX((this)))), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedLevelY((this)))), 0)
-    IF (jexc <> 0) THEN
-        TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_1__hO(TechnologyRTSInterfaceImageItem__uget_myFontProcessor((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ABCustomImageItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        l_xa = ji((l_x + 2))
+        jdis = jm_drawString_4__hSIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_COST((this)), (l_xa), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedCostLabelY((this)))), 0)
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_DOLLAR((this)), (l_xa), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedCostY((this)))), 0)
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawChars_6__hAIIIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_costString((this)), 0, TechnologyRTSInterfaceImageItem__uget_costLength((this)), ji((l_x + TechnologyRTSInterfaceImageItem__uget_adjustedCostX((this)))), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedCostY((this)))), 0)
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_LEVEL((this)), (l_xa), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedLevelY((this)))), 0)
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawChars_6__hAIIIII((l_graphics), TechnologyRTSInterfaceImageItem__uget_levelString((this)), 0, TechnologyRTSInterfaceImageItem__uget_levelLength((this)), ji((l_x + TechnologyRTSInterfaceImageItem__uget_adjustedLevelX((this)))), ji((l_y + TechnologyRTSInterfaceImageItem__uget_adjustedLevelY((this)))), 0)
+        IF (jexc <> 0) THEN
+            TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     TechnologyRTSInterfaceImageItem__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

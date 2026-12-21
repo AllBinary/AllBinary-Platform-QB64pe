@@ -41,13 +41,13 @@ FUNCTION ImageAnimation__init_2&& (this AS _INTEGER64, p_image AS _INTEGER64, p_
     DIM l_animationBehavior AS _INTEGER64
     l_image = p_image
     l_animationBehavior = p_animationBehavior
-    jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        ImageAnimation__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageAnimation__initFields((this))
-    jdis = ImageAnimation__uset_image((this), (l_image))
+        jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            ImageAnimation__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageAnimation__initFields((this))
+        jdis = ImageAnimation__uset_image((this), (l_image))
     ImageAnimation__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,8 +64,8 @@ FUNCTION ImageAnimation__new_2&& (p_image AS _INTEGER64, p_animationBehavior AS 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_getAnimationSize_0&& (this AS _INTEGER64)
-    ImageAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
-    EXIT FUNCTION
+        ImageAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
+        EXIT FUNCTION
     ImageAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,14 +84,14 @@ FUNCTION ImageAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_getFrame_0&& (this AS _INTEGER64)
-    ImageAnimation__m_getFrame_0 = 0
-    EXIT FUNCTION
+        ImageAnimation__m_getFrame_0 = 0
+        EXIT FUNCTION
     ImageAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_getSize_0&& (this AS _INTEGER64)
-    ImageAnimation__m_getSize_0 = 1
-    EXIT FUNCTION
+        ImageAnimation__m_getSize_0 = 1
+        EXIT FUNCTION
     ImageAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,8 +102,8 @@ FUNCTION ImageAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequence A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_getSequence_0&& (this AS _INTEGER64)
-    ImageAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
-    EXIT FUNCTION
+        ImageAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
+        EXIT FUNCTION
     ImageAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -114,35 +114,35 @@ FUNCTION ImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS 
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_drawImage_4__hOIII((l_graphics), ImageAnimation__uget_image((this)), (l_x), (l_y), ImageAnimation__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        ImageAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawImage_4__hOIII((l_graphics), ImageAnimation__uget_image((this)), (l_x), (l_y), ImageAnimation__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            ImageAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     ImageAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_getImage_0&& (this AS _INTEGER64)
-    ImageAnimation__m_getImage_0 = ImageAnimation__uget_image((this))
-    EXIT FUNCTION
+        ImageAnimation__m_getImage_0 = ImageAnimation__uget_image((this))
+        EXIT FUNCTION
     ImageAnimation__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_close_0&& (this AS _INTEGER64)
-    jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageAnimation__uget_image((this)))
-    IF (jexc <> 0) THEN
-        ImageAnimation__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageAnimation__uget_image((this)))
+        IF (jexc <> 0) THEN
+            ImageAnimation__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageAnimation__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageAnimation__m_finalize_0&& (this AS _INTEGER64)
-    jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageAnimation__uget_image((this)))
-    IF (jexc <> 0) THEN
-        ImageAnimation__m_finalize_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageAnimation__uget_image((this)))
+        IF (jexc <> 0) THEN
+            ImageAnimation__m_finalize_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageAnimation__m_finalize_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -62,26 +62,26 @@ FUNCTION FtpConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = FtpConfiguration__initFields((this))
-    jdis = FtpConfiguration__uset_ftpServer((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_SERVER))
-    IF (jexc <> 0) THEN
-        FtpConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FtpConfiguration__uset_ftpPath((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_PATH))
-    IF (jexc <> 0) THEN
-        FtpConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FtpConfiguration__uset_ftpUserName((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_USERNAME))
-    IF (jexc <> 0) THEN
-        FtpConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FtpConfiguration__uset_ftpPassword((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_PASSWORD))
-    IF (jexc <> 0) THEN
-        FtpConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = FtpConfiguration__uset_ftpServer((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_SERVER))
+        IF (jexc <> 0) THEN
+            FtpConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FtpConfiguration__uset_ftpPath((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_PATH))
+        IF (jexc <> 0) THEN
+            FtpConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FtpConfiguration__uset_ftpUserName((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_USERNAME))
+        IF (jexc <> 0) THEN
+            FtpConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FtpConfiguration__uset_ftpPassword((this), jm_get_1__hS((l_hashMap), FtpConfigurationData__sget_PASSWORD))
+        IF (jexc <> 0) THEN
+            FtpConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
     FtpConfiguration__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,54 +98,54 @@ FUNCTION FtpConfiguration__new_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_getServer_0&& (this AS _INTEGER64)
-    FtpConfiguration__m_getServer_0 = FtpConfiguration__uget_ftpServer((this))
-    EXIT FUNCTION
+        FtpConfiguration__m_getServer_0 = FtpConfiguration__uget_ftpServer((this))
+        EXIT FUNCTION
     FtpConfiguration__m_getServer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_getPath_0&& (this AS _INTEGER64)
-    FtpConfiguration__m_getPath_0 = FtpConfiguration__uget_ftpPath((this))
-    EXIT FUNCTION
+        FtpConfiguration__m_getPath_0 = FtpConfiguration__uget_ftpPath((this))
+        EXIT FUNCTION
     FtpConfiguration__m_getPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_getUserName_0&& (this AS _INTEGER64)
-    FtpConfiguration__m_getUserName_0 = FtpConfiguration__uget_ftpUserName((this))
-    EXIT FUNCTION
+        FtpConfiguration__m_getUserName_0 = FtpConfiguration__uget_ftpUserName((this))
+        EXIT FUNCTION
     FtpConfiguration__m_getUserName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_getPassword_0&& (this AS _INTEGER64)
-    FtpConfiguration__m_getPassword_0 = FtpConfiguration__uget_ftpPassword((this))
-    EXIT FUNCTION
+        FtpConfiguration__m_getPassword_0 = FtpConfiguration__uget_ftpPassword((this))
+        EXIT FUNCTION
     FtpConfiguration__m_getPassword_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_setServer_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = FtpConfiguration__uset_ftpServer((this), (l_value))
+        jdis = FtpConfiguration__uset_ftpServer((this), (l_value))
     FtpConfiguration__m_setServer_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_setPath_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = FtpConfiguration__uset_ftpPath((this), (l_value))
+        jdis = FtpConfiguration__uset_ftpPath((this), (l_value))
     FtpConfiguration__m_setPath_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_setUserName_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = FtpConfiguration__uset_ftpUserName((this), (l_value))
+        jdis = FtpConfiguration__uset_ftpUserName((this), (l_value))
     FtpConfiguration__m_setUserName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FtpConfiguration__m_setPassword_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = FtpConfiguration__uset_ftpPassword((this), (l_value))
+        jdis = FtpConfiguration__uset_ftpPassword((this), (l_value))
     FtpConfiguration__m_setPassword_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

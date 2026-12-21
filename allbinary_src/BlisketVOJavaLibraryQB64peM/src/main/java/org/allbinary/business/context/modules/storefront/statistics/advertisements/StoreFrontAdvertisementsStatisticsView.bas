@@ -40,7 +40,7 @@ FUNCTION StoreFrontAdvertisementsStatisticsView__init_1&& (this AS _INTEGER64, p
         EXIT FUNCTION
     END IF
     jdis = StoreFrontAdvertisementsStatisticsView__initFields((this))
-    jdis = StoreFrontAdvertisementsStatisticsView__uset_storeFrontAdvertisementsStatisticsInterface((this), (l_storeFrontAdvertisementsStatisticsInterface))
+        jdis = StoreFrontAdvertisementsStatisticsView__uset_storeFrontAdvertisementsStatisticsInterface((this), (l_storeFrontAdvertisementsStatisticsInterface))
     StoreFrontAdvertisementsStatisticsView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,18 +61,18 @@ FUNCTION StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO&& (this AS _I
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_hashMap = jm_toHashMap_0(StoreFrontAdvertisementsStatisticsView__uget_storeFrontAdvertisementsStatisticsInterface((this)))
-    IF (jexc <> 0) THEN
-        StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO = 0
+        l_hashMap = jm_toHashMap_0(StoreFrontAdvertisementsStatisticsView__uget_storeFrontAdvertisementsStatisticsInterface((this)))
+        IF (jexc <> 0) THEN
+            StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontAdvertisementsStatisticsData__s_getInstance_0), (l_hashMap))
+        IF (jexc <> 0) THEN
+            StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontAdvertisementsStatisticsData__s_getInstance_0), (l_hashMap))
-    IF (jexc <> 0) THEN
-        StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     StoreFrontAdvertisementsStatisticsView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

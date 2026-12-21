@@ -60,32 +60,32 @@ FUNCTION BasicErrorNodeUtil__s_get_2__pOS&& (p_document AS _INTEGER64, p_errorTe
     jdis = BasicErrorNodeUtil__clinit
     l_document = p_document
     l_errorText = p_errorText
-    DO
-        l_node = jm_createElement_1__hS((l_document), jgetf_NAME(ErrorData__s_getInstance_0))
-        IF (jexc <> 0) THEN
+        DO
+            l_node = jm_createElement_1__hS((l_document), jgetf_NAME(ErrorData__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_TEXT(ErrorData__s_getInstance_0), (l_errorText)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            BasicErrorNodeUtil__s_get_2__pOS = l_node
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow(Exception__new_1(jr_str("Error Node Creation Failure")))
+            IF (jexc <> 0) THEN
+                BasicErrorNodeUtil__s_get_2__pOS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_appendChild_1__hU((l_node), ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_TEXT(ErrorData__s_getInstance_0), (l_errorText)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        BasicErrorNodeUtil__s_get_2__pOS = l_node
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow(Exception__new_1(jr_str("Error Node Creation Failure")))
         IF (jexc <> 0) THEN
             BasicErrorNodeUtil__s_get_2__pOS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        BasicErrorNodeUtil__s_get_2__pOS = 0
-        EXIT FUNCTION
-    END IF
     BasicErrorNodeUtil__s_get_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION

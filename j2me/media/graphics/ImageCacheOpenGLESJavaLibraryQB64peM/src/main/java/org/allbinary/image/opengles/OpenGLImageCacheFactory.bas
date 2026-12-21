@@ -66,8 +66,8 @@ FUNCTION OpenGLImageCacheFactory__new_0&&
 END FUNCTION
 FUNCTION OpenGLImageCacheFactory__s_getInstance_0&&
     jdis = OpenGLImageCacheFactory__clinit
-    OpenGLImageCacheFactory__s_getInstance_0 = OpenGLImageCacheFactory__sget_IMAGE_CACHE
-    EXIT FUNCTION
+        OpenGLImageCacheFactory__s_getInstance_0 = OpenGLImageCacheFactory__sget_IMAGE_CACHE
+        EXIT FUNCTION
     OpenGLImageCacheFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -26,7 +26,7 @@ FUNCTION OpenGLBitmap__init_1&& (this AS _INTEGER64, p_bitmap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OpenGLBitmap__initFields((this))
-    jdis = OpenGLBitmap__uset_bitmap((this), (l_bitmap))
+        jdis = OpenGLBitmap__uset_bitmap((this), (l_bitmap))
     OpenGLBitmap__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION OpenGLBitmap__m_getPixels_7__pAIIIIII&& (this AS _INTEGER64, p_pixels A
     l_y = p_y
     l_width = p_width
     l_height = p_height
-    jdis = jm_getPixels_7__hAIIIIII(OpenGLBitmap__uget_bitmap((this)), (l_pixels), (l_offset), (l_stride), (l_x), (l_y), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        OpenGLBitmap__m_getPixels_7__pAIIIIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_getPixels_7__hAIIIIII(OpenGLBitmap__uget_bitmap((this)), (l_pixels), (l_offset), (l_stride), (l_x), (l_y), (l_width), (l_height))
+        IF (jexc <> 0) THEN
+            OpenGLBitmap__m_getPixels_7__pAIIIIII = 0
+            EXIT FUNCTION
+        END IF
     OpenGLBitmap__m_getPixels_7__pAIIIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,32 +80,32 @@ FUNCTION OpenGLBitmap__m_setPixels_7__pAIIIIII&& (this AS _INTEGER64, p_pixels A
     l_y = p_y
     l_width = p_width
     l_height = p_height
-    jdis = jm_setPixels_7__hAIIIIII(OpenGLBitmap__uget_bitmap((this)), (l_pixels), (l_offset), (l_stride), (l_x), (l_y), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        OpenGLBitmap__m_setPixels_7__pAIIIIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setPixels_7__hAIIIIII(OpenGLBitmap__uget_bitmap((this)), (l_pixels), (l_offset), (l_stride), (l_x), (l_y), (l_width), (l_height))
+        IF (jexc <> 0) THEN
+            OpenGLBitmap__m_setPixels_7__pAIIIIII = 0
+            EXIT FUNCTION
+        END IF
     OpenGLBitmap__m_setPixels_7__pAIIIIII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLBitmap__m_getWidth_0&& (this AS _INTEGER64)
-    OpenGLBitmap__m_getWidth_0 = jm_getWidth_0(OpenGLBitmap__uget_bitmap((this)))
-    EXIT FUNCTION
+        OpenGLBitmap__m_getWidth_0 = jm_getWidth_0(OpenGLBitmap__uget_bitmap((this)))
+        EXIT FUNCTION
     OpenGLBitmap__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLBitmap__m_getHeight_0&& (this AS _INTEGER64)
-    OpenGLBitmap__m_getHeight_0 = jm_getHeight_0(OpenGLBitmap__uget_bitmap((this)))
-    EXIT FUNCTION
+        OpenGLBitmap__m_getHeight_0 = jm_getHeight_0(OpenGLBitmap__uget_bitmap((this)))
+        EXIT FUNCTION
     OpenGLBitmap__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLBitmap__m_recycle_0&& (this AS _INTEGER64)
-    jdis = jm_recycle_0(OpenGLBitmap__uget_bitmap((this)))
-    IF (jexc <> 0) THEN
-        OpenGLBitmap__m_recycle_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_recycle_0(OpenGLBitmap__uget_bitmap((this)))
+        IF (jexc <> 0) THEN
+            OpenGLBitmap__m_recycle_0 = 0
+            EXIT FUNCTION
+        END IF
     OpenGLBitmap__m_recycle_0 = 0
     EXIT FUNCTION
 END FUNCTION

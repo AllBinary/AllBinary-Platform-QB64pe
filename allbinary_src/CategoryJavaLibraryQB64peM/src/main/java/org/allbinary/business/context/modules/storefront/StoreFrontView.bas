@@ -46,19 +46,19 @@ FUNCTION StoreFrontView__init_1&& (this AS _INTEGER64, p_storeFrontInterface AS 
         EXIT FUNCTION
     END IF
     jdis = StoreFrontView__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            StoreFrontView__init_1 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                StoreFrontView__init_1 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(StoreFrontView__uget_logUtil((this)), jr_concat(jr_str("Constructing: StoreFrontView for: "), jm_getName_0((l_storeFrontInterface))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                StoreFrontView__init_1 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_putF_3__hSOS(StoreFrontView__uget_logUtil((this)), jr_concat(jr_str("Constructing: StoreFrontView for: "), jm_getName_0((l_storeFrontInterface))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            StoreFrontView__init_1 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = StoreFrontView__uset_storeFrontInterface((this), (l_storeFrontInterface))
+        jdis = StoreFrontView__uset_storeFrontInterface((this), (l_storeFrontInterface))
     StoreFrontView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,48 +80,48 @@ FUNCTION StoreFrontView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
     DIM l_storeFrontData AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_hashMap = jm_toHashMap_0(StoreFrontView__uget_storeFrontInterface((this)))
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
+        l_hashMap = jm_toHashMap_0(StoreFrontView__uget_storeFrontInterface((this)))
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_storeFrontData = StoreFrontData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOMEHOSTNAME((l_storeFrontData)), jm_getCurrentHomeHostName_0(StoreFrontView__uget_storeFrontInterface((this))))
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOMEHOSTNAMEPATH((l_storeFrontData)), jm_getCurrentHomeHostNamePath_0(StoreFrontView__uget_storeFrontInterface((this))))
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOSTNAME((l_storeFrontData)), jm_getCurrentHostName_0(StoreFrontView__uget_storeFrontInterface((this))))
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOSTNAMEPATH((l_storeFrontData)), jm_getCurrentHostNamePath_0(StoreFrontView__uget_storeFrontInterface((this))))
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), BasketData__sget_NAME, jm_getBasketName_0(StoreFrontView__uget_storeFrontInterface((this))))
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME((l_storeFrontData)), (l_hashMap))
+        IF (jexc <> 0) THEN
+            StoreFrontView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        StoreFrontView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    l_storeFrontData = StoreFrontData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOMEHOSTNAME((l_storeFrontData)), jm_getCurrentHomeHostName_0(StoreFrontView__uget_storeFrontInterface((this))))
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOMEHOSTNAMEPATH((l_storeFrontData)), jm_getCurrentHomeHostNamePath_0(StoreFrontView__uget_storeFrontInterface((this))))
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOSTNAME((l_storeFrontData)), jm_getCurrentHostName_0(StoreFrontView__uget_storeFrontInterface((this))))
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), jgetf_CURRENTHOSTNAMEPATH((l_storeFrontData)), jm_getCurrentHostNamePath_0(StoreFrontView__uget_storeFrontInterface((this))))
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), BasketData__sget_NAME, jm_getBasketName_0(StoreFrontView__uget_storeFrontInterface((this))))
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME((l_storeFrontData)), (l_hashMap))
-    IF (jexc <> 0) THEN
-        StoreFrontView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    StoreFrontView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     StoreFrontView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -42,46 +42,46 @@ FUNCTION PixelDeltaFactory__clinit&&
     PixelDeltaFactory__sinit = 1
     jdis = Object__clinit
     PixelDeltaFactory__sv_cacheInterface = 0
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PixelDeltaFactory__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PixelDeltaFactory__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_STATIC_BLOCK = jr_str("Static Block")
-    l_instance = jr_str("PixelDeltaFactory")
-    DO
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = PixelDeltaFactory__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_CACHE(CacheTypeFactory__s_getInstance_0), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             PixelDeltaFactory__clinit = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PixelDeltaFactory__clinit = 0
-        EXIT FUNCTION
-    END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PixelDeltaFactory__clinit = 0
+            EXIT FUNCTION
+        END IF
+        l_STATIC_BLOCK = jr_str("Static Block")
+        l_instance = jr_str("PixelDeltaFactory")
+        DO
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = PixelDeltaFactory__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_CACHE(CacheTypeFactory__s_getInstance_0), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+            IF (jexc <> 0) THEN
+                PixelDeltaFactory__clinit = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            PixelDeltaFactory__clinit = 0
+            EXIT FUNCTION
+        END IF
     PixelDeltaFactory__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -129,30 +129,30 @@ FUNCTION PixelDeltaFactory__s_getInstance_4__pIIII&& (p_x AS _INTEGER64, p_y AS 
     l_y = p_y
     l_rgb1 = p_rgb1
     l_rgb2 = p_rgb2
-    l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0, (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        PixelDeltaFactory__s_getInstance_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    l_colorDelta = ColorDeltaFactory__s_getInstance_2__hII((l_rgb1), (l_rgb2))
-    IF (jexc <> 0) THEN
-        PixelDeltaFactory__s_getInstance_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    l_pixelDelta = jm_get_1__hU(PixelDeltaFactory__sget_cacheInterface, PixelDelta__s_getKey_2__hOO((l_point), (l_colorDelta)))
-    IF (jexc <> 0) THEN
-        PixelDeltaFactory__s_getInstance_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_pixelDelta = 0) THEN
-        l_pixelDelta = PixelDelta__new_2((l_point), (l_colorDelta))
+        l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0, (l_x), (l_y))
         IF (jexc <> 0) THEN
             PixelDeltaFactory__s_getInstance_4__pIIII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    PixelDeltaFactory__s_getInstance_4__pIIII = l_pixelDelta
-    EXIT FUNCTION
+        l_colorDelta = ColorDeltaFactory__s_getInstance_2__hII((l_rgb1), (l_rgb2))
+        IF (jexc <> 0) THEN
+            PixelDeltaFactory__s_getInstance_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        l_pixelDelta = jm_get_1__hU(PixelDeltaFactory__sget_cacheInterface, PixelDelta__s_getKey_2__hOO((l_point), (l_colorDelta)))
+        IF (jexc <> 0) THEN
+            PixelDeltaFactory__s_getInstance_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_pixelDelta = 0) THEN
+            l_pixelDelta = PixelDelta__new_2((l_point), (l_colorDelta))
+            IF (jexc <> 0) THEN
+                PixelDeltaFactory__s_getInstance_4__pIIII = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        PixelDeltaFactory__s_getInstance_4__pIIII = l_pixelDelta
+        EXIT FUNCTION
     PixelDeltaFactory__s_getInstance_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -109,65 +109,65 @@ FUNCTION ThreadPool__new_3&& (p_poolName AS _INTEGER64, p_numThreads AS _INTEGER
 END FUNCTION
 FUNCTION ThreadPool__m_runAPriorityTask_0&& (this AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
-    IF (jnot(jm_isDone_0(ThreadPool__uget_currentPriorityRunnable((this)))) <> 0) THEN
-        jdis = jm_run_0(ThreadPool__uget_currentPriorityRunnable((this)))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_runAPriorityTask_0 = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        l_runnable = jm_getTask_0((this))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_runAPriorityTask_0 = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_runnable = ThreadPool__uget_NULL_RUNNABLE((this))) THEN
-            ThreadPool__m_runAPriorityTask_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = ThreadPool__uset_currentPriorityRunnable((this), (l_runnable))
-        IF (jnot(((-(ThreadPool__uget_currentPriorityRunnable((this)) = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))))) <> 0) THEN
-            jdis = jm_reset_0(ThreadPool__uget_currentPriorityRunnable((this)))
-            IF (jexc <> 0) THEN
-                ThreadPool__m_runAPriorityTask_0 = 0
-                EXIT FUNCTION
-            END IF
+        IF (jnot(jm_isDone_0(ThreadPool__uget_currentPriorityRunnable((this)))) <> 0) THEN
             jdis = jm_run_0(ThreadPool__uget_currentPriorityRunnable((this)))
             IF (jexc <> 0) THEN
                 ThreadPool__m_runAPriorityTask_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSE
+            l_runnable = jm_getTask_0((this))
+            IF (jexc <> 0) THEN
+                ThreadPool__m_runAPriorityTask_0 = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_runnable = ThreadPool__uget_NULL_RUNNABLE((this))) THEN
+                ThreadPool__m_runAPriorityTask_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = ThreadPool__uset_currentPriorityRunnable((this), (l_runnable))
+            IF (jnot(((-(ThreadPool__uget_currentPriorityRunnable((this)) = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))))) <> 0) THEN
+                jdis = jm_reset_0(ThreadPool__uget_currentPriorityRunnable((this)))
+                IF (jexc <> 0) THEN
+                    ThreadPool__m_runAPriorityTask_0 = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_run_0(ThreadPool__uget_currentPriorityRunnable((this)))
+                IF (jexc <> 0) THEN
+                    ThreadPool__m_runAPriorityTask_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
         END IF
-    END IF
     ThreadPool__m_runAPriorityTask_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_runATask_0&& (this AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
-    l_runnable = jm_getTask_0((this))
-    IF (jexc <> 0) THEN
-        ThreadPool__m_runATask_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_runnable <> 0) THEN
-        jdis = jm_run_0((l_runnable))
+        l_runnable = jm_getTask_0((this))
         IF (jexc <> 0) THEN
             ThreadPool__m_runATask_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (l_runnable <> 0) THEN
+            jdis = jm_run_0((l_runnable))
+            IF (jexc <> 0) THEN
+                ThreadPool__m_runATask_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     ThreadPool__m_runATask_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_init_0&& (this AS _INTEGER64)
-    IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
-        jdis = ThreadPool__uset_isAlive((this), 1)
-        jdis = ThreadPool__uset_taskQueue((this), BasicArrayListD__new_0)
-        IF (jexc <> 0) THEN
-            ThreadPool__m_init_0 = 0
-            EXIT FUNCTION
+        IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
+            jdis = ThreadPool__uset_isAlive((this), 1)
+            jdis = ThreadPool__uset_taskQueue((this), BasicArrayListD__new_0)
+            IF (jexc <> 0) THEN
+                ThreadPool__m_init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     ThreadPool__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -179,144 +179,145 @@ FUNCTION ThreadPool__m_runTaskWithPriority_1__pO&& (this AS _INTEGER64, p_task A
     DIM l_index AS _INTEGER64
     DIM jfirst_N69281 AS _INTEGER64
     l_task = p_task
-    IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
-        jdis = jm_init_0((this))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_runTaskWithPriority_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (l_task <> 0) THEN
-        l_size = jm_size_0(ThreadPool__uget_taskQueue((this)))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_runTaskWithPriority_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_runnable = 0
-        l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))
-        l_index = 0
-        jfirst_N69281 = -1
-        DO
-            IF (NOT jfirst_N69281) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N69281 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_runnable = jm_get_1__hI(ThreadPool__uget_taskQueue((this)), (l_index))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (jm_getPriority_0((l_runnable)) > jm_getPriority_0((l_task))) THEN
-                l_lowerPriorityRunnable = l_runnable
-                EXIT DO
-            END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            ThreadPool__m_runTaskWithPriority_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))) THEN
-            jdis = jm_add_1__hO(ThreadPool__uget_taskQueue((this)), (l_task))
-            IF (jexc <> 0) THEN
-                ThreadPool__m_runTaskWithPriority_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        ELSE
-            l_index = jm_indexOf_1__hO(ThreadPool__uget_taskQueue((this)), (l_lowerPriorityRunnable))
-            IF (jexc <> 0) THEN
-                ThreadPool__m_runTaskWithPriority_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_addAt_2__hIO(ThreadPool__uget_taskQueue((this)), (l_index), (l_task))
+        IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
+            jdis = jm_init_0((this))
             IF (jexc <> 0) THEN
                 ThreadPool__m_runTaskWithPriority_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-    END IF
+        IF (l_task <> 0) THEN
+            l_size = jm_size_0(ThreadPool__uget_taskQueue((this)))
+            IF (jexc <> 0) THEN
+                ThreadPool__m_runTaskWithPriority_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_runnable = 0
+            l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))
+            
+                l_index = 0
+                jfirst_N69281 = -1
+                DO
+                    IF (NOT jfirst_N69281) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N69281 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_runnable = jm_get_1__hI(ThreadPool__uget_taskQueue((this)), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (jm_getPriority_0((l_runnable)) > jm_getPriority_0((l_task))) THEN
+                    l_lowerPriorityRunnable = l_runnable
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                ThreadPool__m_runTaskWithPriority_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_lowerPriorityRunnable = jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this)))) THEN
+                jdis = jm_add_1__hO(ThreadPool__uget_taskQueue((this)), (l_task))
+                IF (jexc <> 0) THEN
+                    ThreadPool__m_runTaskWithPriority_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                l_index = jm_indexOf_1__hO(ThreadPool__uget_taskQueue((this)), (l_lowerPriorityRunnable))
+                IF (jexc <> 0) THEN
+                    ThreadPool__m_runTaskWithPriority_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_addAt_2__hIO(ThreadPool__uget_taskQueue((this)), (l_index), (l_task))
+                IF (jexc <> 0) THEN
+                    ThreadPool__m_runTaskWithPriority_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+        END IF
     ThreadPool__m_runTaskWithPriority_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_runTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
-        jdis = jm_init_0((this))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_runTask_1__pO = 0
-            EXIT FUNCTION
+        IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
+            jdis = jm_init_0((this))
+            IF (jexc <> 0) THEN
+                ThreadPool__m_runTask_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (l_task <> 0) THEN
-        jdis = jm_add_1__hO(ThreadPool__uget_taskQueue((this)), (l_task))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_runTask_1__pO = 0
-            EXIT FUNCTION
+        IF (l_task <> 0) THEN
+            jdis = jm_add_1__hO(ThreadPool__uget_taskQueue((this)), (l_task))
+            IF (jexc <> 0) THEN
+                ThreadPool__m_runTask_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     ThreadPool__m_runTask_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_getTask_0&& (this AS _INTEGER64)
-    IF (jm_isEmpty_0(ThreadPool__uget_taskQueue((this))) <> 0) THEN
-        ThreadPool__m_getTask_0 = ThreadPool__uget_NULL_RUNNABLE((this))
+        IF (jm_isEmpty_0(ThreadPool__uget_taskQueue((this))) <> 0) THEN
+            ThreadPool__m_getTask_0 = ThreadPool__uget_NULL_RUNNABLE((this))
+            EXIT FUNCTION
+        END IF
+        ThreadPool__m_getTask_0 = jm_removeAt_1__hI(ThreadPool__uget_taskQueue((this)), 0)
         EXIT FUNCTION
-    END IF
-    ThreadPool__m_getTask_0 = jm_removeAt_1__hI(ThreadPool__uget_taskQueue((this)), 0)
-    EXIT FUNCTION
     ThreadPool__m_getTask_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_clear_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
-    IF (jexc <> 0) THEN
-        ThreadPool__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
+        IF (jexc <> 0) THEN
+            ThreadPool__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     ThreadPool__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_close_0&& (this AS _INTEGER64)
-    IF (ThreadPool__uget_isAlive((this)) <> 0) THEN
-        jdis = ThreadPool__uset_isAlive((this), 0)
-        jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_close_0 = 0
-            EXIT FUNCTION
+        IF (ThreadPool__uget_isAlive((this)) <> 0) THEN
+            jdis = ThreadPool__uset_isAlive((this), 0)
+            jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
+            IF (jexc <> 0) THEN
+                ThreadPool__m_close_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = ThreadPool__uset_currentPriorityRunnable((this), jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))
         END IF
-        jdis = ThreadPool__uset_currentPriorityRunnable((this), jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))
-    END IF
     ThreadPool__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_join_0&& (this AS _INTEGER64)
-    jdis = ThreadPool__uset_isAlive((this), 0)
-    jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
-    IF (jexc <> 0) THEN
-        ThreadPool__m_join_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ThreadPool__uset_currentPriorityRunnable((this), jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))
+        jdis = ThreadPool__uset_isAlive((this), 0)
+        jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
+        IF (jexc <> 0) THEN
+            ThreadPool__m_join_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ThreadPool__uset_currentPriorityRunnable((this), jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))
     ThreadPool__m_join_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_isBusy_0&& (this AS _INTEGER64)
-    IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
+        IF (jnot(ThreadPool__uget_isAlive((this))) <> 0) THEN
+            ThreadPool__m_isBusy_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_size_0(ThreadPool__uget_taskQueue((this))) > 0) THEN
+            ThreadPool__m_isBusy_0 = 1
+            EXIT FUNCTION
+        END IF
+        IF (ThreadPool__uget_runningTask((this)) <> 0) THEN
+            ThreadPool__m_isBusy_0 = 1
+            EXIT FUNCTION
+        END IF
         ThreadPool__m_isBusy_0 = 0
         EXIT FUNCTION
-    END IF
-    IF (jm_size_0(ThreadPool__uget_taskQueue((this))) > 0) THEN
-        ThreadPool__m_isBusy_0 = 1
-        EXIT FUNCTION
-    END IF
-    IF (ThreadPool__uget_runningTask((this)) <> 0) THEN
-        ThreadPool__m_isBusy_0 = 1
-        EXIT FUNCTION
-    END IF
-    ThreadPool__m_isBusy_0 = 0
-    EXIT FUNCTION
     ThreadPool__m_isBusy_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -325,15 +326,15 @@ FUNCTION ThreadPool__m_threadStarted_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadPool__m_threadStopped_0&& (this AS _INTEGER64)
-    IF (ThreadPool__uget_numThreads((this)) = 1) THEN
-        jdis = ThreadPool__uset_isAlive((this), 0)
-        jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
-        IF (jexc <> 0) THEN
-            ThreadPool__m_threadStopped_0 = 0
-            EXIT FUNCTION
+        IF (ThreadPool__uget_numThreads((this)) = 1) THEN
+            jdis = ThreadPool__uset_isAlive((this), 0)
+            jdis = jm_clear_0(ThreadPool__uget_taskQueue((this)))
+            IF (jexc <> 0) THEN
+                ThreadPool__m_threadStopped_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = ThreadPool__uset_currentPriorityRunnable((this), jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))
         END IF
-        jdis = ThreadPool__uset_currentPriorityRunnable((this), jgetf_NULL_PRIORITY_RUNNABLE(ThreadPool__uget_threadObjectUtil((this))))
-    END IF
     ThreadPool__m_threadStopped_0 = 0
     EXIT FUNCTION
 END FUNCTION

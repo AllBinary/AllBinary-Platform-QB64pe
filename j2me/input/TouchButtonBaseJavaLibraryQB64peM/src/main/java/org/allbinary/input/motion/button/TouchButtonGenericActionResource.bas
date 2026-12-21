@@ -45,18 +45,18 @@ FUNCTION TouchButtonGenericActionResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonGenericActionResource__s_getInstance_0&&
     jdis = TouchButtonGenericActionResource__clinit
-    TouchButtonGenericActionResource__s_getInstance_0 = TouchButtonGenericActionResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonGenericActionResource__s_getInstance_0 = TouchButtonGenericActionResource__sget_instance
+        EXIT FUNCTION
     TouchButtonGenericActionResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonGenericActionResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_generic_action_64_by_64.png"), jr_str("/touch_button_generic_action_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonGenericActionResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonGenericActionResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_generic_action_64_by_64.png"), jr_str("/touch_button_generic_action_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonGenericActionResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonGenericActionResource__initFields((this))
     TouchButtonGenericActionResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,8 +72,8 @@ FUNCTION OrderProcessorUtil__new_0&&
 END FUNCTION
 FUNCTION OrderProcessorUtil__s_getInstance_0&&
     jdis = OrderProcessorUtil__clinit
-    OrderProcessorUtil__s_getInstance_0 = OrderProcessorUtil__sget_instance
-    EXIT FUNCTION
+        OrderProcessorUtil__s_getInstance_0 = OrderProcessorUtil__sget_instance
+        EXIT FUNCTION
     OrderProcessorUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,33 +84,33 @@ FUNCTION OrderProcessorUtil__m_process_2__pSO&& (this AS _INTEGER64, p_userName 
     DIM l_orderHistory AS _INTEGER64
     l_userName = p_userName
     l_order = p_order
-    l_orderItems = OrderItemsEntity__new_0
-    IF (jexc <> 0) THEN
-        OrderProcessorUtil__m_process_2__pSO = 0
+        l_orderItems = OrderItemsEntity__new_0
+        IF (jexc <> 0) THEN
+            OrderProcessorUtil__m_process_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        l_orderHistory = OrderHistoryEntity__new_0
+        IF (jexc <> 0) THEN
+            OrderProcessorUtil__m_process_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setId_1__hS((l_order), jm_getNext_0(OrderIdGenerator__new_0))
+        IF (jexc <> 0) THEN
+            OrderProcessorUtil__m_process_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_insert_2((l_orderItems), (l_userName), jr_strOf((l_order)))
+        IF (jexc <> 0) THEN
+            OrderProcessorUtil__m_process_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_insert_2((l_orderHistory), (l_userName), jr_strOf((l_order)))
+        IF (jexc <> 0) THEN
+            OrderProcessorUtil__m_process_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        OrderProcessorUtil__m_process_2__pSO = OrderProcessorUtil__uget_ORDER_PROCESSED((this))
         EXIT FUNCTION
-    END IF
-    l_orderHistory = OrderHistoryEntity__new_0
-    IF (jexc <> 0) THEN
-        OrderProcessorUtil__m_process_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setId_1__hS((l_order), jm_getNext_0(OrderIdGenerator__new_0))
-    IF (jexc <> 0) THEN
-        OrderProcessorUtil__m_process_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_insert_2((l_orderItems), (l_userName), jr_strOf((l_order)))
-    IF (jexc <> 0) THEN
-        OrderProcessorUtil__m_process_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_insert_2((l_orderHistory), (l_userName), jr_strOf((l_order)))
-    IF (jexc <> 0) THEN
-        OrderProcessorUtil__m_process_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    OrderProcessorUtil__m_process_2__pSO = OrderProcessorUtil__uget_ORDER_PROCESSED((this))
-    EXIT FUNCTION
     OrderProcessorUtil__m_process_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION

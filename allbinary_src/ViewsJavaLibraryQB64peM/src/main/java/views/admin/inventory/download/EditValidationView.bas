@@ -34,17 +34,17 @@ END FUNCTION
 FUNCTION EditValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = DownloadableInventoryItemView__init_2((this), (l_transformInfoInterface), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        EditValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditValidationView__initFields((this))
-    jdis = jm_getFormData_0((this))
-    IF (jexc <> 0) THEN
-        EditValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = DownloadableInventoryItemView__init_2((this), (l_transformInfoInterface), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            EditValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditValidationView__initFields((this))
+        jdis = jm_getFormData_0((this))
+        IF (jexc <> 0) THEN
+            EditValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     EditValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,28 +62,28 @@ FUNCTION EditValidationView__new_1&& (p_transformInfoInterface AS _INTEGER64)
 END FUNCTION
 FUNCTION EditValidationView__m_getFormData_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_toHashMap_0(RequestParams__new_1(EditValidationView__uget_request((this))))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_getFormData_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_hashMap = 0) THEN
-        jdis = jthrow(Exception__new_1(jr_str("No Request Params Found")))
+        l_hashMap = jm_toHashMap_0(RequestParams__new_1(EditValidationView__uget_request((this))))
         IF (jexc <> 0) THEN
             EditValidationView__m_getFormData_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = EditValidationView__uset_id((this), jm_get_1__hS((l_hashMap), jgetf_ID(EditValidationView__uget_basicItemData((this)))))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_getFormData_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditValidationView__uset_downloadItemId((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_ID))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_getFormData_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (l_hashMap = 0) THEN
+            jdis = jthrow(Exception__new_1(jr_str("No Request Params Found")))
+            IF (jexc <> 0) THEN
+                EditValidationView__m_getFormData_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = EditValidationView__uset_id((this), jm_get_1__hS((l_hashMap), jgetf_ID(EditValidationView__uget_basicItemData((this)))))
+        IF (jexc <> 0) THEN
+            EditValidationView__m_getFormData_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditValidationView__uset_downloadItemId((this), jm_get_1__hS((l_hashMap), DownloadItemData__sget_ID))
+        IF (jexc <> 0) THEN
+            EditValidationView__m_getFormData_0 = 0
+            EXIT FUNCTION
+        END IF
     EditValidationView__m_getFormData_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,117 +91,117 @@ FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_downloadable AS _INTEGER64
     DIM l_downloadItemsEntity AS _INTEGER64
     DIM l_vector AS _INTEGER64
-    IF ((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) THEN
-        EditValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditValidationView__uset_itemInterface((this), jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (EditValidationView__uget_itemInterface((this)) = 0) THEN
-        EditValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_downloadable = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface((this))))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_downloadable <> 0) THEN
-        l_downloadItemsEntity = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0)
+        IF ((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditValidationView__uset_itemInterface((this), jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))))
         IF (jexc <> 0) THEN
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        l_vector = jm_getForItem_2__hUS((l_downloadItemsEntity), EditValidationView__uget_id((this)), EditValidationView__uget_downloadItemId((this)))
+        IF (EditValidationView__uget_itemInterface((this)) = 0) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_downloadable = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface((this))))
         IF (jexc <> 0) THEN
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_size_0((l_vector)) <> 1) THEN
+        IF (l_downloadable <> 0) THEN
+            l_downloadItemsEntity = jm_getDownloadItemsEntityInstance_0(DownloadItemsEntityFactory__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EditValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_vector = jm_getForItem_2__hUS((l_downloadItemsEntity), EditValidationView__uget_id((this)), EditValidationView__uget_downloadItemId((this)))
+            IF (jexc <> 0) THEN
+                EditValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
+            END IF
+            IF (jm_size_0((l_vector)) <> 1) THEN
+                EditValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = EditValidationView__uset_downloadableItem((this), jm_get_1__hI((l_vector), 0))
+            IF (jexc <> 0) THEN
+                EditValidationView__m_isValid_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
             EditValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = EditValidationView__uset_downloadableItem((this), jm_get_1__hI((l_vector), 0))
-        IF (jexc <> 0) THEN
-            EditValidationView__m_isValid_0 = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        EditValidationView__m_isValid_0 = 0
+        EditValidationView__m_isValid_0 = 1
         EXIT FUNCTION
-    END IF
-    EditValidationView__m_isValid_0 = 1
-    EXIT FUNCTION
     EditValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    EditValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        EditValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     EditValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    EditValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        EditValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     EditValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_validationInfo_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_downloadable AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        EditValidationView__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF ((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) THEN
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Id is not valid.<br />"))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             EditValidationView__m_validationInfo_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))) = 0) THEN
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Item does not exist.<br />"))
-        IF (jexc <> 0) THEN
-            EditValidationView__m_validationInfo_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    l_downloadable = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface((this))))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_downloadable <> 0) THEN
-        IF (EditValidationView__uget_downloadableItem((this)) = 0) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), jr_str("DownloadableItem does not exist for item.<br />"))
+        IF ((EditValidationView__uget_id((this)) = 0) _ORELSE (jnot(jm_isNumber_1__hU(StringValidationUtil__s_getInstance_0, EditValidationView__uget_id((this)))) <> 0)) THEN
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Id is not valid.<br />"))
             IF (jexc <> 0) THEN
                 EditValidationView__m_validationInfo_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ELSE
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Item should not have DownloadableItem.<br />"))
+        IF (jm_getItem_1__hU(jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0), EditValidationView__uget_id((this))) = 0) THEN
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Item does not exist.<br />"))
+            IF (jexc <> 0) THEN
+                EditValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_downloadable = Integer__s_parseInt_1__hS(jm_getDownloads_0(EditValidationView__uget_itemInterface((this))))
         IF (jexc <> 0) THEN
             EditValidationView__m_validationInfo_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    EditValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
+        IF (l_downloadable <> 0) THEN
+            IF (EditValidationView__uget_downloadableItem((this)) = 0) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), jr_str("DownloadableItem does not exist for item.<br />"))
+                IF (jexc <> 0) THEN
+                    EditValidationView__m_validationInfo_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+        ELSE
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Item should not have DownloadableItem.<br />"))
+            IF (jexc <> 0) THEN
+                EditValidationView__m_validationInfo_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        EditValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+        EXIT FUNCTION
     EditValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    EditValidationView__m_getTransformInfoInterface_0 = DownloadableInventoryItemView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        EditValidationView__m_getTransformInfoInterface_0 = DownloadableInventoryItemView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     EditValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

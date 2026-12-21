@@ -45,8 +45,8 @@ FUNCTION HttpRequestUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HttpRequestUtil__s_getInstance_0&&
     jdis = HttpRequestUtil__clinit
-    HttpRequestUtil__s_getInstance_0 = HttpRequestUtil__sget_instance
-    EXIT FUNCTION
+        HttpRequestUtil__s_getInstance_0 = HttpRequestUtil__sget_instance
+        EXIT FUNCTION
     HttpRequestUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,20 +76,20 @@ FUNCTION HttpRequestUtil__m_getLastSeparatorIndex_1__pS&& (this AS _INTEGER64, p
     DIM l_requestPath AS _INTEGER64
     DIM l_beginIndex AS _INTEGER64
     l_requestPath = p_requestPath
-    l_beginIndex = jm_lastIndexOf_1__hS((l_requestPath), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        HttpRequestUtil__m_getLastSeparatorIndex_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_beginIndex < 0) THEN
-        l_beginIndex = jm_lastIndexOf_1__hS((l_requestPath), jr_str("\"))
+        l_beginIndex = jm_lastIndexOf_1__hS((l_requestPath), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
         IF (jexc <> 0) THEN
             HttpRequestUtil__m_getLastSeparatorIndex_1__pS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    HttpRequestUtil__m_getLastSeparatorIndex_1__pS = l_beginIndex
-    EXIT FUNCTION
+        IF (l_beginIndex < 0) THEN
+            l_beginIndex = jm_lastIndexOf_1__hS((l_requestPath), jr_str("\"))
+            IF (jexc <> 0) THEN
+                HttpRequestUtil__m_getLastSeparatorIndex_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        HttpRequestUtil__m_getLastSeparatorIndex_1__pS = l_beginIndex
+        EXIT FUNCTION
     HttpRequestUtil__m_getLastSeparatorIndex_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,18 +97,18 @@ FUNCTION HttpRequestUtil__m_generateFileName_1__pS&& (this AS _INTEGER64, p_requ
     DIM l_requestPath AS _INTEGER64
     DIM l_beginIndex AS _INTEGER64
     l_requestPath = p_requestPath
-    l_beginIndex = jm_getLastSeparatorIndex_1__hS((this), (l_requestPath))
-    IF (jexc <> 0) THEN
-        HttpRequestUtil__m_generateFileName_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_beginIndex < 0) THEN
-        HttpRequestUtil__m_generateFileName_1__pS = l_requestPath
-        EXIT FUNCTION
-    ELSE
-        HttpRequestUtil__m_generateFileName_1__pS = jm_substring_1__hI((l_requestPath), ji((l_beginIndex + 1)))
-        EXIT FUNCTION
-    END IF
+        l_beginIndex = jm_getLastSeparatorIndex_1__hS((this), (l_requestPath))
+        IF (jexc <> 0) THEN
+            HttpRequestUtil__m_generateFileName_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_beginIndex < 0) THEN
+            HttpRequestUtil__m_generateFileName_1__pS = l_requestPath
+            EXIT FUNCTION
+        ELSE
+            HttpRequestUtil__m_generateFileName_1__pS = jm_substring_1__hI((l_requestPath), ji((l_beginIndex + 1)))
+            EXIT FUNCTION
+        END IF
     HttpRequestUtil__m_generateFileName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

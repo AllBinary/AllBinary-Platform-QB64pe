@@ -58,8 +58,8 @@ FUNCTION ArrayUtil__new_0&&
 END FUNCTION
 FUNCTION ArrayUtil__s_getInstance_0&&
     jdis = ArrayUtil__clinit
-    ArrayUtil__s_getInstance_0 = ArrayUtil__sget_instance
-    EXIT FUNCTION
+        ArrayUtil__s_getInstance_0 = ArrayUtil__sget_instance
+        EXIT FUNCTION
     ArrayUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,8 +68,8 @@ FUNCTION ArrayUtil__m_copyOf_2__pAI&& (this AS _INTEGER64, p_original AS _INTEGE
     DIM l_newLength AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    ArrayUtil__m_copyOf_2__pAI = jm_copyOfType_3__hAIU((this), (l_original), (l_newLength), jr_classNameOf((l_original)))
-    EXIT FUNCTION
+        ArrayUtil__m_copyOf_2__pAI = jm_copyOfType_3__hAIU((this), (l_original), (l_newLength), jr_classNameOf((l_original)))
+        EXIT FUNCTION
     ArrayUtil__m_copyOf_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,18 +81,18 @@ FUNCTION ArrayUtil__m_copyOfType_3__pAIO&& (this AS _INTEGER64, p_original AS _I
     l_original = p_original
     l_newLength = p_newLength
     l_newType = p_newType
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfType_3__pAIO = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfType_3__pAIO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfType_3__pAIO = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOfType_3__pAIO = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfType_3__pAIO = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOfType_3__pAIO = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOfType_3__pAIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,18 +102,18 @@ FUNCTION ArrayUtil__m_copyOfbyte_2__pAI&& (this AS _INTEGER64, p_original AS _IN
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfbyte_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfbyte_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfbyte_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOfbyte_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfbyte_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOfbyte_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOfbyte_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,18 +123,18 @@ FUNCTION ArrayUtil__m_copyOfshort_2__pAI&& (this AS _INTEGER64, p_original AS _I
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfshort_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfshort_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfshort_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOfshort_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfshort_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOfshort_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOfshort_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -144,18 +144,18 @@ FUNCTION ArrayUtil__m_copyOfint_2__pAI&& (this AS _INTEGER64, p_original AS _INT
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfint_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfint_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfint_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOfint_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfint_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOfint_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOfint_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -165,18 +165,18 @@ FUNCTION ArrayUtil__m_copyOflong_2__pAI&& (this AS _INTEGER64, p_original AS _IN
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOflong_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOflong_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOflong_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOflong_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOflong_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOflong_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOflong_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -186,18 +186,18 @@ FUNCTION ArrayUtil__m_copyOfchar_2__pAI&& (this AS _INTEGER64, p_original AS _IN
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfchar_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfchar_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfchar_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOfchar_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfchar_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOfchar_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOfchar_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -207,18 +207,18 @@ FUNCTION ArrayUtil__m_copyOffloat_2__pAI&& (this AS _INTEGER64, p_original AS _I
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOffloat_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOffloat_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOffloat_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOffloat_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOffloat_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOffloat_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOffloat_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -228,18 +228,18 @@ FUNCTION ArrayUtil__m_copyOfdouble_2__pAI&& (this AS _INTEGER64, p_original AS _
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfdouble_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfdouble_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfdouble_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOfdouble_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfdouble_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOfdouble_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOfdouble_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -249,18 +249,18 @@ FUNCTION ArrayUtil__m_copyOfboolean_2__pAI&& (this AS _INTEGER64, p_original AS 
     DIM l_copy AS _INTEGER64
     l_original = p_original
     l_newLength = p_newLength
-    l_copy = jr_newArray((l_newLength))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfboolean_2__pAI = 0
+        l_copy = jr_newArray((l_newLength))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfboolean_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_copyOfboolean_2__pAI = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_copyOfboolean_2__pAI = l_copy
         EXIT FUNCTION
-    END IF
-    jdis = jr_arraycopy((l_original), 0, (l_copy), 0, jm_min_2__hII(ArrayUtil__uget_mathUtil((this)), jr_alen((l_original)), (l_newLength)))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_copyOfboolean_2__pAI = 0
-        EXIT FUNCTION
-    END IF
-    ArrayUtil__m_copyOfboolean_2__pAI = l_copy
-    EXIT FUNCTION
     ArrayUtil__m_copyOfboolean_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -272,36 +272,37 @@ FUNCTION ArrayUtil__m_reverse_1__pA&& (this AS _INTEGER64, p_intArray AS _INTEGE
     DIM l_index AS _INTEGER64
     DIM jfirst_N70021 AS _INTEGER64
     l_intArray = p_intArray
-    l_length = ji((jr_alen((l_intArray)) - 1))
-    l_temp = 0
-    l_size = jidiv((l_length), 2)
-    l_index = 0
-    jfirst_N70021 = -1
-    DO
-        IF (NOT jfirst_N70021) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70021 = 0
-        IF (NOT (l_index <= l_size)) THEN
-            EXIT DO
-        END IF
-        l_temp = jr_aget((l_intArray), (l_index))
+        l_length = ji((jr_alen((l_intArray)) - 1))
+        l_temp = 0
+        l_size = jidiv((l_length), 2)
+        
+            l_index = 0
+            jfirst_N70021 = -1
+            DO
+                IF (NOT jfirst_N70021) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70021 = 0
+                IF (NOT (l_index <= l_size)) THEN
+                    EXIT DO
+                END IF
+            l_temp = jr_aget((l_intArray), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_intArray), (l_index), jr_aget((l_intArray), ji((l_length - l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_intArray), ji((l_length - l_index)), (l_temp))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_reverse_1__pA = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset((l_intArray), (l_index), jr_aget((l_intArray), ji((l_length - l_index))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_intArray), ji((l_length - l_index)), (l_temp))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_reverse_1__pA = 0
-        EXIT FUNCTION
-    END IF
     ArrayUtil__m_reverse_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -320,53 +321,55 @@ FUNCTION ArrayUtil__m_flip_3__pAII&& (this AS _INTEGER64, p_intArray AS _INTEGER
     l_intArray = p_intArray
     l_width = p_width
     l_height = p_height
-    l_length = ji((l_height - 1))
-    l_temp = 0
-    l_index = 0
-    l_rowIndex = 0
-    l_y = 0
-    jfirst_N70424 = -1
-    DO
-        IF (NOT jfirst_N70424) THEN
-            l_y = ji((l_y + 1))
-        END IF
-        jfirst_N70424 = 0
-        IF (NOT (l_y <= jidiv((l_length), 2))) THEN
-            EXIT DO
-        END IF
-        l_x = 0
-        jfirst_N70432 = -1
-        DO
-            IF (NOT jfirst_N70432) THEN
-                l_x = ji((l_x + 1))
-            END IF
-            jfirst_N70432 = 0
-            IF (NOT (l_x < l_width)) THEN
-                EXIT DO
-            END IF
-            l_rowIndex = (ji(((ji((l_length - l_y))) * l_width)))
-            l_index = ji((l_x + (ji((l_y * l_width)))))
-            l_temp = jr_aget((l_intArray), (l_index))
+        l_length = ji((l_height - 1))
+        l_temp = 0
+        l_index = 0
+        l_rowIndex = 0
+        
+            l_y = 0
+            jfirst_N70424 = -1
+            DO
+                IF (NOT jfirst_N70424) THEN
+                    l_y = ji((l_y + 1))
+                END IF
+                jfirst_N70424 = 0
+                IF (NOT (l_y <= jidiv((l_length), 2))) THEN
+                    EXIT DO
+                END IF
+            
+                l_x = 0
+                jfirst_N70432 = -1
+                DO
+                    IF (NOT jfirst_N70432) THEN
+                        l_x = ji((l_x + 1))
+                    END IF
+                    jfirst_N70432 = 0
+                    IF (NOT (l_x < l_width)) THEN
+                        EXIT DO
+                    END IF
+                l_rowIndex = (ji(((ji((l_length - l_y))) * l_width)))
+                l_index = ji((l_x + (ji((l_y * l_width)))))
+                l_temp = jr_aget((l_intArray), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset((l_intArray), (l_index), jr_aget((l_intArray), ji((l_rowIndex + l_x))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset((l_intArray), ji((l_rowIndex + l_x)), (l_temp))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_intArray), (l_index), jr_aget((l_intArray), ji((l_rowIndex + l_x))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset((l_intArray), ji((l_rowIndex + l_x)), (l_temp))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_flip_3__pAII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_flip_3__pAII = 0
-        EXIT FUNCTION
-    END IF
     ArrayUtil__m_flip_3__pAII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -381,73 +384,75 @@ FUNCTION ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA&& (this AS _INTEGER64
     DIM l_index2 AS _INTEGER64
     DIM jfirst_N71191 AS _INTEGER64
     l_twoDimensionalIntArray = p_twoDimensionalIntArray
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_endIndex = jr_alen((l_twoDimensionalIntArray))
-    l_endIndex2 = jr_alen(jr_aget((l_twoDimensionalIntArray), 0))
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71144 = -1
-    DO
-        IF (NOT jfirst_N71144) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71144 = 0
-        IF (NOT (l_index < l_endIndex)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACE_OPEN((l_commonSeps)))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            EXIT FUNCTION
         END IF
-        l_index2 = 0
-        jfirst_N71191 = -1
-        DO
-            IF (NOT jfirst_N71191) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N71191 = 0
-            IF (NOT (l_index2 < l_endIndex2)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_appendint_1__hU((l_stringBuffer), ji(jr_aget(jr_aget((l_twoDimensionalIntArray), (l_index)), (l_index2))))
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_endIndex = jr_alen((l_twoDimensionalIntArray))
+        l_endIndex2 = jr_alen(jr_aget((l_twoDimensionalIntArray), 0))
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N71144 = -1
+            DO
+                IF (NOT jfirst_N71144) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71144 = 0
+                IF (NOT (l_index < l_endIndex)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACE_OPEN((l_commonSeps)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
+            
+                l_index2 = 0
+                jfirst_N71191 = -1
+                DO
+                    IF (NOT jfirst_N71191) THEN
+                        l_index2 = ji((l_index2 + 1))
+                    END IF
+                    jfirst_N71191 = 0
+                    IF (NOT (l_index2 < l_endIndex2)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_appendint_1__hU((l_stringBuffer), ji(jr_aget(jr_aget((l_twoDimensionalIntArray), (l_index)), (l_index2))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACE_CLOSE((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACE_CLOSE((l_commonSeps)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
+        ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -458,41 +463,42 @@ FUNCTION ArrayUtil__m_toStringFromObjectArray_1__pA&& (this AS _INTEGER64, p_obj
     DIM l_index AS _INTEGER64
     DIM jfirst_N71693 AS _INTEGER64
     l_objectArray = p_objectArray
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromObjectArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromObjectArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71693 = -1
-    DO
-        IF (NOT jfirst_N71693) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71693 = 0
-        IF (NOT (l_index < jr_alen((l_objectArray)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, jr_aget((l_objectArray), (l_index))))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
+        l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+        
+            l_index = 0
+            jfirst_N71693 = -1
+            DO
+                IF (NOT jfirst_N71693) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71693 = 0
+                IF (NOT (l_index < jr_alen((l_objectArray)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, jr_aget((l_objectArray), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_toStringFromObjectArray_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_toStringFromObjectArray_1__pA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    ArrayUtil__m_toStringFromObjectArray_1__pA = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     ArrayUtil__m_toStringFromObjectArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -503,41 +509,42 @@ FUNCTION ArrayUtil__m_toStringFromByteArray_1__pA&& (this AS _INTEGER64, p_byteA
     DIM l_index AS _INTEGER64
     DIM jfirst_N72073 AS _INTEGER64
     l_byteArray = p_byteArray
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromByteArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromByteArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N72073 = -1
-    DO
-        IF (NOT jfirst_N72073) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N72073 = 0
-        IF (NOT (l_index < jr_alen((l_byteArray)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendbyte_1__hI((l_stringBuffer), jr_aget((l_byteArray), (l_index)))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_toStringFromByteArray_1__pA = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
+        l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayUtil__m_toStringFromByteArray_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ArrayUtil__m_toStringFromByteArray_1__pA = 0
+        
+            l_index = 0
+            jfirst_N72073 = -1
+            DO
+                IF (NOT jfirst_N72073) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N72073 = 0
+                IF (NOT (l_index < jr_alen((l_byteArray)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_appendbyte_1__hI((l_stringBuffer), jr_aget((l_byteArray), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA_SEP((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ArrayUtil__m_toStringFromByteArray_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        ArrayUtil__m_toStringFromByteArray_1__pA = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    ArrayUtil__m_toStringFromByteArray_1__pA = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     ArrayUtil__m_toStringFromByteArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

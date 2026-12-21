@@ -40,7 +40,7 @@ FUNCTION GameCanvasNonBotPaintable__init_1&& (this AS _INTEGER64, p_gameCanvas A
         EXIT FUNCTION
     END IF
     jdis = GameCanvasNonBotPaintable__initFields((this))
-    jdis = GameCanvasNonBotPaintable__uset_gameCanvas((this), (l_gameCanvas))
+        jdis = GameCanvasNonBotPaintable__uset_gameCanvas((this), (l_gameCanvas))
     GameCanvasNonBotPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ END FUNCTION
 FUNCTION GameCanvasNonBotPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_nonBotPaint_1__hO(GameCanvasNonBotPaintable__uget_gameCanvas((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        GameCanvasNonBotPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_nonBotPaint_1__hO(GameCanvasNonBotPaintable__uget_gameCanvas((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            GameCanvasNonBotPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameCanvasNonBotPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

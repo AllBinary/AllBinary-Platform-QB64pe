@@ -40,7 +40,7 @@ FUNCTION BasicAdvertisementWebsite__init_1&& (this AS _INTEGER64, p_websiteId AS
         EXIT FUNCTION
     END IF
     jdis = BasicAdvertisementWebsite__initFields((this))
-    jdis = BasicAdvertisementWebsite__uset_websiteId((this), (l_websiteId))
+        jdis = BasicAdvertisementWebsite__uset_websiteId((this), (l_websiteId))
     BasicAdvertisementWebsite__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION BasicAdvertisementWebsite__new_1&& (p_websiteId AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAdvertisementWebsite__m_toString_0&& (this AS _INTEGER64)
-    BasicAdvertisementWebsite__m_toString_0 = BasicAdvertisementWebsite__uget_websiteId((this))
-    EXIT FUNCTION
+        BasicAdvertisementWebsite__m_toString_0 = BasicAdvertisementWebsite__uget_websiteId((this))
+        EXIT FUNCTION
     BasicAdvertisementWebsite__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

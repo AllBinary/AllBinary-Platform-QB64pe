@@ -52,7 +52,7 @@ END FUNCTION
 FUNCTION AllBinaryOrientationSensor__m_setListener_1__pO&& (this AS _INTEGER64, p_completeMotionGestureInputEventListenerInterface AS _INTEGER64)
     DIM l_completeMotionGestureInputEventListenerInterface AS _INTEGER64
     l_completeMotionGestureInputEventListenerInterface = p_completeMotionGestureInputEventListenerInterface
-    jdis = AllBinaryOrientationSensor__uset_listener((this), (l_completeMotionGestureInputEventListenerInterface))
+        jdis = AllBinaryOrientationSensor__uset_listener((this), (l_completeMotionGestureInputEventListenerInterface))
     AllBinaryOrientationSensor__m_setListener_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,11 +79,11 @@ FUNCTION AllBinaryOrientationSensor__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryOrientationSensor__m_getOrientation_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryOrientationSensor__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AllBinaryOrientationSensor__m_getOrientation_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryOrientationSensor__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AllBinaryOrientationSensor__m_getOrientation_0 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryOrientationSensor__m_getOrientation_0 = 0
     EXIT FUNCTION
 END FUNCTION

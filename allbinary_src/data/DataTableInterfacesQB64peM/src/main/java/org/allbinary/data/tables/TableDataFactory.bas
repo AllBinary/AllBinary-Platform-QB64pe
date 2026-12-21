@@ -77,8 +77,8 @@ FUNCTION TableDataFactory__new_0&&
 END FUNCTION
 FUNCTION TableDataFactory__s_getInstance_0&&
     jdis = TableDataFactory__clinit
-    TableDataFactory__s_getInstance_0 = TableDataFactory__sget_instance
-    EXIT FUNCTION
+        TableDataFactory__s_getInstance_0 = TableDataFactory__sget_instance
+        EXIT FUNCTION
     TableDataFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

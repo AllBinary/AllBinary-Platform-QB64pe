@@ -1012,8 +1012,8 @@ FUNCTION CommonDataFileStrings__new_0&&
 END FUNCTION
 FUNCTION CommonDataFileStrings__s_getInstance_0&&
     jdis = CommonDataFileStrings__clinit
-    CommonDataFileStrings__s_getInstance_0 = CommonDataFileStrings__sget_instance
-    EXIT FUNCTION
+        CommonDataFileStrings__s_getInstance_0 = CommonDataFileStrings__sget_instance
+        EXIT FUNCTION
     CommonDataFileStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

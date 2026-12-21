@@ -73,8 +73,8 @@ FUNCTION HealthResources__new_0&&
 END FUNCTION
 FUNCTION HealthResources__s_getInstance_0&&
     jdis = HealthResources__clinit
-    HealthResources__s_getInstance_0 = HealthResources__sget_SINGLETON
-    EXIT FUNCTION
+        HealthResources__s_getInstance_0 = HealthResources__sget_SINGLETON
+        EXIT FUNCTION
     HealthResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

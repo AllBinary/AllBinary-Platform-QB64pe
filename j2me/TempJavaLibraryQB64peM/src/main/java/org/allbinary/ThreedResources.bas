@@ -66,8 +66,8 @@ FUNCTION ThreedResources__new_0&&
 END FUNCTION
 FUNCTION ThreedResources__s_getThreedResources_0&&
     jdis = ThreedResources__clinit
-    ThreedResources__s_getThreedResources_0 = ThreedResources__sget_threedResources
-    EXIT FUNCTION
+        ThreedResources__s_getThreedResources_0 = ThreedResources__sget_threedResources
+        EXIT FUNCTION
     ThreedResources__s_getThreedResources_0 = 0
     EXIT FUNCTION
 END FUNCTION

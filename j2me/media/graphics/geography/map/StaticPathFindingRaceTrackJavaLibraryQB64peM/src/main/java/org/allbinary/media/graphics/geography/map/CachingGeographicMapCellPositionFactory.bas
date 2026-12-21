@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION CachingGeographicMapCellPositionFactory__init_1&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-    jdis = BasicGeographicMapCellPositionFactory__init_1((this), (l_geographicMapInterface))
-    IF (jexc <> 0) THEN
-        CachingGeographicMapCellPositionFactory__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CachingGeographicMapCellPositionFactory__initFields((this))
+        jdis = BasicGeographicMapCellPositionFactory__init_1((this), (l_geographicMapInterface))
+        IF (jexc <> 0) THEN
+            CachingGeographicMapCellPositionFactory__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CachingGeographicMapCellPositionFactory__initFields((this))
     CachingGeographicMapCellPositionFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,40 +66,40 @@ FUNCTION CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII&& (t
     l_i_row = p_i_row
     l_width = p_width
     l_height = p_height
-    l_hashtable = GeographicMapCellPositionFactory__s_getHashtable_0
-    IF (jexc <> 0) THEN
-        CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    l_cellPositionKey = CellPosition__s_toStringColRow_2__hII((l_i_column), (l_i_row))
-    IF (jexc <> 0) THEN
-        CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    l_cellPositionCanBeNull = jm_get_1__hS((l_hashtable), (l_cellPositionKey))
-    IF (jexc <> 0) THEN
-        CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_cellPositionCanBeNull = 0) THEN
-        l_cellPositionCanBeNull = jm_getInstance_7__hUIIIIII(CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionFactoryInterface((this)), CachingGeographicMapCellPositionFactory__uget_geographicMapInterface((this)), (l_i_column), (l_i_row), jm_getColumns_0((this)), jm_getRows_0((this)), (l_width), (l_height))
+        l_hashtable = GeographicMapCellPositionFactory__s_getHashtable_0
         IF (jexc <> 0) THEN
             CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset(jr_aget(CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionArray((this)), (l_i_row)), (l_i_column), (l_cellPositionCanBeNull))
+        l_cellPositionKey = CellPosition__s_toStringColRow_2__hII((l_i_column), (l_i_row))
         IF (jexc <> 0) THEN
             CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO((l_hashtable), (l_cellPositionKey), (l_cellPositionCanBeNull))
+        l_cellPositionCanBeNull = jm_get_1__hS((l_hashtable), (l_cellPositionKey))
         IF (jexc <> 0) THEN
             CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = l_cellPositionCanBeNull
-    EXIT FUNCTION
+        IF (l_cellPositionCanBeNull = 0) THEN
+            l_cellPositionCanBeNull = jm_getInstance_7__hUIIIIII(CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionFactoryInterface((this)), CachingGeographicMapCellPositionFactory__uget_geographicMapInterface((this)), (l_i_column), (l_i_row), jm_getColumns_0((this)), jm_getRows_0((this)), (l_width), (l_height))
+            IF (jexc <> 0) THEN
+                CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_aset(jr_aget(CachingGeographicMapCellPositionFactory__uget_geographicMapCellPositionArray((this)), (l_i_row)), (l_i_column), (l_cellPositionCanBeNull))
+            IF (jexc <> 0) THEN
+                CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_2__hSO((l_hashtable), (l_cellPositionKey), (l_cellPositionCanBeNull))
+            IF (jexc <> 0) THEN
+                CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = l_cellPositionCanBeNull
+        EXIT FUNCTION
     CachingGeographicMapCellPositionFactory__m_createInstance_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION

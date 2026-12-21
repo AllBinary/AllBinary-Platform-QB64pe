@@ -66,8 +66,8 @@ FUNCTION SystemProperties__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SystemProperties__s_getInstance_0&&
     jdis = SystemProperties__clinit
-    SystemProperties__s_getInstance_0 = SystemProperties__sget_instance
-    EXIT FUNCTION
+        SystemProperties__s_getInstance_0 = SystemProperties__sget_instance
+        EXIT FUNCTION
     SystemProperties__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,26 +94,26 @@ FUNCTION SystemProperties__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SystemProperties__m_getName_0&& (this AS _INTEGER64)
-    SystemProperties__m_getName_0 = System__s_getProperty_1__hS(SystemProperties__uget_OS_NAME((this)))
-    EXIT FUNCTION
+        SystemProperties__m_getName_0 = System__s_getProperty_1__hS(SystemProperties__uget_OS_NAME((this)))
+        EXIT FUNCTION
     SystemProperties__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SystemProperties__m_getArch_0&& (this AS _INTEGER64)
-    SystemProperties__m_getArch_0 = System__s_getProperty_1__hS(SystemProperties__uget_OS_ARCH((this)))
-    EXIT FUNCTION
+        SystemProperties__m_getArch_0 = System__s_getProperty_1__hS(SystemProperties__uget_OS_ARCH((this)))
+        EXIT FUNCTION
     SystemProperties__m_getArch_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SystemProperties__m_getVersion_0&& (this AS _INTEGER64)
-    SystemProperties__m_getVersion_0 = System__s_getProperty_1__hS(SystemProperties__uget_OS_VERSION((this)))
-    EXIT FUNCTION
+        SystemProperties__m_getVersion_0 = System__s_getProperty_1__hS(SystemProperties__uget_OS_VERSION((this)))
+        EXIT FUNCTION
     SystemProperties__m_getVersion_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SystemProperties__m_getUserHomePath_0&& (this AS _INTEGER64)
-    SystemProperties__m_getUserHomePath_0 = System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME((this)))
-    EXIT FUNCTION
+        SystemProperties__m_getUserHomePath_0 = System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME((this)))
+        EXIT FUNCTION
     SystemProperties__m_getUserHomePath_0 = 0
     EXIT FUNCTION
 END FUNCTION

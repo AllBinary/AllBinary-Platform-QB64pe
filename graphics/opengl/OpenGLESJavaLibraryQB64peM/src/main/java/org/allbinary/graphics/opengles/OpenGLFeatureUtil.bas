@@ -46,8 +46,8 @@ FUNCTION OpenGLFeatureUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION OpenGLFeatureUtil__s_getInstance_0&&
     jdis = OpenGLFeatureUtil__clinit
-    OpenGLFeatureUtil__s_getInstance_0 = OpenGLFeatureUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLFeatureUtil__s_getInstance_0 = OpenGLFeatureUtil__sget_instance
+        EXIT FUNCTION
     OpenGLFeatureUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,26 +61,26 @@ FUNCTION OpenGLFeatureUtil__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OpenGLFeatureUtil__initFields((this))
-    l_openGLConfiguration = OpenGLConfiguration__s_getInstance_0
-    IF (jexc <> 0) THEN
-        OpenGLFeatureUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        OpenGLFeatureUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        OpenGLFeatureUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OpenGLFeatureUtil__uset_anyThreed((this), (-((jm_isOpenGL_0((l_openGLConfiguration)) <> 0) _ANDALSO ((jm_isFeature_1__hU((l_features), jgetf_OPENGL_2D_AND_3D((l_openGLFeatureFactory))) <> 0) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_OPENGL_3D((l_openGLFeatureFactory))) <> 0)))))
-    IF (jexc <> 0) THEN
-        OpenGLFeatureUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_openGLConfiguration = OpenGLConfiguration__s_getInstance_0
+        IF (jexc <> 0) THEN
+            OpenGLFeatureUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_features = Features__s_getInstance_0
+        IF (jexc <> 0) THEN
+            OpenGLFeatureUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            OpenGLFeatureUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OpenGLFeatureUtil__uset_anyThreed((this), (-((jm_isOpenGL_0((l_openGLConfiguration)) <> 0) _ANDALSO (((jm_isFeature_1__hU((l_features), jgetf_OPENGL_2D_AND_3D((l_openGLFeatureFactory))) <> 0) _ORELSE (jm_isFeature_1__hU((l_features), jgetf_OPENGL_3D((l_openGLFeatureFactory))) <> 0))))))
+        IF (jexc <> 0) THEN
+            OpenGLFeatureUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
     OpenGLFeatureUtil__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,8 +97,8 @@ FUNCTION OpenGLFeatureUtil__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLFeatureUtil__m_isAnyThreed_0&& (this AS _INTEGER64)
-    OpenGLFeatureUtil__m_isAnyThreed_0 = OpenGLFeatureUtil__uget_anyThreed((this))
-    EXIT FUNCTION
+        OpenGLFeatureUtil__m_isAnyThreed_0 = OpenGLFeatureUtil__uget_anyThreed((this))
+        EXIT FUNCTION
     OpenGLFeatureUtil__m_isAnyThreed_0 = 0
     EXIT FUNCTION
 END FUNCTION

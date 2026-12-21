@@ -64,15 +64,15 @@ FUNCTION ABRunnable__m_setThread_1__pO&& (this AS _INTEGER64, p_thread AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABRunnable__m_isRunning_0&& (this AS _INTEGER64)
-    ABRunnable__m_isRunning_0 = ABRunnable__uget_running((this))
-    EXIT FUNCTION
+        ABRunnable__m_isRunning_0 = ABRunnable__uget_running((this))
+        EXIT FUNCTION
     ABRunnable__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABRunnable__m_setRunning_1__pZ&& (this AS _INTEGER64, p_running AS _INTEGER64)
     DIM l_running AS _INTEGER64
     l_running = p_running
-    jdis = ABRunnable__uset_running((this), (l_running))
+        jdis = ABRunnable__uset_running((this), (l_running))
     ABRunnable__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,8 +81,8 @@ FUNCTION ABRunnable__m_run_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABRunnable__m_getType_0&& (this AS _INTEGER64)
-    ABRunnable__m_getType_0 = ((-1))
-    EXIT FUNCTION
+        ABRunnable__m_getType_0 = (-1)
+        EXIT FUNCTION
     ABRunnable__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -55,13 +55,13 @@ FUNCTION MotionEventFactory__init_2&& (this AS _INTEGER64, p_source AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = MotionEventFactory__initFields((this))
-    jdis = MotionEventFactory__uset_source((this), (l_source))
-    jdis = MotionEventFactory__uset_id((this), (l_id))
-    jdis = MotionEventFactory__sset_index(jm_getId_0(jgetf_LAST_MOTION(TouchMotionGestureFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        MotionEventFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = MotionEventFactory__uset_source((this), (l_source))
+        jdis = MotionEventFactory__uset_id((this), (l_id))
+        jdis = MotionEventFactory__sset_index(jm_getId_0(jgetf_LAST_MOTION(TouchMotionGestureFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            MotionEventFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
     MotionEventFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,23 +80,23 @@ END FUNCTION
 FUNCTION MotionEventFactory__m_getInstance_0&& (this AS _INTEGER64)
     DIM l_inputFactory AS _INTEGER64
     DIM l_input AS _INTEGER64
-    l_inputFactory = InputFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MotionEventFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_input = jm_getInstanceById_1__hI((l_inputFactory), ji((MotionEventFactory__sset_index(ji((MotionEventFactory__sget_index + 1))) - 1)))
-    IF (jexc <> 0) THEN
-        MotionEventFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_input = jgetf_NO_INPUT((l_inputFactory))) THEN
-        MotionEventFactory__m_getInstance_0 = MotionGestureEvent__new_3(MotionEventFactory__uget_source((this)), MotionEventFactory__uget_id((this)), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0))
-        EXIT FUNCTION
-    ELSE
-        MotionEventFactory__m_getInstance_0 = MotionGestureEvent__new_3(MotionEventFactory__uget_source((this)), MotionEventFactory__uget_id((this)), (l_input))
-        EXIT FUNCTION
-    END IF
+        l_inputFactory = InputFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            MotionEventFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_input = jm_getInstanceById_1__hI((l_inputFactory), ji((MotionEventFactory__sset_index(ji((MotionEventFactory__sget_index + 1))) - 1)))
+        IF (jexc <> 0) THEN
+            MotionEventFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_input = jgetf_NO_INPUT((l_inputFactory))) THEN
+            MotionEventFactory__m_getInstance_0 = MotionGestureEvent__new_3(MotionEventFactory__uget_source((this)), MotionEventFactory__uget_id((this)), jgetf_NO_MOTION(TouchMotionGestureFactory__s_getInstance_0))
+            EXIT FUNCTION
+        ELSE
+            MotionEventFactory__m_getInstance_0 = MotionGestureEvent__new_3(MotionEventFactory__uget_source((this)), MotionEventFactory__uget_id((this)), (l_input))
+            EXIT FUNCTION
+        END IF
     MotionEventFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

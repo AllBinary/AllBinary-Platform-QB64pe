@@ -51,8 +51,8 @@ FUNCTION LinuxOperatingSystemFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LinuxOperatingSystemFactory__s_getInstance_0&&
     jdis = LinuxOperatingSystemFactory__clinit
-    LinuxOperatingSystemFactory__s_getInstance_0 = LinuxOperatingSystemFactory__sget_instance
-    EXIT FUNCTION
+        LinuxOperatingSystemFactory__s_getInstance_0 = LinuxOperatingSystemFactory__sget_instance
+        EXIT FUNCTION
     LinuxOperatingSystemFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,60 +84,60 @@ FUNCTION LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0&& (this AS 
     DIM l_operatingSystemInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        l_operatingSystems = OperatingSystems__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_osName = jm_getName_0(SystemProperties__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_operatingSystemInterface = 0
-        IF (jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) THEN
-            l_operatingSystemInterface = LinuxOS__new_0
+        DO
+            l_operatingSystems = OperatingSystems__s_getInstance_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        ELSE
-            IF (jm_isUnknownSpecificOSAllowed_0((l_operatingSystems)) <> 0) THEN
+            l_osName = jm_getName_0(SystemProperties__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_operatingSystemInterface = 0
+            IF (jm_compareTo_1__hS((l_osName), jgetf_LINUX((l_operatingSystems))) = 0) THEN
                 l_operatingSystemInterface = LinuxOS__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSE
-                jdis = jthrow(Exception__new_1(jr_concat(jr_str("Specific Linux OS Not Supported: "), (l_osName))))
-                IF (jexc <> 0) THEN
-                    EXIT DO
+                IF (jm_isUnknownSpecificOSAllowed_0((l_operatingSystems)) <> 0) THEN
+                    l_operatingSystemInterface = LinuxOS__new_0
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                ELSE
+                    jdis = jthrow(Exception__new_1(jr_concat(jr_str("Specific Linux OS Not Supported: "), (l_osName))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                 END IF
             END IF
-        END IF
-        LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = l_operatingSystemInterface
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
-                EXIT FUNCTION
+            LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = l_operatingSystemInterface
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(LinuxOperatingSystemFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            jdis = jm_put_4__hSOSU(LinuxOperatingSystemFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-            IF (jexc <> 0) THEN
-                LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
-                EXIT FUNCTION
-            END IF
+            LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = NoOperatingSystem__sget_NO_OPERATING_SYSTEM
+            EXIT FUNCTION
         END IF
-        LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = NoOperatingSystem__sget_NO_OPERATING_SYSTEM
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

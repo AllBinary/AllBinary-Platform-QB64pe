@@ -82,8 +82,8 @@ FUNCTION GDLazyResources__new_0&&
 END FUNCTION
 FUNCTION GDLazyResources__s_getInstance_0&&
     jdis = GDLazyResources__clinit
-    GDLazyResources__s_getInstance_0 = GDLazyResources__sget_instance
-    EXIT FUNCTION
+        GDLazyResources__s_getInstance_0 = GDLazyResources__sget_instance
+        EXIT FUNCTION
     GDLazyResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

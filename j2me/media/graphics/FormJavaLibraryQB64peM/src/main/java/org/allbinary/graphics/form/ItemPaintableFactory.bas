@@ -66,16 +66,16 @@ FUNCTION ItemPaintableFactory__new_0&&
 END FUNCTION
 FUNCTION ItemPaintableFactory__s_getInstance_0&&
     jdis = ItemPaintableFactory__clinit
-    ItemPaintableFactory__s_getInstance_0 = ItemPaintableFactory__sget_instance
-    EXIT FUNCTION
+        ItemPaintableFactory__s_getInstance_0 = ItemPaintableFactory__sget_instance
+        EXIT FUNCTION
     ItemPaintableFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ItemPaintableFactory__m_getInstanceItemPaintable_1__pO&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
     DIM l_paintableForm AS _INTEGER64
     l_paintableForm = p_paintableForm
-    ItemPaintableFactory__m_getInstanceItemPaintable_1__pO = ItemPaintableFactory__sget_instance
-    EXIT FUNCTION
+        ItemPaintableFactory__m_getInstanceItemPaintable_1__pO = ItemPaintableFactory__sget_instance
+        EXIT FUNCTION
     ItemPaintableFactory__m_getInstanceItemPaintable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

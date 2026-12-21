@@ -65,57 +65,58 @@ FUNCTION CaptureWorkerUtil__s_processProfileActionConditions_2__pOO&& (p_vector 
     DIM l_commonStrings AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68287 AS _INTEGER64
+    DIM jfirst_N68389 AS _INTEGER64
     DIM l_profileActionConditionInterface AS _INTEGER64
     jdis = CaptureWorkerUtil__clinit
     l_vector = p_vector
     l_frame = p_frame
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), jr_str("CaptureWorkerUtil"), jr_str("processProfileActionConditions"))
-    IF (jexc <> 0) THEN
-        CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_vector))
-    IF (jexc <> 0) THEN
-        CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68287 = -1
-    DO
-        IF (NOT jfirst_N68287) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68287 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_profileActionConditionInterface = jm_get_1__hI((l_vector), (l_index))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_shouldProcess_1__hO((l_profileActionConditionInterface), (l_frame)) <> 0) THEN
-            jdis = jm_process_1__hO((l_profileActionConditionInterface), (l_frame))
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), jr_str("CaptureWorkerUtil"), jr_str("processProfileActionConditions"))
+        IF (jexc <> 0) THEN
+            CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jm_size_0((l_vector))
+        IF (jexc <> 0) THEN
+            CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N68389 = -1
+            DO
+                IF (NOT jfirst_N68389) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68389 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_profileActionConditionInterface = jm_get_1__hI((l_vector), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        ELSE
+            IF (jm_shouldProcess_1__hO((l_profileActionConditionInterface), (l_frame)) <> 0) THEN
+                jdis = jm_process_1__hO((l_profileActionConditionInterface), (l_frame))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     CaptureWorkerUtil__s_processProfileActionConditions_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,11 +45,11 @@ FUNCTION CategoryPropertiesFactory__init_1&& (this AS _INTEGER64, p_name AS _INT
         EXIT FUNCTION
     END IF
     jdis = CategoryPropertiesFactory__initFields((this))
-    jdis = CategoryPropertiesFactory__uset_categoryPropertiesInterface((this), CategoryProperties__new_1((l_name)))
-    IF (jexc <> 0) THEN
-        CategoryPropertiesFactory__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CategoryPropertiesFactory__uset_categoryPropertiesInterface((this), CategoryProperties__new_1((l_name)))
+        IF (jexc <> 0) THEN
+            CategoryPropertiesFactory__init_1 = 0
+            EXIT FUNCTION
+        END IF
     CategoryPropertiesFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,11 +74,11 @@ FUNCTION CategoryPropertiesFactory__init_b_1&& (this AS _INTEGER64, p_node AS _I
         EXIT FUNCTION
     END IF
     jdis = CategoryPropertiesFactory__initFields((this))
-    jdis = CategoryPropertiesFactory__uset_categoryPropertiesInterface((this), CategoryProperties__new_1((l_node)))
-    IF (jexc <> 0) THEN
-        CategoryPropertiesFactory__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CategoryPropertiesFactory__uset_categoryPropertiesInterface((this), CategoryProperties__new_1((l_node)))
+        IF (jexc <> 0) THEN
+            CategoryPropertiesFactory__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
     CategoryPropertiesFactory__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,11 +103,11 @@ FUNCTION CategoryPropertiesFactory__init_c_1&& (this AS _INTEGER64, p_categoryPr
         EXIT FUNCTION
     END IF
     jdis = CategoryPropertiesFactory__initFields((this))
-    jdis = CategoryPropertiesFactory__uset_categoryPropertiesInterface((this), CategoryProperties__new_1((l_categoryPropertiesHashMap)))
-    IF (jexc <> 0) THEN
-        CategoryPropertiesFactory__init_c_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CategoryPropertiesFactory__uset_categoryPropertiesInterface((this), CategoryProperties__new_1((l_categoryPropertiesHashMap)))
+        IF (jexc <> 0) THEN
+            CategoryPropertiesFactory__init_c_1 = 0
+            EXIT FUNCTION
+        END IF
     CategoryPropertiesFactory__init_c_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -126,33 +126,33 @@ END FUNCTION
 FUNCTION CategoryPropertiesFactory__m_getInstance_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        CategoryPropertiesFactory__m_getInstance_0 = CategoryPropertiesFactory__uget_categoryPropertiesInterface((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            CategoryPropertiesFactory__m_getInstance_0 = 0
+        DO
+            CategoryPropertiesFactory__m_getInstance_0 = CategoryPropertiesFactory__uget_categoryPropertiesInterface((this))
             EXIT FUNCTION
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(CategoryPropertiesFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 CategoryPropertiesFactory__m_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(CategoryPropertiesFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    CategoryPropertiesFactory__m_getInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            CategoryPropertiesFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        CategoryPropertiesFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        CategoryPropertiesFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            CategoryPropertiesFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     CategoryPropertiesFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

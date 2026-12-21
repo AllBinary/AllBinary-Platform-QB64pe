@@ -40,7 +40,7 @@ FUNCTION BasicAdvertisementCategory__init_1&& (this AS _INTEGER64, p_categoryId 
         EXIT FUNCTION
     END IF
     jdis = BasicAdvertisementCategory__initFields((this))
-    jdis = BasicAdvertisementCategory__uset_categoryId((this), (l_categoryId))
+        jdis = BasicAdvertisementCategory__uset_categoryId((this), (l_categoryId))
     BasicAdvertisementCategory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION BasicAdvertisementCategory__new_1&& (p_categoryId AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAdvertisementCategory__m_toString_0&& (this AS _INTEGER64)
-    BasicAdvertisementCategory__m_toString_0 = BasicAdvertisementCategory__uget_categoryId((this))
-    EXIT FUNCTION
+        BasicAdvertisementCategory__m_toString_0 = BasicAdvertisementCategory__uget_categoryId((this))
+        EXIT FUNCTION
     BasicAdvertisementCategory__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

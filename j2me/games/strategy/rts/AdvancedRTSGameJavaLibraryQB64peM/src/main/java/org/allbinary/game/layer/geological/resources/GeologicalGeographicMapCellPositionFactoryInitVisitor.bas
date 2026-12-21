@@ -57,12 +57,12 @@ FUNCTION GeologicalGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO&&
     DIM l_geologicalGeographicMapCellPosition AS _INTEGER64
     l_tiledLayer = p_tiledLayer
     l_cellPosition = p_cellPosition
-    l_geologicalGeographicMapCellPosition = (l_cellPosition)
-    jdis = jm_init_0(jm_getGeologicalResource_0((l_geologicalGeographicMapCellPosition)))
-    IF (jexc <> 0) THEN
-        GeologicalGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_geologicalGeographicMapCellPosition = (l_cellPosition)
+        jdis = jm_init_0(jm_getGeologicalResource_0((l_geologicalGeographicMapCellPosition)))
+        IF (jexc <> 0) THEN
+            GeologicalGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     GeologicalGeographicMapCellPositionFactoryInitVisitor__m_visit_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

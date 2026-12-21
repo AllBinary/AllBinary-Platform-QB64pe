@@ -97,32 +97,32 @@ FUNCTION PlayerStateUtil__new_0&&
 END FUNCTION
 FUNCTION PlayerStateUtil__s_getInstance_0&&
     jdis = PlayerStateUtil__clinit
-    PlayerStateUtil__s_getInstance_0 = PlayerStateUtil__sget_instance
-    EXIT FUNCTION
+        PlayerStateUtil__s_getInstance_0 = PlayerStateUtil__sget_instance
+        EXIT FUNCTION
     PlayerStateUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerStateUtil__m_convert_1__pI&& (this AS _INTEGER64, p_state AS _INTEGER64)
     DIM l_state AS _INTEGER64
     l_state = p_state
-    IF (l_state = Player__sget_UNREALIZED) THEN
-        PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_UNREALIZED((this))
+        IF (l_state = Player__sget_UNREALIZED) THEN
+            PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_UNREALIZED((this))
+            EXIT FUNCTION
+        ELSEIF (l_state = Player__sget_REALIZED) THEN
+            PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_REALIZED((this))
+            EXIT FUNCTION
+        ELSEIF (l_state = Player__sget_PREFETCHED) THEN
+            PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_PREFETCHED((this))
+            EXIT FUNCTION
+        ELSEIF (l_state = Player__sget_STARTED) THEN
+            PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_STARTED((this))
+            EXIT FUNCTION
+        ELSEIF (l_state = Player__sget_CLOSED) THEN
+            PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_CLOSED((this))
+            EXIT FUNCTION
+        END IF
+        PlayerStateUtil__m_convert_1__pI = jgetf_UNKNOWN(PlayerStateUtil__uget_commonStrings((this)))
         EXIT FUNCTION
-    ELSEIF (l_state = Player__sget_REALIZED) THEN
-        PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_REALIZED((this))
-        EXIT FUNCTION
-    ELSEIF (l_state = Player__sget_PREFETCHED) THEN
-        PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_PREFETCHED((this))
-        EXIT FUNCTION
-    ELSEIF (l_state = Player__sget_STARTED) THEN
-        PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_STARTED((this))
-        EXIT FUNCTION
-    ELSEIF (l_state = Player__sget_CLOSED) THEN
-        PlayerStateUtil__m_convert_1__pI = PlayerStateUtil__uget_CLOSED((this))
-        EXIT FUNCTION
-    END IF
-    PlayerStateUtil__m_convert_1__pI = jgetf_UNKNOWN(PlayerStateUtil__uget_commonStrings((this)))
-    EXIT FUNCTION
     PlayerStateUtil__m_convert_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ END FUNCTION
 FUNCTION InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = jm_visit_1__hO((this), (l_anyType))
-    EXIT FUNCTION
+        InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = jm_visit_1__hO((this), (l_anyType))
+        EXIT FUNCTION
     InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,57 +79,58 @@ FUNCTION InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO&& (this AS _INTEG
     DIM jfirst_N68955 AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_osgiServiceInterface = p_osgiServiceInterface
-    DO
-        jdis = jm_putF_3__hSOS(InputAutomationRobotOSGIServiceVisitor__uget_logUtil((this)), jgetf_START(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings((this))), (this), jr_str("visit"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_inputAutomationRobotServiceInterface = l_osgiServiceInterface
-        l_inputRobotInterfaceArray = jm_getInputRobotInterfaceArray_0((l_inputAutomationRobotServiceInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_index = 0
-        jfirst_N68955 = -1
         DO
-            IF (NOT jfirst_N68955) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N68955 = 0
-            IF (NOT (l_index < jr_alen((l_inputRobotInterfaceArray)))) THEN
-                EXIT DO
-            END IF
-            jdis = jm_putF_3__hSOS(InputAutomationRobotOSGIServiceVisitor__uget_logUtil((this)), jr_concat(jr_str("Adding: "), jm_getName_0(jr_aget((l_inputRobotInterfaceArray), (l_index)))), (this), jr_str("visit"))
+            jdis = jm_putF_3__hSOS(InputAutomationRobotOSGIServiceVisitor__uget_logUtil((this)), jgetf_START(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings((this))), (this), jr_str("visit"))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO(InputRobotFactory__s_getInstance_0, jr_aget((l_inputRobotInterfaceArray), (l_index)))
+            l_inputAutomationRobotServiceInterface = l_osgiServiceInterface
+            l_inputRobotInterfaceArray = jm_getInputRobotInterfaceArray_0((l_inputAutomationRobotServiceInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
+            
+                l_index = 0
+                jfirst_N68955 = -1
+                DO
+                    IF (NOT jfirst_N68955) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N68955 = 0
+                    IF (NOT (l_index < jr_alen((l_inputRobotInterfaceArray)))) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_putF_3__hSOS(InputAutomationRobotOSGIServiceVisitor__uget_logUtil((this)), jr_concat(jr_str("Adding: "), jm_getName_0(jr_aget((l_inputRobotInterfaceArray), (l_index)))), (this), jr_str("visit"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_1__hO(InputRobotFactory__s_getInstance_0, jr_aget((l_inputRobotInterfaceArray), (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 1
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(InputAutomationRobotOSGIServiceVisitor__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings((this))), (this), jr_str("visit"), (l_e))
+            IF (jexc <> 0) THEN
+                InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 0
+            EXIT FUNCTION
         END IF
-        InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 1
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(InputAutomationRobotOSGIServiceVisitor__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings((this))), (this), jr_str("visit"), (l_e))
         IF (jexc <> 0) THEN
             InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 0
             EXIT FUNCTION
         END IF
-        InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
     InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

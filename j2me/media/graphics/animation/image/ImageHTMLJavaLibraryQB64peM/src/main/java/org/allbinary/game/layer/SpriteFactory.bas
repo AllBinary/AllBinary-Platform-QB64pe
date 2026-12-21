@@ -72,8 +72,8 @@ FUNCTION SpriteFactory__new_0&&
 END FUNCTION
 FUNCTION SpriteFactory__s_getInstance_0&&
     jdis = SpriteFactory__clinit
-    SpriteFactory__s_getInstance_0 = SpriteFactory__sget_instance
-    EXIT FUNCTION
+        SpriteFactory__s_getInstance_0 = SpriteFactory__sget_instance
+        EXIT FUNCTION
     SpriteFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,8 +84,8 @@ FUNCTION SpriteFactory__m_createSprite_3__pOII&& (this AS _INTEGER64, p_image AS
     l_image = p_image
     l_frameWidth = p_frameWidth
     l_frameHeight = p_frameHeight
-    SpriteFactory__m_createSprite_3__pOII = Sprite__new_3((l_image), (l_frameWidth), (l_frameHeight))
-    EXIT FUNCTION
+        SpriteFactory__m_createSprite_3__pOII = Sprite__new_3((l_image), (l_frameWidth), (l_frameHeight))
+        EXIT FUNCTION
     SpriteFactory__m_createSprite_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -274,7 +274,7 @@ FUNCTION CpuInfo__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CpuInfo__initFields((this))
-    jdis = CpuInfo__uset_name((this), (l_name))
+        jdis = CpuInfo__uset_name((this), (l_name))
     CpuInfo__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -291,8 +291,8 @@ FUNCTION CpuInfo__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CpuInfo__m_toString_0&& (this AS _INTEGER64)
-    CpuInfo__m_toString_0 = CpuInfo__uget_name((this))
-    EXIT FUNCTION
+        CpuInfo__m_toString_0 = CpuInfo__uget_name((this))
+        EXIT FUNCTION
     CpuInfo__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

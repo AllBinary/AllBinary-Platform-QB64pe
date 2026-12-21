@@ -53,17 +53,17 @@ FUNCTION DamageWeaponLayer__init_11&& (this AS _INTEGER64, p_name AS _INTEGER64,
     l_actorSessionId = p_actorSessionId
     l_id = p_id
     l_multiPlayerType = p_multiPlayerType
-    jdis = WeaponLayer__init_8((this), (l_name), (l_remoteInfo), (l_multiPlayerType), (l_movement), (l_animationInterface), (l_destroyedAnimationInterface), (l_rectangle), (l_viewPosition))
-    IF (jexc <> 0) THEN
-        DamageWeaponLayer__init_11 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DamageWeaponLayer__initFields((this))
-    jdis = jm_setCollidableInferface_1__hO((this), CollidableDamageWeaponBehavior__new_1(1))
-    IF (jexc <> 0) THEN
-        DamageWeaponLayer__init_11 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = WeaponLayer__init_8((this), (l_name), (l_remoteInfo), (l_multiPlayerType), (l_movement), (l_animationInterface), (l_destroyedAnimationInterface), (l_rectangle), (l_viewPosition))
+        IF (jexc <> 0) THEN
+            DamageWeaponLayer__init_11 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DamageWeaponLayer__initFields((this))
+        jdis = jm_setCollidableInferface_1__hO((this), CollidableDamageWeaponBehavior__new_1(1))
+        IF (jexc <> 0) THEN
+            DamageWeaponLayer__init_11 = 0
+            EXIT FUNCTION
+        END IF
     DamageWeaponLayer__init_11 = 0
     EXIT FUNCTION
 END FUNCTION

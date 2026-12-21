@@ -52,8 +52,8 @@ FUNCTION FallingPickupLayerFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FallingPickupLayerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    FallingPickupLayerFactory__m_getInstance_0 = FallingPickupLayer__new_1(RemoteInfo__sget_REMOTE_INFO)
-    EXIT FUNCTION
+        FallingPickupLayerFactory__m_getInstance_0 = FallingPickupLayer__new_1(RemoteInfo__sget_REMOTE_INFO)
+        EXIT FUNCTION
     FallingPickupLayerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

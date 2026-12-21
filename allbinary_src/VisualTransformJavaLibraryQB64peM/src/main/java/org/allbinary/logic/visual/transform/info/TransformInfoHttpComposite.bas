@@ -50,14 +50,14 @@ FUNCTION TransformInfoHttpComposite__init_1&& (this AS _INTEGER64, p_transformIn
         EXIT FUNCTION
     END IF
     jdis = TransformInfoHttpComposite__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(TransformInfoHttpComposite__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_CONSTRUCTOR(TransformInfoHttpComposite__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            TransformInfoHttpComposite__init_1 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(TransformInfoHttpComposite__uget_logUtil((this)), jr_concat(jr_str("View Name: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_CONSTRUCTOR(TransformInfoHttpComposite__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                TransformInfoHttpComposite__init_1 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    jdis = TransformInfoHttpComposite__uset_transformInfoInterface((this), (l_transformInfoInterface))
+        jdis = TransformInfoHttpComposite__uset_transformInfoInterface((this), (l_transformInfoInterface))
     TransformInfoHttpComposite__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,26 +74,26 @@ FUNCTION TransformInfoHttpComposite__new_1&& (p_transformInfoInterface AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoHttpComposite__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    TransformInfoHttpComposite__m_getTransformInfoInterface_0 = TransformInfoHttpComposite__uget_transformInfoInterface((this))
-    EXIT FUNCTION
+        TransformInfoHttpComposite__m_getTransformInfoInterface_0 = TransformInfoHttpComposite__uget_transformInfoInterface((this))
+        EXIT FUNCTION
     TransformInfoHttpComposite__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoHttpComposite__m_getWeblisketSession_0&& (this AS _INTEGER64)
-    TransformInfoHttpComposite__m_getWeblisketSession_0 = WeblisketSession__new_2(jm_getPropertiesHashMap_0((this)), jm_getPageContext_0((this)))
-    EXIT FUNCTION
+        TransformInfoHttpComposite__m_getWeblisketSession_0 = WeblisketSession__new_2(jm_getPropertiesHashMap_0((this)), jm_getPageContext_0((this)))
+        EXIT FUNCTION
     TransformInfoHttpComposite__m_getWeblisketSession_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoHttpComposite__m_getPageContext_0&& (this AS _INTEGER64)
-    TransformInfoHttpComposite__m_getPageContext_0 = jm_getPageContext_0(TransformInfoHttpComposite__uget_transformInfoInterface((this)))
-    EXIT FUNCTION
+        TransformInfoHttpComposite__m_getPageContext_0 = jm_getPageContext_0(TransformInfoHttpComposite__uget_transformInfoInterface((this)))
+        EXIT FUNCTION
     TransformInfoHttpComposite__m_getPageContext_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoHttpComposite__m_getPropertiesHashMap_0&& (this AS _INTEGER64)
-    TransformInfoHttpComposite__m_getPropertiesHashMap_0 = jm_getPropertiesHashMap_0(TransformInfoHttpComposite__uget_transformInfoInterface((this)))
-    EXIT FUNCTION
+        TransformInfoHttpComposite__m_getPropertiesHashMap_0 = jm_getPropertiesHashMap_0(TransformInfoHttpComposite__uget_transformInfoInterface((this)))
+        EXIT FUNCTION
     TransformInfoHttpComposite__m_getPropertiesHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION

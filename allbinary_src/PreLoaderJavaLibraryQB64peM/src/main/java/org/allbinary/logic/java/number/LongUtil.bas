@@ -61,49 +61,50 @@ FUNCTION LongUtil__s_fillIn_1__pS&& (p_end AS _INTEGER64)
     DIM jfirst_N66401 AS _INTEGER64
     jdis = LongUtil__clinit
     l_end = p_end
-    l_frameStringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        LongUtil__s_fillIn_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_length_0((l_frameStringBuffer)) < LongData__sget_MAX_LONG_LENGTH) THEN
-        l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0
+        l_frameStringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             LongUtil__s_fillIn_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_size = ji((LongData__sget_MAX_LONG_LENGTH - jm_length_0((l_frameStringBuffer))))
-        IF (jexc <> 0) THEN
-            LongUtil__s_fillIn_1__pS = 0
-            EXIT FUNCTION
-        END IF
-        l_index = 0
-        jfirst_N66401 = -1
-        DO
-            IF (NOT jfirst_N66401) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N66401 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_frameStringBuffer), jgetf_ZERO((l_commonPhoneStrings)))
+        IF (jm_length_0((l_frameStringBuffer)) < LongData__sget_MAX_LONG_LENGTH) THEN
+            l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                LongUtil__s_fillIn_1__pS = 0
+                EXIT FUNCTION
             END IF
-        LOOP
+            l_size = ji((LongData__sget_MAX_LONG_LENGTH - jm_length_0((l_frameStringBuffer))))
+            IF (jexc <> 0) THEN
+                LongUtil__s_fillIn_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            
+                l_index = 0
+                jfirst_N66401 = -1
+                DO
+                    IF (NOT jfirst_N66401) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N66401 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_append_1__hS((l_frameStringBuffer), jgetf_ZERO((l_commonPhoneStrings)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                LongUtil__s_fillIn_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_append_1__hS((l_frameStringBuffer), (l_end))
         IF (jexc <> 0) THEN
             LongUtil__s_fillIn_1__pS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_append_1__hS((l_frameStringBuffer), (l_end))
-    IF (jexc <> 0) THEN
-        LongUtil__s_fillIn_1__pS = 0
+        LongUtil__s_fillIn_1__pS = jm_toString_0((l_frameStringBuffer))
         EXIT FUNCTION
-    END IF
-    LongUtil__s_fillIn_1__pS = jm_toString_0((l_frameStringBuffer))
-    EXIT FUNCTION
     LongUtil__s_fillIn_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

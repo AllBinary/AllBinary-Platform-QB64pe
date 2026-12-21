@@ -28,7 +28,7 @@ FUNCTION OpenGLESImageProperties__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESImageProperties__initFields&& (this AS _INTEGER64)
-    jdis = OpenGLESImageProperties__uset_textureID((this), ((-1)))
+    jdis = OpenGLESImageProperties__uset_textureID((this), (-1))
     IF (jexc <> 0) THEN
         OpenGLESImageProperties__initFields = 0
         EXIT FUNCTION

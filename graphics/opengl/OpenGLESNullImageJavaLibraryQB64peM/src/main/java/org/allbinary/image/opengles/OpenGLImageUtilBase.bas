@@ -58,11 +58,11 @@ FUNCTION OpenGLImageUtilBase__m_paint_3__pOOI&& (this AS _INTEGER64, p_alphaBitm
     l_alphaBitmap = p_alphaBitmap
     l_originalBitmap = p_originalBitmap
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLImageUtilBase__m_paint_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLImageUtilBase__m_paint_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
     OpenGLImageUtilBase__m_paint_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,33 +75,33 @@ FUNCTION OpenGLImageUtilBase__m_paint_4__pOOIO&& (this AS _INTEGER64, p_colorBit
     l_originalBitmap = p_originalBitmap
     l_alpha = p_alpha
     l_basicColor = p_basicColor
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLImageUtilBase__m_paint_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLImageUtilBase__m_paint_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
     OpenGLImageUtilBase__m_paint_4__pOOIO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLImageUtilBase__m_createImage_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLImageUtilBase__m_createImage_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLImageUtilBase__m_createImage_1__pS = 0
+            EXIT FUNCTION
+        END IF
     OpenGLImageUtilBase__m_createImage_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLImageUtilBase__m_createImageFromInputStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLImageUtilBase__m_createImageFromInputStream_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLImageUtilBase__m_createImageFromInputStream_1__pO = 0
+            EXIT FUNCTION
+        END IF
     OpenGLImageUtilBase__m_createImageFromInputStream_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

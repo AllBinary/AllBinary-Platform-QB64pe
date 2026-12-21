@@ -45,13 +45,13 @@ FUNCTION ImageBaseRotationAnimation__init_4&& (this AS _INTEGER64, p_image AS _I
     l_angleInfo = p_angleInfo
     l_totalAngle = p_totalAngle
     l_animationBehavior = p_animationBehavior
-    jdis = RotationAnimation__init_3((this), (l_angleInfo), CircularIndexUtil__s_createInstance_1__hI(jidiv((l_totalAngle), jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0((l_angleInfo))))), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        ImageBaseRotationAnimation__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageBaseRotationAnimation__initFields((this))
-    jdis = ImageBaseRotationAnimation__uset_image((this), (l_image))
+        jdis = RotationAnimation__init_3((this), (l_angleInfo), CircularIndexUtil__s_createInstance_1__hI(jidiv((l_totalAngle), jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0((l_angleInfo))))), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            ImageBaseRotationAnimation__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageBaseRotationAnimation__initFields((this))
+        jdis = ImageBaseRotationAnimation__uset_image((this), (l_image))
     ImageBaseRotationAnimation__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,8 +68,8 @@ FUNCTION ImageBaseRotationAnimation__new_4&& (p_image AS _INTEGER64, p_angleInfo
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageBaseRotationAnimation__m_getAnimationSize_0&& (this AS _INTEGER64)
-    ImageBaseRotationAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
-    EXIT FUNCTION
+        ImageBaseRotationAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
+        EXIT FUNCTION
     ImageBaseRotationAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,8 +80,8 @@ FUNCTION ImageBaseRotationAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageBaseRotationAnimation__m_getSequence_0&& (this AS _INTEGER64)
-    ImageBaseRotationAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
-    EXIT FUNCTION
+        ImageBaseRotationAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
+        EXIT FUNCTION
     ImageBaseRotationAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,47 +92,47 @@ FUNCTION ImageBaseRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_drawImage_4__hOIII((l_graphics), ImageBaseRotationAnimation__uget_image((this)), (l_x), (l_y), ImageBaseRotationAnimation__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        ImageBaseRotationAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawImage_4__hOIII((l_graphics), ImageBaseRotationAnimation__uget_image((this)), (l_x), (l_y), ImageBaseRotationAnimation__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            ImageBaseRotationAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     ImageBaseRotationAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageBaseRotationAnimation__m_getImage_0&& (this AS _INTEGER64)
-    ImageBaseRotationAnimation__m_getImage_0 = ImageBaseRotationAnimation__uget_image((this))
-    EXIT FUNCTION
+        ImageBaseRotationAnimation__m_getImage_0 = ImageBaseRotationAnimation__uget_image((this))
+        EXIT FUNCTION
     ImageBaseRotationAnimation__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageBaseRotationAnimation__m_getWidth_0&& (this AS _INTEGER64)
-    ImageBaseRotationAnimation__m_getWidth_0 = jm_getWidth_0(ImageBaseRotationAnimation__uget_image((this)))
-    EXIT FUNCTION
+        ImageBaseRotationAnimation__m_getWidth_0 = jm_getWidth_0(ImageBaseRotationAnimation__uget_image((this)))
+        EXIT FUNCTION
     ImageBaseRotationAnimation__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageBaseRotationAnimation__m_getHeight_0&& (this AS _INTEGER64)
-    ImageBaseRotationAnimation__m_getHeight_0 = jm_getHeight_0(ImageBaseRotationAnimation__uget_image((this)))
-    EXIT FUNCTION
+        ImageBaseRotationAnimation__m_getHeight_0 = jm_getHeight_0(ImageBaseRotationAnimation__uget_image((this)))
+        EXIT FUNCTION
     ImageBaseRotationAnimation__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageBaseRotationAnimation__m_close_0&& (this AS _INTEGER64)
-    jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageBaseRotationAnimation__uget_image((this)))
-    IF (jexc <> 0) THEN
-        ImageBaseRotationAnimation__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageBaseRotationAnimation__uget_image((this)))
+        IF (jexc <> 0) THEN
+            ImageBaseRotationAnimation__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageBaseRotationAnimation__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageBaseRotationAnimation__m_finalize_0&& (this AS _INTEGER64)
-    jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageBaseRotationAnimation__uget_image((this)))
-    IF (jexc <> 0) THEN
-        ImageBaseRotationAnimation__m_finalize_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, ImageBaseRotationAnimation__uget_image((this)))
+        IF (jexc <> 0) THEN
+            ImageBaseRotationAnimation__m_finalize_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageBaseRotationAnimation__m_finalize_0 = 0
     EXIT FUNCTION
 END FUNCTION

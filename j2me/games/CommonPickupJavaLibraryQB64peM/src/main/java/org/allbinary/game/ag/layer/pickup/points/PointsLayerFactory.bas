@@ -40,7 +40,7 @@ FUNCTION PointsLayerFactory__init_1&& (this AS _INTEGER64, p_points AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = PointsLayerFactory__initFields((this))
-    jdis = PointsLayerFactory__uset_points((this), (l_points))
+        jdis = PointsLayerFactory__uset_points((this), (l_points))
     PointsLayerFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION PointsLayerFactory__new_1&& (p_points AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PointsLayerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    PointsLayerFactory__m_getInstance_0 = PointsLayer__new_1(PointsLayerFactory__uget_points((this)))
-    EXIT FUNCTION
+        PointsLayerFactory__m_getInstance_0 = PointsLayer__new_1(PointsLayerFactory__uget_points((this)))
+        EXIT FUNCTION
     PointsLayerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

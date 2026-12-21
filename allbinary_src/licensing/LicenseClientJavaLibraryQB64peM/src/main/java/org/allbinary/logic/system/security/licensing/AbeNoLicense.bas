@@ -73,52 +73,52 @@ FUNCTION AbeNoLicense__new_0&&
 END FUNCTION
 FUNCTION AbeNoLicense__s_getInstance_0&&
     jdis = AbeNoLicense__clinit
-    AbeNoLicense__s_getInstance_0 = AbeNoLicense__sget_abeNoLicense
-    EXIT FUNCTION
+        AbeNoLicense__s_getInstance_0 = AbeNoLicense__sget_abeNoLicense
+        EXIT FUNCTION
     AbeNoLicense__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeNoLicense__m_hasKey_0&& (this AS _INTEGER64)
-    AbeNoLicense__m_hasKey_0 = 0
-    EXIT FUNCTION
+        AbeNoLicense__m_hasKey_0 = 0
+        EXIT FUNCTION
     AbeNoLicense__m_hasKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeNoLicense__m_getKey_1__pS&& (this AS _INTEGER64, p_keyName AS _INTEGER64)
     DIM l_keyName AS _INTEGER64
     l_keyName = p_keyName
-    AbeNoLicense__m_getKey_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        AbeNoLicense__m_getKey_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     AbeNoLicense__m_getKey_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeNoLicense__m_getLicenseId_0&& (this AS _INTEGER64)
-    AbeNoLicense__m_getLicenseId_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        AbeNoLicense__m_getLicenseId_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     AbeNoLicense__m_getLicenseId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeNoLicense__m_getSpecial_0&& (this AS _INTEGER64)
-    AbeNoLicense__m_getSpecial_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        AbeNoLicense__m_getSpecial_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     AbeNoLicense__m_getSpecial_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeNoLicense__m_getServers_0&& (this AS _INTEGER64)
-    AbeNoLicense__m_getServers_0 = AbeNoLicense__uget_serverVector((this))
-    EXIT FUNCTION
+        AbeNoLicense__m_getServers_0 = AbeNoLicense__uget_serverVector((this))
+        EXIT FUNCTION
     AbeNoLicense__m_getServers_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeNoLicense__m_isValid_0&& (this AS _INTEGER64)
-    AbeNoLicense__m_isValid_0 = 0
-    EXIT FUNCTION
+        AbeNoLicense__m_isValid_0 = 0
+        EXIT FUNCTION
     AbeNoLicense__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbeNoLicense__m_getLicenseType_0&& (this AS _INTEGER64)
-    AbeNoLicense__m_getLicenseType_0 = jgetf_UNKNOWN(LicenseTypeFactory__s_getInstance_0)
-    EXIT FUNCTION
+        AbeNoLicense__m_getLicenseType_0 = jgetf_UNKNOWN(LicenseTypeFactory__s_getInstance_0)
+        EXIT FUNCTION
     AbeNoLicense__m_getLicenseType_0 = 0
     EXIT FUNCTION
 END FUNCTION

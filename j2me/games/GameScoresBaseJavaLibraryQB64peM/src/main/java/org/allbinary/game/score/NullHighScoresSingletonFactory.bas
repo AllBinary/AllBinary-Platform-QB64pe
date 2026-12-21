@@ -66,8 +66,8 @@ FUNCTION NullHighScoresSingletonFactory__new_0&&
 END FUNCTION
 FUNCTION NullHighScoresSingletonFactory__s_getInstance_0&&
     jdis = NullHighScoresSingletonFactory__clinit
-    NullHighScoresSingletonFactory__s_getInstance_0 = NullHighScoresSingletonFactory__sget_SINGLETON
-    EXIT FUNCTION
+        NullHighScoresSingletonFactory__s_getInstance_0 = NullHighScoresSingletonFactory__sget_SINGLETON
+        EXIT FUNCTION
     NullHighScoresSingletonFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

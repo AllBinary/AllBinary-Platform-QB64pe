@@ -65,49 +65,49 @@ FUNCTION TextItemNumberVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType A
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_anyType = p_anyType
-    l_value = l_anyType
-    IF (jm_length_0((l_value)) < 2) THEN
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0
-        IF (jexc <> 0) THEN
-            TextItemNumberVisitor__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) THEN
-            TextItemNumberVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
-            EXIT FUNCTION
-        ELSE
-            DO
-                jdis = jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0, jr_str("Numbers Only"))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                EXIT DO
-            LOOP
-            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-                l_e = jexc
-                jexc = 0
-                l_commonStrings = CommonStrings__s_getInstance_0
-                IF (jexc <> 0) THEN
-                    TextItemNumberVisitor__m_visit_1__pO = 0
-                    EXIT FUNCTION
-                END IF
-                jdis = jm_put_4__hSOSU(TextItemNumberVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
-                IF (jexc <> 0) THEN
-                    TextItemNumberVisitor__m_visit_1__pO = 0
-                    EXIT FUNCTION
-                END IF
-            END IF
+        l_value = l_anyType
+        IF (jm_length_0((l_value)) < 2) THEN
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0
             IF (jexc <> 0) THEN
                 TextItemNumberVisitor__m_visit_1__pO = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_isNumber_1__hS((l_stringValidationUtil), (l_value)) <> 0) THEN
+                TextItemNumberVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+                EXIT FUNCTION
+            ELSE
+                DO
+                    jdis = jm_fireError_1__hS(TextNotificationUtil__s_getInstance_0, jr_str("Numbers Only"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    EXIT DO
+                LOOP
+                IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                    l_e = jexc
+                    jexc = 0
+                    l_commonStrings = CommonStrings__s_getInstance_0
+                    IF (jexc <> 0) THEN
+                        TextItemNumberVisitor__m_visit_1__pO = 0
+                        EXIT FUNCTION
+                    END IF
+                    jdis = jm_put_4__hSOSU(TextItemNumberVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
+                    IF (jexc <> 0) THEN
+                        TextItemNumberVisitor__m_visit_1__pO = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
+                IF (jexc <> 0) THEN
+                    TextItemNumberVisitor__m_visit_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                TextItemNumberVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+                EXIT FUNCTION
+            END IF
+        ELSE
             TextItemNumberVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
             EXIT FUNCTION
         END IF
-    ELSE
-        TextItemNumberVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
     TextItemNumberVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

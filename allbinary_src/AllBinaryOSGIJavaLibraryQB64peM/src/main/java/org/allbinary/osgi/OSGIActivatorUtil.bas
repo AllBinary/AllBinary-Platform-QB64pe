@@ -60,11 +60,11 @@ FUNCTION OSGIActivatorUtil__s_registerAsService_3__pOOS&& (p_bundleContext AS _I
     l_bundleContext = p_bundleContext
     l_anyType = p_anyType
     l_serviceName = p_serviceName
-    jdis = OSGIActivatorUtil__s_registerAsService_4__hOOSU((l_bundleContext), (l_anyType), (l_serviceName), jm_createHashtable_0(StdUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        OSGIActivatorUtil__s_registerAsService_3__pOOS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = OSGIActivatorUtil__s_registerAsService_4__hOOSU((l_bundleContext), (l_anyType), (l_serviceName), jm_createHashtable_0(StdUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            OSGIActivatorUtil__s_registerAsService_3__pOOS = 0
+            EXIT FUNCTION
+        END IF
     OSGIActivatorUtil__s_registerAsService_3__pOOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,28 +80,28 @@ FUNCTION OSGIActivatorUtil__s_registerAsService_4__pOOSO&& (p_bundleContext AS _
     l_anyType = p_anyType
     l_serviceName = p_serviceName
     l_properties = p_properties
-    l_serviceRegistration = jm_registerService_3__hSOO((l_bundleContext), (l_serviceName), (l_anyType), (l_properties))
-    IF (jexc <> 0) THEN
-        OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
-        EXIT FUNCTION
-    END IF
-    l_serviceReference = jm_getReference_0((l_serviceRegistration))
-    IF (jexc <> 0) THEN
-        OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
-        EXIT FUNCTION
-    END IF
-    l_serviceReference = jm_getServiceReference_1__hS((l_bundleContext), (l_serviceName))
-    IF (jexc <> 0) THEN
-        OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_serviceReference = jgetf_NULL_SERVICE_REFERENCE(NullServiceReferenceFactory__s_getInstance_0)) THEN
-        jdis = jthrow(Exception__new_1(jr_str("No Such Service Reference")))
+        l_serviceRegistration = jm_registerService_3__hSOO((l_bundleContext), (l_serviceName), (l_anyType), (l_properties))
         IF (jexc <> 0) THEN
             OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_serviceReference = jm_getReference_0((l_serviceRegistration))
+        IF (jexc <> 0) THEN
+            OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
+            EXIT FUNCTION
+        END IF
+        l_serviceReference = jm_getServiceReference_1__hS((l_bundleContext), (l_serviceName))
+        IF (jexc <> 0) THEN
+            OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_serviceReference = jgetf_NULL_SERVICE_REFERENCE(NullServiceReferenceFactory__s_getInstance_0)) THEN
+            jdis = jthrow(Exception__new_1(jr_str("No Such Service Reference")))
+            IF (jexc <> 0) THEN
+                OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     OSGIActivatorUtil__s_registerAsService_4__pOOSO = 0
     EXIT FUNCTION
 END FUNCTION

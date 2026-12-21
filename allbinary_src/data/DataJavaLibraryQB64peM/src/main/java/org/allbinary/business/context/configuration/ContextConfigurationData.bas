@@ -61,8 +61,8 @@ FUNCTION ContextConfigurationData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ContextConfigurationData__s_getInstance_0&&
     jdis = ContextConfigurationData__clinit
-    ContextConfigurationData__s_getInstance_0 = ContextConfigurationData__sget_instance
-    EXIT FUNCTION
+        ContextConfigurationData__s_getInstance_0 = ContextConfigurationData__sget_instance
+        EXIT FUNCTION
     ContextConfigurationData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -36,14 +36,14 @@ FUNCTION ImageProcessorInput__init_2&& (this AS _INTEGER64, p_files AS _INTEGER6
     DIM l_bufferedImageArray AS _INTEGER64
     l_files = p_files
     l_bufferedImageArray = p_bufferedImageArray
-    jdis = Object__init_0((this))
-    IF (jexc <> 0) THEN
-        ImageProcessorInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageProcessorInput__initFields((this))
-    jdis = ImageProcessorInput__uset_bufferedImageArray((this), (l_bufferedImageArray))
-    jdis = ImageProcessorInput__uset_files((this), (l_files))
+        jdis = Object__init_0((this))
+        IF (jexc <> 0) THEN
+            ImageProcessorInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageProcessorInput__initFields((this))
+        jdis = ImageProcessorInput__uset_bufferedImageArray((this), (l_bufferedImageArray))
+        jdis = ImageProcessorInput__uset_files((this), (l_files))
     ImageProcessorInput__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,14 +60,14 @@ FUNCTION ImageProcessorInput__new_2&& (p_files AS _INTEGER64, p_bufferedImageArr
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageProcessorInput__m_getBufferedImageArray_0&& (this AS _INTEGER64)
-    ImageProcessorInput__m_getBufferedImageArray_0 = ImageProcessorInput__uget_bufferedImageArray((this))
-    EXIT FUNCTION
+        ImageProcessorInput__m_getBufferedImageArray_0 = ImageProcessorInput__uget_bufferedImageArray((this))
+        EXIT FUNCTION
     ImageProcessorInput__m_getBufferedImageArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageProcessorInput__m_getFiles_0&& (this AS _INTEGER64)
-    ImageProcessorInput__m_getFiles_0 = ImageProcessorInput__uget_files((this))
-    EXIT FUNCTION
+        ImageProcessorInput__m_getFiles_0 = ImageProcessorInput__uget_files((this))
+        EXIT FUNCTION
     ImageProcessorInput__m_getFiles_0 = 0
     EXIT FUNCTION
 END FUNCTION

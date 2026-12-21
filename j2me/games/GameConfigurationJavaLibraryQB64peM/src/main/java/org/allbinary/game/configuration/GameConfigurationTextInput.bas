@@ -91,21 +91,21 @@ FUNCTION GameConfigurationTextInput__init_2&& (this AS _INTEGER64, p_label AS _I
         EXIT FUNCTION
     END IF
     jdis = GameConfigurationTextInput__initFields((this))
-    jdis = jm_setText_1__hS((this), (l_text))
-    IF (jexc <> 0) THEN
-        GameConfigurationTextInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setLabel_1__hS((this), (l_label))
-    IF (jexc <> 0) THEN
-        GameConfigurationTextInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hOO(GameConfigurationTextInput__sget_hashtable, jm_getLabel_0((this)), (this))
-    IF (jexc <> 0) THEN
-        GameConfigurationTextInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setText_1__hS((this), (l_text))
+        IF (jexc <> 0) THEN
+            GameConfigurationTextInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLabel_1__hS((this), (l_label))
+        IF (jexc <> 0) THEN
+            GameConfigurationTextInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hOO(GameConfigurationTextInput__sget_hashtable, jm_getLabel_0((this)), (this))
+        IF (jexc <> 0) THEN
+            GameConfigurationTextInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
     GameConfigurationTextInput__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -127,54 +127,54 @@ FUNCTION GameConfigurationTextInput__s_update_1__pO&& (p_textField AS _INTEGER64
     DIM l_gameConfigurationTextInput AS _INTEGER64
     jdis = GameConfigurationTextInput__clinit
     l_textField = p_textField
-    l_anyType = jm_getLabel_0((l_textField))
-    IF (jexc <> 0) THEN
-        GameConfigurationTextInput__s_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_gameConfigurationTextInput = jm_get_1__hO(GameConfigurationTextInput__sget_hashtable, (l_anyType))
-    IF (jexc <> 0) THEN
-        GameConfigurationTextInput__s_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS((l_gameConfigurationTextInput), jm_getString_0((l_textField)))
-    IF (jexc <> 0) THEN
-        GameConfigurationTextInput__s_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_anyType = jm_getLabel_0((l_textField))
+        IF (jexc <> 0) THEN
+            GameConfigurationTextInput__s_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_gameConfigurationTextInput = jm_get_1__hO(GameConfigurationTextInput__sget_hashtable, (l_anyType))
+        IF (jexc <> 0) THEN
+            GameConfigurationTextInput__s_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS((l_gameConfigurationTextInput), jm_getString_0((l_textField)))
+        IF (jexc <> 0) THEN
+            GameConfigurationTextInput__s_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameConfigurationTextInput__s_update_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfigurationTextInput__m_setText_1__pS&& (this AS _INTEGER64, p_text AS _INTEGER64)
     DIM l_text AS _INTEGER64
     l_text = p_text
-    jdis = GameConfigurationTextInput__uset_text((this), (l_text))
+        jdis = GameConfigurationTextInput__uset_text((this), (l_text))
     GameConfigurationTextInput__m_setText_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfigurationTextInput__m_getText_0&& (this AS _INTEGER64)
-    GameConfigurationTextInput__m_getText_0 = GameConfigurationTextInput__uget_text((this))
-    EXIT FUNCTION
+        GameConfigurationTextInput__m_getText_0 = GameConfigurationTextInput__uget_text((this))
+        EXIT FUNCTION
     GameConfigurationTextInput__m_getText_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfigurationTextInput__m_setLabel_1__pS&& (this AS _INTEGER64, p_label AS _INTEGER64)
     DIM l_label AS _INTEGER64
     l_label = p_label
-    jdis = GameConfigurationTextInput__uset_label((this), (l_label))
+        jdis = GameConfigurationTextInput__uset_label((this), (l_label))
     GameConfigurationTextInput__m_setLabel_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfigurationTextInput__m_getLabel_0&& (this AS _INTEGER64)
-    GameConfigurationTextInput__m_getLabel_0 = GameConfigurationTextInput__uget_label((this))
-    EXIT FUNCTION
+        GameConfigurationTextInput__m_getLabel_0 = GameConfigurationTextInput__uget_label((this))
+        EXIT FUNCTION
     GameConfigurationTextInput__m_getLabel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameConfigurationTextInput__s_getHashtable_0&&
     jdis = GameConfigurationTextInput__clinit
-    GameConfigurationTextInput__s_getHashtable_0 = GameConfigurationTextInput__sget_hashtable
-    EXIT FUNCTION
+        GameConfigurationTextInput__s_getHashtable_0 = GameConfigurationTextInput__sget_hashtable
+        EXIT FUNCTION
     GameConfigurationTextInput__s_getHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION

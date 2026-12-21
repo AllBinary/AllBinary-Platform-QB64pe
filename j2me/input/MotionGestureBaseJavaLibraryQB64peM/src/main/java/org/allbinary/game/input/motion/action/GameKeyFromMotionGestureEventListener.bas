@@ -65,11 +65,11 @@ END FUNCTION
 FUNCTION GameKeyFromMotionGestureEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
-    IF (jexc <> 0) THEN
-        GameKeyFromMotionGestureEventListener__m_onEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
+        IF (jexc <> 0) THEN
+            GameKeyFromMotionGestureEventListener__m_onEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameKeyFromMotionGestureEventListener__m_onEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,47 +80,47 @@ FUNCTION GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEv
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_completeMotionGestureInputEvent = p_completeMotionGestureInputEvent
-    DO
-        l_gameKeyCompleteMotionGestureInputEvent = l_completeMotionGestureInputEvent
-        l_gameKeyEvent = jm_getGameKeyEvent_0((l_gameKeyCompleteMotionGestureInputEvent))
-        IF (jexc <> 0) THEN
+        DO
+            l_gameKeyCompleteMotionGestureInputEvent = l_completeMotionGestureInputEvent
+            l_gameKeyEvent = jm_getGameKeyEvent_0((l_gameKeyCompleteMotionGestureInputEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_gameKeyEvent <> GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent((this))) THEN
+                IF (GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent((this)) <> GameKeyEvent__sget_NONE) THEN
+                    jdis = jm_fireEvent_1__hO(UpGameKeyEventHandler__s_getInstance_0, GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent((this)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                jdis = GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent((this), (l_gameKeyEvent))
+                IF ((l_gameKeyEvent <> 0) _ANDALSO (l_gameKeyEvent <> GameKeyEvent__sget_NONE)) THEN
+                    jdis = jm_fireEvent_1__hO(DownGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+            END IF
             EXIT DO
-        END IF
-        IF (l_gameKeyEvent <> GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent((this))) THEN
-            IF (GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent((this)) <> GameKeyEvent__sget_NONE) THEN
-                jdis = jm_fireEvent_1__hO(UpGameKeyEventHandler__s_getInstance_0, GameKeyFromMotionGestureEventListener__uget_previousGameKeyEvent((this)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                EXIT FUNCTION
             END IF
-            jdis = GameKeyFromMotionGestureEventListener__uset_previousGameKeyEvent((this), (l_gameKeyEvent))
-            IF ((l_gameKeyEvent <> 0) _ANDALSO (l_gameKeyEvent <> GameKeyEvent__sget_NONE)) THEN
-                jdis = jm_fireEvent_1__hO(DownGameKeyEventHandler__s_getInstance_0, (l_gameKeyEvent))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
+            jdis = jm_put_4__hSOSU(GameKeyFromMotionGestureEventListener__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("onCompleteMotionGestureInputEvent"), (l_e))
+            IF (jexc <> 0) THEN
+                GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(GameKeyFromMotionGestureEventListener__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("onCompleteMotionGestureInputEvent"), (l_e))
-        IF (jexc <> 0) THEN
-            GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
     GameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -36,22 +36,22 @@ FUNCTION TransformInfoCustomUriTransformer__init_2&& (this AS _INTEGER64, p_abeC
     DIM l_transformInfoObjectConfigInterface AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = BasicTransformer__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        TransformInfoCustomUriTransformer__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TransformInfoCustomUriTransformer__initFields((this))
-    l_transformInfoObjectConfigInterface = jm_getInstance_2__hOO(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0, (l_abeClientInformation), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        TransformInfoCustomUriTransformer__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setURIResolver_1__hO((this), CustomUriResolver__new_2(jm_getImportUriPath_0((l_transformInfoObjectConfigInterface)), jm_getURIResolver_0((this))))
-    IF (jexc <> 0) THEN
-        TransformInfoCustomUriTransformer__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicTransformer__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            TransformInfoCustomUriTransformer__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TransformInfoCustomUriTransformer__initFields((this))
+        l_transformInfoObjectConfigInterface = jm_getInstance_2__hOO(TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0, (l_abeClientInformation), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            TransformInfoCustomUriTransformer__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setURIResolver_1__hO((this), CustomUriResolver__new_2(jm_getImportUriPath_0((l_transformInfoObjectConfigInterface)), jm_getURIResolver_0((this))))
+        IF (jexc <> 0) THEN
+            TransformInfoCustomUriTransformer__init_2 = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoCustomUriTransformer__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

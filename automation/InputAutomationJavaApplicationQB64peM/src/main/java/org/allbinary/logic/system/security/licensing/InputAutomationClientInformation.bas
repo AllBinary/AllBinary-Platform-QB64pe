@@ -31,12 +31,12 @@ FUNCTION InputAutomationClientInformation__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationClientInformation__init_0&& (this AS _INTEGER64)
-    jdis = AbeClientInformation__init_4((this), jr_str("InputAutomationTool"), jr_str("0.0.1"), jr_str("InputAutomationTool 0.0.1"), jr_str("IA"))
-    IF (jexc <> 0) THEN
-        InputAutomationClientInformation__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = InputAutomationClientInformation__initFields((this))
+        jdis = AbeClientInformation__init_4((this), jr_str("InputAutomationTool"), jr_str("0.0.1"), jr_str("InputAutomationTool 0.0.1"), jr_str("IA"))
+        IF (jexc <> 0) THEN
+            InputAutomationClientInformation__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = InputAutomationClientInformation__initFields((this))
     InputAutomationClientInformation__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

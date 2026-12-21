@@ -96,8 +96,8 @@ FUNCTION CategoryData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CategoryData__s_getInstance_0&&
     jdis = CategoryData__clinit
-    CategoryData__s_getInstance_0 = CategoryData__sget_instance
-    EXIT FUNCTION
+        CategoryData__s_getInstance_0 = CategoryData__sget_instance
+        EXIT FUNCTION
     CategoryData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

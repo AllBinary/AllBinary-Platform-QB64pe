@@ -39,16 +39,16 @@ FUNCTION LimitCommandsVisitor__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LimitCommandsVisitor__initFields((this))
-    l_displayInfo = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LimitCommandsVisitor__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LimitCommandsVisitor__uset_isNotSmallDisplay((this), (-(((jm_isPortrait_0((l_displayInfo)) <> 0) _ANDALSO (jm_getLastHeight_0((l_displayInfo)) > jgetf_SMALL_WIDTH(ScreenInfo__s_getInstance_0))) _ORELSE ((jnot(jm_isPortrait_0((l_displayInfo))) <> 0) _ANDALSO (jm_getLastHeight_0((l_displayInfo)) > jgetf_SMALL_HEIGHT(ScreenInfo__s_getInstance_0))))))
-    IF (jexc <> 0) THEN
-        LimitCommandsVisitor__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LimitCommandsVisitor__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LimitCommandsVisitor__uset_isNotSmallDisplay((this), (-((((jm_isPortrait_0((l_displayInfo)) <> 0) _ANDALSO (jm_getLastHeight_0((l_displayInfo)) > jgetf_SMALL_WIDTH(ScreenInfo__s_getInstance_0)))) _ORELSE (((jnot(jm_isPortrait_0((l_displayInfo))) <> 0) _ANDALSO (jm_getLastHeight_0((l_displayInfo)) > jgetf_SMALL_HEIGHT(ScreenInfo__s_getInstance_0)))))))
+        IF (jexc <> 0) THEN
+            LimitCommandsVisitor__init_0 = 0
+            EXIT FUNCTION
+        END IF
     LimitCommandsVisitor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,19 +69,19 @@ FUNCTION LimitCommandsVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS
     DIM l_command AS _INTEGER64
     DIM l_booleanFactory AS _INTEGER64
     l_anyType = p_anyType
-    l_command = l_anyType
-    l_booleanFactory = BooleanFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LimitCommandsVisitor__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((((LimitCommandsVisitor__uget_isNotSmallDisplay((this)) <> 0) _ORELSE (jm_getPriority_0((l_command)) = 1)) _ORELSE (l_command = jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0))) _ORELSE (l_command = jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(GameCommandsFactory__s_getInstance_0))) THEN
-        LimitCommandsVisitor__m_visit_1__pO = jgetf_TRUE((l_booleanFactory))
-        EXIT FUNCTION
-    ELSE
-        LimitCommandsVisitor__m_visit_1__pO = jgetf_FALSE((l_booleanFactory))
-        EXIT FUNCTION
-    END IF
+        l_command = l_anyType
+        l_booleanFactory = BooleanFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LimitCommandsVisitor__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF ((((LimitCommandsVisitor__uget_isNotSmallDisplay((this)) <> 0) _ORELSE (jm_getPriority_0((l_command)) = 1)) _ORELSE (l_command = jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0))) _ORELSE (l_command = jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(GameCommandsFactory__s_getInstance_0))) THEN
+            LimitCommandsVisitor__m_visit_1__pO = jgetf_TRUE((l_booleanFactory))
+            EXIT FUNCTION
+        ELSE
+            LimitCommandsVisitor__m_visit_1__pO = jgetf_FALSE((l_booleanFactory))
+            EXIT FUNCTION
+        END IF
     LimitCommandsVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

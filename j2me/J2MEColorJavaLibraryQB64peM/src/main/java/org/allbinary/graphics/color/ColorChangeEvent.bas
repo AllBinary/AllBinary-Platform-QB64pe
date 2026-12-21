@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION ColorChangeEvent__init_1&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = AllBinaryEventObject__init_1((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        ColorChangeEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ColorChangeEvent__initFields((this))
+        jdis = AllBinaryEventObject__init_1((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            ColorChangeEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ColorChangeEvent__initFields((this))
     ColorChangeEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,13 +63,13 @@ END FUNCTION
 FUNCTION ColorChangeEvent__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-    jdis = ColorChangeEvent__uset_basicColor((this), (l_basicColor))
+        jdis = ColorChangeEvent__uset_basicColor((this), (l_basicColor))
     ColorChangeEvent__m_setBasicColorP_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ColorChangeEvent__m_getBasicColorP_0&& (this AS _INTEGER64)
-    ColorChangeEvent__m_getBasicColorP_0 = ColorChangeEvent__uget_basicColor((this))
-    EXIT FUNCTION
+        ColorChangeEvent__m_getBasicColorP_0 = ColorChangeEvent__uget_basicColor((this))
+        EXIT FUNCTION
     ColorChangeEvent__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION

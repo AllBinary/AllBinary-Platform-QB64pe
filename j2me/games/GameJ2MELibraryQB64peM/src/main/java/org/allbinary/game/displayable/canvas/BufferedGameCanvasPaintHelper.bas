@@ -83,11 +83,11 @@ FUNCTION BufferedGameCanvasPaintHelper__init_1&& (this AS _INTEGER64, p_gameCanv
         EXIT FUNCTION
     END IF
     jdis = BufferedGameCanvasPaintHelper__initFields((this))
-    jdis = jthrow(Exception__new_1(jr_str("No Longer Used")))
-    IF (jexc <> 0) THEN
-        BufferedGameCanvasPaintHelper__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("No Longer Used")))
+        IF (jexc <> 0) THEN
+            BufferedGameCanvasPaintHelper__init_1 = 0
+            EXIT FUNCTION
+        END IF
     BufferedGameCanvasPaintHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,38 +105,38 @@ FUNCTION BufferedGameCanvasPaintHelper__new_1&& (p_gameCanvas AS _INTEGER64)
 END FUNCTION
 FUNCTION BufferedGameCanvasPaintHelper__m_process_0&& (this AS _INTEGER64)
     DIM l_myCanvas AS _INTEGER64
-    l_myCanvas = (BufferedGameCanvasPaintHelper__uget_gameCanvas((this)))
-    jdis = jm_draw_1__hU((l_myCanvas), jm_getGraphics_0(jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage((this)), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil((this))))))
-    IF (jexc <> 0) THEN
-        BufferedGameCanvasPaintHelper__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_next_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        BufferedGameCanvasPaintHelper__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_next_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        BufferedGameCanvasPaintHelper__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_myCanvas = (BufferedGameCanvasPaintHelper__uget_gameCanvas((this)))
+        jdis = jm_draw_1__hU((l_myCanvas), jm_getGraphics_0(jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage((this)), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil((this))))))
+        IF (jexc <> 0) THEN
+            BufferedGameCanvasPaintHelper__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_next_0(BufferedGameCanvasPaintHelper__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            BufferedGameCanvasPaintHelper__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_next_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            BufferedGameCanvasPaintHelper__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     BufferedGameCanvasPaintHelper__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedGameCanvasPaintHelper__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = BufferedGameCanvasPaintHelper__uset_previousImage((this), jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage((this)), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil((this)))))
-    IF (jexc <> 0) THEN
-        BufferedGameCanvasPaintHelper__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawImage_4__hOIII((l_graphics), BufferedGameCanvasPaintHelper__uget_previousImage((this)), 0, 0, BufferedGameCanvasPaintHelper__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        BufferedGameCanvasPaintHelper__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BufferedGameCanvasPaintHelper__uset_previousImage((this), jr_aget(BufferedGameCanvasPaintHelper__uget_offScreenImage((this)), jm_getIndex_0(BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil((this)))))
+        IF (jexc <> 0) THEN
+            BufferedGameCanvasPaintHelper__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawImage_4__hOIII((l_graphics), BufferedGameCanvasPaintHelper__uget_previousImage((this)), 0, 0, BufferedGameCanvasPaintHelper__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            BufferedGameCanvasPaintHelper__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BufferedGameCanvasPaintHelper__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

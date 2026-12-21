@@ -44,9 +44,9 @@ FUNCTION BufferedImageInfo__init_3&& (this AS _INTEGER64, p_width AS _INTEGER64,
         EXIT FUNCTION
     END IF
     jdis = BufferedImageInfo__initFields((this))
-    jdis = BufferedImageInfo__uset_width((this), (l_width))
-    jdis = BufferedImageInfo__uset_height((this), (l_height))
-    jdis = BufferedImageInfo__uset_type((this), (l_type))
+        jdis = BufferedImageInfo__uset_width((this), (l_width))
+        jdis = BufferedImageInfo__uset_height((this), (l_height))
+        jdis = BufferedImageInfo__uset_type((this), (l_type))
     BufferedImageInfo__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,94 +63,94 @@ FUNCTION BufferedImageInfo__new_3&& (p_width AS _INTEGER64, p_height AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageInfo__m_getWidth_0&& (this AS _INTEGER64)
-    BufferedImageInfo__m_getWidth_0 = BufferedImageInfo__uget_width((this))
-    EXIT FUNCTION
+        BufferedImageInfo__m_getWidth_0 = BufferedImageInfo__uget_width((this))
+        EXIT FUNCTION
     BufferedImageInfo__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageInfo__m_setWidth_1__pI&& (this AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_width AS _INTEGER64
     l_width = p_width
-    jdis = BufferedImageInfo__uset_width((this), (l_width))
+        jdis = BufferedImageInfo__uset_width((this), (l_width))
     BufferedImageInfo__m_setWidth_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageInfo__m_getHeight_0&& (this AS _INTEGER64)
-    BufferedImageInfo__m_getHeight_0 = BufferedImageInfo__uget_height((this))
-    EXIT FUNCTION
+        BufferedImageInfo__m_getHeight_0 = BufferedImageInfo__uget_height((this))
+        EXIT FUNCTION
     BufferedImageInfo__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageInfo__m_setHeight_1__pI&& (this AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_height AS _INTEGER64
     l_height = p_height
-    jdis = BufferedImageInfo__uset_height((this), (l_height))
+        jdis = BufferedImageInfo__uset_height((this), (l_height))
     BufferedImageInfo__m_setHeight_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageInfo__m_getType_0&& (this AS _INTEGER64)
-    BufferedImageInfo__m_getType_0 = BufferedImageInfo__uget_type((this))
-    EXIT FUNCTION
+        BufferedImageInfo__m_getType_0 = BufferedImageInfo__uget_type((this))
+        EXIT FUNCTION
     BufferedImageInfo__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageInfo__m_setType_1__pI&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-    jdis = BufferedImageInfo__uset_type((this), (l_type))
+        jdis = BufferedImageInfo__uset_type((this), (l_type))
     BufferedImageInfo__m_setType_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedImageInfo__m_toString_0&& (this AS _INTEGER64)
     DIM l_commonLabels AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
-    l_commonLabels = CommonLabels__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
+        l_commonLabels = CommonLabels__s_getInstance_0
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("BufferedImageInfo -"))
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL((l_commonLabels)))
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_getWidth_0((this)))
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_getHeight_0((this)))
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Type: "))
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_getType_0((this)))
+        IF (jexc <> 0) THEN
+            BufferedImageInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        BufferedImageInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("BufferedImageInfo -"))
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL((l_commonLabels)))
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_getWidth_0((this)))
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_getHeight_0((this)))
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Type: "))
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_getType_0((this)))
-    IF (jexc <> 0) THEN
-        BufferedImageInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    BufferedImageInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     BufferedImageInfo__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION LocalPlayerBuildingEventHandler__new_0&&
 END FUNCTION
 FUNCTION LocalPlayerBuildingEventHandler__s_getInstance_0&&
     jdis = LocalPlayerBuildingEventHandler__clinit
-    LocalPlayerBuildingEventHandler__s_getInstance_0 = LocalPlayerBuildingEventHandler__sget_eventHandler
-    EXIT FUNCTION
+        LocalPlayerBuildingEventHandler__s_getInstance_0 = LocalPlayerBuildingEventHandler__sget_eventHandler
+        EXIT FUNCTION
     LocalPlayerBuildingEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,12 +77,12 @@ FUNCTION LocalPlayerBuildingEventHandler__m_process_2__pOO&& (this AS _INTEGER64
     DIM l_buildingEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_buildingEventListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onBuildingEvent_1__hO((l_buildingEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        LocalPlayerBuildingEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_buildingEventListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onBuildingEvent_1__hO((l_buildingEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            LocalPlayerBuildingEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     LocalPlayerBuildingEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

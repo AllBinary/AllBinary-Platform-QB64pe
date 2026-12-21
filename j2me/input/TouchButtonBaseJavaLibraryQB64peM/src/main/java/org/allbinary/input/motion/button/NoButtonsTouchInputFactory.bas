@@ -66,8 +66,8 @@ FUNCTION NoButtonsTouchInputFactory__new_0&&
 END FUNCTION
 FUNCTION NoButtonsTouchInputFactory__s_getInstance_0&&
     jdis = NoButtonsTouchInputFactory__clinit
-    NoButtonsTouchInputFactory__s_getInstance_0 = NoButtonsTouchInputFactory__sget_instance
-    EXIT FUNCTION
+        NoButtonsTouchInputFactory__s_getInstance_0 = NoButtonsTouchInputFactory__sget_instance
+        EXIT FUNCTION
     NoButtonsTouchInputFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

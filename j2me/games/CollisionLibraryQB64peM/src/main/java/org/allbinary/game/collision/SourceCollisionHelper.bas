@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SourceCollisionHelper__init_1&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    jdis = CollisionHelper__init_1((this), (l_layerInterface))
-    IF (jexc <> 0) THEN
-        SourceCollisionHelper__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SourceCollisionHelper__initFields((this))
+        jdis = CollisionHelper__init_1((this), (l_layerInterface))
+        IF (jexc <> 0) THEN
+            SourceCollisionHelper__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SourceCollisionHelper__initFields((this))
     SourceCollisionHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,12 +57,12 @@ END FUNCTION
 FUNCTION SourceCollisionHelper__m_isCollidable_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    IF (SourceCollisionHelper__uget_sourceLayerInterface((this)) <> l_layerInterface) THEN
-        SourceCollisionHelper__m_isCollidable_1__pO = 1
+        IF (SourceCollisionHelper__uget_sourceLayerInterface((this)) <> l_layerInterface) THEN
+            SourceCollisionHelper__m_isCollidable_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        SourceCollisionHelper__m_isCollidable_1__pO = 0
         EXIT FUNCTION
-    END IF
-    SourceCollisionHelper__m_isCollidable_1__pO = 0
-    EXIT FUNCTION
     SourceCollisionHelper__m_isCollidable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

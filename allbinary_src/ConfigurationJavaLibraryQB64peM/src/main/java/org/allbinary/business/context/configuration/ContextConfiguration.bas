@@ -48,16 +48,16 @@ FUNCTION ContextConfiguration__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ContextConfiguration__initFields((this))
-    jdis = jm_putF_3__hSOS(ContextConfiguration__uget_logUtil((this)), jgetf_START(ContextConfiguration__uget_commonStrings((this))), (this), jr_str("ContextConfiguration"))
-    IF (jexc <> 0) THEN
-        ContextConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setEmailServerConfigurationInterface_1__hO((this), EmailServerConfiguration__new_0)
-    IF (jexc <> 0) THEN
-        ContextConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(ContextConfiguration__uget_logUtil((this)), jgetf_START(ContextConfiguration__uget_commonStrings((this))), (this), jr_str("ContextConfiguration"))
+        IF (jexc <> 0) THEN
+            ContextConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setEmailServerConfigurationInterface_1__hO((this), EmailServerConfiguration__new_0)
+        IF (jexc <> 0) THEN
+            ContextConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
     ContextConfiguration__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,16 +82,16 @@ FUNCTION ContextConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = ContextConfiguration__initFields((this))
-    jdis = jm_putF_3__hSOS(ContextConfiguration__uget_logUtil((this)), jgetf_START(ContextConfiguration__uget_commonStrings((this))), (this), jr_str("ContextConfiguration(HashMap)"))
-    IF (jexc <> 0) THEN
-        ContextConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setEmailServerConfigurationInterface_1__hO((this), EmailServerConfiguration__new_1((l_hashMap)))
-    IF (jexc <> 0) THEN
-        ContextConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(ContextConfiguration__uget_logUtil((this)), jgetf_START(ContextConfiguration__uget_commonStrings((this))), (this), jr_str("ContextConfiguration(HashMap)"))
+        IF (jexc <> 0) THEN
+            ContextConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setEmailServerConfigurationInterface_1__hO((this), EmailServerConfiguration__new_1((l_hashMap)))
+        IF (jexc <> 0) THEN
+            ContextConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
     ContextConfiguration__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,15 +108,15 @@ FUNCTION ContextConfiguration__new_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ContextConfiguration__m_getEmailServerConfigurationInterface_0&& (this AS _INTEGER64)
-    ContextConfiguration__m_getEmailServerConfigurationInterface_0 = ContextConfiguration__uget_emailServerConfigurationInterface((this))
-    EXIT FUNCTION
+        ContextConfiguration__m_getEmailServerConfigurationInterface_0 = ContextConfiguration__uget_emailServerConfigurationInterface((this))
+        EXIT FUNCTION
     ContextConfiguration__m_getEmailServerConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO&& (this AS _INTEGER64, p_emailServerConfigurationInterface AS _INTEGER64)
     DIM l_emailServerConfigurationInterface AS _INTEGER64
     l_emailServerConfigurationInterface = p_emailServerConfigurationInterface
-    jdis = ContextConfiguration__uset_emailServerConfigurationInterface((this), (l_emailServerConfigurationInterface))
+        jdis = ContextConfiguration__uset_emailServerConfigurationInterface((this), (l_emailServerConfigurationInterface))
     ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

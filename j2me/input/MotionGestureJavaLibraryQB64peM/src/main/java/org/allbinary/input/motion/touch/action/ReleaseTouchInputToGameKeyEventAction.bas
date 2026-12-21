@@ -51,56 +51,56 @@ FUNCTION ReleaseTouchInputToGameKeyEventAction__initFields&& (this AS _INTEGER64
 END FUNCTION
 FUNCTION ReleaseTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = ReleaseTouchInputToGameKeyEventAction__clinit
-    IF (ReleaseTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = ReleaseTouchInputToGameKeyEventAction__sset_instance(ReleaseTouchInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (ReleaseTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = ReleaseTouchInputToGameKeyEventAction__sset_instance(ReleaseTouchInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = ReleaseTouchInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = ReleaseTouchInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     ReleaseTouchInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ReleaseTouchInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Release Action"), jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        ReleaseTouchInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ReleaseTouchInputToGameKeyEventAction__initFields((this))
-    DO
-        jdis = jm_setGameKey_1__hO((this), ReleaseTouchInputToGameKeyEventAction__uget_NONE((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setGameKeyEvent_1__hU((this), jm_getInstanceForInput_2__hOO(GameKeyEventFactory__s_getInstance_0, (this), ReleaseTouchInputToGameKeyEventAction__uget_NONE((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Release Action"), jgetf_RELEASED(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
         IF (jexc <> 0) THEN
             ReleaseTouchInputToGameKeyEventAction__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(ReleaseTouchInputToGameKeyEventAction__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+        jdis = ReleaseTouchInputToGameKeyEventAction__initFields((this))
+        DO
+            jdis = jm_setGameKey_1__hO((this), ReleaseTouchInputToGameKeyEventAction__uget_NONE((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setGameKeyEvent_1__hU((this), jm_getInstanceForInput_2__hOO(GameKeyEventFactory__s_getInstance_0, (this), ReleaseTouchInputToGameKeyEventAction__uget_NONE((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                ReleaseTouchInputToGameKeyEventAction__init_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(ReleaseTouchInputToGameKeyEventAction__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                ReleaseTouchInputToGameKeyEventAction__init_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
         IF (jexc <> 0) THEN
             ReleaseTouchInputToGameKeyEventAction__init_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ReleaseTouchInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
     ReleaseTouchInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,11 +45,11 @@ FUNCTION CssPropertyView__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CssPropertyView__initFields((this))
-    jdis = CssPropertyView__uset_cssProperty((this), CssProperty__new_1((l_name)))
-    IF (jexc <> 0) THEN
-        CssPropertyView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CssPropertyView__uset_cssProperty((this), CssProperty__new_1((l_name)))
+        IF (jexc <> 0) THEN
+            CssPropertyView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     CssPropertyView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,11 +74,11 @@ FUNCTION CssPropertyView__init_b_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CssPropertyView__initFields((this))
-    jdis = CssPropertyView__uset_cssProperty((this), CssProperty__new_1((l_node)))
-    IF (jexc <> 0) THEN
-        CssPropertyView__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CssPropertyView__uset_cssProperty((this), CssProperty__new_1((l_node)))
+        IF (jexc <> 0) THEN
+            CssPropertyView__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
     CssPropertyView__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,7 +103,7 @@ FUNCTION CssPropertyView__init_c_1&& (this AS _INTEGER64, p_cssProperty AS _INTE
         EXIT FUNCTION
     END IF
     jdis = CssPropertyView__initFields((this))
-    jdis = CssPropertyView__uset_cssProperty((this), (l_cssProperty))
+        jdis = CssPropertyView__uset_cssProperty((this), (l_cssProperty))
     CssPropertyView__init_c_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -120,16 +120,16 @@ FUNCTION CssPropertyView__new_c_1&& (p_cssProperty AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CssPropertyView__m_getProperty_0&& (this AS _INTEGER64)
-    CssPropertyView__m_getProperty_0 = CssPropertyView__uget_cssProperty((this))
-    EXIT FUNCTION
+        CssPropertyView__m_getProperty_0 = CssPropertyView__uget_cssProperty((this))
+        EXIT FUNCTION
     CssPropertyView__m_getProperty_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CssPropertyView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    CssPropertyView__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(CssPropertyView__uget_cssProperty((this)), (l_document))
-    EXIT FUNCTION
+        CssPropertyView__m_toXmlNode_1__pO = jm_toXmlNode_1__hO(CssPropertyView__uget_cssProperty((this)), (l_document))
+        EXIT FUNCTION
     CssPropertyView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

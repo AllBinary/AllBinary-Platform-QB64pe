@@ -31,12 +31,12 @@ FUNCTION OptimizedArtificialIntelligenceLayerManager__initFields&& (this AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OptimizedArtificialIntelligenceLayerManager__init_0&& (this AS _INTEGER64)
-    jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        OptimizedArtificialIntelligenceLayerManager__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OptimizedArtificialIntelligenceLayerManager__initFields((this))
+        jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            OptimizedArtificialIntelligenceLayerManager__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OptimizedArtificialIntelligenceLayerManager__initFields((this))
     OptimizedArtificialIntelligenceLayerManager__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

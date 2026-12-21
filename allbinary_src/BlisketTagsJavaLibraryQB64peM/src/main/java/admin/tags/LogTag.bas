@@ -37,16 +37,16 @@ FUNCTION LogTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LogTag__initFields((this))
-    jdis = jm_setTagHelperFactory_1__hO((this), LogHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        LogTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTagRequestHelperFactory_1__hO((this), LogHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        LogTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTagHelperFactory_1__hO((this), LogHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            LogTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTagRequestHelperFactory_1__hO((this), LogHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            LogTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
     LogTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,25 +45,25 @@ FUNCTION RollRightOrientationInputToGameKeyEventAction__initFields&& (this AS _I
 END FUNCTION
 FUNCTION RollRightOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = RollRightOrientationInputToGameKeyEventAction__clinit
-    IF (RollRightOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = RollRightOrientationInputToGameKeyEventAction__sset_instance(RollRightOrientationInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            RollRightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (RollRightOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = RollRightOrientationInputToGameKeyEventAction__sset_instance(RollRightOrientationInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                RollRightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    RollRightOrientationInputToGameKeyEventAction__s_getInstance_0 = RollRightOrientationInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        RollRightOrientationInputToGameKeyEventAction__s_getInstance_0 = RollRightOrientationInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     RollRightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RollRightOrientationInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Roll Right Action"), jgetf_ROLL_RIGHT(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        RollRightOrientationInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RollRightOrientationInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Roll Right Action"), jgetf_ROLL_RIGHT(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            RollRightOrientationInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RollRightOrientationInputToGameKeyEventAction__initFields((this))
     RollRightOrientationInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

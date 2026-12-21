@@ -42,16 +42,16 @@ FUNCTION RaceTrackFrictionProperties__init_2&& (this AS _INTEGER64, p_roadFricti
         EXIT FUNCTION
     END IF
     jdis = RaceTrackFrictionProperties__initFields((this))
-    jdis = RaceTrackFrictionProperties__uset_ROAD_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_roadFriction)))
-    IF (jexc <> 0) THEN
-        RaceTrackFrictionProperties__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackFrictionProperties__uset_GROUND_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_groundFriction)))
-    IF (jexc <> 0) THEN
-        RaceTrackFrictionProperties__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RaceTrackFrictionProperties__uset_ROAD_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_roadFriction)))
+        IF (jexc <> 0) THEN
+            RaceTrackFrictionProperties__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackFrictionProperties__uset_GROUND_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_groundFriction)))
+        IF (jexc <> 0) THEN
+            RaceTrackFrictionProperties__init_2 = 0
+            EXIT FUNCTION
+        END IF
     RaceTrackFrictionProperties__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,14 +68,14 @@ FUNCTION RaceTrackFrictionProperties__new_2&& (p_roadFriction AS _INTEGER64, p_g
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackFrictionProperties__m_getRoadFrictionNominator_0&& (this AS _INTEGER64)
-    RaceTrackFrictionProperties__m_getRoadFrictionNominator_0 = RaceTrackFrictionProperties__uget_ROAD_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        RaceTrackFrictionProperties__m_getRoadFrictionNominator_0 = RaceTrackFrictionProperties__uget_ROAD_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     RaceTrackFrictionProperties__m_getRoadFrictionNominator_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackFrictionProperties__m_getGroundFrictionNominator_0&& (this AS _INTEGER64)
-    RaceTrackFrictionProperties__m_getGroundFrictionNominator_0 = RaceTrackFrictionProperties__uget_GROUND_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        RaceTrackFrictionProperties__m_getGroundFrictionNominator_0 = RaceTrackFrictionProperties__uget_GROUND_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     RaceTrackFrictionProperties__m_getGroundFrictionNominator_0 = 0
     EXIT FUNCTION
 END FUNCTION

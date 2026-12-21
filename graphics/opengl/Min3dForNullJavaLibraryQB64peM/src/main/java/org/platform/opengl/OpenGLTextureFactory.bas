@@ -37,8 +37,8 @@ FUNCTION OpenGLTextureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION OpenGLTextureFactory__s_getInstance_0&&
     jdis = OpenGLTextureFactory__clinit
-    OpenGLTextureFactory__s_getInstance_0 = OpenGLTextureFactory__sget_instance
-    EXIT FUNCTION
+        OpenGLTextureFactory__s_getInstance_0 = OpenGLTextureFactory__sget_instance
+        EXIT FUNCTION
     OpenGLTextureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,11 +77,11 @@ FUNCTION OpenGLTextureFactory__m_load_6__pOIIOIZ&& (this AS _INTEGER64, p_gl AS 
     l_image = p_image
     l_border = p_border
     l_flip = p_flip
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLTextureFactory__m_load_6__pOIIOIZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLTextureFactory__m_load_6__pOIIOIZ = 0
+            EXIT FUNCTION
+        END IF
     OpenGLTextureFactory__m_load_6__pOIIOIZ = 0
     EXIT FUNCTION
 END FUNCTION

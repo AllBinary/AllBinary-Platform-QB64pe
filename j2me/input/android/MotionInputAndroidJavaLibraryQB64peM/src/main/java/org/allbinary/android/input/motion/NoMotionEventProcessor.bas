@@ -66,8 +66,8 @@ FUNCTION NoMotionEventProcessor__new_0&&
 END FUNCTION
 FUNCTION NoMotionEventProcessor__s_getInstance_0&&
     jdis = NoMotionEventProcessor__clinit
-    NoMotionEventProcessor__s_getInstance_0 = NoMotionEventProcessor__sget_SINGLETON
-    EXIT FUNCTION
+        NoMotionEventProcessor__s_getInstance_0 = NoMotionEventProcessor__sget_SINGLETON
+        EXIT FUNCTION
     NoMotionEventProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

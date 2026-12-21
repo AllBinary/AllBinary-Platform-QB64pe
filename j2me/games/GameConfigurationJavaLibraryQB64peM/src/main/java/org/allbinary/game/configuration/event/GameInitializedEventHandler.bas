@@ -67,8 +67,8 @@ FUNCTION GameInitializedEventHandler__new_0&&
 END FUNCTION
 FUNCTION GameInitializedEventHandler__s_getInstance_0&&
     jdis = GameInitializedEventHandler__clinit
-    GameInitializedEventHandler__s_getInstance_0 = GameInitializedEventHandler__sget_gameKeyEventHandler
-    EXIT FUNCTION
+        GameInitializedEventHandler__s_getInstance_0 = GameInitializedEventHandler__sget_gameKeyEventHandler
+        EXIT FUNCTION
     GameInitializedEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION GameInitializedEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_
     DIM l_gameInitializedListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_gameInitializedListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onGameInitialized_1__hO((l_gameInitializedListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        GameInitializedEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_gameInitializedListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onGameInitialized_1__hO((l_gameInitializedListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            GameInitializedEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     GameInitializedEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

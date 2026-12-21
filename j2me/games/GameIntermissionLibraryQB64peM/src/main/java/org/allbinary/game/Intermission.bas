@@ -66,38 +66,38 @@ END FUNCTION
 FUNCTION Intermission__m_setListener_1__pO&& (this AS _INTEGER64, p_enableListener AS _INTEGER64)
     DIM l_enableListener AS _INTEGER64
     l_enableListener = p_enableListener
-    jdis = Intermission__uset_intermissionEnableListener((this), (l_enableListener))
+        jdis = Intermission__uset_intermissionEnableListener((this), (l_enableListener))
     Intermission__m_setListener_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Intermission__m_getTimeDelayHelper_0&& (this AS _INTEGER64)
-    Intermission__m_getTimeDelayHelper_0 = Intermission__uget_timeElapsedHelper((this))
-    EXIT FUNCTION
+        Intermission__m_getTimeDelayHelper_0 = Intermission__uget_timeElapsedHelper((this))
+        EXIT FUNCTION
     Intermission__m_getTimeDelayHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Intermission__m_setEnabled_1__pZ&& (this AS _INTEGER64, p_enabled AS _INTEGER64)
     DIM l_enabled AS _INTEGER64
     l_enabled = p_enabled
-    jdis = Intermission__uset_enabled((this), (l_enabled))
-    IF (jm_isEnabled_0((this)) <> 0) THEN
-        jdis = jm_setStartTimeTNT_0(jm_getTimeDelayHelper_0((this)))
+        jdis = Intermission__uset_enabled((this), (l_enabled))
+        IF (jm_isEnabled_0((this)) <> 0) THEN
+            jdis = jm_setStartTimeTNT_0(jm_getTimeDelayHelper_0((this)))
+            IF (jexc <> 0) THEN
+                Intermission__m_setEnabled_1__pZ = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_notifyIntermission_1__hZ(Intermission__uget_intermissionEnableListener((this)), (l_enabled))
         IF (jexc <> 0) THEN
             Intermission__m_setEnabled_1__pZ = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_notifyIntermission_1__hZ(Intermission__uget_intermissionEnableListener((this)), (l_enabled))
-    IF (jexc <> 0) THEN
-        Intermission__m_setEnabled_1__pZ = 0
-        EXIT FUNCTION
-    END IF
     Intermission__m_setEnabled_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Intermission__m_isEnabled_0&& (this AS _INTEGER64)
-    Intermission__m_isEnabled_0 = Intermission__uget_enabled((this))
-    EXIT FUNCTION
+        Intermission__m_isEnabled_0 = Intermission__uget_enabled((this))
+        EXIT FUNCTION
     Intermission__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION

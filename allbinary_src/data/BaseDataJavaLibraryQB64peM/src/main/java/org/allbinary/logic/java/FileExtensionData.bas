@@ -56,8 +56,8 @@ FUNCTION FileExtensionData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FileExtensionData__s_getInstance_0&&
     jdis = FileExtensionData__clinit
-    FileExtensionData__s_getInstance_0 = FileExtensionData__sget_instance
-    EXIT FUNCTION
+        FileExtensionData__s_getInstance_0 = FileExtensionData__sget_instance
+        EXIT FUNCTION
     FileExtensionData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

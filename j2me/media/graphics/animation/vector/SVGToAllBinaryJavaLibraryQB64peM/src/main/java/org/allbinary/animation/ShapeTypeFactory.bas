@@ -66,8 +66,8 @@ FUNCTION ShapeTypeFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ShapeTypeFactory__s_getInstance_0&&
     jdis = ShapeTypeFactory__clinit
-    ShapeTypeFactory__s_getInstance_0 = ShapeTypeFactory__sget_instance
-    EXIT FUNCTION
+        ShapeTypeFactory__s_getInstance_0 = ShapeTypeFactory__sget_instance
+        EXIT FUNCTION
     ShapeTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,21 +78,21 @@ FUNCTION ShapeTypeFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ShapeTypeFactory__initFields((this))
-    jdis = ShapeTypeFactory__uset_LINE((this), ShapeType__new_1(ShapeTypeFactory__uget_KEY_LINE((this))))
-    IF (jexc <> 0) THEN
-        ShapeTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ShapeTypeFactory__uset_CIRCLE((this), ShapeType__new_1(ShapeTypeFactory__uget_KEY_CIRCLE((this))))
-    IF (jexc <> 0) THEN
-        ShapeTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ShapeTypeFactory__uset_RECTANGLE((this), ShapeType__new_1(ShapeTypeFactory__uget_KEY_RECTANGLE((this))))
-    IF (jexc <> 0) THEN
-        ShapeTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ShapeTypeFactory__uset_LINE((this), ShapeType__new_1(ShapeTypeFactory__uget_KEY_LINE((this))))
+        IF (jexc <> 0) THEN
+            ShapeTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ShapeTypeFactory__uset_CIRCLE((this), ShapeType__new_1(ShapeTypeFactory__uget_KEY_CIRCLE((this))))
+        IF (jexc <> 0) THEN
+            ShapeTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ShapeTypeFactory__uset_RECTANGLE((this), ShapeType__new_1(ShapeTypeFactory__uget_KEY_RECTANGLE((this))))
+        IF (jexc <> 0) THEN
+            ShapeTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     ShapeTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

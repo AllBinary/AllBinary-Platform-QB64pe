@@ -197,8 +197,8 @@ FUNCTION CommonSeps__new_0&&
 END FUNCTION
 FUNCTION CommonSeps__s_getInstance_0&&
     jdis = CommonSeps__clinit
-    CommonSeps__s_getInstance_0 = CommonSeps__sget_instance
-    EXIT FUNCTION
+        CommonSeps__s_getInstance_0 = CommonSeps__sget_instance
+        EXIT FUNCTION
     CommonSeps__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

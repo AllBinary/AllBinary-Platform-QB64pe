@@ -45,7 +45,7 @@ FUNCTION ShowVirtualKeyboardRunnable__init_1&& (this AS _INTEGER64, p_activity A
         EXIT FUNCTION
     END IF
     jdis = ShowVirtualKeyboardRunnable__initFields((this))
-    jdis = ShowVirtualKeyboardRunnable__uset_activity((this), (l_activity))
+        jdis = ShowVirtualKeyboardRunnable__uset_activity((this), (l_activity))
     ShowVirtualKeyboardRunnable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,46 +67,46 @@ FUNCTION ShowVirtualKeyboardRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_view AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        l_inputMethodManager = jm_getSystemService_1__hU(ShowVirtualKeyboardRunnable__uget_activity((this)), Context__sget_INPUT_METHOD_SERVICE)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_viewCompositeInterface = ShowVirtualKeyboardRunnable__uget_activity((this))
-        IF (l_viewCompositeInterface = 0) THEN
-            jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Activity Null"), (this))
+        DO
+            l_inputMethodManager = jm_getSystemService_1__hU(ShowVirtualKeyboardRunnable__uget_activity((this)), Context__sget_INPUT_METHOD_SERVICE)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        l_view = jm_getView_0((l_viewCompositeInterface))
-        IF (jexc <> 0) THEN
+            l_viewCompositeInterface = ShowVirtualKeyboardRunnable__uget_activity((this))
+            IF (l_viewCompositeInterface = 0) THEN
+                jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Activity Null"), (this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            l_view = jm_getView_0((l_viewCompositeInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_toggleSoftInputFromWindow_3__hUUI((l_inputMethodManager), jm_getWindowToken_0((l_view)), InputMethodManager__sget_SHOW_FORCED, 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                ShowVirtualKeyboardRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(ShowVirtualKeyboardRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                ShowVirtualKeyboardRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_toggleSoftInputFromWindow_3__hUUI((l_inputMethodManager), jm_getWindowToken_0((l_view)), InputMethodManager__sget_SHOW_FORCED, 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             ShowVirtualKeyboardRunnable__m_run_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(ShowVirtualKeyboardRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            ShowVirtualKeyboardRunnable__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ShowVirtualKeyboardRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
     ShowVirtualKeyboardRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION

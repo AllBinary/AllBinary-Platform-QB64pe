@@ -66,14 +66,14 @@ FUNCTION DamageableBaseBehavior__new_0&&
 END FUNCTION
 FUNCTION DamageableBaseBehavior__s_getInstance_0&&
     jdis = DamageableBaseBehavior__clinit
-    DamageableBaseBehavior__s_getInstance_0 = DamageableBaseBehavior__sget_instance
-    EXIT FUNCTION
+        DamageableBaseBehavior__s_getInstance_0 = DamageableBaseBehavior__sget_instance
+        EXIT FUNCTION
     DamageableBaseBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageableBaseBehavior__m_getName_0&& (this AS _INTEGER64)
-    DamageableBaseBehavior__m_getName_0 = jr_classNameOf((this))
-    EXIT FUNCTION
+        DamageableBaseBehavior__m_getName_0 = jr_classNameOf((this))
+        EXIT FUNCTION
     DamageableBaseBehavior__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,8 +88,8 @@ END FUNCTION
 FUNCTION DamageableBaseBehavior__m_getDamage_1__pI&& (this AS _INTEGER64, p_damageType AS _INTEGER64)
     DIM l_damageType AS _INTEGER64
     l_damageType = p_damageType
-    DamageableBaseBehavior__m_getDamage_1__pI = 6000
-    EXIT FUNCTION
+        DamageableBaseBehavior__m_getDamage_1__pI = 6000
+        EXIT FUNCTION
     DamageableBaseBehavior__m_getDamage_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

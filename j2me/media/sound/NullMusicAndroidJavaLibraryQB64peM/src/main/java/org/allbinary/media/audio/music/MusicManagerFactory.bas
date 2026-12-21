@@ -55,8 +55,8 @@ FUNCTION MusicManagerFactory__s_createMusicManager_1__pO&& (p_soundList AS _INTE
     DIM l_soundList AS _INTEGER64
     jdis = MusicManagerFactory__clinit
     l_soundList = p_soundList
-    MusicManagerFactory__s_createMusicManager_1__pO = MusicManager__new_2(jr_str("MusicService"), (l_soundList))
-    EXIT FUNCTION
+        MusicManagerFactory__s_createMusicManager_1__pO = MusicManager__new_2(jr_str("MusicService"), (l_soundList))
+        EXIT FUNCTION
     MusicManagerFactory__s_createMusicManager_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

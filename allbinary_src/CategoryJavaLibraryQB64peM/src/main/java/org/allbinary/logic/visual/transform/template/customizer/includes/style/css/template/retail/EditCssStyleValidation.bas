@@ -55,12 +55,12 @@ END FUNCTION
 FUNCTION EditCssStyleValidation__init_1&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    jdis = CssStyleValidation__init_1((this), (l_document))
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditCssStyleValidation__initFields((this))
+        jdis = CssStyleValidation__init_1((this), (l_document))
+        IF (jexc <> 0) THEN
+            EditCssStyleValidation__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditCssStyleValidation__initFields((this))
     EditCssStyleValidation__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,12 +79,12 @@ END FUNCTION
 FUNCTION EditCssStyleValidation__init_b_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    jdis = CssStyleValidation__init_1((this), (l_hashMap))
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditCssStyleValidation__initFields((this))
+        jdis = CssStyleValidation__init_1((this), (l_hashMap))
+        IF (jexc <> 0) THEN
+            EditCssStyleValidation__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditCssStyleValidation__initFields((this))
     EditCssStyleValidation__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -101,28 +101,28 @@ FUNCTION EditCssStyleValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditCssStyleValidation__m_isValid_0&& (this AS _INTEGER64)
-    EditCssStyleValidation__m_isValid_0 = CssStyleValidation__m_isValid_0((this))
-    EXIT FUNCTION
+        EditCssStyleValidation__m_isValid_0 = CssStyleValidation__m_isValid_0((this))
+        EXIT FUNCTION
     EditCssStyleValidation__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditCssStyleValidation__m_validationInfo_0&& (this AS _INTEGER64)
-    EditCssStyleValidation__m_validationInfo_0 = CssStyleValidation__m_validationInfo_0((this))
-    EXIT FUNCTION
+        EditCssStyleValidation__m_validationInfo_0 = CssStyleValidation__m_validationInfo_0((this))
+        EXIT FUNCTION
     EditCssStyleValidation__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditCssStyleValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    EditCssStyleValidation__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        EditCssStyleValidation__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     EditCssStyleValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditCssStyleValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    EditCssStyleValidation__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        EditCssStyleValidation__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     EditCssStyleValidation__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -132,59 +132,60 @@ FUNCTION EditCssStyleValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docu
     DIM l_styleNode AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N68596 AS _INTEGER64
+    DIM jfirst_N69724 AS _INTEGER64
     DIM l_styleDomNodeInterface AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), jgetf_NAME(StylesData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_styleNode = jm_createElement_1__hS((l_document), jgetf_NAME(StyleData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendChild_1__hO((l_node), (l_styleNode))
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendChild_1__hU((l_styleNode), jm_toXmlNode_1__hO(ColorsView__new_0, (l_document)))
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(EditCssStyleValidation__uget_cssStyleElementVector((this)))
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N68596 = -1
-    DO
-        IF (NOT jfirst_N68596) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N68596 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_styleDomNodeInterface = jm_get_1__hI(EditCssStyleValidation__uget_cssStyleElementVector((this)), (l_i))
+        l_node = jm_createElement_1__hS((l_document), jgetf_NAME(StylesData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            EXIT DO
+            EditCssStyleValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_styleNode), jm_toXmlNode_1__hO((l_styleDomNodeInterface), (l_document)))
+        l_styleNode = jm_createElement_1__hS((l_document), jgetf_NAME(StyleData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            EXIT DO
+            EditCssStyleValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        EditCssStyleValidation__m_toXmlNode_1__pO = 0
+        jdis = jm_appendChild_1__hO((l_node), (l_styleNode))
+        IF (jexc <> 0) THEN
+            EditCssStyleValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendChild_1__hU((l_styleNode), jm_toXmlNode_1__hO(ColorsView__new_0, (l_document)))
+        IF (jexc <> 0) THEN
+            EditCssStyleValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jm_size_0(EditCssStyleValidation__uget_cssStyleElementVector((this)))
+        IF (jexc <> 0) THEN
+            EditCssStyleValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_i = 0
+            jfirst_N69724 = -1
+            DO
+                IF (NOT jfirst_N69724) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N69724 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_styleDomNodeInterface = jm_get_1__hI(EditCssStyleValidation__uget_cssStyleElementVector((this)), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU((l_styleNode), jm_toXmlNode_1__hO((l_styleDomNodeInterface), (l_document)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            EditCssStyleValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        EditCssStyleValidation__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    EditCssStyleValidation__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     EditCssStyleValidation__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

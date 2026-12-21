@@ -74,8 +74,8 @@ FUNCTION LogFactory__s_getInstance_4__pSOSO&& (p_specialMessage AS _INTEGER64, p
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-    LogFactory__s_getInstance_4__pSOSO = Log__new_4((l_specialMessage), (l_anyType), (l_functionName), (l_exception))
-    EXIT FUNCTION
+        LogFactory__s_getInstance_4__pSOSO = Log__new_4((l_specialMessage), (l_anyType), (l_functionName), (l_exception))
+        EXIT FUNCTION
     LogFactory__s_getInstance_4__pSOSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,8 +87,8 @@ FUNCTION LogFactory__s_getInstanceF_3__pSOS&& (p_specialMessage AS _INTEGER64, p
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    LogFactory__s_getInstanceF_3__pSOS = LogFactory__sget_LOG
-    EXIT FUNCTION
+        LogFactory__s_getInstanceF_3__pSOS = LogFactory__sget_LOG
+        EXIT FUNCTION
     LogFactory__s_getInstanceF_3__pSOS = 0
     EXIT FUNCTION
 END FUNCTION

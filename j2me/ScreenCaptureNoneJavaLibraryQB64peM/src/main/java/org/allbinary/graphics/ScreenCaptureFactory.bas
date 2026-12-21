@@ -66,8 +66,8 @@ FUNCTION ScreenCaptureFactory__new_0&&
 END FUNCTION
 FUNCTION ScreenCaptureFactory__s_getInstance_0&&
     jdis = ScreenCaptureFactory__clinit
-    ScreenCaptureFactory__s_getInstance_0 = ScreenCaptureFactory__sget_instance
-    EXIT FUNCTION
+        ScreenCaptureFactory__s_getInstance_0 = ScreenCaptureFactory__sget_instance
+        EXIT FUNCTION
     ScreenCaptureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

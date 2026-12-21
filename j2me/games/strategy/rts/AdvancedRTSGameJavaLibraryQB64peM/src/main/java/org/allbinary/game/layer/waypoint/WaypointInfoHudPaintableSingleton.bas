@@ -66,8 +66,8 @@ FUNCTION WaypointInfoHudPaintableSingleton__new_0&&
 END FUNCTION
 FUNCTION WaypointInfoHudPaintableSingleton__s_getInstance_0&&
     jdis = WaypointInfoHudPaintableSingleton__clinit
-    WaypointInfoHudPaintableSingleton__s_getInstance_0 = WaypointInfoHudPaintableSingleton__sget_instance
-    EXIT FUNCTION
+        WaypointInfoHudPaintableSingleton__s_getInstance_0 = WaypointInfoHudPaintableSingleton__sget_instance
+        EXIT FUNCTION
     WaypointInfoHudPaintableSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

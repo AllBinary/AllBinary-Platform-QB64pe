@@ -40,7 +40,7 @@ FUNCTION AuthorizationType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = AuthorizationType__initFields((this))
-    jdis = AuthorizationType__uset_name((this), (l_name))
+        jdis = AuthorizationType__uset_name((this), (l_name))
     AuthorizationType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION AuthorizationType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AuthorizationType__m_toString_0&& (this AS _INTEGER64)
-    AuthorizationType__m_toString_0 = AuthorizationType__uget_name((this))
-    EXIT FUNCTION
+        AuthorizationType__m_toString_0 = AuthorizationType__uget_name((this))
+        EXIT FUNCTION
     AuthorizationType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

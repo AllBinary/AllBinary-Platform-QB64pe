@@ -72,8 +72,8 @@ FUNCTION NullServiceReferenceFactory__new_0&&
 END FUNCTION
 FUNCTION NullServiceReferenceFactory__s_getInstance_0&&
     jdis = NullServiceReferenceFactory__clinit
-    NullServiceReferenceFactory__s_getInstance_0 = NullServiceReferenceFactory__sget_instance
-    EXIT FUNCTION
+        NullServiceReferenceFactory__s_getInstance_0 = NullServiceReferenceFactory__sget_instance
+        EXIT FUNCTION
     NullServiceReferenceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

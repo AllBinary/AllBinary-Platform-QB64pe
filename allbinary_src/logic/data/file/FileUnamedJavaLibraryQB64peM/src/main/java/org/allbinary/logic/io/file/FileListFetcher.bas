@@ -72,8 +72,8 @@ FUNCTION FileListFetcher__new_0&&
 END FUNCTION
 FUNCTION FileListFetcher__s_getInstance_0&&
     jdis = FileListFetcher__clinit
-    FileListFetcher__s_getInstance_0 = FileListFetcher__sget_instance
-    EXIT FUNCTION
+        FileListFetcher__s_getInstance_0 = FileListFetcher__sget_instance
+        EXIT FUNCTION
     FileListFetcher__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,35 +82,35 @@ FUNCTION FileListFetcher__m_getFiles_1__pS&& (this AS _INTEGER64, p_path AS _INT
     DIM l_files AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_path = p_path
-    DO
-        l_files = jm_search_1__hU(FileListFetcher__uget_subDirectory((this)), AbFile__s_createAbFile_1__hS((l_path)))
-        IF (jexc <> 0) THEN
+        DO
+            l_files = jm_search_1__hU(FileListFetcher__uget_subDirectory((this)), AbFile__s_createAbFile_1__hS((l_path)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileListFetcher__m_getFiles_1__pS = l_files
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_printStackTrace_0((l_e))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_1__pS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        FileListFetcher__m_getFiles_1__pS = l_files
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
             FileListFetcher__m_getFiles_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
-        IF (jexc <> 0) THEN
-            FileListFetcher__m_getFiles_1__pS = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
         FileListFetcher__m_getFiles_1__pS = 0
         EXIT FUNCTION
-    END IF
-    FileListFetcher__m_getFiles_1__pS = 0
-    EXIT FUNCTION
     FileListFetcher__m_getFiles_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -126,62 +126,63 @@ FUNCTION FileListFetcher__m_getFiles_2__pSA&& (this AS _INTEGER64, p_path AS _IN
     DIM l_e AS _INTEGER64
     l_path = p_path
     l_includeExtensions = p_includeExtensions
-    DO
-        l_includeExtensionBasicArrayList = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_size = jr_alen((l_includeExtensions))
-        l_index = 0
-        jfirst_N69323 = -1
         DO
-            IF (NOT jfirst_N69323) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N69323 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), jr_aget((l_includeExtensions), (l_index)))
+            l_includeExtensionBasicArrayList = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            l_size = jr_alen((l_includeExtensions))
+            
+                l_index = 0
+                jfirst_N69323 = -1
+                DO
+                    IF (NOT jfirst_N69323) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N69323 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), jr_aget((l_includeExtensions), (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileListFetcher__m_getFiles_2__pSA = l_files
+            EXIT FUNCTION
+            EXIT DO
         LOOP
-        IF (jexc <> 0) THEN
-            EXIT DO
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_printStackTrace_0((l_e))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_2__pSA = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_2__pSA = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        FileListFetcher__m_getFiles_2__pSA = l_files
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
             FileListFetcher__m_getFiles_2__pSA = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
-        IF (jexc <> 0) THEN
-            FileListFetcher__m_getFiles_2__pSA = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
         FileListFetcher__m_getFiles_2__pSA = 0
         EXIT FUNCTION
-    END IF
-    FileListFetcher__m_getFiles_2__pSA = 0
-    EXIT FUNCTION
     FileListFetcher__m_getFiles_2__pSA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -194,47 +195,47 @@ FUNCTION FileListFetcher__m_getFiles_2__pSS&& (this AS _INTEGER64, p_path AS _IN
     DIM l_e AS _INTEGER64
     l_path = p_path
     l_includeExtension = p_includeExtension
-    DO
-        l_includeExtensionBasicArrayList = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
+        DO
+            l_includeExtensionBasicArrayList = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), (l_includeExtension))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileListFetcher__m_getFiles_2__pSS = l_files
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_printStackTrace_0((l_e))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_2__pSS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_2__pSS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), (l_includeExtension))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        FileListFetcher__m_getFiles_2__pSS = l_files
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
             FileListFetcher__m_getFiles_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
-        IF (jexc <> 0) THEN
-            FileListFetcher__m_getFiles_2__pSS = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
         FileListFetcher__m_getFiles_2__pSS = 0
         EXIT FUNCTION
-    END IF
-    FileListFetcher__m_getFiles_2__pSS = 0
-    EXIT FUNCTION
     FileListFetcher__m_getFiles_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -249,47 +250,47 @@ FUNCTION FileListFetcher__m_getFiles_3__pSSS&& (this AS _INTEGER64, p_path AS _I
     l_path = p_path
     l_pathIncludes = p_pathIncludes
     l_includeExtension = p_includeExtension
-    DO
-        l_includeExtensionBasicArrayList = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
+        DO
+            l_includeExtensionBasicArrayList = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), (l_includeExtension))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2((l_includeExtensionBasicArrayList), (l_pathIncludes)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileListFetcher__m_getFiles_3__pSSS = l_files
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_printStackTrace_0((l_e))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_3__pSSS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getFiles_3__pSSS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), (l_includeExtension))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2((l_includeExtensionBasicArrayList), (l_pathIncludes)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        FileListFetcher__m_getFiles_3__pSSS = l_files
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
             FileListFetcher__m_getFiles_3__pSSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
-        IF (jexc <> 0) THEN
-            FileListFetcher__m_getFiles_3__pSSS = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
         FileListFetcher__m_getFiles_3__pSSS = 0
         EXIT FUNCTION
-    END IF
-    FileListFetcher__m_getFiles_3__pSSS = 0
-    EXIT FUNCTION
     FileListFetcher__m_getFiles_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -305,62 +306,63 @@ FUNCTION FileListFetcher__m_getTrackedFiles_2__pSA&& (this AS _INTEGER64, p_path
     DIM l_e AS _INTEGER64
     l_path = p_path
     l_includeExtensions = p_includeExtensions
-    DO
-        l_includeExtensionBasicArrayList = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_size = jr_alen((l_includeExtensions))
-        l_index = 0
-        jfirst_N70932 = -1
         DO
-            IF (NOT jfirst_N70932) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N70932 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), jr_aget((l_includeExtensions), (l_index)))
+            l_includeExtensionBasicArrayList = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            l_size = jr_alen((l_includeExtensions))
+            
+                l_index = 0
+                jfirst_N70932 = -1
+                DO
+                    IF (NOT jfirst_N70932) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N70932 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), jr_aget((l_includeExtensions), (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileListFetcher__m_getTrackedFiles_2__pSA = l_files
+            EXIT FUNCTION
+            EXIT DO
         LOOP
-        IF (jexc <> 0) THEN
-            EXIT DO
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_printStackTrace_0((l_e))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getTrackedFiles_2__pSA = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getTrackedFiles_2__pSA = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        FileListFetcher__m_getTrackedFiles_2__pSA = l_files
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
             FileListFetcher__m_getTrackedFiles_2__pSA = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
-        IF (jexc <> 0) THEN
-            FileListFetcher__m_getTrackedFiles_2__pSA = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
         FileListFetcher__m_getTrackedFiles_2__pSA = 0
         EXIT FUNCTION
-    END IF
-    FileListFetcher__m_getTrackedFiles_2__pSA = 0
-    EXIT FUNCTION
     FileListFetcher__m_getTrackedFiles_2__pSA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -373,47 +375,47 @@ FUNCTION FileListFetcher__m_getTrackedFiles_2__pSS&& (this AS _INTEGER64, p_path
     DIM l_e AS _INTEGER64
     l_path = p_path
     l_includeExtension = p_includeExtension
-    DO
-        l_includeExtensionBasicArrayList = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
+        DO
+            l_includeExtensionBasicArrayList = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), (l_includeExtension))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileListFetcher__m_getTrackedFiles_2__pSS = l_files
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_printStackTrace_0((l_e))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getTrackedFiles_2__pSS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getTrackedFiles_2__pSS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_add_1__hS((l_includeExtensionBasicArrayList), (l_includeExtension))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1((l_includeExtensionBasicArrayList)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        FileListFetcher__m_getTrackedFiles_2__pSS = l_files
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
             FileListFetcher__m_getTrackedFiles_2__pSS = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
-        IF (jexc <> 0) THEN
-            FileListFetcher__m_getTrackedFiles_2__pSS = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
         FileListFetcher__m_getTrackedFiles_2__pSS = 0
         EXIT FUNCTION
-    END IF
-    FileListFetcher__m_getTrackedFiles_2__pSS = 0
-    EXIT FUNCTION
     FileListFetcher__m_getTrackedFiles_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -423,39 +425,39 @@ FUNCTION FileListFetcher__m_getDirectories_1__pS&& (this AS _INTEGER64, p_path A
     DIM l_files AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_path = p_path
-    DO
-        l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryBooleanFileVisitor__new_0)
-        IF (jexc <> 0) THEN
+        DO
+            l_visitorFileFilter = VisitorFileFilter__new_1(DirectoryBooleanFileVisitor__new_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            FileListFetcher__m_getDirectories_1__pS = l_files
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_printStackTrace_0((l_e))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getDirectories_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
+            IF (jexc <> 0) THEN
+                FileListFetcher__m_getDirectories_1__pS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_files = jm_search_2__hOU(FileListFetcher__uget_subDirectory((this)), (l_visitorFileFilter), AbFile__s_createAbFile_1__hS((l_path)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        FileListFetcher__m_getDirectories_1__pS = l_files
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_printStackTrace_0((l_e))
         IF (jexc <> 0) THEN
             FileListFetcher__m_getDirectories_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_println(jr_concat(jr_concat(jr_concat(jr_str("Error: "), jr_strOf((l_e))), jr_str(CHR$(10) + "Msg: ")), jm_getMessage_0((l_e))))
-        IF (jexc <> 0) THEN
-            FileListFetcher__m_getDirectories_1__pS = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
         FileListFetcher__m_getDirectories_1__pS = 0
         EXIT FUNCTION
-    END IF
-    FileListFetcher__m_getDirectories_1__pS = 0
-    EXIT FUNCTION
     FileListFetcher__m_getDirectories_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

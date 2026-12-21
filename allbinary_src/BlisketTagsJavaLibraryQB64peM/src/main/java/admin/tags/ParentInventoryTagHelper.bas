@@ -66,8 +66,8 @@ FUNCTION ParentInventoryTagHelper__new_0&&
 END FUNCTION
 FUNCTION ParentInventoryTagHelper__s_getInstance_0&&
     jdis = ParentInventoryTagHelper__clinit
-    ParentInventoryTagHelper__s_getInstance_0 = ParentInventoryTagHelper__sget_instance
-    EXIT FUNCTION
+        ParentInventoryTagHelper__s_getInstance_0 = ParentInventoryTagHelper__sget_instance
+        EXIT FUNCTION
     ParentInventoryTagHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,49 +77,49 @@ FUNCTION ParentInventoryTagHelper__m_isValid_2__pOO&& (this AS _INTEGER64, p_tag
     DIM l_stringBuffer AS _INTEGER64
     l_tagClass = p_tagClass
     l_parentTag = p_parentTag
-    IF (l_parentTag = 0) THEN
-        jdis = jthrow(Exception__new_1(jr_str("Must have parent tag.")))
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
+        IF (l_parentTag = 0) THEN
+            jdis = jthrow(Exception__new_1(jr_str("Must have parent tag.")))
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jnot(((-jisa(jclass((l_parentTag)), (jcid_HelperTag))))) <> 0) THEN
+            l_stringBuffer = StringMaker__new_0
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Must have at least a "))
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("tags.HelperTag"))
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" as parent"))
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("and not: "))
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((l_parentTag)))
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jthrow(Exception__new_1(jm_toString_0((l_stringBuffer))))
+            IF (jexc <> 0) THEN
+                ParentInventoryTagHelper__m_isValid_2__pOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSEIF (jnot(((-jisa(jclass((l_parentTag)), (jcid_HelperTag))))) <> 0) THEN
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Must have at least a "))
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("tags.HelperTag"))
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" as parent"))
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("and not: "))
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((l_parentTag)))
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jthrow(Exception__new_1(jm_toString_0((l_stringBuffer))))
-        IF (jexc <> 0) THEN
-            ParentInventoryTagHelper__m_isValid_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     ParentInventoryTagHelper__m_isValid_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,8 +52,8 @@ FUNCTION NoMagneticFieldSensor__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoMagneticFieldSensor__m_getOrientation_0&& (this AS _INTEGER64)
-    NoMagneticFieldSensor__m_getOrientation_0 = Orientation__sget_NONE
-    EXIT FUNCTION
+        NoMagneticFieldSensor__m_getOrientation_0 = Orientation__sget_NONE
+        EXIT FUNCTION
     NoMagneticFieldSensor__m_getOrientation_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -44,12 +44,12 @@ FUNCTION ErrorSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ErrorSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/error.wav"))
-    IF (jexc <> 0) THEN
-        ErrorSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ErrorSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/error.wav"))
+        IF (jexc <> 0) THEN
+            ErrorSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ErrorSound__initFields((this))
     ErrorSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION ErrorSound__new_0&&
 END FUNCTION
 FUNCTION ErrorSound__s_getInstance_0&&
     jdis = ErrorSound__clinit
-    ErrorSound__s_getInstance_0 = ErrorSound__sget_soundInterface
-    EXIT FUNCTION
+        ErrorSound__s_getInstance_0 = ErrorSound__sget_soundInterface
+        EXIT FUNCTION
     ErrorSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

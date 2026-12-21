@@ -40,26 +40,26 @@ FUNCTION RealTimeStoreFrontStatistics__init_1&& (this AS _INTEGER64, p_storeFron
         EXIT FUNCTION
     END IF
     jdis = RealTimeStoreFrontStatistics__initFields((this))
-    jdis = RealTimeStoreFrontStatistics__uset_storeFrontAdvertisementsStatisticsInterface((this), StoreFrontAdvertisementsStatistics__new_1((l_storeFrontInterface)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RealTimeStoreFrontStatistics__uset_storeFrontUsersStatisticsInterface((this), StoreFrontUsersStatistics__new_1((l_storeFrontInterface)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RealTimeStoreFrontStatistics__uset_storeFrontInventoryStatisticsInterface((this), StoreFrontInventoryStatistics__new_1((l_storeFrontInterface)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RealTimeStoreFrontStatistics__uset_storeFrontOrderHistoryStatisticsInterface((this), StoreFrontOrdersHistoryStatistics__new_1((l_storeFrontInterface)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RealTimeStoreFrontStatistics__uset_storeFrontAdvertisementsStatisticsInterface((this), StoreFrontAdvertisementsStatistics__new_1((l_storeFrontInterface)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatistics__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RealTimeStoreFrontStatistics__uset_storeFrontUsersStatisticsInterface((this), StoreFrontUsersStatistics__new_1((l_storeFrontInterface)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatistics__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RealTimeStoreFrontStatistics__uset_storeFrontInventoryStatisticsInterface((this), StoreFrontInventoryStatistics__new_1((l_storeFrontInterface)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatistics__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RealTimeStoreFrontStatistics__uset_storeFrontOrderHistoryStatisticsInterface((this), StoreFrontOrdersHistoryStatistics__new_1((l_storeFrontInterface)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatistics__init_1 = 0
+            EXIT FUNCTION
+        END IF
     RealTimeStoreFrontStatistics__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,26 +76,26 @@ FUNCTION RealTimeStoreFrontStatistics__new_1&& (p_storeFrontInterface AS _INTEGE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RealTimeStoreFrontStatistics__m_getAdvertisements_0&& (this AS _INTEGER64)
-    RealTimeStoreFrontStatistics__m_getAdvertisements_0 = RealTimeStoreFrontStatistics__uget_storeFrontAdvertisementsStatisticsInterface((this))
-    EXIT FUNCTION
+        RealTimeStoreFrontStatistics__m_getAdvertisements_0 = RealTimeStoreFrontStatistics__uget_storeFrontAdvertisementsStatisticsInterface((this))
+        EXIT FUNCTION
     RealTimeStoreFrontStatistics__m_getAdvertisements_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RealTimeStoreFrontStatistics__m_getUsers_0&& (this AS _INTEGER64)
-    RealTimeStoreFrontStatistics__m_getUsers_0 = RealTimeStoreFrontStatistics__uget_storeFrontUsersStatisticsInterface((this))
-    EXIT FUNCTION
+        RealTimeStoreFrontStatistics__m_getUsers_0 = RealTimeStoreFrontStatistics__uget_storeFrontUsersStatisticsInterface((this))
+        EXIT FUNCTION
     RealTimeStoreFrontStatistics__m_getUsers_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RealTimeStoreFrontStatistics__m_getInventory_0&& (this AS _INTEGER64)
-    RealTimeStoreFrontStatistics__m_getInventory_0 = RealTimeStoreFrontStatistics__uget_storeFrontInventoryStatisticsInterface((this))
-    EXIT FUNCTION
+        RealTimeStoreFrontStatistics__m_getInventory_0 = RealTimeStoreFrontStatistics__uget_storeFrontInventoryStatisticsInterface((this))
+        EXIT FUNCTION
     RealTimeStoreFrontStatistics__m_getInventory_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RealTimeStoreFrontStatistics__m_getOrders_0&& (this AS _INTEGER64)
-    RealTimeStoreFrontStatistics__m_getOrders_0 = RealTimeStoreFrontStatistics__uget_storeFrontOrderHistoryStatisticsInterface((this))
-    EXIT FUNCTION
+        RealTimeStoreFrontStatistics__m_getOrders_0 = RealTimeStoreFrontStatistics__uget_storeFrontOrderHistoryStatisticsInterface((this))
+        EXIT FUNCTION
     RealTimeStoreFrontStatistics__m_getOrders_0 = 0
     EXIT FUNCTION
 END FUNCTION

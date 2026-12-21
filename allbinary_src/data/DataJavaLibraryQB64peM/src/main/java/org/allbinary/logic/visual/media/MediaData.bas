@@ -53,18 +53,18 @@ FUNCTION MediaData__init_1&& (this AS _INTEGER64, p_a_Name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = MediaData__initFields((this))
-    jdis = MediaData__uset_name((this), (l_a_Name))
-    jdis = MediaData__uset_extension((this), jr_concat(jr_str("."), MediaData__uget_name((this))))
-    jdis = MediaData__uset_type((this), jgetf_NOT_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        MediaData__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO(MediaData__sget_hashMap, (l_a_Name), (this))
-    IF (jexc <> 0) THEN
-        MediaData__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = MediaData__uset_name((this), (l_a_Name))
+        jdis = MediaData__uset_extension((this), jr_concat(jr_str("."), MediaData__uget_name((this))))
+        jdis = MediaData__uset_type((this), jgetf_NOT_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            MediaData__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO(MediaData__sget_hashMap, (l_a_Name), (this))
+        IF (jexc <> 0) THEN
+            MediaData__init_1 = 0
+            EXIT FUNCTION
+        END IF
     MediaData__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,38 +81,38 @@ FUNCTION MediaData__new_1&& (p_a_Name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaData__m_getName_0&& (this AS _INTEGER64)
-    MediaData__m_getName_0 = MediaData__uget_name((this))
-    EXIT FUNCTION
+        MediaData__m_getName_0 = MediaData__uget_name((this))
+        EXIT FUNCTION
     MediaData__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaData__m_getType_0&& (this AS _INTEGER64)
-    MediaData__m_getType_0 = MediaData__uget_type((this))
-    EXIT FUNCTION
+        MediaData__m_getType_0 = MediaData__uget_type((this))
+        EXIT FUNCTION
     MediaData__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaData__m_getExtension_0&& (this AS _INTEGER64)
-    MediaData__m_getExtension_0 = MediaData__uget_extension((this))
-    EXIT FUNCTION
+        MediaData__m_getExtension_0 = MediaData__uget_extension((this))
+        EXIT FUNCTION
     MediaData__m_getExtension_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaData__m_isConvertableTo_1__pO&& (this AS _INTEGER64, p_mediaData AS _INTEGER64)
     DIM l_mediaData AS _INTEGER64
     l_mediaData = p_mediaData
-    IF ((this = jgetf_GIF(MediaDataFactory__s_getInstance_0)) _ANDALSO (l_mediaData = jgetf_JPG(MediaDataFactory__s_getInstance_0))) THEN
-        MediaData__m_isConvertableTo_1__pO = 1
+        IF ((this = jgetf_GIF(MediaDataFactory__s_getInstance_0)) _ANDALSO (l_mediaData = jgetf_JPG(MediaDataFactory__s_getInstance_0))) THEN
+            MediaData__m_isConvertableTo_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        MediaData__m_isConvertableTo_1__pO = 0
         EXIT FUNCTION
-    END IF
-    MediaData__m_isConvertableTo_1__pO = 0
-    EXIT FUNCTION
     MediaData__m_isConvertableTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaData__m_toString_0&& (this AS _INTEGER64)
-    MediaData__m_toString_0 = jm_getName_0((this))
-    EXIT FUNCTION
+        MediaData__m_toString_0 = jm_getName_0((this))
+        EXIT FUNCTION
     MediaData__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -121,35 +121,35 @@ FUNCTION MediaData__s_get_1__pS&& (p_a_Name AS _INTEGER64)
     DIM l_mediaData AS _INTEGER64
     jdis = MediaData__clinit
     l_a_Name = p_a_Name
-    l_mediaData = jm_get_1__hS(MediaData__sget_hashMap, (l_a_Name))
-    IF (jexc <> 0) THEN
-        MediaData__s_get_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_mediaData <> 0) THEN
-        MediaData__s_get_1__pS = l_mediaData
-        EXIT FUNCTION
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_str("No Such MediaData")))
+        l_mediaData = jm_get_1__hS(MediaData__sget_hashMap, (l_a_Name))
         IF (jexc <> 0) THEN
             MediaData__s_get_1__pS = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (l_mediaData <> 0) THEN
+            MediaData__s_get_1__pS = l_mediaData
+            EXIT FUNCTION
+        ELSE
+            jdis = jthrow(Exception__new_1(jr_str("No Such MediaData")))
+            IF (jexc <> 0) THEN
+                MediaData__s_get_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     MediaData__s_get_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaData__s_getDefault_0&&
     jdis = MediaData__clinit
-    MediaData__s_getDefault_0 = jgetf_JPG(MediaDataFactory__s_getInstance_0)
-    EXIT FUNCTION
+        MediaData__s_getDefault_0 = jgetf_JPG(MediaDataFactory__s_getInstance_0)
+        EXIT FUNCTION
     MediaData__s_getDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MediaData__s_toHashMap_0&&
     jdis = MediaData__clinit
-    MediaData__s_toHashMap_0 = MediaData__sget_hashMap
-    EXIT FUNCTION
+        MediaData__s_toHashMap_0 = MediaData__sget_hashMap
+        EXIT FUNCTION
     MediaData__s_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -33,24 +33,24 @@ END FUNCTION
 FUNCTION BasicArrayListS__init_1&& (this AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_size AS _INTEGER64
     l_size = p_size
-    jdis = BasicArrayList__init_1((this), jgetf_NULL_OBJECT_ARRAY(NullUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        BasicArrayListS__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicArrayListS__initFields((this))
-    IF (l_size < 0) THEN
-        jdis = jthrow(IllegalArgumentException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Init Size Exception: ")), (l_size)))))
+        jdis = BasicArrayList__init_1((this), jgetf_NULL_OBJECT_ARRAY(NullUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             BasicArrayListS__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = BasicArrayListS__uset_objectArray((this), jr_newArray((l_size)))
-    IF (jexc <> 0) THEN
-        BasicArrayListS__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicArrayListS__initFields((this))
+        IF (l_size < 0) THEN
+            jdis = jthrow(IllegalArgumentException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Init Size Exception: ")), (l_size)))))
+            IF (jexc <> 0) THEN
+                BasicArrayListS__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = BasicArrayListS__uset_objectArray((this), jr_newArray((l_size)))
+        IF (jexc <> 0) THEN
+            BasicArrayListS__init_1 = 0
+            EXIT FUNCTION
+        END IF
     BasicArrayListS__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

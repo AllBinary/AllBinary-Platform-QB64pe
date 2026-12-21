@@ -72,16 +72,16 @@ FUNCTION OpenGLESImageExclusionUtil__new_0&&
 END FUNCTION
 FUNCTION OpenGLESImageExclusionUtil__s_getInstance_0&&
     jdis = OpenGLESImageExclusionUtil__clinit
-    OpenGLESImageExclusionUtil__s_getInstance_0 = OpenGLESImageExclusionUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLESImageExclusionUtil__s_getInstance_0 = OpenGLESImageExclusionUtil__sget_instance
+        EXIT FUNCTION
     OpenGLESImageExclusionUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-    OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
-    EXIT FUNCTION
+        OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
+        EXIT FUNCTION
     OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

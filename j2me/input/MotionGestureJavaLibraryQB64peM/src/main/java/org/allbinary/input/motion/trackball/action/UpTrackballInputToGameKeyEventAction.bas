@@ -45,25 +45,25 @@ FUNCTION UpTrackballInputToGameKeyEventAction__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION UpTrackballInputToGameKeyEventAction__s_getInstance_0&&
     jdis = UpTrackballInputToGameKeyEventAction__clinit
-    IF (UpTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = UpTrackballInputToGameKeyEventAction__sset_instance(UpTrackballInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            UpTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (UpTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = UpTrackballInputToGameKeyEventAction__sset_instance(UpTrackballInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                UpTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    UpTrackballInputToGameKeyEventAction__s_getInstance_0 = UpTrackballInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        UpTrackballInputToGameKeyEventAction__s_getInstance_0 = UpTrackballInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     UpTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpTrackballInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Up Action"), jgetf_UP(TrackballMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        UpTrackballInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UpTrackballInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Up Action"), jgetf_UP(TrackballMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            UpTrackballInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UpTrackballInputToGameKeyEventAction__initFields((this))
     UpTrackballInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -76,60 +76,61 @@ FUNCTION AnyRandomDropCellPositionGenerator__m_update_2__pOO&& (this AS _INTEGER
     DIM jfirst_N71238 AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
     l_geographicMapInterface = p_geographicMapInterface
-    jdis = AnyRandomDropCellPositionGenerator__uset_geographicMapInterface((this), (l_geographicMapInterface))
-    l_basicGeographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
-    IF (jexc <> 0) THEN
-        AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_randomFactory = MyRandomFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
-    IF (jexc <> 0) THEN
-        AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_total = ji((jm_getColumns_0((l_tiledLayer)) * jm_getRows_0((l_tiledLayer))))
-    IF (jexc <> 0) THEN
-        AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_randomColumn = 0
-    l_randomRow = 0
-    l_geographicMapCellPosition = 0
-    l_index = l_total
-    jfirst_N71238 = -1
-    DO
-        jfirst_N71238 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        l_randomColumn = jm_getAbsoluteNextInt_1__hI((l_randomFactory), jm_getColumns_0((l_tiledLayer)))
+        jdis = AnyRandomDropCellPositionGenerator__uset_geographicMapInterface((this), (l_geographicMapInterface))
+        l_basicGeographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        l_randomRow = jm_getAbsoluteNextInt_1__hI((l_randomFactory), jm_getRows_0((l_tiledLayer)))
+        l_randomFactory = MyRandomFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        l_geographicMapCellPosition = jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_randomColumn), (l_randomRow))
+        l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isDropAllowedAt_1__hO((this), (l_geographicMapCellPosition)) <> 0) THEN
-            jdis = jm_add_1__hO(AnyRandomDropCellPositionGenerator__uget_list((this)), (l_geographicMapCellPosition))
+        l_total = ji((jm_getColumns_0((l_tiledLayer)) * jm_getRows_0((l_tiledLayer))))
+        IF (jexc <> 0) THEN
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_randomColumn = 0
+        l_randomRow = 0
+        l_geographicMapCellPosition = 0
+        
+            l_index = l_total
+            jfirst_N71238 = -1
+            DO
+                jfirst_N71238 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_randomColumn = jm_getAbsoluteNextInt_1__hI((l_randomFactory), jm_getColumns_0((l_tiledLayer)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            l_randomRow = jm_getAbsoluteNextInt_1__hI((l_randomFactory), jm_getRows_0((l_tiledLayer)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_geographicMapCellPosition = jm_getAt_2__hII((l_basicGeographicMapCellPositionFactory), (l_randomColumn), (l_randomRow))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isDropAllowedAt_1__hO((this), (l_geographicMapCellPosition)) <> 0) THEN
+                jdis = jm_add_1__hO(AnyRandomDropCellPositionGenerator__uget_list((this)), (l_geographicMapCellPosition))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     AnyRandomDropCellPositionGenerator__m_update_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -54,9 +54,9 @@ FUNCTION HighScores__init_3&& (this AS _INTEGER64, p_name AS _INTEGER64, p_headi
         EXIT FUNCTION
     END IF
     jdis = HighScores__initFields((this))
-    jdis = HighScores__uset_name((this), (l_name))
-    jdis = HighScores__uset_heading((this), (l_heading))
-    jdis = HighScores__uset_columnTwoHeading((this), (l_columnTwoHeading))
+        jdis = HighScores__uset_name((this), (l_name))
+        jdis = HighScores__uset_heading((this), (l_heading))
+        jdis = HighScores__uset_columnTwoHeading((this), (l_columnTwoHeading))
     HighScores__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,99 +75,99 @@ END FUNCTION
 FUNCTION HighScores__m_setList_1__pO&& (this AS _INTEGER64, p_orderedHighScoresList AS _INTEGER64)
     DIM l_orderedHighScoresList AS _INTEGER64
     l_orderedHighScoresList = p_orderedHighScoresList
-    jdis = HighScores__uset_orderedHighScoresList((this), (l_orderedHighScoresList))
+        jdis = HighScores__uset_orderedHighScoresList((this), (l_orderedHighScoresList))
     HighScores__m_setList_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getList_0&& (this AS _INTEGER64)
-    HighScores__m_getList_0 = HighScores__uget_orderedHighScoresList((this))
-    EXIT FUNCTION
+        HighScores__m_getList_0 = HighScores__uget_orderedHighScoresList((this))
+        EXIT FUNCTION
     HighScores__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getName_0&& (this AS _INTEGER64)
-    HighScores__m_getName_0 = HighScores__uget_name((this))
-    EXIT FUNCTION
+        HighScores__m_getName_0 = HighScores__uget_name((this))
+        EXIT FUNCTION
     HighScores__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getTotal_0&& (this AS _INTEGER64)
-    HighScores__m_getTotal_0 = jm_size_0(jm_getList_0((this)))
-    EXIT FUNCTION
+        HighScores__m_getTotal_0 = jm_size_0(jm_getList_0((this)))
+        EXIT FUNCTION
     HighScores__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_addHighScore_1__pO&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
     DIM l_newHighScore AS _INTEGER64
     l_newHighScore = p_newHighScore
-    jdis = jm_add_1__hO(HighScores__uget_orderedHighScoresList((this)), (l_newHighScore))
-    IF (jexc <> 0) THEN
-        HighScores__m_addHighScore_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(HighScores__uget_orderedHighScoresList((this)), (l_newHighScore))
+        IF (jexc <> 0) THEN
+            HighScores__m_addHighScore_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HighScores__m_addHighScore_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getHeading_0&& (this AS _INTEGER64)
-    HighScores__m_getHeading_0 = HighScores__uget_heading((this))
-    EXIT FUNCTION
+        HighScores__m_getHeading_0 = HighScores__uget_heading((this))
+        EXIT FUNCTION
     HighScores__m_getHeading_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getColumnOneHeading_0&& (this AS _INTEGER64)
-    HighScores__m_getColumnOneHeading_0 = HighScores__uget_columnOneHeading((this))
-    EXIT FUNCTION
+        HighScores__m_getColumnOneHeading_0 = HighScores__uget_columnOneHeading((this))
+        EXIT FUNCTION
     HighScores__m_getColumnOneHeading_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_getColumnTwoHeading_0&& (this AS _INTEGER64)
-    HighScores__m_getColumnTwoHeading_0 = HighScores__uget_columnTwoHeading((this))
-    EXIT FUNCTION
+        HighScores__m_getColumnTwoHeading_0 = HighScores__uget_columnTwoHeading((this))
+        EXIT FUNCTION
     HighScores__m_getColumnTwoHeading_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_isBestScore_1__pO&& (this AS _INTEGER64, p_newHighScore AS _INTEGER64)
     DIM l_newHighScore AS _INTEGER64
     l_newHighScore = p_newHighScore
-    HighScores__m_isBestScore_1__pO = 0
-    EXIT FUNCTION
+        HighScores__m_isBestScore_1__pO = 0
+        EXIT FUNCTION
     HighScores__m_isBestScore_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScores__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        HighScores__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            HighScores__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("HighScores: "))
+        IF (jexc <> 0) THEN
+            HighScores__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), HighScores__uget_heading((this)))
+        IF (jexc <> 0) THEN
+            HighScores__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            HighScores__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            HighScores__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(HighScores__uget_orderedHighScoresList((this))))
+        IF (jexc <> 0) THEN
+            HighScores__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        HighScores__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("HighScores: "))
-    IF (jexc <> 0) THEN
-        HighScores__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), HighScores__uget_heading((this)))
-    IF (jexc <> 0) THEN
-        HighScores__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        HighScores__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        HighScores__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(HighScores__uget_orderedHighScoresList((this))))
-    IF (jexc <> 0) THEN
-        HighScores__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    HighScores__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     HighScores__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

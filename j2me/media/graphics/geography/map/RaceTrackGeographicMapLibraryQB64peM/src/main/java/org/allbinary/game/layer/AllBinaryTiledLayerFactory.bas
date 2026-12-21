@@ -58,24 +58,24 @@ FUNCTION AllBinaryTiledLayerFactory__m_getInstance_2__pOO&& (this AS _INTEGER64,
     DIM l_tiledLayer AS _INTEGER64
     l_raceTrackInfo = p_raceTrackInfo
     l_raceTrackData = p_raceTrackData
-    l_allbinaryTiledLayer = 0
-    l_tiledLayer = jm_getInstance_1__hO(TiledLayerFactory__new_0, (l_raceTrackData))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayerFactory__m_getInstance_2__pOO = 0
+        l_allbinaryTiledLayer = 0
+        l_tiledLayer = jm_getInstance_1__hO(TiledLayerFactory__new_0, (l_raceTrackData))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayerFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_allbinaryTiledLayer = AllBinaryJ2METiledLayer__new_4(jm_getId_0((l_raceTrackData)), (l_tiledLayer), jm_getMapArray_0((l_raceTrackData)), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayerFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setCells_1__hU((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayerFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        AllBinaryTiledLayerFactory__m_getInstance_2__pOO = l_allbinaryTiledLayer
         EXIT FUNCTION
-    END IF
-    l_allbinaryTiledLayer = AllBinaryJ2METiledLayer__new_4(jm_getId_0((l_raceTrackData)), (l_tiledLayer), jm_getMapArray_0((l_raceTrackData)), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayerFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setCells_1__hU((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayerFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    AllBinaryTiledLayerFactory__m_getInstance_2__pOO = l_allbinaryTiledLayer
-    EXIT FUNCTION
     AllBinaryTiledLayerFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,28 +85,28 @@ FUNCTION AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO&& (this AS _INTEGER
     DIM l_tiledLayer AS _INTEGER64
     DIM l_allbinaryTiledLayer AS _INTEGER64
     l_raceTrackData = p_raceTrackData
-    l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_tiledLayer = jm_getMiniInstance_1__hO(TiledLayerFactory__new_0, (l_raceTrackData))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_allbinaryTiledLayer = AllBinaryJ2METiledLayer__new_4(jm_getAt_1__hI((l_smallIntegerSingletonFactory), ji((ji((jm_intValue_0(jm_getId_0((l_raceTrackData))) + 100)) + 1))), (l_tiledLayer), jm_getMapArray_0((l_raceTrackData)), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setCells_1__hU((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = l_allbinaryTiledLayer
         EXIT FUNCTION
-    END IF
-    l_tiledLayer = jm_getMiniInstance_1__hO(TiledLayerFactory__new_0, (l_raceTrackData))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_allbinaryTiledLayer = AllBinaryJ2METiledLayer__new_4(jm_getAt_1__hI((l_smallIntegerSingletonFactory), ji((ji((jm_intValue_0(jm_getId_0((l_raceTrackData))) + 100)) + 1))), (l_tiledLayer), jm_getMapArray_0((l_raceTrackData)), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setCells_1__hU((l_allbinaryTiledLayer), jm_getMapArray_0((l_raceTrackData)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = l_allbinaryTiledLayer
-    EXIT FUNCTION
     AllBinaryTiledLayerFactory__m_getMiniInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

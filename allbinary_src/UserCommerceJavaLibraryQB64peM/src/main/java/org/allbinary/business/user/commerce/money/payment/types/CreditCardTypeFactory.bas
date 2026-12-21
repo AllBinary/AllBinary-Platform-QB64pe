@@ -87,8 +87,8 @@ FUNCTION CreditCardTypeFactory__new_0&&
 END FUNCTION
 FUNCTION CreditCardTypeFactory__s_getInstance_0&&
     jdis = CreditCardTypeFactory__clinit
-    CreditCardTypeFactory__s_getInstance_0 = CreditCardTypeFactory__sget_instance
-    EXIT FUNCTION
+        CreditCardTypeFactory__s_getInstance_0 = CreditCardTypeFactory__sget_instance
+        EXIT FUNCTION
     CreditCardTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

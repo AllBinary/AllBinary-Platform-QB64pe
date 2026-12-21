@@ -38,51 +38,51 @@ FUNCTION TestInputAutomationWorker__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TestInputAutomationWorker__initFields((this))
-    jdis = TestInputAutomationWorker__uset_captureWorker((this), ScreenCaptureImagesWorker__new_0)
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TestInputAutomationWorker__uset_changedPixelsImageComparisonResultsWorker((this), SaveImageComparisonWorker__new_0)
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TestInputAutomationWorker__uset_saveMotionRectanglesAsImagesWorker((this), SaveMotionRectanglesResultsWorker__new_0)
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TestInputAutomationWorker__uset_moveMouseToFirstMotionRectanglesResultsWorker((this), TestInputForMotionRectanglesResultsWorker__new_0)
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_motionRectanglesWorker((this)), TestInputAutomationWorker__uget_saveMotionRectanglesAsImagesWorker((this)))
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_motionRectanglesWorker((this)), TestInputAutomationWorker__uget_moveMouseToFirstMotionRectanglesResultsWorker((this)))
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_imageComparisonWorker((this)), TestInputAutomationWorker__uget_changedPixelsImageComparisonResultsWorker((this)))
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_imageComparisonWorker((this)), TestInputAutomationWorker__uget_motionRectanglesWorker((this)))
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_captureWorker((this)), TestInputAutomationWorker__uget_imageComparisonWorker((this)))
-    IF (jexc <> 0) THEN
-        TestInputAutomationWorker__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TestInputAutomationWorker__uset_captureWorker((this), ScreenCaptureImagesWorker__new_0)
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TestInputAutomationWorker__uset_changedPixelsImageComparisonResultsWorker((this), SaveImageComparisonWorker__new_0)
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TestInputAutomationWorker__uset_saveMotionRectanglesAsImagesWorker((this), SaveMotionRectanglesResultsWorker__new_0)
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TestInputAutomationWorker__uset_moveMouseToFirstMotionRectanglesResultsWorker((this), TestInputForMotionRectanglesResultsWorker__new_0)
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_motionRectanglesWorker((this)), TestInputAutomationWorker__uget_saveMotionRectanglesAsImagesWorker((this)))
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_motionRectanglesWorker((this)), TestInputAutomationWorker__uget_moveMouseToFirstMotionRectanglesResultsWorker((this)))
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_imageComparisonWorker((this)), TestInputAutomationWorker__uget_changedPixelsImageComparisonResultsWorker((this)))
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_imageComparisonWorker((this)), TestInputAutomationWorker__uget_motionRectanglesWorker((this)))
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO(TestInputAutomationWorker__uget_captureWorker((this)), TestInputAutomationWorker__uget_imageComparisonWorker((this)))
+        IF (jexc <> 0) THEN
+            TestInputAutomationWorker__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TestInputAutomationWorker__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

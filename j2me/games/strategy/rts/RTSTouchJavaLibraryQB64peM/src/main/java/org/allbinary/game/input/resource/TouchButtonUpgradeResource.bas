@@ -45,18 +45,18 @@ FUNCTION TouchButtonUpgradeResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonUpgradeResource__s_getInstance_0&&
     jdis = TouchButtonUpgradeResource__clinit
-    TouchButtonUpgradeResource__s_getInstance_0 = TouchButtonUpgradeResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonUpgradeResource__s_getInstance_0 = TouchButtonUpgradeResource__sget_instance
+        EXIT FUNCTION
     TouchButtonUpgradeResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonUpgradeResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_upgrade_64_by_64.png"), jr_str("/touch_button_upgrade_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonUpgradeResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonUpgradeResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_upgrade_64_by_64.png"), jr_str("/touch_button_upgrade_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonUpgradeResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonUpgradeResource__initFields((this))
     TouchButtonUpgradeResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

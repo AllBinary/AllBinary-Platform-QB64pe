@@ -50,7 +50,7 @@ FUNCTION DemoGameRunnable__init_1&& (this AS _INTEGER64, p_demoCanvas AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = DemoGameRunnable__initFields((this))
-    jdis = DemoGameRunnable__uset_demoCanvas((this), (l_demoCanvas))
+        jdis = DemoGameRunnable__uset_demoCanvas((this), (l_demoCanvas))
     DemoGameRunnable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,44 +69,44 @@ END FUNCTION
 FUNCTION DemoGameRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        jdis = jm_setStartTime_1__hL(jm_getLoopTimeHelperP_0(DemoGameRunnable__uget_demoCanvas((this))), jm_setStartTime_0(DemoGameRunnable__uget_gameTickTimeDelayHelper((this))))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_setStartTime_1__hL(jm_getLoopTimeHelperP_0(DemoGameRunnable__uget_demoCanvas((this))), jm_setStartTime_0(DemoGameRunnable__uget_gameTickTimeDelayHelper((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_processGame_0(DemoGameRunnable__uget_demoCanvas((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                DemoGameRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(DemoGameRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                DemoGameRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_processGame_0(DemoGameRunnable__uget_demoCanvas((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             DemoGameRunnable__m_run_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(DemoGameRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            DemoGameRunnable__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        DemoGameRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
     DemoGameRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoGameRunnable__m_processLoopSleep_0&& (this AS _INTEGER64)
-    jdis = jm_processLoopSleep_0(DemoGameRunnable__uget_demoCanvas((this)))
-    IF (jexc <> 0) THEN
-        DemoGameRunnable__m_processLoopSleep_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processLoopSleep_0(DemoGameRunnable__uget_demoCanvas((this)))
+        IF (jexc <> 0) THEN
+            DemoGameRunnable__m_processLoopSleep_0 = 0
+            EXIT FUNCTION
+        END IF
     DemoGameRunnable__m_processLoopSleep_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -53,8 +53,8 @@ FUNCTION BasicColorUtilFactory__new_0&&
 END FUNCTION
 FUNCTION BasicColorUtilFactory__s_getInstance_0&&
     jdis = BasicColorUtilFactory__clinit
-    BasicColorUtilFactory__s_getInstance_0 = BasicColorUtil__s_getInstance_0
-    EXIT FUNCTION
+        BasicColorUtilFactory__s_getInstance_0 = BasicColorUtil__s_getInstance_0
+        EXIT FUNCTION
     BasicColorUtilFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

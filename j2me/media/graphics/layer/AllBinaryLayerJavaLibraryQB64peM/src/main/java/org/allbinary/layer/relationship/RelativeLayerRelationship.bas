@@ -43,13 +43,13 @@ FUNCTION RelativeLayerRelationship__init_3&& (this AS _INTEGER64, p_layer AS _IN
     l_layer = p_layer
     l_point = p_point
     l_typesAllowedList = p_typesAllowedList
-    jdis = RelativeRelationship__init_2((this), (l_point), (l_typesAllowedList))
-    IF (jexc <> 0) THEN
-        RelativeLayerRelationship__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RelativeLayerRelationship__initFields((this))
-    jdis = RelativeLayerRelationship__uset_layer((this), (l_layer))
+        jdis = RelativeRelationship__init_2((this), (l_point), (l_typesAllowedList))
+        IF (jexc <> 0) THEN
+            RelativeLayerRelationship__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RelativeLayerRelationship__initFields((this))
+        jdis = RelativeLayerRelationship__uset_layer((this), (l_layer))
     RelativeLayerRelationship__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,20 +66,20 @@ FUNCTION RelativeLayerRelationship__new_3&& (p_layer AS _INTEGER64, p_point AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeLayerRelationship__m_getX_0&& (this AS _INTEGER64)
-    RelativeLayerRelationship__m_getX_0 = ji((jm_getXP_0(RelativeLayerRelationship__uget_layer((this))) + RelativeRelationship__m_getX_0((this))))
-    EXIT FUNCTION
+        RelativeLayerRelationship__m_getX_0 = ji((jm_getXP_0(RelativeLayerRelationship__uget_layer((this))) + RelativeRelationship__m_getX_0((this))))
+        EXIT FUNCTION
     RelativeLayerRelationship__m_getX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeLayerRelationship__m_getY_0&& (this AS _INTEGER64)
-    RelativeLayerRelationship__m_getY_0 = ji((jm_getYP_0(RelativeLayerRelationship__uget_layer((this))) + RelativeRelationship__m_getY_0((this))))
-    EXIT FUNCTION
+        RelativeLayerRelationship__m_getY_0 = ji((jm_getYP_0(RelativeLayerRelationship__uget_layer((this))) + RelativeRelationship__m_getY_0((this))))
+        EXIT FUNCTION
     RelativeLayerRelationship__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeLayerRelationship__m_getZ_0&& (this AS _INTEGER64)
-    RelativeLayerRelationship__m_getZ_0 = ji((jm_getZP_0(RelativeLayerRelationship__uget_layer((this))) + RelativeRelationship__m_getZ_0((this))))
-    EXIT FUNCTION
+        RelativeLayerRelationship__m_getZ_0 = ji((jm_getZP_0(RelativeLayerRelationship__uget_layer((this))) + RelativeRelationship__m_getZ_0((this))))
+        EXIT FUNCTION
     RelativeLayerRelationship__m_getZ_0 = 0
     EXIT FUNCTION
 END FUNCTION

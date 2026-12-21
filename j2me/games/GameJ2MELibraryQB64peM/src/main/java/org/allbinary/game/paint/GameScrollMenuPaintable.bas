@@ -39,22 +39,22 @@ FUNCTION GameScrollMenuPaintable__init_4&& (this AS _INTEGER64, p_mainDemoStateP
     l_ownershipPaintable = p_ownershipPaintable
     l_helpPaintableInterface = p_helpPaintableInterface
     l_basicColor = p_basicColor
-    jdis = BasicGameDemoPaintable__init_3((this), (l_mainDemoStatePaintable), (l_ownershipPaintable), (l_helpPaintableInterface))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameScrollMenuPaintable__initFields((this))
-    jdis = jm_setColor_1__hO((this), (l_basicColor))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO(ColorChangeEventHandler__s_getInstance_0, (this))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicGameDemoPaintable__init_3((this), (l_mainDemoStatePaintable), (l_ownershipPaintable), (l_helpPaintableInterface))
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameScrollMenuPaintable__initFields((this))
+        jdis = jm_setColor_1__hO((this), (l_basicColor))
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO(ColorChangeEventHandler__s_getInstance_0, (this))
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__init_4 = 0
+            EXIT FUNCTION
+        END IF
     GameScrollMenuPaintable__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,11 +73,11 @@ END FUNCTION
 FUNCTION GameScrollMenuPaintable__m_setState_1__pI&& (this AS _INTEGER64, p_state AS _INTEGER64)
     DIM l_state AS _INTEGER64
     l_state = p_state
-    jdis = jm_setCurrentStatePaintable_1__hU((this), jm_getMainDemoStatePaintable_0((this)))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__m_setState_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setCurrentStatePaintable_1__hU((this), jm_getMainDemoStatePaintable_0((this)))
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__m_setState_1__pI = 0
+            EXIT FUNCTION
+        END IF
     GameScrollMenuPaintable__m_setState_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -95,64 +95,65 @@ FUNCTION GameScrollMenuPaintable__m_setColor_1__pO&& (this AS _INTEGER64, p_basi
     DIM l_item AS _INTEGER64
     DIM l_stringComponent AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74560 AS _INTEGER64
+    DIM jfirst_N74595 AS _INTEGER64
     l_basicColor = p_basicColor
-    l_mainGameDemoStatePaintable = jm_getMainDemoStatePaintable_0((this))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__m_setColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_formPaintable = jm_getMenuPaintableInterface_0((l_mainGameDemoStatePaintable))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__m_setColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_scrollSelectionForm = jm_getForm_0((l_formPaintable))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__m_setColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setBasicColorP_1__hO(jm_getOwnershipPaintableInterface_0((l_mainGameDemoStatePaintable)), (l_basicColor))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__m_setColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setButtonBasicColor_1__hO((l_scrollSelectionForm), (l_basicColor))
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__m_setColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_item = 0
-    l_stringComponent = 0
-    l_index = ji((jm_size_0((l_scrollSelectionForm)) - 1))
-    jfirst_N74560 = -1
-    DO
-        IF (NOT jfirst_N74560) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N74560 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_item = jm_get_1__hI((l_scrollSelectionForm), (l_index))
+        l_mainGameDemoStatePaintable = jm_getMainDemoStatePaintable_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_stringComponent = jm_getLabelStringComponent_0((l_item))
+        l_formPaintable = jm_getMenuPaintableInterface_0((l_mainGameDemoStatePaintable))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (l_stringComponent <> 0) THEN
-            jdis = jm_setForegroundBasicColor_1__hO((l_stringComponent), (l_basicColor))
+        l_scrollSelectionForm = jm_getForm_0((l_formPaintable))
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setBasicColorP_1__hO(jm_getOwnershipPaintableInterface_0((l_mainGameDemoStatePaintable)), (l_basicColor))
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setButtonBasicColor_1__hO((l_scrollSelectionForm), (l_basicColor))
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_item = 0
+        l_stringComponent = 0
+        
+            l_index = ji((jm_size_0((l_scrollSelectionForm)) - 1))
+            jfirst_N74595 = -1
+            DO
+                IF (NOT jfirst_N74595) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N74595 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_item = jm_get_1__hI((l_scrollSelectionForm), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            l_stringComponent = jm_getLabelStringComponent_0((l_item))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_stringComponent <> 0) THEN
+                jdis = jm_setForegroundBasicColor_1__hO((l_stringComponent), (l_basicColor))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GameScrollMenuPaintable__m_setColor_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GameScrollMenuPaintable__m_setColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
     GameScrollMenuPaintable__m_setColor_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

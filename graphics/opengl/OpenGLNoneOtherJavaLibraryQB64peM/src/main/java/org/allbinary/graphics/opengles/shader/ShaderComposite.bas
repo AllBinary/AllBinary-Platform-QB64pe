@@ -124,14 +124,14 @@ FUNCTION ShaderComposite__init_8&& (this AS _INTEGER64, p_requiresOpenGLVersion 
         EXIT FUNCTION
     END IF
     jdis = ShaderComposite__initFields((this))
-    jdis = ShaderComposite__uset_requiresOpenGLVersion((this), (l_requiresOpenGLVersion))
-    jdis = ShaderComposite__uset_shaderArray((this), (l_shaderArray))
-    jdis = ShaderComposite__uset_shaderInitializer((this), (l_shaderInitializer))
-    jdis = ShaderComposite__uset_compositeShaderUpdater((this), (l_compositeShaderUpdater))
-    jdis = ShaderComposite__uset_modelViewProjection((this), (l_modelViewProjection))
-    jdis = ShaderComposite__uset_colorOpenGLProcessor((this), (l_colorOpenGLProcessor))
-    jdis = ShaderComposite__uset_vertexOpenGLProcessor((this), (l_vertexOpenGLProcessor))
-    jdis = ShaderComposite__uset_disableProgramShaderOpenGLProcessor((this), (l_disableProgramShaderOpenGLProcessor))
+        jdis = ShaderComposite__uset_requiresOpenGLVersion((this), (l_requiresOpenGLVersion))
+        jdis = ShaderComposite__uset_shaderArray((this), (l_shaderArray))
+        jdis = ShaderComposite__uset_shaderInitializer((this), (l_shaderInitializer))
+        jdis = ShaderComposite__uset_compositeShaderUpdater((this), (l_compositeShaderUpdater))
+        jdis = ShaderComposite__uset_modelViewProjection((this), (l_modelViewProjection))
+        jdis = ShaderComposite__uset_colorOpenGLProcessor((this), (l_colorOpenGLProcessor))
+        jdis = ShaderComposite__uset_vertexOpenGLProcessor((this), (l_vertexOpenGLProcessor))
+        jdis = ShaderComposite__uset_disableProgramShaderOpenGLProcessor((this), (l_disableProgramShaderOpenGLProcessor))
     ShaderComposite__init_8 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -150,11 +150,11 @@ END FUNCTION
 FUNCTION ShaderComposite__m_init_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    jdis = ShaderComposite__uset_programHandle((this), jm_init_3__hOAU(ShaderComposite__uget_shaderInitializer((this)), (l_gl), ShaderComposite__uget_shaderArray((this)), jm_getArrayInstance_0(StringUtil__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        ShaderComposite__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ShaderComposite__uset_programHandle((this), jm_init_3__hOAU(ShaderComposite__uget_shaderInitializer((this)), (l_gl), ShaderComposite__uget_shaderArray((this)), jm_getArrayInstance_0(StringUtil__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            ShaderComposite__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ShaderComposite__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

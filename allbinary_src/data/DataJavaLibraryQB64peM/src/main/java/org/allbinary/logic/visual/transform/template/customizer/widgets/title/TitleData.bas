@@ -66,8 +66,8 @@ FUNCTION TitleData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TitleData__s_getInstance_0&&
     jdis = TitleData__clinit
-    TitleData__s_getInstance_0 = TitleData__sget_instance
-    EXIT FUNCTION
+        TitleData__s_getInstance_0 = TitleData__sget_instance
+        EXIT FUNCTION
     TitleData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

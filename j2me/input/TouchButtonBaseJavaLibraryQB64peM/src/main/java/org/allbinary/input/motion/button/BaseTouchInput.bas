@@ -64,14 +64,14 @@ FUNCTION BaseTouchInput__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseTouchInput__m_getList_0&& (this AS _INTEGER64)
-    BaseTouchInput__m_getList_0 = jm_getImmutableInstance_0(BaseTouchInput__uget_basicArrayListUtil((this)))
-    EXIT FUNCTION
+        BaseTouchInput__m_getList_0 = jm_getImmutableInstance_0(BaseTouchInput__uget_basicArrayListUtil((this)))
+        EXIT FUNCTION
     BaseTouchInput__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseTouchInput__m_toString_0&& (this AS _INTEGER64)
-    BaseTouchInput__m_toString_0 = jr_classNameOf((this))
-    EXIT FUNCTION
+        BaseTouchInput__m_toString_0 = jr_classNameOf((this))
+        EXIT FUNCTION
     BaseTouchInput__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

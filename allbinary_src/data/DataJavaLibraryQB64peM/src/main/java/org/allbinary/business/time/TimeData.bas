@@ -61,8 +61,8 @@ FUNCTION TimeData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TimeData__s_getInstance_0&&
     jdis = TimeData__clinit
-    TimeData__s_getInstance_0 = TimeData__sget_instance
-    EXIT FUNCTION
+        TimeData__s_getInstance_0 = TimeData__sget_instance
+        EXIT FUNCTION
     TimeData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

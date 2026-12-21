@@ -64,8 +64,8 @@ FUNCTION ExceptionUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ExceptionUtil__s_getInstance_0&&
     jdis = ExceptionUtil__clinit
-    ExceptionUtil__s_getInstance_0 = ExceptionUtil__sget_instance
-    EXIT FUNCTION
+        ExceptionUtil__s_getInstance_0 = ExceptionUtil__sget_instance
+        EXIT FUNCTION
     ExceptionUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,32 +97,32 @@ FUNCTION ExceptionUtil__m_getStackTrace_1__pO&& (this AS _INTEGER64, p_e AS _INT
     DIM l_printStream AS _INTEGER64
     DIM l_output AS _INTEGER64
     l_e = p_e
-    IF (l_e <> 0) THEN
-        l_byteArrayOutputStream = ByteArrayOutputStream__new_0
-        IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
+        IF (l_e <> 0) THEN
+            l_byteArrayOutputStream = ByteArrayOutputStream__new_0
+            IF (jexc <> 0) THEN
+                ExceptionUtil__m_getStackTrace_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_printStream = PrintStream__new_1((l_byteArrayOutputStream))
+            IF (jexc <> 0) THEN
+                ExceptionUtil__m_getStackTrace_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_printStackTrace_1__hO((l_e), (l_printStream))
+            IF (jexc <> 0) THEN
+                ExceptionUtil__m_getStackTrace_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_output = jm_toString_0((l_byteArrayOutputStream))
+            IF (jexc <> 0) THEN
+                ExceptionUtil__m_getStackTrace_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            ExceptionUtil__m_getStackTrace_1__pO = jr_newString1((l_output))
             EXIT FUNCTION
         END IF
-        l_printStream = PrintStream__new_1((l_byteArrayOutputStream))
-        IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_printStackTrace_1__hO((l_e), (l_printStream))
-        IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_output = jm_toString_0((l_byteArrayOutputStream))
-        IF (jexc <> 0) THEN
-            ExceptionUtil__m_getStackTrace_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        ExceptionUtil__m_getStackTrace_1__pO = jr_newString1((l_output))
+        ExceptionUtil__m_getStackTrace_1__pO = ExceptionUtil__uget_NONE((this))
         EXIT FUNCTION
-    END IF
-    ExceptionUtil__m_getStackTrace_1__pO = ExceptionUtil__uget_NONE((this))
-    EXIT FUNCTION
     ExceptionUtil__m_getStackTrace_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -32,17 +32,17 @@ FUNCTION AffiliateUser__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AffiliateUser__init_0&& (this AS _INTEGER64)
-    jdis = User__init_0((this))
-    IF (jexc <> 0) THEN
-        AffiliateUser__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AffiliateUser__initFields((this))
-    jdis = AffiliateUser__uset_affiliateSales((this), AffiliateSales__new_0)
-    IF (jexc <> 0) THEN
-        AffiliateUser__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = User__init_0((this))
+        IF (jexc <> 0) THEN
+            AffiliateUser__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AffiliateUser__initFields((this))
+        jdis = AffiliateUser__uset_affiliateSales((this), AffiliateSales__new_0)
+        IF (jexc <> 0) THEN
+            AffiliateUser__init_0 = 0
+            EXIT FUNCTION
+        END IF
     AffiliateUser__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,17 +61,17 @@ END FUNCTION
 FUNCTION AffiliateUser__init_1&& (this AS _INTEGER64, p_userHashMap AS _INTEGER64)
     DIM l_userHashMap AS _INTEGER64
     l_userHashMap = p_userHashMap
-    jdis = User__init_1((this), (l_userHashMap))
-    IF (jexc <> 0) THEN
-        AffiliateUser__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AffiliateUser__initFields((this))
-    jdis = AffiliateUser__uset_affiliateSales((this), AffiliateSales__new_0)
-    IF (jexc <> 0) THEN
-        AffiliateUser__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = User__init_1((this), (l_userHashMap))
+        IF (jexc <> 0) THEN
+            AffiliateUser__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AffiliateUser__initFields((this))
+        jdis = AffiliateUser__uset_affiliateSales((this), AffiliateSales__new_0)
+        IF (jexc <> 0) THEN
+            AffiliateUser__init_1 = 0
+            EXIT FUNCTION
+        END IF
     AffiliateUser__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,33 +90,33 @@ END FUNCTION
 FUNCTION AffiliateUser__m_validateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
-    jdis = User__m_validateSession_1__hO((this), (l_weblisketSession))
-    IF (jexc <> 0) THEN
-        AffiliateUser__m_validateSession_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_updateSession_1__hO((this), (l_weblisketSession))
-    IF (jexc <> 0) THEN
-        AffiliateUser__m_validateSession_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = User__m_validateSession_1__hO((this), (l_weblisketSession))
+        IF (jexc <> 0) THEN
+            AffiliateUser__m_validateSession_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_updateSession_1__hO((this), (l_weblisketSession))
+        IF (jexc <> 0) THEN
+            AffiliateUser__m_validateSession_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AffiliateUser__m_validateSession_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AffiliateUser__m_updateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
-    jdis = jm_setStoreName_1__hU((l_weblisketSession), jm_getPermissions_0((this)))
-    IF (jexc <> 0) THEN
-        AffiliateUser__m_updateSession_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setStoreName_1__hU((l_weblisketSession), jm_getPermissions_0((this)))
+        IF (jexc <> 0) THEN
+            AffiliateUser__m_updateSession_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AffiliateUser__m_updateSession_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AffiliateUser__m_isSessionValid_0&& (this AS _INTEGER64)
-    AffiliateUser__m_isSessionValid_0 = jm_isValid_0(AffiliateUser__uget_affiliateSales((this)))
-    EXIT FUNCTION
+        AffiliateUser__m_isSessionValid_0 = jm_isValid_0(AffiliateUser__uget_affiliateSales((this)))
+        EXIT FUNCTION
     AffiliateUser__m_isSessionValid_0 = 0
     EXIT FUNCTION
 END FUNCTION

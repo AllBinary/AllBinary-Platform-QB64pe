@@ -52,8 +52,8 @@ FUNCTION HealLayerFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealLayerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    HealLayerFactory__m_getInstance_0 = HealLayer__new_0
-    EXIT FUNCTION
+        HealLayerFactory__m_getInstance_0 = HealLayer__new_0
+        EXIT FUNCTION
     HealLayerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -49,31 +49,31 @@ FUNCTION GraphicsException__init_3&& (this AS _INTEGER64, p_msg AS _INTEGER64, p
     l_msg = p_msg
     l_obj = p_obj
     l_method = p_method
-    jdis = Exception__init_1((this), (l_msg))
-    IF (jexc <> 0) THEN
-        GraphicsException__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GraphicsException__initFields((this))
-    DO
-        jdis = jm_showDialog_1__hS(GraphicsException__uget_guiLog((this)), (l_msg))
+        jdis = Exception__init_1((this), (l_msg))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GraphicsException__init_3 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSO(GraphicsException__uget_logUtil((this)), (l_msg), (l_obj), (l_method), (this))
+        jdis = GraphicsException__initFields((this))
+        DO
+            jdis = jm_showDialog_1__hS(GraphicsException__uget_guiLog((this)), (l_msg))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_4__hSOSO(GraphicsException__uget_logUtil((this)), (l_msg), (l_obj), (l_method), (this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+        END IF
         IF (jexc <> 0) THEN
-            EXIT DO
+            GraphicsException__init_3 = 0
+            EXIT FUNCTION
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-    END IF
-    IF (jexc <> 0) THEN
-        GraphicsException__init_3 = 0
-        EXIT FUNCTION
-    END IF
     GraphicsException__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,31 +97,31 @@ FUNCTION GraphicsException__init_b_3&& (this AS _INTEGER64, p_msg AS _INTEGER64,
     l_msg = p_msg
     l_className = p_className
     l_method = p_method
-    jdis = Exception__init_1((this), (l_msg))
-    IF (jexc <> 0) THEN
-        GraphicsException__init_b_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GraphicsException__initFields((this))
-    DO
-        jdis = jm_showDialog_1__hS(GraphicsException__uget_guiLog((this)), (l_msg))
+        jdis = Exception__init_1((this), (l_msg))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GraphicsException__init_b_3 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSSSO(GraphicsException__uget_logUtil((this)), (l_msg), (l_className), (l_method), (this))
+        jdis = GraphicsException__initFields((this))
+        DO
+            jdis = jm_showDialog_1__hS(GraphicsException__uget_guiLog((this)), (l_msg))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_4__hSSSO(GraphicsException__uget_logUtil((this)), (l_msg), (l_className), (l_method), (this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+        END IF
         IF (jexc <> 0) THEN
-            EXIT DO
+            GraphicsException__init_b_3 = 0
+            EXIT FUNCTION
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-    END IF
-    IF (jexc <> 0) THEN
-        GraphicsException__init_b_3 = 0
-        EXIT FUNCTION
-    END IF
     GraphicsException__init_b_3 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -58,8 +58,8 @@ FUNCTION OpenGLBitmapFactory__new_0&&
 END FUNCTION
 FUNCTION OpenGLBitmapFactory__s_getInstance_0&&
     jdis = OpenGLBitmapFactory__clinit
-    OpenGLBitmapFactory__s_getInstance_0 = OpenGLBitmapFactory__sget_instance
-    EXIT FUNCTION
+        OpenGLBitmapFactory__s_getInstance_0 = OpenGLBitmapFactory__sget_instance
+        EXIT FUNCTION
     OpenGLBitmapFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,24 +70,24 @@ FUNCTION OpenGLBitmapFactory__m_createBitmap_3__pIIO&& (this AS _INTEGER64, p_wi
     l_width = p_width
     l_height = p_height
     l_config = p_config
-    OpenGLBitmapFactory__m_createBitmap_3__pIIO = OpenGLBitmap__new_1(Bitmap__s_createBitmap_3__hIIU((l_width), (l_height), jgetf_bitmapConfig((l_config))))
-    EXIT FUNCTION
+        OpenGLBitmapFactory__m_createBitmap_3__pIIO = OpenGLBitmap__new_1(Bitmap__s_createBitmap_3__hIIU((l_width), (l_height), jgetf_bitmapConfig((l_config))))
+        EXIT FUNCTION
     OpenGLBitmapFactory__m_createBitmap_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLBitmapFactory__m_decodeStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
-    OpenGLBitmapFactory__m_decodeStream_1__pO = OpenGLBitmap__new_1(BitmapFactory__s_decodeStream_1__hO((l_inputStream)))
-    EXIT FUNCTION
+        OpenGLBitmapFactory__m_decodeStream_1__pO = OpenGLBitmap__new_1(BitmapFactory__s_decodeStream_1__hO((l_inputStream)))
+        EXIT FUNCTION
     OpenGLBitmapFactory__m_decodeStream_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLBitmapFactory__m_createBitmap_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-    OpenGLBitmapFactory__m_createBitmap_1__pO = OpenGLBitmap__new_1(jm_getBitmap_0((l_image)))
-    EXIT FUNCTION
+        OpenGLBitmapFactory__m_createBitmap_1__pO = OpenGLBitmap__new_1(jm_getBitmap_0((l_image)))
+        EXIT FUNCTION
     OpenGLBitmapFactory__m_createBitmap_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

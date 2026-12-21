@@ -62,60 +62,61 @@ FUNCTION InterfaceUtil__s_viewAll_2__pOS&& (p_myClass AS _INTEGER64, p_lineBreak
     jdis = InterfaceUtil__clinit
     l_myClass = p_myClass
     l_lineBreak = p_lineBreak
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_interfaces = jm_getInterfaces_0((l_myClass))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Interfaces: "))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66867 = -1
-    DO
-        IF (NOT jfirst_N66867) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66867 = 0
-        IF (NOT (l_index < jr_alen((l_interfaces)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Interface: "))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            InterfaceUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_interfaces), (l_index))))
+        l_interfaces = jm_getInterfaces_0((l_myClass))
         IF (jexc <> 0) THEN
-            EXIT DO
+            InterfaceUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
         IF (jexc <> 0) THEN
-            EXIT DO
+            InterfaceUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_viewAll_2__pOS = 0
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Interfaces: "))
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N66867 = -1
+            DO
+                IF (NOT jfirst_N66867) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66867 = 0
+                IF (NOT (l_index < jr_alen((l_interfaces)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Interface: "))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_interfaces), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        InterfaceUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    InterfaceUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     InterfaceUtil__s_viewAll_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -127,29 +128,30 @@ FUNCTION InterfaceUtil__s_getClass_2__pSA&& (p_interfaceName AS _INTEGER64, p_in
     jdis = InterfaceUtil__clinit
     l_interfaceName = p_interfaceName
     l_interfaces = p_interfaces
-    IF (((l_interfaceName <> 0) _ANDALSO (l_interfaces <> 0)) _ANDALSO (jr_alen((l_interfaces)) > 0)) THEN
-        l_index = 0
-        jfirst_N67238 = -1
-        DO
-            IF (NOT jfirst_N67238) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N67238 = 0
-            IF (NOT (l_index < jr_alen((l_interfaces)))) THEN
-                EXIT DO
-            END IF
-            IF (jm_indexOf_1__hS(jm_getName_0(jr_aget((l_interfaces), (l_index))), (l_interfaceName)) >= 0) THEN
-                InterfaceUtil__s_getClass_2__pSA = jr_aget((l_interfaces), (l_index))
+        IF (((l_interfaceName <> 0) _ANDALSO (l_interfaces <> 0)) _ANDALSO (jr_alen((l_interfaces)) > 0)) THEN
+            
+                l_index = 0
+                jfirst_N67238 = -1
+                DO
+                    IF (NOT jfirst_N67238) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N67238 = 0
+                    IF (NOT (l_index < jr_alen((l_interfaces)))) THEN
+                        EXIT DO
+                    END IF
+                IF (jm_indexOf_1__hS(jm_getName_0(jr_aget((l_interfaces), (l_index))), (l_interfaceName)) >= 0) THEN
+                    InterfaceUtil__s_getClass_2__pSA = jr_aget((l_interfaces), (l_index))
+                    EXIT FUNCTION
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                InterfaceUtil__s_getClass_2__pSA = 0
                 EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            InterfaceUtil__s_getClass_2__pSA = 0
-            EXIT FUNCTION
         END IF
-    END IF
-    InterfaceUtil__s_getClass_2__pSA = 0
-    EXIT FUNCTION
+        InterfaceUtil__s_getClass_2__pSA = 0
+        EXIT FUNCTION
     InterfaceUtil__s_getClass_2__pSA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -162,32 +164,33 @@ FUNCTION InterfaceUtil__s_isImplemented_2__pOO&& (p_clazz AS _INTEGER64, p_anyTy
     jdis = InterfaceUtil__clinit
     l_clazz = p_clazz
     l_anyType = p_anyType
-    l_classes = jm_getInterfaces_0(jr_classNameOf((l_anyType)))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_isImplemented_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67567 = -1
-    DO
-        IF (NOT jfirst_N67567) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67567 = 0
-        IF (NOT (l_index < jr_alen((l_classes)))) THEN
-            EXIT DO
-        END IF
-        IF (jm_compareTo_1__hS(jm_getName_0((l_clazz)), jm_getName_0(jr_aget((l_classes), (l_index)))) = 0) THEN
-            InterfaceUtil__s_isImplemented_2__pOO = 1
+        l_classes = jm_getInterfaces_0(jr_classNameOf((l_anyType)))
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplemented_2__pOO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
+        
+            l_index = 0
+            jfirst_N67567 = -1
+            DO
+                IF (NOT jfirst_N67567) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67567 = 0
+                IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                    EXIT DO
+                END IF
+            IF (jm_compareTo_1__hS(jm_getName_0((l_clazz)), jm_getName_0(jr_aget((l_classes), (l_index)))) = 0) THEN
+                InterfaceUtil__s_isImplemented_2__pOO = 1
+            EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplemented_2__pOO = 0
+            EXIT FUNCTION
+        END IF
         InterfaceUtil__s_isImplemented_2__pOO = 0
         EXIT FUNCTION
-    END IF
-    InterfaceUtil__s_isImplemented_2__pOO = 0
-    EXIT FUNCTION
     InterfaceUtil__s_isImplemented_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -200,32 +203,33 @@ FUNCTION InterfaceUtil__s_isImplemented_2__pSO&& (p_className AS _INTEGER64, p_a
     jdis = InterfaceUtil__clinit
     l_className = p_className
     l_anyType = p_anyType
-    l_classes = jm_getInterfaces_0(jr_classNameOf((l_anyType)))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_isImplemented_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67856 = -1
-    DO
-        IF (NOT jfirst_N67856) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67856 = 0
-        IF (NOT (l_index < jr_alen((l_classes)))) THEN
-            EXIT DO
-        END IF
-        IF (jm_indexOf_1__hS(jm_getName_0(jr_aget((l_classes), (l_index))), (l_className)) = 0) THEN
-            InterfaceUtil__s_isImplemented_2__pSO = 1
+        l_classes = jm_getInterfaces_0(jr_classNameOf((l_anyType)))
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplemented_2__pSO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
+        
+            l_index = 0
+            jfirst_N67856 = -1
+            DO
+                IF (NOT jfirst_N67856) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67856 = 0
+                IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                    EXIT DO
+                END IF
+            IF (jm_indexOf_1__hS(jm_getName_0(jr_aget((l_classes), (l_index))), (l_className)) = 0) THEN
+                InterfaceUtil__s_isImplemented_2__pSO = 1
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplemented_2__pSO = 0
+            EXIT FUNCTION
+        END IF
         InterfaceUtil__s_isImplemented_2__pSO = 0
         EXIT FUNCTION
-    END IF
-    InterfaceUtil__s_isImplemented_2__pSO = 0
-    EXIT FUNCTION
     InterfaceUtil__s_isImplemented_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -239,58 +243,59 @@ FUNCTION InterfaceUtil__s_isImplementedView_2__pOO&& (p_clazz AS _INTEGER64, p_a
     jdis = InterfaceUtil__clinit
     l_clazz = p_clazz
     l_anyType = p_anyType
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_isImplementedView_2__pOO = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplementedView_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_classes = jm_getInterfaces_0(jr_classNameOf((l_anyType)))
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplementedView_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("isImplementedView: " + CHR$(10)))
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplementedView_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N68210 = -1
+            DO
+                IF (NOT jfirst_N68210) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68210 = 0
+                IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_clazz)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" should be = "))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            InterfaceUtil__s_isImplementedView_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        InterfaceUtil__s_isImplementedView_2__pOO = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    l_classes = jm_getInterfaces_0(jr_classNameOf((l_anyType)))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_isImplementedView_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("isImplementedView: " + CHR$(10)))
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_isImplementedView_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68210 = -1
-    DO
-        IF (NOT jfirst_N68210) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68210 = 0
-        IF (NOT (l_index < jr_alen((l_classes)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_clazz)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" should be = "))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        InterfaceUtil__s_isImplementedView_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    InterfaceUtil__s_isImplementedView_2__pOO = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     InterfaceUtil__s_isImplementedView_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

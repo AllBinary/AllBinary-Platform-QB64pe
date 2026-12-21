@@ -66,8 +66,8 @@ FUNCTION ScaleBaseProcessor__new_0&&
 END FUNCTION
 FUNCTION ScaleBaseProcessor__s_getInstance_0&&
     jdis = ScaleBaseProcessor__clinit
-    ScaleBaseProcessor__s_getInstance_0 = ScaleBaseProcessor__sget_instance
-    EXIT FUNCTION
+        ScaleBaseProcessor__s_getInstance_0 = ScaleBaseProcessor__sget_instance
+        EXIT FUNCTION
     ScaleBaseProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

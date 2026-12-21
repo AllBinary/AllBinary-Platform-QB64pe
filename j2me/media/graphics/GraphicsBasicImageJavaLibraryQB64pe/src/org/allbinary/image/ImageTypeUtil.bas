@@ -71,21 +71,21 @@ FUNCTION ImageTypeUtil__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ImageTypeUtil__initFields((this))
-    jdis = jm_add_1__hS(ImageTypeUtil__uget_list((this)), ImageTypeUtil__uget_JPG((this)))
-    IF (jexc <> 0) THEN
-        ImageTypeUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS(ImageTypeUtil__uget_list((this)), ImageTypeUtil__uget_GIF((this)))
-    IF (jexc <> 0) THEN
-        ImageTypeUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS(ImageTypeUtil__uget_list((this)), ImageTypeUtil__uget_PNG((this)))
-    IF (jexc <> 0) THEN
-        ImageTypeUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hS(ImageTypeUtil__uget_list((this)), ImageTypeUtil__uget_JPG((this)))
+        IF (jexc <> 0) THEN
+            ImageTypeUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS(ImageTypeUtil__uget_list((this)), ImageTypeUtil__uget_GIF((this)))
+        IF (jexc <> 0) THEN
+            ImageTypeUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS(ImageTypeUtil__uget_list((this)), ImageTypeUtil__uget_PNG((this)))
+        IF (jexc <> 0) THEN
+            ImageTypeUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageTypeUtil__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,43 +107,44 @@ FUNCTION ImageTypeUtil__m_isSupported_1__pS&& (this AS _INTEGER64, p_mediaFileTy
     DIM jfirst_N66647 AS _INTEGER64
     DIM l_name AS _INTEGER64
     l_mediaFileType = p_mediaFileType
-    l_mediaFileType = jm_toLowerCase_0((l_mediaFileType))
-    IF (jexc <> 0) THEN
-        ImageTypeUtil__m_isSupported_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((jm_size_0(ImageTypeUtil__uget_list((this))) - 1))
-    jfirst_N66647 = -1
-    DO
-        IF (NOT jfirst_N66647) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N66647 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_name = jr_aget(jgetf_objectArray(ImageTypeUtil__uget_list((this))), (l_index))
+        l_mediaFileType = jm_toLowerCase_0((l_mediaFileType))
         IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_compareTo_1__hS((l_mediaFileType), (l_name)) = 0) THEN
-            ImageTypeUtil__m_isSupported_1__pS = 1
+            ImageTypeUtil__m_isSupported_1__pS = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
+        
+            l_index = ji((jm_size_0(ImageTypeUtil__uget_list((this))) - 1))
+            jfirst_N66647 = -1
+            DO
+                IF (NOT jfirst_N66647) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N66647 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_name = jr_aget(jgetf_objectArray(ImageTypeUtil__uget_list((this))), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_compareTo_1__hS((l_mediaFileType), (l_name)) = 0) THEN
+                ImageTypeUtil__m_isSupported_1__pS = 1
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageTypeUtil__m_isSupported_1__pS = 0
+            EXIT FUNCTION
+        END IF
         ImageTypeUtil__m_isSupported_1__pS = 0
         EXIT FUNCTION
-    END IF
-    ImageTypeUtil__m_isSupported_1__pS = 0
-    EXIT FUNCTION
     ImageTypeUtil__m_isSupported_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageTypeUtil__s_getInstance_0&&
     jdis = ImageTypeUtil__clinit
-    ImageTypeUtil__s_getInstance_0 = ImageTypeUtil__sget_SINGLETON
-    EXIT FUNCTION
+        ImageTypeUtil__s_getInstance_0 = ImageTypeUtil__sget_SINGLETON
+        EXIT FUNCTION
     ImageTypeUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -46,17 +46,17 @@ FUNCTION AllBinaryAdjustedAndroidImageRotationAnimation__init_7&& (this AS _INTE
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = AllBinaryFlickerAndroidImageRotationAnimation__init_5((this), (l_originalImage), (l_image), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AllBinaryAdjustedAndroidImageRotationAnimation__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryAdjustedAndroidImageRotationAnimation__initFields((this))
-    jdis = jm_init_2__hII((this), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AllBinaryAdjustedAndroidImageRotationAnimation__init_7 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryFlickerAndroidImageRotationAnimation__init_5((this), (l_originalImage), (l_image), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AllBinaryAdjustedAndroidImageRotationAnimation__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryAdjustedAndroidImageRotationAnimation__initFields((this))
+        jdis = jm_init_2__hII((this), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryAdjustedAndroidImageRotationAnimation__init_7 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryAdjustedAndroidImageRotationAnimation__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,34 +77,34 @@ FUNCTION AllBinaryAdjustedAndroidImageRotationAnimation__m_init_2__pII&& (this A
     DIM l_dy AS _INTEGER64
     l_dx = p_dx
     l_dy = p_dy
-    jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dx((this), (l_dx))
-    jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dy((this), (l_dy))
+        jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dx((this), (l_dx))
+        jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dy((this), (l_dy))
     AllBinaryAdjustedAndroidImageRotationAnimation__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedAndroidImageRotationAnimation__m_setDx_1__pI&& (this AS _INTEGER64, p_dx AS _INTEGER64)
     DIM l_dx AS _INTEGER64
     l_dx = p_dx
-    jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dx((this), (l_dx))
+        jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dx((this), (l_dx))
     AllBinaryAdjustedAndroidImageRotationAnimation__m_setDx_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedAndroidImageRotationAnimation__m_getDx_0&& (this AS _INTEGER64)
-    AllBinaryAdjustedAndroidImageRotationAnimation__m_getDx_0 = AllBinaryAdjustedAndroidImageRotationAnimation__uget_dx((this))
-    EXIT FUNCTION
+        AllBinaryAdjustedAndroidImageRotationAnimation__m_getDx_0 = AllBinaryAdjustedAndroidImageRotationAnimation__uget_dx((this))
+        EXIT FUNCTION
     AllBinaryAdjustedAndroidImageRotationAnimation__m_getDx_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedAndroidImageRotationAnimation__m_setDy_1__pI&& (this AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_dy AS _INTEGER64
     l_dy = p_dy
-    jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dy((this), (l_dy))
+        jdis = AllBinaryAdjustedAndroidImageRotationAnimation__uset_dy((this), (l_dy))
     AllBinaryAdjustedAndroidImageRotationAnimation__m_setDy_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedAndroidImageRotationAnimation__m_getDy_0&& (this AS _INTEGER64)
-    AllBinaryAdjustedAndroidImageRotationAnimation__m_getDy_0 = AllBinaryAdjustedAndroidImageRotationAnimation__uget_dy((this))
-    EXIT FUNCTION
+        AllBinaryAdjustedAndroidImageRotationAnimation__m_getDy_0 = AllBinaryAdjustedAndroidImageRotationAnimation__uget_dy((this))
+        EXIT FUNCTION
     AllBinaryAdjustedAndroidImageRotationAnimation__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -115,11 +115,11 @@ FUNCTION AllBinaryAdjustedAndroidImageRotationAnimation__m_paintXY_3__pOII&& (th
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = AllBinaryFlickerAndroidImageRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dx((this)))), ji((l_y + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AllBinaryAdjustedAndroidImageRotationAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryFlickerAndroidImageRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dx((this)))), ji((l_y + AllBinaryAdjustedAndroidImageRotationAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AllBinaryAdjustedAndroidImageRotationAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryAdjustedAndroidImageRotationAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

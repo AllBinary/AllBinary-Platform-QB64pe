@@ -66,16 +66,16 @@ FUNCTION FileFactory__new_0&&
 END FUNCTION
 FUNCTION FileFactory__s_getInstance_0&&
     jdis = FileFactory__clinit
-    FileFactory__s_getInstance_0 = FileFactory__sget_instance
-    EXIT FUNCTION
+        FileFactory__s_getInstance_0 = FileFactory__sget_instance
+        EXIT FUNCTION
     FileFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileFactory__m_getInstance_1__pS&& (this AS _INTEGER64, p_filePath AS _INTEGER64)
     DIM l_filePath AS _INTEGER64
     l_filePath = p_filePath
-    FileFactory__m_getInstance_1__pS = AbFile__s_createAbFileFromRawPath_1__hS((l_filePath))
-    EXIT FUNCTION
+        FileFactory__m_getInstance_1__pS = AbFile__s_createAbFileFromRawPath_1__hS((l_filePath))
+        EXIT FUNCTION
     FileFactory__m_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,8 +84,8 @@ FUNCTION FileFactory__m_getInstance_2__pOS&& (this AS _INTEGER64, p_file AS _INT
     DIM l_childFilePath AS _INTEGER64
     l_file = p_file
     l_childFilePath = p_childFilePath
-    FileFactory__m_getInstance_2__pOS = AbFile__s_createAbFileWithChild_2__hOS((l_file), (l_childFilePath))
-    EXIT FUNCTION
+        FileFactory__m_getInstance_2__pOS = AbFile__s_createAbFileWithChild_2__hOS((l_file), (l_childFilePath))
+        EXIT FUNCTION
     FileFactory__m_getInstance_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -93,18 +93,18 @@ FUNCTION FileFactory__m_isFile_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64
     DIM l_path AS _INTEGER64
     DIM l_file AS _INTEGER64
     l_path = p_path
-    l_file = AbFile__s_createAbFile_1__hS((l_path))
-    IF (jexc <> 0) THEN
-        FileFactory__m_isFile_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_exists_0((l_file)) <> 0) THEN
-        FileFactory__m_isFile_1__pS = 1
-        EXIT FUNCTION
-    ELSE
-        FileFactory__m_isFile_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        l_file = AbFile__s_createAbFile_1__hS((l_path))
+        IF (jexc <> 0) THEN
+            FileFactory__m_isFile_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_exists_0((l_file)) <> 0) THEN
+            FileFactory__m_isFile_1__pS = 1
+            EXIT FUNCTION
+        ELSE
+            FileFactory__m_isFile_1__pS = 0
+            EXIT FUNCTION
+        END IF
     FileFactory__m_isFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

@@ -50,7 +50,7 @@ FUNCTION PaymentGatewayView__init_1&& (this AS _INTEGER64, p_paymentGatewayInter
         EXIT FUNCTION
     END IF
     jdis = PaymentGatewayView__initFields((this))
-    jdis = PaymentGatewayView__uset_paymentGatewayInterface((this), (l_paymentGatewayInterface))
+        jdis = PaymentGatewayView__uset_paymentGatewayInterface((this), (l_paymentGatewayInterface))
     PaymentGatewayView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,20 +67,20 @@ FUNCTION PaymentGatewayView__new_1&& (p_paymentGatewayInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayView__m_getPaymentGatewayInterface_0&& (this AS _INTEGER64)
-    PaymentGatewayView__m_getPaymentGatewayInterface_0 = PaymentGatewayView__uget_paymentGatewayInterface((this))
-    EXIT FUNCTION
+        PaymentGatewayView__m_getPaymentGatewayInterface_0 = PaymentGatewayView__uget_paymentGatewayInterface((this))
+        EXIT FUNCTION
     PaymentGatewayView__m_getPaymentGatewayInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayView__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PaymentGatewayView__m_toHashMap_0 = 0
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            PaymentGatewayView__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        PaymentGatewayView__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    PaymentGatewayView__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     PaymentGatewayView__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,49 +90,49 @@ FUNCTION PaymentGatewayView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document
     DIM l_paymentGatewayNode AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_document = p_document
-    DO
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(PaymentGatewayView__uget_logUtil((this)), jgetf_START(PaymentGatewayView__uget_commonStrings((this))), (this), jr_str("toXmlNode"))
+        DO
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(PaymentGatewayView__uget_logUtil((this)), jgetf_START(PaymentGatewayView__uget_commonStrings((this))), (this), jr_str("toXmlNode"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            l_hashMap = jm_toHashMap_0(PaymentGatewayMapping__new_1(PaymentGatewayView__uget_paymentGatewayInterface((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        l_hashMap = jm_toHashMap_0(PaymentGatewayMapping__new_1(PaymentGatewayView__uget_paymentGatewayInterface((this))))
-        IF (jexc <> 0) THEN
+            jdis = jm_putAll_1__hO((l_hashMap), jm_toHashMap_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_paymentGatewayNode = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), jm_toString_0(PaymentGatewayData__sget_NAME), (l_hashMap))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            PaymentGatewayView__m_toXmlNode_1__pO = l_paymentGatewayNode
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        jdis = jm_putAll_1__hO((l_hashMap), jm_toHashMap_0((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_paymentGatewayNode = ModDomHelper__s_createNodeWithValueNodes_3__hOSO((l_document), jm_toString_0(PaymentGatewayData__sget_NAME), (l_hashMap))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        PaymentGatewayView__m_toXmlNode_1__pO = l_paymentGatewayNode
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(PaymentGatewayView__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(PaymentGatewayView__uget_logUtil((this)), jgetf_EXCEPTION(PaymentGatewayView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
+                IF (jexc <> 0) THEN
+                    PaymentGatewayView__m_toXmlNode_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 PaymentGatewayView__m_toXmlNode_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             PaymentGatewayView__m_toXmlNode_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PaymentGatewayView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
     PaymentGatewayView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

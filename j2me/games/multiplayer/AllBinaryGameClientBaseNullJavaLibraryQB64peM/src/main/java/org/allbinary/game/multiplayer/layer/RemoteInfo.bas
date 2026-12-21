@@ -40,7 +40,7 @@ FUNCTION RemoteInfo__clinit&&
     RemoteInfo__sinit = 1
     jdis = Object__clinit
     RemoteInfo__sv_NEW_PLAYER_ID = 0
-    RemoteInfo__sv_REMOTE_INFO = RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), ((-1)), ((-1)), RemoteInfo__sget_NEW_PLAYER_ID)
+    RemoteInfo__sv_REMOTE_INFO = RemoteInfo__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), (-1), (-1), RemoteInfo__sget_NEW_PLAYER_ID)
     RemoteInfo__clinit = 0
     EXIT FUNCTION
 END FUNCTION

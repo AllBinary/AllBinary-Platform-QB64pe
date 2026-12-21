@@ -40,7 +40,7 @@ FUNCTION GameCanvasPaintHelper__init_1&& (this AS _INTEGER64, p_gameCanvas AS _I
         EXIT FUNCTION
     END IF
     jdis = GameCanvasPaintHelper__initFields((this))
-    jdis = GameCanvasPaintHelper__uset_gameCanvas((this), (l_gameCanvas))
+        jdis = GameCanvasPaintHelper__uset_gameCanvas((this), (l_gameCanvas))
     GameCanvasPaintHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,11 +63,11 @@ END FUNCTION
 FUNCTION GameCanvasPaintHelper__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_draw_1__hO(GameCanvasPaintHelper__uget_gameCanvas((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        GameCanvasPaintHelper__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_draw_1__hO(GameCanvasPaintHelper__uget_gameCanvas((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            GameCanvasPaintHelper__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameCanvasPaintHelper__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -65,8 +65,8 @@ FUNCTION NullReader__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullReader__m_read_0&& (this AS _INTEGER64)
-    NullReader__m_read_0 = ((-1))
-    EXIT FUNCTION
+        NullReader__m_read_0 = (-1)
+        EXIT FUNCTION
     NullReader__m_read_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,22 +77,22 @@ FUNCTION NullReader__m_read_3__pAII&& (this AS _INTEGER64, p_cbuf AS _INTEGER64,
     l_cbuf = p_cbuf
     l_off = p_off
     l_len = p_len
-    NullReader__m_read_3__pAII = ((-1))
-    EXIT FUNCTION
+        NullReader__m_read_3__pAII = (-1)
+        EXIT FUNCTION
     NullReader__m_read_3__pAII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullReader__m_ready_0&& (this AS _INTEGER64)
-    NullReader__m_ready_0 = 0
-    EXIT FUNCTION
+        NullReader__m_ready_0 = 0
+        EXIT FUNCTION
     NullReader__m_ready_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullReader__m_skip_1__pL&& (this AS _INTEGER64, p_n AS _INTEGER64)
     DIM l_n AS _INTEGER64
     l_n = p_n
-    NullReader__m_skip_1__pL = 0
-    EXIT FUNCTION
+        NullReader__m_skip_1__pL = 0
+        EXIT FUNCTION
     NullReader__m_skip_1__pL = 0
     EXIT FUNCTION
 END FUNCTION

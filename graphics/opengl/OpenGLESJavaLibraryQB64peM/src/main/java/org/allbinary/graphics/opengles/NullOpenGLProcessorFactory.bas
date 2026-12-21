@@ -52,8 +52,8 @@ FUNCTION NullOpenGLProcessorFactory__new_0&&
 END FUNCTION
 FUNCTION NullOpenGLProcessorFactory__s_getInstance_0&&
     jdis = NullOpenGLProcessorFactory__clinit
-    NullOpenGLProcessorFactory__s_getInstance_0 = NullOpenGLProcessorFactory__sget_instance
-    EXIT FUNCTION
+        NullOpenGLProcessorFactory__s_getInstance_0 = NullOpenGLProcessorFactory__sget_instance
+        EXIT FUNCTION
     NullOpenGLProcessorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -48,27 +48,27 @@ FUNCTION HealthBarAnimation__init_2&& (this AS _INTEGER64, p_layerInterface AS _
         EXIT FUNCTION
     END IF
     jdis = HealthBarAnimation__initFields((this))
-    jdis = HealthBarAnimation__uset_allbinaryLayer((this), (l_layerInterface))
-    jdis = HealthBarAnimation__uset_location((this), (l_location))
-    l_basicHudFactory = BasicHudFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HealthBarAnimation__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    IF ((HealthBarAnimation__uget_location((this)) <> jgetf_TOPLEFT((l_basicHudFactory))) _ANDALSO (HealthBarAnimation__uget_location((this)) <> jgetf_BOTTOMLEFT((l_basicHudFactory)))) THEN
-        jdis = jthrow(Exception__new_1(jr_str("Location Not Valid")))
+        jdis = HealthBarAnimation__uset_allbinaryLayer((this), (l_layerInterface))
+        jdis = HealthBarAnimation__uset_location((this), (l_location))
+        l_basicHudFactory = BasicHudFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             HealthBarAnimation__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jm_getWidth_0((l_layerInterface)) > 40) THEN
-        jdis = HealthBarAnimation__uset_thickness((this), 3)
-    ELSEIF (jm_getWidth_0((l_layerInterface)) > 20) THEN
-        jdis = HealthBarAnimation__uset_thickness((this), 2)
-    ELSE
-        jdis = HealthBarAnimation__uset_thickness((this), 1)
-    END IF
+        IF ((HealthBarAnimation__uget_location((this)) <> jgetf_TOPLEFT((l_basicHudFactory))) _ANDALSO (HealthBarAnimation__uget_location((this)) <> jgetf_BOTTOMLEFT((l_basicHudFactory)))) THEN
+            jdis = jthrow(Exception__new_1(jr_str("Location Not Valid")))
+            IF (jexc <> 0) THEN
+                HealthBarAnimation__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jm_getWidth_0((l_layerInterface)) > 40) THEN
+            jdis = HealthBarAnimation__uset_thickness((this), 3)
+        ELSEIF (jm_getWidth_0((l_layerInterface)) > 20) THEN
+            jdis = HealthBarAnimation__uset_thickness((this), 2)
+        ELSE
+            jdis = HealthBarAnimation__uset_thickness((this), 1)
+        END IF
     HealthBarAnimation__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,60 +88,60 @@ FUNCTION HealthBarAnimation__m_onHealthChange_1__pI&& (this AS _INTEGER64, p_new
     DIM l_newX2 AS _INTEGER64
     DIM l_quarter AS _INTEGER64
     l_newX2 = p_newX2
-    jdis = HealthBarAnimation__uset_x2((this), (l_newX2))
-    l_quarter = (jishr(jm_getWidth_0(HealthBarAnimation__uget_allbinaryLayer((this))), 2))
-    IF (jexc <> 0) THEN
-        HealthBarAnimation__m_onHealthChange_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF (HealthBarAnimation__uget_x2((this)) > ji((l_quarter * 3))) THEN
-        jdis = HealthBarAnimation__uset_basicColor((this), jgetf_GREEN(HealthBarAnimation__uget_basicColorFactory((this))))
-        jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
+        jdis = HealthBarAnimation__uset_x2((this), (l_newX2))
+        l_quarter = (jishr(jm_getWidth_0(HealthBarAnimation__uget_allbinaryLayer((this))), 2))
         IF (jexc <> 0) THEN
             HealthBarAnimation__m_onHealthChange_1__pI = 0
             EXIT FUNCTION
         END IF
-    ELSEIF (HealthBarAnimation__uget_x2((this)) > ji((l_quarter * 2))) THEN
-        jdis = HealthBarAnimation__uset_basicColor((this), jgetf_YELLOW(HealthBarAnimation__uget_basicColorFactory((this))))
-        jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
-        IF (jexc <> 0) THEN
-            HealthBarAnimation__m_onHealthChange_1__pI = 0
-            EXIT FUNCTION
+        IF (HealthBarAnimation__uget_x2((this)) > ji((l_quarter * 3))) THEN
+            jdis = HealthBarAnimation__uset_basicColor((this), jgetf_GREEN(HealthBarAnimation__uget_basicColorFactory((this))))
+            jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
+            IF (jexc <> 0) THEN
+                HealthBarAnimation__m_onHealthChange_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (HealthBarAnimation__uget_x2((this)) > ji((l_quarter * 2))) THEN
+            jdis = HealthBarAnimation__uset_basicColor((this), jgetf_YELLOW(HealthBarAnimation__uget_basicColorFactory((this))))
+            jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
+            IF (jexc <> 0) THEN
+                HealthBarAnimation__m_onHealthChange_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (HealthBarAnimation__uget_x2((this)) > l_quarter) THEN
+            jdis = HealthBarAnimation__uset_basicColor((this), jgetf_ORANGE(HealthBarAnimation__uget_basicColorFactory((this))))
+            jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
+            IF (jexc <> 0) THEN
+                HealthBarAnimation__m_onHealthChange_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = HealthBarAnimation__uset_basicColor((this), jgetf_RED(HealthBarAnimation__uget_basicColorFactory((this))))
+            jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
+            IF (jexc <> 0) THEN
+                HealthBarAnimation__m_onHealthChange_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSEIF (HealthBarAnimation__uget_x2((this)) > l_quarter) THEN
-        jdis = HealthBarAnimation__uset_basicColor((this), jgetf_ORANGE(HealthBarAnimation__uget_basicColorFactory((this))))
-        jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
-        IF (jexc <> 0) THEN
-            HealthBarAnimation__m_onHealthChange_1__pI = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = HealthBarAnimation__uset_basicColor((this), jgetf_RED(HealthBarAnimation__uget_basicColorFactory((this))))
-        jdis = HealthBarAnimation__uset_colorP((this), jm_intValue_0(HealthBarAnimation__uget_basicColor((this))))
-        IF (jexc <> 0) THEN
-            HealthBarAnimation__m_onHealthChange_1__pI = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     HealthBarAnimation__m_onHealthChange_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthBarAnimation__m_getY_0&& (this AS _INTEGER64)
     DIM l_basicHudFactory AS _INTEGER64
-    l_basicHudFactory = BasicHudFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HealthBarAnimation__m_getY_0 = 0
+        l_basicHudFactory = BasicHudFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HealthBarAnimation__m_getY_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (HealthBarAnimation__uget_location((this)) = jgetf_TOPLEFT((l_basicHudFactory))) THEN
+            HealthBarAnimation__m_getY_0 = ji((jm_getY_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer((this)))) - 4))
+            EXIT FUNCTION
+        ELSEIF (HealthBarAnimation__uget_location((this)) = jgetf_BOTTOMLEFT((l_basicHudFactory))) THEN
+            HealthBarAnimation__m_getY_0 = ji((jm_getY2_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer((this)))) + 4))
+            EXIT FUNCTION
+        END IF
+        HealthBarAnimation__m_getY_0 = (-1)
         EXIT FUNCTION
-    END IF
-    IF (HealthBarAnimation__uget_location((this)) = jgetf_TOPLEFT((l_basicHudFactory))) THEN
-        HealthBarAnimation__m_getY_0 = ji((jm_getY_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer((this)))) - 4))
-        EXIT FUNCTION
-    ELSEIF (HealthBarAnimation__uget_location((this)) = jgetf_BOTTOMLEFT((l_basicHudFactory))) THEN
-        HealthBarAnimation__m_getY_0 = ji((jm_getY2_0(jm_getViewPosition_0(HealthBarAnimation__uget_allbinaryLayer((this)))) + 4))
-        EXIT FUNCTION
-    END IF
-    HealthBarAnimation__m_getY_0 = ((-1))
-    EXIT FUNCTION
     HealthBarAnimation__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION

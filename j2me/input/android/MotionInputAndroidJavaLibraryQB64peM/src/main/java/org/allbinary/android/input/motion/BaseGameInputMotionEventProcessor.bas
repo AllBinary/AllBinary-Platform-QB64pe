@@ -43,16 +43,16 @@ FUNCTION BaseGameInputMotionEventProcessor__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = BaseGameInputMotionEventProcessor__initFields((this))
-    jdis = BaseGameInputMotionEventProcessor__uset_gameMotionGestureListener((this), GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        BaseGameInputMotionEventProcessor__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListener_0((this))
-    IF (jexc <> 0) THEN
-        BaseGameInputMotionEventProcessor__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BaseGameInputMotionEventProcessor__uset_gameMotionGestureListener((this), GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            BaseGameInputMotionEventProcessor__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListener_0((this))
+        IF (jexc <> 0) THEN
+            BaseGameInputMotionEventProcessor__init_0 = 0
+            EXIT FUNCTION
+        END IF
     BaseGameInputMotionEventProcessor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,16 +76,16 @@ FUNCTION BaseGameInputMotionEventProcessor__m_process_1__pO&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION BaseGameInputMotionEventProcessor__m_addListener_0&& (this AS _INTEGER64)
     DIM l_motionGesturesHandler AS _INTEGER64
-    l_motionGesturesHandler = BasicMotionGesturesHandler__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BaseGameInputMotionEventProcessor__m_addListener_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO((l_motionGesturesHandler), BaseGameInputMotionEventProcessor__uget_gameMotionGestureListener((this)))
-    IF (jexc <> 0) THEN
-        BaseGameInputMotionEventProcessor__m_addListener_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_motionGesturesHandler = BasicMotionGesturesHandler__s_getInstance_0
+        IF (jexc <> 0) THEN
+            BaseGameInputMotionEventProcessor__m_addListener_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO((l_motionGesturesHandler), BaseGameInputMotionEventProcessor__uget_gameMotionGestureListener((this)))
+        IF (jexc <> 0) THEN
+            BaseGameInputMotionEventProcessor__m_addListener_0 = 0
+            EXIT FUNCTION
+        END IF
     BaseGameInputMotionEventProcessor__m_addListener_0 = 0
     EXIT FUNCTION
 END FUNCTION

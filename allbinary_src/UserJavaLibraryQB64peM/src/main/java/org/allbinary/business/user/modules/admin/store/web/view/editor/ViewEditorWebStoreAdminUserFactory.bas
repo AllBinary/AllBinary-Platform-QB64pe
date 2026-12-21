@@ -53,16 +53,16 @@ FUNCTION ViewEditorWebStoreAdminUserFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewEditorWebStoreAdminUserFactory__m_getInstance_0&& (this AS _INTEGER64)
-    ViewEditorWebStoreAdminUserFactory__m_getInstance_0 = ViewEditorWebStoreAdminUser__new_0
-    EXIT FUNCTION
+        ViewEditorWebStoreAdminUserFactory__m_getInstance_0 = ViewEditorWebStoreAdminUser__new_0
+        EXIT FUNCTION
     ViewEditorWebStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewEditorWebStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    ViewEditorWebStoreAdminUserFactory__m_getInstance_1__pO = ViewEditorWebStoreAdminUser__new_1((l_hashMap))
-    EXIT FUNCTION
+        ViewEditorWebStoreAdminUserFactory__m_getInstance_1__pO = ViewEditorWebStoreAdminUser__new_1((l_hashMap))
+        EXIT FUNCTION
     ViewEditorWebStoreAdminUserFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

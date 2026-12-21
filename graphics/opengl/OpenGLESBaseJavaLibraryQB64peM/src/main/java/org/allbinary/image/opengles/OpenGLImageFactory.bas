@@ -71,11 +71,11 @@ FUNCTION OpenGLImageFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_imag
     l_image = p_image
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLImageFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLImageFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     OpenGLImageFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

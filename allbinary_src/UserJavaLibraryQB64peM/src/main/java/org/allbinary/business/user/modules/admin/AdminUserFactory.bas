@@ -53,16 +53,16 @@ FUNCTION AdminUserFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdminUserFactory__m_getInstance_0&& (this AS _INTEGER64)
-    AdminUserFactory__m_getInstance_0 = AdminUser__new_0
-    EXIT FUNCTION
+        AdminUserFactory__m_getInstance_0 = AdminUser__new_0
+        EXIT FUNCTION
     AdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    AdminUserFactory__m_getInstance_1__pO = AdminUser__new_1((l_hashMap))
-    EXIT FUNCTION
+        AdminUserFactory__m_getInstance_1__pO = AdminUser__new_1((l_hashMap))
+        EXIT FUNCTION
     AdminUserFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

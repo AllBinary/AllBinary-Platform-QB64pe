@@ -51,8 +51,8 @@ FUNCTION OSGIServiceUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION OSGIServiceUtil__s_getInstance_0&&
     jdis = OSGIServiceUtil__clinit
-    OSGIServiceUtil__s_getInstance_0 = OSGIServiceUtil__sget_instance
-    EXIT FUNCTION
+        OSGIServiceUtil__s_getInstance_0 = OSGIServiceUtil__sget_instance
+        EXIT FUNCTION
     OSGIServiceUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,56 +89,57 @@ FUNCTION OSGIServiceUtil__m_getServicesObjectVector_2__pOA&& (this AS _INTEGER64
     DIM l_osgiServiceInterface AS _INTEGER64
     l_bundleContext = p_bundleContext
     l_serviceReferences = p_serviceReferences
-    l_vector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_serviceReferences <> 0) THEN
-        l_size = jr_alen((l_serviceReferences))
-        jdis = jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil((this)), jr_concat(jr_str("Service References: "), jr_strOfLong((l_size))), (this), jr_str("getServicesObjectVector"))
+        l_vector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
             OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
             EXIT FUNCTION
         END IF
-        l_index = 0
-        jfirst_N68816 = -1
-        DO
-            IF (NOT jfirst_N68816) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N68816 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_serviceReference = jr_aget((l_serviceReferences), (l_index))
+        IF (l_serviceReferences <> 0) THEN
+            l_size = jr_alen((l_serviceReferences))
+            jdis = jm_putF_3__hSOS(OSGIServiceUtil__uget_logUtil((this)), jr_concat(jr_str("Service References: "), jr_strOfLong((l_size))), (this), jr_str("getServicesObjectVector"))
             IF (jexc <> 0) THEN
-                EXIT DO
+                OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
+                EXIT FUNCTION
             END IF
-            IF (l_serviceReference <> 0) THEN
-                l_osgiServiceInterface = jm_getService_1__hO((l_bundleContext), (l_serviceReference))
+            
+                l_index = 0
+                jfirst_N68816 = -1
+                DO
+                    IF (NOT jfirst_N68816) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N68816 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_serviceReference = jr_aget((l_serviceReferences), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (l_osgiServiceInterface = 0) THEN
-                    jdis = jthrow(Exception__new_1(jr_str("No Service For Reference")))
+                IF (l_serviceReference <> 0) THEN
+                    l_osgiServiceInterface = jm_getService_1__hO((l_bundleContext), (l_serviceReference))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    IF (l_osgiServiceInterface = 0) THEN
+                        jdis = jthrow(Exception__new_1(jr_str("No Service For Reference")))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                    END IF
+                    jdis = jm_add_1__hO((l_vector), (l_osgiServiceInterface))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
-                jdis = jm_add_1__hO((l_vector), (l_osgiServiceInterface))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
-            EXIT FUNCTION
         END IF
-    END IF
-    OSGIServiceUtil__m_getServicesObjectVector_2__pOA = l_vector
-    EXIT FUNCTION
+        OSGIServiceUtil__m_getServicesObjectVector_2__pOA = l_vector
+        EXIT FUNCTION
     OSGIServiceUtil__m_getServicesObjectVector_2__pOA = 0
     EXIT FUNCTION
 END FUNCTION

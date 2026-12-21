@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION NullJ2SEControl__init_1&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-    jdis = Control__init_1((this), (l_type))
-    IF (jexc <> 0) THEN
-        NullJ2SEControl__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullJ2SEControl__initFields((this))
+        jdis = Control__init_1((this), (l_type))
+        IF (jexc <> 0) THEN
+            NullJ2SEControl__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullJ2SEControl__initFields((this))
     NullJ2SEControl__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -76,50 +76,50 @@ FUNCTION BufferedImageInfoFactory__s_getInstance_3__pIII&& (p_width AS _INTEGER6
     l_width = p_width
     l_height = p_height
     l_type = p_type
-    l_stringbuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        BufferedImageInfoFactory__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringbuffer), (l_width))
-    IF (jexc <> 0) THEN
-        BufferedImageInfoFactory__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringbuffer), (l_height))
-    IF (jexc <> 0) THEN
-        BufferedImageInfoFactory__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringbuffer), (l_type))
-    IF (jexc <> 0) THEN
-        BufferedImageInfoFactory__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    l_key = jm_toString_0((l_stringbuffer))
-    IF (jexc <> 0) THEN
-        BufferedImageInfoFactory__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    l_bufferedImageInfo = jm_get_1__hS(BufferedImageInfoFactory__sget_hashMap, (l_key))
-    IF (jexc <> 0) THEN
-        BufferedImageInfoFactory__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_bufferedImageInfo = 0) THEN
-        l_bufferedImageInfo = BufferedImageInfo__new_3((l_width), (l_height), (l_type))
+        l_stringbuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             BufferedImageInfoFactory__s_getInstance_3__pIII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSO(BufferedImageInfoFactory__sget_hashMap, (l_key), (l_bufferedImageInfo))
+        jdis = jm_appendint_1__hI((l_stringbuffer), (l_width))
         IF (jexc <> 0) THEN
             BufferedImageInfoFactory__s_getInstance_3__pIII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    BufferedImageInfoFactory__s_getInstance_3__pIII = l_bufferedImageInfo
-    EXIT FUNCTION
+        jdis = jm_appendint_1__hI((l_stringbuffer), (l_height))
+        IF (jexc <> 0) THEN
+            BufferedImageInfoFactory__s_getInstance_3__pIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringbuffer), (l_type))
+        IF (jexc <> 0) THEN
+            BufferedImageInfoFactory__s_getInstance_3__pIII = 0
+            EXIT FUNCTION
+        END IF
+        l_key = jm_toString_0((l_stringbuffer))
+        IF (jexc <> 0) THEN
+            BufferedImageInfoFactory__s_getInstance_3__pIII = 0
+            EXIT FUNCTION
+        END IF
+        l_bufferedImageInfo = jm_get_1__hS(BufferedImageInfoFactory__sget_hashMap, (l_key))
+        IF (jexc <> 0) THEN
+            BufferedImageInfoFactory__s_getInstance_3__pIII = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_bufferedImageInfo = 0) THEN
+            l_bufferedImageInfo = BufferedImageInfo__new_3((l_width), (l_height), (l_type))
+            IF (jexc <> 0) THEN
+                BufferedImageInfoFactory__s_getInstance_3__pIII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_2__hSO(BufferedImageInfoFactory__sget_hashMap, (l_key), (l_bufferedImageInfo))
+            IF (jexc <> 0) THEN
+                BufferedImageInfoFactory__s_getInstance_3__pIII = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        BufferedImageInfoFactory__s_getInstance_3__pIII = l_bufferedImageInfo
+        EXIT FUNCTION
     BufferedImageInfoFactory__s_getInstance_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -59,8 +59,8 @@ FUNCTION ImageModifierUtil__new_0&&
 END FUNCTION
 FUNCTION ImageModifierUtil__s_getInstanceOrCreate_0&&
     jdis = ImageModifierUtil__clinit
-    ImageModifierUtil__s_getInstanceOrCreate_0 = ImageModifierUtil__new_0
-    EXIT FUNCTION
+        ImageModifierUtil__s_getInstanceOrCreate_0 = ImageModifierUtil__new_0
+        EXIT FUNCTION
     ImageModifierUtil__s_getInstanceOrCreate_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,11 +73,11 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedO
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    jdis = jm_setColorFilter_1__hO(ImageModifierUtil__uget_paint((this)), PorterDuffColorFilter__new_2(jm_intValue_0((l_basicColor)), jgetf_SRC_IN(PorterDuff__sget_Mode)))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setColorFilter_1__hO(ImageModifierUtil__uget_paint((this)), PorterDuffColorFilter__new_2(jm_intValue_0((l_basicColor)), jgetf_SRC_IN(PorterDuff__sget_Mode)))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
     ImageModifierUtil__m_setColor_4__pOOIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,11 +90,11 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unus
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    jdis = jm_setColorFilter_1__hO(ImageModifierUtil__uget_paint((this)), PorterDuffColorFilter__new_2(jm_intValue_0((l_basicColor)), jgetf_SRC_IN(PorterDuff__sget_Mode)))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_changeColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setColorFilter_1__hO(ImageModifierUtil__uget_paint((this)), PorterDuffColorFilter__new_2(jm_intValue_0((l_basicColor)), jgetf_SRC_IN(PorterDuff__sget_Mode)))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
     ImageModifierUtil__m_changeColor_4__pOOIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,21 +107,21 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_origina
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_alphaInt = p_alphaInt
-    IF (l_alphaInt <> jm_getAlpha_0(ImageModifierUtil__uget_paint((this)))) THEN
-        jdis = jm_setAlpha_1__hI(ImageModifierUtil__uget_paint((this)), (l_alphaInt))
-        IF (jexc <> 0) THEN
-            ImageModifierUtil__m_setAlpha_4__pOOII = 0
-            EXIT FUNCTION
+        IF (l_alphaInt <> jm_getAlpha_0(ImageModifierUtil__uget_paint((this)))) THEN
+            jdis = jm_setAlpha_1__hI(ImageModifierUtil__uget_paint((this)), (l_alphaInt))
+            IF (jexc <> 0) THEN
+                ImageModifierUtil__m_setAlpha_4__pOOII = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     ImageModifierUtil__m_setAlpha_4__pOOII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_originalImageArray AS _INTEGER64)
     DIM l_originalImageArray AS _INTEGER64
     l_originalImageArray = p_originalImageArray
-    ImageModifierUtil__m_getImageArray_1__pA = l_originalImageArray
-    EXIT FUNCTION
+        ImageModifierUtil__m_getImageArray_1__pA = l_originalImageArray
+        EXIT FUNCTION
     ImageModifierUtil__m_getImageArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

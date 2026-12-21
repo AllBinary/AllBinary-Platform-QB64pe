@@ -77,8 +77,8 @@ FUNCTION GravityUtil__new_0&&
 END FUNCTION
 FUNCTION GravityUtil__s_getInstance_0&&
     jdis = GravityUtil__clinit
-    GravityUtil__s_getInstance_0 = GravityUtil__sget_instance
-    EXIT FUNCTION
+        GravityUtil__s_getInstance_0 = GravityUtil__sget_instance
+        EXIT FUNCTION
     GravityUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,11 +87,11 @@ FUNCTION GravityUtil__m_process_2__pOI&& (this AS _INTEGER64, p_velocityProperti
     DIM l_customGravity AS _INTEGER64
     l_velocityProperties = p_velocityProperties
     l_customGravity = p_customGravity
-    jdis = jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0((l_velocityProperties)), (l_customGravity))
-    IF (jexc <> 0) THEN
-        GravityUtil__m_process_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0((l_velocityProperties)), (l_customGravity))
+        IF (jexc <> 0) THEN
+            GravityUtil__m_process_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     GravityUtil__m_process_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION

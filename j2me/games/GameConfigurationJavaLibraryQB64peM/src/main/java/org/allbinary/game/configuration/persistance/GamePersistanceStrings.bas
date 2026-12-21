@@ -87,8 +87,8 @@ FUNCTION GamePersistanceStrings__new_0&&
 END FUNCTION
 FUNCTION GamePersistanceStrings__s_getInstance_0&&
     jdis = GamePersistanceStrings__clinit
-    GamePersistanceStrings__s_getInstance_0 = GamePersistanceStrings__sget_instance
-    EXIT FUNCTION
+        GamePersistanceStrings__s_getInstance_0 = GamePersistanceStrings__sget_instance
+        EXIT FUNCTION
     GamePersistanceStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

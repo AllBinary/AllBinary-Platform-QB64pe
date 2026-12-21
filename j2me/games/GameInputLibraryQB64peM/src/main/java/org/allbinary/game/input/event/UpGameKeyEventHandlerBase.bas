@@ -87,59 +87,59 @@ END FUNCTION
 FUNCTION UpGameKeyEventHandlerBase__m_addListener_1__pO&& (this AS _INTEGER64, p_playerGameInput AS _INTEGER64)
     DIM l_playerGameInput AS _INTEGER64
     l_playerGameInput = p_playerGameInput
-    IF (jnot(jm_contains_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_playerGameInput))) <> 0) THEN
-        jdis = jm_add_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_playerGameInput))
-        IF (jexc <> 0) THEN
-            UpGameKeyEventHandlerBase__m_addListener_1__pO = 0
-            EXIT FUNCTION
+        IF (jnot(jm_contains_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_playerGameInput))) <> 0) THEN
+            jdis = jm_add_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_playerGameInput))
+            IF (jexc <> 0) THEN
+                UpGameKeyEventHandlerBase__m_addListener_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     UpGameKeyEventHandlerBase__m_addListener_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpGameKeyEventHandlerBase__m_removeAllListeners_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(UpGameKeyEventHandlerBase__uget_list((this)))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicEventHandler__m_removeAllListeners_0((this))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(UpGameKeyEventHandlerBase__uget_list((this)))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicEventHandler__m_removeAllListeners_0((this))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandlerBase__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-    jdis = jm_remove_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_eventListenerInterface))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicEventHandler__m_removeListenerSingleThreaded_1__hO((this), (l_eventListenerInterface))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_remove_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_eventListenerInterface))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicEventHandler__m_removeListenerSingleThreaded_1__hO((this), (l_eventListenerInterface))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpGameKeyEventHandlerBase__m_removeListener_1__pO&& (this AS _INTEGER64, p_eventListenerInterface AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-    jdis = jm_remove_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_eventListenerInterface))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_removeListener_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_removeListener_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_remove_1__hO(UpGameKeyEventHandlerBase__uget_list((this)), (l_eventListenerInterface))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_removeListener_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicEventHandler__m_removeListener_1__hO((this), (l_eventListenerInterface))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_removeListener_1__pO = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandlerBase__m_removeListener_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -150,45 +150,46 @@ FUNCTION UpGameKeyEventHandlerBase__m_fireEvent_1__pO&& (this AS _INTEGER64, p_e
     DIM l_playerGameInput AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_eventObject = p_eventObject
-    l_index = jm_size_0(UpGameKeyEventHandlerBase__uget_list((this)))
-    jfirst_N68264 = -1
-    DO
-        jfirst_N68264 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        DO
-            l_playerGameInput = jr_aget(jgetf_objectArray(UpGameKeyEventHandlerBase__uget_list((this))), (l_index))
+        
+            l_index = jm_size_0(UpGameKeyEventHandlerBase__uget_list((this)))
+            jfirst_N68264 = -1
+            DO
+                jfirst_N68264 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            DO
+                l_playerGameInput = jr_aget(jgetf_objectArray(UpGameKeyEventHandlerBase__uget_list((this))), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_onUpGameKeyEvent_1__hO((l_playerGameInput), (l_eventObject))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                l_e = jexc
+                jexc = 0
+                jdis = jm_put_4__hSOSU(UpGameKeyEventHandlerBase__uget_logUtil((this)), jgetf_EXCEPTION(UpGameKeyEventHandlerBase__uget_commonStrings((this))), (this), jgetf_FIRE_EVENT(EventStrings__s_getInstance_0), (l_e))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_onUpGameKeyEvent_1__hO((l_playerGameInput), (l_eventObject))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            EXIT DO
-        LOOP
-        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-            l_e = jexc
-            jexc = 0
-            jdis = jm_put_4__hSOSU(UpGameKeyEventHandlerBase__uget_logUtil((this)), jgetf_EXCEPTION(UpGameKeyEventHandlerBase__uget_commonStrings((this))), (this), jgetf_FIRE_EVENT(EventStrings__s_getInstance_0), (l_e))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            UpGameKeyEventHandlerBase__m_fireEvent_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_fireEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_fireEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicEventHandler__m_fireEvent_1__hO((this), (l_eventObject))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_fireEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandlerBase__m_fireEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -198,12 +199,12 @@ FUNCTION UpGameKeyEventHandlerBase__m_process_2__pOO&& (this AS _INTEGER64, p_ev
     DIM l_upGameKeyEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_upGameKeyEventListenerInterface = l_eventListenerInterface
-    jdis = jm_onUpGameKeyEvent_1__hO((l_upGameKeyEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_upGameKeyEventListenerInterface = l_eventListenerInterface
+        jdis = jm_onUpGameKeyEvent_1__hO((l_upGameKeyEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandlerBase__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -214,74 +215,75 @@ FUNCTION UpGameKeyEventHandlerBase__m_toString_0&& (this AS _INTEGER64)
     DIM jfirst_N69155 AS _INTEGER64
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(UpGameKeyEventHandlerBase__uget_list((this)))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), BasicEventHandler__m_toString_0((this)))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), UpGameKeyEventHandlerBase__sget_TOTAL_LISTENERS)
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N69155 = -1
-    DO
-        IF (NOT jfirst_N69155) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N69155 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        DO
-            l_eventListenerInterface = jm_get_1__hI(UpGameKeyEventHandlerBase__uget_list((this)), (l_index))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), UpGameKeyEventHandlerBase__sget_LISTENER_LABEL)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_eventListenerInterface)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            EXIT DO
-        LOOP
-        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-            l_e = jexc
-            jexc = 0
-            jdis = jm_put_4__hSOSU(UpGameKeyEventHandlerBase__uget_logUtil((this)), jgetf_EXCEPTION(UpGameKeyEventHandlerBase__uget_commonStrings((this))), (this), jgetf_TOSTRING(UpGameKeyEventHandlerBase__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            UpGameKeyEventHandlerBase__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandlerBase__m_toString_0 = 0
+        l_size = jm_size_0(UpGameKeyEventHandlerBase__uget_list((this)))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), BasicEventHandler__m_toString_0((this)))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), UpGameKeyEventHandlerBase__sget_TOTAL_LISTENERS)
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N69155 = -1
+            DO
+                IF (NOT jfirst_N69155) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69155 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            DO
+                l_eventListenerInterface = jm_get_1__hI(UpGameKeyEventHandlerBase__uget_list((this)), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), UpGameKeyEventHandlerBase__sget_LISTENER_LABEL)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_eventListenerInterface)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                l_e = jexc
+                jexc = 0
+                jdis = jm_put_4__hSOSU(UpGameKeyEventHandlerBase__uget_logUtil((this)), jgetf_EXCEPTION(UpGameKeyEventHandlerBase__uget_commonStrings((this))), (this), jgetf_TOSTRING(UpGameKeyEventHandlerBase__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandlerBase__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        UpGameKeyEventHandlerBase__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    UpGameKeyEventHandlerBase__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     UpGameKeyEventHandlerBase__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

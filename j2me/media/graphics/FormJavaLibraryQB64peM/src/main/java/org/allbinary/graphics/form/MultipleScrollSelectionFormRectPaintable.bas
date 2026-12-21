@@ -40,7 +40,7 @@ FUNCTION MultipleScrollSelectionFormRectPaintable__init_1&& (this AS _INTEGER64,
         EXIT FUNCTION
     END IF
     jdis = MultipleScrollSelectionFormRectPaintable__initFields((this))
-    jdis = MultipleScrollSelectionFormRectPaintable__uset_multipleScrollSelectionForm((this), (l_multipleScrollSelectionForm))
+        jdis = MultipleScrollSelectionFormRectPaintable__uset_multipleScrollSelectionForm((this), (l_multipleScrollSelectionForm))
     MultipleScrollSelectionFormRectPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ END FUNCTION
 FUNCTION MultipleScrollSelectionFormRectPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_fillRect_1__hO(MultipleScrollSelectionFormRectPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        MultipleScrollSelectionFormRectPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_fillRect_1__hO(MultipleScrollSelectionFormRectPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            MultipleScrollSelectionFormRectPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MultipleScrollSelectionFormRectPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

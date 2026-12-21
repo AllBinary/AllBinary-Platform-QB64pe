@@ -40,7 +40,7 @@ FUNCTION PaymentGatewayMapping__init_1&& (this AS _INTEGER64, p_paymentGatewayIn
         EXIT FUNCTION
     END IF
     jdis = PaymentGatewayMapping__initFields((this))
-    jdis = PaymentGatewayMapping__uset_paymentGatewayInterface((this), (l_paymentGatewayInterface))
+        jdis = PaymentGatewayMapping__uset_paymentGatewayInterface((this), (l_paymentGatewayInterface))
     PaymentGatewayMapping__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,20 +57,20 @@ FUNCTION PaymentGatewayMapping__new_1&& (p_paymentGatewayInterface AS _INTEGER64
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayMapping__m_toHashMap_0&& (this AS _INTEGER64)
-    PaymentGatewayMapping__m_toHashMap_0 = jm_toHashMap_1__hZ(PaymentGatewayMapping__uget_paymentGatewayInterface((this)), 0)
-    EXIT FUNCTION
+        PaymentGatewayMapping__m_toHashMap_0 = jm_toHashMap_1__hZ(PaymentGatewayMapping__uget_paymentGatewayInterface((this)), 0)
+        EXIT FUNCTION
     PaymentGatewayMapping__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayMapping__m_toVector_0&& (this AS _INTEGER64)
-    PaymentGatewayMapping__m_toVector_0 = jm_toVector_1__hZ(PaymentGatewayMapping__uget_paymentGatewayInterface((this)), 0)
-    EXIT FUNCTION
+        PaymentGatewayMapping__m_toVector_0 = jm_toVector_1__hZ(PaymentGatewayMapping__uget_paymentGatewayInterface((this)), 0)
+        EXIT FUNCTION
     PaymentGatewayMapping__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayMapping__m_getKey_0&& (this AS _INTEGER64)
-    PaymentGatewayMapping__m_getKey_0 = jm_getKey_0(PaymentGatewayMapping__uget_paymentGatewayInterface((this)))
-    EXIT FUNCTION
+        PaymentGatewayMapping__m_getKey_0 = jm_getKey_0(PaymentGatewayMapping__uget_paymentGatewayInterface((this)))
+        EXIT FUNCTION
     PaymentGatewayMapping__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION

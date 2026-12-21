@@ -66,8 +66,8 @@ FUNCTION ExplosionResources__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ExplosionResources__s_getInstance_0&&
     jdis = ExplosionResources__clinit
-    ExplosionResources__s_getInstance_0 = ExplosionResources__sget_instance
-    EXIT FUNCTION
+        ExplosionResources__s_getInstance_0 = ExplosionResources__sget_instance
+        EXIT FUNCTION
     ExplosionResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,18 +45,18 @@ FUNCTION AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII&& 
     l_image = p_image
     l_dx = p_dx
     l_dy = p_dy
-    l_arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory__new_5((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), jidiv(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)), AnimationBehaviorFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII = 0
+        l_arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory__new_5((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), jidiv(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)), AnimationBehaviorFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initDXY_2__hII((l_arrayImageRotationAnimationFactory), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII = l_arrayImageRotationAnimationFactory
         EXIT FUNCTION
-    END IF
-    jdis = jm_initDXY_2__hII((l_arrayImageRotationAnimationFactory), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII = l_arrayImageRotationAnimationFactory
-    EXIT FUNCTION
     AllBinaryArrayImageRotationAnimationFactory__s_createFactory_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,18 +71,18 @@ FUNCTION AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII&
     l_dx = p_dx
     l_dy = p_dy
     l_angleIncrement = p_angleIncrement
-    l_arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory__new_5((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), (l_angleIncrement), AnimationBehaviorFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII = 0
+        l_arrayImageRotationAnimationFactory = AllBinaryArrayImageRotationAnimationFactory__new_5((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), (l_angleIncrement), AnimationBehaviorFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initDXY_2__hII((l_arrayImageRotationAnimationFactory), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII = l_arrayImageRotationAnimationFactory
         EXIT FUNCTION
-    END IF
-    jdis = jm_initDXY_2__hII((l_arrayImageRotationAnimationFactory), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII = l_arrayImageRotationAnimationFactory
-    EXIT FUNCTION
     AllBinaryArrayImageRotationAnimationFactory__s_createFactoryA_4__pOIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,18 +97,18 @@ FUNCTION AllBinaryArrayImageRotationAnimationFactory__init_5&& (this AS _INTEGER
     l_height = p_height
     l_angleIncrement = p_angleIncrement
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryArrayImageRotationAnimationFactory__initFields((this))
-    jdis = AllBinaryArrayImageRotationAnimationFactory__uset_angleIncrement((this), (l_angleIncrement))
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__init_5 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryArrayImageRotationAnimationFactory__initFields((this))
+        jdis = AllBinaryArrayImageRotationAnimationFactory__uset_angleIncrement((this), (l_angleIncrement))
+        jdis = jm_init_0((this))
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__init_5 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryArrayImageRotationAnimationFactory__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -125,11 +125,11 @@ FUNCTION AllBinaryArrayImageRotationAnimationFactory__new_5&& (p_image AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryArrayImageRotationAnimationFactory__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_setImageArray_1__hU((this), jm_generate_3__hUII(ImageToRotationImageArrayUtil__s_getInstance_0, jm_getImage_0((this)), jm_getAngleIncrement_0((this)), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setImageArray_1__hU((this), jm_generate_3__hUII(ImageToRotationImageArrayUtil__s_getInstance_0, jm_getImage_0((this)), jm_getAngleIncrement_0((this)), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryArrayImageRotationAnimationFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -138,10 +138,10 @@ FUNCTION AllBinaryArrayImageRotationAnimationFactory__m_initDXY_2__pII&& (this A
     DIM l_dy AS _INTEGER64
     l_dx = p_dx
     l_dy = p_dy
-    jdis = jsetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
-    jdis = jsetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
-    jdis = jsetf_originalDx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
-    jdis = jsetf_originalDy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        jdis = jsetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        jdis = jsetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        jdis = jsetf_originalDx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        jdis = jsetf_originalDy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
     AllBinaryArrayImageRotationAnimationFactory__m_initDXY_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -151,63 +151,64 @@ FUNCTION AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI&& (thi
     DIM l_size AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74391 AS _INTEGER64
+    DIM jfirst_N74418 AS _INTEGER64
     l_instanceId = p_instanceId
-    l_scaledImageArray = jr_newArray(jr_alen(AllBinaryArrayImageRotationAnimationFactory__uget_imageArray((this))))
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_scaledImageArray))
-    l_image = jm_getImage_0((this))
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N74391 = -1
-    DO
-        IF (NOT jfirst_N74391) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N74391 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_scaledImageArray), (l_index), jm_createImage_5__hOIIII(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), jgetf_scaleWidth(AllBinaryArrayImageRotationAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(AllBinaryArrayImageRotationAnimationFactory__uget_scaleProperties((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
-        jdis = jm_processAdjust_1__hO(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
+        l_scaledImageArray = jr_newArray(jr_alen(AllBinaryArrayImageRotationAnimationFactory__uget_imageArray((this))))
         IF (jexc <> 0) THEN
             AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__new_6((l_scaledImageArray), AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    ELSE
-        AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = ImageArrayRotationAnimation__new_4((l_scaledImageArray), AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    END IF
+        l_size = jr_alen((l_scaledImageArray))
+        l_image = jm_getImage_0((this))
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N74418 = -1
+            DO
+                IF (NOT jfirst_N74418) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N74418 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset((l_scaledImageArray), (l_index), jm_createImage_5__hOIIII(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), jgetf_scaleWidth(AllBinaryArrayImageRotationAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(AllBinaryArrayImageRotationAnimationFactory__uget_scaleProperties((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+            jdis = jm_processAdjust_1__hO(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
+            IF (jexc <> 0) THEN
+                AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__new_6((l_scaledImageArray), AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jgetf_dx(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(AllBinaryArrayImageRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSE
+            AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = ImageArrayRotationAnimation__new_4((l_scaledImageArray), AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(AllBinaryArrayImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        END IF
     AllBinaryArrayImageRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryArrayImageRotationAnimationFactory__m_setImageArray_1__pA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     l_imageArray = p_imageArray
-    jdis = AllBinaryArrayImageRotationAnimationFactory__uset_imageArray((this), (l_imageArray))
+        jdis = AllBinaryArrayImageRotationAnimationFactory__uset_imageArray((this), (l_imageArray))
     AllBinaryArrayImageRotationAnimationFactory__m_setImageArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryArrayImageRotationAnimationFactory__m_getAngleIncrement_0&& (this AS _INTEGER64)
-    AllBinaryArrayImageRotationAnimationFactory__m_getAngleIncrement_0 = AllBinaryArrayImageRotationAnimationFactory__uget_angleIncrement((this))
-    EXIT FUNCTION
+        AllBinaryArrayImageRotationAnimationFactory__m_getAngleIncrement_0 = AllBinaryArrayImageRotationAnimationFactory__uget_angleIncrement((this))
+        EXIT FUNCTION
     AllBinaryArrayImageRotationAnimationFactory__m_getAngleIncrement_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,14 +40,14 @@ FUNCTION EmailEvent__init_4&& (this AS _INTEGER64, p_emailEventHandler AS _INTEG
     l_userEmailEventNameData = p_userEmailEventNameData
     l_emailInfo = p_emailInfo
     l_attempts = p_attempts
-    jdis = EventObject__init_1((this), (l_emailEventHandler))
-    IF (jexc <> 0) THEN
-        EmailEvent__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EmailEvent__initFields((this))
-    jdis = EmailEvent__uset_userEmailEventNameData((this), (l_userEmailEventNameData))
-    jdis = EmailEvent__uset_emailInfo((this), (l_emailInfo))
+        jdis = EventObject__init_1((this), (l_emailEventHandler))
+        IF (jexc <> 0) THEN
+            EmailEvent__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EmailEvent__initFields((this))
+        jdis = EmailEvent__uset_userEmailEventNameData((this), (l_userEmailEventNameData))
+        jdis = EmailEvent__uset_emailInfo((this), (l_emailInfo))
     EmailEvent__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,63 +64,63 @@ FUNCTION EmailEvent__new_4&& (p_emailEventHandler AS _INTEGER64, p_userEmailEven
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailEvent__m_getEmailInfo_0&& (this AS _INTEGER64)
-    EmailEvent__m_getEmailInfo_0 = EmailEvent__uget_emailInfo((this))
-    EXIT FUNCTION
+        EmailEvent__m_getEmailInfo_0 = EmailEvent__uget_emailInfo((this))
+        EXIT FUNCTION
     EmailEvent__m_getEmailInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailEvent__m_getAttempts_0&& (this AS _INTEGER64)
-    EmailEvent__m_getAttempts_0 = EmailEvent__uget_attempts((this))
-    EXIT FUNCTION
+        EmailEvent__m_getAttempts_0 = EmailEvent__uget_attempts((this))
+        EXIT FUNCTION
     EmailEvent__m_getAttempts_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailEvent__m_setAttempts_1__pI&& (this AS _INTEGER64, p_attempts AS _INTEGER64)
     DIM l_attempts AS _INTEGER64
     l_attempts = p_attempts
-    jdis = EmailEvent__uset_attempts((this), (l_attempts))
+        jdis = EmailEvent__uset_attempts((this), (l_attempts))
     EmailEvent__m_setAttempts_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailEvent__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        EmailEvent__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            EmailEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("EmailEvent Log: " + CHR$(10)))
+        IF (jexc <> 0) THEN
+            EmailEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Event Name: "))
+        IF (jexc <> 0) THEN
+            EmailEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(EmailEvent__uget_userEmailEventNameData((this))))
+        IF (jexc <> 0) THEN
+            EmailEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jm_getEmailInfo_0((this))))
+        IF (jexc <> 0) THEN
+            EmailEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Number of Attempts: "))
+        IF (jexc <> 0) THEN
+            EmailEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_getAttempts_0((this)))
+        IF (jexc <> 0) THEN
+            EmailEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        EmailEvent__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("EmailEvent Log: " + CHR$(10)))
-    IF (jexc <> 0) THEN
-        EmailEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Event Name: "))
-    IF (jexc <> 0) THEN
-        EmailEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(EmailEvent__uget_userEmailEventNameData((this))))
-    IF (jexc <> 0) THEN
-        EmailEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jm_getEmailInfo_0((this))))
-    IF (jexc <> 0) THEN
-        EmailEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "Number of Attempts: "))
-    IF (jexc <> 0) THEN
-        EmailEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_getAttempts_0((this)))
-    IF (jexc <> 0) THEN
-        EmailEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    EmailEvent__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     EmailEvent__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

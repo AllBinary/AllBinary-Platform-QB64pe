@@ -108,148 +108,149 @@ FUNCTION InitializeCloud__m_initialize_5__pSZZII&& (this AS _INTEGER64, p_cloud 
     l_overwriteAll = p_overwriteAll
     l_current = p_current
     l_total = p_total
-    DO
-        IF (jm_isType_1__hS(AbIOSystem__s_getInstance_0, jr_str("com.vobject.appengine.java.io")) <> 0) THEN
-            l_stringBuffer = StringMaker__new_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getWebappPath_0)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), (l_cloud))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_DATA_PATH(PATH_GLOBALS__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_path = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getWebappPath_0)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_realPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_path))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_fileBasicArrayList = jm_search_2__hOZ(Directory__s_getInstance_0, (l_file), 1)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_size = jm_size_0((l_fileBasicArrayList))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Searched: "))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_toFileSystemString_0((l_path)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" BasicArrayList: "))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_portion = ji((jidiv((l_size), (l_total)) + 1))
-            l_start = ji((l_portion * l_current))
-            l_end = ji((l_start + l_portion))
-            IF (l_end > l_size) THEN
-                l_end = l_size
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Section: "))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_appendint_1__hI((l_stringBuffer), (l_start))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" - "))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_appendint_1__hI((l_stringBuffer), (l_end))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_putF_3__hSOS(InitializeCloud__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("initialize()"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_nextFile = 0
-            l_index = l_start
-            jfirst_N71550 = -1
-            DO
-                IF (NOT jfirst_N71550) THEN
-                    l_index = ji((l_index + 1))
-                END IF
-                jfirst_N71550 = 0
-                IF (NOT (l_index < l_end)) THEN
-                    EXIT DO
-                END IF
-                l_nextFile = jm_get_1__hI((l_fileBasicArrayList), (l_index))
+        DO
+            IF (jm_isType_1__hS(AbIOSystem__s_getInstance_0, jr_str("com.vobject.appengine.java.io")) <> 0) THEN
+                l_stringBuffer = StringMaker__new_0
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isDirectory_0((l_nextFile)) <> 0) THEN
-                ELSE
-                    jdis = jm_copyToCloud_6__hOOOSZZ(FileUtil__s_getInstance_0, (l_nextFile), (l_path), (l_realPath), (l_cloud), (l_overwriteNewer), (l_overwriteAll))
+                jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getWebappPath_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), (l_cloud))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_DATA_PATH(PATH_GLOBALS__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_path = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getWebappPath_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_realPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_path))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_fileBasicArrayList = jm_search_2__hOZ(Directory__s_getInstance_0, (l_file), 1)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_size = jm_size_0((l_fileBasicArrayList))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jr_str("Searched: "))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jm_toFileSystemString_0((l_path)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jr_str(" BasicArrayList: "))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_portion = ji((jidiv((l_size), (l_total)) + 1))
+                l_start = ji((l_portion * l_current))
+                l_end = ji((l_start + l_portion))
+                IF (l_end > l_size) THEN
+                    l_end = l_size
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Section: "))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_appendint_1__hI((l_stringBuffer), (l_start))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jr_str(" - "))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_appendint_1__hI((l_stringBuffer), (l_end))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_putF_3__hSOS(InitializeCloud__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("initialize()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_nextFile = 0
+                
+                    l_index = l_start
+                    jfirst_N71550 = -1
+                    DO
+                        IF (NOT jfirst_N71550) THEN
+                            l_index = ji((l_index + 1))
+                        END IF
+                        jfirst_N71550 = 0
+                        IF (NOT (l_index < l_end)) THEN
+                            EXIT DO
+                        END IF
+                    l_nextFile = jm_get_1__hI((l_fileBasicArrayList), (l_index))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                    IF (jm_isDirectory_0((l_nextFile)) <> 0) THEN
+                    ELSE
+                        jdis = jm_copyToCloud_6__hOOOSZZ(FileUtil__s_getInstance_0, (l_nextFile), (l_path), (l_realPath), (l_cloud), (l_overwriteNewer), (l_overwriteAll))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                    END IF
+                    LOOP
+                IF (jexc <> 0) THEN
+                    EXIT DO
                 END IF
-            LOOP
-            IF (jexc <> 0) THEN
-                EXIT DO
+                jdis = jm_putF_3__hSOS(InitializeCloud__uget_logUtil((this)), jr_str("Copied Files To Cloud"), (this), jr_str("initialize()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-            jdis = jm_putF_3__hSOS(InitializeCloud__uget_logUtil((this)), jr_str("Copied Files To Cloud"), (this), jr_str("initialize()"))
+            InitializeCloud__m_initialize_5__pSZZII = 1
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(InitializeCloud__uget_logUtil((this)), jr_str("Unable to copy installer files into cloud"), (this), jr_str("initialize()"), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
+                InitializeCloud__m_initialize_5__pSZZII = 0
+                EXIT FUNCTION
             END IF
+            InitializeCloud__m_initialize_5__pSZZII = 0
+            EXIT FUNCTION
         END IF
-        InitializeCloud__m_initialize_5__pSZZII = 1
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(InitializeCloud__uget_logUtil((this)), jr_str("Unable to copy installer files into cloud"), (this), jr_str("initialize()"), (l_e))
         IF (jexc <> 0) THEN
             InitializeCloud__m_initialize_5__pSZZII = 0
             EXIT FUNCTION
         END IF
-        InitializeCloud__m_initialize_5__pSZZII = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InitializeCloud__m_initialize_5__pSZZII = 0
-        EXIT FUNCTION
-    END IF
     InitializeCloud__m_initialize_5__pSZZII = 0
     EXIT FUNCTION
 END FUNCTION

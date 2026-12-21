@@ -63,38 +63,38 @@ FUNCTION TransformInfoEntityFactory__s_getInstance_3__pOOO&& (p_transformInfoObj
     l_transformInfoObjectConfigGeneratorFactoryInterface = p_transformInfoObjectConfigGeneratorFactoryInterface
     l_transformInfoObjectConfigAndManipulatorFactoryInterface = p_transformInfoObjectConfigAndManipulatorFactoryInterface
     l_transformInfoFactoryInterface = p_transformInfoFactoryInterface
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        TransformInfoEntityFactory__s_getInstance_3__pOOO = TransformInfoEntity__new_3((l_transformInfoObjectConfigGeneratorFactoryInterface), (l_transformInfoObjectConfigAndManipulatorFactoryInterface), (l_transformInfoFactoryInterface))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("TransformInfoEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        DO
+            TransformInfoEntityFactory__s_getInstance_3__pOOO = TransformInfoEntity__new_3((l_transformInfoObjectConfigGeneratorFactoryInterface), (l_transformInfoObjectConfigAndManipulatorFactoryInterface), (l_transformInfoFactoryInterface))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("TransformInfoEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
         END IF
-        TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoEntityFactory__s_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

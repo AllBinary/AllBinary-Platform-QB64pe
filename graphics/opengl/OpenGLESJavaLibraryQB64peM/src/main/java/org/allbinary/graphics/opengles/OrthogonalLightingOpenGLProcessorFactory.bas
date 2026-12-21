@@ -77,8 +77,8 @@ FUNCTION OrthogonalLightingOpenGLProcessorFactory__new_0&&
 END FUNCTION
 FUNCTION OrthogonalLightingOpenGLProcessorFactory__s_getInstance_0&&
     jdis = OrthogonalLightingOpenGLProcessorFactory__clinit
-    OrthogonalLightingOpenGLProcessorFactory__s_getInstance_0 = OrthogonalLightingOpenGLProcessorFactory__sget_instance
-    EXIT FUNCTION
+        OrthogonalLightingOpenGLProcessorFactory__s_getInstance_0 = OrthogonalLightingOpenGLProcessorFactory__sget_instance
+        EXIT FUNCTION
     OrthogonalLightingOpenGLProcessorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

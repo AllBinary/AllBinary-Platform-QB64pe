@@ -82,55 +82,55 @@ FUNCTION EndGameInfo__m_update_2__pOO&& (this AS _INTEGER64, p_gameInfo AS _INTE
     DIM l_myCanvas AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_myCanvas = p_myCanvas
-    IF (jm_isLastLevel_0((l_gameInfo)) <> 0) THEN
-        jdis = jm_setWinStr_1__hS((this), EndGameInfo__uget_TEASER_DEMO_GAME_END_LAST_LEVEL((this)))
-        IF (jexc <> 0) THEN
-            EndGameInfo__m_update_2__pOO = 0
-            EXIT FUNCTION
+        IF (jm_isLastLevel_0((l_gameInfo)) <> 0) THEN
+            jdis = jm_setWinStr_1__hS((this), EndGameInfo__uget_TEASER_DEMO_GAME_END_LAST_LEVEL((this)))
+            IF (jexc <> 0) THEN
+                EndGameInfo__m_update_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setGameOverStr_1__hS((this), EndGameInfo__uget_TEASER_DEMO_GAME_END_LAST_LEVEL((this)))
+            IF (jexc <> 0) THEN
+                EndGameInfo__m_update_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_setWinStr_1__hS((this), EndGameInfo__uget_NORMAL_GAME_OVER_WIN((this)))
+            IF (jexc <> 0) THEN
+                EndGameInfo__m_update_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setGameOverStr_1__hS((this), EndGameInfo__uget_TEASER_DEMO_GAME_END((this)))
+            IF (jexc <> 0) THEN
+                EndGameInfo__m_update_2__pOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_setGameOverStr_1__hS((this), EndGameInfo__uget_TEASER_DEMO_GAME_END_LAST_LEVEL((this)))
-        IF (jexc <> 0) THEN
-            EndGameInfo__m_update_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = jm_setWinStr_1__hS((this), EndGameInfo__uget_NORMAL_GAME_OVER_WIN((this)))
-        IF (jexc <> 0) THEN
-            EndGameInfo__m_update_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setGameOverStr_1__hS((this), EndGameInfo__uget_TEASER_DEMO_GAME_END((this)))
-        IF (jexc <> 0) THEN
-            EndGameInfo__m_update_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     EndGameInfo__m_update_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EndGameInfo__m_getGameOverStr_0&& (this AS _INTEGER64)
-    EndGameInfo__m_getGameOverStr_0 = EndGameInfo__uget_gameOverStr((this))
-    EXIT FUNCTION
+        EndGameInfo__m_getGameOverStr_0 = EndGameInfo__uget_gameOverStr((this))
+        EXIT FUNCTION
     EndGameInfo__m_getGameOverStr_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EndGameInfo__m_setGameOverStr_1__pS&& (this AS _INTEGER64, p_gameOverStr AS _INTEGER64)
     DIM l_gameOverStr AS _INTEGER64
     l_gameOverStr = p_gameOverStr
-    jdis = EndGameInfo__uset_gameOverStr((this), (l_gameOverStr))
+        jdis = EndGameInfo__uset_gameOverStr((this), (l_gameOverStr))
     EndGameInfo__m_setGameOverStr_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EndGameInfo__m_getWinStr_0&& (this AS _INTEGER64)
-    EndGameInfo__m_getWinStr_0 = EndGameInfo__uget_winStr((this))
-    EXIT FUNCTION
+        EndGameInfo__m_getWinStr_0 = EndGameInfo__uget_winStr((this))
+        EXIT FUNCTION
     EndGameInfo__m_getWinStr_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EndGameInfo__m_setWinStr_1__pS&& (this AS _INTEGER64, p_winStr AS _INTEGER64)
     DIM l_winStr AS _INTEGER64
     l_winStr = p_winStr
-    jdis = EndGameInfo__uset_winStr((this), (l_winStr))
+        jdis = EndGameInfo__uset_winStr((this), (l_winStr))
     EndGameInfo__m_setWinStr_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

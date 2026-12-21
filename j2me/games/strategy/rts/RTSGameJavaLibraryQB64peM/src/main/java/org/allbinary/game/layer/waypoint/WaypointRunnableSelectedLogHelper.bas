@@ -77,30 +77,30 @@ FUNCTION WaypointRunnableSelectedLogHelper__new_0&&
 END FUNCTION
 FUNCTION WaypointRunnableSelectedLogHelper__s_getInstance_0&&
     jdis = WaypointRunnableSelectedLogHelper__clinit
-    WaypointRunnableSelectedLogHelper__s_getInstance_0 = WaypointRunnableSelectedLogHelper__sget_instanceC
-    EXIT FUNCTION
+        WaypointRunnableSelectedLogHelper__s_getInstance_0 = WaypointRunnableSelectedLogHelper__sget_instanceC
+        EXIT FUNCTION
     WaypointRunnableSelectedLogHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointRunnableSelectedLogHelper__m_start_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(WaypointRunnableSelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jgetf_START_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))), (this), jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        WaypointRunnableSelectedLogHelper__m_start_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(WaypointRunnableSelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jgetf_START_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))), (this), jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            WaypointRunnableSelectedLogHelper__m_start_1__pO = 0
+            EXIT FUNCTION
+        END IF
     WaypointRunnableSelectedLogHelper__m_start_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WaypointRunnableSelectedLogHelper__m_end_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(WaypointRunnableSelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jgetf_END_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))), (this), jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        WaypointRunnableSelectedLogHelper__m_end_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(WaypointRunnableSelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jgetf_END_RUNNABLE(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))), (this), jgetf_RUN(WaypointRunnableSelectedLogHelper__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            WaypointRunnableSelectedLogHelper__m_end_1__pO = 0
+            EXIT FUNCTION
+        END IF
     WaypointRunnableSelectedLogHelper__m_end_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION LastKeyAIVisitorFactory__new_0&&
 END FUNCTION
 FUNCTION LastKeyAIVisitorFactory__s_getInstance_0&&
     jdis = LastKeyAIVisitorFactory__clinit
-    LastKeyAIVisitorFactory__s_getInstance_0 = LastKeyAIVisitorFactory__sget_instance
-    EXIT FUNCTION
+        LastKeyAIVisitorFactory__s_getInstance_0 = LastKeyAIVisitorFactory__sget_instance
+        EXIT FUNCTION
     LastKeyAIVisitorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

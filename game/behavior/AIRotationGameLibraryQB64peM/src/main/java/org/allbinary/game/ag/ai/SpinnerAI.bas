@@ -38,13 +38,13 @@ FUNCTION SpinnerAI__init_3&& (this AS _INTEGER64, p_direction AS _INTEGER64, p_o
     l_direction = p_direction
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        SpinnerAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SpinnerAI__initFields((this))
-    jdis = SpinnerAI__uset_direction((this), (l_direction))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            SpinnerAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SpinnerAI__initFields((this))
+        jdis = SpinnerAI__uset_direction((this), (l_direction))
     SpinnerAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,21 +63,21 @@ END FUNCTION
 FUNCTION SpinnerAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    IF (SpinnerAI__uget_isEven((this)) <> 0) THEN
-        jdis = BasicAI__m_processKeyAI_1__hI((this), jr_aget(SpinnerAI__uget_direction((this)), 0))
-        IF (jexc <> 0) THEN
-            SpinnerAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
+        IF (SpinnerAI__uget_isEven((this)) <> 0) THEN
+            jdis = BasicAI__m_processKeyAI_1__hI((this), jr_aget(SpinnerAI__uget_direction((this)), 0))
+            IF (jexc <> 0) THEN
+                SpinnerAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = SpinnerAI__uset_isEven((this), 0)
+        ELSE
+            jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
+            IF (jexc <> 0) THEN
+                SpinnerAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = SpinnerAI__uset_isEven((this), 1)
         END IF
-        jdis = SpinnerAI__uset_isEven((this), 0)
-    ELSE
-        jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
-        IF (jexc <> 0) THEN
-            SpinnerAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = SpinnerAI__uset_isEven((this), 1)
-    END IF
     SpinnerAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -39,12 +39,12 @@ FUNCTION SpecialDemoGameMidlet__init_4&& (this AS _INTEGER64, p_clientInformatio
     l_licenseLoadingType = p_licenseLoadingType
     l_demoSetupFactory = p_demoSetupFactory
     l_licenseCheckRunnableFactory = p_licenseCheckRunnableFactory
-    jdis = DemoGameMidlet__init_1((this), (l_clientInformationFactory))
-    IF (jexc <> 0) THEN
-        SpecialDemoGameMidlet__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SpecialDemoGameMidlet__initFields((this))
+        jdis = DemoGameMidlet__init_1((this), (l_clientInformationFactory))
+        IF (jexc <> 0) THEN
+            SpecialDemoGameMidlet__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SpecialDemoGameMidlet__initFields((this))
     SpecialDemoGameMidlet__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,11 +65,11 @@ FUNCTION SpecialDemoGameMidlet__m_initView_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpecialDemoGameMidlet__m_preInit_0&& (this AS _INTEGER64)
-    jdis = jm_init_0(LicenseServerInitFileUtil__new_0)
-    IF (jexc <> 0) THEN
-        SpecialDemoGameMidlet__m_preInit_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_init_0(LicenseServerInitFileUtil__new_0)
+        IF (jexc <> 0) THEN
+            SpecialDemoGameMidlet__m_preInit_0 = 0
+            EXIT FUNCTION
+        END IF
     SpecialDemoGameMidlet__m_preInit_0 = 0
     EXIT FUNCTION
 END FUNCTION

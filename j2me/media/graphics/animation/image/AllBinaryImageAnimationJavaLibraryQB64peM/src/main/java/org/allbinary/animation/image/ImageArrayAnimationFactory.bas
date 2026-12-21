@@ -56,10 +56,10 @@ FUNCTION ImageArrayAnimationFactory__init_4&& (this AS _INTEGER64, p_imageArray 
         EXIT FUNCTION
     END IF
     jdis = ImageArrayAnimationFactory__initFields((this))
-    jdis = ImageArrayAnimationFactory__uset_imageArray((this), (l_imageArray))
-    jdis = ImageArrayAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
-    jdis = ImageArrayAnimationFactory__uset_dx((this), (l_dx))
-    jdis = ImageArrayAnimationFactory__uset_dy((this), (l_dy))
+        jdis = ImageArrayAnimationFactory__uset_imageArray((this), (l_imageArray))
+        jdis = ImageArrayAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
+        jdis = ImageArrayAnimationFactory__uset_dx((this), (l_dx))
+        jdis = ImageArrayAnimationFactory__uset_dy((this), (l_dy))
     ImageArrayAnimationFactory__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,13 +78,13 @@ END FUNCTION
 FUNCTION ImageArrayAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    IF ((ImageArrayAnimationFactory__uget_dx((this)) <> 0) _ORELSE (ImageArrayAnimationFactory__uget_dy((this)) <> 0)) THEN
-        ImageArrayAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayAnimation__new_4(ImageArrayAnimationFactory__uget_imageArray((this)), ImageArrayAnimationFactory__uget_dx((this)), ImageArrayAnimationFactory__uget_dy((this)), jm_getOrCreateInstance_0(ImageArrayAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    ELSE
-        ImageArrayAnimationFactory__m_getInstance_1__pI = ImageArrayAnimation__new_2(ImageArrayAnimationFactory__uget_imageArray((this)), AnimationBehavior__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
+        IF ((ImageArrayAnimationFactory__uget_dx((this)) <> 0) _ORELSE (ImageArrayAnimationFactory__uget_dy((this)) <> 0)) THEN
+            ImageArrayAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayAnimation__new_4(ImageArrayAnimationFactory__uget_imageArray((this)), ImageArrayAnimationFactory__uget_dx((this)), ImageArrayAnimationFactory__uget_dy((this)), jm_getOrCreateInstance_0(ImageArrayAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSE
+            ImageArrayAnimationFactory__m_getInstance_1__pI = ImageArrayAnimation__new_2(ImageArrayAnimationFactory__uget_imageArray((this)), AnimationBehavior__s_getInstance_0)
+            EXIT FUNCTION
+        END IF
     ImageArrayAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

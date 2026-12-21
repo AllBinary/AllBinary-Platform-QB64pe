@@ -54,15 +54,15 @@ END FUNCTION
 FUNCTION ComparableObject__m_compareTo_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    IF (jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this)) < jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_anyType))) THEN
-        ComparableObject__m_compareTo_1__pO = ((-1))
+        IF (jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this)) < jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_anyType))) THEN
+            ComparableObject__m_compareTo_1__pO = (-1)
+            EXIT FUNCTION
+        ELSEIF (jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this)) > jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_anyType))) THEN
+            ComparableObject__m_compareTo_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        ComparableObject__m_compareTo_1__pO = 0
         EXIT FUNCTION
-    ELSEIF (jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this)) > jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_anyType))) THEN
-        ComparableObject__m_compareTo_1__pO = 1
-        EXIT FUNCTION
-    END IF
-    ComparableObject__m_compareTo_1__pO = 0
-    EXIT FUNCTION
     ComparableObject__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -31,12 +31,12 @@ FUNCTION PCGameInputMapping__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PCGameInputMapping__init_0&& (this AS _INTEGER64)
-    jdis = PersistentInputMapping__init_1((this), jgetf_SAVED_INPUT_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        PCGameInputMapping__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PCGameInputMapping__initFields((this))
+        jdis = PersistentInputMapping__init_1((this), jgetf_SAVED_INPUT_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            PCGameInputMapping__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PCGameInputMapping__initFields((this))
     PCGameInputMapping__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,54 +55,54 @@ END FUNCTION
 FUNCTION PCGameInputMapping__m_init_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-    jdis = jm_putF_3__hSOS(PCGameInputMapping__uget_logUtil((this)), jgetf_START(PCGameInputMapping__uget_commonStrings((this))), (this), jgetf_INIT(PCGameInputMapping__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        PCGameInputMapping__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PCKeyFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PCGameInputMapping__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PersistentInputMapping__m_init_1__hO((this), (l_abeClientInformation))
-    IF (jexc <> 0) THEN
-        PCGameInputMapping__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jm_getTotalMapped_0((this)) = 0) _ORELSE (jm_isDefaultNew_0((this)) <> 0)) THEN
-        jdis = jm_addMapping_1__hU(jm_getInputMapping_0((this)), jm_getDefault_0((this)))
+        jdis = jm_putF_3__hSOS(PCGameInputMapping__uget_logUtil((this)), jgetf_START(PCGameInputMapping__uget_commonStrings((this))), (this), jgetf_INIT(PCGameInputMapping__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
             PCGameInputMapping__m_init_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_save_1__hO((this), (l_abeClientInformation))
+        jdis = PCKeyFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             PCGameInputMapping__m_init_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = PersistentInputMapping__m_init_1__hO((this), (l_abeClientInformation))
+        IF (jexc <> 0) THEN
+            PCGameInputMapping__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jm_getTotalMapped_0((this)) = 0) _ORELSE (jm_isDefaultNew_0((this)) <> 0)) THEN
+            jdis = jm_addMapping_1__hU(jm_getInputMapping_0((this)), jm_getDefault_0((this)))
+            IF (jexc <> 0) THEN
+                PCGameInputMapping__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_save_1__hO((this), (l_abeClientInformation))
+            IF (jexc <> 0) THEN
+                PCGameInputMapping__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     PCGameInputMapping__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PCGameInputMapping__m_isDelete_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    IF (l_input = jgetf_DEL(PCKeyFactory__s_getInstance_0)) THEN
-        PCGameInputMapping__m_isDelete_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        PCGameInputMapping__m_isDelete_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (l_input = jgetf_DEL(PCKeyFactory__s_getInstance_0)) THEN
+            PCGameInputMapping__m_isDelete_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            PCGameInputMapping__m_isDelete_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PCGameInputMapping__m_isDelete_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PCGameInputMapping__m_isSystemInput_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PCGameInputMapping__m_isSystemInput_1__pO = 0
-    EXIT FUNCTION
+        PCGameInputMapping__m_isSystemInput_1__pO = 0
+        EXIT FUNCTION
     PCGameInputMapping__m_isSystemInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

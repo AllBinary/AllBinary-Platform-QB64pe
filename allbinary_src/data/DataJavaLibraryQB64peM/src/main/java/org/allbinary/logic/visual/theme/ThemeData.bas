@@ -66,8 +66,8 @@ FUNCTION ThemeData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ThemeData__s_getInstance_0&&
     jdis = ThemeData__clinit
-    ThemeData__s_getInstance_0 = ThemeData__sget_instance
-    EXIT FUNCTION
+        ThemeData__s_getInstance_0 = ThemeData__sget_instance
+        EXIT FUNCTION
     ThemeData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

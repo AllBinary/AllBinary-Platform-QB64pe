@@ -79,8 +79,8 @@ FUNCTION TimeUtil__new_0&&
 END FUNCTION
 FUNCTION TimeUtil__s_getInstance_0&&
     jdis = TimeUtil__clinit
-    TimeUtil__s_getInstance_0 = TimeUtil__sget_instance
-    EXIT FUNCTION
+        TimeUtil__s_getInstance_0 = TimeUtil__sget_instance
+        EXIT FUNCTION
     TimeUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,31 +99,31 @@ FUNCTION TimeUtil__m_setCalendar_5__pOSSSS&& (this AS _INTEGER64, p_calendar AS 
     l_monthString = p_monthString
     l_dayString = p_dayString
     l_hourString = p_hourString
-    l_year = jm_intValue_0(Integer__new_1((l_yearString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendar_5__pOSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_month = jm_intValue_0(Integer__new_1((l_monthString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendar_5__pOSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_day = jm_intValue_0(Integer__new_1((l_dayString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendar_5__pOSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_hour = jm_intValue_0(Integer__new_1((l_hourString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendar_5__pOSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_set_5__hIIIII((l_calendar), (l_year), (l_month), (l_day), (l_hour), 0)
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendar_5__pOSSSS = 0
-        EXIT FUNCTION
-    END IF
+        l_year = jm_intValue_0(Integer__new_1((l_yearString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendar_5__pOSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_month = jm_intValue_0(Integer__new_1((l_monthString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendar_5__pOSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_day = jm_intValue_0(Integer__new_1((l_dayString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendar_5__pOSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_hour = jm_intValue_0(Integer__new_1((l_hourString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendar_5__pOSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_set_5__hIIIII((l_calendar), (l_year), (l_month), (l_day), (l_hour), 0)
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendar_5__pOSSSS = 0
+            EXIT FUNCTION
+        END IF
     TimeUtil__m_setCalendar_5__pOSSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -148,41 +148,41 @@ FUNCTION TimeUtil__m_setCalendarWithTime_7__pOSSSSSS&& (this AS _INTEGER64, p_ca
     l_hourString = p_hourString
     l_minuteString = p_minuteString
     l_secondString = p_secondString
-    l_year = jm_intValue_0(Integer__new_1((l_yearString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_month = jm_intValue_0(Integer__new_1((l_monthString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_day = jm_intValue_0(Integer__new_1((l_dayString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_hour = jm_intValue_0(Integer__new_1((l_hourString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_minute = jm_intValue_0(Integer__new_1((l_minuteString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_second = jm_intValue_0(Integer__new_1((l_secondString)))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_set_6__hIIIIII((l_calendar), (l_year), (l_month), (l_day), (l_hour), (l_minute), (l_second))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
+        l_year = jm_intValue_0(Integer__new_1((l_yearString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_month = jm_intValue_0(Integer__new_1((l_monthString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_day = jm_intValue_0(Integer__new_1((l_dayString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_hour = jm_intValue_0(Integer__new_1((l_hourString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_minute = jm_intValue_0(Integer__new_1((l_minuteString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_second = jm_intValue_0(Integer__new_1((l_secondString)))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_set_6__hIIIIII((l_calendar), (l_year), (l_month), (l_day), (l_hour), (l_minute), (l_second))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
     TimeUtil__m_setCalendarWithTime_7__pOSSSSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -207,41 +207,41 @@ FUNCTION TimeUtil__m_setExpirationCalendar_7__pOSSSSSS&& (this AS _INTEGER64, p_
     l_hoursString = p_hoursString
     l_minutesString = p_minutesString
     l_secondsString = p_secondsString
-    l_year = ji((jm_get_1__hI((l_calendar), Calendar__sget_YEAR) + jm_intValue_0(Integer__new_1((l_yearsString)))))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_month = ji((jm_get_1__hI((l_calendar), Calendar__sget_MONTH) + jm_intValue_0(Integer__new_1((l_monthsString)))))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_day = ji((jm_get_1__hI((l_calendar), Calendar__sget_DAY_OF_MONTH) + jm_intValue_0(Integer__new_1((l_daysString)))))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_hour = ji((jm_get_1__hI((l_calendar), Calendar__sget_HOUR) + jm_intValue_0(Integer__new_1((l_hoursString)))))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_minute = ji((jm_get_1__hI((l_calendar), Calendar__sget_MINUTE) + jm_intValue_0(Integer__new_1((l_minutesString)))))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_second = ji((jm_get_1__hI((l_calendar), Calendar__sget_SECOND) + jm_intValue_0(Integer__new_1((l_secondsString)))))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_set_6__hIIIIII((l_calendar), (l_year), (l_month), (l_day), (l_hour), (l_minute), (l_second))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
-        EXIT FUNCTION
-    END IF
+        l_year = ji((jm_get_1__hI((l_calendar), Calendar__sget_YEAR) + jm_intValue_0(Integer__new_1((l_yearsString)))))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_month = ji((jm_get_1__hI((l_calendar), Calendar__sget_MONTH) + jm_intValue_0(Integer__new_1((l_monthsString)))))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_day = ji((jm_get_1__hI((l_calendar), Calendar__sget_DAY_OF_MONTH) + jm_intValue_0(Integer__new_1((l_daysString)))))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_hour = ji((jm_get_1__hI((l_calendar), Calendar__sget_HOUR) + jm_intValue_0(Integer__new_1((l_hoursString)))))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_minute = ji((jm_get_1__hI((l_calendar), Calendar__sget_MINUTE) + jm_intValue_0(Integer__new_1((l_minutesString)))))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_second = ji((jm_get_1__hI((l_calendar), Calendar__sget_SECOND) + jm_intValue_0(Integer__new_1((l_secondsString)))))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_set_6__hIIIIII((l_calendar), (l_year), (l_month), (l_day), (l_hour), (l_minute), (l_second))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
+            EXIT FUNCTION
+        END IF
     TimeUtil__m_setExpirationCalendar_7__pOSSSSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -260,23 +260,23 @@ FUNCTION TimeUtil__m_getTotalTime_6__pSSSSSS&& (this AS _INTEGER64, p_yearString
     l_hourString = p_hourString
     l_minuteString = p_minuteString
     l_secondString = p_secondString
-    l_time = jm_getTimeInMillis_0(TimeUtil__sget_calendar)
-    IF (jexc <> 0) THEN
-        TimeUtil__m_getTotalTime_6__pSSSSSS = 0
+        l_time = jm_getTimeInMillis_0(TimeUtil__sget_calendar)
+        IF (jexc <> 0) THEN
+            TimeUtil__m_getTotalTime_6__pSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setExpirationCalendar_7__hOSSSSSS((this), TimeUtil__sget_calendar, (l_yearString), (l_monthString), (l_dayString), (l_hourString), (l_minuteString), (l_secondString))
+        IF (jexc <> 0) THEN
+            TimeUtil__m_getTotalTime_6__pSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_timeDelta = jm_getTimeInMillis_0(TimeUtil__sget_calendar)
+        IF (jexc <> 0) THEN
+            TimeUtil__m_getTotalTime_6__pSSSSSS = 0
+            EXIT FUNCTION
+        END IF
+        TimeUtil__m_getTotalTime_6__pSSSSSS = jlsub((l_timeDelta), (l_time))
         EXIT FUNCTION
-    END IF
-    jdis = jm_setExpirationCalendar_7__hOSSSSSS((this), TimeUtil__sget_calendar, (l_yearString), (l_monthString), (l_dayString), (l_hourString), (l_minuteString), (l_secondString))
-    IF (jexc <> 0) THEN
-        TimeUtil__m_getTotalTime_6__pSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_timeDelta = jm_getTimeInMillis_0(TimeUtil__sget_calendar)
-    IF (jexc <> 0) THEN
-        TimeUtil__m_getTotalTime_6__pSSSSSS = 0
-        EXIT FUNCTION
-    END IF
-    TimeUtil__m_getTotalTime_6__pSSSSSS = jlsub((l_timeDelta), (l_time))
-    EXIT FUNCTION
     TimeUtil__m_getTotalTime_6__pSSSSSS = 0
     EXIT FUNCTION
 END FUNCTION

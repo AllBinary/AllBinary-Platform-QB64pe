@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SpecialFireGameInputProcessor__init_1&& (this AS _INTEGER64, p_collidableDestroyableDamageableLayer AS _INTEGER64)
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_collidableDestroyableDamageableLayer = p_collidableDestroyableDamageableLayer
-    jdis = SpecialGameInputProcessor__init_1((this), (l_collidableDestroyableDamageableLayer))
-    IF (jexc <> 0) THEN
-        SpecialFireGameInputProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SpecialFireGameInputProcessor__initFields((this))
+        jdis = SpecialGameInputProcessor__init_1((this), (l_collidableDestroyableDamageableLayer))
+        IF (jexc <> 0) THEN
+            SpecialFireGameInputProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SpecialFireGameInputProcessor__initFields((this))
     SpecialFireGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ FUNCTION SpecialFireGameInputProcessor__m_processEvent_2__pOO&& (this AS _INTEGE
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_fire_2__hOO(SpecialFireGameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent))
-    IF (jexc <> 0) THEN
-        SpecialFireGameInputProcessor__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_fire_2__hOO(SpecialFireGameInputProcessor__uget_collidableDestroyableDamageableLayer((this)), (l_allbinaryLayerManager), (l_gameKeyEvent))
+        IF (jexc <> 0) THEN
+            SpecialFireGameInputProcessor__m_processEvent_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     SpecialFireGameInputProcessor__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

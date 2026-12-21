@@ -40,7 +40,7 @@ FUNCTION CategoryPropertiesView__init_1&& (this AS _INTEGER64, p_categoryPropert
         EXIT FUNCTION
     END IF
     jdis = CategoryPropertiesView__initFields((this))
-    jdis = CategoryPropertiesView__uset_categoryPropertiesInterface((this), (l_categoryPropertiesInterface))
+        jdis = CategoryPropertiesView__uset_categoryPropertiesInterface((this), (l_categoryPropertiesInterface))
     CategoryPropertiesView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,19 +61,19 @@ FUNCTION CategoryPropertiesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docu
     DIM l_categoryNode AS _INTEGER64
     DIM l_newCategoryNode AS _INTEGER64
     l_document = p_document
-    l_categoryNode = jm_createElement_1__hS((l_document), jgetf_NAME(CategoryData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        CategoryPropertiesView__m_toXmlNode_1__pO = 0
+        l_categoryNode = jm_createElement_1__hS((l_document), jgetf_NAME(CategoryData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            CategoryPropertiesView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_newCategoryNode = l_categoryNode
+        jdis = jm_setAttribute_2__hSS((l_newCategoryNode), jgetf_LABEL(CategoryData__s_getInstance_0), jm_getValue_0(CategoryPropertiesView__uget_categoryPropertiesInterface((this))))
+        IF (jexc <> 0) THEN
+            CategoryPropertiesView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        CategoryPropertiesView__m_toXmlNode_1__pO = l_categoryNode
         EXIT FUNCTION
-    END IF
-    l_newCategoryNode = l_categoryNode
-    jdis = jm_setAttribute_2__hSS((l_newCategoryNode), jgetf_LABEL(CategoryData__s_getInstance_0), jm_getValue_0(CategoryPropertiesView__uget_categoryPropertiesInterface((this))))
-    IF (jexc <> 0) THEN
-        CategoryPropertiesView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    CategoryPropertiesView__m_toXmlNode_1__pO = l_categoryNode
-    EXIT FUNCTION
     CategoryPropertiesView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

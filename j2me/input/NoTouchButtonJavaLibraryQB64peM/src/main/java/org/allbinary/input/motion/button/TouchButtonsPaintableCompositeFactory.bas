@@ -57,8 +57,8 @@ FUNCTION TouchButtonsPaintableCompositeFactory__s_getInstance_2__pOO&& (p_inputM
     jdis = TouchButtonsPaintableCompositeFactory__clinit
     l_inputMappingInterface = p_inputMappingInterface
     l_basicColor = p_basicColor
-    TouchButtonsPaintableCompositeFactory__s_getInstance_2__pOO = ProcessPaintable__new_0
-    EXIT FUNCTION
+        TouchButtonsPaintableCompositeFactory__s_getInstance_2__pOO = ProcessPaintable__new_0
+        EXIT FUNCTION
     TouchButtonsPaintableCompositeFactory__s_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

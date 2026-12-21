@@ -56,8 +56,8 @@ FUNCTION MathData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION MathData__s_getInstance_0&&
     jdis = MathData__clinit
-    MathData__s_getInstance_0 = MathData__sget_instance
-    EXIT FUNCTION
+        MathData__s_getInstance_0 = MathData__sget_instance
+        EXIT FUNCTION
     MathData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,19 +69,19 @@ FUNCTION MathData__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = MathData__initFields((this))
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MathData__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MathData__uset_EQUALS((this), jgetf_EQUALS((l_commonSeps)))
-    jdis = MathData__uset_MINUS((this), jgetf_DASH((l_commonSeps)))
-    jdis = MathData__uset_DIVIDE((this), jgetf_FORWARD_SLASH((l_commonSeps)))
-    jdis = MathData__uset_MULTIPLY((this), jgetf_STAR(CommonPhoneStrings__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        MathData__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            MathData__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MathData__uset_EQUALS((this), jgetf_EQUALS((l_commonSeps)))
+        jdis = MathData__uset_MINUS((this), jgetf_DASH((l_commonSeps)))
+        jdis = MathData__uset_DIVIDE((this), jgetf_FORWARD_SLASH((l_commonSeps)))
+        jdis = MathData__uset_MULTIPLY((this), jgetf_STAR(CommonPhoneStrings__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            MathData__init_0 = 0
+            EXIT FUNCTION
+        END IF
     MathData__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

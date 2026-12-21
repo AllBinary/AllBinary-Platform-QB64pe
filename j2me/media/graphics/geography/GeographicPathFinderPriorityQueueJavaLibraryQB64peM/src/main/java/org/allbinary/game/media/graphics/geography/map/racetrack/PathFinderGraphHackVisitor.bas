@@ -39,12 +39,12 @@ FUNCTION PathFinderGraphHackVisitor__init_4&& (this AS _INTEGER64, p_geographicM
     l_edgeMinimum = p_edgeMinimum
     l_minPathWeight = p_minPathWeight
     l_maxPathWeight = p_maxPathWeight
-    jdis = BasePathFinderGraphVisitor__init_4((this), (l_geographicMapInterface), (l_edgeMinimum), (l_minPathWeight), (l_maxPathWeight))
-    IF (jexc <> 0) THEN
-        PathFinderGraphHackVisitor__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PathFinderGraphHackVisitor__initFields((this))
+        jdis = BasePathFinderGraphVisitor__init_4((this), (l_geographicMapInterface), (l_edgeMinimum), (l_minPathWeight), (l_maxPathWeight))
+        IF (jexc <> 0) THEN
+            PathFinderGraphHackVisitor__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PathFinderGraphHackVisitor__initFields((this))
     PathFinderGraphHackVisitor__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,21 +67,21 @@ FUNCTION PathFinderGraphHackVisitor__m_visit_3__pOOO&& (this AS _INTEGER64, p_gr
     l_graph = p_graph
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
-    jdis = jm_fixStart_2__hOO((this), (l_graph), (l_startPathFindingNodeList))
-    IF (jexc <> 0) THEN
-        PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fixEnd_2__hOO((this), (l_graph), (l_endPathFindingNodeList))
-    IF (jexc <> 0) THEN
-        PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fixOverPassEdges_1__hO((this), (l_graph))
-    IF (jexc <> 0) THEN
-        PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_fixStart_2__hOO((this), (l_graph), (l_startPathFindingNodeList))
+        IF (jexc <> 0) THEN
+            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fixEnd_2__hOO((this), (l_graph), (l_endPathFindingNodeList))
+        IF (jexc <> 0) THEN
+            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fixOverPassEdges_1__hO((this), (l_graph))
+        IF (jexc <> 0) THEN
+            PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     PathFinderGraphHackVisitor__m_visit_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -126,8 +126,8 @@ END FUNCTION
 FUNCTION PathFinderGraphHackVisitor__m_isValid_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
-    PathFinderGraphHackVisitor__m_isValid_1__pO = 0
-    EXIT FUNCTION
+        PathFinderGraphHackVisitor__m_isValid_1__pO = 0
+        EXIT FUNCTION
     PathFinderGraphHackVisitor__m_isValid_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

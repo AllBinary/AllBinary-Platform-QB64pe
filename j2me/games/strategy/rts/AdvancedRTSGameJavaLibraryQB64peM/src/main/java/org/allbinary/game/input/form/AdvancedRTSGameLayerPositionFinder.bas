@@ -45,8 +45,8 @@ FUNCTION AdvancedRTSGameLayerPositionFinder__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AdvancedRTSGameLayerPositionFinder__s_getInstance_0&&
     jdis = AdvancedRTSGameLayerPositionFinder__clinit
-    AdvancedRTSGameLayerPositionFinder__s_getInstance_0 = AdvancedRTSGameLayerPositionFinder__sget_instance
-    EXIT FUNCTION
+        AdvancedRTSGameLayerPositionFinder__s_getInstance_0 = AdvancedRTSGameLayerPositionFinder__sget_instance
+        EXIT FUNCTION
     AdvancedRTSGameLayerPositionFinder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,20 +76,20 @@ FUNCTION AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO&& (this A
     DIM l_geographicMapCellPosition AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    l_layerInterface = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
-    IF (jexc <> 0) THEN
-        AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_layerInterface = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER) THEN
-        l_layerInterface = jm_getLayerInterface_1__hO(WaypointCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
+        l_layerInterface = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
             AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = l_layerInterface
-    EXIT FUNCTION
+        IF (l_layerInterface = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER) THEN
+            l_layerInterface = jm_getLayerInterface_1__hO(WaypointCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
+            IF (jexc <> 0) THEN
+                AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = l_layerInterface
+        EXIT FUNCTION
     AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -37,26 +37,26 @@ FUNCTION NoMotionRectangleConstraints__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = NoMotionRectangleConstraints__initFields((this))
-    jdis = jm_setMinDimension_1__hO((this), Dimension__new_2(0, 0))
-    IF (jexc <> 0) THEN
-        NoMotionRectangleConstraints__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMinArea_1__hI((this), 0)
-    IF (jexc <> 0) THEN
-        NoMotionRectangleConstraints__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMaxDimension_1__hO((this), Dimension__new_2(Integer__sget_MAX_VALUE, Integer__sget_MAX_VALUE))
-    IF (jexc <> 0) THEN
-        NoMotionRectangleConstraints__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMaxMotionRectangles_1__hI((this), Integer__sget_MAX_VALUE)
-    IF (jexc <> 0) THEN
-        NoMotionRectangleConstraints__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setMinDimension_1__hO((this), Dimension__new_2(0, 0))
+        IF (jexc <> 0) THEN
+            NoMotionRectangleConstraints__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMinArea_1__hI((this), 0)
+        IF (jexc <> 0) THEN
+            NoMotionRectangleConstraints__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMaxDimension_1__hO((this), Dimension__new_2(Integer__sget_MAX_VALUE, Integer__sget_MAX_VALUE))
+        IF (jexc <> 0) THEN
+            NoMotionRectangleConstraints__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMaxMotionRectangles_1__hI((this), Integer__sget_MAX_VALUE)
+        IF (jexc <> 0) THEN
+            NoMotionRectangleConstraints__init_0 = 0
+            EXIT FUNCTION
+        END IF
     NoMotionRectangleConstraints__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,8 +79,8 @@ FUNCTION NoMotionRectangleConstraints__m_isValid_3__pOOO&& (this AS _INTEGER64, 
     l_frame = p_frame
     l_bufferedImage = p_bufferedImage
     l_rectangle = p_rectangle
-    NoMotionRectangleConstraints__m_isValid_3__pOOO = 1
-    EXIT FUNCTION
+        NoMotionRectangleConstraints__m_isValid_3__pOOO = 1
+        EXIT FUNCTION
     NoMotionRectangleConstraints__m_isValid_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

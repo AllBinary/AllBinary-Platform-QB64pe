@@ -57,8 +57,8 @@ FUNCTION SpriteIndexedAnimationFactory__s_createCWHDXY_7__pOAIIIIO&& (p_image AS
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    SpriteIndexedAnimationFactory__s_createCWHDXY_7__pOAIIIIO = SpriteIndexedAnimationFactory__new_8((l_image), (l_basicColorArray), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), (l_dx), (l_dy), (l_animationBehaviorFactory))
-    EXIT FUNCTION
+        SpriteIndexedAnimationFactory__s_createCWHDXY_7__pOAIIIIO = SpriteIndexedAnimationFactory__new_8((l_image), (l_basicColorArray), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), (l_dx), (l_dy), (l_animationBehaviorFactory))
+        EXIT FUNCTION
     SpriteIndexedAnimationFactory__s_createCWHDXY_7__pOAIIIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,18 +75,18 @@ FUNCTION SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO&& (p_image AS _INT
     l_width = p_width
     l_height = p_height
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    l_spriteIndexedAnimationFactory = SpriteIndexedAnimationFactory__new_8((l_image), (l_basicColorArray), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO = 0
+        l_spriteIndexedAnimationFactory = SpriteIndexedAnimationFactory__new_8((l_image), (l_basicColorArray), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initHWH_0((l_spriteIndexedAnimationFactory))
+        IF (jexc <> 0) THEN
+            SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO = 0
+            EXIT FUNCTION
+        END IF
+        SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO = l_spriteIndexedAnimationFactory
         EXIT FUNCTION
-    END IF
-    jdis = jm_initHWH_0((l_spriteIndexedAnimationFactory))
-    IF (jexc <> 0) THEN
-        SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO = 0
-        EXIT FUNCTION
-    END IF
-    SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO = l_spriteIndexedAnimationFactory
-    EXIT FUNCTION
     SpriteIndexedAnimationFactory__s_createCWH_5__pOAIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -100,8 +100,8 @@ FUNCTION SpriteIndexedAnimationFactory__s_createWH_4__pOIIO&& (p_image AS _INTEG
     l_width = p_width
     l_height = p_height
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    SpriteIndexedAnimationFactory__s_createWH_4__pOIIO = SpriteIndexedAnimationFactory__new_8((l_image), jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
-    EXIT FUNCTION
+        SpriteIndexedAnimationFactory__s_createWH_4__pOIIO = SpriteIndexedAnimationFactory__new_8((l_image), jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
+        EXIT FUNCTION
     SpriteIndexedAnimationFactory__s_createWH_4__pOIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -122,13 +122,13 @@ FUNCTION SpriteIndexedAnimationFactory__init_8&& (this AS _INTEGER64, p_image AS
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = BaseImageAnimationFactory__init_7((this), (l_image), (l_sequenceArray), (l_width), (l_height), (l_dx), (l_dy), (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        SpriteIndexedAnimationFactory__init_8 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SpriteIndexedAnimationFactory__initFields((this))
-    jdis = SpriteIndexedAnimationFactory__uset_basicColorArray((this), (l_basicColorArray))
+        jdis = BaseImageAnimationFactory__init_7((this), (l_image), (l_sequenceArray), (l_width), (l_height), (l_dx), (l_dy), (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            SpriteIndexedAnimationFactory__init_8 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SpriteIndexedAnimationFactory__initFields((this))
+        jdis = SpriteIndexedAnimationFactory__uset_basicColorArray((this), (l_basicColorArray))
     SpriteIndexedAnimationFactory__init_8 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -145,11 +145,11 @@ FUNCTION SpriteIndexedAnimationFactory__new_8&& (p_image AS _INTEGER64, p_basicC
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpriteIndexedAnimationFactory__m_initHWH_0&& (this AS _INTEGER64)
-    jdis = jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((0 - (jishr(jgetf_width(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), 2)))))
-    jdis = jsetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((0 - (jishr(jgetf_height(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), 2)))))
-    IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
-        jdis = jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) + 3)))
-    END IF
+        jdis = jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((0 - (jishr(jgetf_width(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), 2)))))
+        jdis = jsetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((0 - (jishr(jgetf_height(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), 2)))))
+        IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+            jdis = jsetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this)), ji((jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) + 3)))
+        END IF
     SpriteIndexedAnimationFactory__m_initHWH_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -157,26 +157,26 @@ FUNCTION SpriteIndexedAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER6
     DIM l_instanceId AS _INTEGER64
     DIM l_sprite AS _INTEGER64
     l_instanceId = p_instanceId
-    l_sprite = jm_createImage_5__hUIIII(SpriteIndexedAnimationFactory__uget_animationFactorySpriteScaleUtil((this)), jm_getImage_0((this)), jgetf_width(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(SpriteIndexedAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(SpriteIndexedAnimationFactory__uget_scaleProperties((this))))
-    IF (jexc <> 0) THEN
-        SpriteIndexedAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
-        SpriteIndexedAnimationFactory__m_getInstance_1__pI = AdjustedSpriteIndexedAnimation__new_6((l_sprite), jm_getImage_0((this)), SpriteIndexedAnimationFactory__uget_basicColorArray((this)), jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    ELSE
-        SpriteIndexedAnimationFactory__m_getInstance_1__pI = SpriteIndexedAnimation__new_4((l_sprite), jm_getImage_0((this)), SpriteIndexedAnimationFactory__uget_basicColorArray((this)), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    END IF
+        l_sprite = jm_createImage_5__hUIIII(SpriteIndexedAnimationFactory__uget_animationFactorySpriteScaleUtil((this)), jm_getImage_0((this)), jgetf_width(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(SpriteIndexedAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(SpriteIndexedAnimationFactory__uget_scaleProperties((this))))
+        IF (jexc <> 0) THEN
+            SpriteIndexedAnimationFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+            SpriteIndexedAnimationFactory__m_getInstance_1__pI = AdjustedSpriteIndexedAnimation__new_6((l_sprite), jm_getImage_0((this)), SpriteIndexedAnimationFactory__uget_basicColorArray((this)), jgetf_dx(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(SpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSE
+            SpriteIndexedAnimationFactory__m_getInstance_1__pI = SpriteIndexedAnimation__new_4((l_sprite), jm_getImage_0((this)), SpriteIndexedAnimationFactory__uget_basicColorArray((this)), jm_getOrCreateInstance_0(SpriteIndexedAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        END IF
     SpriteIndexedAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-    SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO = jm_getInstance_1__hI((this), 0)
-    EXIT FUNCTION
+        SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO = jm_getInstance_1__hI((this), 0)
+        EXIT FUNCTION
     SpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -43,9 +43,9 @@ FUNCTION ProgressRunnable__init_2&& (this AS _INTEGER64, p_midletActivity AS _IN
         EXIT FUNCTION
     END IF
     jdis = ProgressRunnable__initFields((this))
-    l_midletActivity2 = l_midletActivity
-    jdis = ProgressRunnable__uset_midletActivity((this), (l_midletActivity2))
-    jdis = ProgressRunnable__uset_progressCanvas((this), (l_progressCanvas))
+        l_midletActivity2 = l_midletActivity
+        jdis = ProgressRunnable__uset_midletActivity((this), (l_midletActivity2))
+        jdis = ProgressRunnable__uset_progressCanvas((this), (l_progressCanvas))
     ProgressRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

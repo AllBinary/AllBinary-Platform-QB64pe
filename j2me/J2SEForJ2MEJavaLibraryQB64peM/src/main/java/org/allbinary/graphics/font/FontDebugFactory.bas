@@ -66,8 +66,8 @@ FUNCTION FontDebugFactory__new_0&&
 END FUNCTION
 FUNCTION FontDebugFactory__s_getInstance_0&&
     jdis = FontDebugFactory__clinit
-    FontDebugFactory__s_getInstance_0 = FontDebugFactory__sget_instance
-    EXIT FUNCTION
+        FontDebugFactory__s_getInstance_0 = FontDebugFactory__sget_instance
+        EXIT FUNCTION
     FontDebugFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,11 +76,11 @@ FUNCTION FontDebugFactory__m_setFont_2__pOO&& (this AS _INTEGER64, p_font AS _IN
     DIM l_graphics AS _INTEGER64
     l_font = p_font
     l_graphics = p_graphics
-    jdis = jm_setFont_1__hO((l_graphics), (l_font))
-    IF (jexc <> 0) THEN
-        FontDebugFactory__m_setFont_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setFont_1__hO((l_graphics), (l_font))
+        IF (jexc <> 0) THEN
+            FontDebugFactory__m_setFont_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     FontDebugFactory__m_setFont_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

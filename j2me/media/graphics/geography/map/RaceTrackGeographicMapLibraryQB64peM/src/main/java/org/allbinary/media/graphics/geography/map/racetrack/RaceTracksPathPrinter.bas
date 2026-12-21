@@ -58,34 +58,35 @@ FUNCTION RaceTracksPathPrinter__m_printPath_1__pO&& (this AS _INTEGER64, p_list 
     DIM jfirst_N67053 AS _INTEGER64
     DIM l_anyType AS _INTEGER64
     l_list = p_list
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        RaceTracksPathPrinter__m_printPath_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67053 = -1
-    DO
-        IF (NOT jfirst_N67053) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67053 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_anyType = jm_get_1__hI((l_list), (l_index))
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            RaceTracksPathPrinter__m_printPath_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("pathList.add(cellPositionFactory.getInstance")), jm_toString_0((l_anyType))), jr_str(");"))), (this), jr_str("printPath"))
+        
+            l_index = 0
+            jfirst_N67053 = -1
+            DO
+                IF (NOT jfirst_N67053) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67053 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_anyType = jm_get_1__hI((l_list), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("pathList.add(cellPositionFactory.getInstance")), jm_toString_0((l_anyType))), jr_str(");"))), (this), jr_str("printPath"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            RaceTracksPathPrinter__m_printPath_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        RaceTracksPathPrinter__m_printPath_1__pO = 0
-        EXIT FUNCTION
-    END IF
     RaceTracksPathPrinter__m_printPath_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -95,34 +96,35 @@ FUNCTION RaceTracksPathPrinter__m_printPaths_1__pO&& (this AS _INTEGER64, p_list
     DIM l_index AS _INTEGER64
     DIM jfirst_N67383 AS _INTEGER64
     l_list = p_list
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        RaceTracksPathPrinter__m_printPaths_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67383 = -1
-    DO
-        IF (NOT jfirst_N67383) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67383 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_println(jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str(" Path ")), (l_index)), jgetf_COLON_SEP(CommonLabels__s_getInstance_0))))
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            RaceTracksPathPrinter__m_printPaths_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_printPath_1__hO((this), jm_get_1__hI((l_list), (l_index)))
+        
+            l_index = 0
+            jfirst_N67383 = -1
+            DO
+                IF (NOT jfirst_N67383) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67383 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_println(jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str(" Path ")), (l_index)), jgetf_COLON_SEP(CommonLabels__s_getInstance_0))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_printPath_1__hO((this), jm_get_1__hI((l_list), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            RaceTracksPathPrinter__m_printPaths_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        RaceTracksPathPrinter__m_printPaths_1__pO = 0
-        EXIT FUNCTION
-    END IF
     RaceTracksPathPrinter__m_printPaths_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

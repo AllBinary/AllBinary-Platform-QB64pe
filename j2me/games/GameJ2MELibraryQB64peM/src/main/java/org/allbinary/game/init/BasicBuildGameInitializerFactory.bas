@@ -65,8 +65,8 @@ FUNCTION BasicBuildGameInitializerFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicBuildGameInitializerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    BasicBuildGameInitializerFactory__m_getInstance_0 = BaseGameInitialization__sget_NULL_BASE_GAME_INITIALIZATION
-    EXIT FUNCTION
+        BasicBuildGameInitializerFactory__m_getInstance_0 = BaseGameInitialization__sget_NULL_BASE_GAME_INITIALIZATION
+        EXIT FUNCTION
     BasicBuildGameInitializerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

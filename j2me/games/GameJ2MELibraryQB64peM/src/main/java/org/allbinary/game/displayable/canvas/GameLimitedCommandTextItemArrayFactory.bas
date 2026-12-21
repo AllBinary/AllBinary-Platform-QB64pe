@@ -72,14 +72,14 @@ FUNCTION GameLimitedCommandTextItemArrayFactory__new_0&&
 END FUNCTION
 FUNCTION GameLimitedCommandTextItemArrayFactory__s_getInstance_0&&
     jdis = GameLimitedCommandTextItemArrayFactory__clinit
-    GameLimitedCommandTextItemArrayFactory__s_getInstance_0 = GameLimitedCommandTextItemArrayFactory__sget_instance
-    EXIT FUNCTION
+        GameLimitedCommandTextItemArrayFactory__s_getInstance_0 = GameLimitedCommandTextItemArrayFactory__sget_instance
+        EXIT FUNCTION
     GameLimitedCommandTextItemArrayFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0&& (this AS _INTEGER64)
-    GameLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0 = GameLimitedCommandTextItemArrayFactory__uget_commandTextItemArrayFactory((this))
-    EXIT FUNCTION
+        GameLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0 = GameLimitedCommandTextItemArrayFactory__uget_commandTextItemArrayFactory((this))
+        EXIT FUNCTION
     GameLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0 = 0
     EXIT FUNCTION
 END FUNCTION

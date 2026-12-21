@@ -55,32 +55,32 @@ FUNCTION HttpFilePermissions__init_1&& (this AS _INTEGER64, p_fullPath AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = HttpFilePermissions__initFields((this))
-    jdis = HttpFilePermissions__uset_file((this), AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2(jm_toFileSystemString_0((l_fullPath)), jgetf_FILE(FileUploadData__s_getInstance_0))))
-    IF (jexc <> 0) THEN
-        HttpFilePermissions__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil((this)), jr_concat(jr_str("Loading Privileges: "), jm_toFileSystemString_0((l_fullPath))), (this), jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings((this))))
+        jdis = HttpFilePermissions__uset_file((this), AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2(jm_toFileSystemString_0((l_fullPath)), jgetf_FILE(FileUploadData__s_getInstance_0))))
         IF (jexc <> 0) THEN
             HttpFilePermissions__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jm_isFile_0((this)) <> 0) THEN
-        jdis = jm_add_1__hU(HttpFilePermissions__uget_userRoles((this)), jgetf_ADMINISTRATOR(BasicUserRoleFactory__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            HttpFilePermissions__init_1 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil((this)), jr_concat(jr_str("Loading Privileges: "), jm_toFileSystemString_0((l_fullPath))), (this), jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                HttpFilePermissions__init_1 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil((this)), jr_concat(jr_str("User Roles: "), jr_strOf(HttpFilePermissions__uget_userRoles((this)))), (this), jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            HttpFilePermissions__init_1 = 0
-            EXIT FUNCTION
+        IF (jm_isFile_0((this)) <> 0) THEN
+            jdis = jm_add_1__hU(HttpFilePermissions__uget_userRoles((this)), jgetf_ADMINISTRATOR(BasicUserRoleFactory__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                HttpFilePermissions__init_1 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(HttpFilePermissions__uget_logUtil((this)), jr_concat(jr_str("User Roles: "), jr_strOf(HttpFilePermissions__uget_userRoles((this)))), (this), jgetf_CONSTRUCTOR(HttpFilePermissions__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                HttpFilePermissions__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     HttpFilePermissions__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,14 +97,14 @@ FUNCTION HttpFilePermissions__new_1&& (p_fullPath AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HttpFilePermissions__m_isFile_0&& (this AS _INTEGER64)
-    HttpFilePermissions__m_isFile_0 = jm_isFile_0(HttpFilePermissions__uget_file((this)))
-    EXIT FUNCTION
+        HttpFilePermissions__m_isFile_0 = jm_isFile_0(HttpFilePermissions__uget_file((this)))
+        EXIT FUNCTION
     HttpFilePermissions__m_isFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HttpFilePermissions__m_getUserRoles_0&& (this AS _INTEGER64)
-    HttpFilePermissions__m_getUserRoles_0 = HttpFilePermissions__uget_userRoles((this))
-    EXIT FUNCTION
+        HttpFilePermissions__m_getUserRoles_0 = HttpFilePermissions__uget_userRoles((this))
+        EXIT FUNCTION
     HttpFilePermissions__m_getUserRoles_0 = 0
     EXIT FUNCTION
 END FUNCTION

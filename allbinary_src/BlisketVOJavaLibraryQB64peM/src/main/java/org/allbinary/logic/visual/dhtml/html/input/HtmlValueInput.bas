@@ -48,23 +48,23 @@ FUNCTION HtmlValueInput__init_5&& (this AS _INTEGER64, p_before AS _INTEGER64, p
     l_name = p_name
     l_value = p_value
     l_after = p_after
-    jdis = HtmlInput__init_4((this), (l_before), (l_type), (l_name), (l_after))
-    IF (jexc <> 0) THEN
-        HtmlValueInput__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlValueInput__initFields((this))
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HtmlValueInput__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlValueInput__uset_value((this), jgetf_EMPTY_STRING((l_stringUtil)))
-    jdis = HtmlValueInput__u_addAttribute_2__hSS((this), HtmlValueInput__uget_VALUE((this)), (l_value))
-    IF (jexc <> 0) THEN
-        HtmlValueInput__init_5 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlInput__init_4((this), (l_before), (l_type), (l_name), (l_after))
+        IF (jexc <> 0) THEN
+            HtmlValueInput__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlValueInput__initFields((this))
+        l_stringUtil = StringUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HtmlValueInput__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlValueInput__uset_value((this), jgetf_EMPTY_STRING((l_stringUtil)))
+        jdis = HtmlValueInput__u_addAttribute_2__hSS((this), HtmlValueInput__uget_VALUE((this)), (l_value))
+        IF (jexc <> 0) THEN
+            HtmlValueInput__init_5 = 0
+            EXIT FUNCTION
+        END IF
     HtmlValueInput__init_5 = 0
     EXIT FUNCTION
 END FUNCTION

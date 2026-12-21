@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION CollidableDestroyableDamageableBehavior__init_1&& (this AS _INTEGER64, p_collidable AS _INTEGER64)
     DIM l_collidable AS _INTEGER64
     l_collidable = p_collidable
-    jdis = CollidableBaseBehavior__init_1((this), (l_collidable))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableBehavior__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableDestroyableDamageableBehavior__initFields((this))
+        jdis = CollidableBaseBehavior__init_1((this), (l_collidable))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableBehavior__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableDestroyableDamageableBehavior__initFields((this))
     CollidableDestroyableDamageableBehavior__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,12 +65,12 @@ FUNCTION CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO&& (this A
     DIM l_collisionLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-    IF (jr_aget(jm_getGroupInterface_0((l_ownerLayer)), 0) <> jr_aget(jm_getGroupInterface_0((l_collisionLayer)), 0)) THEN
-        CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO = CollidableBaseBehavior__m_isCollision_2__hOO((this), (l_ownerLayer), (l_collisionLayer))
+        IF (jr_aget(jm_getGroupInterface_0((l_ownerLayer)), 0) <> jr_aget(jm_getGroupInterface_0((l_collisionLayer)), 0)) THEN
+            CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO = CollidableBaseBehavior__m_isCollision_2__hOO((this), (l_ownerLayer), (l_collisionLayer))
+            EXIT FUNCTION
+        END IF
+        CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO = 0
         EXIT FUNCTION
-    END IF
-    CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO = 0
-    EXIT FUNCTION
     CollidableDestroyableDamageableBehavior__m_isCollision_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,13 +81,13 @@ FUNCTION CollidableDestroyableDamageableBehavior__m_collide_2__pOO&& (this AS _I
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    l_ownerCollidableDestroyableDamageableLayer = l_ownerLayer
-    l_collidableDestroyableDamageableLayer = l_collidableInterfaceCompositeInterface
-    jdis = jm_damage_2__hII((l_ownerCollidableDestroyableDamageableLayer), jm_getDamage_1__hI((l_collidableDestroyableDamageableLayer), 0), 0)
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableBehavior__m_collide_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_ownerCollidableDestroyableDamageableLayer = l_ownerLayer
+        l_collidableDestroyableDamageableLayer = l_collidableInterfaceCompositeInterface
+        jdis = jm_damage_2__hII((l_ownerCollidableDestroyableDamageableLayer), jm_getDamage_1__hI((l_collidableDestroyableDamageableLayer), 0), 0)
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableBehavior__m_collide_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableBehavior__m_collide_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,13 +96,13 @@ FUNCTION CollidableDestroyableDamageableBehavior__m_isCollisionInterface_2__pOO&
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    jdis = ForcedLogUtil__s_log_2__hSO(jr_str("No Longer Used"), (this))
-    IF (jexc <> 0) THEN
+        jdis = ForcedLogUtil__s_log_2__hSO(jr_str("No Longer Used"), (this))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableBehavior__m_isCollisionInterface_2__pOO = 0
+            EXIT FUNCTION
+        END IF
         CollidableDestroyableDamageableBehavior__m_isCollisionInterface_2__pOO = 0
         EXIT FUNCTION
-    END IF
-    CollidableDestroyableDamageableBehavior__m_isCollisionInterface_2__pOO = 0
-    EXIT FUNCTION
     CollidableDestroyableDamageableBehavior__m_isCollisionInterface_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -111,11 +111,11 @@ FUNCTION CollidableDestroyableDamageableBehavior__m_collideInterface_2__pOO&& (t
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    jdis = ForcedLogUtil__s_log_2__hSO(jr_str("No Longer Used"), (this))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableBehavior__m_collideInterface_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jr_str("No Longer Used"), (this))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableBehavior__m_collideInterface_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableBehavior__m_collideInterface_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

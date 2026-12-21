@@ -66,8 +66,8 @@ FUNCTION LayerManagerNoDebug__new_0&&
 END FUNCTION
 FUNCTION LayerManagerNoDebug__s_getInstance_0&&
     jdis = LayerManagerNoDebug__clinit
-    LayerManagerNoDebug__s_getInstance_0 = LayerManagerNoDebug__sget_instance
-    EXIT FUNCTION
+        LayerManagerNoDebug__s_getInstance_0 = LayerManagerNoDebug__sget_instance
+        EXIT FUNCTION
     LayerManagerNoDebug__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

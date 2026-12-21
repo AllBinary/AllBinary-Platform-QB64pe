@@ -42,22 +42,22 @@ FUNCTION Line__init_2&& (this AS _INTEGER64, p_p1 AS _INTEGER64, p_p2 AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = Line__initFields((this))
-    jdis = Line__uset_p1((this), jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        Line__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Line__uset_p2((this), Line__uget_p1((this)))
-    jdis = jm_setP1_1__hO((this), (l_p1))
-    IF (jexc <> 0) THEN
-        Line__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setP2_1__hO((this), (l_p2))
-    IF (jexc <> 0) THEN
-        Line__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Line__uset_p1((this), jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            Line__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Line__uset_p2((this), Line__uget_p1((this)))
+        jdis = jm_setP1_1__hO((this), (l_p1))
+        IF (jexc <> 0) THEN
+            Line__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setP2_1__hO((this), (l_p2))
+        IF (jexc <> 0) THEN
+            Line__init_2 = 0
+            EXIT FUNCTION
+        END IF
     Line__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,70 +74,70 @@ FUNCTION Line__new_2&& (p_p1 AS _INTEGER64, p_p2 AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_getGradient_0&& (this AS _INTEGER64)
-    Line__m_getGradient_0 = jd((jf(jm_getDeltaY_0((this))) / jf(jm_getDeltaX_0((this)))))
-    EXIT FUNCTION
+        Line__m_getGradient_0 = jd((jf(jm_getDeltaY_0((this))) / jf(jm_getDeltaX_0((this)))))
+        EXIT FUNCTION
     Line__m_getGradient_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_update_0&& (this AS _INTEGER64)
-    jdis = Line__uset_deltaX((this), jd((jf(jl2d(jm_getX_0(jm_getP1_0((this))))) - jf(jl2d(jm_getX_0(jm_getP2_0((this))))))))
-    IF (jexc <> 0) THEN
-        Line__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Line__uset_deltaY((this), jd((jf(jl2d(jm_getY_0(jm_getP1_0((this))))) - jf(jl2d(jm_getY_0(jm_getP2_0((this))))))))
-    IF (jexc <> 0) THEN
-        Line__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Line__uset_deltaX((this), jd((jf(jl2d(jm_getX_0(jm_getP1_0((this))))) - jf(jl2d(jm_getX_0(jm_getP2_0((this))))))))
+        IF (jexc <> 0) THEN
+            Line__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Line__uset_deltaY((this), jd((jf(jl2d(jm_getY_0(jm_getP1_0((this))))) - jf(jl2d(jm_getY_0(jm_getP2_0((this))))))))
+        IF (jexc <> 0) THEN
+            Line__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     Line__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_getDeltaX_0&& (this AS _INTEGER64)
-    Line__m_getDeltaX_0 = Line__uget_deltaX((this))
-    EXIT FUNCTION
+        Line__m_getDeltaX_0 = Line__uget_deltaX((this))
+        EXIT FUNCTION
     Line__m_getDeltaX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_getDeltaY_0&& (this AS _INTEGER64)
-    Line__m_getDeltaY_0 = Line__uget_deltaY((this))
-    EXIT FUNCTION
+        Line__m_getDeltaY_0 = Line__uget_deltaY((this))
+        EXIT FUNCTION
     Line__m_getDeltaY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_getP1_0&& (this AS _INTEGER64)
-    Line__m_getP1_0 = Line__uget_p1((this))
-    EXIT FUNCTION
+        Line__m_getP1_0 = Line__uget_p1((this))
+        EXIT FUNCTION
     Line__m_getP1_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_getP2_0&& (this AS _INTEGER64)
-    Line__m_getP2_0 = Line__uget_p2((this))
-    EXIT FUNCTION
+        Line__m_getP2_0 = Line__uget_p2((this))
+        EXIT FUNCTION
     Line__m_getP2_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_setP1_1__pO&& (this AS _INTEGER64, p_p1 AS _INTEGER64)
     DIM l_p1 AS _INTEGER64
     l_p1 = p_p1
-    jdis = Line__uset_p1((this), (l_p1))
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        Line__m_setP1_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Line__uset_p1((this), (l_p1))
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            Line__m_setP1_1__pO = 0
+            EXIT FUNCTION
+        END IF
     Line__m_setP1_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Line__m_setP2_1__pO&& (this AS _INTEGER64, p_p2 AS _INTEGER64)
     DIM l_p2 AS _INTEGER64
     l_p2 = p_p2
-    jdis = Line__uset_p2((this), (l_p2))
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        Line__m_setP2_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Line__uset_p2((this), (l_p2))
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            Line__m_setP2_1__pO = 0
+            EXIT FUNCTION
+        END IF
     Line__m_setP2_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

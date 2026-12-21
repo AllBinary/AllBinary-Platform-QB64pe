@@ -58,8 +58,8 @@ FUNCTION ArtificialIntelligence__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ArtificialIntelligence__s_getInstance_0&&
     jdis = ArtificialIntelligence__clinit
-    ArtificialIntelligence__s_getInstance_0 = ArtificialIntelligence__sget_instance
-    EXIT FUNCTION
+        ArtificialIntelligence__s_getInstance_0 = ArtificialIntelligence__sget_instance
+        EXIT FUNCTION
     ArtificialIntelligence__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,8 +92,8 @@ FUNCTION ArtificialIntelligence__m_processAI_1__pO&& (this AS _INTEGER64, p_laye
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ArtificialIntelligence__m_getId_0&& (this AS _INTEGER64)
-    ArtificialIntelligence__m_getId_0 = 1
-    EXIT FUNCTION
+        ArtificialIntelligence__m_getId_0 = 1
+        EXIT FUNCTION
     ArtificialIntelligence__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION

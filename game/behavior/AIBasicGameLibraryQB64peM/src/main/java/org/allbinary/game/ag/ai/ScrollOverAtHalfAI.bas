@@ -35,12 +35,12 @@ FUNCTION ScrollOverAtHalfAI__init_2&& (this AS _INTEGER64, p_ownerLayerInterface
     DIM l_gameInput AS _INTEGER64
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        ScrollOverAtHalfAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ScrollOverAtHalfAI__initFields((this))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            ScrollOverAtHalfAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ScrollOverAtHalfAI__initFields((this))
     ScrollOverAtHalfAI__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,64 +65,64 @@ FUNCTION ScrollOverAtHalfAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinar
     DIM l_halfHeight AS _INTEGER64
     DIM l_displayInfo AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
-    IF (jexc <> 0) THEN
-        ScrollOverAtHalfAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_x = jm_getXP_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverAtHalfAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_y = jm_getYP_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverAtHalfAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_halfWidth = jm_getHalfWidth_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverAtHalfAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_halfHeight = jm_getHalfHeight_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverAtHalfAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_displayInfo = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ScrollOverAtHalfAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_x > ji((jm_getLastWidth_0((l_displayInfo)) - l_halfWidth))) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((l_halfWidth + 1)), (l_y), jm_getZP_0((l_ownerLayerInterface)))
+        l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
             ScrollOverAtHalfAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (l_y > ji((jm_getLastHeight_0((l_displayInfo)) - l_halfHeight))) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((l_halfHeight + 1)), jm_getZP_0((l_ownerLayerInterface)))
+        l_x = jm_getXP_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
             ScrollOverAtHalfAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (l_x < ji((0 - l_halfWidth))) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((jm_getLastWidth_0((l_displayInfo)) - l_halfWidth)), (l_y), jm_getZP_0((l_ownerLayerInterface)))
+        l_y = jm_getYP_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
             ScrollOverAtHalfAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (l_y < ji((0 - l_halfHeight))) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((jm_getLastHeight_0((l_displayInfo)) - l_halfHeight)), jm_getZP_0((l_ownerLayerInterface)))
+        l_halfWidth = jm_getHalfWidth_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
             ScrollOverAtHalfAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_halfHeight = jm_getHalfHeight_0((l_ownerLayerInterface))
+        IF (jexc <> 0) THEN
+            ScrollOverAtHalfAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ScrollOverAtHalfAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_x > ji((jm_getLastWidth_0((l_displayInfo)) - l_halfWidth))) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((l_halfWidth + 1)), (l_y), jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverAtHalfAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (l_y > ji((jm_getLastHeight_0((l_displayInfo)) - l_halfHeight))) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((l_halfHeight + 1)), jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverAtHalfAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (l_x < ji((0 - l_halfWidth))) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((jm_getLastWidth_0((l_displayInfo)) - l_halfWidth)), (l_y), jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverAtHalfAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (l_y < ji((0 - l_halfHeight))) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((jm_getLastHeight_0((l_displayInfo)) - l_halfHeight)), jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverAtHalfAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     ScrollOverAtHalfAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,8 +72,8 @@ FUNCTION SWTProcessorUtil__new_0&&
 END FUNCTION
 FUNCTION SWTProcessorUtil__s_getInstance_0&&
     jdis = SWTProcessorUtil__clinit
-    SWTProcessorUtil__s_getInstance_0 = SWTProcessorUtil__sget_instance
-    EXIT FUNCTION
+        SWTProcessorUtil__s_getInstance_0 = SWTProcessorUtil__sget_instance
+        EXIT FUNCTION
     SWTProcessorUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

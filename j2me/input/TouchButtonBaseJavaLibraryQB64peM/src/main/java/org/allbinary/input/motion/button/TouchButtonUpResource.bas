@@ -45,18 +45,18 @@ FUNCTION TouchButtonUpResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonUpResource__s_getInstance_0&&
     jdis = TouchButtonUpResource__clinit
-    TouchButtonUpResource__s_getInstance_0 = TouchButtonUpResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonUpResource__s_getInstance_0 = TouchButtonUpResource__sget_instance
+        EXIT FUNCTION
     TouchButtonUpResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonUpResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_up_arrow_64_by_64.png"), jr_str("/touch_button_up_arrow_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonUpResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonUpResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_up_arrow_64_by_64.png"), jr_str("/touch_button_up_arrow_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonUpResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonUpResource__initFields((this))
     TouchButtonUpResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

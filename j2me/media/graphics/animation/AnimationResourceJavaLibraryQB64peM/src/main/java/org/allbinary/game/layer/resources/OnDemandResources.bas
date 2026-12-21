@@ -90,8 +90,8 @@ FUNCTION OnDemandResources__m_initAt_5__pOOISI&& (this AS _INTEGER64, p_imageCac
     l_portion = p_portion
     l_loadingString = p_loadingString
     l_index = p_index
-    OnDemandResources__m_initAt_5__pOOISI = 0
-    EXIT FUNCTION
+        OnDemandResources__m_initAt_5__pOOISI = 0
+        EXIT FUNCTION
     OnDemandResources__m_initAt_5__pOOISI = 0
     EXIT FUNCTION
 END FUNCTION

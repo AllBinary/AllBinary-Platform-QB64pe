@@ -157,8 +157,8 @@ FUNCTION CanvasStrings__new_0&&
 END FUNCTION
 FUNCTION CanvasStrings__s_getInstance_0&&
     jdis = CanvasStrings__clinit
-    CanvasStrings__s_getInstance_0 = CanvasStrings__sget_instance
-    EXIT FUNCTION
+        CanvasStrings__s_getInstance_0 = CanvasStrings__sget_instance
+        EXIT FUNCTION
     CanvasStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

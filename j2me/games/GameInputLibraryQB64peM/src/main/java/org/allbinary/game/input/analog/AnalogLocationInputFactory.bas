@@ -37,8 +37,8 @@ FUNCTION AnalogLocationInputFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AnalogLocationInputFactory__s_getInstance_0&&
     jdis = AnalogLocationInputFactory__clinit
-    AnalogLocationInputFactory__s_getInstance_0 = AnalogLocationInputFactory__sget_instance
-    EXIT FUNCTION
+        AnalogLocationInputFactory__s_getInstance_0 = AnalogLocationInputFactory__sget_instance
+        EXIT FUNCTION
     AnalogLocationInputFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,40 +68,40 @@ FUNCTION AnalogLocationInputFactory__m_addPlayer_1__pI&& (this AS _INTEGER64, p_
     DIM l_playerInputId AS _INTEGER64
     DIM l_analogLocationInput AS _INTEGER64
     l_playerInputId = p_playerInputId
-    l_analogLocationInput = AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT
-    IF (l_playerInputId < jm_size_0(AnalogLocationInputFactory__uget_list((this)))) THEN
-        l_analogLocationInput = jm_get_1__hI(AnalogLocationInputFactory__uget_list((this)), (l_playerInputId))
-        IF (jexc <> 0) THEN
-            AnalogLocationInputFactory__m_addPlayer_1__pI = 0
-            EXIT FUNCTION
+        l_analogLocationInput = AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT
+        IF (l_playerInputId < jm_size_0(AnalogLocationInputFactory__uget_list((this)))) THEN
+            l_analogLocationInput = jm_get_1__hI(AnalogLocationInputFactory__uget_list((this)), (l_playerInputId))
+            IF (jexc <> 0) THEN
+                AnalogLocationInputFactory__m_addPlayer_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (l_analogLocationInput = AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT) THEN
-        l_analogLocationInput = AnalogLocationInput__new_1((l_playerInputId))
-        IF (jexc <> 0) THEN
-            AnalogLocationInputFactory__m_addPlayer_1__pI = 0
-            EXIT FUNCTION
+        IF (l_analogLocationInput = AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT) THEN
+            l_analogLocationInput = AnalogLocationInput__new_1((l_playerInputId))
+            IF (jexc <> 0) THEN
+                AnalogLocationInputFactory__m_addPlayer_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_add_1__hO(AnalogLocationInputFactory__uget_list((this)), (l_analogLocationInput))
+            IF (jexc <> 0) THEN
+                AnalogLocationInputFactory__m_addPlayer_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_add_1__hO(AnalogLocationInputFactory__uget_list((this)), (l_analogLocationInput))
-        IF (jexc <> 0) THEN
-            AnalogLocationInputFactory__m_addPlayer_1__pI = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     AnalogLocationInputFactory__m_addPlayer_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AnalogLocationInputFactory__m_getInstanceForPlayer_1__pI&& (this AS _INTEGER64, p_playerInputId AS _INTEGER64)
     DIM l_playerInputId AS _INTEGER64
     l_playerInputId = p_playerInputId
-    AnalogLocationInputFactory__m_getInstanceForPlayer_1__pI = jm_get_1__hI(AnalogLocationInputFactory__uget_list((this)), (l_playerInputId))
-    EXIT FUNCTION
+        AnalogLocationInputFactory__m_getInstanceForPlayer_1__pI = jm_get_1__hI(AnalogLocationInputFactory__uget_list((this)), (l_playerInputId))
+        EXIT FUNCTION
     AnalogLocationInputFactory__m_getInstanceForPlayer_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AnalogLocationInputFactory__m_getList_0&& (this AS _INTEGER64)
-    AnalogLocationInputFactory__m_getList_0 = AnalogLocationInputFactory__uget_list((this))
-    EXIT FUNCTION
+        AnalogLocationInputFactory__m_getList_0 = AnalogLocationInputFactory__uget_list((this))
+        EXIT FUNCTION
     AnalogLocationInputFactory__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION

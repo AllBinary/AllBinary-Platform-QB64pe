@@ -72,37 +72,37 @@ FUNCTION GameStatisticsFactory__new_0&&
 END FUNCTION
 FUNCTION GameStatisticsFactory__s_getInstance_0&&
     jdis = GameStatisticsFactory__clinit
-    GameStatisticsFactory__s_getInstance_0 = GameStatisticsFactory__sget_instance
-    EXIT FUNCTION
+        GameStatisticsFactory__s_getInstance_0 = GameStatisticsFactory__sget_instance
+        EXIT FUNCTION
     GameStatisticsFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameStatisticsFactory__m_add_1__pS&& (this AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_string AS _INTEGER64
     l_string = p_string
-    IF (jm_length_0(GameStatisticsFactory__uget_stringBuffer((this))) > 12000&&) THEN
-        jdis = jm_delete_2__hII(GameStatisticsFactory__uget_stringBuffer((this)), 0, jm_length_0(GameStatisticsFactory__uget_stringBuffer((this))))
+        IF (jm_length_0(GameStatisticsFactory__uget_stringBuffer((this))) > 12000&&) THEN
+            jdis = jm_delete_2__hII(GameStatisticsFactory__uget_stringBuffer((this)), 0, jm_length_0(GameStatisticsFactory__uget_stringBuffer((this))))
+            IF (jexc <> 0) THEN
+                GameStatisticsFactory__m_add_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer((this)), jr_str("Old Stats Cleared"))
+            IF (jexc <> 0) THEN
+                GameStatisticsFactory__m_add_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer((this)), (l_string))
         IF (jexc <> 0) THEN
             GameStatisticsFactory__m_add_1__pS = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer((this)), jr_str("Old Stats Cleared"))
-        IF (jexc <> 0) THEN
-            GameStatisticsFactory__m_add_1__pS = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_append_1__hS(GameStatisticsFactory__uget_stringBuffer((this)), (l_string))
-    IF (jexc <> 0) THEN
-        GameStatisticsFactory__m_add_1__pS = 0
-        EXIT FUNCTION
-    END IF
     GameStatisticsFactory__m_add_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameStatisticsFactory__m_toString_0&& (this AS _INTEGER64)
-    GameStatisticsFactory__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, BaseGameStatistics__m_toString_0((this))), jm_toString_0(GameStatisticsFactory__uget_stringBuffer((this)))))
-    EXIT FUNCTION
+        GameStatisticsFactory__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, BaseGameStatistics__m_toString_0((this))), jm_toString_0(GameStatisticsFactory__uget_stringBuffer((this)))))
+        EXIT FUNCTION
     GameStatisticsFactory__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -84,57 +84,57 @@ FUNCTION WorkAreaDom__init_1&& (this AS _INTEGER64, p_document AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = WorkAreaDom__initFields((this))
-    l_workAreaNodeList = jm_getElementsByTagName_1__hS((l_document), WorkAreaDom__uget_WORKAREA((this)))
-    IF (jexc <> 0) THEN
-        WorkAreaDom__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_workAreaNodeList <> 0) THEN
-        l_numberOfworkAreas = jm_getLength_0((l_workAreaNodeList))
+        l_workAreaNodeList = jm_getElementsByTagName_1__hS((l_document), WorkAreaDom__uget_WORKAREA((this)))
         IF (jexc <> 0) THEN
             WorkAreaDom__init_1 = 0
             EXIT FUNCTION
         END IF
-        IF (l_numberOfworkAreas = 1) THEN
-            l_numberOfNodes = jm_getLength_0((l_workAreaNodeList))
+        IF (l_workAreaNodeList <> 0) THEN
+            l_numberOfworkAreas = jm_getLength_0((l_workAreaNodeList))
             IF (jexc <> 0) THEN
                 WorkAreaDom__init_1 = 0
                 EXIT FUNCTION
             END IF
-            l_nameNode = jm_searchNodeList_2__hSU(DomHelper__s_getInstance_0, WorkAreaDom__uget_NAME((this)), jm_getChildNodes_0(jm_item_1__hI((l_workAreaNodeList), 0)))
-            IF (jexc <> 0) THEN
-                WorkAreaDom__init_1 = 0
-                EXIT FUNCTION
+            IF (l_numberOfworkAreas = 1) THEN
+                l_numberOfNodes = jm_getLength_0((l_workAreaNodeList))
+                IF (jexc <> 0) THEN
+                    WorkAreaDom__init_1 = 0
+                    EXIT FUNCTION
+                END IF
+                l_nameNode = jm_searchNodeList_2__hSU(DomHelper__s_getInstance_0, WorkAreaDom__uget_NAME((this)), jm_getChildNodes_0(jm_item_1__hI((l_workAreaNodeList), 0)))
+                IF (jexc <> 0) THEN
+                    WorkAreaDom__init_1 = 0
+                    EXIT FUNCTION
+                END IF
+                l_nameTextNode = jm_getFirstChild_0((l_nameNode))
+                IF (jexc <> 0) THEN
+                    WorkAreaDom__init_1 = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = WorkAreaDom__uset_name((this), jm_getNodeValue_0((l_nameTextNode)))
+                IF (jexc <> 0) THEN
+                    WorkAreaDom__init_1 = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = jthrow(Exception__new_1(jr_concat(jr_str("Wrong Number of WorkAreas: "), jr_strOfLong((l_numberOfworkAreas)))))
+                IF (jexc <> 0) THEN
+                    WorkAreaDom__init_1 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            l_nameTextNode = jm_getFirstChild_0((l_nameNode))
-            IF (jexc <> 0) THEN
-                WorkAreaDom__init_1 = 0
-                EXIT FUNCTION
-            END IF
-            jdis = WorkAreaDom__uset_name((this), jm_getNodeValue_0((l_nameTextNode)))
+            jdis = WorkAreaDom__uset_canvasNodeList((this), jm_getChildrenWithoutTextNodes_2__hSU(DomHelper__s_getInstance_0, WorkAreaDom__sget_FRAMES, jm_getChildNodes_0(jm_item_1__hI((l_workAreaNodeList), 0))))
             IF (jexc <> 0) THEN
                 WorkAreaDom__init_1 = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jthrow(Exception__new_1(jr_concat(jr_str("Wrong Number of WorkAreas: "), jr_strOfLong((l_numberOfworkAreas)))))
+            jdis = jthrow(Exception__new_1(jr_str("workArea Node Not Found")))
             IF (jexc <> 0) THEN
                 WorkAreaDom__init_1 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = WorkAreaDom__uset_canvasNodeList((this), jm_getChildrenWithoutTextNodes_2__hSU(DomHelper__s_getInstance_0, WorkAreaDom__sget_FRAMES, jm_getChildNodes_0(jm_item_1__hI((l_workAreaNodeList), 0))))
-        IF (jexc <> 0) THEN
-            WorkAreaDom__init_1 = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_str("workArea Node Not Found")))
-        IF (jexc <> 0) THEN
-            WorkAreaDom__init_1 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     WorkAreaDom__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -151,14 +151,14 @@ FUNCTION WorkAreaDom__new_1&& (p_document AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaDom__m_getName_0&& (this AS _INTEGER64)
-    WorkAreaDom__m_getName_0 = WorkAreaDom__uget_name((this))
-    EXIT FUNCTION
+        WorkAreaDom__m_getName_0 = WorkAreaDom__uget_name((this))
+        EXIT FUNCTION
     WorkAreaDom__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkAreaDom__m_getCanvasNodes_0&& (this AS _INTEGER64)
-    WorkAreaDom__m_getCanvasNodes_0 = WorkAreaDom__uget_canvasNodeList((this))
-    EXIT FUNCTION
+        WorkAreaDom__m_getCanvasNodes_0 = WorkAreaDom__uget_canvasNodeList((this))
+        EXIT FUNCTION
     WorkAreaDom__m_getCanvasNodes_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION UserEmailConfigurationMapping__init_1&& (this AS _INTEGER64, p_userEmai
         EXIT FUNCTION
     END IF
     jdis = UserEmailConfigurationMapping__initFields((this))
-    jdis = UserEmailConfigurationMapping__uset_userEmailConfigurationInterface((this), (l_userEmailConfigurationInterface))
+        jdis = UserEmailConfigurationMapping__uset_userEmailConfigurationInterface((this), (l_userEmailConfigurationInterface))
     UserEmailConfigurationMapping__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,31 +58,31 @@ FUNCTION UserEmailConfigurationMapping__new_1&& (p_userEmailConfigurationInterfa
 END FUNCTION
 FUNCTION UserEmailConfigurationMapping__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        UserEmailConfigurationMapping__m_toHashMap_0 = 0
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            UserEmailConfigurationMapping__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        UserEmailConfigurationMapping__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    UserEmailConfigurationMapping__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     UserEmailConfigurationMapping__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailConfigurationMapping__m_getKey_0&& (this AS _INTEGER64)
-    UserEmailConfigurationMapping__m_getKey_0 = UserEmailConfigurationData__sget_NAME
-    EXIT FUNCTION
+        UserEmailConfigurationMapping__m_getKey_0 = UserEmailConfigurationData__sget_NAME
+        EXIT FUNCTION
     UserEmailConfigurationMapping__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailConfigurationMapping__m_toVector_0&& (this AS _INTEGER64)
     DIM l_vector AS _INTEGER64
-    l_vector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        UserEmailConfigurationMapping__m_toVector_0 = 0
+        l_vector = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            UserEmailConfigurationMapping__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        UserEmailConfigurationMapping__m_toVector_0 = l_vector
         EXIT FUNCTION
-    END IF
-    UserEmailConfigurationMapping__m_toVector_0 = l_vector
-    EXIT FUNCTION
     UserEmailConfigurationMapping__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION

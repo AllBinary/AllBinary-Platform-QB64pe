@@ -71,8 +71,8 @@ FUNCTION InputFeatureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION InputFeatureFactory__s_getInstance_0&&
     jdis = InputFeatureFactory__clinit
-    InputFeatureFactory__s_getInstance_0 = InputFeatureFactory__sget_instance
-    EXIT FUNCTION
+        InputFeatureFactory__s_getInstance_0 = InputFeatureFactory__sget_instance
+        EXIT FUNCTION
     InputFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -100,18 +100,18 @@ FUNCTION InputFeatureFactory__new_0&&
 END FUNCTION
 FUNCTION InputFeatureFactory__m_isSingleKeyProcessing_0&& (this AS _INTEGER64)
     DIM l_features AS _INTEGER64
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        InputFeatureFactory__m_isSingleKeyProcessing_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS((this))) <> 0) _ORELSE (jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_PRESS((this))) <> 0)) THEN
-        InputFeatureFactory__m_isSingleKeyProcessing_0 = 1
-        EXIT FUNCTION
-    ELSE
-        InputFeatureFactory__m_isSingleKeyProcessing_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_features = Features__s_getInstance_0
+        IF (jexc <> 0) THEN
+            InputFeatureFactory__m_isSingleKeyProcessing_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_REPEAT_PRESS((this))) <> 0) _ORELSE (jm_isFeature_1__hO((l_features), InputFeatureFactory__uget_SINGLE_KEY_PRESS((this))) <> 0)) THEN
+            InputFeatureFactory__m_isSingleKeyProcessing_0 = 1
+            EXIT FUNCTION
+        ELSE
+            InputFeatureFactory__m_isSingleKeyProcessing_0 = 0
+            EXIT FUNCTION
+        END IF
     InputFeatureFactory__m_isSingleKeyProcessing_0 = 0
     EXIT FUNCTION
 END FUNCTION

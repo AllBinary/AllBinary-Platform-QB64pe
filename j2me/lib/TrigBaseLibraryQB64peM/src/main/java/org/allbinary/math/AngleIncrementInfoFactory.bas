@@ -72,8 +72,8 @@ FUNCTION AngleIncrementInfoFactory__new_0&&
 END FUNCTION
 FUNCTION AngleIncrementInfoFactory__s_getInstance_0&&
     jdis = AngleIncrementInfoFactory__clinit
-    AngleIncrementInfoFactory__s_getInstance_0 = AngleIncrementInfoFactory__sget_instance
-    EXIT FUNCTION
+        AngleIncrementInfoFactory__s_getInstance_0 = AngleIncrementInfoFactory__sget_instance
+        EXIT FUNCTION
     AngleIncrementInfoFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,31 +83,31 @@ FUNCTION AngleIncrementInfoFactory__m_getAt_1__pI&& (this AS _INTEGER64, p_angle
     DIM l_angleIncrementInfo AS _INTEGER64
     DIM l_angleIncrementInfoCanBeNull AS _INTEGER64
     l_angleIncrement = p_angleIncrement
-    l_halfAngleIncrement = (jishr((l_angleIncrement), 1))
-    l_angleIncrementInfo = 0
-    l_angleIncrementInfoCanBeNull = jr_aget(AngleIncrementInfoFactory__uget_angleIncrementInfo((this)), (l_halfAngleIncrement))
-    IF (jexc <> 0) THEN
-        AngleIncrementInfoFactory__m_getAt_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_angleIncrementInfoCanBeNull = 0) THEN
-        l_angleIncrementInfo = AngleIncrementInfo__new_1((l_angleIncrement))
+        l_halfAngleIncrement = (jishr((l_angleIncrement), 1))
+        l_angleIncrementInfo = 0
+        l_angleIncrementInfoCanBeNull = jr_aget(AngleIncrementInfoFactory__uget_angleIncrementInfo((this)), (l_halfAngleIncrement))
         IF (jexc <> 0) THEN
             AngleIncrementInfoFactory__m_getAt_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset(AngleIncrementInfoFactory__uget_angleIncrementInfo((this)), (l_halfAngleIncrement), (l_angleIncrementInfo))
-        IF (jexc <> 0) THEN
-            AngleIncrementInfoFactory__m_getAt_1__pI = 0
+        IF (l_angleIncrementInfoCanBeNull = 0) THEN
+            l_angleIncrementInfo = AngleIncrementInfo__new_1((l_angleIncrement))
+            IF (jexc <> 0) THEN
+                AngleIncrementInfoFactory__m_getAt_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_aset(AngleIncrementInfoFactory__uget_angleIncrementInfo((this)), (l_halfAngleIncrement), (l_angleIncrementInfo))
+            IF (jexc <> 0) THEN
+                AngleIncrementInfoFactory__m_getAt_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            AngleIncrementInfoFactory__m_getAt_1__pI = l_angleIncrementInfo
             EXIT FUNCTION
+        ELSE
+            l_angleIncrementInfo = l_angleIncrementInfoCanBeNull
         END IF
         AngleIncrementInfoFactory__m_getAt_1__pI = l_angleIncrementInfo
         EXIT FUNCTION
-    ELSE
-        l_angleIncrementInfo = l_angleIncrementInfoCanBeNull
-    END IF
-    AngleIncrementInfoFactory__m_getAt_1__pI = l_angleIncrementInfo
-    EXIT FUNCTION
     AngleIncrementInfoFactory__m_getAt_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

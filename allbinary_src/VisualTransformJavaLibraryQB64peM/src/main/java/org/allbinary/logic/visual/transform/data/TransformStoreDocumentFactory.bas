@@ -58,8 +58,8 @@ FUNCTION TransformStoreDocumentFactory__s_getInstance_2__pOO&& (p_pageContext AS
     jdis = TransformStoreDocumentFactory__clinit
     l_pageContext = p_pageContext
     l_weblisketSession = p_weblisketSession
-    TransformStoreDocumentFactory__s_getInstance_2__pOO = TransformStoreDocument__new_2((l_pageContext), (l_weblisketSession))
-    EXIT FUNCTION
+        TransformStoreDocumentFactory__s_getInstance_2__pOO = TransformStoreDocument__new_2((l_pageContext), (l_weblisketSession))
+        EXIT FUNCTION
     TransformStoreDocumentFactory__s_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION TransformStoreDocumentFactory__s_getInstance_1__pO&& (p_searchRequest A
     DIM l_searchRequest AS _INTEGER64
     jdis = TransformStoreDocumentFactory__clinit
     l_searchRequest = p_searchRequest
-    TransformStoreDocumentFactory__s_getInstance_1__pO = TransformStoreDocument__new_1((l_searchRequest))
-    EXIT FUNCTION
+        TransformStoreDocumentFactory__s_getInstance_1__pO = TransformStoreDocument__new_1((l_searchRequest))
+        EXIT FUNCTION
     TransformStoreDocumentFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -36,22 +36,22 @@ FUNCTION MotionGestureInput__init_2&& (this AS _INTEGER64, p_id AS _INTEGER64, p
     DIM l_inputFactory AS _INTEGER64
     l_id = p_id
     l_name = p_name
-    jdis = Input__init_2((this), (l_id), (l_name))
-    IF (jexc <> 0) THEN
-        MotionGestureInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MotionGestureInput__initFields((this))
-    l_inputFactory = InputFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MotionGestureInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_2__hIO((l_inputFactory), jm_getId_0((this)), (this))
-    IF (jexc <> 0) THEN
-        MotionGestureInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Input__init_2((this), (l_id), (l_name))
+        IF (jexc <> 0) THEN
+            MotionGestureInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MotionGestureInput__initFields((this))
+        l_inputFactory = InputFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            MotionGestureInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_2__hIO((l_inputFactory), jm_getId_0((this)), (this))
+        IF (jexc <> 0) THEN
+            MotionGestureInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
     MotionGestureInput__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

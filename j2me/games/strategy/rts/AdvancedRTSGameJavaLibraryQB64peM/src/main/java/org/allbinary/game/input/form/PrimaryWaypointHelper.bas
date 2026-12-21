@@ -51,8 +51,8 @@ FUNCTION PrimaryWaypointHelper__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PrimaryWaypointHelper__s_getInstance_0&&
     jdis = PrimaryWaypointHelper__clinit
-    PrimaryWaypointHelper__s_getInstance_0 = PrimaryWaypointHelper__sget_instance
-    EXIT FUNCTION
+        PrimaryWaypointHelper__s_getInstance_0 = PrimaryWaypointHelper__sget_instance
+        EXIT FUNCTION
     PrimaryWaypointHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,15 +79,15 @@ FUNCTION PrimaryWaypointHelper__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PrimaryWaypointHelper__m_getWaypointLayer_0&& (this AS _INTEGER64)
-    PrimaryWaypointHelper__m_getWaypointLayer_0 = PrimaryWaypointHelper__uget_waypointLayer((this))
-    EXIT FUNCTION
+        PrimaryWaypointHelper__m_getWaypointLayer_0 = PrimaryWaypointHelper__uget_waypointLayer((this))
+        EXIT FUNCTION
     PrimaryWaypointHelper__m_getWaypointLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PrimaryWaypointHelper__m_setWaypointLayer_1__pO&& (this AS _INTEGER64, p_waypointLayer AS _INTEGER64)
     DIM l_waypointLayer AS _INTEGER64
     l_waypointLayer = p_waypointLayer
-    jdis = PrimaryWaypointHelper__uset_waypointLayer((this), (l_waypointLayer))
+        jdis = PrimaryWaypointHelper__uset_waypointLayer((this), (l_waypointLayer))
     PrimaryWaypointHelper__m_setWaypointLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

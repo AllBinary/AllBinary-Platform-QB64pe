@@ -53,16 +53,16 @@ FUNCTION GameEventHandlerUtil__new_0&&
 END FUNCTION
 FUNCTION GameEventHandlerUtil__s_removeAllListeners_0&&
     jdis = GameEventHandlerUtil__clinit
-    jdis = jm_removeAllListeners_0(UpGameKeyEventHandler__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameEventHandlerUtil__s_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_removeAllListeners_0(DownGameKeyEventHandler__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameEventHandlerUtil__s_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_removeAllListeners_0(UpGameKeyEventHandler__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameEventHandlerUtil__s_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_removeAllListeners_0(DownGameKeyEventHandler__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameEventHandlerUtil__s_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
     GameEventHandlerUtil__s_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION

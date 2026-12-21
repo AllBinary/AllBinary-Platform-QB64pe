@@ -107,8 +107,8 @@ FUNCTION URIResolverStrings__new_0&&
 END FUNCTION
 FUNCTION URIResolverStrings__s_getInstance_0&&
     jdis = URIResolverStrings__clinit
-    URIResolverStrings__s_getInstance_0 = URIResolverStrings__sget_instance
-    EXIT FUNCTION
+        URIResolverStrings__s_getInstance_0 = URIResolverStrings__sget_instance
+        EXIT FUNCTION
     URIResolverStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

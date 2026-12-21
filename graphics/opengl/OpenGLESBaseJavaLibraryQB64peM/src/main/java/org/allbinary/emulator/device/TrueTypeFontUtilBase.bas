@@ -28,7 +28,7 @@ FUNCTION TrueTypeFontUtilBase__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtilBase__initFields&& (this AS _INTEGER64)
-    jdis = TrueTypeFontUtilBase__uset_patternAsBytes((this), jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(132), 0, 32, 48, 49, 50), 4, 51, 52, 53, 54), 8, 55, 56, 57, 65), 12, 66, 32, 32, 32), 16, 67, 68, 69, 70), 20, 71, 72, 73, 74), 24, 75, 76, 77, 78), 28, 79, 32, 32, 32), 32, 80, 81, 82, 83), 36, 84, 85, 86, 87), 40, 88, 89, 90, 97), 44, 98, 32, 32, 32), 48, 99, 100, 101, 102), 52, 103, 104, 105, 106), 56, 107, 108, 109, 110), 60, 111, 32, 32, 32), 64, 112, 113, 114, 115), 68, 116, 117, 118, 119), 72, 120, 121, 122, 46), 76, 63, 32, 32, 32), 80, 33, 36, 37, 96), 84, jr_i8(((-62))), jr_i8(((-84))), jr_i8(((-62))), jr_i8(((-84)))), 88, 34, jr_i8(((-62))), jr_i8(((-93))), jr_i8(((-62)))), 92, jr_i8(((-93))), 94, 38, 42), 96, 40, 32, 32, 32), 100, 41, 95, 43, 45), 104, 61, 91, 93, 123), 108, 125, 59, 39, 35), 112, 58, 32, 32, 32), 116, 64, 126, 44, 47), 120, 60, 62, 92, 124), 124, jr_i8(((-62))), jr_i8(((-82))), jr_i8(((-62))), jr_i8(((-82)))), 128, jr_i8(((-62))), jr_i8(((-87))), jr_i8(((-62))), jr_i8(((-87)))))
+    jdis = TrueTypeFontUtilBase__uset_patternAsBytes((this), jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(132), 0, 32, 48, 49, 50), 4, 51, 52, 53, 54), 8, 55, 56, 57, 65), 12, 66, 32, 32, 32), 16, 67, 68, 69, 70), 20, 71, 72, 73, 74), 24, 75, 76, 77, 78), 28, 79, 32, 32, 32), 32, 80, 81, 82, 83), 36, 84, 85, 86, 87), 40, 88, 89, 90, 97), 44, 98, 32, 32, 32), 48, 99, 100, 101, 102), 52, 103, 104, 105, 106), 56, 107, 108, 109, 110), 60, 111, 32, 32, 32), 64, 112, 113, 114, 115), 68, 116, 117, 118, 119), 72, 120, 121, 122, 46), 76, 63, 32, 32, 32), 80, 33, 36, 37, 96), 84, jr_i8((-62)), jr_i8((-84)), jr_i8((-62)), jr_i8((-84))), 88, 34, jr_i8((-62)), jr_i8((-93)), jr_i8((-62))), 92, jr_i8((-93)), 94, 38, 42), 96, 40, 32, 32, 32), 100, 41, 95, 43, 45), 104, 61, 91, 93, 123), 108, 125, 59, 39, 35), 112, 58, 32, 32, 32), 116, 64, 126, 44, 47), 120, 60, 62, 92, 124), 124, jr_i8((-62)), jr_i8((-82)), jr_i8((-62)), jr_i8((-82))), 128, jr_i8((-62)), jr_i8((-87)), jr_i8((-62)), jr_i8((-87))))
     IF (jexc <> 0) THEN
         TrueTypeFontUtilBase__initFields = 0
         EXIT FUNCTION
@@ -82,38 +82,38 @@ FUNCTION TrueTypeFontUtilBase__init_1&& (this AS _INTEGER64, p_scale AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = TrueTypeFontUtilBase__initFields((this))
-    l_shortPattern = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtilBase__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (AvianUtil__s_isAvian_0 <> 0) THEN
-        l_shortPatterAsByteArray = jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(111), 0, 32, 48, 49, 50), 4, 51, 52, 53, 54), 8, 55, 56, 57, 65), 12, 66, 67, 68, 69), 16, 70, 71, 72, 73), 20, 74, 75, 76, 77), 24, 78, 79, 80, 81), 28, 82, 83, 84, 85), 32, 86, 87, 88, 89), 36, 90, 97, 98, 99), 40, 100, 101, 102, 103), 44, 104, 105, 106, 107), 48, 108, 109, 110, 111), 52, 112, 113, 114, 115), 56, 116, 117, 118, 119), 60, 120, 121, 122, 46), 64, 63, 33, 36, 37), 68, 96, jr_i8(((-62))), jr_i8(((-84))), jr_i8(((-62)))), 72, jr_i8(((-84))), 34, jr_i8(((-62))), jr_i8(((-93)))), 76, jr_i8(((-62))), jr_i8(((-93))), 94, 38), 80, 42, 40, 41, 95), 84, 43, 45, 61, 91), 88, 93, 123, 125, 59), 92, 39, 35, 58, 64), 96, 126, 44, 47, 60), 100, 62, 92, 124, jr_i8(((-62)))), 104, jr_i8(((-82))), jr_i8(((-62))), jr_i8(((-82))), jr_i8(((-62)))), 108, jr_i8(((-87))), jr_i8(((-62))), jr_i8(((-87))), 0)
-        l_shortPattern = jr_newString1((l_shortPatterAsByteArray))
+        l_shortPattern = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
             TrueTypeFontUtilBase__init_1 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        l_shortPatterAsByteArray = jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(103), 0, 32, 48, 49, 50), 4, 51, 52, 53, 54), 8, 55, 56, 57, 65), 12, 66, 67, 68, 69), 16, 70, 71, 72, 73), 20, 74, 75, 76, 77), 24, 78, 79, 80, 81), 28, 82, 83, 84, 85), 32, 86, 87, 88, 89), 36, 90, 97, 98, 99), 40, 100, 101, 102, 103), 44, 104, 105, 106, 107), 48, 108, 109, 110, 111), 52, 112, 113, 114, 115), 56, 116, 117, 118, 119), 60, 120, 121, 122, 46), 64, 63, 33, 36, 37), 68, 96, jr_i8(((-62))), jr_i8(((-84))), 34), 72, jr_i8(((-62))), jr_i8(((-93))), 94, 38), 76, 42, 40, 41, 95), 80, 43, 45, 61, 91), 84, 93, 123, 125, 59), 88, 39, 35, 58, 64), 92, 126, 44, 47, 60), 96, 62, 92, 124, jr_i8(((-62)))), 100, jr_i8(((-82))), jr_i8(((-62))), jr_i8(((-87))), 0)
-        l_shortPattern = jr_newString1((l_shortPatterAsByteArray))
+        IF (AvianUtil__s_isAvian_0 <> 0) THEN
+            l_shortPatterAsByteArray = jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(111), 0, 32, 48, 49, 50), 4, 51, 52, 53, 54), 8, 55, 56, 57, 65), 12, 66, 67, 68, 69), 16, 70, 71, 72, 73), 20, 74, 75, 76, 77), 24, 78, 79, 80, 81), 28, 82, 83, 84, 85), 32, 86, 87, 88, 89), 36, 90, 97, 98, 99), 40, 100, 101, 102, 103), 44, 104, 105, 106, 107), 48, 108, 109, 110, 111), 52, 112, 113, 114, 115), 56, 116, 117, 118, 119), 60, 120, 121, 122, 46), 64, 63, 33, 36, 37), 68, 96, jr_i8((-62)), jr_i8((-84)), jr_i8((-62))), 72, jr_i8((-84)), 34, jr_i8((-62)), jr_i8((-93))), 76, jr_i8((-62)), jr_i8((-93)), 94, 38), 80, 42, 40, 41, 95), 84, 43, 45, 61, 91), 88, 93, 123, 125, 59), 92, 39, 35, 58, 64), 96, 126, 44, 47, 60), 100, 62, 92, 124, jr_i8((-62))), 104, jr_i8((-82)), jr_i8((-62)), jr_i8((-82)), jr_i8((-62))), 108, jr_i8((-87)), jr_i8((-62)), jr_i8((-87)), 0)
+            l_shortPattern = jr_newString1((l_shortPatterAsByteArray))
+            IF (jexc <> 0) THEN
+                TrueTypeFontUtilBase__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            l_shortPatterAsByteArray = jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_ain4(jr_newArray(103), 0, 32, 48, 49, 50), 4, 51, 52, 53, 54), 8, 55, 56, 57, 65), 12, 66, 67, 68, 69), 16, 70, 71, 72, 73), 20, 74, 75, 76, 77), 24, 78, 79, 80, 81), 28, 82, 83, 84, 85), 32, 86, 87, 88, 89), 36, 90, 97, 98, 99), 40, 100, 101, 102, 103), 44, 104, 105, 106, 107), 48, 108, 109, 110, 111), 52, 112, 113, 114, 115), 56, 116, 117, 118, 119), 60, 120, 121, 122, 46), 64, 63, 33, 36, 37), 68, 96, jr_i8((-62)), jr_i8((-84)), 34), 72, jr_i8((-62)), jr_i8((-93)), 94, 38), 76, 42, 40, 41, 95), 80, 43, 45, 61, 91), 84, 93, 123, 125, 59), 88, 39, 35, 58, 64), 92, 126, 44, 47, 60), 96, 62, 92, 124, jr_i8((-62))), 100, jr_i8((-82)), jr_i8((-62)), jr_i8((-87)), 0)
+            l_shortPattern = jr_newString1((l_shortPatterAsByteArray))
+            IF (jexc <> 0) THEN
+                TrueTypeFontUtilBase__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = TrueTypeFontUtilBase__uset_shortPattern((this), (l_shortPattern))
+        jdis = TrueTypeFontUtilBase__uset_scale((this), (l_scale))
+        jdis = TrueTypeFontUtilBase__uset_CELLS_PER_ROW((this), 16)
+        jdis = TrueTypeFontUtilBase__uset_fontSize((this), ji(((ji((20 + 6))) * TrueTypeFontUtilBase__uget_scale((this)))))
+        jdis = TrueTypeFontUtilBase__uset_baseCharWidth((this), ji((TrueTypeFontUtilBase__uget_fontSize((this)) + (ji((6 * TrueTypeFontUtilBase__uget_scale((this))))))))
+        jdis = TrueTypeFontUtilBase__uset_cellSize((this), ji((TrueTypeFontUtilBase__uget_fontSize((this)) + (ji((6 * TrueTypeFontUtilBase__uget_scale((this))))))))
+        jdis = TrueTypeFontUtilBase__uset_textureSize((this), jm_getAsTextureSize_1__hI((this), ji((TrueTypeFontUtilBase__uget_CELLS_PER_ROW((this)) * TrueTypeFontUtilBase__uget_cellSize((this))))))
         IF (jexc <> 0) THEN
             TrueTypeFontUtilBase__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = TrueTypeFontUtilBase__uset_shortPattern((this), (l_shortPattern))
-    jdis = TrueTypeFontUtilBase__uset_scale((this), (l_scale))
-    jdis = TrueTypeFontUtilBase__uset_CELLS_PER_ROW((this), 16)
-    jdis = TrueTypeFontUtilBase__uset_fontSize((this), ji(((ji((20 + 6))) * TrueTypeFontUtilBase__uget_scale((this)))))
-    jdis = TrueTypeFontUtilBase__uset_baseCharWidth((this), ji((TrueTypeFontUtilBase__uget_fontSize((this)) + (ji((6 * TrueTypeFontUtilBase__uget_scale((this))))))))
-    jdis = TrueTypeFontUtilBase__uset_cellSize((this), ji((TrueTypeFontUtilBase__uget_fontSize((this)) + (ji((6 * TrueTypeFontUtilBase__uget_scale((this))))))))
-    jdis = TrueTypeFontUtilBase__uset_textureSize((this), jm_getAsTextureSize_1__hI((this), ji((TrueTypeFontUtilBase__uget_CELLS_PER_ROW((this)) * TrueTypeFontUtilBase__uget_cellSize((this))))))
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtilBase__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TrueTypeFontUtilBase__uset_actualCellsPerRow((this), jidiv(TrueTypeFontUtilBase__uget_textureSize((this)), TrueTypeFontUtilBase__uget_cellSize((this))))
+        jdis = TrueTypeFontUtilBase__uset_actualCellsPerRow((this), jidiv(TrueTypeFontUtilBase__uget_textureSize((this)), TrueTypeFontUtilBase__uget_cellSize((this))))
     TrueTypeFontUtilBase__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -132,44 +132,44 @@ END FUNCTION
 FUNCTION TrueTypeFontUtilBase__m_getAsTextureSize_1__pI&& (this AS _INTEGER64, p_textureSize AS _INTEGER64)
     DIM l_textureSize AS _INTEGER64
     l_textureSize = p_textureSize
-    IF (l_textureSize <= 64) THEN
-        l_textureSize = 64
-    ELSEIF (l_textureSize <= 128) THEN
-        l_textureSize = 128
-    ELSEIF (l_textureSize <= 256) THEN
-        l_textureSize = 256
-    ELSEIF (l_textureSize <= 512) THEN
-        l_textureSize = 512
-    ELSEIF (l_textureSize <= 1024) THEN
-        l_textureSize = 1024
-    END IF
-    TrueTypeFontUtilBase__m_getAsTextureSize_1__pI = l_textureSize
-    EXIT FUNCTION
+        IF (l_textureSize <= 64) THEN
+            l_textureSize = 64
+        ELSEIF (l_textureSize <= 128) THEN
+            l_textureSize = 128
+        ELSEIF (l_textureSize <= 256) THEN
+            l_textureSize = 256
+        ELSEIF (l_textureSize <= 512) THEN
+            l_textureSize = 512
+        ELSEIF (l_textureSize <= 1024) THEN
+            l_textureSize = 1024
+        END IF
+        TrueTypeFontUtilBase__m_getAsTextureSize_1__pI = l_textureSize
+        EXIT FUNCTION
     TrueTypeFontUtilBase__m_getAsTextureSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtilBase__m_getCellSize_1__pI&& (this AS _INTEGER64, p_cellSize AS _INTEGER64)
     DIM l_cellSize AS _INTEGER64
     l_cellSize = p_cellSize
-    IF (l_cellSize <= 16) THEN
-        l_cellSize = 16
-    ELSEIF (l_cellSize <= 32) THEN
-        l_cellSize = 32
-    ELSEIF (l_cellSize <= 64) THEN
-        l_cellSize = 64
-    ELSEIF (l_cellSize <= 128) THEN
-        l_cellSize = 128
-    ELSEIF (l_cellSize <= 256) THEN
-        l_cellSize = 256
-    END IF
-    TrueTypeFontUtilBase__m_getCellSize_1__pI = l_cellSize
-    EXIT FUNCTION
+        IF (l_cellSize <= 16) THEN
+            l_cellSize = 16
+        ELSEIF (l_cellSize <= 32) THEN
+            l_cellSize = 32
+        ELSEIF (l_cellSize <= 64) THEN
+            l_cellSize = 64
+        ELSEIF (l_cellSize <= 128) THEN
+            l_cellSize = 128
+        ELSEIF (l_cellSize <= 256) THEN
+            l_cellSize = 256
+        END IF
+        TrueTypeFontUtilBase__m_getCellSize_1__pI = l_cellSize
+        EXIT FUNCTION
     TrueTypeFontUtilBase__m_getCellSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtilBase__m_getYOffset_0&& (this AS _INTEGER64)
-    TrueTypeFontUtilBase__m_getYOffset_0 = (ji(((ji((TrueTypeFontUtilBase__uget_scale((this)) - 1))) * TrueTypeFontUtilBase__uget_cellSize((this)))))
-    EXIT FUNCTION
+        TrueTypeFontUtilBase__m_getYOffset_0 = (ji(((ji((TrueTypeFontUtilBase__uget_scale((this)) - 1))) * TrueTypeFontUtilBase__uget_cellSize((this)))))
+        EXIT FUNCTION
     TrueTypeFontUtilBase__m_getYOffset_0 = 0
     EXIT FUNCTION
 END FUNCTION

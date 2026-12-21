@@ -106,8 +106,8 @@ FUNCTION LogFormatUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogFormatUtil__s_getInstance_0&&
     jdis = LogFormatUtil__clinit
-    LogFormatUtil__s_getInstance_0 = LogFormatUtil__sget_instance
-    EXIT FUNCTION
+        LogFormatUtil__s_getInstance_0 = LogFormatUtil__sget_instance
+        EXIT FUNCTION
     LogFormatUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,33 +143,33 @@ FUNCTION LogFormatUtil__m_get_4__pSSSO&& (this AS _INTEGER64, p_className AS _IN
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
     l_exception = p_exception
-    l_stringBuffer = jm_getF_2__hSS((this), (l_className), (l_functionName))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_get_4__pSSSO = 0
+        l_stringBuffer = jm_getF_2__hSS((this), (l_className), (l_functionName))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_get_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getO_1__hO((this), (l_exception))))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_get_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_SPECIAL_MESSAGE((this)))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_get_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_specialMessage))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_get_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps((this))))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_get_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
+        LogFormatUtil__m_get_4__pSSSO = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getO_1__hO((this), (l_exception))))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_get_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_SPECIAL_MESSAGE((this)))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_get_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_specialMessage))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_get_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps((this))))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_get_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
-    LogFormatUtil__m_get_4__pSSSO = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     LogFormatUtil__m_get_4__pSSSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -181,28 +181,28 @@ FUNCTION LogFormatUtil__m_getS_3__pSSS&& (this AS _INTEGER64, p_className AS _IN
     l_className = p_className
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
-    l_stringBuffer = jm_getF_2__hSS((this), (l_className), (l_functionName))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getS_3__pSSS = 0
+        l_stringBuffer = jm_getF_2__hSS((this), (l_className), (l_functionName))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getS_3__pSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_SPECIAL_MESSAGE((this)))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getS_3__pSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_specialMessage))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getS_3__pSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps((this))))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getS_3__pSSS = 0
+            EXIT FUNCTION
+        END IF
+        LogFormatUtil__m_getS_3__pSSS = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_SPECIAL_MESSAGE((this)))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getS_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_specialMessage))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getS_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(LogFormatUtil__uget_commonSeps((this))))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getS_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    LogFormatUtil__m_getS_3__pSSS = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     LogFormatUtil__m_getS_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -212,43 +212,43 @@ FUNCTION LogFormatUtil__m_getF_2__pSS&& (this AS _INTEGER64, p_className AS _INT
     DIM l_stringBuffer AS _INTEGER64
     l_className = p_className
     l_functionName = p_functionName
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getF_2__pSS = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getF_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_TIME((this)))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getF_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getAsString_0(LogFormatUtil__uget_timeStampUtil((this))))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getF_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_CLASS_NAME((this)))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getF_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_className))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getF_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_FUNCTION_CALL((this)))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getF_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_functionName))
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getF_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        LogFormatUtil__m_getF_2__pSS = l_stringBuffer
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_TIME((this)))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getF_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_getAsString_0(LogFormatUtil__uget_timeStampUtil((this))))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getF_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_CLASS_NAME((this)))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getF_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_className))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getF_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_FUNCTION_CALL((this)))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getF_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_functionName))
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getF_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    LogFormatUtil__m_getF_2__pSS = l_stringBuffer
-    EXIT FUNCTION
     LogFormatUtil__m_getF_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -257,59 +257,59 @@ FUNCTION LogFormatUtil__m_getO_1__pO&& (this AS _INTEGER64, p_exception AS _INTE
     DIM l_stringBuffer AS _INTEGER64
     DIM l_exceptionAsString AS _INTEGER64
     l_exception = p_exception
-    IF (l_exception <> jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil((this)))) THEN
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            LogFormatUtil__m_getO_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_LOG_ERROR((this)))
-        IF (jexc <> 0) THEN
-            LogFormatUtil__m_getO_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_exceptionAsString = jm_toString_0((l_exception))
-        IF (jexc <> 0) THEN
-            LogFormatUtil__m_getO_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_exceptionAsString <> 0) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), (l_exceptionAsString))
-            IF (jexc <> 0) THEN
-                LogFormatUtil__m_getO_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        ELSE
-            jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_EMPTY((this)))
-            IF (jexc <> 0) THEN
-                LogFormatUtil__m_getO_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_STACK_TRACE((this)))
-        IF (jexc <> 0) THEN
-            LogFormatUtil__m_getO_1__pO = 0
-            EXIT FUNCTION
-        END IF
         IF (l_exception <> jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil((this)))) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), jm_getStackTrace_1__hO(LogFormatUtil__uget_exceptionUtil((this)), (l_exception)))
+            l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 LogFormatUtil__m_getO_1__pO = 0
                 EXIT FUNCTION
             END IF
+            jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_LOG_ERROR((this)))
+            IF (jexc <> 0) THEN
+                LogFormatUtil__m_getO_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_exceptionAsString = jm_toString_0((l_exception))
+            IF (jexc <> 0) THEN
+                LogFormatUtil__m_getO_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_exceptionAsString <> 0) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), (l_exceptionAsString))
+                IF (jexc <> 0) THEN
+                    LogFormatUtil__m_getO_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_EMPTY((this)))
+                IF (jexc <> 0) THEN
+                    LogFormatUtil__m_getO_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), LogFormatUtil__uget_STACK_TRACE((this)))
+            IF (jexc <> 0) THEN
+                LogFormatUtil__m_getO_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_exception <> jgetf_NULL_OBJECT(LogFormatUtil__uget_nullUtil((this)))) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), jm_getStackTrace_1__hO(LogFormatUtil__uget_exceptionUtil((this)), (l_exception)))
+                IF (jexc <> 0) THEN
+                    LogFormatUtil__m_getO_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil((this))))
+                IF (jexc <> 0) THEN
+                    LogFormatUtil__m_getO_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            LogFormatUtil__m_getO_1__pO = jm_toString_0((l_stringBuffer))
+            EXIT FUNCTION
         ELSE
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_NULL_STRING(LogFormatUtil__uget_stringUtil((this))))
-            IF (jexc <> 0) THEN
-                LogFormatUtil__m_getO_1__pO = 0
-                EXIT FUNCTION
-            END IF
+            LogFormatUtil__m_getO_1__pO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            EXIT FUNCTION
         END IF
-        LogFormatUtil__m_getO_1__pO = jm_toString_0((l_stringBuffer))
-        EXIT FUNCTION
-    ELSE
-        LogFormatUtil__m_getO_1__pO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
     LogFormatUtil__m_getO_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

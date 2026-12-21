@@ -42,8 +42,8 @@ FUNCTION RealTimeStoreFrontStatisticsView__init_2&& (this AS _INTEGER64, p_store
         EXIT FUNCTION
     END IF
     jdis = RealTimeStoreFrontStatisticsView__initFields((this))
-    jdis = RealTimeStoreFrontStatisticsView__uset_storeFrontStatisticsInterface((this), (l_storeFrontStatisticsInterface))
-    jdis = RealTimeStoreFrontStatisticsView__uset_userRole((this), (l_userRole))
+        jdis = RealTimeStoreFrontStatisticsView__uset_storeFrontStatisticsInterface((this), (l_storeFrontStatisticsInterface))
+        jdis = RealTimeStoreFrontStatisticsView__uset_userRole((this), (l_userRole))
     RealTimeStoreFrontStatisticsView__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,75 +71,75 @@ FUNCTION RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO&& (this AS _INTEGER
     DIM l_storeFrontUsersStatisticsInterface AS _INTEGER64
     DIM l_storeFrontUsersStatisticsDomNodeInterface AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), jgetf_NAME(StoreFrontStatisticsData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_storeFrontAdvertisementsStatisticsInterface = jm_getAdvertisements_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_storeFrontAdvertisementsStatisticsDomNodeInterface = StoreFrontAdvertisementsStatisticsView__new_1((l_storeFrontAdvertisementsStatisticsInterface))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontAdvertisementsStatisticsDomNodeInterface), (l_document)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_storeFrontInventoryStatisticsInterface = jm_getInventory_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_storeFrontInventoryStatisticsDomNodeInterface = StoreFrontInventoryStatisticsView__new_1((l_storeFrontInventoryStatisticsInterface))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontInventoryStatisticsDomNodeInterface), (l_document)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_storeFrontOrdersHistoryStatisticsInterface = jm_getOrders_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_storeFrontOrdersHistoryStatisticsDomNodeInterface = StoreFrontOrdersHistoryStatisticsView__new_1((l_storeFrontOrdersHistoryStatisticsInterface))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontOrdersHistoryStatisticsDomNodeInterface), (l_document)))
-    IF (jexc <> 0) THEN
-        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (RealTimeStoreFrontStatisticsView__uget_userRole((this)) = jgetf_ADMINISTRATOR(UserRoleFactory__s_getInstance_0)) THEN
-        l_storeFrontUsersStatisticsInterface = jm_getUsers_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
+        l_node = jm_createElement_1__hS((l_document), jgetf_NAME(StoreFrontStatisticsData__s_getInstance_0))
         IF (jexc <> 0) THEN
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_storeFrontUsersStatisticsDomNodeInterface = StoreFrontUsersStatisticsView__new_1((l_storeFrontUsersStatisticsInterface))
+        l_storeFrontAdvertisementsStatisticsInterface = jm_getAdvertisements_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
         IF (jexc <> 0) THEN
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontUsersStatisticsDomNodeInterface), (l_document)))
+        l_storeFrontAdvertisementsStatisticsDomNodeInterface = StoreFrontAdvertisementsStatisticsView__new_1((l_storeFrontAdvertisementsStatisticsInterface))
         IF (jexc <> 0) THEN
             RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontAdvertisementsStatisticsDomNodeInterface), (l_document)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_storeFrontInventoryStatisticsInterface = jm_getInventory_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_storeFrontInventoryStatisticsDomNodeInterface = StoreFrontInventoryStatisticsView__new_1((l_storeFrontInventoryStatisticsInterface))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontInventoryStatisticsDomNodeInterface), (l_document)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_storeFrontOrdersHistoryStatisticsInterface = jm_getOrders_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_storeFrontOrdersHistoryStatisticsDomNodeInterface = StoreFrontOrdersHistoryStatisticsView__new_1((l_storeFrontOrdersHistoryStatisticsInterface))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontOrdersHistoryStatisticsDomNodeInterface), (l_document)))
+        IF (jexc <> 0) THEN
+            RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (RealTimeStoreFrontStatisticsView__uget_userRole((this)) = jgetf_ADMINISTRATOR(UserRoleFactory__s_getInstance_0)) THEN
+            l_storeFrontUsersStatisticsInterface = jm_getUsers_0(RealTimeStoreFrontStatisticsView__uget_storeFrontStatisticsInterface((this)))
+            IF (jexc <> 0) THEN
+                RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_storeFrontUsersStatisticsDomNodeInterface = StoreFrontUsersStatisticsView__new_1((l_storeFrontUsersStatisticsInterface))
+            IF (jexc <> 0) THEN
+                RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_storeFrontUsersStatisticsDomNodeInterface), (l_document)))
+            IF (jexc <> 0) THEN
+                RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = l_node
+        EXIT FUNCTION
     RealTimeStoreFrontStatisticsView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

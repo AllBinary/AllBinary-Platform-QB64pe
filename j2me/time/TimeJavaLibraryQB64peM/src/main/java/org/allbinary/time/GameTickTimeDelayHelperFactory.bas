@@ -35,7 +35,7 @@ FUNCTION GameTickTimeDelayHelperFactory__clinit&&
     END IF
     GameTickTimeDelayHelperFactory__sinit = 1
     jdis = Object__clinit
-    GameTickTimeDelayHelperFactory__sv_instance = GameTickTimeDelayHelper__new_1(((-1)))
+    GameTickTimeDelayHelperFactory__sv_instance = GameTickTimeDelayHelper__new_1((-1))
     GameTickTimeDelayHelperFactory__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -45,8 +45,8 @@ FUNCTION GameTickTimeDelayHelperFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameTickTimeDelayHelperFactory__s_getInstance_0&&
     jdis = GameTickTimeDelayHelperFactory__clinit
-    GameTickTimeDelayHelperFactory__s_getInstance_0 = GameTickTimeDelayHelperFactory__sget_instance
-    EXIT FUNCTION
+        GameTickTimeDelayHelperFactory__s_getInstance_0 = GameTickTimeDelayHelperFactory__sget_instance
+        EXIT FUNCTION
     GameTickTimeDelayHelperFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

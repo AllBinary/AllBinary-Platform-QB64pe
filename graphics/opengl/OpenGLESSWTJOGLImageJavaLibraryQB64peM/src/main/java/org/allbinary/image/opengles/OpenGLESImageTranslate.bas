@@ -66,8 +66,8 @@ FUNCTION OpenGLESImageTranslate__new_0&&
 END FUNCTION
 FUNCTION OpenGLESImageTranslate__s_getInstance_0&&
     jdis = OpenGLESImageTranslate__clinit
-    OpenGLESImageTranslate__s_getInstance_0 = OpenGLESImageTranslate__sget_instance
-    EXIT FUNCTION
+        OpenGLESImageTranslate__s_getInstance_0 = OpenGLESImageTranslate__sget_instance
+        EXIT FUNCTION
     OpenGLESImageTranslate__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,11 +80,11 @@ FUNCTION OpenGLESImageTranslate__m_translate_4__pOODD&& (this AS _INTEGER64, p_g
     l_openGLESImage = p_openGLESImage
     l_x = p_x
     l_y = p_y
-    jdis = jm_translate_3__hODD(jgetf_imageProcessor((l_openGLESImage)), (l_gl), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        OpenGLESImageTranslate__m_translate_4__pOODD = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_translate_3__hODD(jgetf_imageProcessor((l_openGLESImage)), (l_gl), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            OpenGLESImageTranslate__m_translate_4__pOODD = 0
+            EXIT FUNCTION
+        END IF
     OpenGLESImageTranslate__m_translate_4__pOODD = 0
     EXIT FUNCTION
 END FUNCTION

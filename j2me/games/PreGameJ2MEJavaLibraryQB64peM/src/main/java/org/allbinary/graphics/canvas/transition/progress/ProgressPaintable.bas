@@ -40,7 +40,7 @@ FUNCTION ProgressPaintable__init_1&& (this AS _INTEGER64, p_progressCanvas AS _I
         EXIT FUNCTION
     END IF
     jdis = ProgressPaintable__initFields((this))
-    jdis = ProgressPaintable__uset_progressCanvas((this), (l_progressCanvas))
+        jdis = ProgressPaintable__uset_progressCanvas((this), (l_progressCanvas))
     ProgressPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ END FUNCTION
 FUNCTION ProgressPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paint2_1__hO(ProgressPaintable__uget_progressCanvas((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        ProgressPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paint2_1__hO(ProgressPaintable__uget_progressCanvas((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            ProgressPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ProgressPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

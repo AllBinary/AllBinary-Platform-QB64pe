@@ -66,23 +66,23 @@ FUNCTION DestroyableBaseBehavior__new_0&&
 END FUNCTION
 FUNCTION DestroyableBaseBehavior__s_getInstance_0&&
     jdis = DestroyableBaseBehavior__clinit
-    DestroyableBaseBehavior__s_getInstance_0 = DestroyableBaseBehavior__sget_instance
-    EXIT FUNCTION
+        DestroyableBaseBehavior__s_getInstance_0 = DestroyableBaseBehavior__sget_instance
+        EXIT FUNCTION
     DestroyableBaseBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DestroyableBaseBehavior__m_getName_0&& (this AS _INTEGER64)
-    DestroyableBaseBehavior__m_getName_0 = jr_classNameOf((this))
-    EXIT FUNCTION
+        DestroyableBaseBehavior__m_getName_0 = jr_classNameOf((this))
+        EXIT FUNCTION
     DestroyableBaseBehavior__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DestroyableBaseBehavior__m_isDestroyed_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        DestroyableBaseBehavior__m_isDestroyed_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            DestroyableBaseBehavior__m_isDestroyed_0 = 0
+            EXIT FUNCTION
+        END IF
     DestroyableBaseBehavior__m_isDestroyed_0 = 0
     EXIT FUNCTION
 END FUNCTION

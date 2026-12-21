@@ -66,18 +66,18 @@ FUNCTION GyroSensorFactory__new_0&&
 END FUNCTION
 FUNCTION GyroSensorFactory__s_init_0&&
     jdis = GyroSensorFactory__clinit
-    jdis = GyroSensorFactory__sset_allBinaryGyroSensor(NoGyroSensor__new_0)
-    IF (jexc <> 0) THEN
-        GyroSensorFactory__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GyroSensorFactory__sset_allBinaryGyroSensor(NoGyroSensor__new_0)
+        IF (jexc <> 0) THEN
+            GyroSensorFactory__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
     GyroSensorFactory__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GyroSensorFactory__s_getInstance_0&&
     jdis = GyroSensorFactory__clinit
-    GyroSensorFactory__s_getInstance_0 = GyroSensorFactory__sget_allBinaryGyroSensor
-    EXIT FUNCTION
+        GyroSensorFactory__s_getInstance_0 = GyroSensorFactory__sget_allBinaryGyroSensor
+        EXIT FUNCTION
     GyroSensorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

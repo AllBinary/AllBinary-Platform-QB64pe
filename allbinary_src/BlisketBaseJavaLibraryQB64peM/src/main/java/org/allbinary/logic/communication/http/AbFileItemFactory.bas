@@ -31,12 +31,12 @@ FUNCTION AbFileItemFactory__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItemFactory__init_0&& (this AS _INTEGER64)
-    jdis = DefaultFileItemFactory__init_0((this))
-    IF (jexc <> 0) THEN
-        AbFileItemFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbFileItemFactory__initFields((this))
+        jdis = DefaultFileItemFactory__init_0((this))
+        IF (jexc <> 0) THEN
+            AbFileItemFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbFileItemFactory__initFields((this))
     AbFileItemFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -53,8 +53,8 @@ FUNCTION Memory__new_0&&
 END FUNCTION
 FUNCTION Memory__s_getInfo_0&&
     jdis = Memory__clinit
-    Memory__s_getInfo_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        Memory__s_getInfo_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     Memory__s_getInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

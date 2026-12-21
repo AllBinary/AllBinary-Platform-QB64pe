@@ -40,7 +40,7 @@ FUNCTION GameProcessor__init_1&& (this AS _INTEGER64, p_gameCanvas AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = GameProcessor__initFields((this))
-    jdis = GameProcessor__uset_gameCanvas((this), (l_gameCanvas))
+        jdis = GameProcessor__uset_gameCanvas((this), (l_gameCanvas))
     GameProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION GameProcessor__new_1&& (p_gameCanvas AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_processPlayingGame_0(GameProcessor__uget_gameCanvas((this)))
-    IF (jexc <> 0) THEN
-        GameProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processPlayingGame_0(GameProcessor__uget_gameCanvas((this)))
+        IF (jexc <> 0) THEN
+            GameProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     GameProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

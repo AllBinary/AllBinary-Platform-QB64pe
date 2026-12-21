@@ -45,7 +45,7 @@ FUNCTION GameAdStateBase__init_1&& (this AS _INTEGER64, p_adConfiguration AS _IN
         EXIT FUNCTION
     END IF
     jdis = GameAdStateBase__initFields((this))
-    jdis = GameAdStateBase__uset_adConfigurationP((this), (l_adConfiguration))
+        jdis = GameAdStateBase__uset_adConfigurationP((this), (l_adConfiguration))
     GameAdStateBase__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,11 +70,11 @@ END FUNCTION
 FUNCTION GameAdStateBase__m_onStart_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        GameAdStateBase__m_onStart_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_init_0((this))
+        IF (jexc <> 0) THEN
+            GameAdStateBase__m_onStart_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameAdStateBase__m_onStart_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,14 +85,14 @@ END FUNCTION
 FUNCTION GameAdStateBase__m_isShowingAtLocation_1__pI&& (this AS _INTEGER64, p_location AS _INTEGER64)
     DIM l_location AS _INTEGER64
     l_location = p_location
-    GameAdStateBase__m_isShowingAtLocation_1__pI = 0
-    EXIT FUNCTION
+        GameAdStateBase__m_isShowingAtLocation_1__pI = 0
+        EXIT FUNCTION
     GameAdStateBase__m_isShowingAtLocation_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_isShowingAt_0&& (this AS _INTEGER64)
-    GameAdStateBase__m_isShowingAt_0 = 0
-    EXIT FUNCTION
+        GameAdStateBase__m_isShowingAt_0 = 0
+        EXIT FUNCTION
     GameAdStateBase__m_isShowingAt_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,11 +107,11 @@ END FUNCTION
 FUNCTION GameAdStateBase__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
-    IF (jexc <> 0) THEN
-        GameAdStateBase__m_onEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
+        IF (jexc <> 0) THEN
+            GameAdStateBase__m_onEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameAdStateBase__m_onEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -150,45 +150,45 @@ FUNCTION GameAdStateBase__m_setGameIsReady_1__pZ&& (this AS _INTEGER64, p_gameIs
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_isGameIsReady_0&& (this AS _INTEGER64)
-    GameAdStateBase__m_isGameIsReady_0 = 0
-    EXIT FUNCTION
+        GameAdStateBase__m_isGameIsReady_0 = 0
+        EXIT FUNCTION
     GameAdStateBase__m_isGameIsReady_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_getAdvertisements_0&& (this AS _INTEGER64)
-    GameAdStateBase__m_getAdvertisements_0 = GameAdStateBase__uget_advertisementsP((this))
-    EXIT FUNCTION
+        GameAdStateBase__m_getAdvertisements_0 = GameAdStateBase__uget_advertisementsP((this))
+        EXIT FUNCTION
     GameAdStateBase__m_getAdvertisements_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_getAdConfiguration_0&& (this AS _INTEGER64)
-    GameAdStateBase__m_getAdConfiguration_0 = GameAdStateBase__uget_adConfigurationP((this))
-    EXIT FUNCTION
+        GameAdStateBase__m_getAdConfiguration_0 = GameAdStateBase__uget_adConfigurationP((this))
+        EXIT FUNCTION
     GameAdStateBase__m_getAdConfiguration_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_isOkayToShowPageAd_0&& (this AS _INTEGER64)
-    GameAdStateBase__m_isOkayToShowPageAd_0 = 0
-    EXIT FUNCTION
+        GameAdStateBase__m_isOkayToShowPageAd_0 = 0
+        EXIT FUNCTION
     GameAdStateBase__m_isOkayToShowPageAd_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_setOkayToShowAds_1__pZ&& (this AS _INTEGER64, p_okayToShowAds AS _INTEGER64)
     DIM l_okayToShowAds AS _INTEGER64
     l_okayToShowAds = p_okayToShowAds
-    jdis = GameAdStateBase__uset_okayToShowAdsP((this), (l_okayToShowAds))
+        jdis = GameAdStateBase__uset_okayToShowAdsP((this), (l_okayToShowAds))
     GameAdStateBase__m_setOkayToShowAds_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_isOkayToShowAds_0&& (this AS _INTEGER64)
-    GameAdStateBase__m_isOkayToShowAds_0 = GameAdStateBase__uget_okayToShowAdsP((this))
-    EXIT FUNCTION
+        GameAdStateBase__m_isOkayToShowAds_0 = GameAdStateBase__uget_okayToShowAdsP((this))
+        EXIT FUNCTION
     GameAdStateBase__m_isOkayToShowAds_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameAdStateBase__m_isEnabled_0&& (this AS _INTEGER64)
-    GameAdStateBase__m_isEnabled_0 = 0
-    EXIT FUNCTION
+        GameAdStateBase__m_isEnabled_0 = 0
+        EXIT FUNCTION
     GameAdStateBase__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION

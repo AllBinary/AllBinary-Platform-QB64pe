@@ -52,8 +52,8 @@ FUNCTION ViewPositionFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewPositionFactory__m_getInstance_0&& (this AS _INTEGER64)
-    ViewPositionFactory__m_getInstance_0 = ViewPosition__s_getInstanceD_0
-    EXIT FUNCTION
+        ViewPositionFactory__m_getInstance_0 = ViewPosition__s_getInstanceD_0
+        EXIT FUNCTION
     ViewPositionFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

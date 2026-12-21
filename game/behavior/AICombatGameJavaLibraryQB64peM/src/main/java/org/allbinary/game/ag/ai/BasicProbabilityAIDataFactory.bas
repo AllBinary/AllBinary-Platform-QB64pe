@@ -56,133 +56,133 @@ FUNCTION BasicProbabilityAIDataFactory__m_getInstance_0&& (this AS _INTEGER64)
     DIM l_smallIntegerSingletonFactory AS _INTEGER64
     DIM l_repeatLikelyhoodIntegerArray AS _INTEGER64
     DIM l_inputProbability AS _INTEGER64
-    l_likelyhoodIntegerArray = jr_newArray2(ji((Canvas__sget_KEY_NUM9 + 1)), 2)
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+        l_likelyhoodIntegerArray = jr_newArray2(ji((Canvas__sget_KEY_NUM9 + 1)), 2)
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_UP), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_UP), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 10))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_DOWN), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 10))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_DOWN), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 14))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_LEFT), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 14))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_LEFT), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 18))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_RIGHT), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 18))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_RIGHT), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 22))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM7), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 22))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM7), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 26))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM9), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 26))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM9), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 30))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM1), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 30))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM1), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 40))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_repeatLikelyhoodIntegerArray = jr_newArray(ji((Canvas__sget_KEY_NUM9 + 1)))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_UP, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_DOWN, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_LEFT, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_RIGHT, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_KEY_NUM7, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_KEY_NUM9, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_KEY_NUM1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 10))
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_inputProbability = InputProbability__new_4((l_likelyhoodIntegerArray), (l_repeatLikelyhoodIntegerArray), 42, NoTimeDelayHelper__sget_SINGLETON)
+        IF (jexc <> 0) THEN
+            BasicProbabilityAIDataFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        BasicProbabilityAIDataFactory__m_getInstance_0 = jm_toHashtable_0((l_inputProbability))
         EXIT FUNCTION
-    END IF
-    l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_UP), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_UP), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 10))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_DOWN), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 10))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_DOWN), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 14))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_LEFT), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 14))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_LEFT), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 18))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_RIGHT), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 18))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_RIGHT), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 22))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM7), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 22))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM7), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 26))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM9), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 26))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM9), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 30))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM1), 0, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 30))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(jr_aget((l_likelyhoodIntegerArray), Canvas__sget_KEY_NUM1), 1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 40))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_repeatLikelyhoodIntegerArray = jr_newArray(ji((Canvas__sget_KEY_NUM9 + 1)))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_UP, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_DOWN, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_LEFT, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_RIGHT, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_KEY_NUM7, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_KEY_NUM9, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 0))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_repeatLikelyhoodIntegerArray), Canvas__sget_KEY_NUM1, jm_getAt_1__hI((l_smallIntegerSingletonFactory), 10))
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_inputProbability = InputProbability__new_4((l_likelyhoodIntegerArray), (l_repeatLikelyhoodIntegerArray), 42, NoTimeDelayHelper__sget_SINGLETON)
-    IF (jexc <> 0) THEN
-        BasicProbabilityAIDataFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    BasicProbabilityAIDataFactory__m_getInstance_0 = jm_toHashtable_0((l_inputProbability))
-    EXIT FUNCTION
     BasicProbabilityAIDataFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

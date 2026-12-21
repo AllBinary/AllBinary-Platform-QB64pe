@@ -51,10 +51,10 @@ FUNCTION Log__init_4&& (this AS _INTEGER64, p_specialMessage AS _INTEGER64, p_an
         EXIT FUNCTION
     END IF
     jdis = Log__initFields((this))
-    jdis = Log__uset_specialMessage((this), (l_specialMessage))
-    jdis = Log__uset_anyType((this), (l_anyType))
-    jdis = Log__uset_functionName((this), (l_functionName))
-    jdis = Log__uset_exception((this), (l_exception))
+        jdis = Log__uset_specialMessage((this), (l_specialMessage))
+        jdis = Log__uset_anyType((this), (l_anyType))
+        jdis = Log__uset_functionName((this), (l_functionName))
+        jdis = Log__uset_exception((this), (l_exception))
     Log__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,51 +71,51 @@ FUNCTION Log__new_4&& (p_specialMessage AS _INTEGER64, p_anyType AS _INTEGER64, 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Log__m_getSpecialMessage_0&& (this AS _INTEGER64)
-    Log__m_getSpecialMessage_0 = Log__uget_specialMessage((this))
-    EXIT FUNCTION
+        Log__m_getSpecialMessage_0 = Log__uget_specialMessage((this))
+        EXIT FUNCTION
     Log__m_getSpecialMessage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Log__m_getObject_0&& (this AS _INTEGER64)
-    Log__m_getObject_0 = Log__uget_anyType((this))
-    EXIT FUNCTION
+        Log__m_getObject_0 = Log__uget_anyType((this))
+        EXIT FUNCTION
     Log__m_getObject_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Log__m_getFunctionName_0&& (this AS _INTEGER64)
-    Log__m_getFunctionName_0 = Log__uget_functionName((this))
-    EXIT FUNCTION
+        Log__m_getFunctionName_0 = Log__uget_functionName((this))
+        EXIT FUNCTION
     Log__m_getFunctionName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Log__m_getThrowable_0&& (this AS _INTEGER64)
-    Log__m_getThrowable_0 = Log__uget_exception((this))
-    EXIT FUNCTION
+        Log__m_getThrowable_0 = Log__uget_exception((this))
+        EXIT FUNCTION
     Log__m_getThrowable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Log__m_toString_0&& (this AS _INTEGER64)
     DIM l_className AS _INTEGER64
     DIM l_clazz AS _INTEGER64
-    l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        Log__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_clazz = jr_classNameOf(Log__uget_anyType((this)))
-    IF (jexc <> 0) THEN
-        Log__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_getName_0((l_clazz)) <> 0) THEN
-        l_className = jm_getName_0((l_clazz))
+        l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0)
         IF (jexc <> 0) THEN
             Log__m_toString_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    Log__m_toString_0 = jm_get_4__hSSSO(Log__uget_logFormatUtil((this)), (l_className), Log__uget_functionName((this)), Log__uget_specialMessage((this)), Log__uget_exception((this)))
-    EXIT FUNCTION
+        l_clazz = jr_classNameOf(Log__uget_anyType((this)))
+        IF (jexc <> 0) THEN
+            Log__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_getName_0((l_clazz)) <> 0) THEN
+            l_className = jm_getName_0((l_clazz))
+            IF (jexc <> 0) THEN
+                Log__m_toString_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        Log__m_toString_0 = jm_get_4__hSSSO(Log__uget_logFormatUtil((this)), (l_className), Log__uget_functionName((this)), Log__uget_specialMessage((this)), Log__uget_exception((this)))
+        EXIT FUNCTION
     Log__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

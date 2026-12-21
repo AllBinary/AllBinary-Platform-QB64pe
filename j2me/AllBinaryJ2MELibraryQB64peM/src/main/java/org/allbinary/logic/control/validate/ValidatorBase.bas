@@ -45,8 +45,8 @@ FUNCTION ValidatorBase__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ValidatorBase__s_getInstance_0&&
     jdis = ValidatorBase__clinit
-    ValidatorBase__s_getInstance_0 = ValidatorBase__sget_instance
-    EXIT FUNCTION
+        ValidatorBase__s_getInstance_0 = ValidatorBase__sget_instance
+        EXIT FUNCTION
     ValidatorBase__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,26 +73,26 @@ FUNCTION ValidatorBase__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ValidatorBase__m_isValid_0&& (this AS _INTEGER64)
-    ValidatorBase__m_isValid_0 = jgetf_TRUE(BooleanFactory__s_getInstance_0)
-    EXIT FUNCTION
+        ValidatorBase__m_isValid_0 = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+        EXIT FUNCTION
     ValidatorBase__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ValidatorBase__m_validationInfo_0&& (this AS _INTEGER64)
-    ValidatorBase__m_validationInfo_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ValidatorBase__m_validationInfo_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     ValidatorBase__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ValidatorBase__m_toHashtable_0&& (this AS _INTEGER64)
-    ValidatorBase__m_toHashtable_0 = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ValidatorBase__m_toHashtable_0 = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        EXIT FUNCTION
     ValidatorBase__m_toHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ValidatorBase__m_toList_0&& (this AS _INTEGER64)
-    ValidatorBase__m_toList_0 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ValidatorBase__m_toList_0 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)
+        EXIT FUNCTION
     ValidatorBase__m_toList_0 = 0
     EXIT FUNCTION
 END FUNCTION

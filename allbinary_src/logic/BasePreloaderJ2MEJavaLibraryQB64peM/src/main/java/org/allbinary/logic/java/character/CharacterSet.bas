@@ -53,8 +53,8 @@ FUNCTION CharacterSet__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CharacterSet__m_toString_0&& (this AS _INTEGER64)
-    CharacterSet__m_toString_0 = jr_str("Default Character Set: Empty Implementation")
-    EXIT FUNCTION
+        CharacterSet__m_toString_0 = jr_str("Default Character Set: Empty Implementation")
+        EXIT FUNCTION
     CharacterSet__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

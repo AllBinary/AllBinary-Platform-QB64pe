@@ -66,32 +66,32 @@ FUNCTION J2SEMath__new_0&&
 END FUNCTION
 FUNCTION J2SEMath__s_getInstance_0&&
     jdis = J2SEMath__clinit
-    J2SEMath__s_getInstance_0 = J2SEMath__sget_instance
-    EXIT FUNCTION
+        J2SEMath__s_getInstance_0 = J2SEMath__sget_instance
+        EXIT FUNCTION
     J2SEMath__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION J2SEMath__m_round_1__pD&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    J2SEMath__m_round_1__pD = Math__s_roundFloat_1((l_value))
-    EXIT FUNCTION
+        J2SEMath__m_round_1__pD = Math__s_roundFloat_1((l_value))
+        EXIT FUNCTION
     J2SEMath__m_round_1__pD = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION J2SEMath__m_abs_1__pD&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    J2SEMath__m_abs_1__pD = _IIF((jf((l_value)) < jf(jd(0.0#))), jd((0.0# - jf((l_value)))), l_value)
-    EXIT FUNCTION
+        J2SEMath__m_abs_1__pD = _IIF(((jf((l_value)) < jf(jd(0.0#)))), jd((0.0# - jf((l_value)))), l_value)
+        EXIT FUNCTION
     J2SEMath__m_abs_1__pD = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION J2SEMath__m_absdouble_1__pD&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    J2SEMath__m_absdouble_1__pD = _IIF((jf((l_value)) < jf(jd(0.0#))), jd((0.0# - jf((l_value)))), l_value)
-    EXIT FUNCTION
+        J2SEMath__m_absdouble_1__pD = _IIF(((jf((l_value)) < jf(jd(0.0#)))), jd((0.0# - jf((l_value)))), l_value)
+        EXIT FUNCTION
     J2SEMath__m_absdouble_1__pD = 0
     EXIT FUNCTION
 END FUNCTION

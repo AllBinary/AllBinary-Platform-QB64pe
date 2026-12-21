@@ -45,8 +45,8 @@ FUNCTION LogUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogUtil__s_getInstance_0&&
     jdis = LogUtil__clinit
-    LogUtil__s_getInstance_0 = LogUtil__sget_instance
-    EXIT FUNCTION
+        LogUtil__s_getInstance_0 = LogUtil__sget_instance
+        EXIT FUNCTION
     LogUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,11 +75,11 @@ END FUNCTION
 FUNCTION LogUtil__m_putL_1__pO&& (this AS _INTEGER64, p_log AS _INTEGER64)
     DIM l_log AS _INTEGER64
     l_log = p_log
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogUtil__m_putL_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogUtil__m_putL_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LogUtil__m_putL_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,11 +112,11 @@ FUNCTION LogUtil__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INT
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogUtil__m_put_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogUtil__m_put_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
     LogUtil__m_put_4__pSOSO = 0
     EXIT FUNCTION
 END FUNCTION

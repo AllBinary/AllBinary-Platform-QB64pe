@@ -92,65 +92,66 @@ FUNCTION WeaponLayerArrayLayerCircularStaticPool__new_0&&
 END FUNCTION
 FUNCTION WeaponLayerArrayLayerCircularStaticPool__s_getInstance_0&&
     jdis = WeaponLayerArrayLayerCircularStaticPool__clinit
-    WeaponLayerArrayLayerCircularStaticPool__s_getInstance_0 = WeaponLayerArrayLayerCircularStaticPool__sget_instance
-    EXIT FUNCTION
+        WeaponLayerArrayLayerCircularStaticPool__s_getInstance_0 = WeaponLayerArrayLayerCircularStaticPool__sget_instance
+        EXIT FUNCTION
     WeaponLayerArrayLayerCircularStaticPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WeaponLayerArrayLayerCircularStaticPool__m_init_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72117 AS _INTEGER64
-    l_index = 0
-    jfirst_N72117 = -1
-    DO
-        IF (NOT jfirst_N72117) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N72117 = 0
-        IF (NOT (l_index < WeaponLayerArrayLayerCircularStaticPool__uget_MAX((this)))) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY((this)), (l_index), jr_newArray(1))
+    DIM jfirst_N72132 AS _INTEGER64
+        
+            l_index = 0
+            jfirst_N72132 = -1
+            DO
+                IF (NOT jfirst_N72132) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N72132 = 0
+                IF (NOT (l_index < WeaponLayerArrayLayerCircularStaticPool__uget_MAX((this)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY((this)), (l_index), jr_newArray(1))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY((this)), (l_index), jr_newArray(2))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY((this)), (l_index), jr_newArray(3))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            WeaponLayerArrayLayerCircularStaticPool__m_init_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY((this)), (l_index), jr_newArray(2))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY((this)), (l_index), jr_newArray(3))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        WeaponLayerArrayLayerCircularStaticPool__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = WeaponLayerArrayLayerCircularStaticPool__uset_WEAPONLAYER_ARRAY((this), WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY((this)))
-    jdis = WeaponLayerArrayLayerCircularStaticPool__uset_TWO_WEAPONLAYER_ARRAY((this), WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY((this)))
-    jdis = WeaponLayerArrayLayerCircularStaticPool__uset_THREE_WEAPONLAYER_ARRAY((this), WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY((this)))
+        jdis = WeaponLayerArrayLayerCircularStaticPool__uset_WEAPONLAYER_ARRAY((this), WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY((this)))
+        jdis = WeaponLayerArrayLayerCircularStaticPool__uset_TWO_WEAPONLAYER_ARRAY((this), WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY((this)))
+        jdis = WeaponLayerArrayLayerCircularStaticPool__uset_THREE_WEAPONLAYER_ARRAY((this), WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY((this)))
     WeaponLayerArrayLayerCircularStaticPool__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI&& (this AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_size AS _INTEGER64
     l_size = p_size
-    IF (l_size = 1) THEN
-        WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY((this))
-        EXIT FUNCTION
-    ELSEIF (l_size = 2) THEN
-        WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY((this))
-        EXIT FUNCTION
-    ELSEIF (l_size = 3) THEN
-        WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY((this))
-        EXIT FUNCTION
-    END IF
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        IF (l_size = 1) THEN
+            WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = WeaponLayerArrayLayerCircularStaticPool__uget_WEAPONLAYER_ARRAY((this))
+            EXIT FUNCTION
+        ELSEIF (l_size = 2) THEN
+            WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = WeaponLayerArrayLayerCircularStaticPool__uget_TWO_WEAPONLAYER_ARRAY((this))
+            EXIT FUNCTION
+        ELSEIF (l_size = 3) THEN
+            WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = WeaponLayerArrayLayerCircularStaticPool__uget_THREE_WEAPONLAYER_ARRAY((this))
+            EXIT FUNCTION
+        END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = 0
+            EXIT FUNCTION
+        END IF
     WeaponLayerArrayLayerCircularStaticPool__m_getWeaponLayerArrays_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -158,18 +159,18 @@ FUNCTION WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI&& (th
     DIM l_size AS _INTEGER64
     DIM l_weaponLayerArray AS _INTEGER64
     l_size = p_size
-    l_weaponLayerArray = jr_aget(jm_getWeaponLayerArrays_1__hI((this), (l_size)), jm_getIndex_0(WeaponLayerArrayLayerCircularStaticPool__uget_circularIndexUtil((this))))
-    IF (jexc <> 0) THEN
-        WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI = 0
+        l_weaponLayerArray = jr_aget(jm_getWeaponLayerArrays_1__hI((this), (l_size)), jm_getIndex_0(WeaponLayerArrayLayerCircularStaticPool__uget_circularIndexUtil((this))))
+        IF (jexc <> 0) THEN
+            WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_next_0(WeaponLayerArrayLayerCircularStaticPool__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI = l_weaponLayerArray
         EXIT FUNCTION
-    END IF
-    jdis = jm_next_0(WeaponLayerArrayLayerCircularStaticPool__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI = l_weaponLayerArray
-    EXIT FUNCTION
     WeaponLayerArrayLayerCircularStaticPool__m_getInstanceArray_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

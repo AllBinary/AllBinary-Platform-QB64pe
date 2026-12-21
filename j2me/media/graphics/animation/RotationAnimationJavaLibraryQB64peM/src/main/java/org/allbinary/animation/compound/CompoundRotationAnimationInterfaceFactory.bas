@@ -35,19 +35,19 @@ FUNCTION CompoundRotationAnimationInterfaceFactory__init_2&& (this AS _INTEGER64
     DIM l_animationBehaviorFactory AS _INTEGER64
     l_basicAnimationInterfaceFactoryInterfaceArray = p_basicAnimationInterfaceFactoryInterfaceArray
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = CompoundAnimationInterfaceFactory__init_2((this), (l_basicAnimationInterfaceFactoryInterfaceArray), (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        CompoundRotationAnimationInterfaceFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CompoundRotationAnimationInterfaceFactory__initFields((this))
-    IF (l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) THEN
-        jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
+        jdis = CompoundAnimationInterfaceFactory__init_2((this), (l_basicAnimationInterfaceFactoryInterfaceArray), (l_animationBehaviorFactory))
         IF (jexc <> 0) THEN
             CompoundRotationAnimationInterfaceFactory__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = CompoundRotationAnimationInterfaceFactory__initFields((this))
+        IF (l_animationBehaviorFactory = AnimationBehaviorFactory__s_getInstance_0) THEN
+            jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
+            IF (jexc <> 0) THEN
+                CompoundRotationAnimationInterfaceFactory__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     CompoundRotationAnimationInterfaceFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,16 +66,16 @@ END FUNCTION
 FUNCTION CompoundRotationAnimationInterfaceFactory__m_createArray_1__pI&& (this AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_size AS _INTEGER64
     l_size = p_size
-    CompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = jr_newArray((l_size))
-    EXIT FUNCTION
+        CompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = jr_newArray((l_size))
+        EXIT FUNCTION
     CompoundRotationAnimationInterfaceFactory__m_createArray_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA&& (this AS _INTEGER64, p_animationInterfaceArray AS _INTEGER64)
     DIM l_animationInterfaceArray AS _INTEGER64
     l_animationInterfaceArray = p_animationInterfaceArray
-    CompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = CompoundRotationAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(CompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
-    EXIT FUNCTION
+        CompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = CompoundRotationAnimation__new_2((l_animationInterfaceArray), jm_getOrCreateInstance_0(CompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
+        EXIT FUNCTION
     CompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

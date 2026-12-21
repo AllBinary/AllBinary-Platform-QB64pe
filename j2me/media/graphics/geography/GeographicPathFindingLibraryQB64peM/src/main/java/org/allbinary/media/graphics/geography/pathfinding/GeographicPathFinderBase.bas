@@ -77,11 +77,11 @@ FUNCTION GeographicPathFinderBase__m_searchTotalPath_3__pOOI&& (this AS _INTEGER
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_totalPaths = p_totalPaths
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicPathFinderBase__m_searchTotalPath_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicPathFinderBase__m_searchTotalPath_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
     GeographicPathFinderBase__m_searchTotalPath_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,11 +94,11 @@ FUNCTION GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO&& (this AS _INTEG
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_totalPaths = p_totalPaths
     l_multipassState = p_multipassState
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
     GeographicPathFinderBase__m_searchTotalPathN_4__pOOIO = 0
     EXIT FUNCTION
 END FUNCTION

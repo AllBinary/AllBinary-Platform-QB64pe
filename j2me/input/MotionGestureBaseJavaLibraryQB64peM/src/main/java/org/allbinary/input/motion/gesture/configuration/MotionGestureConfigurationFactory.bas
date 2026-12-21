@@ -67,8 +67,8 @@ FUNCTION MotionGestureConfigurationFactory__new_0&&
 END FUNCTION
 FUNCTION MotionGestureConfigurationFactory__s_getInstance_0&&
     jdis = MotionGestureConfigurationFactory__clinit
-    MotionGestureConfigurationFactory__s_getInstance_0 = MotionGestureConfigurationFactory__sget_config
-    EXIT FUNCTION
+        MotionGestureConfigurationFactory__s_getInstance_0 = MotionGestureConfigurationFactory__sget_config
+        EXIT FUNCTION
     MotionGestureConfigurationFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

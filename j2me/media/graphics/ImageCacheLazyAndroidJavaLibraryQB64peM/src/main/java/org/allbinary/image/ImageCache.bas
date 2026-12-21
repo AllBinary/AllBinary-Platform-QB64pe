@@ -95,53 +95,53 @@ FUNCTION ImageCache__m_get_3__pSII&& (this AS _INTEGER64, p_caller AS _INTEGER64
     l_caller = p_caller
     l_width = p_width
     l_height = p_height
-    l_foundIndex = jm_getIndexWH_2__hII((this), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        ImageCache__m_get_3__pSII = 0
-        EXIT FUNCTION
-    END IF
-    l_image = jm_getFromAvailable_3__hIII((this), (l_foundIndex), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        ImageCache__m_get_3__pSII = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_image = NullImage__sget_NULL_IMAGE) THEN
-        jdis = ImageCache__uset_volume((this), jladd(ImageCache__uget_volume((this)), ji((l_width * l_height))))
-        IF (ImageCache__uget_volume((this)) > 32000&&) THEN
-            jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_3__pSII = 0
-                EXIT FUNCTION
-            END IF
-            jdis = ImageCache__uset_volume((this), 0)
-        END IF
-        l_image = jm_createImage_3__hSII((this), (l_caller), (l_width), (l_height))
+        l_foundIndex = jm_getIndexWH_2__hII((this), (l_width), (l_height))
         IF (jexc <> 0) THEN
             ImageCache__m_get_3__pSII = 0
             EXIT FUNCTION
         END IF
-        IF (l_foundIndex = ((-1))) THEN
-            l_foundIndex = ImageCache__uget_nextIndex((this))
-            jdis = jr_aset(ImageCache__uget_widths((this)), ImageCache__uget_nextIndex((this)), (l_width))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_3__pSII = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jr_aset(ImageCache__uget_heights((this)), ImageCache__uget_nextIndex((this)), (l_height))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_3__pSII = 0
-                EXIT FUNCTION
-            END IF
-            jdis = ImageCache__uset_nextIndex((this), ji((ImageCache__uget_nextIndex((this)) + 1)))
-        END IF
-        jdis = jm_add_1__hO(jr_aget(ImageCache__uget_listOfList((this)), (l_foundIndex)), (l_image))
+        l_image = jm_getFromAvailable_3__hIII((this), (l_foundIndex), (l_width), (l_height))
         IF (jexc <> 0) THEN
             ImageCache__m_get_3__pSII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    ImageCache__m_get_3__pSII = l_image
-    EXIT FUNCTION
+        IF (l_image = NullImage__sget_NULL_IMAGE) THEN
+            jdis = ImageCache__uset_volume((this), jladd(ImageCache__uget_volume((this)), ji((l_width * l_height))))
+            IF (ImageCache__uget_volume((this)) > 32000&&) THEN
+                jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_3__pSII = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = ImageCache__uset_volume((this), 0)
+            END IF
+            l_image = jm_createImage_3__hSII((this), (l_caller), (l_width), (l_height))
+            IF (jexc <> 0) THEN
+                ImageCache__m_get_3__pSII = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_foundIndex = (-1)) THEN
+                l_foundIndex = ImageCache__uget_nextIndex((this))
+                jdis = jr_aset(ImageCache__uget_widths((this)), ImageCache__uget_nextIndex((this)), (l_width))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_3__pSII = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jr_aset(ImageCache__uget_heights((this)), ImageCache__uget_nextIndex((this)), (l_height))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_3__pSII = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = ImageCache__uset_nextIndex((this), ji((ImageCache__uget_nextIndex((this)) + 1)))
+            END IF
+            jdis = jm_add_1__hO(jr_aget(ImageCache__uget_listOfList((this)), (l_foundIndex)), (l_image))
+            IF (jexc <> 0) THEN
+                ImageCache__m_get_3__pSII = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        ImageCache__m_get_3__pSII = l_image
+        EXIT FUNCTION
     ImageCache__m_get_3__pSII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -153,85 +153,85 @@ FUNCTION ImageCache__m_get_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_key = p_key
-    l_resourceUtil = ResourceUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageCache__m_get_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_resourceId = jm_getResourceId_1__hO((l_resourceUtil), (l_key))
-    IF (jexc <> 0) THEN
-        ImageCache__m_get_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_image = jm_getImage_1__hO((this), (l_resourceId))
-    IF (jexc <> 0) THEN
-        ImageCache__m_get_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_image = NullImage__sget_NULL_IMAGE) THEN
-        l_inputStream = 0
-        DO
-            jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), Memory__s_getInfo_0, (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_image = jm_createImage_2__hOO((this), (l_key), (l_inputStream))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            EXIT DO
-        LOOP
-        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-            l_e = jexc
-            jexc = 0
-            jdis = jm_put_4__hSOSU(ImageCache__uget_logUtil((this)), jr_str("Exception: Trying Again After GC"), (this), jgetf_GET(ImageCache__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("InputStream: ")), jm_toString_0((l_inputStream)))), (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), Memory__s_getInfo_0, (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = Thread__s_sleep_1__hI(100)
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            l_image = jm_createImage_2__hOO((this), (l_key), (l_inputStream))
-            IF (jexc <> 0) THEN
-                ImageCache__m_get_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
+        l_resourceUtil = ResourceUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             ImageCache__m_get_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hOO(ImageCache__uget_hashtable((this)), (l_resourceId), (l_image))
+        l_resourceId = jm_getResourceId_1__hO((l_resourceUtil), (l_key))
         IF (jexc <> 0) THEN
             ImageCache__m_get_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    ImageCache__m_get_1__pO = l_image
-    EXIT FUNCTION
+        l_image = jm_getImage_1__hO((this), (l_resourceId))
+        IF (jexc <> 0) THEN
+            ImageCache__m_get_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_image = NullImage__sget_NULL_IMAGE) THEN
+            l_inputStream = 0
+            DO
+                jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), Memory__s_getInfo_0, (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_image = jm_createImage_2__hOO((this), (l_key), (l_inputStream))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                l_e = jexc
+                jexc = 0
+                jdis = jm_put_4__hSOSU(ImageCache__uget_logUtil((this)), jr_str("Exception: Trying Again After GC"), (this), jgetf_GET(ImageCache__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("InputStream: ")), jm_toString_0((l_inputStream)))), (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_gc_0(ImageCache__uget_tsUtil((this)))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), Memory__s_getInfo_0, (this), jgetf_GET(ImageCache__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = Thread__s_sleep_1__hI(100)
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                l_image = jm_createImage_2__hOO((this), (l_key), (l_inputStream))
+                IF (jexc <> 0) THEN
+                    ImageCache__m_get_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            IF (jexc <> 0) THEN
+                ImageCache__m_get_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_2__hOO(ImageCache__uget_hashtable((this)), (l_resourceId), (l_image))
+            IF (jexc <> 0) THEN
+                ImageCache__m_get_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        ImageCache__m_get_1__pO = l_image
+        EXIT FUNCTION
     ImageCache__m_get_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -241,44 +241,45 @@ FUNCTION ImageCache__m_getIndex_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64
     DIM l_resourceStringArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77521 AS _INTEGER64
+    DIM jfirst_N77746 AS _INTEGER64
     l_key = p_key
-    l_gdResources = GDResources__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageCache__m_getIndex_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_resourceStringArray = jgetf_resourceStringArray((l_gdResources))
-    l_size = jr_alen((l_resourceStringArray))
-    l_index = 0
-    jfirst_N77521 = -1
-    DO
-        IF (NOT jfirst_N77521) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N77521 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        IF (jr_aget((l_resourceStringArray), (l_index)) = l_key) THEN
-            ImageCache__m_getIndex_1__pO = l_index
+        l_gdResources = GDResources__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageCache__m_getIndex_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("unable to find key: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_key)))), (this), jgetf_RUN(ImageCache__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        ImageCache__m_getIndex_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ImageCache__m_getIndex_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_resourceStringArray = jgetf_resourceStringArray((l_gdResources))
+        l_size = jr_alen((l_resourceStringArray))
+        
+            l_index = 0
+            jfirst_N77746 = -1
+            DO
+                IF (NOT jfirst_N77746) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N77746 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            IF (jr_aget((l_resourceStringArray), (l_index)) = l_key) THEN
+                ImageCache__m_getIndex_1__pO = l_index
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(ImageCache__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("unable to find key: ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_key)))), (this), jgetf_RUN(ImageCache__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ImageCache__m_getIndex_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ImageCache__m_getIndex_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -287,17 +288,17 @@ FUNCTION ImageCache__m_createImage_2__pOO&& (this AS _INTEGER64, p_key AS _INTEG
     DIM l_inputStream AS _INTEGER64
     l_key = p_key
     l_inputStream = p_inputStream
-    ImageCache__m_createImage_2__pOO = Image__s_createImageLater_3__hOII((l_key), ((-1)), ((-1)))
-    EXIT FUNCTION
+        ImageCache__m_createImage_2__pOO = Image__s_createImageLater_3__hOII((l_key), (-1), (-1))
+        EXIT FUNCTION
     ImageCache__m_createImage_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageCache__m_isLazy_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ImageCache__m_isLazy_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ImageCache__m_isLazy_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageCache__m_isLazy_0 = 0
     EXIT FUNCTION
 END FUNCTION

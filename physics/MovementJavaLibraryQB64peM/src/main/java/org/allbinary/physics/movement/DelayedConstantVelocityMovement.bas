@@ -41,12 +41,12 @@ FUNCTION DelayedConstantVelocityMovement__init_2&& (this AS _INTEGER64, p_basicD
     DIM l_velocityProperties AS _INTEGER64
     l_basicDecimal = p_basicDecimal
     l_velocityProperties = p_velocityProperties
-    jdis = BasicConstantVelocityMovement__init_2((this), (l_basicDecimal), (l_velocityProperties))
-    IF (jexc <> 0) THEN
-        DelayedConstantVelocityMovement__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DelayedConstantVelocityMovement__initFields((this))
+        jdis = BasicConstantVelocityMovement__init_2((this), (l_basicDecimal), (l_velocityProperties))
+        IF (jexc <> 0) THEN
+            DelayedConstantVelocityMovement__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DelayedConstantVelocityMovement__initFields((this))
     DelayedConstantVelocityMovement__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,13 +75,13 @@ END FUNCTION
 FUNCTION DelayedConstantVelocityMovement__m_process_1__pO&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
-    IF (jm_isTime_1__hL(DelayedConstantVelocityMovement__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
-        jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
-        IF (jexc <> 0) THEN
-            DelayedConstantVelocityMovement__m_process_1__pO = 0
-            EXIT FUNCTION
+        IF (jm_isTime_1__hL(DelayedConstantVelocityMovement__uget_timeDelayHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+            jdis = BasicConstantVelocityMovement__m_process_1__hO((this), (l_layer))
+            IF (jexc <> 0) THEN
+                DelayedConstantVelocityMovement__m_process_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     DelayedConstantVelocityMovement__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

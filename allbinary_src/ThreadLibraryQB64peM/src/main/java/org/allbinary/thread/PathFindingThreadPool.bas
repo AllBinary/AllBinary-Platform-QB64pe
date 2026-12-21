@@ -45,8 +45,8 @@ FUNCTION PathFindingThreadPool__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PathFindingThreadPool__s_getInstance_0&&
     jdis = PathFindingThreadPool__clinit
-    PathFindingThreadPool__s_getInstance_0 = PathFindingThreadPool__sget_instance
-    EXIT FUNCTION
+        PathFindingThreadPool__s_getInstance_0 = PathFindingThreadPool__sget_instance
+        EXIT FUNCTION
     PathFindingThreadPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,12 +57,12 @@ FUNCTION PathFindingThreadPool__init_3&& (this AS _INTEGER64, p_poolName AS _INT
     l_poolName = p_poolName
     l_numThreads = p_numThreads
     l_priority = p_priority
-    jdis = ThreadPool__init_3((this), (l_poolName), (l_numThreads), ThreadPool__sget_NORMAL_PRIORITY)
-    IF (jexc <> 0) THEN
-        PathFindingThreadPool__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PathFindingThreadPool__initFields((this))
+        jdis = ThreadPool__init_3((this), (l_poolName), (l_numThreads), ThreadPool__sget_NORMAL_PRIORITY)
+        IF (jexc <> 0) THEN
+            PathFindingThreadPool__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PathFindingThreadPool__initFields((this))
     PathFindingThreadPool__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,22 +81,22 @@ END FUNCTION
 FUNCTION PathFindingThreadPool__m_runTaskWithPriority_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    jdis = ThreadPool__m_runTaskWithPriority_1__hO((this), (l_task))
-    IF (jexc <> 0) THEN
-        PathFindingThreadPool__m_runTaskWithPriority_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ThreadPool__m_runTaskWithPriority_1__hO((this), (l_task))
+        IF (jexc <> 0) THEN
+            PathFindingThreadPool__m_runTaskWithPriority_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PathFindingThreadPool__m_runTaskWithPriority_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingThreadPool__m_runTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
-    IF (jexc <> 0) THEN
-        PathFindingThreadPool__m_runTask_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
+        IF (jexc <> 0) THEN
+            PathFindingThreadPool__m_runTask_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PathFindingThreadPool__m_runTask_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

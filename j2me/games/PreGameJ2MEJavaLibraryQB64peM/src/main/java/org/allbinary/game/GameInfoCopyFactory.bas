@@ -57,8 +57,8 @@ FUNCTION GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI&& (p_gameInfo AS _INT
     jdis = GameInfoCopyFactory__clinit
     l_gameInfo = p_gameInfo
     l_maxLevel = p_maxLevel
-    GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI = GameInfo__new_5(jm_getGameType_0((l_gameInfo)), jm_getGameMode_0((l_gameInfo)), jm_getPlayerType_0((l_gameInfo)), (l_maxLevel), jm_getCurrentLevel_0((l_gameInfo)))
-    EXIT FUNCTION
+        GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI = GameInfo__new_5(jm_getGameType_0((l_gameInfo)), jm_getGameMode_0((l_gameInfo)), jm_getPlayerType_0((l_gameInfo)), (l_maxLevel), jm_getCurrentLevel_0((l_gameInfo)))
+        EXIT FUNCTION
     GameInfoCopyFactory__s_getInstanceMaxLevel_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION GameInfoCopyFactory__s_getInstance_1__pO&& (p_gameInfo AS _INTEGER64)
     DIM l_gameInfo AS _INTEGER64
     jdis = GameInfoCopyFactory__clinit
     l_gameInfo = p_gameInfo
-    GameInfoCopyFactory__s_getInstance_1__pO = GameInfo__new_5(jm_getGameType_0((l_gameInfo)), jm_getGameMode_0((l_gameInfo)), jm_getPlayerType_0((l_gameInfo)), jm_getHighestLevel_0((l_gameInfo)), jm_getCurrentLevel_0((l_gameInfo)))
-    EXIT FUNCTION
+        GameInfoCopyFactory__s_getInstance_1__pO = GameInfo__new_5(jm_getGameType_0((l_gameInfo)), jm_getGameMode_0((l_gameInfo)), jm_getPlayerType_0((l_gameInfo)), jm_getHighestLevel_0((l_gameInfo)), jm_getCurrentLevel_0((l_gameInfo)))
+        EXIT FUNCTION
     GameInfoCopyFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

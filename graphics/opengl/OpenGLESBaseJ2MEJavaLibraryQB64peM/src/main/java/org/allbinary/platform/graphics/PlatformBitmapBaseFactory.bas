@@ -67,11 +67,11 @@ END FUNCTION
 FUNCTION PlatformBitmapBaseFactory__m_createBitmap_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PlatformBitmapBaseFactory__m_createBitmap_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PlatformBitmapBaseFactory__m_createBitmap_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlatformBitmapBaseFactory__m_createBitmap_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

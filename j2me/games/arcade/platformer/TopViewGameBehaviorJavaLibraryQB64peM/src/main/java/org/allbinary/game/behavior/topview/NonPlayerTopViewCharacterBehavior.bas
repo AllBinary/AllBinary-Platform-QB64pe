@@ -82,54 +82,54 @@ FUNCTION NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO&& (this A
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_geographicMapCellTypeArray = p_geographicMapCellTypeArray
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    l_maxColumns = jm_getColumns_0(jm_getAllBinaryTiledLayer_0(jr_aget((l_geographicMapInterfaceArray), 0)))
-    IF (jexc <> 0) THEN
-        NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jm_getColumn_0((l_geographicMapCellPosition)) > 0) _ANDALSO (jm_getColumn_0((l_geographicMapCellPosition)) < l_maxColumns)) THEN
-        l_nextTerrainGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(jr_aget((l_geographicMapInterfaceArray), 0))
+        l_maxColumns = jm_getColumns_0(jm_getAllBinaryTiledLayer_0(jr_aget((l_geographicMapInterfaceArray), 0)))
         IF (jexc <> 0) THEN
             NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
             EXIT FUNCTION
         END IF
-        IF (l_direction = jgetf_LEFT(DirectionFactory__s_getInstance_0)) THEN
-            l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII((l_geographicMapCellPositionFactory), ji((jm_getColumn_0((l_geographicMapCellPosition)) - 1)), jm_getRow_0((l_geographicMapCellPosition)))
+        IF ((jm_getColumn_0((l_geographicMapCellPosition)) > 0) _ANDALSO (jm_getColumn_0((l_geographicMapCellPosition)) < l_maxColumns)) THEN
+            l_nextTerrainGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION
+            l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0(jr_aget((l_geographicMapInterfaceArray), 0))
             IF (jexc <> 0) THEN
                 NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
                 EXIT FUNCTION
             END IF
-        ELSEIF (l_direction = jgetf_RIGHT(DirectionFactory__s_getInstance_0)) THEN
-            l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII((l_geographicMapCellPositionFactory), ji((jm_getColumn_0((l_geographicMapCellPosition)) + 1)), jm_getRow_0((l_geographicMapCellPosition)))
+            IF (l_direction = jgetf_LEFT(DirectionFactory__s_getInstance_0)) THEN
+                l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII((l_geographicMapCellPositionFactory), ji((jm_getColumn_0((l_geographicMapCellPosition)) - 1)), jm_getRow_0((l_geographicMapCellPosition)))
+                IF (jexc <> 0) THEN
+                    NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSEIF (l_direction = jgetf_RIGHT(DirectionFactory__s_getInstance_0)) THEN
+                l_nextTerrainGeographicMapCellPosition = jm_getAt_2__hII((l_geographicMapCellPositionFactory), ji((jm_getColumn_0((l_geographicMapCellPosition)) + 1)), jm_getRow_0((l_geographicMapCellPosition)))
+                IF (jexc <> 0) THEN
+                    NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jm_getCellTypeAt_3__hAAO(NonPlayerTopViewCharacterBehavior__uget_geographicMapBehavior((this)), (l_geographicMapInterfaceArray), (l_geographicMapCellTypeArray), (l_nextTerrainGeographicMapCellPosition))
             IF (jexc <> 0) THEN
                 NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
                 EXIT FUNCTION
             END IF
-        END IF
-        jdis = jm_getCellTypeAt_3__hAAO(NonPlayerTopViewCharacterBehavior__uget_geographicMapBehavior((this)), (l_geographicMapInterfaceArray), (l_geographicMapCellTypeArray), (l_nextTerrainGeographicMapCellPosition))
-        IF (jexc <> 0) THEN
-            NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
-            EXIT FUNCTION
-        END IF
-        l_hasSolidBlock = jm_hasSolidBlock_2__hAA((this), (l_geographicMapInterfaceArray), (l_geographicMapCellTypeArray))
-        IF (jexc <> 0) THEN
-            NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jnot((l_hasSolidBlock)) <> 0) THEN
-            l_terrainEvent = jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0, NonPlayerTopViewCharacterBehavior__uget_CLIFF((this)))
+            l_hasSolidBlock = jm_hasSolidBlock_2__hAA((this), (l_geographicMapInterfaceArray), (l_geographicMapCellTypeArray))
             IF (jexc <> 0) THEN
                 NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_fireEvent_1__hO(TerrainEventHandler__s_getInstance_1__hO((l_layer)), (l_terrainEvent))
-            IF (jexc <> 0) THEN
-                NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
-                EXIT FUNCTION
+            IF (jnot((l_hasSolidBlock)) <> 0) THEN
+                l_terrainEvent = jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0, NonPlayerTopViewCharacterBehavior__uget_CLIFF((this)))
+                IF (jexc <> 0) THEN
+                    NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_fireEvent_1__hO(TerrainEventHandler__s_getInstance_1__hO((l_layer)), (l_terrainEvent))
+                IF (jexc <> 0) THEN
+                    NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
     NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -142,11 +142,11 @@ FUNCTION NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII&& (this AS _I
     l_geographicMapInterfaceArray = p_geographicMapInterfaceArray
     l_x = p_x
     l_y = p_y
-    jdis = jm_moveDXY_2__hII((l_layer), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_moveDXY_2__hII((l_layer), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
+            EXIT FUNCTION
+        END IF
     NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII = 0
     EXIT FUNCTION
 END FUNCTION

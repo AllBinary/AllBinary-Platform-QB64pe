@@ -88,162 +88,162 @@ FUNCTION DownloadFileServlet__m_processRequest_2__pOO&& (this AS _INTEGER64, p_r
     DIM jsave_N72801 AS _INTEGER64
     l_request = p_request
     l_response = p_response
-    l_inputStream = 0
-    DO
-        jdis = jm_init_1__hO(BlisketServletUtil__s_getInstance_0, (l_request))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_requestPath = jm_getRequestURI_0((l_request))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_requestPath = 0) THEN
-            jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
+        l_inputStream = 0
+        DO
+            jdis = jm_init_1__hO(BlisketServletUtil__s_getInstance_0, (l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DownloadFileServlet__m_processRequest_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        l_beginIndex = jm_indexOf_1__hS((l_requestPath), DownloadFileServlet__uget_DOWNLOAD((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_filePath = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_beginIndex >= 0) THEN
-            l_filePath = jm_substring_1__hI((l_requestPath), ji((l_beginIndex + jm_length_0(DownloadFileServlet__uget_DOWNLOAD((this))))))
+            l_requestPath = jm_getRequestURI_0((l_request))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        ELSE
-            jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
+            IF (l_requestPath = 0) THEN
+                jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                DownloadFileServlet__m_processRequest_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            l_beginIndex = jm_indexOf_1__hS((l_requestPath), DownloadFileServlet__uget_DOWNLOAD((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0, (l_filePath)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jnot(jm_exists_0((l_file))) <> 0) THEN
-            jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
+            l_filePath = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            DownloadFileServlet__m_processRequest_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_authenticationHelper = jm_getInstance_2__hOO(AuthenticationHelperFactory__new_0, (l_hashMap), (l_request))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_isAuthenticated_0((l_authenticationHelper)) <> 0) THEN
-            IF (jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0, (l_authenticationHelper), (l_filePath)) <> 0) THEN
-                l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0, (l_file))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                l_contentType = jm_getMimeType_1__hS(DownloadFileServlet__u_getServletContext_0((this)), jm_getName_0((l_file)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                IF (l_contentType = 0) THEN
-                    l_contentType = jr_str("application/octet-stream")
-                END IF
-                jdis = jm_reset_0((l_response))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_setBufferSize_1__hI((l_response), DownloadFileServlet__uget_DEFAULT_BUFFER_SIZE((this)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_setContentType_1__hS((l_response), (l_contentType))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_setHeader_2__hSS((l_response), jr_str("Content-Length"), jr_strOfLong(jm_length_0((l_file))))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                l_stringBuffer = StringMaker__new_0
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jr_str("attachment; filename=" + CHR$(34)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_file)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jgetf_QUOTE(CommonSeps__s_getInstance_0))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_setHeader_2__hSS((l_response), jr_str("Content-Disposition"), jm_toString_0((l_stringBuffer)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_get_3__hOUA(StreamUtil__s_getInstance_0, (l_inputStream), jm_getOutputStream_0((l_response)), jr_newArray(16348&&))
+            IF (l_beginIndex >= 0) THEN
+                l_filePath = jm_substring_1__hI((l_requestPath), ji((l_beginIndex + jm_length_0(DownloadFileServlet__uget_DOWNLOAD((this))))))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             ELSE
-                jdis = jm_sendError_2__hUS((l_response), HttpServletResponse__sget_SC_UNAUTHORIZED, jr_str("You are not Authorized"))
+                jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-        ELSE
-            jdis = jm_sendError_2__hUS((l_response), HttpServletResponse__sget_SC_UNAUTHORIZED, jr_str("Please Login"))
+            l_file = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0, (l_filePath)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(DownloadFileServlet__uget_logUtil((this)), jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings((this))), (this), jr_str("processRequest()"), (l_e))
+            IF (jnot(jm_exists_0((l_file))) <> 0) THEN
+                jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                DownloadFileServlet__m_processRequest_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_authenticationHelper = jm_getInstance_2__hOO(AuthenticationHelperFactory__new_0, (l_hashMap), (l_request))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isAuthenticated_0((l_authenticationHelper)) <> 0) THEN
+                IF (jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0, (l_authenticationHelper), (l_filePath)) <> 0) THEN
+                    l_inputStream = jm_getFile_1__hO(CloudStreamUtil__s_getInstance_0, (l_file))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_contentType = jm_getMimeType_1__hS(DownloadFileServlet__u_getServletContext_0((this)), jm_getName_0((l_file)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    IF (l_contentType = 0) THEN
+                        l_contentType = jr_str("application/octet-stream")
+                    END IF
+                    jdis = jm_reset_0((l_response))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_setBufferSize_1__hI((l_response), DownloadFileServlet__uget_DEFAULT_BUFFER_SIZE((this)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_setContentType_1__hS((l_response), (l_contentType))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_setHeader_2__hSS((l_response), jr_str("Content-Length"), jr_strOfLong(jm_length_0((l_file))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_stringBuffer = StringMaker__new_0
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_append_1__hS((l_stringBuffer), jr_str("attachment; filename=" + CHR$(34)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_file)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_append_1__hS((l_stringBuffer), jgetf_QUOTE(CommonSeps__s_getInstance_0))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_setHeader_2__hSS((l_response), jr_str("Content-Disposition"), jm_toString_0((l_stringBuffer)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_get_3__hOUA(StreamUtil__s_getInstance_0, (l_inputStream), jm_getOutputStream_0((l_response)), jr_newArray(16348&&))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                ELSE
+                    jdis = jm_sendError_2__hUS((l_response), HttpServletResponse__sget_SC_UNAUTHORIZED, jr_str("You are not Authorized"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+            ELSE
+                jdis = jm_sendError_2__hUS((l_response), HttpServletResponse__sget_SC_UNAUTHORIZED, jr_str("Please Login"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(DownloadFileServlet__uget_logUtil((this)), jgetf_EXCEPTION(DownloadFileServlet__uget_commonStrings((this))), (this), jr_str("processRequest()"), (l_e))
+                IF (jexc <> 0) THEN
+                    DownloadFileServlet__m_processRequest_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
             IF (jexc <> 0) THEN
                 DownloadFileServlet__m_processRequest_2__pOO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_sendError_1__hU((l_response), HttpServletResponse__sget_SC_NOT_FOUND)
+            jsave_N72801 = jexc
+            jexc = 0
+            jdis = jm_close_1__hU(StreamUtil__s_getInstance_0, jm_getOutputStream_0((l_response)))
+            IF (jexc <> 0) THEN
+                DownloadFileServlet__m_processRequest_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            IF (jnot(jm_close_1__hO(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
+            END IF
+            IF (jexc = 0) THEN
+                jexc = jsave_N72801
+            END IF
         IF (jexc <> 0) THEN
             DownloadFileServlet__m_processRequest_2__pOO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jsave_N72801 = jexc
-    jexc = 0
-    jdis = jm_close_1__hU(StreamUtil__s_getInstance_0, jm_getOutputStream_0((l_response)))
-    IF (jexc <> 0) THEN
-        DownloadFileServlet__m_processRequest_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_close_1__hO(StreamUtil__s_getInstance_0, (l_inputStream))) <> 0) THEN
-    END IF
-    IF (jexc = 0) THEN
-        jexc = jsave_N72801
-    END IF
-    IF (jexc <> 0) THEN
-        DownloadFileServlet__m_processRequest_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     DownloadFileServlet__m_processRequest_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -252,11 +252,11 @@ FUNCTION DownloadFileServlet__m_doGet_2__pOO&& (this AS _INTEGER64, p_request AS
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-    jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
-    IF (jexc <> 0) THEN
-        DownloadFileServlet__m_doGet_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        IF (jexc <> 0) THEN
+            DownloadFileServlet__m_doGet_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     DownloadFileServlet__m_doGet_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -265,17 +265,17 @@ FUNCTION DownloadFileServlet__m_doPost_2__pOO&& (this AS _INTEGER64, p_request A
     DIM l_response AS _INTEGER64
     l_request = p_request
     l_response = p_response
-    jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
-    IF (jexc <> 0) THEN
-        DownloadFileServlet__m_doPost_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processRequest_2__hOO((this), (l_request), (l_response))
+        IF (jexc <> 0) THEN
+            DownloadFileServlet__m_doPost_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     DownloadFileServlet__m_doPost_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownloadFileServlet__m_getServletInfo_0&& (this AS _INTEGER64)
-    DownloadFileServlet__m_getServletInfo_0 = jr_str("Serves Up Cloud Files")
-    EXIT FUNCTION
+        DownloadFileServlet__m_getServletInfo_0 = jr_str("Serves Up Cloud Files")
+        EXIT FUNCTION
     DownloadFileServlet__m_getServletInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

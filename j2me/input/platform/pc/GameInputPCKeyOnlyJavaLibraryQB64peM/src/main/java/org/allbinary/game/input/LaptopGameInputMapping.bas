@@ -52,8 +52,8 @@ FUNCTION LaptopGameInputMapping__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LaptopGameInputMapping__m_getDefault_0&& (this AS _INTEGER64)
-    LaptopGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(LaptopDefaultGameInputMapping__new_0)
-    EXIT FUNCTION
+        LaptopGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(LaptopDefaultGameInputMapping__new_0)
+        EXIT FUNCTION
     LaptopGameInputMapping__m_getDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION

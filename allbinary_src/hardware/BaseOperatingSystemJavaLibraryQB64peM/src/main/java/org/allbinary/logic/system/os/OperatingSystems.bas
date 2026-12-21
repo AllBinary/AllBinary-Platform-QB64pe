@@ -127,22 +127,22 @@ FUNCTION OperatingSystems__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OperatingSystems__m_isUnknownSpecificOSAllowed_0&& (this AS _INTEGER64)
-    OperatingSystems__m_isUnknownSpecificOSAllowed_0 = OperatingSystems__uget_unknownSpecificOSAllowed((this))
-    EXIT FUNCTION
+        OperatingSystems__m_isUnknownSpecificOSAllowed_0 = OperatingSystems__uget_unknownSpecificOSAllowed((this))
+        EXIT FUNCTION
     OperatingSystems__m_isUnknownSpecificOSAllowed_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OperatingSystems__m_setUnknownSpecificOSAllowed_1__pZ&& (this AS _INTEGER64, p_aUnknownSpecificOSAllowed AS _INTEGER64)
     DIM l_aUnknownSpecificOSAllowed AS _INTEGER64
     l_aUnknownSpecificOSAllowed = p_aUnknownSpecificOSAllowed
-    jdis = OperatingSystems__uset_unknownSpecificOSAllowed((this), (l_aUnknownSpecificOSAllowed))
+        jdis = OperatingSystems__uset_unknownSpecificOSAllowed((this), (l_aUnknownSpecificOSAllowed))
     OperatingSystems__m_setUnknownSpecificOSAllowed_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OperatingSystems__s_getInstance_0&&
     jdis = OperatingSystems__clinit
-    OperatingSystems__s_getInstance_0 = OperatingSystems__sget_instance
-    EXIT FUNCTION
+        OperatingSystems__s_getInstance_0 = OperatingSystems__sget_instance
+        EXIT FUNCTION
     OperatingSystems__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

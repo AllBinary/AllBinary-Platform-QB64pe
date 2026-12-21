@@ -55,28 +55,28 @@ FUNCTION ClientInformationFactory__m_getInstance_0&& (this AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_stringUtil AS _INTEGER64
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ClientInformationFactory__m_getInstance_0 = 0
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ClientInformationFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ClientInformationFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS((l_logUtil), jgetf_NOT_IMPLEMENTED((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            ClientInformationFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_stringUtil = StringUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ClientInformationFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        ClientInformationFactory__m_getInstance_0 = ClientInformation__new_4(jgetf_NULL_STRING((l_stringUtil)), jgetf_NULL_STRING((l_stringUtil)), jgetf_NULL_STRING((l_stringUtil)), jgetf_NULL_STRING((l_stringUtil)))
         EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ClientInformationFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jgetf_NOT_IMPLEMENTED((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        ClientInformationFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ClientInformationFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    ClientInformationFactory__m_getInstance_0 = ClientInformation__new_4(jgetf_NULL_STRING((l_stringUtil)), jgetf_NULL_STRING((l_stringUtil)), jgetf_NULL_STRING((l_stringUtil)), jgetf_NULL_STRING((l_stringUtil)))
-    EXIT FUNCTION
     ClientInformationFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

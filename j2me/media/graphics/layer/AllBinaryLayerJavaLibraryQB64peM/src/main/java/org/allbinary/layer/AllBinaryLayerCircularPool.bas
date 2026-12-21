@@ -59,35 +59,36 @@ FUNCTION AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI&& (
     DIM jfirst_N66933 AS _INTEGER64
     l_allbinaryLayerFactoryInterface = p_allbinaryLayerFactoryInterface
     l_total = p_total
-    jdis = AllBinaryLayerCircularPool__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI((l_total)))
-    IF (jexc <> 0) THEN
-        AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryLayerCircularPool__uset_OBJECT_ARRAY((this), jr_newArray((l_total)))
-    IF (jexc <> 0) THEN
-        AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    l_localIndex = 0
-    jfirst_N66933 = -1
-    DO
-        IF (NOT jfirst_N66933) THEN
-            l_localIndex = ji((l_localIndex + 1))
-        END IF
-        jfirst_N66933 = 0
-        IF (NOT (l_localIndex < l_total)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(AllBinaryLayerCircularPool__uget_OBJECT_ARRAY((this)), (l_localIndex), jm_getInstance_0((l_allbinaryLayerFactoryInterface)))
+        jdis = AllBinaryLayerCircularPool__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI((l_total)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryLayerCircularPool__uset_OBJECT_ARRAY((this), jr_newArray((l_total)))
+        IF (jexc <> 0) THEN
+            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_localIndex = 0
+            jfirst_N66933 = -1
+            DO
+                IF (NOT jfirst_N66933) THEN
+                    l_localIndex = ji((l_localIndex + 1))
+                END IF
+                jfirst_N66933 = 0
+                IF (NOT (l_localIndex < l_total)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(AllBinaryLayerCircularPool__uget_OBJECT_ARRAY((this)), (l_localIndex), jm_getInstance_0((l_allbinaryLayerFactoryInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION

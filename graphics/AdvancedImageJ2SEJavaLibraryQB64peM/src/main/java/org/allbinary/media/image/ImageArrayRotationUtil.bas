@@ -82,8 +82,8 @@ FUNCTION ImageArrayRotationUtil__new_0&&
 END FUNCTION
 FUNCTION ImageArrayRotationUtil__s_getInstance_0&&
     jdis = ImageArrayRotationUtil__clinit
-    ImageArrayRotationUtil__s_getInstance_0 = ImageArrayRotationUtil__sget_instance
-    EXIT FUNCTION
+        ImageArrayRotationUtil__s_getInstance_0 = ImageArrayRotationUtil__sget_instance
+        EXIT FUNCTION
     ImageArrayRotationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,59 +99,60 @@ FUNCTION ImageArrayRotationUtil__m_process_3__pOSO&& (this AS _INTEGER64, p_imag
     l_imageProcessorInput = p_imageProcessorInput
     l_input = p_input
     l_visitor = p_visitor
-    l_totalAngle = 0
-    IF (l_input = jgetf_UP(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
-        l_totalAngle = Integer__s_valueOf_1__hI(((-90)))
+        l_totalAngle = 0
+        IF (l_input = jgetf_UP(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
+            l_totalAngle = Integer__s_valueOf_1__hI((-90))
+            IF (jexc <> 0) THEN
+                ImageArrayRotationUtil__m_process_3__pOSO = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (l_input = jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
+            l_totalAngle = Integer__s_valueOf_1__hI(90)
+            IF (jexc <> 0) THEN
+                ImageArrayRotationUtil__m_process_3__pOSO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            l_totalAngle = Integer__s_valueOfString_1((l_input))
+            IF (jexc <> 0) THEN
+                ImageArrayRotationUtil__m_process_3__pOSO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_generatedBufferedImage = 0
+        l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
         IF (jexc <> 0) THEN
             ImageArrayRotationUtil__m_process_3__pOSO = 0
             EXIT FUNCTION
         END IF
-    ELSEIF (l_input = jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings((this)))) THEN
-        l_totalAngle = Integer__s_valueOf_1__hI(90)
+        
+            l_index = 0
+            jfirst_N68476 = -1
+            DO
+                IF (NOT jfirst_N68476) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68476 = 0
+                IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_putF_3__hSOS(ImageArrayRotationUtil__uget_logUtil((this)), jr_concat(ImageArrayRotationUtil__uget_TOTAL_ANGLE((this)), jr_strOf((l_totalAngle))), (this), jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_generatedBufferedImage = jm_getRotatedImage_2__hOI(ImageJ2SERotationUtil__s_getInstance_0, jr_aget((l_bufferedImageArray), (l_index)), jm_intValue_0((l_totalAngle)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_visit_3__hOSI((l_visitor), (l_generatedBufferedImage), (l_input), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
             ImageArrayRotationUtil__m_process_3__pOSO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        l_totalAngle = Integer__s_valueOfString_1((l_input))
-        IF (jexc <> 0) THEN
-            ImageArrayRotationUtil__m_process_3__pOSO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    l_generatedBufferedImage = 0
-    l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
-    IF (jexc <> 0) THEN
-        ImageArrayRotationUtil__m_process_3__pOSO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68476 = -1
-    DO
-        IF (NOT jfirst_N68476) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68476 = 0
-        IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSOS(ImageArrayRotationUtil__uget_logUtil((this)), jr_concat(ImageArrayRotationUtil__uget_TOTAL_ANGLE((this)), jr_strOf((l_totalAngle))), (this), jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_generatedBufferedImage = jm_getRotatedImage_2__hOI(ImageJ2SERotationUtil__s_getInstance_0, jr_aget((l_bufferedImageArray), (l_index)), jm_intValue_0((l_totalAngle)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_visit_3__hOSI((l_visitor), (l_generatedBufferedImage), (l_input), (l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageArrayRotationUtil__m_process_3__pOSO = 0
-        EXIT FUNCTION
-    END IF
     ImageArrayRotationUtil__m_process_3__pOSO = 0
     EXIT FUNCTION
 END FUNCTION

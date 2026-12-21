@@ -77,8 +77,8 @@ FUNCTION LogConfigTypesData__new_0&&
 END FUNCTION
 FUNCTION LogConfigTypesData__s_getInstance_0&&
     jdis = LogConfigTypesData__clinit
-    LogConfigTypesData__s_getInstance_0 = LogConfigTypesData__sget_instance
-    EXIT FUNCTION
+        LogConfigTypesData__s_getInstance_0 = LogConfigTypesData__sget_instance
+        EXIT FUNCTION
     LogConfigTypesData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

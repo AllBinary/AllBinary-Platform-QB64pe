@@ -67,69 +67,70 @@ FUNCTION ImageActionScriptOutputProcessor__s_process_2__pOO&& (p_imageActionScri
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68658 AS _INTEGER64
+    DIM jfirst_N68760 AS _INTEGER64
     DIM l_imageType AS _INTEGER64
     DIM l_imageIOInterface AS _INTEGER64
     jdis = ImageActionScriptOutputProcessor__clinit
     l_imageActionScriptOutputInterface = p_imageActionScriptOutputInterface
     l_frame = p_frame
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageActionScriptOutputProcessor__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageActionScriptOutputProcessor__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSSS((l_logUtil), jr_concat(jr_str("Start - Processing at: "), jm_toString_0((l_imageActionScriptOutputInterface))), jr_str("ImageActionScriptOutputProcessor"), jgetf_PROCESS((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        ImageActionScriptOutputProcessor__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_imageTypes = jm_getImageTypes_0((l_imageActionScriptOutputInterface))
-    IF (jexc <> 0) THEN
-        ImageActionScriptOutputProcessor__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_vector = jm_getVector_0((l_imageTypes))
-    IF (jexc <> 0) THEN
-        ImageActionScriptOutputProcessor__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_vector))
-    IF (jexc <> 0) THEN
-        ImageActionScriptOutputProcessor__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68658 = -1
-    DO
-        IF (NOT jfirst_N68658) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68658 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_imageType = jm_get_1__hI((l_vector), (l_index))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageActionScriptOutputProcessor__s_process_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        l_imageIOInterface = InputImageIOInterfaceFactory__s_getInstance_1__hO((l_imageType))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageActionScriptOutputProcessor__s_process_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_save_1__hO((l_imageIOInterface), (l_frame))
+        jdis = jm_putF_3__hSSS((l_logUtil), jr_concat(jr_str("Start - Processing at: "), jm_toString_0((l_imageActionScriptOutputInterface))), jr_str("ImageActionScriptOutputProcessor"), jgetf_PROCESS((l_commonStrings)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageActionScriptOutputProcessor__s_process_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageActionScriptOutputProcessor__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_imageTypes = jm_getImageTypes_0((l_imageActionScriptOutputInterface))
+        IF (jexc <> 0) THEN
+            ImageActionScriptOutputProcessor__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_vector = jm_getVector_0((l_imageTypes))
+        IF (jexc <> 0) THEN
+            ImageActionScriptOutputProcessor__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jm_size_0((l_vector))
+        IF (jexc <> 0) THEN
+            ImageActionScriptOutputProcessor__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N68760 = -1
+            DO
+                IF (NOT jfirst_N68760) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68760 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_imageType = jm_get_1__hI((l_vector), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_imageIOInterface = InputImageIOInterfaceFactory__s_getInstance_1__hO((l_imageType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_save_1__hO((l_imageIOInterface), (l_frame))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageActionScriptOutputProcessor__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     ImageActionScriptOutputProcessor__s_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

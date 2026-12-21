@@ -48,18 +48,18 @@ FUNCTION Properties__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Properties__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(Properties__uget_logUtil((this)), jr_str("Start/Tag"), (this), jgetf_CONSTRUCTOR(Properties__uget_commonStrings((this))))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(Properties__uget_logUtil((this)), jr_str("Start/Tag"), (this), jgetf_CONSTRUCTOR(Properties__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                Properties__init_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = Properties__uset_propertiesHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             Properties__init_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = Properties__uset_propertiesHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        Properties__init_0 = 0
-        EXIT FUNCTION
-    END IF
     Properties__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,26 +76,26 @@ FUNCTION Properties__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Properties__m_getPropertiesHashMap_0&& (this AS _INTEGER64)
-    Properties__m_getPropertiesHashMap_0 = Properties__uget_propertiesHashMap((this))
-    EXIT FUNCTION
+        Properties__m_getPropertiesHashMap_0 = Properties__uget_propertiesHashMap((this))
+        EXIT FUNCTION
     Properties__m_getPropertiesHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Properties__m_doEndTag_0&& (this AS _INTEGER64)
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(Properties__uget_logUtil((this)), jr_str("Tag Ended"), (this), jr_str("doEndTag"))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(Properties__uget_logUtil((this)), jr_str("Tag Ended"), (this), jr_str("doEndTag"))
+            IF (jexc <> 0) THEN
+                Properties__m_doEndTag_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = Properties__uset_propertiesHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
             Properties__m_doEndTag_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = Properties__uset_propertiesHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        Properties__m_doEndTag_0 = 0
+        Properties__m_doEndTag_0 = TagSupport__sget_EVAL_PAGE
         EXIT FUNCTION
-    END IF
-    Properties__m_doEndTag_0 = TagSupport__sget_EVAL_PAGE
-    EXIT FUNCTION
     Properties__m_doEndTag_0 = 0
     EXIT FUNCTION
 END FUNCTION

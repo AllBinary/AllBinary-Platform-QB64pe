@@ -37,12 +37,12 @@ FUNCTION StaticViewPosition__init_3&& (this AS _INTEGER64, p_x AS _INTEGER64, p_
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    jdis = ViewPosition__init_3((this), (l_x), (l_y), (l_z))
-    IF (jexc <> 0) THEN
-        StaticViewPosition__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = StaticViewPosition__initFields((this))
+        jdis = ViewPosition__init_3((this), (l_x), (l_y), (l_z))
+        IF (jexc <> 0) THEN
+            StaticViewPosition__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = StaticViewPosition__initFields((this))
     StaticViewPosition__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,20 +59,20 @@ FUNCTION StaticViewPosition__new_3&& (p_x AS _INTEGER64, p_y AS _INTEGER64, p_z 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StaticViewPosition__m_getX_0&& (this AS _INTEGER64)
-    StaticViewPosition__m_getX_0 = jm_getRawX_0((this))
-    EXIT FUNCTION
+        StaticViewPosition__m_getX_0 = jm_getRawX_0((this))
+        EXIT FUNCTION
     StaticViewPosition__m_getX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StaticViewPosition__m_getY_0&& (this AS _INTEGER64)
-    StaticViewPosition__m_getY_0 = jm_getRawY_0((this))
-    EXIT FUNCTION
+        StaticViewPosition__m_getY_0 = jm_getRawY_0((this))
+        EXIT FUNCTION
     StaticViewPosition__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StaticViewPosition__m_getZ_0&& (this AS _INTEGER64)
-    StaticViewPosition__m_getZ_0 = jm_getRawZ_0((this))
-    EXIT FUNCTION
+        StaticViewPosition__m_getZ_0 = jm_getRawZ_0((this))
+        EXIT FUNCTION
     StaticViewPosition__m_getZ_0 = 0
     EXIT FUNCTION
 END FUNCTION

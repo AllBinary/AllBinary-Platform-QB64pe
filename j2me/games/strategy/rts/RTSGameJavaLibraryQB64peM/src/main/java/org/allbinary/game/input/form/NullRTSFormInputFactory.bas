@@ -66,8 +66,8 @@ FUNCTION NullRTSFormInputFactory__new_0&&
 END FUNCTION
 FUNCTION NullRTSFormInputFactory__s_getInstance_0&&
     jdis = NullRTSFormInputFactory__clinit
-    NullRTSFormInputFactory__s_getInstance_0 = NullRTSFormInputFactory__sget_SINGLETON
-    EXIT FUNCTION
+        NullRTSFormInputFactory__s_getInstance_0 = NullRTSFormInputFactory__sget_SINGLETON
+        EXIT FUNCTION
     NullRTSFormInputFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -77,8 +77,8 @@ FUNCTION CanvasExpandUtil__new_0&&
 END FUNCTION
 FUNCTION CanvasExpandUtil__s_getInstance_0&&
     jdis = CanvasExpandUtil__clinit
-    CanvasExpandUtil__s_getInstance_0 = CanvasExpandUtil__sget_instance
-    EXIT FUNCTION
+        CanvasExpandUtil__s_getInstance_0 = CanvasExpandUtil__sget_instance
+        EXIT FUNCTION
     CanvasExpandUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,50 +98,51 @@ FUNCTION CanvasExpandUtil__m_process_4__pOIIO&& (this AS _INTEGER64, p_imageProc
     l_increaseX = p_increaseX
     l_increaseY = p_increaseY
     l_visitor = p_visitor
-    l_imageUtil = ImageUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CanvasExpandUtil__m_process_4__pOIIO = 0
-        EXIT FUNCTION
-    END IF
-    l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
-    IF (jexc <> 0) THEN
-        CanvasExpandUtil__m_process_4__pOIIO = 0
-        EXIT FUNCTION
-    END IF
-    l_subBufferedImageArray = jr_newArray(jr_alen((l_bufferedImageArray)))
-    IF (jexc <> 0) THEN
-        CanvasExpandUtil__m_process_4__pOIIO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_bufferedImageArray))
-    l_bufferedImage = 0
-    l_index = 0
-    jfirst_N69664 = -1
-    DO
-        IF (NOT jfirst_N69664) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N69664 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_bufferedImage = jr_aget((l_bufferedImageArray), (l_index))
+        l_imageUtil = ImageUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CanvasExpandUtil__m_process_4__pOIIO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset((l_subBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ((l_imageUtil), (l_bufferedImage), ji((jm_getWidth_0((l_bufferedImage)) + l_increaseX)), ji((jm_getHeight_0((l_bufferedImage)) + l_increaseY)), 0))
+        l_bufferedImageArray = jm_getBufferedImageArray_0((l_imageProcessorInput))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CanvasExpandUtil__m_process_4__pOIIO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_visit_3__hOSI((l_visitor), jr_aget((l_subBufferedImageArray), (l_index)), jgetf_EMPTY_STRING(CanvasExpandUtil__uget_stringUtil((this))), (l_index))
+        l_subBufferedImageArray = jr_newArray(jr_alen((l_bufferedImageArray)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CanvasExpandUtil__m_process_4__pOIIO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CanvasExpandUtil__m_process_4__pOIIO = 0
-        EXIT FUNCTION
-    END IF
+        l_size = jr_alen((l_bufferedImageArray))
+        l_bufferedImage = 0
+        
+            l_index = 0
+            jfirst_N69664 = -1
+            DO
+                IF (NOT jfirst_N69664) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69664 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_bufferedImage = jr_aget((l_bufferedImageArray), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_subBufferedImageArray), (l_index), jm_createBufferedImage_4__hOIIZ((l_imageUtil), (l_bufferedImage), ji((jm_getWidth_0((l_bufferedImage)) + l_increaseX)), ji((jm_getHeight_0((l_bufferedImage)) + l_increaseY)), 0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_visit_3__hOSI((l_visitor), jr_aget((l_subBufferedImageArray), (l_index)), jgetf_EMPTY_STRING(CanvasExpandUtil__uget_stringUtil((this))), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CanvasExpandUtil__m_process_4__pOIIO = 0
+            EXIT FUNCTION
+        END IF
     CanvasExpandUtil__m_process_4__pOIIO = 0
     EXIT FUNCTION
 END FUNCTION

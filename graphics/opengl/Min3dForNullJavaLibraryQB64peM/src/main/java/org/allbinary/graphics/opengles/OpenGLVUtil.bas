@@ -66,8 +66,8 @@ FUNCTION OpenGLVUtil__new_0&&
 END FUNCTION
 FUNCTION OpenGLVUtil__s_getInstance_0&&
     jdis = OpenGLVUtil__clinit
-    OpenGLVUtil__s_getInstance_0 = OpenGLVUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLVUtil__s_getInstance_0 = OpenGLVUtil__sget_instance
+        EXIT FUNCTION
     OpenGLVUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -56,11 +56,11 @@ FUNCTION GeologicalResourceInfoHudPaintable__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GeologicalResourceInfoHudPaintable__initFields((this))
-    jdis = GeologicalResourceInfoHudPaintable__uset_keyvalueDrawString((this), KeyValueDrawCharArray__new_2(GeologicalResourceInfoHudPaintable__sget_RESOURCES, GeologicalResourceInfoHudPaintable__uget_textX((this))))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GeologicalResourceInfoHudPaintable__uset_keyvalueDrawString((this), KeyValueDrawCharArray__new_2(GeologicalResourceInfoHudPaintable__sget_RESOURCES, GeologicalResourceInfoHudPaintable__uget_textX((this))))
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__init_0 = 0
+            EXIT FUNCTION
+        END IF
     GeologicalResourceInfoHudPaintable__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,21 +80,21 @@ FUNCTION GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO&& (this A
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-    jdis = WaypointInfoHudPaintable__m_updateMeasurement_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GeologicalResourceInfoHudPaintable__uset_fontHeight((this), (ji((2 * jm_getHeight_0((l_font))))))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = WaypointInfoHudPaintable__m_updateMeasurement_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_font = jm_getFont_0((l_graphics))
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GeologicalResourceInfoHudPaintable__uset_fontHeight((this), (ji((2 * jm_getHeight_0((l_font))))))
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GeologicalResourceInfoHudPaintable__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,61 +103,62 @@ FUNCTION GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0&& (this AS 
     DIM l_list AS _INTEGER64
     DIM l_total AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77123 AS _INTEGER64
+    DIM jfirst_N77138 AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
-    jdis = WaypointInfoHudPaintable__m_updateSelectionInfo_0((this))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_rtsLayer = GeologicalResourceInfoHudPaintable__uget_rtsLayerP((this))
-    l_list = jm_getOccupyingGeographicMapCellPositionList_0(jgetf_geographicMapCellPositionAreaBase((l_rtsLayer)))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_total = 0
-    l_index = jm_size_0((l_list))
-    jfirst_N77123 = -1
-    DO
-        jfirst_N77123 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        l_geographicMapCellPosition = jm_get_1__hI((l_list), (l_index))
+        jdis = WaypointInfoHudPaintable__m_updateSelectionInfo_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        l_total = ji((l_total + jm_getTotal_0(jm_getGeologicalResource_0((l_geographicMapCellPosition)))))
+        l_rtsLayer = GeologicalResourceInfoHudPaintable__uget_rtsLayerP((this))
+        l_list = jm_getOccupyingGeographicMapCellPositionList_0(jgetf_geographicMapCellPositionAreaBase((l_rtsLayer)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_2__hUI(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString((this)), jm_getCharArray_1__hI(jm_getPrimitiveLongUtil_0((this)), (l_total)), jm_getCurrentTotalDigits_0(jm_getPrimitiveLongUtil_0((this))))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_total = 0
+        
+            l_index = jm_size_0((l_list))
+            jfirst_N77138 = -1
+            DO
+                jfirst_N77138 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_geographicMapCellPosition = jm_get_1__hI((l_list), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_total = ji((l_total + jm_getTotal_0(jm_getGeologicalResource_0((l_geographicMapCellPosition)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_update_2__hUI(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString((this)), jm_getCharArray_1__hI(jm_getPrimitiveLongUtil_0((this)), (l_total)), jm_getCurrentTotalDigits_0(jm_getPrimitiveLongUtil_0((this))))
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
     GeologicalResourceInfoHudPaintable__m_updateSelectionInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalResourceInfoHudPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = WaypointInfoHudPaintable__m_paint_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paint_2__hOU(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString((this)), (l_graphics), (ji((GeologicalResourceInfoHudPaintable__uget_y((this)) + GeologicalResourceInfoHudPaintable__uget_fontHeight((this))))))
-    IF (jexc <> 0) THEN
-        GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = WaypointInfoHudPaintable__m_paint_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paint_2__hOU(GeologicalResourceInfoHudPaintable__uget_keyvalueDrawString((this)), (l_graphics), (ji((GeologicalResourceInfoHudPaintable__uget_y((this)) + GeologicalResourceInfoHudPaintable__uget_fontHeight((this))))))
+        IF (jexc <> 0) THEN
+            GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GeologicalResourceInfoHudPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

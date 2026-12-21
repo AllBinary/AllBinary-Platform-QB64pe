@@ -51,8 +51,8 @@ FUNCTION ImageRotationUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageRotationUtil__s_getInstance_0&&
     jdis = ImageRotationUtil__clinit
-    ImageRotationUtil__s_getInstance_0 = ImageRotationUtil__sget_instance
-    EXIT FUNCTION
+        ImageRotationUtil__s_getInstance_0 = ImageRotationUtil__sget_instance
+        EXIT FUNCTION
     ImageRotationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,8 +83,8 @@ FUNCTION ImageRotationUtil__m_createRotatedImage_2__pOI&& (this AS _INTEGER64, p
     DIM l_rotationInDegrees AS _INTEGER64
     l_originalImage = p_originalImage
     l_rotationInDegrees = p_rotationInDegrees
-    ImageRotationUtil__m_createRotatedImage_2__pOI = l_originalImage
-    EXIT FUNCTION
+        ImageRotationUtil__m_createRotatedImage_2__pOI = l_originalImage
+        EXIT FUNCTION
     ImageRotationUtil__m_createRotatedImage_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION

@@ -43,11 +43,11 @@ FUNCTION CssPropertyValues__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CssPropertyValues__initFields((this))
-    jdis = CssPropertyValues__uset_propertyValueVector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CssPropertyValues__uset_propertyValueVector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            CssPropertyValues__init_0 = 0
+            EXIT FUNCTION
+        END IF
     CssPropertyValues__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,14 +69,14 @@ FUNCTION CssPropertyValues__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_cssPropertyNodeVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70629 AS _INTEGER64
+    DIM jfirst_N71927 AS _INTEGER64
     DIM l_cssPropertyValueNode AS _INTEGER64
     DIM l_valueNode AS _INTEGER64
     DIM l_propertyValue AS _INTEGER64
     DIM l_indexNode AS _INTEGER64
     DIM l_indexValue AS _INTEGER64
     DIM l_size2 AS _INTEGER64
-    DIM jfirst_N71238 AS _INTEGER64
+    DIM jfirst_N72536 AS _INTEGER64
     DIM l_indexInt AS _INTEGER64
     l_node = p_node
     jdis = Object__init_0((this))
@@ -85,110 +85,112 @@ FUNCTION CssPropertyValues__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CssPropertyValues__initFields((this))
-    l_indexPropertyValueHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CssPropertyValues__uset_propertyValueVector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_cssPropertyNodeVector = DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(CssPropertyValueData__s_getInstance_0), jm_getChildNodes_0((l_node)))
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(CssPropertyValues__uget_logUtil((this)), jr_concat(jr_str("Number Of Properties: "), jr_strOfLong(jm_size_0((l_cssPropertyNodeVector)))), (this), jr_str("CssProperties()"))
+        l_indexPropertyValueHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
             CssPropertyValues__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_size = jm_size_0((l_cssPropertyNodeVector))
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N70629 = -1
-    DO
-        IF (NOT jfirst_N70629) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70629 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_cssPropertyValueNode = jm_get_1__hI((l_cssPropertyNodeVector), (l_index))
+        jdis = CssPropertyValues__uset_propertyValueVector((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssPropertyValues__init_1 = 0
+            EXIT FUNCTION
         END IF
-        l_valueNode = DomSearchHelper__s_getNode_2__hSU(DomData__sget_VALUE, jm_getChildNodes_0((l_cssPropertyValueNode)))
+        l_cssPropertyNodeVector = DomSearchHelper__s_getAllNodes_2__hSU(jgetf_NAME(CssPropertyValueData__s_getInstance_0), jm_getChildNodes_0((l_node)))
         IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_propertyValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_valueNode))
-        IF (jexc <> 0) THEN
-            EXIT DO
+            CssPropertyValues__init_1 = 0
+            EXIT FUNCTION
         END IF
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(CssPropertyValues__uget_logUtil((this)), jr_concat(jr_str("Property Value: "), (l_propertyValue)), (this), jr_str("CssProperties()"))
+            jdis = jm_putF_3__hSOS(CssPropertyValues__uget_logUtil((this)), jr_concat(jr_str("Number Of Properties: "), jr_strOfLong(jm_size_0((l_cssPropertyNodeVector)))), (this), jr_str("CssProperties()"))
+            IF (jexc <> 0) THEN
+                CssPropertyValues__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_size = jm_size_0((l_cssPropertyNodeVector))
+        IF (jexc <> 0) THEN
+            CssPropertyValues__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N71927 = -1
+            DO
+                IF (NOT jfirst_N71927) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71927 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_cssPropertyValueNode = jm_get_1__hI((l_cssPropertyNodeVector), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        l_indexNode = DomSearchHelper__s_getNode_2__hSU(DomData__sget_INDEX, jm_getChildNodes_0((l_cssPropertyValueNode)))
+            l_valueNode = DomSearchHelper__s_getNode_2__hSU(DomData__sget_VALUE, jm_getChildNodes_0((l_cssPropertyValueNode)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_propertyValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_valueNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(CssPropertyValues__uget_logUtil((this)), jr_concat(jr_str("Property Value: "), (l_propertyValue)), (this), jr_str("CssProperties()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            l_indexNode = DomSearchHelper__s_getNode_2__hSU(DomData__sget_INDEX, jm_getChildNodes_0((l_cssPropertyValueNode)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_indexValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_indexNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_2__hSS((l_indexPropertyValueHashMap), (l_indexValue), (l_propertyValue))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssPropertyValues__init_1 = 0
+            EXIT FUNCTION
         END IF
-        l_indexValue = DomNodeHelper__s_getTextNodeValue_1__hO((l_indexNode))
+        l_size2 = jm_size_0(jm_keySet_0((l_indexPropertyValueHashMap)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssPropertyValues__init_1 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSS((l_indexPropertyValueHashMap), (l_indexValue), (l_propertyValue))
+        
+            l_index = 0
+            jfirst_N72536 = -1
+            DO
+                IF (NOT jfirst_N72536) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N72536 = 0
+                IF (NOT (l_index < l_size2)) THEN
+                    EXIT DO
+                END IF
+            l_indexInt = Integer__new_1((l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_propertyValue = jm_get_1__hS((l_indexPropertyValueHashMap), jm_toString_0((l_indexInt)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hS(CssPropertyValues__uget_propertyValueVector((this)), (l_propertyValue))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssPropertyValues__init_1 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_size2 = jm_size_0(jm_keySet_0((l_indexPropertyValueHashMap)))
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71238 = -1
-    DO
-        IF (NOT jfirst_N71238) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71238 = 0
-        IF (NOT (l_index < l_size2)) THEN
-            EXIT DO
-        END IF
-        l_indexInt = Integer__new_1((l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_propertyValue = jm_get_1__hS((l_indexPropertyValueHashMap), jm_toString_0((l_indexInt)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hS(CssPropertyValues__uget_propertyValueVector((this)), (l_propertyValue))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CssPropertyValues__init_1 = 0
-        EXIT FUNCTION
-    END IF
     CssPropertyValues__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -211,79 +213,80 @@ FUNCTION CssPropertyValues__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71776 AS _INTEGER64
+    DIM jfirst_N73074 AS _INTEGER64
     DIM l_value AS _INTEGER64
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CssPropertyValues__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_cssPropertyValueData = CssPropertyValueData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CssPropertyValues__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CssPropertyValues__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        CssPropertyValues__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(CssPropertyValues__uget_propertyValueVector((this)))
-    IF (jexc <> 0) THEN
-        CssPropertyValues__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71776 = -1
-    DO
-        IF (NOT jfirst_N71776) THEN
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            CssPropertyValues__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_cssPropertyValueData = CssPropertyValueData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            CssPropertyValues__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CssPropertyValues__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            CssPropertyValues__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jm_size_0(CssPropertyValues__uget_propertyValueVector((this)))
+        IF (jexc <> 0) THEN
+            CssPropertyValues__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N73074 = -1
+            DO
+                IF (NOT jfirst_N73074) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N73074 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_value = jm_get_1__hI(CssPropertyValues__uget_propertyValueVector((this)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_NAME((l_cssPropertyValueData)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACKET_OPEN((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACKET_CLOSE((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_2__hSS((l_hashMap), jm_toString_0((l_stringBuffer)), (l_value))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71776 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_value = jm_get_1__hI(CssPropertyValues__uget_propertyValueVector((this)), (l_index))
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssPropertyValues__m_toHashMap_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NAME((l_cssPropertyValueData)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACKET_OPEN((l_commonSeps)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_BRACKET_CLOSE((l_commonSeps)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_put_2__hSS((l_hashMap), jm_toString_0((l_stringBuffer)), (l_value))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_index = ji((l_index + 1))
-    LOOP
-    IF (jexc <> 0) THEN
-        CssPropertyValues__m_toHashMap_0 = 0
+        CssPropertyValues__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    CssPropertyValues__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     CssPropertyValues__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -291,20 +294,20 @@ FUNCTION CssPropertyValues__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document 
     DIM l_document AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_document = p_document
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_hashMap = jm_toHashMap_0((this))
-        IF (jexc <> 0) THEN
-            CssPropertyValues__m_toXmlNode_1__pO = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_hashMap = jm_toHashMap_0((this))
+            IF (jexc <> 0) THEN
+                CssPropertyValues__m_toXmlNode_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(CssPropertyValues__uget_logUtil((this)), jr_concat(jr_str("CssPropertyValues HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toXmlNode()"))
+            IF (jexc <> 0) THEN
+                CssPropertyValues__m_toXmlNode_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_putF_3__hSOS(CssPropertyValues__uget_logUtil((this)), jr_concat(jr_str("CssPropertyValues HashMap: "), jm_toString_0((l_hashMap))), (this), jr_str("toXmlNode()"))
-        IF (jexc <> 0) THEN
-            CssPropertyValues__m_toXmlNode_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    CssPropertyValues__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueIndexNodes_4__hOUSO((l_document), jgetf_VALUES(CssPropertyData__s_getInstance_0), jgetf_NAME(CssPropertyValueData__s_getInstance_0), CssPropertyValues__uget_propertyValueVector((this)))
-    EXIT FUNCTION
+        CssPropertyValues__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueIndexNodes_4__hOSSO((l_document), jgetf_VALUES(CssPropertyData__s_getInstance_0), jgetf_NAME(CssPropertyValueData__s_getInstance_0), CssPropertyValues__uget_propertyValueVector((this)))
+        EXIT FUNCTION
     CssPropertyValues__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

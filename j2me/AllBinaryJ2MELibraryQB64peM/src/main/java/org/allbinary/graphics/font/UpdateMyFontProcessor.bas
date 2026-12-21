@@ -40,7 +40,7 @@ FUNCTION UpdateMyFontProcessor__init_1&& (this AS _INTEGER64, p_keyValueDrawChar
         EXIT FUNCTION
     END IF
     jdis = UpdateMyFontProcessor__initFields((this))
-    jdis = UpdateMyFontProcessor__uset_updateMeasurementProcessor((this), (l_keyValueDrawCharArray))
+        jdis = UpdateMyFontProcessor__uset_updateMeasurementProcessor((this), (l_keyValueDrawCharArray))
     UpdateMyFontProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ END FUNCTION
 FUNCTION UpdateMyFontProcessor__m_process_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_updateMeasurement_1__hO(UpdateMyFontProcessor__uget_updateMeasurementProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        UpdateMyFontProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_updateMeasurement_1__hO(UpdateMyFontProcessor__uget_updateMeasurementProcessor((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            UpdateMyFontProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     UpdateMyFontProcessor__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

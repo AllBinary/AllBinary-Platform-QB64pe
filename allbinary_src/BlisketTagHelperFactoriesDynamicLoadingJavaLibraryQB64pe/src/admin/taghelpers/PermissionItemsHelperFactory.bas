@@ -83,8 +83,8 @@ FUNCTION PermissionItemsHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER6
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    PermissionItemsHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(PermissionItemsHelperFactory__uget_FACTORYNAME((this)), PermissionItemsHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
-    EXIT FUNCTION
+        PermissionItemsHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(PermissionItemsHelperFactory__uget_FACTORYNAME((this)), PermissionItemsHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
+        EXIT FUNCTION
     PermissionItemsHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION NoAllBinarySensor__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NoAllBinarySensor__s_getInstance_0&&
     jdis = NoAllBinarySensor__clinit
-    NoAllBinarySensor__s_getInstance_0 = NoAllBinarySensor__sget_instance
-    EXIT FUNCTION
+        NoAllBinarySensor__s_getInstance_0 = NoAllBinarySensor__sget_instance
+        EXIT FUNCTION
     NoAllBinarySensor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

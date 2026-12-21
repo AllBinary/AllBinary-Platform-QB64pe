@@ -54,18 +54,18 @@ END FUNCTION
 FUNCTION GameInputMotionEventProcessorFactory__s_getInstance_0&&
     DIM l_SDK_VERSION AS _INTEGER64
     jdis = GameInputMotionEventProcessorFactory__clinit
-    l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameInputMotionEventProcessorFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_SDK_VERSION <= 4) THEN
-        GameInputMotionEventProcessorFactory__s_getInstance_0 = GameInputMotionEventProcessorAPI1__s_getInstance_0
-        EXIT FUNCTION
-    ELSE
-        GameInputMotionEventProcessorFactory__s_getInstance_0 = GameInputMotionEventProcessorAPI5__s_getInstance_0
-        EXIT FUNCTION
-    END IF
+        l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameInputMotionEventProcessorFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_SDK_VERSION <= 4) THEN
+            GameInputMotionEventProcessorFactory__s_getInstance_0 = GameInputMotionEventProcessorAPI1__s_getInstance_0
+            EXIT FUNCTION
+        ELSE
+            GameInputMotionEventProcessorFactory__s_getInstance_0 = GameInputMotionEventProcessorAPI5__s_getInstance_0
+            EXIT FUNCTION
+        END IF
     GameInputMotionEventProcessorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

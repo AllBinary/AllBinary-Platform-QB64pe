@@ -74,34 +74,34 @@ FUNCTION InputMapping__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMapping__m_getTotalMapped_0&& (this AS _INTEGER64)
-    InputMapping__m_getTotalMapped_0 = jm_size_0(InputMapping__uget_hashtable((this)))
-    EXIT FUNCTION
+        InputMapping__m_getTotalMapped_0 = jm_size_0(InputMapping__uget_hashtable((this)))
+        EXIT FUNCTION
     InputMapping__m_getTotalMapped_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMapping__m_isDefaultNew_0&& (this AS _INTEGER64)
-    InputMapping__m_isDefaultNew_0 = 0
-    EXIT FUNCTION
+        InputMapping__m_isDefaultNew_0 = 0
+        EXIT FUNCTION
     InputMapping__m_isDefaultNew_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMapping__m_getDefault_0&& (this AS _INTEGER64)
-    InputMapping__m_getDefault_0 = InputToGameKeyMapping__s_getNullInstance_0
-    EXIT FUNCTION
+        InputMapping__m_getDefault_0 = InputToGameKeyMapping__s_getNullInstance_0
+        EXIT FUNCTION
     InputMapping__m_getDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMapping__m_removeAll_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(InputMapping__uget_hashtable((this)))
-    IF (jexc <> 0) THEN
-        InputMapping__m_removeAll_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0(InputMapping__uget_mappedList((this)))
-    IF (jexc <> 0) THEN
-        InputMapping__m_removeAll_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(InputMapping__uget_hashtable((this)))
+        IF (jexc <> 0) THEN
+            InputMapping__m_removeAll_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clear_0(InputMapping__uget_mappedList((this)))
+        IF (jexc <> 0) THEN
+            InputMapping__m_removeAll_0 = 0
+            EXIT FUNCTION
+        END IF
     InputMapping__m_removeAll_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -113,63 +113,17 @@ FUNCTION InputMapping__m_remove_2__pOO&& (this AS _INTEGER64, p_input AS _INTEGE
     DIM l_list AS _INTEGER64
     l_input = p_input
     l_mappedToInput = p_mappedToInput
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_START_LABEL(CommonLabels__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_input)))
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" == "))
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_mappedToInput)))
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(InputMapping__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("InputMapping::remove"))
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_list = jm_getMappedInput_1__hO((this), (l_input))
-    IF (jexc <> 0) THEN
-        InputMapping__m_remove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_contains_1__hO((l_list), (l_mappedToInput)) <> 0) THEN
-        jdis = jm_remove_1__hO((l_list), (l_mappedToInput))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             InputMapping__m_remove_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO(InputMapping__uget_mappedList((this)), (l_mappedToInput))
+        l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             InputMapping__m_remove_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-        IF (jexc <> 0) THEN
-            InputMapping__m_remove_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Removed: "))
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_START_LABEL(CommonLabels__s_getInstance_0))
         IF (jexc <> 0) THEN
             InputMapping__m_remove_2__pOO = 0
             EXIT FUNCTION
@@ -194,49 +148,95 @@ FUNCTION InputMapping__m_remove_2__pOO&& (this AS _INTEGER64, p_input AS _INTEGE
             InputMapping__m_remove_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        l_list = jm_getMappedInput_1__hO((this), (l_input))
         IF (jexc <> 0) THEN
             InputMapping__m_remove_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Not Deleted: "))
-        IF (jexc <> 0) THEN
-            InputMapping__m_remove_2__pOO = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hO((l_list), (l_mappedToInput)) <> 0) THEN
+            jdis = jm_remove_1__hO((l_list), (l_mappedToInput))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_remove_1__hO(InputMapping__uget_mappedList((this)), (l_mappedToInput))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Removed: "))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_input)))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" == "))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_mappedToInput)))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(InputMapping__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("InputMapping::remove"))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Not Deleted: "))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_input)))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" == "))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_mappedToInput)))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(InputMapping__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("InputMapping::remove"))
+            IF (jexc <> 0) THEN
+                InputMapping__m_remove_2__pOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_input)))
-        IF (jexc <> 0) THEN
-            InputMapping__m_remove_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" == "))
-        IF (jexc <> 0) THEN
-            InputMapping__m_remove_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), (l_mappedToInput)))
-        IF (jexc <> 0) THEN
-            InputMapping__m_remove_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_putF_3__hSOS(InputMapping__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("InputMapping::remove"))
-        IF (jexc <> 0) THEN
-            InputMapping__m_remove_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     InputMapping__m_remove_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMapping__m_addMapping_1__pO&& (this AS _INTEGER64, p_inputToGameKeyMapping AS _INTEGER64)
     DIM l_inputToGameKeyMapping AS _INTEGER64
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(InputMapping__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        InputMapping__m_addMapping_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(InputMapping__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            InputMapping__m_addMapping_1__pO = 0
+            EXIT FUNCTION
+        END IF
     InputMapping__m_addMapping_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -246,31 +246,31 @@ FUNCTION InputMapping__m_add_2__pOO&& (this AS _INTEGER64, p_input AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_input = p_input
     l_mappedToInput = p_mappedToInput
-    l_list = jm_getMappedInput_1__hO((this), (l_input))
-    IF (jexc <> 0) THEN
-        InputMapping__m_add_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_contains_1__hO((l_list), (l_mappedToInput))) <> 0) THEN
-        jdis = jm_add_1__hO((l_list), (l_mappedToInput))
+        l_list = jm_getMappedInput_1__hO((this), (l_input))
         IF (jexc <> 0) THEN
             InputMapping__m_add_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(InputMapping__uget_mappedList((this)), (l_mappedToInput))
-        IF (jexc <> 0) THEN
-            InputMapping__m_add_2__pOO = 0
-            EXIT FUNCTION
+        IF (jnot(jm_contains_1__hO((l_list), (l_mappedToInput))) <> 0) THEN
+            jdis = jm_add_1__hO((l_list), (l_mappedToInput))
+            IF (jexc <> 0) THEN
+                InputMapping__m_add_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_add_1__hO(InputMapping__uget_mappedList((this)), (l_mappedToInput))
+            IF (jexc <> 0) THEN
+                InputMapping__m_add_2__pOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     InputMapping__m_add_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMapping__m_isMapped_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    InputMapping__m_isMapped_1__pO = jm_contains_1__hO(InputMapping__uget_mappedList((this)), (l_input))
-    EXIT FUNCTION
+        InputMapping__m_isMapped_1__pO = jm_contains_1__hO(InputMapping__uget_mappedList((this)), (l_input))
+        EXIT FUNCTION
     InputMapping__m_isMapped_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -279,33 +279,33 @@ FUNCTION InputMapping__m_getMappedInput_1__pO&& (this AS _INTEGER64, p_id AS _IN
     DIM l_mappingInputCanBeNullList AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_id = p_id
-    l_mappingInputCanBeNullList = jm_get_1__hO(InputMapping__uget_hashtable((this)), (l_id))
-    IF (jexc <> 0) THEN
-        InputMapping__m_getMappedInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_mappingInputCanBeNullList = 0) THEN
-        l_list = BasicArrayListD__new_0
+        l_mappingInputCanBeNullList = jm_get_1__hO(InputMapping__uget_hashtable((this)), (l_id))
         IF (jexc <> 0) THEN
             InputMapping__m_getMappedInput_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hOO(InputMapping__uget_hashtable((this)), (l_id), (l_list))
-        IF (jexc <> 0) THEN
-            InputMapping__m_getMappedInput_1__pO = 0
+        IF (l_mappingInputCanBeNullList = 0) THEN
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                InputMapping__m_getMappedInput_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_2__hOO(InputMapping__uget_hashtable((this)), (l_id), (l_list))
+            IF (jexc <> 0) THEN
+                InputMapping__m_getMappedInput_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            InputMapping__m_getMappedInput_1__pO = l_list
             EXIT FUNCTION
         END IF
-        InputMapping__m_getMappedInput_1__pO = l_list
+        InputMapping__m_getMappedInput_1__pO = l_mappingInputCanBeNullList
         EXIT FUNCTION
-    END IF
-    InputMapping__m_getMappedInput_1__pO = l_mappingInputCanBeNullList
-    EXIT FUNCTION
     InputMapping__m_getMappedInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputMapping__m_getHashtable_0&& (this AS _INTEGER64)
-    InputMapping__m_getHashtable_0 = InputMapping__uget_hashtable((this))
-    EXIT FUNCTION
+        InputMapping__m_getHashtable_0 = InputMapping__uget_hashtable((this))
+        EXIT FUNCTION
     InputMapping__m_getHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION

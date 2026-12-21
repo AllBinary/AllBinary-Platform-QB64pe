@@ -51,8 +51,8 @@ FUNCTION DestroyEventCircularStaticPool__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION DestroyEventCircularStaticPool__s_getInstance_0&&
     jdis = DestroyEventCircularStaticPool__clinit
-    DestroyEventCircularStaticPool__s_getInstance_0 = DestroyEventCircularStaticPool__sget_instance
-    EXIT FUNCTION
+        DestroyEventCircularStaticPool__s_getInstance_0 = DestroyEventCircularStaticPool__sget_instance
+        EXIT FUNCTION
     DestroyEventCircularStaticPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,11 +81,11 @@ END FUNCTION
 FUNCTION DestroyEventCircularStaticPool__m_init_1__pO&& (this AS _INTEGER64, p_combatGameCanvas AS _INTEGER64)
     DIM l_combatGameCanvas AS _INTEGER64
     l_combatGameCanvas = p_combatGameCanvas
-    jdis = jm_initAllBinaryEventCircularPool_1__hO(DestroyEventCircularStaticPool__uget_EVENT_POOL((this)), DestroyEventFactory__new_1((l_combatGameCanvas)))
-    IF (jexc <> 0) THEN
-        DestroyEventCircularStaticPool__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_initAllBinaryEventCircularPool_1__hO(DestroyEventCircularStaticPool__uget_EVENT_POOL((this)), DestroyEventFactory__new_1((l_combatGameCanvas)))
+        IF (jexc <> 0) THEN
+            DestroyEventCircularStaticPool__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     DestroyEventCircularStaticPool__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -93,18 +93,18 @@ FUNCTION DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO&& (this AS 
     DIM l_layerInterface AS _INTEGER64
     DIM l_destroyedEvent AS _INTEGER64
     l_layerInterface = p_layerInterface
-    l_destroyedEvent = jm_getNextInstance_0(DestroyEventCircularStaticPool__uget_EVENT_POOL((this)))
-    IF (jexc <> 0) THEN
-        DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = 0
+        l_destroyedEvent = jm_getNextInstance_0(DestroyEventCircularStaticPool__uget_EVENT_POOL((this)))
+        IF (jexc <> 0) THEN
+            DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLayerInterfaceForCircularStaticPool_1__hO((l_destroyedEvent), (l_layerInterface))
+        IF (jexc <> 0) THEN
+            DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = l_destroyedEvent
         EXIT FUNCTION
-    END IF
-    jdis = jm_setLayerInterfaceForCircularStaticPool_1__hO((l_destroyedEvent), (l_layerInterface))
-    IF (jexc <> 0) THEN
-        DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = l_destroyedEvent
-    EXIT FUNCTION
     DestroyEventCircularStaticPool__m_getInstanceForLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

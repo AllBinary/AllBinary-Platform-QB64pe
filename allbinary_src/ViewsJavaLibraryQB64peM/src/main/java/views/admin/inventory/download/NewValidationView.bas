@@ -33,22 +33,22 @@ END FUNCTION
 FUNCTION NewValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = DownloadableInventoryItemView__init_2((this), (l_transformInfoInterface), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        NewValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NewValidationView__initFields((this))
-    jdis = NewValidationView__uset_itemInterface((this), BasicItem__new_0)
-    IF (jexc <> 0) THEN
-        NewValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NewValidationView__uset_downloadableItem((this), DownloadableItem__new_1(jm_getId_0(NewValidationView__uget_itemInterface((this)))))
-    IF (jexc <> 0) THEN
-        NewValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = DownloadableInventoryItemView__init_2((this), (l_transformInfoInterface), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            NewValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NewValidationView__initFields((this))
+        jdis = NewValidationView__uset_itemInterface((this), BasicItem__new_0)
+        IF (jexc <> 0) THEN
+            NewValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NewValidationView__uset_downloadableItem((this), DownloadableItem__new_1(jm_getId_0(NewValidationView__uget_itemInterface((this)))))
+        IF (jexc <> 0) THEN
+            NewValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     NewValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,43 +66,43 @@ FUNCTION NewValidationView__new_1&& (p_transformInfoInterface AS _INTEGER64)
 END FUNCTION
 FUNCTION NewValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        NewValidationView__m_isValid_0 = 1
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        NewValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
+        DO
+            NewValidationView__m_isValid_0 = 1
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            NewValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
     NewValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    NewValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        NewValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     NewValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    NewValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        NewValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     NewValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewValidationView__m_validationInfo_0&& (this AS _INTEGER64)
-    NewValidationView__m_validationInfo_0 = jr_str("Error Creating New Downloadable Item")
-    EXIT FUNCTION
+        NewValidationView__m_validationInfo_0 = jr_str("Error Creating New Downloadable Item")
+        EXIT FUNCTION
     NewValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    NewValidationView__m_getTransformInfoInterface_0 = DownloadableInventoryItemView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        NewValidationView__m_getTransformInfoInterface_0 = DownloadableInventoryItemView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     NewValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

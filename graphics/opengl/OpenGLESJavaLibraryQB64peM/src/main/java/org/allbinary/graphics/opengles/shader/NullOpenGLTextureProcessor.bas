@@ -66,8 +66,8 @@ FUNCTION NullOpenGLTextureProcessor__new_0&&
 END FUNCTION
 FUNCTION NullOpenGLTextureProcessor__s_getInstance_0&&
     jdis = NullOpenGLTextureProcessor__clinit
-    NullOpenGLTextureProcessor__s_getInstance_0 = NullOpenGLTextureProcessor__sget_instance
-    EXIT FUNCTION
+        NullOpenGLTextureProcessor__s_getInstance_0 = NullOpenGLTextureProcessor__sget_instance
+        EXIT FUNCTION
     NullOpenGLTextureProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

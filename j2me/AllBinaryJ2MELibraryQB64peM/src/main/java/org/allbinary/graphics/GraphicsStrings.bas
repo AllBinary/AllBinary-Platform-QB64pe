@@ -107,8 +107,8 @@ FUNCTION GraphicsStrings__new_0&&
 END FUNCTION
 FUNCTION GraphicsStrings__s_getInstance_0&&
     jdis = GraphicsStrings__clinit
-    GraphicsStrings__s_getInstance_0 = GraphicsStrings__sget_instance
-    EXIT FUNCTION
+        GraphicsStrings__s_getInstance_0 = GraphicsStrings__sget_instance
+        EXIT FUNCTION
     GraphicsStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

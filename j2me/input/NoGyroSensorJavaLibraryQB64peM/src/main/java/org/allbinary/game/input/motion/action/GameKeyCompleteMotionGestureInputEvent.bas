@@ -48,12 +48,12 @@ FUNCTION GameKeyCompleteMotionGestureInputEvent__init_3&& (this AS _INTEGER64, p
     l_name = p_name
     l_motionGestureInput = p_motionGestureInput
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
-    jdis = CompleteMotionGestureInputEvent__init_2((this), (l_name), (l_motionGestureInput))
-    IF (jexc <> 0) THEN
-        GameKeyCompleteMotionGestureInputEvent__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameKeyCompleteMotionGestureInputEvent__initFields((this))
+        jdis = CompleteMotionGestureInputEvent__init_2((this), (l_name), (l_motionGestureInput))
+        IF (jexc <> 0) THEN
+            GameKeyCompleteMotionGestureInputEvent__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameKeyCompleteMotionGestureInputEvent__initFields((this))
     GameKeyCompleteMotionGestureInputEvent__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,8 +70,8 @@ FUNCTION GameKeyCompleteMotionGestureInputEvent__new_3&& (p_name AS _INTEGER64, 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyCompleteMotionGestureInputEvent__m_getSourceId_0&& (this AS _INTEGER64)
-    GameKeyCompleteMotionGestureInputEvent__m_getSourceId_0 = 0
-    EXIT FUNCTION
+        GameKeyCompleteMotionGestureInputEvent__m_getSourceId_0 = 0
+        EXIT FUNCTION
     GameKeyCompleteMotionGestureInputEvent__m_getSourceId_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,26 +82,26 @@ END FUNCTION
 FUNCTION GameKeyCompleteMotionGestureInputEvent__m_setGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = GameKeyCompleteMotionGestureInputEvent__uset_gameKeyEvent((this), (l_gameKeyEvent))
+        jdis = GameKeyCompleteMotionGestureInputEvent__uset_gameKeyEvent((this), (l_gameKeyEvent))
     GameKeyCompleteMotionGestureInputEvent__m_setGameKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyCompleteMotionGestureInputEvent__m_getGameKeyEvent_0&& (this AS _INTEGER64)
-    GameKeyCompleteMotionGestureInputEvent__m_getGameKeyEvent_0 = GameKeyCompleteMotionGestureInputEvent__uget_gameKeyEvent((this))
-    EXIT FUNCTION
+        GameKeyCompleteMotionGestureInputEvent__m_getGameKeyEvent_0 = GameKeyCompleteMotionGestureInputEvent__uget_gameKeyEvent((this))
+        EXIT FUNCTION
     GameKeyCompleteMotionGestureInputEvent__m_getGameKeyEvent_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyCompleteMotionGestureInputEvent__m_setGameKey_1__pO&& (this AS _INTEGER64, p_gameKey AS _INTEGER64)
     DIM l_gameKey AS _INTEGER64
     l_gameKey = p_gameKey
-    jdis = GameKeyCompleteMotionGestureInputEvent__uset_gameKey((this), (l_gameKey))
+        jdis = GameKeyCompleteMotionGestureInputEvent__uset_gameKey((this), (l_gameKey))
     GameKeyCompleteMotionGestureInputEvent__m_setGameKey_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyCompleteMotionGestureInputEvent__m_getGameKey_0&& (this AS _INTEGER64)
-    GameKeyCompleteMotionGestureInputEvent__m_getGameKey_0 = GameKeyCompleteMotionGestureInputEvent__uget_gameKey((this))
-    EXIT FUNCTION
+        GameKeyCompleteMotionGestureInputEvent__m_getGameKey_0 = GameKeyCompleteMotionGestureInputEvent__uget_gameKey((this))
+        EXIT FUNCTION
     GameKeyCompleteMotionGestureInputEvent__m_getGameKey_0 = 0
     EXIT FUNCTION
 END FUNCTION

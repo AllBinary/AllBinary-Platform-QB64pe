@@ -31,12 +31,12 @@ FUNCTION FontFamilyView__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FontFamilyView__init_0&& (this AS _INTEGER64)
-    jdis = CssPropertyView__init_1((this), CssProperty__new_1(jgetf_VALUE(FontFamilyData__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        FontFamilyView__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FontFamilyView__initFields((this))
+        jdis = CssPropertyView__init_1((this), CssProperty__new_1(jgetf_VALUE(FontFamilyData__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            FontFamilyView__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FontFamilyView__initFields((this))
     FontFamilyView__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,12 +55,12 @@ END FUNCTION
 FUNCTION FontFamilyView__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
     DIM l_node AS _INTEGER64
     l_node = p_node
-    jdis = CssPropertyView__init_1((this), CssProperty__new_1((l_node)))
-    IF (jexc <> 0) THEN
-        FontFamilyView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FontFamilyView__initFields((this))
+        jdis = CssPropertyView__init_1((this), CssProperty__new_1((l_node)))
+        IF (jexc <> 0) THEN
+            FontFamilyView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FontFamilyView__initFields((this))
     FontFamilyView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

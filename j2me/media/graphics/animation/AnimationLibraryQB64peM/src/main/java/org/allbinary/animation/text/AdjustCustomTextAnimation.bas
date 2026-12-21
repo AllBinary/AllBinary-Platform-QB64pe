@@ -42,14 +42,14 @@ FUNCTION AdjustCustomTextAnimation__init_5&& (this AS _INTEGER64, p_text AS _INT
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = CustomTextAnimation__init_3((this), (l_text), (l_fontSize), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AdjustCustomTextAnimation__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdjustCustomTextAnimation__initFields((this))
-    jdis = AdjustCustomTextAnimation__uset_dx((this), (l_dx))
-    jdis = AdjustCustomTextAnimation__uset_dy((this), (l_dy))
+        jdis = CustomTextAnimation__init_3((this), (l_text), (l_fontSize), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AdjustCustomTextAnimation__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdjustCustomTextAnimation__initFields((this))
+        jdis = AdjustCustomTextAnimation__uset_dx((this), (l_dx))
+        jdis = AdjustCustomTextAnimation__uset_dy((this), (l_dy))
     AdjustCustomTextAnimation__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,28 +66,28 @@ FUNCTION AdjustCustomTextAnimation__new_5&& (p_text AS _INTEGER64, p_fontSize AS
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustCustomTextAnimation__m_getDx_0&& (this AS _INTEGER64)
-    AdjustCustomTextAnimation__m_getDx_0 = AdjustCustomTextAnimation__uget_dx((this))
-    EXIT FUNCTION
+        AdjustCustomTextAnimation__m_getDx_0 = AdjustCustomTextAnimation__uget_dx((this))
+        EXIT FUNCTION
     AdjustCustomTextAnimation__m_getDx_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustCustomTextAnimation__m_setDx_1__pI&& (this AS _INTEGER64, p_dx AS _INTEGER64)
     DIM l_dx AS _INTEGER64
     l_dx = p_dx
-    jdis = AdjustCustomTextAnimation__uset_dx((this), (l_dx))
+        jdis = AdjustCustomTextAnimation__uset_dx((this), (l_dx))
     AdjustCustomTextAnimation__m_setDx_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustCustomTextAnimation__m_getDy_0&& (this AS _INTEGER64)
-    AdjustCustomTextAnimation__m_getDy_0 = AdjustCustomTextAnimation__uget_dy((this))
-    EXIT FUNCTION
+        AdjustCustomTextAnimation__m_getDy_0 = AdjustCustomTextAnimation__uget_dy((this))
+        EXIT FUNCTION
     AdjustCustomTextAnimation__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustCustomTextAnimation__m_setDy_1__pI&& (this AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_dy AS _INTEGER64
     l_dy = p_dy
-    jdis = AdjustCustomTextAnimation__uset_dy((this), (l_dy))
+        jdis = AdjustCustomTextAnimation__uset_dy((this), (l_dy))
     AdjustCustomTextAnimation__m_setDy_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,11 +98,11 @@ FUNCTION AdjustCustomTextAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = CustomTextAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustCustomTextAnimation__uget_dx((this)))), ji((l_y + AdjustCustomTextAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AdjustCustomTextAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CustomTextAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustCustomTextAnimation__uget_dx((this)))), ji((l_y + AdjustCustomTextAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AdjustCustomTextAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AdjustCustomTextAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

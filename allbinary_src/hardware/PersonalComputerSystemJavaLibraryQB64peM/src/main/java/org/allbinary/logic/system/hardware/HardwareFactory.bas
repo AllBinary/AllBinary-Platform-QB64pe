@@ -45,8 +45,8 @@ FUNCTION HardwareFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HardwareFactory__s_getInstance_0&&
     jdis = HardwareFactory__clinit
-    HardwareFactory__s_getInstance_0 = HardwareFactory__sget_instance
-    EXIT FUNCTION
+        HardwareFactory__s_getInstance_0 = HardwareFactory__sget_instance
+        EXIT FUNCTION
     HardwareFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,37 +78,37 @@ FUNCTION HardwareFactory__s_getInstance_1__pO&& (p_os AS _INTEGER64)
     DIM l_e AS _INTEGER64
     jdis = HardwareFactory__clinit
     l_os = p_os
-    DO
-        l_operatingSystems = OperatingSystems__s_getInstance_0
-        IF (jexc <> 0) THEN
+        DO
+            l_operatingSystems = OperatingSystems__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_compareTo_1__hS(jm_getName_0((l_os)), jgetf_LINUX((l_operatingSystems))) = 0) THEN
+                HardwareFactory__s_getInstance_1__pO = LinuxHardware__new_0
+                EXIT FUNCTION
+            ELSEIF (jm_indexOf_1__hS(jm_getName_0((l_os)), jgetf_WINDOWS((l_operatingSystems))) >= 0) THEN
+                HardwareFactory__s_getInstance_1__pO = WindowsHardware__new_0
+                EXIT FUNCTION
+            END IF
+            jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0((l_os)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow((l_e))
+            IF (jexc <> 0) THEN
+                HardwareFactory__s_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        IF (jm_compareTo_1__hS(jm_getName_0((l_os)), jgetf_LINUX((l_operatingSystems))) = 0) THEN
-            HardwareFactory__s_getInstance_1__pO = LinuxHardware__new_0
-            EXIT FUNCTION
-        ELSEIF (jm_indexOf_1__hS(jm_getName_0((l_os)), jgetf_WINDOWS((l_operatingSystems))) >= 0) THEN
-            HardwareFactory__s_getInstance_1__pO = WindowsHardware__new_0
-            EXIT FUNCTION
-        END IF
-        jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0((l_os)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             HardwareFactory__s_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        HardwareFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
     HardwareFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

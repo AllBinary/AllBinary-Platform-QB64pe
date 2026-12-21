@@ -40,11 +40,11 @@ FUNCTION BufferedLineReader__init_1&& (this AS _INTEGER64, p_file AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = BufferedLineReader__initFields((this))
-    jdis = BufferedLineReader__uset_tmpIn((this), BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO((l_file)))))
-    IF (jexc <> 0) THEN
-        BufferedLineReader__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BufferedLineReader__uset_tmpIn((this), BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO((l_file)))))
+        IF (jexc <> 0) THEN
+            BufferedLineReader__init_1 = 0
+            EXIT FUNCTION
+        END IF
     BufferedLineReader__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,26 +67,26 @@ FUNCTION BufferedLineReader__m_readUpToLines_1__pL&& (this AS _INTEGER64, p_read
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedLineReader__m_readLine_0&& (this AS _INTEGER64)
-    BufferedLineReader__m_readLine_0 = jm_readLine_0(BufferedLineReader__uget_tmpIn((this)))
-    EXIT FUNCTION
+        BufferedLineReader__m_readLine_0 = jm_readLine_0(BufferedLineReader__uget_tmpIn((this)))
+        EXIT FUNCTION
     BufferedLineReader__m_readLine_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedLineReader__m_ready_0&& (this AS _INTEGER64)
-    BufferedLineReader__m_ready_0 = jm_ready_0(BufferedLineReader__uget_tmpIn((this)))
-    EXIT FUNCTION
+        BufferedLineReader__m_ready_0 = jm_ready_0(BufferedLineReader__uget_tmpIn((this)))
+        EXIT FUNCTION
     BufferedLineReader__m_ready_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedLineReader__m_getSize_0&& (this AS _INTEGER64)
-    BufferedLineReader__m_getSize_0 = 0
-    EXIT FUNCTION
+        BufferedLineReader__m_getSize_0 = 0
+        EXIT FUNCTION
     BufferedLineReader__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BufferedLineReader__m_getCurrent_0&& (this AS _INTEGER64)
-    BufferedLineReader__m_getCurrent_0 = 0
-    EXIT FUNCTION
+        BufferedLineReader__m_getCurrent_0 = 0
+        EXIT FUNCTION
     BufferedLineReader__m_getCurrent_0 = 0
     EXIT FUNCTION
 END FUNCTION

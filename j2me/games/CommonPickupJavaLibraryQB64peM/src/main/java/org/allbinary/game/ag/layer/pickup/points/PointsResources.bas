@@ -88,8 +88,8 @@ FUNCTION PointsResources__new_0&&
 END FUNCTION
 FUNCTION PointsResources__s_getInstance_0&&
     jdis = PointsResources__clinit
-    PointsResources__s_getInstance_0 = PointsResources__sget_SINGLETON
-    EXIT FUNCTION
+        PointsResources__s_getInstance_0 = PointsResources__sget_SINGLETON
+        EXIT FUNCTION
     PointsResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

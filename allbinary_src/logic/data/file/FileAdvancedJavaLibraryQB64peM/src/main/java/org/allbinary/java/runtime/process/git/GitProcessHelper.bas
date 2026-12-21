@@ -51,8 +51,8 @@ FUNCTION GitProcessHelper__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GitProcessHelper__s_getInstance_0&&
     jdis = GitProcessHelper__clinit
-    GitProcessHelper__s_getInstance_0 = GitProcessHelper__sget_instance
-    EXIT FUNCTION
+        GitProcessHelper__s_getInstance_0 = GitProcessHelper__sget_instance
+        EXIT FUNCTION
     GitProcessHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,22 +66,22 @@ FUNCTION GitProcessHelper__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GitProcessHelper__initFields((this))
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GitProcessHelper__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GitProcessHelper__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_THIS_IS_SLOW = jr_str("This is slow consider path exclusion instead")
-    jdis = jm_putF_3__hSOS((l_logUtil), (l_THIS_IS_SLOW), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        GitProcessHelper__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GitProcessHelper__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GitProcessHelper__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_THIS_IS_SLOW = jr_str("This is slow consider path exclusion instead")
+        jdis = jm_putF_3__hSOS((l_logUtil), (l_THIS_IS_SLOW), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            GitProcessHelper__init_0 = 0
+            EXIT FUNCTION
+        END IF
     GitProcessHelper__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,8 +102,8 @@ FUNCTION GitProcessHelper__m_trackedFiles_2__pSS&& (this AS _INTEGER64, p_rootAs
     DIM l_pathspec AS _INTEGER64
     l_rootAsString = p_rootAsString
     l_pathspec = p_pathspec
-    GitProcessHelper__m_trackedFiles_2__pSS = jm_trackedFiles_3__hSSS((this), (l_rootAsString), (l_pathspec), jr_str(".java"))
-    EXIT FUNCTION
+        GitProcessHelper__m_trackedFiles_2__pSS = jm_trackedFiles_3__hSSS((this), (l_rootAsString), (l_pathspec), jr_str(".java"))
+        EXIT FUNCTION
     GitProcessHelper__m_trackedFiles_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,69 +118,70 @@ FUNCTION GitProcessHelper__m_trackedFiles_3__pSSS&& (this AS _INTEGER64, p_rootA
     DIM l_start AS _INTEGER64
     DIM l_relativePath AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78428 AS _INTEGER64
+    DIM jfirst_N78436 AS _INTEGER64
     l_rootAsString = p_rootAsString
     l_pathspec = p_pathspec
     l_suffix = p_suffix
-    l_process = jm_start_0(jm_redirectError_1__hU(ProcessBuilder__new_7(jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings((this))), (l_rootAsString), jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE(GitProcessHelper__uget_trackedStrings((this))), jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings((this))), (l_pathspec)), jgetf_INHERIT(ProcessBuilder__sget_Redirect)))
-    IF (jexc <> 0) THEN
-        GitProcessHelper__m_trackedFiles_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_output = jm_readAllBytes_0(jm_getInputStream_0((l_process)))
-    IF (jexc <> 0) THEN
-        GitProcessHelper__m_trackedFiles_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_exitCode = jm_waitFor_0((l_process))
-    IF (jexc <> 0) THEN
-        GitProcessHelper__m_trackedFiles_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_exitCode <> 0) THEN
-        jdis = jthrow(IllegalStateException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("git ls-files failed for ")), (l_rootAsString)), jr_str(" with exit code ")), (l_exitCode)))))
+        l_process = jm_start_0(jm_redirectError_1__hU(ProcessBuilder__new_7(jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings((this))), (l_rootAsString), jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE(GitProcessHelper__uget_trackedStrings((this))), jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings((this))), (l_pathspec)), jgetf_INHERIT(ProcessBuilder__sget_Redirect)))
         IF (jexc <> 0) THEN
             GitProcessHelper__m_trackedFiles_3__pSSS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_files = ArrayList__new_0
-    IF (jexc <> 0) THEN
-        GitProcessHelper__m_trackedFiles_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_start = 0
-    l_relativePath = 0
-    l_index = 0
-    jfirst_N78428 = -1
-    DO
-        IF (NOT jfirst_N78428) THEN
-            l_index = ji((l_index + 1))
+        l_output = jm_readAllBytes_0(jm_getInputStream_0((l_process)))
+        IF (jexc <> 0) THEN
+            GitProcessHelper__m_trackedFiles_3__pSSS = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N78428 = 0
-        IF (NOT (l_index < jr_alen((l_output)))) THEN
-            EXIT DO
+        l_exitCode = jm_waitFor_0((l_process))
+        IF (jexc <> 0) THEN
+            GitProcessHelper__m_trackedFiles_3__pSSS = 0
+            EXIT FUNCTION
         END IF
-        IF (jr_aget((l_output), (l_index)) = 0) THEN
-            l_relativePath = jr_newString1((l_output))
+        IF (l_exitCode <> 0) THEN
+            jdis = jthrow(IllegalStateException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("git ls-files failed for ")), (l_rootAsString)), jr_str(" with exit code ")), (l_exitCode)))))
             IF (jexc <> 0) THEN
-                EXIT DO
+                GitProcessHelper__m_trackedFiles_3__pSSS = 0
+                EXIT FUNCTION
             END IF
-            IF (jm_endsWith_1__hS((l_relativePath), (l_suffix)) <> 0) THEN
-                jdis = jm_add_1__hS((l_files), (l_relativePath))
+        END IF
+        l_files = ArrayList__new_0
+        IF (jexc <> 0) THEN
+            GitProcessHelper__m_trackedFiles_3__pSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_start = 0
+        l_relativePath = 0
+        
+            l_index = 0
+            jfirst_N78436 = -1
+            DO
+                IF (NOT jfirst_N78436) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N78436 = 0
+                IF (NOT (l_index < jr_alen((l_output)))) THEN
+                    EXIT DO
+                END IF
+            IF (jr_aget((l_output), (l_index)) = 0) THEN
+                l_relativePath = jr_newString1((l_output))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                IF (jm_endsWith_1__hS((l_relativePath), (l_suffix)) <> 0) THEN
+                    jdis = jm_add_1__hS((l_files), (l_relativePath))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                l_start = ji((l_index + 1))
             END IF
-            l_start = ji((l_index + 1))
+            LOOP
+        IF (jexc <> 0) THEN
+            GitProcessHelper__m_trackedFiles_3__pSSS = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GitProcessHelper__m_trackedFiles_3__pSSS = 0
+        GitProcessHelper__m_trackedFiles_3__pSSS = l_files
         EXIT FUNCTION
-    END IF
-    GitProcessHelper__m_trackedFiles_3__pSSS = l_files
-    EXIT FUNCTION
     GitProcessHelper__m_trackedFiles_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -191,37 +192,37 @@ FUNCTION GitProcessHelper__m_isTracked_1__pO&& (this AS _INTEGER64, p_file AS _I
     DIM l_process AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_file = p_file
-    DO
-        l_nativeFile = AbFileNativeUtil__s_get_1__hO((l_file))
-        IF (jexc <> 0) THEN
+        DO
+            l_nativeFile = AbFileNativeUtil__s_get_1__hO((l_file))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_parentFile = jm_getParentFile_0((l_nativeFile))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_process = jm_start_0(jm_redirectErrorStream_1__hZ(ProcessBuilder__new_7(jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings((this))), jm_getPath_0((l_parentFile)), jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_ERROR_UNMATCH_OPTION(GitProcessHelper__uget_trackedStrings((this))), jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings((this))), jm_getName_0((l_nativeFile))), 1))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_readAllBytes_0(jm_getInputStream_0((l_process)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            GitProcessHelper__m_isTracked_1__pO = (-(jm_waitFor_0((l_process)) = 0))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            GitProcessHelper__m_isTracked_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_parentFile = jm_getParentFile_0((l_nativeFile))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GitProcessHelper__m_isTracked_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_process = jm_start_0(jm_redirectErrorStream_1__hZ(ProcessBuilder__new_7(jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings((this))), jm_getPath_0((l_parentFile)), jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings((this))), jgetf_ERROR_UNMATCH_OPTION(GitProcessHelper__uget_trackedStrings((this))), jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings((this))), jm_getName_0((l_nativeFile))), 1))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_readAllBytes_0(jm_getInputStream_0((l_process)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        GitProcessHelper__m_isTracked_1__pO = (-(jm_waitFor_0((l_process)) = 0))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        GitProcessHelper__m_isTracked_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        GitProcessHelper__m_isTracked_1__pO = 0
-        EXIT FUNCTION
-    END IF
     GitProcessHelper__m_isTracked_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

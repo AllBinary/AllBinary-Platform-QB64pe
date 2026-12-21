@@ -72,43 +72,43 @@ FUNCTION LockedFeatureNotificationUtil__new_0&&
 END FUNCTION
 FUNCTION LockedFeatureNotificationUtil__s_getInstance_0&&
     jdis = LockedFeatureNotificationUtil__clinit
-    LockedFeatureNotificationUtil__s_getInstance_0 = LockedFeatureNotificationUtil__sget_instance
-    EXIT FUNCTION
+        LockedFeatureNotificationUtil__s_getInstance_0 = LockedFeatureNotificationUtil__sget_instance
+        EXIT FUNCTION
     LockedFeatureNotificationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockedFeatureNotificationUtil__m_fire_0&& (this AS _INTEGER64)
-    jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        LockedFeatureNotificationUtil__m_fire_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, LockedFeatureNotificationUtil__uget_gameNotificationEvent((this)))
-    IF (jexc <> 0) THEN
-        LockedFeatureNotificationUtil__m_fire_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            LockedFeatureNotificationUtil__m_fire_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, LockedFeatureNotificationUtil__uget_gameNotificationEvent((this)))
+        IF (jexc <> 0) THEN
+            LockedFeatureNotificationUtil__m_fire_0 = 0
+            EXIT FUNCTION
+        END IF
     LockedFeatureNotificationUtil__m_fire_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockedFeatureNotificationUtil__m_fireWithColor_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-    jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        LockedFeatureNotificationUtil__m_fireWithColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setBasicColorP_1__hO(LockedFeatureNotificationUtil__uget_gameNotificationEvent((this)), (l_basicColor))
-    IF (jexc <> 0) THEN
-        LockedFeatureNotificationUtil__m_fireWithColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, LockedFeatureNotificationUtil__uget_gameNotificationEvent((this)))
-    IF (jexc <> 0) THEN
-        LockedFeatureNotificationUtil__m_fireWithColor_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hU(PrimaryPlayerQueueFactory__s_getInstance_0, ErrorSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            LockedFeatureNotificationUtil__m_fireWithColor_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setBasicColorP_1__hO(LockedFeatureNotificationUtil__uget_gameNotificationEvent((this)), (l_basicColor))
+        IF (jexc <> 0) THEN
+            LockedFeatureNotificationUtil__m_fireWithColor_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, LockedFeatureNotificationUtil__uget_gameNotificationEvent((this)))
+        IF (jexc <> 0) THEN
+            LockedFeatureNotificationUtil__m_fireWithColor_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LockedFeatureNotificationUtil__m_fireWithColor_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

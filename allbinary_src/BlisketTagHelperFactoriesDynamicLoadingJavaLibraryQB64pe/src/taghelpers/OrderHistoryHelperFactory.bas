@@ -84,8 +84,8 @@ FUNCTION OrderHistoryHelperFactory__s_getInstance_2__pOO&& (p_hashMap AS _INTEGE
     jdis = OrderHistoryHelperFactory__clinit
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    OrderHistoryHelperFactory__s_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(OrderHistoryHelperFactory__uget_FACTORYNAME(0), OrderHistoryHelperFactory__uget_CLASSNAME(0), (l_hashMap), (l_pageContext))
-    EXIT FUNCTION
+        OrderHistoryHelperFactory__s_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(OrderHistoryHelperFactory__uget_FACTORYNAME(0), OrderHistoryHelperFactory__uget_CLASSNAME(0), (l_hashMap), (l_pageContext))
+        EXIT FUNCTION
     OrderHistoryHelperFactory__s_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -62,11 +62,11 @@ FUNCTION TagHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMap
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TagHelperFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TagHelperFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     TagHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

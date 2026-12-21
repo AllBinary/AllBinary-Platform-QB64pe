@@ -124,28 +124,28 @@ FUNCTION HumanRTSPlayerGameInput__init_8&& (this AS _INTEGER64, p_gameCanvas AS 
     l_layerPositionFinderInterface = p_layerPositionFinderInterface
     l_selectRTSLayerVisitorFactoryInterface = p_selectRTSLayerVisitorFactoryInterface
     l_touchButtonsBuilderFactory = p_touchButtonsBuilderFactory
-    jdis = RTSPlayerGameInput__init_7((this), (l_gameCanvas), (l_inputList), (l_playerInputId), (l_towerInfoPaintable), (l_rtsPlayerLayerInterface), (l_layerPositionFinderInterface), (l_selectRTSLayerVisitorFactoryInterface))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__init_8 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HumanRTSPlayerGameInput__initFields((this))
-    jdis = HumanRTSPlayerGameInput__uset_touchButtonsBuilderFactory((this), (l_touchButtonsBuilderFactory))
-    l_basicColorFactory = BasicColorFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__init_8 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HumanRTSPlayerGameInput__uset_notYoursGameNotificationEvent((this), GameNotificationEvent__new_5((this), jgetf_NOT_YOURS(RTSGameStrings__s_getInstance_0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, 2), jgetf_PINK((l_basicColorFactory)), jgetf_FALSE(BooleanFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__init_8 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO(BasicMotionGesturesHandler__s_getInstance_0, (this))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__init_8 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RTSPlayerGameInput__init_7((this), (l_gameCanvas), (l_inputList), (l_playerInputId), (l_towerInfoPaintable), (l_rtsPlayerLayerInterface), (l_layerPositionFinderInterface), (l_selectRTSLayerVisitorFactoryInterface))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__init_8 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HumanRTSPlayerGameInput__initFields((this))
+        jdis = HumanRTSPlayerGameInput__uset_touchButtonsBuilderFactory((this), (l_touchButtonsBuilderFactory))
+        l_basicColorFactory = BasicColorFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__init_8 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HumanRTSPlayerGameInput__uset_notYoursGameNotificationEvent((this), GameNotificationEvent__new_5((this), jgetf_NOT_YOURS(RTSGameStrings__s_getInstance_0), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, 2), jgetf_PINK((l_basicColorFactory)), jgetf_FALSE(BooleanFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__init_8 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO(BasicMotionGesturesHandler__s_getInstance_0, (this))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__init_8 = 0
+            EXIT FUNCTION
+        END IF
     HumanRTSPlayerGameInput__init_8 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -166,17 +166,17 @@ FUNCTION HumanRTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO&& (this A
     DIM l_geographicMapCompositeInterface AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-    l_geographicMapCompositeInterface = l_allBinaryGameLayerManager
-    l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setBasicColorP_1__hU(HumanRTSPlayerGameInput__uget_notYoursGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_geographicMapCompositeInterface = l_allBinaryGameLayerManager
+        l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setBasicColorP_1__hU(HumanRTSPlayerGameInput__uget_notYoursGameNotificationEvent((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HumanRTSPlayerGameInput__m_setAllBinaryGameLayerManager_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -188,95 +188,95 @@ FUNCTION HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO&& (this AS 
     DIM l_point AS _INTEGER64
     DIM l_previousRtsFormInput AS _INTEGER64
     l_layerManager = p_layerManager
-    l_motionGestureEvent = jm_get_1__hI(jm_getMotionGestureInputList_0((this)), ji((jm_size_0(jm_getMotionGestureInputList_0((this))) - 1)))
-    IF (jexc <> 0) THEN
+        l_motionGestureEvent = jm_get_1__hI(jm_getMotionGestureInputList_0((this)), ji((jm_size_0(jm_getMotionGestureInputList_0((this))) - 1)))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_motionGestureInput = jm_getMotionGesture_0((l_motionGestureEvent))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_rtsFormInput = jm_getSelectedRtsFormInput_0((this))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_motionGestureInput = HumanRTSPlayerGameInput__uget_PRESSED((this))) THEN
+            l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (jm_isInForm_1__hO(jm_getCurrentScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))), (l_point)) <> 0) THEN
+                jdis = HumanRTSPlayerGameInput__uset_isDragging((this), jm_processSticky_4__hOUOO((l_rtsFormInput), jm_getSelectedRtsLayer_0((this)), jm_getRtsPlayerLayerInterface_0((this)), (l_layerManager), (l_point)))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+        ELSEIF (l_motionGestureInput = HumanRTSPlayerGameInput__uget_RELEASED((this))) THEN
+            l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (jm_isInForm_1__hO(jm_getCurrentScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))), (l_point)) <> 0) THEN
+                jdis = jm_processAtPoint_4__hOUOO((l_rtsFormInput), jm_getSelectedRtsLayer_0((this)), jm_getRtsPlayerLayerInterface_0((this)), (l_layerManager), (l_point))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSEIF (jm_isStickyItemSelected_0((l_rtsFormInput)) <> 0) THEN
+                l_previousRtsFormInput = l_rtsFormInput
+                jdis = jm_select_1__hO((this), (l_motionGestureEvent))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_selectAllPreselected_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_processAtPoint_4__hOUOO((l_previousRtsFormInput), jm_getSelectedRtsLayer_0((this)), jm_getRtsPlayerLayerInterface_0((this)), (l_layerManager), (l_point))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_deselectAllPreselected_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = jm_select_1__hO((this), (l_motionGestureEvent))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jm_setStickyItemSelected_1__hZ((l_rtsFormInput), 0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedStickyItem_1__hU((l_rtsFormInput), ABCustomItem__s_getNullInstance_0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedStickyItemIndex_1__hI((l_rtsFormInput), (-1))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 1
+            EXIT FUNCTION
+        END IF
         HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
         EXIT FUNCTION
-    END IF
-    l_motionGestureInput = jm_getMotionGesture_0((l_motionGestureEvent))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_rtsFormInput = jm_getSelectedRtsFormInput_0((this))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_motionGestureInput = HumanRTSPlayerGameInput__uget_PRESSED((this))) THEN
-        l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jm_isInForm_1__hO(jm_getCurrentScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))), (l_point)) <> 0) THEN
-            jdis = HumanRTSPlayerGameInput__uset_isDragging((this), jm_processSticky_4__hOUOO((l_rtsFormInput), jm_getSelectedRtsLayer_0((this)), jm_getRtsPlayerLayerInterface_0((this)), (l_layerManager), (l_point)))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-    ELSEIF (l_motionGestureInput = HumanRTSPlayerGameInput__uget_RELEASED((this))) THEN
-        l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jm_isInForm_1__hO(jm_getCurrentScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))), (l_point)) <> 0) THEN
-            jdis = jm_processAtPoint_4__hOUOO((l_rtsFormInput), jm_getSelectedRtsLayer_0((this)), jm_getRtsPlayerLayerInterface_0((this)), (l_layerManager), (l_point))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        ELSEIF (jm_isStickyItemSelected_0((l_rtsFormInput)) <> 0) THEN
-            l_previousRtsFormInput = l_rtsFormInput
-            jdis = jm_select_1__hO((this), (l_motionGestureEvent))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_selectAllPreselected_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_processAtPoint_4__hOUOO((l_previousRtsFormInput), jm_getSelectedRtsLayer_0((this)), jm_getRtsPlayerLayerInterface_0((this)), (l_layerManager), (l_point))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_deselectAllPreselected_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        ELSE
-            jdis = jm_select_1__hO((this), (l_motionGestureEvent))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        jdis = jm_setStickyItemSelected_1__hZ((l_rtsFormInput), 0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setSelectedStickyItem_1__hU((l_rtsFormInput), ABCustomItem__s_getNullInstance_0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setSelectedStickyItemIndex_1__hI((l_rtsFormInput), ((-1)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 1
-        EXIT FUNCTION
-    END IF
-    HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
-    EXIT FUNCTION
     HumanRTSPlayerGameInput__m_processDraggingMotionInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -289,258 +289,260 @@ FUNCTION HumanRTSPlayerGameInput__m_makeSelection_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N100889 AS _INTEGER64
+    DIM jfirst_N101017 AS _INTEGER64
     DIM l_viewPosition AS _INTEGER64
     DIM l_gameLayer AS _INTEGER64
     DIM l_lastRTSLayer AS _INTEGER64
-    l_rtsLayerList = jgetf_rtsLayerList(jm_getPlayerOwnedRTSLayers_0(jm_getRtsPlayerLayerInterface_0((this))))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_rectX2 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_rectY2 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_rectX1 > l_rectX2) THEN
-        l_rectX2 = l_rectX1
-        l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+        l_rtsLayerList = jgetf_rtsLayerList(jm_getPlayerOwnedRTSLayers_0(jm_getRtsPlayerLayerInterface_0((this))))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_makeSelection_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (l_rectY1 > l_rectY2) THEN
-        l_rectY2 = l_rectY1
-        l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+        l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_makeSelection_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_AT((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectX1))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectY1))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectX2))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectY2))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), HumanRTSPlayerGameInput__uget_METHOD((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_rtsLayer = 0
-    l_index = ji((jm_size_0((l_rtsLayerList)) - 1))
-    jfirst_N100889 = -1
-    DO
-        IF (NOT jfirst_N100889) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N100889 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_rtsLayer = jm_get_1__hI((l_rtsLayerList), (l_index))
+        l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        l_rectX2 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
-        l_viewPosition = jm_getViewPosition_0((l_rtsLayer))
+        l_rectY2 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_POSSIBLE((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
+        IF (l_rectX1 > l_rectX2) THEN
+            l_rectX2 = l_rectX1
+            l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_rtsLayer)))
-        IF (jexc <> 0) THEN
-            EXIT DO
+        IF (l_rectY1 > l_rectY2) THEN
+            l_rectY2 = l_rectY1
+            l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_AT((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), (ji((jm_getX_0((l_viewPosition)) + jm_getHalfWidth_0((l_rtsLayer))))))
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectX1))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), (ji((jm_getY_0((l_viewPosition)) + jm_getHalfHeight_0((l_rtsLayer))))))
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectY1))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectX2))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_rectY2))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), HumanRTSPlayerGameInput__uget_METHOD((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isInside_6__hIIIIII(HumanRTSPlayerGameInput__uget_rectangleCollisionUtil((this)), (l_rectX1), (l_rectY1), (l_rectX2), (l_rectY2), ji((jm_getX_0((l_viewPosition)) + jm_getHalfWidth_0((l_rtsLayer)))), ji((jm_getY_0((l_viewPosition)) + jm_getHalfHeight_0((l_rtsLayer))))) <> 0) THEN
-            jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, HumanRTSPlayerGameInput__uget_ADDING((this))), jm_getName_0((l_rtsLayer)))), (this), HumanRTSPlayerGameInput__uget_METHOD((this)))
+        l_rtsLayer = 0
+        
+            l_index = ji((jm_size_0((l_rtsLayerList)) - 1))
+            jfirst_N101017 = -1
+            DO
+                IF (NOT jfirst_N101017) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N101017 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_rtsLayer = jm_get_1__hI((l_rtsLayerList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_select_0((l_rtsLayer))
+            jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addSelectedRTSLayer_1__hO(jm_getSelectedBuildingPlayerGameInput_0((this)), (l_rtsLayer))
+            l_viewPosition = jm_getViewPosition_0((l_rtsLayer))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_gameLayer = jm_getLastSelectedRtsLayer_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_gameLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
-        l_lastRTSLayer = l_gameLayer
-        IF (jm_getScrollSelectionForm_0((l_lastRTSLayer)) <> ScrollSelectionForm__s_getNullScrollSelectionForm_0) THEN
-            jdis = jm_updateForm_2__hUU((this), jm_getScrollSelectionForm_0((l_lastRTSLayer)), jm_getRTSFormInput_0((l_lastRTSLayer)))
+            jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_POSSIBLE((this)))
             IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
-            jdis = jm_setSelectedRtsLayer_1__hO((this), (l_lastRTSLayer))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_rtsLayer)))
             IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-                EXIT FUNCTION
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_AT((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), (ji((jm_getX_0((l_viewPosition)) + jm_getHalfWidth_0((l_rtsLayer))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), HumanRTSPlayerGameInput__uget_SPACE((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), (ji((jm_getY_0((l_viewPosition)) + jm_getHalfHeight_0((l_rtsLayer))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), HumanRTSPlayerGameInput__uget_METHOD((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isInside_6__hIIIIII(HumanRTSPlayerGameInput__uget_rectangleCollisionUtil((this)), (l_rectX1), (l_rectY1), (l_rectX2), (l_rectY2), ji((jm_getX_0((l_viewPosition)) + jm_getHalfWidth_0((l_rtsLayer)))), ji((jm_getY_0((l_viewPosition)) + jm_getHalfHeight_0((l_rtsLayer))))) <> 0) THEN
+                jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, HumanRTSPlayerGameInput__uget_ADDING((this))), jm_getName_0((l_rtsLayer)))), (this), HumanRTSPlayerGameInput__uget_METHOD((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_select_0((l_rtsLayer))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_addSelectedRTSLayer_1__hO(jm_getSelectedBuildingPlayerGameInput_0((this)), (l_rtsLayer))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_gameLayer = jm_getLastSelectedRtsLayer_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_gameLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
+            l_lastRTSLayer = l_gameLayer
+            IF (jm_getScrollSelectionForm_0((l_lastRTSLayer)) <> ScrollSelectionForm__s_getNullScrollSelectionForm_0) THEN
+                jdis = jm_updateForm_2__hUU((this), jm_getScrollSelectionForm_0((l_lastRTSLayer)), jm_getRTSFormInput_0((l_lastRTSLayer)))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_setSelectedRtsLayer_1__hO((this), (l_lastRTSLayer))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    jdis = jm_updatePaintable_0((this))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_makeSelection_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_updatePaintable_0((this))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_makeSelection_0 = 0
+            EXIT FUNCTION
+        END IF
     HumanRTSPlayerGameInput__m_makeSelection_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HumanRTSPlayerGameInput__m_processSelectionBoxMotionInput_1__pO&& (this AS _INTEGER64, p_layerManager AS _INTEGER64)
     DIM l_layerManager AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N102105 AS _INTEGER64
+    DIM jfirst_N102233 AS _INTEGER64
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_motionGestureInput AS _INTEGER64
     DIM l_point AS _INTEGER64
     l_layerManager = p_layerManager
-    l_index = ji((jm_size_0(jm_getMotionGestureInputList_0((this))) - 1))
-    jfirst_N102105 = -1
-    DO
-        IF (NOT jfirst_N102105) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N102105 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_motionGestureEvent = jm_get_1__hI(jm_getMotionGestureInputList_0((this)), (l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_motionGestureInput = jm_getMotionGesture_0((l_motionGestureEvent))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_motionGestureInput = jgetf_PRESSED(HumanRTSPlayerGameInput__uget_touchMotionGestureFactory((this)))) THEN
-            jdis = HumanRTSPlayerGameInput__uset_startPoint((this), (l_point))
-            jdis = HumanRTSPlayerGameInput__uset_endPoint((this), (l_point))
-        ELSEIF (l_motionGestureInput = jgetf_RELEASED(HumanRTSPlayerGameInput__uget_touchMotionGestureFactory((this)))) THEN
-            jdis = HumanRTSPlayerGameInput__uset_endPoint((this), (l_point))
-            jdis = jm_makeSelection_0((this))
+        
+            l_index = ji((jm_size_0(jm_getMotionGestureInputList_0((this))) - 1))
+            jfirst_N102233 = -1
+            DO
+                IF (NOT jfirst_N102233) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N102233 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_motionGestureEvent = jm_get_1__hI(jm_getMotionGestureInputList_0((this)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = HumanRTSPlayerGameInput__uset_startPoint((this), jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))
+            l_motionGestureInput = jm_getMotionGesture_0((l_motionGestureEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = HumanRTSPlayerGameInput__uset_endPoint((this), jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))
+            l_point = jm_getCurrentPoint_0((l_motionGestureEvent))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        ELSE
-            jdis = HumanRTSPlayerGameInput__uset_endPoint((this), (l_point))
+            IF (l_motionGestureInput = jgetf_PRESSED(HumanRTSPlayerGameInput__uget_touchMotionGestureFactory((this)))) THEN
+                jdis = HumanRTSPlayerGameInput__uset_startPoint((this), (l_point))
+                jdis = HumanRTSPlayerGameInput__uset_endPoint((this), (l_point))
+            ELSEIF (l_motionGestureInput = jgetf_RELEASED(HumanRTSPlayerGameInput__uget_touchMotionGestureFactory((this)))) THEN
+                jdis = HumanRTSPlayerGameInput__uset_endPoint((this), (l_point))
+                jdis = jm_makeSelection_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = HumanRTSPlayerGameInput__uset_startPoint((this), jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = HumanRTSPlayerGameInput__uset_endPoint((this), jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = HumanRTSPlayerGameInput__uset_endPoint((this), (l_point))
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_processSelectionBoxMotionInput_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_processSelectionBoxMotionInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
     HumanRTSPlayerGameInput__m_processSelectionBoxMotionInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -548,28 +550,28 @@ FUNCTION HumanRTSPlayerGameInput__m_processMotionInput_1__pO&& (this AS _INTEGER
     DIM l_layerManager AS _INTEGER64
     DIM l_endDrag AS _INTEGER64
     l_layerManager = p_layerManager
-    IF (jm_size_0(jm_getMotionGestureInputList_0((this))) > 0) THEN
-        l_endDrag = jm_processDraggingMotionInput_1__hO((this), (l_layerManager))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_processMotionInput_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jnot(HumanRTSPlayerGameInput__uget_isDragging((this))) <> 0) THEN
-            jdis = jm_processSelectionBoxMotionInput_1__hO((this), (l_layerManager))
+        IF (jm_size_0(jm_getMotionGestureInputList_0((this))) > 0) THEN
+            l_endDrag = jm_processDraggingMotionInput_1__hO((this), (l_layerManager))
             IF (jexc <> 0) THEN
                 HumanRTSPlayerGameInput__m_processMotionInput_1__pO = 0
                 EXIT FUNCTION
             END IF
+            IF (jnot(HumanRTSPlayerGameInput__uget_isDragging((this))) <> 0) THEN
+                jdis = jm_processSelectionBoxMotionInput_1__hO((this), (l_layerManager))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_processMotionInput_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            IF (l_endDrag <> 0) THEN
+                jdis = HumanRTSPlayerGameInput__uset_isDragging((this), 0)
+            END IF
         END IF
-        IF (l_endDrag <> 0) THEN
-            jdis = HumanRTSPlayerGameInput__uset_isDragging((this), 0)
+        jdis = jm_clear_0(jm_getMotionGestureInputList_0((this)))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_processMotionInput_1__pO = 0
+            EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_clear_0(jm_getMotionGestureInputList_0((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_processMotionInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
     HumanRTSPlayerGameInput__m_processMotionInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -577,26 +579,26 @@ FUNCTION HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO&& (this AS _IN
     DIM l_selectedRtsFormInput AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     l_selectedRtsFormInput = p_selectedRtsFormInput
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(CommonLabels__s_getInstance_0)), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_selectedRtsFormInput)))), (this), jr_str("setSelectedRtsFormInput"))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RTSPlayerGameInput__m_setSelectedRtsFormInput_1__hO((this), (l_selectedRtsFormInput))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSelectedRtsLayer_1__hU((this), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(CommonLabels__s_getInstance_0)), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_selectedRtsFormInput)))), (this), jr_str("setSelectedRtsFormInput"))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RTSPlayerGameInput__m_setSelectedRtsFormInput_1__hO((this), (l_selectedRtsFormInput))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setSelectedRtsLayer_1__hU((this), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HumanRTSPlayerGameInput__m_setSelectedRtsFormInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -604,44 +606,44 @@ FUNCTION HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO&& (this AS _INTEGER
     DIM l_rtsLayer AS _INTEGER64
     DIM l_scrollSelectionForm AS _INTEGER64
     l_rtsLayer = p_rtsLayer
-    l_scrollSelectionForm = jm_getScrollSelectionForm_0((l_rtsLayer))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((l_scrollSelectionForm <> ScrollSelectionForm__s_getNullScrollSelectionForm_0) _ANDALSO (jr_aget(jm_getGroupInterface_0(jm_getRtsPlayerLayerInterface_0((this))), 0) = jr_aget(jm_getGroupInterface_0((l_rtsLayer)), 0))) THEN
-        jdis = jm_updateForm_2__hOU((this), (l_scrollSelectionForm), jm_getRTSFormInput_0((l_rtsLayer)))
+        l_scrollSelectionForm = jm_getScrollSelectionForm_0((l_rtsLayer))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSelectedRTSLayer_1__hU(jm_getSelectedBuildingPlayerGameInput_0((this)), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
-            EXIT FUNCTION
+        IF ((l_scrollSelectionForm <> ScrollSelectionForm__s_getNullScrollSelectionForm_0) _ANDALSO (jr_aget(jm_getGroupInterface_0(jm_getRtsPlayerLayerInterface_0((this))), 0) = jr_aget(jm_getGroupInterface_0((l_rtsLayer)), 0))) THEN
+            jdis = jm_updateForm_2__hOU((this), (l_scrollSelectionForm), jm_getRTSFormInput_0((l_rtsLayer)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedRTSLayer_1__hU(jm_getSelectedBuildingPlayerGameInput_0((this)), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedRtsLayer_1__hO((this), (l_rtsLayer))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_setCurrentScrollSelectionForm_1__hU(jm_getRtsPlayerLayerInterface_0((this)), jm_getBuildingScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedRtsFormInput_1__hU((this), jm_getRTSFormInput_0(jm_getRtsPlayerLayerInterface_0((this))))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedRTSLayer_1__hU(jm_getSelectedBuildingPlayerGameInput_0((this)), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_setSelectedRtsLayer_1__hO((this), (l_rtsLayer))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = jm_setCurrentScrollSelectionForm_1__hU(jm_getRtsPlayerLayerInterface_0((this)), jm_getBuildingScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setSelectedRtsFormInput_1__hU((this), jm_getRTSFormInput_0(jm_getRtsPlayerLayerInterface_0((this))))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setSelectedRTSLayer_1__hU(jm_getSelectedBuildingPlayerGameInput_0((this)), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     HumanRTSPlayerGameInput__m_updateFormForLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -650,16 +652,16 @@ FUNCTION HumanRTSPlayerGameInput__m_updateForm_2__pOO&& (this AS _INTEGER64, p_s
     DIM l_rtfFormInput AS _INTEGER64
     l_scrollSelectionForm = p_scrollSelectionForm
     l_rtfFormInput = p_rtfFormInput
-    jdis = jm_setCurrentScrollSelectionForm_1__hO(jm_getRtsPlayerLayerInterface_0((this)), (l_scrollSelectionForm))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_updateForm_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSelectedRtsFormInput_1__hO((this), (l_rtfFormInput))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_updateForm_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setCurrentScrollSelectionForm_1__hO(jm_getRtsPlayerLayerInterface_0((this)), (l_scrollSelectionForm))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_updateForm_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setSelectedRtsFormInput_1__hO((this), (l_rtfFormInput))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_updateForm_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     HumanRTSPlayerGameInput__m_updateForm_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -672,137 +674,137 @@ FUNCTION HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO&& (this AS _INTEG
     DIM l_endLevelNoBuildingSelectedTouchButtonsBuilder AS _INTEGER64
     l_rtSLayer = p_rtSLayer
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    IF ((l_rtSLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jr_aget(jm_getGroupInterface_0(jm_getRtsPlayerLayerInterface_0((this))), 0) <> jr_aget(jm_getGroupInterface_0((l_rtSLayer)), 0))) THEN
-        jdis = jm_add_1__hU(jm_getRtsPlayerLayerInterface_0((this)), ErrorSound__s_getInstance_0)
+        IF ((l_rtSLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) _ANDALSO (jr_aget(jm_getGroupInterface_0(jm_getRtsPlayerLayerInterface_0((this))), 0) <> jr_aget(jm_getGroupInterface_0((l_rtSLayer)), 0))) THEN
+            jdis = jm_add_1__hU(jm_getRtsPlayerLayerInterface_0((this)), ErrorSound__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, HumanRTSPlayerGameInput__uget_notYoursGameNotificationEvent((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_gameCanvas = jm_getGameCanvas_0((this))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fireEvent_1__hO(GameNotificationEventHandler__s_getInstance_0, HumanRTSPlayerGameInput__uget_notYoursGameNotificationEvent((this)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_gameCanvas = jm_getGameCanvas_0((this))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_rtSLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
-        jdis = jm_add_1__hU(jm_getRtsPlayerLayerInterface_0((this)), SelectBuildingSound__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        l_rtsLayer = l_rtSLayer
-        jdis = jm_select_0((l_rtsLayer))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_updateFormForLayer_1__hO((this), (l_rtsLayer))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jm_getGameState_0((l_gameCanvas)) = jgetf_PLAYING_GAME_STATE(HumanRTSPlayerGameInput__uget_gameStateFactory((this)))) THEN
-            IF (jm_isSelfUpgradeable_0((l_rtsLayer)) <> 0) THEN
-                jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), RTSTouchButtonsBuilder__new_0)
+        IF (l_rtSLayer <> CollidableDestroyableDamageableLayer__s_getNullInstance_0) THEN
+            jdis = jm_add_1__hU(jm_getRtsPlayerLayerInterface_0((this)), SelectBuildingSound__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            l_rtsLayer = l_rtSLayer
+            jdis = jm_select_0((l_rtsLayer))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_updateFormForLayer_1__hO((this), (l_rtsLayer))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            IF (jm_getGameState_0((l_gameCanvas)) = jgetf_PLAYING_GAME_STATE(HumanRTSPlayerGameInput__uget_gameStateFactory((this)))) THEN
+                IF (jm_isSelfUpgradeable_0((l_rtsLayer)) <> 0) THEN
+                    jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), RTSTouchButtonsBuilder__new_0)
+                    IF (jexc <> 0) THEN
+                        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                        EXIT FUNCTION
+                    END IF
+                ELSE
+                    jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), NoBuildingSelectedTouchButtonsBuilder__new_0)
+                    IF (jexc <> 0) THEN
+                        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
+            ELSE
+                l_endLevelTouchButtonsBuilder = EndLevelTouchButtonsBuilder__new_0
                 IF (jexc <> 0) THEN
                     HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
                     EXIT FUNCTION
                 END IF
-            ELSE
+                IF (HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this)) <> 0) THEN
+                    jdis = jm_add_1__hU((l_endLevelTouchButtonsBuilder), jm_getInstance_0(HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this))))
+                    IF (jexc <> 0) THEN
+                        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
+                jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), (l_endLevelTouchButtonsBuilder))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+        ELSE
+            jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jr_str("Set Player Default Form"), (this), jr_str("setSelectedRTSLayer"))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setCurrentScrollSelectionForm_1__hU(jm_getRtsPlayerLayerInterface_0((this)), jm_getBuildingScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedRtsFormInput_1__hU((this), jm_getRTSFormInput_0(jm_getRtsPlayerLayerInterface_0((this))))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setSelectedRTSLayer_1__hU(jm_getSelectedBuildingPlayerGameInput_0((this)), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            IF (jm_getGameState_0((l_gameCanvas)) = jgetf_PLAYING_GAME_STATE(HumanRTSPlayerGameInput__uget_gameStateFactory((this)))) THEN
                 jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), NoBuildingSelectedTouchButtonsBuilder__new_0)
                 IF (jexc <> 0) THEN
                     HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
                     EXIT FUNCTION
                 END IF
-            END IF
-        ELSE
-            l_endLevelTouchButtonsBuilder = EndLevelTouchButtonsBuilder__new_0
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-            IF (HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this)) <> 0) THEN
-                jdis = jm_add_1__hU((l_endLevelTouchButtonsBuilder), jm_getInstance_0(HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this))))
+            ELSE
+                l_endLevelNoBuildingSelectedTouchButtonsBuilder = EndLevelNoBuildingSelectedTouchButtonsBuilder__new_0
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                IF (HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this)) <> 0) THEN
+                    jdis = jm_add_1__hU((l_endLevelNoBuildingSelectedTouchButtonsBuilder), jm_getInstance_0(HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this))))
+                    IF (jexc <> 0) THEN
+                        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
+                jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), (l_endLevelNoBuildingSelectedTouchButtonsBuilder))
                 IF (jexc <> 0) THEN
                     HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
                     EXIT FUNCTION
                 END IF
             END IF
-            jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), (l_endLevelTouchButtonsBuilder))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-                EXIT FUNCTION
-            END IF
         END IF
-    ELSE
-        jdis = jm_putF_3__hSOS(HumanRTSPlayerGameInput__uget_logUtil((this)), jr_str("Set Player Default Form"), (this), jr_str("setSelectedRTSLayer"))
+        jdis = jm_setSelectedGeographicCellPosition_1__hO(jm_getSelectedRtsFormInput_0((this)), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setCurrentScrollSelectionForm_1__hU(jm_getRtsPlayerLayerInterface_0((this)), jm_getBuildingScrollSelectionForm_0(jm_getRtsPlayerLayerInterface_0((this))))
+        jdis = jm_setSelectedRTSLayer_1__hO(jm_getSelectedBuildingPlayerGameInput_0((this)), (l_rtSLayer))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSelectedRtsFormInput_1__hU((this), jm_getRTSFormInput_0(jm_getRtsPlayerLayerInterface_0((this))))
+        jdis = jm_updatePaintable_0((this))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setSelectedRTSLayer_1__hU(jm_getSelectedBuildingPlayerGameInput_0((this)), CollidableDestroyableDamageableLayer__s_getNullInstance_0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        IF (jm_getGameState_0((l_gameCanvas)) = jgetf_PLAYING_GAME_STATE(HumanRTSPlayerGameInput__uget_gameStateFactory((this)))) THEN
-            jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), NoBuildingSelectedTouchButtonsBuilder__new_0)
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-        ELSE
-            l_endLevelNoBuildingSelectedTouchButtonsBuilder = EndLevelNoBuildingSelectedTouchButtonsBuilder__new_0
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-            IF (HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this)) <> 0) THEN
-                jdis = jm_add_1__hU((l_endLevelNoBuildingSelectedTouchButtonsBuilder), jm_getInstance_0(HumanRTSPlayerGameInput__uget_touchButtonsBuilderFactory((this))))
-                IF (jexc <> 0) THEN
-                    HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-                    EXIT FUNCTION
-                END IF
-            END IF
-            jdis = jm_updateCurrentTouchInputFactory_1__hO((l_gameCanvas), (l_endLevelNoBuildingSelectedTouchButtonsBuilder))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-    END IF
-    jdis = jm_setSelectedGeographicCellPosition_1__hO(jm_getSelectedRtsFormInput_0((this)), (l_geographicMapCellPosition))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSelectedRTSLayer_1__hO(jm_getSelectedBuildingPlayerGameInput_0((this)), (l_rtSLayer))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_updatePaintable_0((this))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     HumanRTSPlayerGameInput__m_setSelectedRTSLayer_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -811,55 +813,55 @@ FUNCTION HumanRTSPlayerGameInput__m_updatePaintable_0&& (this AS _INTEGER64)
     DIM l_geographicMapCompositeInterface AS _INTEGER64
     DIM l_geographicMapInterface AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
-    l_list = jm_getSelectedBasicArrayList_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_size_0((l_list)) > 1) THEN
-        l_geographicMapCompositeInterface = jm_getGameCanvas_0((this))
+        l_list = jm_getSelectedBasicArrayList_0(jm_getSelectedBuildingPlayerGameInput_0((this)))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
             EXIT FUNCTION
         END IF
-        l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-            EXIT FUNCTION
+        IF (jm_size_0((l_list)) > 1) THEN
+            l_geographicMapCompositeInterface = jm_getGameCanvas_0((this))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setBasicColorP_1__hU(HumanRTSPlayerGameInput__uget_multiSelectPaintable((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_1__hO(HumanRTSPlayerGameInput__uget_multiSelectPaintable((this)), (l_list))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_updateRTSLayerInfoSelection_1__hO(jm_getRTSLayerInfoPaintable_0((this)), HumanRTSPlayerGameInput__uget_multiSelectPaintable((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jm_size_0((l_list)) = 1) THEN
+            l_rtsLayer = jm_get_1__hI((l_list), 0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_updateRTSLayerInfoSelection_1__hU(jm_getRTSLayerInfoPaintable_0((this)), jm_createHudPaintable_0((l_rtsLayer)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_updateRTSLayerInfoInit_1__hU(jm_getRTSLayerInfoPaintable_0((this)), NullInitUpdatePaintable__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_setBasicColorP_1__hU(HumanRTSPlayerGameInput__uget_multiSelectPaintable((this)), jm_getForegroundBasicColor_0((l_geographicMapInterface)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_update_1__hO(HumanRTSPlayerGameInput__uget_multiSelectPaintable((this)), (l_list))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_updateRTSLayerInfoSelection_1__hO(jm_getRTSLayerInfoPaintable_0((this)), HumanRTSPlayerGameInput__uget_multiSelectPaintable((this)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-            EXIT FUNCTION
-        END IF
-    ELSEIF (jm_size_0((l_list)) = 1) THEN
-        l_rtsLayer = jm_get_1__hI((l_list), 0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_updateRTSLayerInfoSelection_1__hU(jm_getRTSLayerInfoPaintable_0((this)), jm_createHudPaintable_0((l_rtsLayer)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = jm_updateRTSLayerInfoInit_1__hU(jm_getRTSLayerInfoPaintable_0((this)), NullInitUpdatePaintable__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     HumanRTSPlayerGameInput__m_updatePaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -870,70 +872,70 @@ FUNCTION HumanRTSPlayerGameInput__m_paint_1__pO&& (this AS _INTEGER64, p_graphic
     DIM l_rectX2 AS _INTEGER64
     DIM l_rectY2 AS _INTEGER64
     l_graphics = p_graphics
-    jdis = RTSPlayerGameInput__m_paint_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((HumanRTSPlayerGameInput__uget_startPoint((this)) <> jgetf_ZERO_ZERO(PointFactory__s_getInstance_0)) _ANDALSO (HumanRTSPlayerGameInput__uget_endPoint((this)) <> jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))) THEN
-        jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0)))
+        jdis = RTSPlayerGameInput__m_paint_1__hO((this), (l_graphics))
         IF (jexc <> 0) THEN
             HumanRTSPlayerGameInput__m_paint_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_paint_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_paint_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_rectX2 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_paint_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_rectY2 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_paint_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_rectX1 > l_rectX2) THEN
-            l_rectX2 = l_rectX1
-            l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+        IF ((HumanRTSPlayerGameInput__uget_startPoint((this)) <> jgetf_ZERO_ZERO(PointFactory__s_getInstance_0)) _ANDALSO (HumanRTSPlayerGameInput__uget_endPoint((this)) <> jgetf_ZERO_ZERO(PointFactory__s_getInstance_0))) THEN
+            jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_paint_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_paint_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_startPoint((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_paint_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_rectX2 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_paint_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_rectY2 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+            IF (jexc <> 0) THEN
+                HumanRTSPlayerGameInput__m_paint_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_rectX1 > l_rectX2) THEN
+                l_rectX2 = l_rectX1
+                l_rectX1 = jm_getX_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_paint_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            IF (l_rectY1 > l_rectY2) THEN
+                l_rectY2 = l_rectY1
+                l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
+                IF (jexc <> 0) THEN
+                    HumanRTSPlayerGameInput__m_paint_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jm_drawRect_4__hIIII((l_graphics), (l_rectX1), (l_rectY1), ji((l_rectX2 - l_rectX1)), ji((l_rectY2 - l_rectY1)))
             IF (jexc <> 0) THEN
                 HumanRTSPlayerGameInput__m_paint_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        IF (l_rectY1 > l_rectY2) THEN
-            l_rectY2 = l_rectY1
-            l_rectY1 = jm_getY_0(HumanRTSPlayerGameInput__uget_endPoint((this)))
-            IF (jexc <> 0) THEN
-                HumanRTSPlayerGameInput__m_paint_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        jdis = jm_drawRect_4__hIIII((l_graphics), (l_rectX1), (l_rectY1), ji((l_rectX2 - l_rectX1)), ji((l_rectY2 - l_rectY1)))
-        IF (jexc <> 0) THEN
-            HumanRTSPlayerGameInput__m_paint_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     HumanRTSPlayerGameInput__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HumanRTSPlayerGameInput__m_onMotionGestureEvent_1__pO&& (this AS _INTEGER64, p_motionGestureEvent AS _INTEGER64)
     DIM l_motionGestureEvent AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-    jdis = jm_add_1__hO(jm_getMotionGestureInputList_0((this)), (l_motionGestureEvent))
-    IF (jexc <> 0) THEN
-        HumanRTSPlayerGameInput__m_onMotionGestureEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(jm_getMotionGestureInputList_0((this)), (l_motionGestureEvent))
+        IF (jexc <> 0) THEN
+            HumanRTSPlayerGameInput__m_onMotionGestureEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HumanRTSPlayerGameInput__m_onMotionGestureEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -944,15 +946,15 @@ FUNCTION HumanRTSPlayerGameInput__m_onScrolledMotionGestureEvent_1__pO&& (this A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HumanRTSPlayerGameInput__m_getSelectedRtsLayer_0&& (this AS _INTEGER64)
-    HumanRTSPlayerGameInput__m_getSelectedRtsLayer_0 = HumanRTSPlayerGameInput__uget_selectedRtsLayer((this))
-    EXIT FUNCTION
+        HumanRTSPlayerGameInput__m_getSelectedRtsLayer_0 = HumanRTSPlayerGameInput__uget_selectedRtsLayer((this))
+        EXIT FUNCTION
     HumanRTSPlayerGameInput__m_getSelectedRtsLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HumanRTSPlayerGameInput__m_setSelectedRtsLayer_1__pO&& (this AS _INTEGER64, p_selectedRtsLayer AS _INTEGER64)
     DIM l_selectedRtsLayer AS _INTEGER64
     l_selectedRtsLayer = p_selectedRtsLayer
-    jdis = HumanRTSPlayerGameInput__uset_selectedRtsLayer((this), (l_selectedRtsLayer))
+        jdis = HumanRTSPlayerGameInput__uset_selectedRtsLayer((this), (l_selectedRtsLayer))
     HumanRTSPlayerGameInput__m_setSelectedRtsLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

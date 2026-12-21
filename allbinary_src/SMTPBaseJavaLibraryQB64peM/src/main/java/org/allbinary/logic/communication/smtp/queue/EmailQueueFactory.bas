@@ -67,8 +67,8 @@ FUNCTION EmailQueueFactory__new_0&&
 END FUNCTION
 FUNCTION EmailQueueFactory__s_getInstance_0&&
     jdis = EmailQueueFactory__clinit
-    EmailQueueFactory__s_getInstance_0 = EmailQueueFactory__sget_emailQueueInterface
-    EXIT FUNCTION
+        EmailQueueFactory__s_getInstance_0 = EmailQueueFactory__sget_emailQueueInterface
+        EXIT FUNCTION
     EmailQueueFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

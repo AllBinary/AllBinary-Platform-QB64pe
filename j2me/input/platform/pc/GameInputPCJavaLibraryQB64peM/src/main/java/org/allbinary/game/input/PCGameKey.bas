@@ -36,24 +36,24 @@ FUNCTION PCGameKey__init_2&& (this AS _INTEGER64, p_keyCode AS _INTEGER64, p_nam
     DIM l_id AS _INTEGER64
     l_keyCode = p_keyCode
     l_name = p_name
-    jdis = Input__init_2((this), (l_keyCode), (l_name))
-    IF (jexc <> 0) THEN
-        PCGameKey__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PCGameKey__initFields((this))
-    l_id = jm_getId_0((this))
-    IF (jexc <> 0) THEN
-        PCGameKey__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_id >= 0) THEN
-        jdis = jm_add_2__hIO(InputFactory__s_getInstance_0, (l_id), (this))
+        jdis = Input__init_2((this), (l_keyCode), (l_name))
         IF (jexc <> 0) THEN
             PCGameKey__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = PCGameKey__initFields((this))
+        l_id = jm_getId_0((this))
+        IF (jexc <> 0) THEN
+            PCGameKey__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_id >= 0) THEN
+            jdis = jm_add_2__hIO(InputFactory__s_getInstance_0, (l_id), (this))
+            IF (jexc <> 0) THEN
+                PCGameKey__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     PCGameKey__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,8 +70,8 @@ FUNCTION PCGameKey__new_2&& (p_keyCode AS _INTEGER64, p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PCGameKey__m_toString_0&& (this AS _INTEGER64)
-    PCGameKey__m_toString_0 = jr_concat(jr_str("PCGameKey: "), Input__m_toString_0((this)))
-    EXIT FUNCTION
+        PCGameKey__m_toString_0 = jr_concat(jr_str("PCGameKey: "), Input__m_toString_0((this)))
+        EXIT FUNCTION
     PCGameKey__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,18 +80,18 @@ FUNCTION PCGameKey__s_getString_1__pI&& (p_keyCode AS _INTEGER64)
     DIM l_input AS _INTEGER64
     jdis = PCGameKey__clinit
     l_keyCode = p_keyCode
-    l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0, (l_keyCode))
-    IF (jexc <> 0) THEN
-        PCGameKey__s_getString_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_input <> 0) THEN
-        PCGameKey__s_getString_1__pI = jm_getName_0((l_input))
-        EXIT FUNCTION
-    ELSE
-        PCGameKey__s_getString_1__pI = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
+        l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0, (l_keyCode))
+        IF (jexc <> 0) THEN
+            PCGameKey__s_getString_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_input <> 0) THEN
+            PCGameKey__s_getString_1__pI = jm_getName_0((l_input))
+            EXIT FUNCTION
+        ELSE
+            PCGameKey__s_getString_1__pI = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            EXIT FUNCTION
+        END IF
     PCGameKey__s_getString_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

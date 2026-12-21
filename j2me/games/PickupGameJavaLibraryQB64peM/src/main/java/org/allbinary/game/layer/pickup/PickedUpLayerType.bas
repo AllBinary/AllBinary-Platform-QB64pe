@@ -40,7 +40,7 @@ FUNCTION PickedUpLayerType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = PickedUpLayerType__initFields((this))
-    jdis = PickedUpLayerType__uset_name((this), (l_name))
+        jdis = PickedUpLayerType__uset_name((this), (l_name))
     PickedUpLayerType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION PickedUpLayerType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickedUpLayerType__m_toString_0&& (this AS _INTEGER64)
-    PickedUpLayerType__m_toString_0 = PickedUpLayerType__uget_name((this))
-    EXIT FUNCTION
+        PickedUpLayerType__m_toString_0 = PickedUpLayerType__uget_name((this))
+        EXIT FUNCTION
     PickedUpLayerType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

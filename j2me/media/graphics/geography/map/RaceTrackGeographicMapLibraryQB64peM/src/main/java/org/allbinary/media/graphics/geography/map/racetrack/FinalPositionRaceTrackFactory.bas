@@ -80,14 +80,14 @@ FUNCTION FinalPositionRaceTrackFactory__new_0&&
 END FUNCTION
 FUNCTION FinalPositionRaceTrackFactory__s_getInstance_0&&
     jdis = FinalPositionRaceTrackFactory__clinit
-    FinalPositionRaceTrackFactory__s_getInstance_0 = ji((FinalPositionRaceTrackFactory__sset_index(ji((FinalPositionRaceTrackFactory__sget_index + 1))) - 1))
-    EXIT FUNCTION
+        FinalPositionRaceTrackFactory__s_getInstance_0 = ji((FinalPositionRaceTrackFactory__sset_index(ji((FinalPositionRaceTrackFactory__sget_index + 1))) - 1))
+        EXIT FUNCTION
     FinalPositionRaceTrackFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FinalPositionRaceTrackFactory__s_reset_0&&
     jdis = FinalPositionRaceTrackFactory__clinit
-    jdis = FinalPositionRaceTrackFactory__sset_index(FinalPositionRaceTrackFactory__sget_FIRST_POSITION)
+        jdis = FinalPositionRaceTrackFactory__sset_index(FinalPositionRaceTrackFactory__sget_FIRST_POSITION)
     FinalPositionRaceTrackFactory__s_reset_0 = 0
     EXIT FUNCTION
 END FUNCTION

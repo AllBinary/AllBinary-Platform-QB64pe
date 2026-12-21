@@ -40,7 +40,7 @@ FUNCTION FormPlayerGameInputProcessor__init_1&& (this AS _INTEGER64, p_playerGam
         EXIT FUNCTION
     END IF
     jdis = FormPlayerGameInputProcessor__initFields((this))
-    jdis = FormPlayerGameInputProcessor__uset_playerGameInputCompositeInterface((this), (l_playerGameInputCompositeInterface))
+        jdis = FormPlayerGameInputProcessor__uset_playerGameInputCompositeInterface((this), (l_playerGameInputCompositeInterface))
     FormPlayerGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION FormPlayerGameInputProcessor__new_1&& (p_playerGameInputCompositeInterf
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FormPlayerGameInputProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_update_0(jm_getPlayerGameInput_0(FormPlayerGameInputProcessor__uget_playerGameInputCompositeInterface((this))))
-    IF (jexc <> 0) THEN
-        FormPlayerGameInputProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_update_0(jm_getPlayerGameInput_0(FormPlayerGameInputProcessor__uget_playerGameInputCompositeInterface((this))))
+        IF (jexc <> 0) THEN
+            FormPlayerGameInputProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     FormPlayerGameInputProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

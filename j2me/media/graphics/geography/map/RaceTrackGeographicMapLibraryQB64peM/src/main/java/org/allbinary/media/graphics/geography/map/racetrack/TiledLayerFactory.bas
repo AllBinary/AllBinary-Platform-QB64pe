@@ -55,13 +55,13 @@ FUNCTION TiledLayerFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_raceTra
     DIM l_raceTrackData AS _INTEGER64
     DIM l_mapArray AS _INTEGER64
     l_raceTrackData = p_raceTrackData
-    l_mapArray = jm_getMapArray_0((l_raceTrackData))
-    IF (jexc <> 0) THEN
-        TiledLayerFactory__m_getInstance_1__pO = 0
+        l_mapArray = jm_getMapArray_0((l_raceTrackData))
+        IF (jexc <> 0) THEN
+            TiledLayerFactory__m_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        TiledLayerFactory__m_getInstance_1__pO = TiledLayer__new_5(jr_alen(jr_aget((l_mapArray), 0)), jr_alen((l_mapArray)), jm_getTileSetImage_0((l_raceTrackData)), jm_getCellWidth_0((l_raceTrackData)), jm_getCellHeight_0((l_raceTrackData)))
         EXIT FUNCTION
-    END IF
-    TiledLayerFactory__m_getInstance_1__pO = TiledLayer__new_5(jr_alen(jr_aget((l_mapArray), 0)), jr_alen((l_mapArray)), jm_getTileSetImage_0((l_raceTrackData)), jm_getCellWidth_0((l_raceTrackData)), jm_getCellHeight_0((l_raceTrackData)))
-    EXIT FUNCTION
     TiledLayerFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,13 +69,13 @@ FUNCTION TiledLayerFactory__m_getMiniInstance_1__pO&& (this AS _INTEGER64, p_rac
     DIM l_raceTrackData AS _INTEGER64
     DIM l_mapArray AS _INTEGER64
     l_raceTrackData = p_raceTrackData
-    l_mapArray = jm_getMapArray_0((l_raceTrackData))
-    IF (jexc <> 0) THEN
-        TiledLayerFactory__m_getMiniInstance_1__pO = 0
+        l_mapArray = jm_getMapArray_0((l_raceTrackData))
+        IF (jexc <> 0) THEN
+            TiledLayerFactory__m_getMiniInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        TiledLayerFactory__m_getMiniInstance_1__pO = TiledLayer__new_5(jr_alen(jr_aget((l_mapArray), 0)), jr_alen((l_mapArray)), jm_getMiniTileSetImage_0((l_raceTrackData)), jm_getMiniCellWidth_0((l_raceTrackData)), jm_getMiniCellHeight_0((l_raceTrackData)))
         EXIT FUNCTION
-    END IF
-    TiledLayerFactory__m_getMiniInstance_1__pO = TiledLayer__new_5(jr_alen(jr_aget((l_mapArray), 0)), jr_alen((l_mapArray)), jm_getMiniTileSetImage_0((l_raceTrackData)), jm_getMiniCellWidth_0((l_raceTrackData)), jm_getMiniCellHeight_0((l_raceTrackData)))
-    EXIT FUNCTION
     TiledLayerFactory__m_getMiniInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

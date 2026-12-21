@@ -66,22 +66,22 @@ FUNCTION LockedUtil__new_0&&
 END FUNCTION
 FUNCTION LockedUtil__s_getInstance_0&&
     jdis = LockedUtil__clinit
-    LockedUtil__s_getInstance_0 = LockedUtil__sget_instance
-    EXIT FUNCTION
+        LockedUtil__s_getInstance_0 = LockedUtil__sget_instance
+        EXIT FUNCTION
     LockedUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockedUtil__m_isLocked_0&& (this AS _INTEGER64)
-    LockedUtil__m_isLocked_0 = 1
-    EXIT FUNCTION
+        LockedUtil__m_isLocked_0 = 1
+        EXIT FUNCTION
     LockedUtil__m_isLocked_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockedUtil__m_isLockedFeature_1__pO&& (this AS _INTEGER64, p_lockableFeatrue AS _INTEGER64)
     DIM l_lockableFeatrue AS _INTEGER64
     l_lockableFeatrue = p_lockableFeatrue
-    LockedUtil__m_isLockedFeature_1__pO = 1
-    EXIT FUNCTION
+        LockedUtil__m_isLockedFeature_1__pO = 1
+        EXIT FUNCTION
     LockedUtil__m_isLockedFeature_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -51,8 +51,8 @@ FUNCTION InputTypeData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION InputTypeData__s_getInstance_0&&
     jdis = InputTypeData__clinit
-    InputTypeData__s_getInstance_0 = InputTypeData__sget_instance
-    EXIT FUNCTION
+        InputTypeData__s_getInstance_0 = InputTypeData__sget_instance
+        EXIT FUNCTION
     InputTypeData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

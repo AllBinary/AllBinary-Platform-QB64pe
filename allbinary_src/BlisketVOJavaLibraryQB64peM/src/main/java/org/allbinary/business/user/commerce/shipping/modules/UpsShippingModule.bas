@@ -66,20 +66,20 @@ END FUNCTION
 FUNCTION UpsShippingModule__m_getCost_1__pO&& (this AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_order AS _INTEGER64
     l_order = p_order
-    UpsShippingModule__m_getCost_1__pO = Money__new_0
-    EXIT FUNCTION
+        UpsShippingModule__m_getCost_1__pO = Money__new_0
+        EXIT FUNCTION
     UpsShippingModule__m_getCost_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpsShippingModule__m_getDescription_0&& (this AS _INTEGER64)
-    UpsShippingModule__m_getDescription_0 = UpsShippingModule__uget_description((this))
-    EXIT FUNCTION
+        UpsShippingModule__m_getDescription_0 = UpsShippingModule__uget_description((this))
+        EXIT FUNCTION
     UpsShippingModule__m_getDescription_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpsShippingModule__m_getName_0&& (this AS _INTEGER64)
-    UpsShippingModule__m_getName_0 = UpsShippingModule__uget_name((this))
-    EXIT FUNCTION
+        UpsShippingModule__m_getName_0 = UpsShippingModule__uget_name((this))
+        EXIT FUNCTION
     UpsShippingModule__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

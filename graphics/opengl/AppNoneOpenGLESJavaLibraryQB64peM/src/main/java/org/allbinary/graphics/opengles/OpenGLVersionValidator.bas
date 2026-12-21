@@ -41,7 +41,7 @@ FUNCTION OpenGLVersionValidator__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLVersionValidator__initFields&& (this AS _INTEGER64)
-    jdis = OpenGLVersionValidator__uset_EGL_CONTEXT_CLIENT_VERSION_VALUE((this), ((-1)))
+    jdis = OpenGLVersionValidator__uset_EGL_CONTEXT_CLIENT_VERSION_VALUE((this), (-1))
     IF (jexc <> 0) THEN
         OpenGLVersionValidator__initFields = 0
         EXIT FUNCTION
@@ -72,22 +72,22 @@ FUNCTION OpenGLVersionValidator__new_0&&
 END FUNCTION
 FUNCTION OpenGLVersionValidator__s_getInstance_0&&
     jdis = OpenGLVersionValidator__clinit
-    OpenGLVersionValidator__s_getInstance_0 = OpenGLVersionValidator__sget_instance
-    EXIT FUNCTION
+        OpenGLVersionValidator__s_getInstance_0 = OpenGLVersionValidator__sget_instance
+        EXIT FUNCTION
     OpenGLVersionValidator__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLVersionValidator__m_isGL31OrHigher_0&& (this AS _INTEGER64)
-    OpenGLVersionValidator__m_isGL31OrHigher_0 = 0
-    EXIT FUNCTION
+        OpenGLVersionValidator__m_isGL31OrHigher_0 = 0
+        EXIT FUNCTION
     OpenGLVersionValidator__m_isGL31OrHigher_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLVersionValidator__m_isAvailable_1__pS&& (this AS _INTEGER64, p_glVersionRequired AS _INTEGER64)
     DIM l_glVersionRequired AS _INTEGER64
     l_glVersionRequired = p_glVersionRequired
-    OpenGLVersionValidator__m_isAvailable_1__pS = 0
-    EXIT FUNCTION
+        OpenGLVersionValidator__m_isAvailable_1__pS = 0
+        EXIT FUNCTION
     OpenGLVersionValidator__m_isAvailable_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

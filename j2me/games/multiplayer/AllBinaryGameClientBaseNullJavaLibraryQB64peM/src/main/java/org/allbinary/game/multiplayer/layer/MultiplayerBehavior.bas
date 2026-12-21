@@ -76,8 +76,8 @@ FUNCTION MultiplayerBehavior__m_endTick_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiplayerBehavior__m_getApproximateElapsed_0&& (this AS _INTEGER64)
-    MultiplayerBehavior__m_getApproximateElapsed_0 = 0
-    EXIT FUNCTION
+        MultiplayerBehavior__m_getApproximateElapsed_0 = 0
+        EXIT FUNCTION
     MultiplayerBehavior__m_getApproximateElapsed_0 = 0
     EXIT FUNCTION
 END FUNCTION

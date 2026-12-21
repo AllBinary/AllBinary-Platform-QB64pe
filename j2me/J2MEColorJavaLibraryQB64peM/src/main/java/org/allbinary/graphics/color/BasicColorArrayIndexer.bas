@@ -40,12 +40,12 @@ FUNCTION BasicColorArrayIndexer__init_1&& (this AS _INTEGER64, p_basicColorArray
         EXIT FUNCTION
     END IF
     jdis = BasicColorArrayIndexer__initFields((this))
-    jdis = BasicColorArrayIndexer__uset_basicColorArray((this), (l_basicColorArray))
-    jdis = BasicColorArrayIndexer__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(jr_alen(BasicColorArrayIndexer__uget_basicColorArray((this)))))
-    IF (jexc <> 0) THEN
-        BasicColorArrayIndexer__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicColorArrayIndexer__uset_basicColorArray((this), (l_basicColorArray))
+        jdis = BasicColorArrayIndexer__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(jr_alen(BasicColorArrayIndexer__uget_basicColorArray((this)))))
+        IF (jexc <> 0) THEN
+            BasicColorArrayIndexer__init_1 = 0
+            EXIT FUNCTION
+        END IF
     BasicColorArrayIndexer__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,23 +62,23 @@ FUNCTION BasicColorArrayIndexer__new_1&& (p_basicColorArray AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicColorArrayIndexer__m_next_0&& (this AS _INTEGER64)
-    jdis = jm_next_0(BasicColorArrayIndexer__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        BasicColorArrayIndexer__m_next_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_next_0(BasicColorArrayIndexer__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            BasicColorArrayIndexer__m_next_0 = 0
+            EXIT FUNCTION
+        END IF
     BasicColorArrayIndexer__m_next_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicColorArrayIndexer__m_get_0&& (this AS _INTEGER64)
-    BasicColorArrayIndexer__m_get_0 = jr_aget(BasicColorArrayIndexer__uget_basicColorArray((this)), jm_getIndex_0(BasicColorArrayIndexer__uget_circularIndexUtil((this))))
-    EXIT FUNCTION
+        BasicColorArrayIndexer__m_get_0 = jr_aget(BasicColorArrayIndexer__uget_basicColorArray((this)), jm_getIndex_0(BasicColorArrayIndexer__uget_circularIndexUtil((this))))
+        EXIT FUNCTION
     BasicColorArrayIndexer__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicColorArrayIndexer__m_getBasicColorArray_0&& (this AS _INTEGER64)
-    BasicColorArrayIndexer__m_getBasicColorArray_0 = BasicColorArrayIndexer__uget_basicColorArray((this))
-    EXIT FUNCTION
+        BasicColorArrayIndexer__m_getBasicColorArray_0 = BasicColorArrayIndexer__uget_basicColorArray((this))
+        EXIT FUNCTION
     BasicColorArrayIndexer__m_getBasicColorArray_0 = 0
     EXIT FUNCTION
 END FUNCTION

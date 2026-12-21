@@ -53,16 +53,16 @@ FUNCTION AdjustOrderStoreAdminUserFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustOrderStoreAdminUserFactory__m_getInstance_0&& (this AS _INTEGER64)
-    AdjustOrderStoreAdminUserFactory__m_getInstance_0 = AdjustOrderStoreAdminUser__new_0
-    EXIT FUNCTION
+        AdjustOrderStoreAdminUserFactory__m_getInstance_0 = AdjustOrderStoreAdminUser__new_0
+        EXIT FUNCTION
     AdjustOrderStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustOrderStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    AdjustOrderStoreAdminUserFactory__m_getInstance_1__pO = AdjustOrderStoreAdminUser__new_1((l_hashMap))
-    EXIT FUNCTION
+        AdjustOrderStoreAdminUserFactory__m_getInstance_1__pO = AdjustOrderStoreAdminUser__new_1((l_hashMap))
+        EXIT FUNCTION
     AdjustOrderStoreAdminUserFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

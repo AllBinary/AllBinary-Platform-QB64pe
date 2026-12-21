@@ -59,8 +59,8 @@ FUNCTION IconLayerFactory__s_getInstance_3__pOII&& (p_animationInterface AS _INT
     l_animationInterface = p_animationInterface
     l_width = p_width
     l_height = p_height
-    IconLayerFactory__s_getInstance_3__pOII = IconLayer__new_3((l_animationInterface), (l_width), (l_height))
-    EXIT FUNCTION
+        IconLayerFactory__s_getInstance_3__pOII = IconLayer__new_3((l_animationInterface), (l_width), (l_height))
+        EXIT FUNCTION
     IconLayerFactory__s_getInstance_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -47,13 +47,13 @@ FUNCTION PathFindingNodeCostInfo__init_2&& (this AS _INTEGER64, p_costFromStart 
         EXIT FUNCTION
     END IF
     jdis = PathFindingNodeCostInfo__initFields((this))
-    jdis = PathFindingNodeCostInfo__uset_costFromStartP((this), (l_costFromStart))
-    jdis = PathFindingNodeCostInfo__uset_costToEndP((this), (l_costToGoal))
-    jdis = jm_setCalculatedTotalCost_0((this))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PathFindingNodeCostInfo__uset_costFromStartP((this), (l_costFromStart))
+        jdis = PathFindingNodeCostInfo__uset_costToEndP((this), (l_costToGoal))
+        jdis = jm_setCalculatedTotalCost_0((this))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__init_2 = 0
+            EXIT FUNCTION
+        END IF
     PathFindingNodeCostInfo__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,107 +72,107 @@ END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_setCostToEnd_1__pL&& (this AS _INTEGER64, p_costToEnd AS _INTEGER64)
     DIM l_costToEnd AS _INTEGER64
     l_costToEnd = p_costToEnd
-    jdis = PathFindingNodeCostInfo__uset_costToEndP((this), (l_costToEnd))
+        jdis = PathFindingNodeCostInfo__uset_costToEndP((this), (l_costToEnd))
     PathFindingNodeCostInfo__m_setCostToEnd_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_setTotalCost_1__pL&& (this AS _INTEGER64, p_totalCost AS _INTEGER64)
     DIM l_totalCost AS _INTEGER64
     l_totalCost = p_totalCost
-    jdis = PathFindingNodeCostInfo__uset_totalCostP((this), (l_totalCost))
+        jdis = PathFindingNodeCostInfo__uset_totalCostP((this), (l_totalCost))
     PathFindingNodeCostInfo__m_setTotalCost_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_setCalculatedTotalCost_0&& (this AS _INTEGER64)
-    jdis = PathFindingNodeCostInfo__uset_totalCostP((this), jladd(PathFindingNodeCostInfo__uget_costFromStartP((this)), PathFindingNodeCostInfo__uget_costToEndP((this))))
-    IF (PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData((this)))) THEN
-        jdis = jthrow(Exception__new_1(jr_str("Max Cost Exceeded")))
-        IF (jexc <> 0) THEN
-            PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 = 0
-            EXIT FUNCTION
+        jdis = PathFindingNodeCostInfo__uset_totalCostP((this), jladd(PathFindingNodeCostInfo__uget_costFromStartP((this)), PathFindingNodeCostInfo__uget_costToEndP((this))))
+        IF (PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_MAX_NODE_COST(PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData((this)))) THEN
+            jdis = jthrow(Exception__new_1(jr_str("Max Cost Exceeded")))
+            IF (jexc <> 0) THEN
+                PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_setCostFromStart_1__pL&& (this AS _INTEGER64, p_cost AS _INTEGER64)
     DIM l_cost AS _INTEGER64
     l_cost = p_cost
-    jdis = PathFindingNodeCostInfo__uset_costFromStartP((this), (l_cost))
+        jdis = PathFindingNodeCostInfo__uset_costFromStartP((this), (l_cost))
     PathFindingNodeCostInfo__m_setCostFromStart_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_addCostFromStart_1__pL&& (this AS _INTEGER64, p_cost AS _INTEGER64)
     DIM l_cost AS _INTEGER64
     l_cost = p_cost
-    jdis = PathFindingNodeCostInfo__uset_costFromStartP((this), jladd(PathFindingNodeCostInfo__uget_costFromStartP((this)), (l_cost)))
+        jdis = PathFindingNodeCostInfo__uset_costFromStartP((this), jladd(PathFindingNodeCostInfo__uget_costFromStartP((this)), (l_cost)))
     PathFindingNodeCostInfo__m_addCostFromStart_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_compareTo_1__pO&& (this AS _INTEGER64, p_pathFindingNodeCostInfo AS _INTEGER64)
     DIM l_pathFindingNodeCostInfo AS _INTEGER64
     l_pathFindingNodeCostInfo = p_pathFindingNodeCostInfo
-    IF (PathFindingNodeCostInfo__uget_totalCostP((this)) < jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
-        PathFindingNodeCostInfo__m_compareTo_1__pO = ((-1))
+        IF (PathFindingNodeCostInfo__uget_totalCostP((this)) < jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
+            PathFindingNodeCostInfo__m_compareTo_1__pO = (-1)
+            EXIT FUNCTION
+        ELSEIF (PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
+            PathFindingNodeCostInfo__m_compareTo_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        PathFindingNodeCostInfo__m_compareTo_1__pO = 0
         EXIT FUNCTION
-    ELSEIF (PathFindingNodeCostInfo__uget_totalCostP((this)) > jgetf_totalCostP((l_pathFindingNodeCostInfo))) THEN
-        PathFindingNodeCostInfo__m_compareTo_1__pO = 1
-        EXIT FUNCTION
-    END IF
-    PathFindingNodeCostInfo__m_compareTo_1__pO = 0
-    EXIT FUNCTION
     PathFindingNodeCostInfo__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNodeCostInfo__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON_SEP(CommonLabels__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("CostFromStart: "))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hL((l_stringBuffer), PathFindingNodeCostInfo__uget_costFromStartP((this)))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" CostToEnd: "))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hL((l_stringBuffer), PathFindingNodeCostInfo__uget_costToEndP((this)))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" TotalCost: "))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hL((l_stringBuffer), PathFindingNodeCostInfo__uget_totalCostP((this)))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        PathFindingNodeCostInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON_SEP(CommonLabels__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("CostFromStart: "))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hL((l_stringBuffer), PathFindingNodeCostInfo__uget_costFromStartP((this)))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" CostToEnd: "))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hL((l_stringBuffer), PathFindingNodeCostInfo__uget_costToEndP((this)))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" TotalCost: "))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hL((l_stringBuffer), PathFindingNodeCostInfo__uget_totalCostP((this)))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    PathFindingNodeCostInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     PathFindingNodeCostInfo__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

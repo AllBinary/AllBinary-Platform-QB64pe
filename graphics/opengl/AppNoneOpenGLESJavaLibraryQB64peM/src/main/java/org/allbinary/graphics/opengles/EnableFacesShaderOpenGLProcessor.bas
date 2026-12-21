@@ -31,8 +31,8 @@ FUNCTION EnableFacesShaderOpenGLProcessor__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION EnableFacesShaderOpenGLProcessor__s_getInstance_0&&
     jdis = EnableFacesShaderOpenGLProcessor__clinit
-    EnableFacesShaderOpenGLProcessor__s_getInstance_0 = EnableFacesShaderOpenGLProcessor__sget_instance
-    EXIT FUNCTION
+        EnableFacesShaderOpenGLProcessor__s_getInstance_0 = EnableFacesShaderOpenGLProcessor__sget_instance
+        EXIT FUNCTION
     EnableFacesShaderOpenGLProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

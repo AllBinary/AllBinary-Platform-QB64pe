@@ -78,8 +78,8 @@ FUNCTION OrientationData__new_0&&
 END FUNCTION
 FUNCTION OrientationData__s_getInstance_0&&
     jdis = OrientationData__clinit
-    OrientationData__s_getInstance_0 = OrientationData__sget_SINGLETON
-    EXIT FUNCTION
+        OrientationData__s_getInstance_0 = OrientationData__sget_SINGLETON
+        EXIT FUNCTION
     OrientationData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -87,48 +87,48 @@ FUNCTION GameNotification__m_add_3__pSOO&& (this AS _INTEGER64, p_string AS _INT
     l_string = p_string
     l_seconds = p_seconds
     l_basicColor = p_basicColor
-    IF (jnot(jm_contains_1__hS(GameNotification__uget_stringList((this)), (l_string))) <> 0) THEN
-        jdis = jm_add_1__hS(GameNotification__uget_stringList((this)), (l_string))
-        IF (jexc <> 0) THEN
-            GameNotification__m_add_3__pSOO = 0
-            EXIT FUNCTION
+        IF (jnot(jm_contains_1__hS(GameNotification__uget_stringList((this)), (l_string))) <> 0) THEN
+            jdis = jm_add_1__hS(GameNotification__uget_stringList((this)), (l_string))
+            IF (jexc <> 0) THEN
+                GameNotification__m_add_3__pSOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_add_1__hO(GameNotification__uget_timeList((this)), (l_seconds))
+            IF (jexc <> 0) THEN
+                GameNotification__m_add_3__pSOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_add_1__hO(GameNotification__uget_colorList((this)), (l_basicColor))
+            IF (jexc <> 0) THEN
+                GameNotification__m_add_3__pSOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_add_1__hO(GameNotification__uget_timeList((this)), (l_seconds))
-        IF (jexc <> 0) THEN
-            GameNotification__m_add_3__pSOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_add_1__hO(GameNotification__uget_colorList((this)), (l_basicColor))
-        IF (jexc <> 0) THEN
-            GameNotification__m_add_3__pSOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     GameNotification__m_add_3__pSOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameNotification__m_clear_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(GameNotification__uget_stringList((this)))
-    IF (jexc <> 0) THEN
-        GameNotification__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0(GameNotification__uget_timeList((this)))
-    IF (jexc <> 0) THEN
-        GameNotification__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0(GameNotification__uget_colorList((this)))
-    IF (jexc <> 0) THEN
-        GameNotification__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(GameNotification__uget_stringList((this)))
+        IF (jexc <> 0) THEN
+            GameNotification__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clear_0(GameNotification__uget_timeList((this)))
+        IF (jexc <> 0) THEN
+            GameNotification__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clear_0(GameNotification__uget_colorList((this)))
+        IF (jexc <> 0) THEN
+            GameNotification__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     GameNotification__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameNotification__m_getSize_0&& (this AS _INTEGER64)
-    GameNotification__m_getSize_0 = jm_size_0(GameNotification__uget_stringList((this)))
-    EXIT FUNCTION
+        GameNotification__m_getSize_0 = jm_size_0(GameNotification__uget_stringList((this)))
+        EXIT FUNCTION
     GameNotification__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,16 +52,16 @@ FUNCTION OpenGLUtil__new_0&&
 END FUNCTION
 FUNCTION OpenGLUtil__s_getInstance_0&&
     jdis = OpenGLUtil__clinit
-    OpenGLUtil__s_getInstance_0 = OpenGLUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLUtil__s_getInstance_0 = OpenGLUtil__sget_instance
+        EXIT FUNCTION
     OpenGLUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLUtil__m_addImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-    OpenGLUtil__m_addImage_1__pO = l_image
-    EXIT FUNCTION
+        OpenGLUtil__m_addImage_1__pO = l_image
+        EXIT FUNCTION
     OpenGLUtil__m_addImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

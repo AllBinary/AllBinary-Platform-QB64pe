@@ -53,8 +53,8 @@ FUNCTION TerrainEventFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TerrainEventFactory__m_getInstance_0&& (this AS _INTEGER64)
-    TerrainEventFactory__m_getInstance_0 = TerrainEvent__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
-    EXIT FUNCTION
+        TerrainEventFactory__m_getInstance_0 = TerrainEvent__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        EXIT FUNCTION
     TerrainEventFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

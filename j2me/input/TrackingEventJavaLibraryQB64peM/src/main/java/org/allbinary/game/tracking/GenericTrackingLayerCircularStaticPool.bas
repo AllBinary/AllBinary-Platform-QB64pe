@@ -67,8 +67,8 @@ FUNCTION GenericTrackingLayerCircularStaticPool__new_0&&
 END FUNCTION
 FUNCTION GenericTrackingLayerCircularStaticPool__s_getInstance_0&&
     jdis = GenericTrackingLayerCircularStaticPool__clinit
-    GenericTrackingLayerCircularStaticPool__s_getInstance_0 = GenericTrackingLayerCircularStaticPool__sget_SINGLETON
-    EXIT FUNCTION
+        GenericTrackingLayerCircularStaticPool__s_getInstance_0 = GenericTrackingLayerCircularStaticPool__sget_SINGLETON
+        EXIT FUNCTION
     GenericTrackingLayerCircularStaticPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION VerticalFormProcessor__init_1&& (this AS _INTEGER64, p_scrollCurrentSel
         EXIT FUNCTION
     END IF
     jdis = VerticalFormProcessor__initFields((this))
-    jdis = VerticalFormProcessor__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
+        jdis = VerticalFormProcessor__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
     VerticalFormProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,16 +57,16 @@ FUNCTION VerticalFormProcessor__new_1&& (p_scrollCurrentSelectionForm AS _INTEGE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VerticalFormProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_processVerticalForm_0(VerticalFormProcessor__uget_scrollCurrentSelectionForm((this)))
-    IF (jexc <> 0) THEN
-        VerticalFormProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jsetf_processor(VerticalFormProcessor__uget_scrollCurrentSelectionForm((this)), Processor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        VerticalFormProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processVerticalForm_0(VerticalFormProcessor__uget_scrollCurrentSelectionForm((this)))
+        IF (jexc <> 0) THEN
+            VerticalFormProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jsetf_processor(VerticalFormProcessor__uget_scrollCurrentSelectionForm((this)), Processor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            VerticalFormProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     VerticalFormProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

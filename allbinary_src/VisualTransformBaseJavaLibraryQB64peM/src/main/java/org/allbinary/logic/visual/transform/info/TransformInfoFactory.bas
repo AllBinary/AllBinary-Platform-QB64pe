@@ -53,8 +53,8 @@ FUNCTION TransformInfoFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoFactory__m_getInstance_0&& (this AS _INTEGER64)
-    TransformInfoFactory__m_getInstance_0 = 0
-    EXIT FUNCTION
+        TransformInfoFactory__m_getInstance_0 = 0
+        EXIT FUNCTION
     TransformInfoFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

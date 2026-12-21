@@ -56,8 +56,8 @@ FUNCTION CssPropertyValidationFactory__s_getInstance_1__pO&& (p_node AS _INTEGER
     DIM l_node AS _INTEGER64
     jdis = CssPropertyValidationFactory__clinit
     l_node = p_node
-    CssPropertyValidationFactory__s_getInstance_1__pO = FontFamilyValidation__new_1((l_node))
-    EXIT FUNCTION
+        CssPropertyValidationFactory__s_getInstance_1__pO = FontFamilyValidation__new_1((l_node))
+        EXIT FUNCTION
     CssPropertyValidationFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

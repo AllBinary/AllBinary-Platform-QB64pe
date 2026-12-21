@@ -45,25 +45,25 @@ FUNCTION DownTrackballInputToGameKeyEventAction__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION DownTrackballInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DownTrackballInputToGameKeyEventAction__clinit
-    IF (DownTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = DownTrackballInputToGameKeyEventAction__sset_instance(DownTrackballInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            DownTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (DownTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = DownTrackballInputToGameKeyEventAction__sset_instance(DownTrackballInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                DownTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    DownTrackballInputToGameKeyEventAction__s_getInstance_0 = DownTrackballInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        DownTrackballInputToGameKeyEventAction__s_getInstance_0 = DownTrackballInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     DownTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownTrackballInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Down Action"), jgetf_DOWN(TrackballMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        DownTrackballInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownTrackballInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Down Action"), jgetf_DOWN(TrackballMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            DownTrackballInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DownTrackballInputToGameKeyEventAction__initFields((this))
     DownTrackballInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

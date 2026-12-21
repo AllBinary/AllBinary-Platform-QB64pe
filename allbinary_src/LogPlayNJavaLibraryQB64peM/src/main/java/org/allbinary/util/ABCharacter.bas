@@ -55,8 +55,8 @@ FUNCTION ABCharacter__s_toString_1__pC&& (p_ch AS _INTEGER64)
     DIM l_ch AS _INTEGER64
     jdis = ABCharacter__clinit
     l_ch = p_ch
-    ABCharacter__s_toString_1__pC = jr_strOfChar((l_ch))
-    EXIT FUNCTION
+        ABCharacter__s_toString_1__pC = jr_strOfChar((l_ch))
+        EXIT FUNCTION
     ABCharacter__s_toString_1__pC = 0
     EXIT FUNCTION
 END FUNCTION

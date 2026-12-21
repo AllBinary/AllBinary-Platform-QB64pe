@@ -59,60 +59,60 @@ FUNCTION MouseInputAutomationProcessor__s_process_1__pO&& (p_mouseActionScriptIn
     DIM l_inputRobotInterface AS _INTEGER64
     jdis = MouseInputAutomationProcessor__clinit
     l_mouseActionScriptInputInterface = p_mouseActionScriptInputInterface
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MouseInputAutomationProcessor__s_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MouseInputAutomationProcessor__s_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSSS((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Start - Processing Mouse Input at: ")), jm_toString_0(jm_getPoint_0((l_mouseActionScriptInputInterface)))), jr_str(" clicks: ")), jm_getButtonClicks_0((l_mouseActionScriptInputInterface)))), jr_str("MouseInputAutomationProcessor"), jgetf_PROCESS((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        MouseInputAutomationProcessor__s_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_inputRobotInterface = jm_getInputRobotInterface_0((l_mouseActionScriptInputInterface))
-    IF (jexc <> 0) THEN
-        MouseInputAutomationProcessor__s_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jgetf_x(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> ((-1))) _ANDALSO (jgetf_y(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> ((-1)))) THEN
-        jdis = jm_mouseMove_1__hU((l_inputRobotInterface), jm_getPoint_0((l_mouseActionScriptInputInterface)))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             MouseInputAutomationProcessor__s_process_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_mouseActionScriptInputInterface)))
-    IF (jexc <> 0) THEN
-        MouseInputAutomationProcessor__s_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_getButtonClicks_0((l_mouseActionScriptInputInterface)) <> 0) THEN
-        jdis = jm_mousePress_1__hI((l_inputRobotInterface), jm_getButtonClicks_0((l_mouseActionScriptInputInterface)))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             MouseInputAutomationProcessor__s_process_1__pO = 0
             EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSSS((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Start - Processing Mouse Input at: ")), jm_toString_0(jm_getPoint_0((l_mouseActionScriptInputInterface)))), jr_str(" clicks: ")), jm_getButtonClicks_0((l_mouseActionScriptInputInterface)))), jr_str("MouseInputAutomationProcessor"), jgetf_PROCESS((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            MouseInputAutomationProcessor__s_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_inputRobotInterface = jm_getInputRobotInterface_0((l_mouseActionScriptInputInterface))
+        IF (jexc <> 0) THEN
+            MouseInputAutomationProcessor__s_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jgetf_x(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> (-1)) _ANDALSO (jgetf_y(jm_getPoint_0((l_mouseActionScriptInputInterface))) <> (-1))) THEN
+            jdis = jm_mouseMove_1__hU((l_inputRobotInterface), jm_getPoint_0((l_mouseActionScriptInputInterface)))
+            IF (jexc <> 0) THEN
+                MouseInputAutomationProcessor__s_process_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
         jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_mouseActionScriptInputInterface)))
         IF (jexc <> 0) THEN
             MouseInputAutomationProcessor__s_process_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_mouseRelease_1__hI((l_inputRobotInterface), jm_getButtonClicks_0((l_mouseActionScriptInputInterface)))
+        IF (jm_getButtonClicks_0((l_mouseActionScriptInputInterface)) <> 0) THEN
+            jdis = jm_mousePress_1__hI((l_inputRobotInterface), jm_getButtonClicks_0((l_mouseActionScriptInputInterface)))
+            IF (jexc <> 0) THEN
+                MouseInputAutomationProcessor__s_process_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_mouseActionScriptInputInterface)))
+            IF (jexc <> 0) THEN
+                MouseInputAutomationProcessor__s_process_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_mouseRelease_1__hI((l_inputRobotInterface), jm_getButtonClicks_0((l_mouseActionScriptInputInterface)))
+            IF (jexc <> 0) THEN
+                MouseInputAutomationProcessor__s_process_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_mouseActionScriptInputInterface)))
         IF (jexc <> 0) THEN
             MouseInputAutomationProcessor__s_process_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = Thread__s_sleep_1__hU(jm_getTime_0((l_mouseActionScriptInputInterface)))
-    IF (jexc <> 0) THEN
-        MouseInputAutomationProcessor__s_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
     MouseInputAutomationProcessor__s_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

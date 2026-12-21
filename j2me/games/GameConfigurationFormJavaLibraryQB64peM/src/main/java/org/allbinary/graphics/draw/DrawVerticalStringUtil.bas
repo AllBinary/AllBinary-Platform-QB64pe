@@ -82,8 +82,8 @@ FUNCTION DrawVerticalStringUtil__new_0&&
 END FUNCTION
 FUNCTION DrawVerticalStringUtil__s_getInstance_0&&
     jdis = DrawVerticalStringUtil__clinit
-    DrawVerticalStringUtil__s_getInstance_0 = DrawVerticalStringUtil__sget_instance
-    EXIT FUNCTION
+        DrawVerticalStringUtil__s_getInstance_0 = DrawVerticalStringUtil__sget_instance
+        EXIT FUNCTION
     DrawVerticalStringUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,68 +99,69 @@ FUNCTION DrawVerticalStringUtil__m_updateMeasurement_2__pOS&& (this AS _INTEGER6
     DIM jfirst_N69181 AS _INTEGER64
     l_graphics = p_graphics
     l_string = p_string
-    l_openGLFeatureUtil = OpenGLFeatureUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DrawVerticalStringUtil__uset_charHeight((this), jm_getHeight_0((l_font)))
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DrawVerticalStringUtil__uset_offsetY((this), 0)
-    IF (J2MEUtil__s_isHTML_0 <> 0) THEN
-        jdis = DrawVerticalStringUtil__uset_charHeight((this), ji((DrawVerticalStringUtil__uget_charHeight((this)) + 1)))
-    ELSEIF (jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) THEN
-        jdis = DrawVerticalStringUtil__uset_charHeight((this), ji((DrawVerticalStringUtil__uget_charHeight((this)) + 2)))
-        IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
-        ELSE
-            jdis = DrawVerticalStringUtil__uset_offsetY((this), ji((2 + (jidiv(ji((DrawVerticalStringUtil__uget_charHeight((this)) * 2)), 3)))))
-        END IF
-    END IF
-    l_size = jm_length_0((l_string))
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_aChar = 0
-    l_offsetXArray = jr_newArray((l_size))
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((l_size - 1))
-    jfirst_N69181 = -1
-    DO
-        IF (NOT jfirst_N69181) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N69181 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_aChar = jm_charAt_1__hI((l_string), (l_index))
+        l_openGLFeatureUtil = OpenGLFeatureUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) THEN
-            jdis = jr_aset((l_offsetXArray), (l_index), jidiv(jm_charWidth_1__hC((l_font), (l_aChar)), 2))
+        l_font = jm_getFont_0((l_graphics))
+        IF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DrawVerticalStringUtil__uset_charHeight((this), jm_getHeight_0((l_font)))
+        IF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DrawVerticalStringUtil__uset_offsetY((this), 0)
+        IF (J2MEUtil__s_isHTML_0 <> 0) THEN
+            jdis = DrawVerticalStringUtil__uset_charHeight((this), ji((DrawVerticalStringUtil__uget_charHeight((this)) + 1)))
+        ELSEIF (jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) THEN
+            jdis = DrawVerticalStringUtil__uset_charHeight((this), ji((DrawVerticalStringUtil__uget_charHeight((this)) + 2)))
+            IF (AndroidUtil__s_isAndroid_0 <> 0) THEN
+            ELSE
+                jdis = DrawVerticalStringUtil__uset_offsetY((this), ji((2 + (jidiv(ji((DrawVerticalStringUtil__uget_charHeight((this)) * 2)), 3)))))
+            END IF
+        END IF
+        l_size = jm_length_0((l_string))
+        IF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        l_aChar = 0
+        l_offsetXArray = jr_newArray((l_size))
+        IF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = ji((l_size - 1))
+            jfirst_N69181 = -1
+            DO
+                IF (NOT jfirst_N69181) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N69181 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_aChar = jm_charAt_1__hI((l_string), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            IF (jm_isAnyThreed_0((l_openGLFeatureUtil)) <> 0) THEN
+                jdis = jr_aset((l_offsetXArray), (l_index), jidiv(jm_charWidth_1__hC((l_font), (l_aChar)), 2))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DrawVerticalStringUtil__uset_offsetXArray((this), (l_offsetXArray))
+        jdis = DrawVerticalStringUtil__uset_offsetXArray((this), (l_offsetXArray))
     DrawVerticalStringUtil__m_updateMeasurement_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -179,35 +180,36 @@ FUNCTION DrawVerticalStringUtil__m_paintVerticle_5__pOSIII&& (this AS _INTEGER64
     l_x = p_x
     l_y = p_y
     l_anchor = p_anchor
-    l_size = jm_length_0((l_string))
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
-        EXIT FUNCTION
-    END IF
-    l_aChar = 0
-    l_index = ji((l_size - 1))
-    jfirst_N69573 = -1
-    DO
-        IF (NOT jfirst_N69573) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N69573 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_aChar = jm_charAt_1__hI((l_string), (l_index))
+        l_size = jm_length_0((l_string))
         IF (jexc <> 0) THEN
-            EXIT DO
+            DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_drawChar_4__hCIII((l_graphics), (l_aChar), ji((l_x + jr_aget(DrawVerticalStringUtil__uget_offsetXArray((this)), (l_index)))), ji((ji((l_y + (ji((DrawVerticalStringUtil__uget_charHeight((this)) * l_index))))) + DrawVerticalStringUtil__uget_offsetY((this)))), (l_anchor))
+        l_aChar = 0
+        
+            l_index = ji((l_size - 1))
+            jfirst_N69573 = -1
+            DO
+                IF (NOT jfirst_N69573) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N69573 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_aChar = jm_charAt_1__hI((l_string), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_drawChar_4__hCIII((l_graphics), (l_aChar), ji((l_x + jr_aget(DrawVerticalStringUtil__uget_offsetXArray((this)), (l_index)))), ji((ji((l_y + (ji((DrawVerticalStringUtil__uget_charHeight((this)) * l_index))))) + DrawVerticalStringUtil__uget_offsetY((this)))), (l_anchor))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
-        EXIT FUNCTION
-    END IF
     DrawVerticalStringUtil__m_paintVerticle_5__pOSIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -226,31 +228,31 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII&& (this AS _INTEG
     l_length = p_length
     l_x = p_x
     l_y = p_y
-    l_width = (jishr(jm_substringWidth_3__hSII(jm_getFont_0((l_graphics)), (l_string), (l_offset), (l_length)), 1))
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        jdis = jm_drawSubstring_6__hSIIIII((l_graphics), (l_string), (l_offset), (l_length), ji((l_x - l_width)), (l_y), DrawVerticalStringUtil__uget_anchor((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Exception: stringLength: ")), jm_length_0((l_string))), jr_str(" offset: ")), (l_offset)), jr_str(" currentLength: ")), (l_length))), (this), jr_str("drawCenterString"))
+        l_width = (jishr(jm_substringWidth_3__hSII(jm_getFont_0((l_graphics)), (l_string), (l_offset), (l_length)), 1))
         IF (jexc <> 0) THEN
             DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
-        EXIT FUNCTION
-    END IF
+        DO
+            jdis = jm_drawSubstring_6__hSIIIII((l_graphics), (l_string), (l_offset), (l_length), ji((l_x - l_width)), (l_y), DrawVerticalStringUtil__uget_anchor((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Exception: stringLength: ")), jm_length_0((l_string))), jr_str(" offset: ")), (l_offset)), jr_str(" currentLength: ")), (l_length))), (this), jr_str("drawCenterString"))
+            IF (jexc <> 0) THEN
+                DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
+            EXIT FUNCTION
+        END IF
     DrawVerticalStringUtil__m_drawCenterString_6__pOSIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -275,72 +277,73 @@ FUNCTION DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII&& (this AS _INTEG
     l_maxWidth = p_maxWidth
     l_x = p_x
     l_y = p_y
-    l_extraLines = 0
-    l_index = 0
-    jfirst_N70517 = -1
-    DO
-        IF (NOT jfirst_N70517) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70517 = 0
-        IF (NOT (l_index < jr_alen((l_stringArray)))) THEN
-            EXIT DO
-        END IF
-        l_string = jr_aget((l_stringArray), (l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_string <> DrawVerticalStringUtil__uget_EMPTY_STRING((this))) THEN
-            l_width = jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), (l_string))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_minTotalLines = 1
-            IF (l_width > l_maxWidth) THEN
-                l_minTotalLines = ji(((jidiv((l_width), (l_maxWidth))) + 1))
-            END IF
-            l_linePortion = jidiv(jm_length_0((l_string)), (l_minTotalLines))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_offset = 0
-            l_currentLength = l_linePortion
-            l_size = jm_length_0((l_string))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            DO WHILE (l_offset < l_size)
-                IF (ji((l_offset + l_currentLength)) > l_size) THEN
-                    l_currentLength = ji((l_size - l_offset))
+        l_extraLines = 0
+        
+            l_index = 0
+            jfirst_N70517 = -1
+            DO
+                IF (NOT jfirst_N70517) THEN
+                    l_index = ji((l_index + 1))
                 END IF
-                IF (ji((l_offset + l_currentLength)) <> l_size) THEN
-                    DO WHILE ((l_currentLength > 0) _ANDALSO (jm_charAt_1__hI(jr_aget((l_stringArray), (l_index)), ji((l_offset + l_currentLength))) <> 32))
-                        l_currentLength = ji((l_currentLength - 1))
-                    LOOP
-                    IF (jexc <> 0) THEN
-                        EXIT DO
-                    END IF
-                    IF (l_currentLength <= 4) THEN
-                        l_currentLength = l_linePortion
-                    END IF
+                jfirst_N70517 = 0
+                IF (NOT (l_index < jr_alen((l_stringArray)))) THEN
+                    EXIT DO
                 END IF
-                jdis = jm_drawCenterString_6__hOSIIII((this), (l_graphics), (l_string), (l_offset), (l_currentLength), (l_x), ji((l_y + (ji(((ji((l_index + jr_postinc(l_extraLines)))) * DrawVerticalStringUtil__uget_charHeight((this))))))))
+            l_string = jr_aget((l_stringArray), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_string <> DrawVerticalStringUtil__uget_EMPTY_STRING((this))) THEN
+                l_width = jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), (l_string))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                l_offset = ji((l_offset + l_currentLength))
+                l_minTotalLines = 1
+                IF (l_width > l_maxWidth) THEN
+                    l_minTotalLines = ji(((jidiv((l_width), (l_maxWidth))) + 1))
+                END IF
+                l_linePortion = jidiv(jm_length_0((l_string)), (l_minTotalLines))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_offset = 0
                 l_currentLength = l_linePortion
-            LOOP
-            IF (jexc <> 0) THEN
-                EXIT DO
+                l_size = jm_length_0((l_string))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                DO WHILE (l_offset < l_size)
+                    IF (ji((l_offset + l_currentLength)) > l_size) THEN
+                        l_currentLength = ji((l_size - l_offset))
+                    END IF
+                    IF (ji((l_offset + l_currentLength)) <> l_size) THEN
+                        DO WHILE ((l_currentLength > 0) _ANDALSO (jm_charAt_1__hI(jr_aget((l_stringArray), (l_index)), ji((l_offset + l_currentLength))) <> 32))
+                            l_currentLength = ji((l_currentLength - 1))
+                        LOOP
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        IF (l_currentLength <= 4) THEN
+                            l_currentLength = l_linePortion
+                        END IF
+                    END IF
+                    jdis = jm_drawCenterString_6__hOSIIII((this), (l_graphics), (l_string), (l_offset), (l_currentLength), (l_x), ji((l_y + (ji(((ji((l_index + jr_postinc(l_extraLines)))) * DrawVerticalStringUtil__uget_charHeight((this))))))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_offset = ji((l_offset + l_currentLength))
+                    l_currentLength = l_linePortion
+                LOOP
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_extraLines = ji((l_extraLines - 1))
             END IF
-            l_extraLines = ji((l_extraLines - 1))
+            LOOP
+        IF (jexc <> 0) THEN
+            DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII = 0
-        EXIT FUNCTION
-    END IF
     DrawVerticalStringUtil__m_drawCenterStrings_5__pOAIII = 0
     EXIT FUNCTION
 END FUNCTION

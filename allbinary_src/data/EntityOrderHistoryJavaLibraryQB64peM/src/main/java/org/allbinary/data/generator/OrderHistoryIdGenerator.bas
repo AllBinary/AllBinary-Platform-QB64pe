@@ -44,36 +44,36 @@ FUNCTION OrderHistoryIdGenerator__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OrderHistoryIdGenerator__initFields((this))
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        OrderHistoryIdGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getMainPath_0)
-    IF (jexc <> 0) THEN
-        OrderHistoryIdGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        OrderHistoryIdGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), OrderHistoryIdGenerator__uget_IDFILE((this)))
-    IF (jexc <> 0) THEN
-        OrderHistoryIdGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), UniqueIdGenerator__sget_EXT)
-    IF (jexc <> 0) THEN
-        OrderHistoryIdGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UniqueIdGenerator__m_setFile_2__hSS((this), jm_toString_0((l_stringBuffer)), OrderHistoryIdGenerator__uget_IDFILE((this)))
-    IF (jexc <> 0) THEN
-        OrderHistoryIdGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            OrderHistoryIdGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getMainPath_0)
+        IF (jexc <> 0) THEN
+            OrderHistoryIdGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            OrderHistoryIdGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), OrderHistoryIdGenerator__uget_IDFILE((this)))
+        IF (jexc <> 0) THEN
+            OrderHistoryIdGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), UniqueIdGenerator__sget_EXT)
+        IF (jexc <> 0) THEN
+            OrderHistoryIdGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UniqueIdGenerator__m_setFile_2__hSS((this), jm_toString_0((l_stringBuffer)), OrderHistoryIdGenerator__uget_IDFILE((this)))
+        IF (jexc <> 0) THEN
+            OrderHistoryIdGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryIdGenerator__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

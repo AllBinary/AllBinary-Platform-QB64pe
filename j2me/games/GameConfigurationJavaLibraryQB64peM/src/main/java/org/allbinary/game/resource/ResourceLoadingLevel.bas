@@ -42,8 +42,8 @@ FUNCTION ResourceLoadingLevel__init_2&& (this AS _INTEGER64, p_name AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = ResourceLoadingLevel__initFields((this))
-    jdis = ResourceLoadingLevel__uset_name((this), (l_name))
-    jdis = ResourceLoadingLevel__uset_level((this), (l_level))
+        jdis = ResourceLoadingLevel__uset_name((this), (l_name))
+        jdis = ResourceLoadingLevel__uset_level((this), (l_level))
     ResourceLoadingLevel__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,14 +60,14 @@ FUNCTION ResourceLoadingLevel__new_2&& (p_name AS _INTEGER64, p_level AS _INTEGE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceLoadingLevel__m_getLevel_0&& (this AS _INTEGER64)
-    ResourceLoadingLevel__m_getLevel_0 = ResourceLoadingLevel__uget_level((this))
-    EXIT FUNCTION
+        ResourceLoadingLevel__m_getLevel_0 = ResourceLoadingLevel__uget_level((this))
+        EXIT FUNCTION
     ResourceLoadingLevel__m_getLevel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceLoadingLevel__m_getName_0&& (this AS _INTEGER64)
-    ResourceLoadingLevel__m_getName_0 = ResourceLoadingLevel__uget_name((this))
-    EXIT FUNCTION
+        ResourceLoadingLevel__m_getName_0 = ResourceLoadingLevel__uget_name((this))
+        EXIT FUNCTION
     ResourceLoadingLevel__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

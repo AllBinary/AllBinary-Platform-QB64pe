@@ -35,12 +35,12 @@ FUNCTION DbInitInfo__init_2&& (this AS _INTEGER64, p_initFileName AS _INTEGER64,
     DIM l_read AS _INTEGER64
     l_initFileName = p_initFileName
     l_read = p_read
-    jdis = DbConnectionInfo__init_0((this))
-    IF (jexc <> 0) THEN
-        DbInitInfo__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DbInitInfo__initFields((this))
+        jdis = DbConnectionInfo__init_0((this))
+        IF (jexc <> 0) THEN
+            DbInitInfo__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DbInitInfo__initFields((this))
     DbInitInfo__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,18 +58,18 @@ FUNCTION DbInitInfo__new_2&& (p_initFileName AS _INTEGER64, p_read AS _INTEGER64
 END FUNCTION
 FUNCTION DbInitInfo__m_getUrl_0&& (this AS _INTEGER64)
     DIM l_url AS _INTEGER64
-    l_url = DbConnectionInfo__m_getUrl_0((this))
-    IF (jexc <> 0) THEN
-        DbInitInfo__m_getUrl_0 = 0
+        l_url = DbConnectionInfo__m_getUrl_0((this))
+        IF (jexc <> 0) THEN
+            DbInitInfo__m_getUrl_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Url: "), (l_url)), (this), jr_str("getUrl"))
+        IF (jexc <> 0) THEN
+            DbInitInfo__m_getUrl_0 = 0
+            EXIT FUNCTION
+        END IF
+        DbInitInfo__m_getUrl_0 = l_url
         EXIT FUNCTION
-    END IF
-    jdis = PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Url: "), (l_url)), (this), jr_str("getUrl"))
-    IF (jexc <> 0) THEN
-        DbInitInfo__m_getUrl_0 = 0
-        EXIT FUNCTION
-    END IF
-    DbInitInfo__m_getUrl_0 = l_url
-    EXIT FUNCTION
     DbInitInfo__m_getUrl_0 = 0
     EXIT FUNCTION
 END FUNCTION

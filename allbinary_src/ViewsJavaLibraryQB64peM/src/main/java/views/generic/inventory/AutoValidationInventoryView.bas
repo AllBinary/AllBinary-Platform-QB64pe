@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION AutoValidationInventoryView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = InventoryView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        AutoValidationInventoryView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AutoValidationInventoryView__initFields((this))
+        jdis = InventoryView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            AutoValidationInventoryView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AutoValidationInventoryView__initFields((this))
     AutoValidationInventoryView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,34 +55,34 @@ FUNCTION AutoValidationInventoryView__new_1&& (p_transformInfoInterface AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoValidationInventoryView__m_isValid_0&& (this AS _INTEGER64)
-    AutoValidationInventoryView__m_isValid_0 = 1
-    EXIT FUNCTION
+        AutoValidationInventoryView__m_isValid_0 = 1
+        EXIT FUNCTION
     AutoValidationInventoryView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoValidationInventoryView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    AutoValidationInventoryView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        AutoValidationInventoryView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     AutoValidationInventoryView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoValidationInventoryView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    AutoValidationInventoryView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        AutoValidationInventoryView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     AutoValidationInventoryView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoValidationInventoryView__m_validationInfo_0&& (this AS _INTEGER64)
-    AutoValidationInventoryView__m_validationInfo_0 = 0
-    EXIT FUNCTION
+        AutoValidationInventoryView__m_validationInfo_0 = 0
+        EXIT FUNCTION
     AutoValidationInventoryView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AutoValidationInventoryView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    AutoValidationInventoryView__m_getTransformInfoInterface_0 = InventoryView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        AutoValidationInventoryView__m_getTransformInfoInterface_0 = InventoryView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     AutoValidationInventoryView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -53,8 +53,8 @@ FUNCTION DebugFactory__new_0&&
 END FUNCTION
 FUNCTION DebugFactory__s_getInstance_0&&
     jdis = DebugFactory__clinit
-    DebugFactory__s_getInstance_0 = NoDebug__s_getInstance_0
-    EXIT FUNCTION
+        DebugFactory__s_getInstance_0 = NoDebug__s_getInstance_0
+        EXIT FUNCTION
     DebugFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

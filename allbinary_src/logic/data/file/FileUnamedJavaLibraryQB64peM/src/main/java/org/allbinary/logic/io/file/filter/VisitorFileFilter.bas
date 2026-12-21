@@ -40,7 +40,7 @@ FUNCTION VisitorFileFilter__init_1&& (this AS _INTEGER64, p_booleanVisitorInterf
         EXIT FUNCTION
     END IF
     jdis = VisitorFileFilter__initFields((this))
-    jdis = VisitorFileFilter__uset_booleanVisitorInterface((this), (l_booleanVisitorInterface))
+        jdis = VisitorFileFilter__uset_booleanVisitorInterface((this), (l_booleanVisitorInterface))
     VisitorFileFilter__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,18 +61,18 @@ FUNCTION VisitorFileFilter__m_accept_1__pO&& (this AS _INTEGER64, p_file AS _INT
     DIM l_abFile AS _INTEGER64
     DIM l_isFileAcceptable AS _INTEGER64
     l_file = p_file
-    l_abFile = FileWrapperUtil__s_wrapFile_1__hO((l_file))
-    IF (jexc <> 0) THEN
-        VisitorFileFilter__m_accept_1__pO = 0
+        l_abFile = FileWrapperUtil__s_wrapFile_1__hO((l_file))
+        IF (jexc <> 0) THEN
+            VisitorFileFilter__m_accept_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_isFileAcceptable = jm_booleanValue_0((jm_visit_1__hO(VisitorFileFilter__uget_booleanVisitorInterface((this)), (l_abFile))))
+        IF (jexc <> 0) THEN
+            VisitorFileFilter__m_accept_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        VisitorFileFilter__m_accept_1__pO = (-((l_isFileAcceptable <> 0) _ORELSE (jm_isDirectory_0((l_file)) <> 0)))
         EXIT FUNCTION
-    END IF
-    l_isFileAcceptable = jm_booleanValue_0((jm_visit_1__hO(VisitorFileFilter__uget_booleanVisitorInterface((this)), (l_abFile))))
-    IF (jexc <> 0) THEN
-        VisitorFileFilter__m_accept_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    VisitorFileFilter__m_accept_1__pO = (-((l_isFileAcceptable <> 0) _ORELSE (jm_isDirectory_0((l_file)) <> 0)))
-    EXIT FUNCTION
     VisitorFileFilter__m_accept_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,13 +80,13 @@ FUNCTION VisitorFileFilter__m_accept_1__pO&& (this AS _INTEGER64, p_file AS _INT
     DIM l_file AS _INTEGER64
     DIM l_isFileAcceptable AS _INTEGER64
     l_file = p_file
-    l_isFileAcceptable = jm_booleanValue_0((jm_visit_1__hO(VisitorFileFilter__uget_booleanVisitorInterface((this)), (l_file))))
-    IF (jexc <> 0) THEN
-        VisitorFileFilter__m_accept_1__pO = 0
+        l_isFileAcceptable = jm_booleanValue_0((jm_visit_1__hO(VisitorFileFilter__uget_booleanVisitorInterface((this)), (l_file))))
+        IF (jexc <> 0) THEN
+            VisitorFileFilter__m_accept_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        VisitorFileFilter__m_accept_1__pO = (-((l_isFileAcceptable <> 0) _ORELSE (jm_isDirectory_0((l_file)) <> 0)))
         EXIT FUNCTION
-    END IF
-    VisitorFileFilter__m_accept_1__pO = (-((l_isFileAcceptable <> 0) _ORELSE (jm_isDirectory_0((l_file)) <> 0)))
-    EXIT FUNCTION
     VisitorFileFilter__m_accept_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -42,14 +42,14 @@ FUNCTION AdjustedVectorAnimation__init_5&& (this AS _INTEGER64, p_currentPoints 
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = VectorAnimation__init_3((this), (l_currentPoints), (l_basicColor), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AdjustedVectorAnimation__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdjustedVectorAnimation__initFields((this))
-    jdis = AdjustedVectorAnimation__uset_dx((this), (l_dx))
-    jdis = AdjustedVectorAnimation__uset_dy((this), (l_dy))
+        jdis = VectorAnimation__init_3((this), (l_currentPoints), (l_basicColor), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AdjustedVectorAnimation__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdjustedVectorAnimation__initFields((this))
+        jdis = AdjustedVectorAnimation__uset_dx((this), (l_dx))
+        jdis = AdjustedVectorAnimation__uset_dy((this), (l_dy))
     AdjustedVectorAnimation__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,11 +72,11 @@ FUNCTION AdjustedVectorAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_gra
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = VectorAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedVectorAnimation__uget_dx((this)))), ji((l_y + AdjustedVectorAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AdjustedVectorAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = VectorAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedVectorAnimation__uget_dx((this)))), ji((l_y + AdjustedVectorAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AdjustedVectorAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AdjustedVectorAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

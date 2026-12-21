@@ -37,7 +37,7 @@ FUNCTION SolarisOS__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = SolarisOS__initFields((this))
-    jdis = SolarisOS__uset_scalable((this), 1)
+        jdis = SolarisOS__uset_scalable((this), 1)
     SolarisOS__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -54,8 +54,8 @@ FUNCTION SolarisOS__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SolarisOS__m_isAutoHide_0&& (this AS _INTEGER64)
-    SolarisOS__m_isAutoHide_0 = 1
-    EXIT FUNCTION
+        SolarisOS__m_isAutoHide_0 = 1
+        EXIT FUNCTION
     SolarisOS__m_isAutoHide_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,18 +45,18 @@ FUNCTION HighScoreCommandsFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HighScoreCommandsFactory__s_getInstance_0&&
     jdis = HighScoreCommandsFactory__clinit
-    HighScoreCommandsFactory__s_getInstance_0 = HighScoreCommandsFactory__sget_instance
-    EXIT FUNCTION
+        HighScoreCommandsFactory__s_getInstance_0 = HighScoreCommandsFactory__sget_instance
+        EXIT FUNCTION
     HighScoreCommandsFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreCommandsFactory__init_0&& (this AS _INTEGER64)
-    jdis = HighScoreCommandsBaseFactory__init_1((this), jr_ain4(jr_newArray(2), 0, jgetf_PERSONAL(HighScoreCommands__s_getInstance_0), jgetf_WORLD(HighScoreCommands__s_getInstance_0), 0, 0))
-    IF (jexc <> 0) THEN
-        HighScoreCommandsFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HighScoreCommandsFactory__initFields((this))
+        jdis = HighScoreCommandsBaseFactory__init_1((this), jr_ain4(jr_newArray(2), 0, jgetf_PERSONAL(HighScoreCommands__s_getInstance_0), jgetf_WORLD(HighScoreCommands__s_getInstance_0), 0, 0))
+        IF (jexc <> 0) THEN
+            HighScoreCommandsFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HighScoreCommandsFactory__initFields((this))
     HighScoreCommandsFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

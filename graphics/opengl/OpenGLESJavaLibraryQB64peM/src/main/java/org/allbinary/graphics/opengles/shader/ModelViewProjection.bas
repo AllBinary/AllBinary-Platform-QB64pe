@@ -66,14 +66,14 @@ FUNCTION ModelViewProjection__new_0&&
 END FUNCTION
 FUNCTION ModelViewProjection__s_getInstance_0&&
     jdis = ModelViewProjection__clinit
-    ModelViewProjection__s_getInstance_0 = ModelViewProjection__sget_instance
-    EXIT FUNCTION
+        ModelViewProjection__s_getInstance_0 = ModelViewProjection__sget_instance
+        EXIT FUNCTION
     ModelViewProjection__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ModelViewProjection__m_get_0&& (this AS _INTEGER64)
-    ModelViewProjection__m_get_0 = 0
-    EXIT FUNCTION
+        ModelViewProjection__m_get_0 = 0
+        EXIT FUNCTION
     ModelViewProjection__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION

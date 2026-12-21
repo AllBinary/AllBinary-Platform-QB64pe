@@ -40,7 +40,7 @@ FUNCTION FormPaintable__init_1&& (this AS _INTEGER64, p_form AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = FormPaintable__initFields((this))
-    jdis = FormPaintable__uset_form((this), (l_form))
+        jdis = FormPaintable__uset_form((this), (l_form))
     FormPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,17 +59,17 @@ END FUNCTION
 FUNCTION FormPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paint_1__hO(FormPaintable__uget_form((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        FormPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paint_1__hO(FormPaintable__uget_form((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            FormPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     FormPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FormPaintable__m_getForm_0&& (this AS _INTEGER64)
-    FormPaintable__m_getForm_0 = FormPaintable__uget_form((this))
-    EXIT FUNCTION
+        FormPaintable__m_getForm_0 = FormPaintable__uget_form((this))
+        EXIT FUNCTION
     FormPaintable__m_getForm_0 = 0
     EXIT FUNCTION
 END FUNCTION

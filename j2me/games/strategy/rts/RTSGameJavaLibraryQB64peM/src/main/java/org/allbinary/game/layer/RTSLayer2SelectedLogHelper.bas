@@ -82,41 +82,41 @@ FUNCTION RTSLayer2SelectedLogHelper__new_0&&
 END FUNCTION
 FUNCTION RTSLayer2SelectedLogHelper__s_getInstance_0&&
     jdis = RTSLayer2SelectedLogHelper__clinit
-    RTSLayer2SelectedLogHelper__s_getInstance_0 = RTSLayer2SelectedLogHelper__sget_instanceC
-    EXIT FUNCTION
+        RTSLayer2SelectedLogHelper__s_getInstance_0 = RTSLayer2SelectedLogHelper__sget_instanceC
+        EXIT FUNCTION
     RTSLayer2SelectedLogHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer2SelectedLogHelper__m_steeringUp_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Up"))), (this), RTSLayer2SelectedLogHelper__uget_TRACK_TO_FIRE_OR_MOVE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_steeringUp_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Up"))), (this), RTSLayer2SelectedLogHelper__uget_TRACK_TO_FIRE_OR_MOVE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_steeringUp_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_steeringUp_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer2SelectedLogHelper__m_steeringFireOrStop_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Fire/All Stop"))), (this), RTSLayer2SelectedLogHelper__uget_TRACK_TO_FIRE_OR_MOVE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_steeringFireOrStop_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Fire/All Stop"))), (this), RTSLayer2SelectedLogHelper__uget_TRACK_TO_FIRE_OR_MOVE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_steeringFireOrStop_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_steeringFireOrStop_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer2SelectedLogHelper__m_buildingAbove_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Above"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingAbove_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Above"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingAbove_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingAbove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -125,11 +125,11 @@ FUNCTION RTSLayer2SelectedLogHelper__m_buildingChaseLeft_2__pOI&& (this AS _INTE
     DIM l_angle AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Left: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingChaseLeft_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Left: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingChaseLeft_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingChaseLeft_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -138,22 +138,22 @@ FUNCTION RTSLayer2SelectedLogHelper__m_buildingChaseRight_2__pOI&& (this AS _INT
     DIM l_angle AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Right: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingChaseRight_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Right: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingChaseRight_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingChaseRight_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer2SelectedLogHelper__m_buildingDown_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Below"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingDown_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Below"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingDown_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingDown_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -162,11 +162,11 @@ FUNCTION RTSLayer2SelectedLogHelper__m_buildingChaseDown_2__pOI&& (this AS _INTE
     DIM l_angle AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Down: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingChaseDown_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Down: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingChaseDown_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingChaseDown_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -175,33 +175,33 @@ FUNCTION RTSLayer2SelectedLogHelper__m_buildingChaseUp_2__pOI&& (this AS _INTEGE
     DIM l_angle AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
     l_angle = p_angle
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Up: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingChaseUp_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" steering - Going Up: ")), (l_angle))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingChaseUp_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingChaseUp_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer2SelectedLogHelper__m_buildingLeft_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Left"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingLeft_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Left"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingLeft_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingLeft_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayer2SelectedLogHelper__m_buildingRight_1__pO&& (this AS _INTEGER64, p_pathFindingLayerInterface AS _INTEGER64)
     DIM l_pathFindingLayerInterface AS _INTEGER64
     l_pathFindingLayerInterface = p_pathFindingLayerInterface
-    jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Right"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
-    IF (jexc <> 0) THEN
-        RTSLayer2SelectedLogHelper__m_buildingRight_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(RTSLayer2SelectedLogHelper__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jm_getName_0((l_pathFindingLayerInterface))), jr_str(" Building Right"))), (this), RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE((this)))
+        IF (jexc <> 0) THEN
+            RTSLayer2SelectedLogHelper__m_buildingRight_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayer2SelectedLogHelper__m_buildingRight_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

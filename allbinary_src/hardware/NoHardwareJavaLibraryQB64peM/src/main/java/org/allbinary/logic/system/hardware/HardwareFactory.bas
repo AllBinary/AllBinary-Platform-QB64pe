@@ -51,8 +51,8 @@ FUNCTION HardwareFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HardwareFactory__s_getInstance_0&&
     jdis = HardwareFactory__clinit
-    HardwareFactory__s_getInstance_0 = HardwareFactory__sget_instance
-    EXIT FUNCTION
+        HardwareFactory__s_getInstance_0 = HardwareFactory__sget_instance
+        EXIT FUNCTION
     HardwareFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,24 +82,24 @@ FUNCTION HardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_os AS _IN
     DIM l_os AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_os = p_os
-    DO
-        HardwareFactory__m_getInstance_1__pO = HardwareFactory__uget_SINGLETON((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow((l_e))
+        DO
+            HardwareFactory__m_getInstance_1__pO = HardwareFactory__uget_SINGLETON((this))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow((l_e))
+            IF (jexc <> 0) THEN
+                HardwareFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
         IF (jexc <> 0) THEN
             HardwareFactory__m_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        HardwareFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
     HardwareFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

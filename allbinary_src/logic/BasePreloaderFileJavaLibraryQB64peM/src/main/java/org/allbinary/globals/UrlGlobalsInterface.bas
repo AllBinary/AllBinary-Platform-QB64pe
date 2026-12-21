@@ -52,26 +52,26 @@ FUNCTION UrlGlobalsInterface__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UrlGlobalsInterface__m_getMainPath_0&& (this AS _INTEGER64)
-    UrlGlobalsInterface__m_getMainPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        UrlGlobalsInterface__m_getMainPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     UrlGlobalsInterface__m_getMainPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UrlGlobalsInterface__m_getTestHtmlPath_0&& (this AS _INTEGER64)
-    UrlGlobalsInterface__m_getTestHtmlPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        UrlGlobalsInterface__m_getTestHtmlPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     UrlGlobalsInterface__m_getTestHtmlPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UrlGlobalsInterface__m_getWebappPath_0&& (this AS _INTEGER64)
-    UrlGlobalsInterface__m_getWebappPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        UrlGlobalsInterface__m_getWebappPath_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     UrlGlobalsInterface__m_getWebappPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UrlGlobalsInterface__m_isTestingMode_0&& (this AS _INTEGER64)
-    UrlGlobalsInterface__m_isTestingMode_0 = 0
-    EXIT FUNCTION
+        UrlGlobalsInterface__m_isTestingMode_0 = 0
+        EXIT FUNCTION
     UrlGlobalsInterface__m_isTestingMode_0 = 0
     EXIT FUNCTION
 END FUNCTION

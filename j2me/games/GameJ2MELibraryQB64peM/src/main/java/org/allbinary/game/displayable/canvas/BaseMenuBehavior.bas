@@ -66,8 +66,8 @@ FUNCTION BaseMenuBehavior__new_0&&
 END FUNCTION
 FUNCTION BaseMenuBehavior__s_getInstance_0&&
     jdis = BaseMenuBehavior__clinit
-    BaseMenuBehavior__s_getInstance_0 = BaseMenuBehavior__sget_instance
-    EXIT FUNCTION
+        BaseMenuBehavior__s_getInstance_0 = BaseMenuBehavior__sget_instance
+        EXIT FUNCTION
     BaseMenuBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,11 +82,11 @@ END FUNCTION
 FUNCTION BaseMenuBehavior__m_initSpecialPaint_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    jdis = jm_setNonBotPaintableP_1__hU((l_allBinaryGameCanvas), NullPaintable__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        BaseMenuBehavior__m_initSpecialPaint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setNonBotPaintableP_1__hU((l_allBinaryGameCanvas), NullPaintable__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            BaseMenuBehavior__m_initSpecialPaint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BaseMenuBehavior__m_initSpecialPaint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

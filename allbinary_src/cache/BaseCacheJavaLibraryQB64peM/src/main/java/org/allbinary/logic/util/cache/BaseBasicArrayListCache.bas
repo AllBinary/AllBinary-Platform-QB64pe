@@ -59,23 +59,23 @@ FUNCTION BaseBasicArrayListCache__new_0&&
 END FUNCTION
 FUNCTION BaseBasicArrayListCache__m_log_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        BaseBasicArrayListCache__m_log_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            BaseBasicArrayListCache__m_log_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("S: "))
+        IF (jexc <> 0) THEN
+            BaseBasicArrayListCache__m_log_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(BaseBasicArrayListCache__uget_list((this))))
+        IF (jexc <> 0) THEN
+            BaseBasicArrayListCache__m_log_0 = 0
+            EXIT FUNCTION
+        END IF
+        BaseBasicArrayListCache__m_log_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("S: "))
-    IF (jexc <> 0) THEN
-        BaseBasicArrayListCache__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(BaseBasicArrayListCache__uget_list((this))))
-    IF (jexc <> 0) THEN
-        BaseBasicArrayListCache__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    BaseBasicArrayListCache__m_log_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     BaseBasicArrayListCache__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION

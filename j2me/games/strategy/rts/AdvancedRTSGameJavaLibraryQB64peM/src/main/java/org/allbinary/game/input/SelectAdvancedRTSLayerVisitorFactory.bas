@@ -45,8 +45,8 @@ FUNCTION SelectAdvancedRTSLayerVisitorFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SelectAdvancedRTSLayerVisitorFactory__s_getInstance_0&&
     jdis = SelectAdvancedRTSLayerVisitorFactory__clinit
-    SelectAdvancedRTSLayerVisitorFactory__s_getInstance_0 = SelectAdvancedRTSLayerVisitorFactory__sget_instance
-    EXIT FUNCTION
+        SelectAdvancedRTSLayerVisitorFactory__s_getInstance_0 = SelectAdvancedRTSLayerVisitorFactory__sget_instance
+        EXIT FUNCTION
     SelectAdvancedRTSLayerVisitorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,8 +75,8 @@ END FUNCTION
 FUNCTION SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO&& (this AS _INTEGER64, p_selectedRTSLayersPlayerGameInput AS _INTEGER64)
     DIM l_selectedRTSLayersPlayerGameInput AS _INTEGER64
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
-    SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO = SelectAdvancedRTSLayerVisitor__new_1((l_selectedRTSLayersPlayerGameInput))
-    EXIT FUNCTION
+        SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO = SelectAdvancedRTSLayerVisitor__new_1((l_selectedRTSLayersPlayerGameInput))
+        EXIT FUNCTION
     SelectAdvancedRTSLayerVisitorFactory__m_create_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

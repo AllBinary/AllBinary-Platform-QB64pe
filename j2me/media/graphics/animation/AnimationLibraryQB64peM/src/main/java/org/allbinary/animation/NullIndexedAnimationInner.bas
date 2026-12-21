@@ -31,12 +31,12 @@ FUNCTION NullIndexedAnimationInner__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullIndexedAnimationInner__init_0&& (this AS _INTEGER64)
-    jdis = NullIndexedAnimation__init_1((this), IndexedAnimationBehavior__new_2(1, 250))
-    IF (jexc <> 0) THEN
-        NullIndexedAnimationInner__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullIndexedAnimationInner__initFields((this))
+        jdis = NullIndexedAnimation__init_1((this), IndexedAnimationBehavior__new_2(1, 250))
+        IF (jexc <> 0) THEN
+            NullIndexedAnimationInner__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullIndexedAnimationInner__initFields((this))
     NullIndexedAnimationInner__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

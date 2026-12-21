@@ -130,24 +130,24 @@ FUNCTION LayerManagerLogging__new_0&&
 END FUNCTION
 FUNCTION LayerManagerLogging__s_getInstance_0&&
     jdis = LayerManagerLogging__clinit
-    LayerManagerLogging__s_getInstance_0 = LayerManagerLogging__sget_instance
-    EXIT FUNCTION
+        LayerManagerLogging__s_getInstance_0 = LayerManagerLogging__sget_instance
+        EXIT FUNCTION
     LayerManagerLogging__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerManagerLogging__m_append_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_append_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_APPEND_q((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_APPEND((this)))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_append_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_append_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_APPEND_q((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_APPEND((this)))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_append_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LayerManagerLogging__m_append_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -156,45 +156,45 @@ FUNCTION LayerManagerLogging__m_appendAt_2__pOI&& (this AS _INTEGER64, p_layerIn
     DIM l_index AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_index = p_index
-    jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_appendAt_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_APPEND_q((this))), jm_getName_0((l_layerInterface))), LayerManagerLogging__uget__AT_q((this))), (l_index))), (this), LayerManagerLogging__uget_APPEND((this)))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_appendAt_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_appendAt_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_APPEND_q((this))), jm_getName_0((l_layerInterface))), LayerManagerLogging__uget__AT_q((this))), (l_index))), (this), LayerManagerLogging__uget_APPEND((this)))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_appendAt_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     LayerManagerLogging__m_appendAt_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerManagerLogging__m_remove_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    IF (l_layerInterface = 0) THEN
-        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_remove_1__pO = 0
-            EXIT FUNCTION
+        IF (l_layerInterface = 0) THEN
+            jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
+            IF (jexc <> 0) THEN
+                LayerManagerLogging__m_remove_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_ATTEMPT_REMOVE_q((this))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
+            IF (jexc <> 0) THEN
+                LayerManagerLogging__m_remove_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
+            IF (jexc <> 0) THEN
+                LayerManagerLogging__m_remove_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_ATTEMPT_REMOVE_q((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
+            IF (jexc <> 0) THEN
+                LayerManagerLogging__m_remove_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_ATTEMPT_REMOVE_q((this))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_remove_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_remove_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_ATTEMPT_REMOVE_q((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_remove_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     LayerManagerLogging__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -205,43 +205,43 @@ FUNCTION LayerManagerLogging__m_removeResult_3__pOOZ&& (this AS _INTEGER64, p_la
     l_layerManager = p_layerManager
     l_layerInterface = p_layerInterface
     l_result = p_result
-    IF (l_layerInterface = 0) THEN
-        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_removeResult_3__pOOZ = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_REMOVE_q((this))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_removeResult_3__pOOZ = 0
-            EXIT FUNCTION
-        END IF
-    ELSEIF (l_result <> 0) THEN
-        IF (LayerManagerLogging__sget_removeFailed <> 0) THEN
+        IF (l_layerInterface = 0) THEN
             jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
             IF (jexc <> 0) THEN
                 LayerManagerLogging__m_removeResult_3__pOOZ = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_REMOVE_q((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
+            jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_REMOVE_q((this))), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
             IF (jexc <> 0) THEN
                 LayerManagerLogging__m_removeResult_3__pOOZ = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF (l_result <> 0) THEN
+            IF (LayerManagerLogging__sget_removeFailed <> 0) THEN
+                jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
+                IF (jexc <> 0) THEN
+                    LayerManagerLogging__m_removeResult_3__pOOZ = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_REMOVE_q((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
+                IF (jexc <> 0) THEN
+                    LayerManagerLogging__m_removeResult_3__pOOZ = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+        ELSE
+            jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
+            IF (jexc <> 0) THEN
+                LayerManagerLogging__m_removeResult_3__pOOZ = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_DID_NOT_REMOVE((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
+            IF (jexc <> 0) THEN
+                LayerManagerLogging__m_removeResult_3__pOOZ = 0
+                EXIT FUNCTION
+            END IF
+            jdis = LayerManagerLogging__sset_removeFailed(1)
         END IF
-    ELSE
-        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_removeResult_3__pOOZ = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_DID_NOT_REMOVE((this))), jm_getName_0((l_layerInterface)))), (this), LayerManagerLogging__uget_REMOVE((this)))
-        IF (jexc <> 0) THEN
-            LayerManagerLogging__m_removeResult_3__pOOZ = 0
-            EXIT FUNCTION
-        END IF
-        jdis = LayerManagerLogging__sset_removeFailed(1)
-    END IF
     LayerManagerLogging__m_removeResult_3__pOOZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -251,76 +251,77 @@ FUNCTION LayerManagerLogging__m_log_1__pO&& (this AS _INTEGER64, p_layerManager 
     DIM l_commonSeps AS _INTEGER64
     DIM l_allBinaryLayer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72931 AS _INTEGER64
+    DIM jfirst_N72946 AS _INTEGER64
     l_layerManager = p_layerManager
-    jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_getSize_0((l_layerManager))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(jm_append_1__hS(LayerManagerLogging__uget_stringBuilder((this)), Integer__s_toHexString_1__hI(jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_layerManager)))), jgetf_COLON_SEP((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), (l_size)), jgetf_COLON_SEP((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_allBinaryLayer = 0
-    l_index = 0
-    jfirst_N72931 = -1
-    DO
-        IF (NOT jfirst_N72931) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N72931 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_allBinaryLayer = (jm_getLayerAt_1__hI((l_layerManager), (l_index)))
+        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            LayerManagerLogging__m_log_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS(jm_append_1__hS(LayerManagerLogging__uget_stringBuilder((this)), jm_getName_0((l_allBinaryLayer))), jgetf_COMMA((l_commonSeps)))
+        l_size = jm_getSize_0((l_layerManager))
         IF (jexc <> 0) THEN
-            EXIT DO
+            LayerManagerLogging__m_log_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(LayerManagerLogging__uget_stringBuilder((this))), (this), LayerManagerLogging__uget_REMOVE((this)))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(jm_append_1__hS(LayerManagerLogging__uget_stringBuilder((this)), Integer__s_toHexString_1__hI(jm_hashCode_1__hO(TsUtil__s_getInstance_0, (l_layerManager)))), jgetf_COLON_SEP((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), (l_size)), jgetf_COLON_SEP((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_allBinaryLayer = 0
+        
+            l_index = 0
+            jfirst_N72946 = -1
+            DO
+                IF (NOT jfirst_N72946) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N72946 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_allBinaryLayer = (jm_getLayerAt_1__hI((l_layerManager), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS(jm_append_1__hS(LayerManagerLogging__uget_stringBuilder((this)), jm_getName_0((l_allBinaryLayer))), jgetf_COMMA((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(LayerManagerLogging__uget_stringBuilder((this))), (this), LayerManagerLogging__uget_REMOVE((this)))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LayerManagerLogging__m_log_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerManagerLogging__m_clear_0&& (this AS _INTEGER64)
-    jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_CLEAR((this)))), (this), LayerManagerLogging__uget_CLEAR((this)))
-    IF (jexc <> 0) THEN
-        LayerManagerLogging__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_delete_2__hII(LayerManagerLogging__uget_stringBuilder((this)), 0, jm_length_0(LayerManagerLogging__uget_stringBuilder((this))))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(LayerManagerLogging__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(LayerManagerLogging__uget_stringBuilder((this)), jm_hashCode_1__hO(TsUtil__s_getInstance_0, (this))), LayerManagerLogging__uget_CLEAR((this)))), (this), LayerManagerLogging__uget_CLEAR((this)))
+        IF (jexc <> 0) THEN
+            LayerManagerLogging__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     LayerManagerLogging__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION

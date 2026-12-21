@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION CompoundComponentView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        CompoundComponentView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CompoundComponentView__initFields((this))
+        jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            CompoundComponentView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CompoundComponentView__initFields((this))
     CompoundComponentView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,39 +64,39 @@ FUNCTION CompoundComponentView__m_view_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_translate_1__hS(CompoundTransform__new_1(jm_getTransformInfoInterface_0((this))), (l_success))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            CompoundComponentView__m_view_0 = l_result
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_result = jm_translate_1__hS(CompoundTransform__new_1(jm_getTransformInfoInterface_0((this))), (l_success))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        CompoundComponentView__m_view_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(CompoundComponentView__uget_logUtil((this)), jgetf_EXCEPTION(CompoundComponentView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(CompoundComponentView__uget_logUtil((this)), jgetf_EXCEPTION(CompoundComponentView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    CompoundComponentView__m_view_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 CompoundComponentView__m_view_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             CompoundComponentView__m_view_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        CompoundComponentView__m_view_0 = 0
-        EXIT FUNCTION
-    END IF
     CompoundComponentView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION

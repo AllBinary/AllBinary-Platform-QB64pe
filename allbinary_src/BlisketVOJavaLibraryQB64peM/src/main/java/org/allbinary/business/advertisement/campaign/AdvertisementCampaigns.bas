@@ -40,7 +40,7 @@ FUNCTION AdvertisementCampaigns__init_1&& (this AS _INTEGER64, p_vector AS _INTE
         EXIT FUNCTION
     END IF
     jdis = AdvertisementCampaigns__initFields((this))
-    jdis = AdvertisementCampaigns__uset_advertisementsVector((this), AdvertisementCampaigns__uget_advertisementsVector((this)))
+        jdis = AdvertisementCampaigns__uset_advertisementsVector((this), AdvertisementCampaigns__uget_advertisementsVector((this)))
     AdvertisementCampaigns__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,39 +59,39 @@ END FUNCTION
 FUNCTION AdvertisementCampaigns__m_add_1__pO&& (this AS _INTEGER64, p_advertisementInterface AS _INTEGER64)
     DIM l_advertisementInterface AS _INTEGER64
     l_advertisementInterface = p_advertisementInterface
-    jdis = jm_add_1__hO(AdvertisementCampaigns__uget_advertisementsVector((this)), (l_advertisementInterface))
-    IF (jexc <> 0) THEN
-        AdvertisementCampaigns__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(AdvertisementCampaigns__uget_advertisementsVector((this)), (l_advertisementInterface))
+        IF (jexc <> 0) THEN
+            AdvertisementCampaigns__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AdvertisementCampaigns__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaigns__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    AdvertisementCampaigns__m_get_1__pI = jm_get_1__hI(AdvertisementCampaigns__uget_advertisementsVector((this)), (l_index))
-    EXIT FUNCTION
+        AdvertisementCampaigns__m_get_1__pI = jm_get_1__hI(AdvertisementCampaigns__uget_advertisementsVector((this)), (l_index))
+        EXIT FUNCTION
     AdvertisementCampaigns__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaigns__m_size_0&& (this AS _INTEGER64)
-    AdvertisementCampaigns__m_size_0 = jm_size_0(AdvertisementCampaigns__uget_advertisementsVector((this)))
-    EXIT FUNCTION
+        AdvertisementCampaigns__m_size_0 = jm_size_0(AdvertisementCampaigns__uget_advertisementsVector((this)))
+        EXIT FUNCTION
     AdvertisementCampaigns__m_size_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaigns__m_isEnabled_0&& (this AS _INTEGER64)
-    AdvertisementCampaigns__m_isEnabled_0 = 1
-    EXIT FUNCTION
+        AdvertisementCampaigns__m_isEnabled_0 = 1
+        EXIT FUNCTION
     AdvertisementCampaigns__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaigns__m_search_1__pO&& (this AS _INTEGER64, p_advertisementSearchInterface AS _INTEGER64)
     DIM l_advertisementSearchInterface AS _INTEGER64
     l_advertisementSearchInterface = p_advertisementSearchInterface
-    AdvertisementCampaigns__m_search_1__pO = 0
-    EXIT FUNCTION
+        AdvertisementCampaigns__m_search_1__pO = 0
+        EXIT FUNCTION
     AdvertisementCampaigns__m_search_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -71,15 +71,15 @@ FUNCTION AllBinarySensorManager__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AllBinarySensorManager__s_getInstance_0&&
     jdis = AllBinarySensorManager__clinit
-    IF (AllBinarySensorManager__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0)
-        IF (jexc <> 0) THEN
-            AllBinarySensorManager__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (AllBinarySensorManager__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0)
+            IF (jexc <> 0) THEN
+                AllBinarySensorManager__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    AllBinarySensorManager__s_getInstance_0 = AllBinarySensorManager__sget_instance
-    EXIT FUNCTION
+        AllBinarySensorManager__s_getInstance_0 = AllBinarySensorManager__sget_instance
+        EXIT FUNCTION
     AllBinarySensorManager__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,30 +91,30 @@ FUNCTION AllBinarySensorManager__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = AllBinarySensorManager__initFields((this))
-    DO
-        jdis = GyroSensorFactory__s_init_0
-        IF (jexc <> 0) THEN
+        DO
+            jdis = GyroSensorFactory__s_init_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = AccelerometerSensorFactory__s_init_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(AllBinarySensorManager__uget_logUtil((this)), jgetf_EXCEPTION(AllBinarySensorManager__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AllBinarySensorManager__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                AllBinarySensorManager__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = AccelerometerSensorFactory__s_init_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(AllBinarySensorManager__uget_logUtil((this)), jgetf_EXCEPTION(AllBinarySensorManager__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AllBinarySensorManager__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             AllBinarySensorManager__init_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AllBinarySensorManager__init_0 = 0
-        EXIT FUNCTION
-    END IF
     AllBinarySensorManager__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -135,8 +135,8 @@ FUNCTION AllBinarySensorManager__m_init_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySensorManager__m_getSensorNamesList_0&& (this AS _INTEGER64)
-    AllBinarySensorManager__m_getSensorNamesList_0 = AllBinarySensorManager__uget_list((this))
-    EXIT FUNCTION
+        AllBinarySensorManager__m_getSensorNamesList_0 = AllBinarySensorManager__uget_list((this))
+        EXIT FUNCTION
     AllBinarySensorManager__m_getSensorNamesList_0 = 0
     EXIT FUNCTION
 END FUNCTION

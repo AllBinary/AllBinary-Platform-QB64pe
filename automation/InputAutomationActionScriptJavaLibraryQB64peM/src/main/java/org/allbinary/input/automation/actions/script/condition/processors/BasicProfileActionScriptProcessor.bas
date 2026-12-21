@@ -35,12 +35,12 @@ FUNCTION BasicProfileActionScriptProcessor__init_2&& (this AS _INTEGER64, p_labe
     DIM l_node AS _INTEGER64
     l_label = p_label
     l_node = p_node
-    jdis = ProfileActionScriptItem__init_2((this), (l_label), (l_node))
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptProcessor__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicProfileActionScriptProcessor__initFields((this))
+        jdis = ProfileActionScriptItem__init_2((this), (l_label), (l_node))
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptProcessor__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicProfileActionScriptProcessor__initFields((this))
     BasicProfileActionScriptProcessor__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,12 +59,12 @@ END FUNCTION
 FUNCTION BasicProfileActionScriptProcessor__init_1&& (this AS _INTEGER64, p_label AS _INTEGER64)
     DIM l_label AS _INTEGER64
     l_label = p_label
-    jdis = ProfileActionScriptItem__init_1((this), (l_label))
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicProfileActionScriptProcessor__initFields((this))
+        jdis = ProfileActionScriptItem__init_1((this), (l_label))
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicProfileActionScriptProcessor__initFields((this))
     BasicProfileActionScriptProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,30 +84,30 @@ FUNCTION BasicProfileActionScriptProcessor__m_actionPerformed_1__pO&& (this AS _
     DIM l_actionEvent AS _INTEGER64
     DIM l_profileActionScriptConditionInterface AS _INTEGER64
     l_actionEvent = p_actionEvent
-    jdis = ProfileActionScriptItem__m_actionPerformed_1__hO((this), (l_actionEvent))
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptProcessor__uget_DELETE((this))) = 0) THEN
-        IF jisa(jclass(jm_getParent_0((this))), (jcid_ProfileActionScriptConditionInterface)) THEN
-            l_profileActionScriptConditionInterface = jm_getParent_0((this))
-            IF (jexc <> 0) THEN
-                BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_removeProcessor_1__hO((l_profileActionScriptConditionInterface), (this))
-            IF (jexc <> 0) THEN
-                BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_updateJTree_0(jm_getJTreeInterface_0(JTreeInterfaceFactory__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
-                EXIT FUNCTION
+        jdis = ProfileActionScriptItem__m_actionPerformed_1__hO((this), (l_actionEvent))
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_compareTo_1__hU(jm_getActionCommand_0((l_actionEvent)), BasicProfileActionScriptProcessor__uget_DELETE((this))) = 0) THEN
+            IF jisa(jclass(jm_getParent_0((this))), (jcid_ProfileActionScriptConditionInterface)) THEN
+                l_profileActionScriptConditionInterface = jm_getParent_0((this))
+                IF (jexc <> 0) THEN
+                    BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_removeProcessor_1__hO((l_profileActionScriptConditionInterface), (this))
+                IF (jexc <> 0) THEN
+                    BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_updateJTree_0(jm_getJTreeInterface_0(JTreeInterfaceFactory__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
     BasicProfileActionScriptProcessor__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -115,13 +115,13 @@ FUNCTION BasicProfileActionScriptProcessor__m_toXmlNode_1__pO&& (this AS _INTEGE
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptProcessorData__sget_NAME)
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptProcessor__m_toXmlNode_1__pO = 0
+        l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptProcessorData__sget_NAME)
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptProcessor__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        BasicProfileActionScriptProcessor__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    BasicProfileActionScriptProcessor__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     BasicProfileActionScriptProcessor__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

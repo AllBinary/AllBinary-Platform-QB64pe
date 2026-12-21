@@ -58,11 +58,11 @@ FUNCTION KeyFactoryInitializer__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyFactoryInitializer__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_putF_3__hSOS(KeyFactoryInitializer__uget_logUtil((this)), jgetf_START(KeyFactoryInitializer__uget_commonStrings((this))), (this), jgetf_INIT(KeyFactoryInitializer__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        KeyFactoryInitializer__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(KeyFactoryInitializer__uget_logUtil((this)), jgetf_START(KeyFactoryInitializer__uget_commonStrings((this))), (this), jgetf_INIT(KeyFactoryInitializer__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            KeyFactoryInitializer__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     KeyFactoryInitializer__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

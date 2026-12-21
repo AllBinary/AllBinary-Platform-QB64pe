@@ -41,12 +41,12 @@ FUNCTION CommonGameInitialization__init_2&& (this AS _INTEGER64, p_resourceIniti
     DIM l_portion AS _INTEGER64
     l_resourceInitializationArray = p_resourceInitializationArray
     l_portion = p_portion
-    jdis = BaseGameInitialization__init_2((this), (l_resourceInitializationArray), (l_portion))
-    IF (jexc <> 0) THEN
-        CommonGameInitialization__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CommonGameInitialization__initFields((this))
+        jdis = BaseGameInitialization__init_2((this), (l_resourceInitializationArray), (l_portion))
+        IF (jexc <> 0) THEN
+            CommonGameInitialization__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CommonGameInitialization__initFields((this))
     CommonGameInitialization__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,82 +71,82 @@ FUNCTION CommonGameInitialization__m_init_3__pOOI&& (this AS _INTEGER64, p_abeCl
     l_abeClientInformation = p_abeClientInformation
     l_commandListener = p_commandListener
     l_level = p_level
-    jdis = BaseGameInitialization__m_init_3__hOOI((this), (l_abeClientInformation), (l_commandListener), (l_level))
-    IF (jexc <> 0) THEN
-        CommonGameInitialization__m_init_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
-    l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CommonGameInitialization__m_init_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jnot(jm_isGameInitialized_0((this))) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory))))) THEN
-        jdis = jm_setGameInitialized_1__hZ((this), 1)
+        jdis = BaseGameInitialization__m_init_3__hOOI((this), (l_abeClientInformation), (l_commandListener), (l_level))
         IF (jexc <> 0) THEN
             CommonGameInitialization__m_init_3__pOOI = 0
             EXIT FUNCTION
         END IF
-        l_progressCanvas = ProgressCanvasFactory__s_getInstance_0
+        l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             CommonGameInitialization__m_init_3__pOOI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_init_0(SmallIntegerSingletonFactory__s_getInstance_0)
+        IF ((jnot(jm_isGameInitialized_0((this))) <> 0) _ANDALSO (l_level = jm_getLevel_0(jgetf_LOAD_ALL((l_resourceLoadingLevelFactory))))) THEN
+            jdis = jm_setGameInitialized_1__hZ((this), 1)
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            l_progressCanvas = ProgressCanvasFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_init_0(SmallIntegerSingletonFactory__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Integers"))
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_init_0(PointFactory__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Points"))
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = AngleFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Angles"))
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_initGame_0((this))
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_init_0(jr_aget(CommonGameInitialization__uget_resourceInitializationArray((this)), CommonGameInitialization__uget_GAME_RESOURCES((this))))
+            IF (jexc <> 0) THEN
+                CommonGameInitialization__m_init_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = BaseGameInitialization__m_resourceInitialization_1__hI((this), (l_level))
         IF (jexc <> 0) THEN
             CommonGameInitialization__m_init_3__pOOI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Integers"))
-        IF (jexc <> 0) THEN
-            CommonGameInitialization__m_init_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_init_0(PointFactory__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            CommonGameInitialization__m_init_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Points"))
-        IF (jexc <> 0) THEN
-            CommonGameInitialization__m_init_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-        jdis = AngleFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            CommonGameInitialization__m_init_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_addNormalPortion_2__hIS((l_progressCanvas), 50, jr_str("Angles"))
-        IF (jexc <> 0) THEN
-            CommonGameInitialization__m_init_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_initGame_0((this))
-        IF (jexc <> 0) THEN
-            CommonGameInitialization__m_init_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_init_0(jr_aget(CommonGameInitialization__uget_resourceInitializationArray((this)), CommonGameInitialization__uget_GAME_RESOURCES((this))))
-        IF (jexc <> 0) THEN
-            CommonGameInitialization__m_init_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = BaseGameInitialization__m_resourceInitialization_1__hI((this), (l_level))
-    IF (jexc <> 0) THEN
-        CommonGameInitialization__m_init_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
     CommonGameInitialization__m_init_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CommonGameInitialization__m_initGame_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonGameInitialization__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        CommonGameInitialization__m_initGame_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonGameInitialization__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            CommonGameInitialization__m_initGame_0 = 0
+            EXIT FUNCTION
+        END IF
     CommonGameInitialization__m_initGame_0 = 0
     EXIT FUNCTION
 END FUNCTION

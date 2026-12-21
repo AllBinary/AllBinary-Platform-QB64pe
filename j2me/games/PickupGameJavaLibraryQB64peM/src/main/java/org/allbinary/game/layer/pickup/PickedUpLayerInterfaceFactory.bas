@@ -44,9 +44,9 @@ FUNCTION PickedUpLayerInterfaceFactory__init_3&& (this AS _INTEGER64, p_pickeUpL
         EXIT FUNCTION
     END IF
     jdis = PickedUpLayerInterfaceFactory__initFields((this))
-    jdis = PickedUpLayerInterfaceFactory__uset_pickedUpLayerType((this), (l_pickeUpLayerType))
-    jdis = PickedUpLayerInterfaceFactory__uset_animationInterface((this), (l_animationInterface))
-    jdis = PickedUpLayerInterfaceFactory__uset_iconLayer((this), (l_iconLayer))
+        jdis = PickedUpLayerInterfaceFactory__uset_pickedUpLayerType((this), (l_pickeUpLayerType))
+        jdis = PickedUpLayerInterfaceFactory__uset_animationInterface((this), (l_animationInterface))
+        jdis = PickedUpLayerInterfaceFactory__uset_iconLayer((this), (l_iconLayer))
     PickedUpLayerInterfaceFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,20 +63,20 @@ FUNCTION PickedUpLayerInterfaceFactory__new_3&& (p_pickeUpLayerType AS _INTEGER6
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickedUpLayerInterfaceFactory__m_getIconLayer_0&& (this AS _INTEGER64)
-    PickedUpLayerInterfaceFactory__m_getIconLayer_0 = PickedUpLayerInterfaceFactory__uget_iconLayer((this))
-    EXIT FUNCTION
+        PickedUpLayerInterfaceFactory__m_getIconLayer_0 = PickedUpLayerInterfaceFactory__uget_iconLayer((this))
+        EXIT FUNCTION
     PickedUpLayerInterfaceFactory__m_getIconLayer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickedUpLayerInterfaceFactory__m_getAnimationInterface_0&& (this AS _INTEGER64)
-    PickedUpLayerInterfaceFactory__m_getAnimationInterface_0 = PickedUpLayerInterfaceFactory__uget_animationInterface((this))
-    EXIT FUNCTION
+        PickedUpLayerInterfaceFactory__m_getAnimationInterface_0 = PickedUpLayerInterfaceFactory__uget_animationInterface((this))
+        EXIT FUNCTION
     PickedUpLayerInterfaceFactory__m_getAnimationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickedUpLayerInterfaceFactory__m_getPickedUpLayerType_0&& (this AS _INTEGER64)
-    PickedUpLayerInterfaceFactory__m_getPickedUpLayerType_0 = PickedUpLayerInterfaceFactory__uget_pickedUpLayerType((this))
-    EXIT FUNCTION
+        PickedUpLayerInterfaceFactory__m_getPickedUpLayerType_0 = PickedUpLayerInterfaceFactory__uget_pickedUpLayerType((this))
+        EXIT FUNCTION
     PickedUpLayerInterfaceFactory__m_getPickedUpLayerType_0 = 0
     EXIT FUNCTION
 END FUNCTION

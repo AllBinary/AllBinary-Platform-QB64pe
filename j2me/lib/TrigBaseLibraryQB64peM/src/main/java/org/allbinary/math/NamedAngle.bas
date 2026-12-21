@@ -36,13 +36,13 @@ FUNCTION NamedAngle__init_2&& (this AS _INTEGER64, p_angle AS _INTEGER64, p_name
     DIM l_name AS _INTEGER64
     l_angle = p_angle
     l_name = p_name
-    jdis = Angle__init_1((this), (l_angle))
-    IF (jexc <> 0) THEN
-        NamedAngle__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NamedAngle__initFields((this))
-    jdis = NamedAngle__uset_name((this), (l_name))
+        jdis = Angle__init_1((this), (l_angle))
+        IF (jexc <> 0) THEN
+            NamedAngle__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NamedAngle__initFields((this))
+        jdis = NamedAngle__uset_name((this), (l_name))
     NamedAngle__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

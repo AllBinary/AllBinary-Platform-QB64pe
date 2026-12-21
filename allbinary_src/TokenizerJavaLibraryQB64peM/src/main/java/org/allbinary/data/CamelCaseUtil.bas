@@ -72,8 +72,8 @@ FUNCTION CamelCaseUtil__new_0&&
 END FUNCTION
 FUNCTION CamelCaseUtil__s_getInstance_0&&
     jdis = CamelCaseUtil__clinit
-    CamelCaseUtil__s_getInstance_0 = CamelCaseUtil__sget_instance
-    EXIT FUNCTION
+        CamelCaseUtil__s_getInstance_0 = CamelCaseUtil__sget_instance
+        EXIT FUNCTION
     CamelCaseUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,69 +86,70 @@ FUNCTION CamelCaseUtil__m_getAsCamelCase_2__pSO&& (this AS _INTEGER64, p_string 
     DIM l_size AS _INTEGER64
     DIM l_word AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N68086 AS _INTEGER64
+    DIM jfirst_N69269 AS _INTEGER64
     l_string = p_string
     l_stringBuilder = p_stringBuilder
-    l_stringValidationUtil = StringValidationUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuilder), 0, jm_length_0((l_stringBuilder)))
-    IF (jexc <> 0) THEN
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    l_list = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    l_tokenizer = Tokenizer__new_1(jgetf_UNDERSCORE(CamelCaseUtil__uget_commonSeps((this))))
-    IF (jexc <> 0) THEN
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_getTokensFromString_2__hSO((l_tokenizer), (l_string), (l_list))
-    IF (jexc <> 0) THEN
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    l_word = 0
-    l_i = 0
-    jfirst_N68086 = -1
-    DO
-        IF (NOT jfirst_N68086) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N68086 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_word = jm_get_1__hI((l_list), (l_i))
+        l_stringValidationUtil = StringValidationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            EXIT FUNCTION
         END IF
-        l_word = _IIF((jm_isEmpty_1__hS((l_stringValidationUtil), (l_word)) <> 0), l_word, jm_toString_0(jm_append_1__hS(jm_appendchar_1__hS(StringMaker__new_0, Character__s_toUpperCase_1__hC(jm_charAt_1__hI((l_word), 0))), jm_toLowerCase_0(jm_substring_1__hI((l_word), 1)))))
+        jdis = jm_delete_2__hII((l_stringBuilder), 0, jm_length_0((l_stringBuilder)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuilder), (l_word))
+        l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+        l_tokenizer = Tokenizer__new_1(jgetf_UNDERSCORE(CamelCaseUtil__uget_commonSeps((this))))
+        IF (jexc <> 0) THEN
+            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_getTokensFromString_2__hSO((l_tokenizer), (l_string), (l_list))
+        IF (jexc <> 0) THEN
+            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jm_size_0((l_list))
+        IF (jexc <> 0) THEN
+            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        l_word = 0
+        
+            l_i = 0
+            jfirst_N69269 = -1
+            DO
+                IF (NOT jfirst_N69269) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N69269 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_word = jm_get_1__hI((l_list), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_word = _IIF((jm_isEmpty_1__hS((l_stringValidationUtil), (l_word)) <> 0), l_word, jm_toString_0(jm_append_1__hS(jm_appendchar_1__hS(StringMaker__new_0, Character__s_toUpperCase_1__hC(jm_charAt_1__hI((l_word), 0))), jm_toLowerCase_0(jm_substring_1__hI((l_word), 1)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuilder), (l_word))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        CamelCaseUtil__m_getAsCamelCase_2__pSO = jm_toString_0((l_stringBuilder))
         EXIT FUNCTION
-    END IF
-    CamelCaseUtil__m_getAsCamelCase_2__pSO = jm_toString_0((l_stringBuilder))
-    EXIT FUNCTION
     CamelCaseUtil__m_getAsCamelCase_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -87,8 +87,8 @@ FUNCTION LicenseLoadingTypeFactory__new_0&&
 END FUNCTION
 FUNCTION LicenseLoadingTypeFactory__s_getIntance_0&&
     jdis = LicenseLoadingTypeFactory__clinit
-    LicenseLoadingTypeFactory__s_getIntance_0 = LicenseLoadingTypeFactory__sget_instance
-    EXIT FUNCTION
+        LicenseLoadingTypeFactory__s_getIntance_0 = LicenseLoadingTypeFactory__sget_instance
+        EXIT FUNCTION
     LicenseLoadingTypeFactory__s_getIntance_0 = 0
     EXIT FUNCTION
 END FUNCTION

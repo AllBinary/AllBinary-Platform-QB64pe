@@ -31,14 +31,14 @@ FUNCTION NoGameGameNotificationHud__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoGameGameNotificationHud__init_0&& (this AS _INTEGER64)
-    jdis = GameNotificationHud__init_4((this), jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0), 2, jgetf_RED(BasicColorFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        NoGameGameNotificationHud__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoGameGameNotificationHud__initFields((this))
-    jdis = NoGameGameNotificationHud__uset_updateMaxWidth((this), 40)
-    jdis = NoGameGameNotificationHud__uset_updateMaxHeight((this), 14)
+        jdis = GameNotificationHud__init_4((this), jgetf_TOPCENTER(BasicHudFactory__s_getInstance_0), jgetf_HORIZONTAL(BasicHudFactory__s_getInstance_0), 2, jgetf_RED(BasicColorFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            NoGameGameNotificationHud__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoGameGameNotificationHud__initFields((this))
+        jdis = NoGameGameNotificationHud__uset_updateMaxWidth((this), 40)
+        jdis = NoGameGameNotificationHud__uset_updateMaxHeight((this), 14)
     NoGameGameNotificationHud__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

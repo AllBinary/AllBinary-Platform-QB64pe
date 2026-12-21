@@ -76,8 +76,8 @@ FUNCTION AbeHttpRequestInfoData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AbeHttpRequestInfoData__s_getInstance_0&&
     jdis = AbeHttpRequestInfoData__clinit
-    AbeHttpRequestInfoData__s_getInstance_0 = AbeHttpRequestInfoData__sget_instance
-    EXIT FUNCTION
+        AbeHttpRequestInfoData__s_getInstance_0 = AbeHttpRequestInfoData__sget_instance
+        EXIT FUNCTION
     AbeHttpRequestInfoData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

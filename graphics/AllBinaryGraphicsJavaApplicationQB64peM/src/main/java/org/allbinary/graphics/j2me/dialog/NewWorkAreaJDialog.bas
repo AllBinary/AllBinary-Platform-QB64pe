@@ -42,102 +42,102 @@ FUNCTION NewWorkAreaJDialog__init_4&& (this AS _INTEGER64, p_parent AS _INTEGER6
     l_modal = p_modal
     l_dimension = p_dimension
     l_newName = p_newName
-    jdis = JDialog__init_2((this), (l_parent), (l_modal))
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NewWorkAreaJDialog__initFields((this))
-    DO
-        jdis = jm_initComponents_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = NewWorkAreaJDialog__uset_parent((this), (l_parent))
-        jdis = NewWorkAreaJDialog__uset_xSizeJTextField((this), JTextField__new_1(jr_str("12")))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = NewWorkAreaJDialog__uset_ySizeJTextField((this), JTextField__new_1(jr_str("12")))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = NewWorkAreaJDialog__uset_nameJTextField((this), JTextField__new_1((l_newName)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = NewWorkAreaJDialog__uset_dimension((this), (l_dimension))
-        l_submitButton = JButton__new_1(jr_str("Ok"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addActionListener_1__hO((l_submitButton), NewWorkAreaJDialog_1__new_1((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setSize_2__hII((this), 150, 100)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setLayout_1__hO(jm_getContentPane_0((this)), GridLayout__new_2(5, 2))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("Please enter")))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str(" the size.")))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("Name:")))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), NewWorkAreaJDialog__uget_nameJTextField((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("X: ")))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), NewWorkAreaJDialog__uget_xSizeJTextField((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("Y: ")))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), NewWorkAreaJDialog__uget_ySizeJTextField((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(jm_getContentPane_0((this)), (l_submitButton))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_show_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow((l_e))
+        jdis = JDialog__init_2((this), (l_parent), (l_modal))
         IF (jexc <> 0) THEN
             NewWorkAreaJDialog__init_4 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = NewWorkAreaJDialog__initFields((this))
+        DO
+            jdis = jm_initComponents_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = NewWorkAreaJDialog__uset_parent((this), (l_parent))
+            jdis = NewWorkAreaJDialog__uset_xSizeJTextField((this), JTextField__new_1(jr_str("12")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = NewWorkAreaJDialog__uset_ySizeJTextField((this), JTextField__new_1(jr_str("12")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = NewWorkAreaJDialog__uset_nameJTextField((this), JTextField__new_1((l_newName)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = NewWorkAreaJDialog__uset_dimension((this), (l_dimension))
+            l_submitButton = JButton__new_1(jr_str("Ok"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addActionListener_1__hO((l_submitButton), NewWorkAreaJDialog_1__new_1((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setSize_2__hII((this), 150, 100)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setLayout_1__hO(jm_getContentPane_0((this)), GridLayout__new_2(5, 2))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("Please enter")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str(" the size.")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("Name:")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), NewWorkAreaJDialog__uget_nameJTextField((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("X: ")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), NewWorkAreaJDialog__uget_xSizeJTextField((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), JLabel__new_1(jr_str("Y: ")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), NewWorkAreaJDialog__uget_ySizeJTextField((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(jm_getContentPane_0((this)), (l_submitButton))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_show_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow((l_e))
+            IF (jexc <> 0) THEN
+                NewWorkAreaJDialog__init_4 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            NewWorkAreaJDialog__init_4 = 0
+            EXIT FUNCTION
+        END IF
     NewWorkAreaJDialog__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -159,86 +159,86 @@ FUNCTION NewWorkAreaJDialog__m_disposeNewDialog_0&& (this AS _INTEGER64)
     DIM l_newName AS _INTEGER64
     DIM l_workAreaJPanel AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_canvasWidth = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_xSizeJTextField((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_canvasHeight = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_ySizeJTextField((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_newName = jm_getText_0(NewWorkAreaJDialog__uget_nameJTextField((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_newName = 0) THEN
-            jdis = jthrow(GraphicsException__new_3(jr_str("No Name"), (this), jr_str("disposeNewDialog")))
+        DO
+            l_canvasWidth = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_xSizeJTextField((this))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        l_workAreaJPanel = WorkAreaJPanel__new_4((l_newName), NewWorkAreaJDialog__uget_dimension((this)), jm_intValue_0((l_canvasWidth)), jm_intValue_0((l_canvasHeight)))
-        IF (jexc <> 0) THEN
+            l_canvasHeight = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_ySizeJTextField((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_newName = jm_getText_0(NewWorkAreaJDialog__uget_nameJTextField((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_newName = 0) THEN
+                jdis = jthrow(GraphicsException__new_3(jr_str("No Name"), (this), jr_str("disposeNewDialog")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            END IF
+            l_workAreaJPanel = WorkAreaJPanel__new_4((l_newName), NewWorkAreaJDialog__uget_dimension((this)), jm_intValue_0((l_canvasWidth)), jm_intValue_0((l_canvasHeight)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setLayout_1__hO((l_workAreaJPanel), GridLayout__new_2(1, 1))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(NewWorkAreaJDialog__uget_parent((this)), (l_workAreaJPanel))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_dispose_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow((l_e))
+            IF (jexc <> 0) THEN
+                NewWorkAreaJDialog__m_disposeNewDialog_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_setLayout_1__hO((l_workAreaJPanel), GridLayout__new_2(1, 1))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(NewWorkAreaJDialog__uget_parent((this)), (l_workAreaJPanel))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_dispose_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             NewWorkAreaJDialog__m_disposeNewDialog_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__m_disposeNewDialog_0 = 0
-        EXIT FUNCTION
-    END IF
     NewWorkAreaJDialog__m_disposeNewDialog_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewWorkAreaJDialog__m_initComponents_0&& (this AS _INTEGER64)
-    jdis = NewWorkAreaJDialog__u_addWindowListener_1__hO((this), NewWorkAreaJDialog_2__new_1((this)))
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NewWorkAreaJDialog__u_pack_0((this))
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = NewWorkAreaJDialog__u_addWindowListener_1__hO((this), NewWorkAreaJDialog_2__new_1((this)))
+        IF (jexc <> 0) THEN
+            NewWorkAreaJDialog__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NewWorkAreaJDialog__u_pack_0((this))
+        IF (jexc <> 0) THEN
+            NewWorkAreaJDialog__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
     NewWorkAreaJDialog__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewWorkAreaJDialog__m_closeDialog_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = NewWorkAreaJDialog__u_setVisible_1__hZ((this), 0)
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__m_closeDialog_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NewWorkAreaJDialog__u_dispose_0((this))
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__m_closeDialog_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = NewWorkAreaJDialog__u_setVisible_1__hZ((this), 0)
+        IF (jexc <> 0) THEN
+            NewWorkAreaJDialog__m_closeDialog_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NewWorkAreaJDialog__u_dispose_0((this))
+        IF (jexc <> 0) THEN
+            NewWorkAreaJDialog__m_closeDialog_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NewWorkAreaJDialog__m_closeDialog_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -247,21 +247,21 @@ FUNCTION NewWorkAreaJDialog__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_e AS _INTEGER64
     jdis = NewWorkAreaJDialog__clinit
     l_args = p_args
-    DO
-        jdis = jm_show_0(NewWorkAreaJDialog__new_4(MyFrame__new_0, 1, Dimension__new_2(100, 100), jr_str("testing")))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_show_0(NewWorkAreaJDialog__new_4(MyFrame__new_0, 1, Dimension__new_2(100, 100), jr_str("testing")))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-    END IF
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            NewWorkAreaJDialog__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
     NewWorkAreaJDialog__s_main_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -297,21 +297,21 @@ FUNCTION NewWorkAreaJDialog_1__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
-    DO
-        jdis = NewWorkAreaJDialog_1__u_disposeNewDialog_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-    END IF
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog_1__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                    DO
+                        jdis = NewWorkAreaJDialog_1__u_disposeNewDialog_0((this))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        EXIT DO
+                    LOOP
+                    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                        l_e = jexc
+                        jexc = 0
+                    END IF
+                    IF (jexc <> 0) THEN
+                        NewWorkAreaJDialog_1__m_actionPerformed_1__pO = 0
+                        EXIT FUNCTION
+                    END IF
     NewWorkAreaJDialog_1__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -346,11 +346,11 @@ END FUNCTION
 FUNCTION NewWorkAreaJDialog_2__m_windowClosing_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = NewWorkAreaJDialog_2__u_closeDialog_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        NewWorkAreaJDialog_2__m_windowClosing_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = NewWorkAreaJDialog_2__u_closeDialog_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    NewWorkAreaJDialog_2__m_windowClosing_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     NewWorkAreaJDialog_2__m_windowClosing_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

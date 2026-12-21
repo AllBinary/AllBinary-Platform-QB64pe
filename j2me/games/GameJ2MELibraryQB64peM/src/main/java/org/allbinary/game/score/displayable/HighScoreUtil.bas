@@ -80,16 +80,16 @@ FUNCTION HighScoreUtil__init_7&& (this AS _INTEGER64, p_highScoresFactoryInterfa
         EXIT FUNCTION
     END IF
     jdis = HighScoreUtil__initFields((this))
-    jdis = HighScoreUtil__uset_highScoresFactoryInterface((this), (l_highScoresFactoryInterface))
-    jdis = HighScoreUtil__uset_highScoresHelper((this), (l_highScoresHelper))
-    jdis = HighScoreUtil__uset_highScoresArray((this), jm_getHighScoresArray_0(HighScoreUtil__uget_highScoresHelper((this))))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HighScoreUtil__uset_highScore((this), (l_highScore))
-    jdis = HighScoreUtil__uset_abeClientInformation((this), (l_abeClientInformation))
-    jdis = HighScoreUtil__uset_gameInfo((this), (l_gameInfo))
+        jdis = HighScoreUtil__uset_highScoresFactoryInterface((this), (l_highScoresFactoryInterface))
+        jdis = HighScoreUtil__uset_highScoresHelper((this), (l_highScoresHelper))
+        jdis = HighScoreUtil__uset_highScoresArray((this), jm_getHighScoresArray_0(HighScoreUtil__uget_highScoresHelper((this))))
+        IF (jexc <> 0) THEN
+            HighScoreUtil__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HighScoreUtil__uset_highScore((this), (l_highScore))
+        jdis = HighScoreUtil__uset_abeClientInformation((this), (l_abeClientInformation))
+        jdis = HighScoreUtil__uset_gameInfo((this), (l_gameInfo))
     HighScoreUtil__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,29 +108,29 @@ END FUNCTION
 FUNCTION HighScoreUtil__m_setHighScoresArray_1__pA&& (this AS _INTEGER64, p_highScoresArray AS _INTEGER64)
     DIM l_highScoresArray AS _INTEGER64
     l_highScoresArray = p_highScoresArray
-    jdis = HighScoreUtil__uset_highScoresArray((this), (l_highScoresArray))
-    jdis = HighScoreUtil__uset_firstTime((this), 0)
-    jdis = jm_saveHighScore_0((this))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_setHighScoresArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HighScoreUtil__uset_highScoresArray((this), (l_highScoresArray))
+        jdis = HighScoreUtil__uset_firstTime((this), 0)
+        jdis = jm_saveHighScore_0((this))
+        IF (jexc <> 0) THEN
+            HighScoreUtil__m_setHighScoresArray_1__pA = 0
+            EXIT FUNCTION
+        END IF
     HighScoreUtil__m_setHighScoresArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreUtil__m_update_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = jm_save_3__hOOS(HighScoreNamePersistanceSingleton__s_getInstance_0, HighScoreUtil__uget_abeClientInformation((this)), HighScoreUtil__uget_gameInfo((this)), (l_name))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_update_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setName_1__hS(HighScoreUtil__uget_highScore((this)), (l_name))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_update_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_save_3__hOOS(HighScoreNamePersistanceSingleton__s_getInstance_0, HighScoreUtil__uget_abeClientInformation((this)), HighScoreUtil__uget_gameInfo((this)), (l_name))
+        IF (jexc <> 0) THEN
+            HighScoreUtil__m_update_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setName_1__hS(HighScoreUtil__uget_highScore((this)), (l_name))
+        IF (jexc <> 0) THEN
+            HighScoreUtil__m_update_1__pS = 0
+            EXIT FUNCTION
+        END IF
     HighScoreUtil__m_update_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -139,65 +139,66 @@ FUNCTION HighScoreUtil__m_saveHighScore_0&& (this AS _INTEGER64)
     DIM l_highScores AS _INTEGER64
     DIM l_highScoresAsString AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N80081 AS _INTEGER64
-    jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(HighScoreUtil__uget_commonStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, HighScoreUtil__uget_highScore((this))))), (this), jr_str("saveHighScore"))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_saveHighScore_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen(HighScoreUtil__uget_highScoresArray((this)))
-    IF ((HighScoreUtil__uget_firstTime((this)) <> 0) _ANDALSO (l_size = 0)) THEN
-        jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jr_str("Games canvas did not give us any HighScores"), (this), jr_str("saveHighScore"))
+    DIM jfirst_N80167 AS _INTEGER64
+        jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START(HighScoreUtil__uget_commonStrings((this)))), jm_toString_1__hO(StringUtil__s_getInstance_0, HighScoreUtil__uget_highScore((this))))), (this), jr_str("saveHighScore"))
         IF (jexc <> 0) THEN
             HighScoreUtil__m_saveHighScore_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_fetchHighScores_2__hOO(HighScoreUtil__uget_highScoresFactoryInterface((this)), HighScoreUtil__uget_gameInfo((this)), (this))
+        l_size = jr_alen(HighScoreUtil__uget_highScoresArray((this)))
+        IF ((HighScoreUtil__uget_firstTime((this)) <> 0) _ANDALSO (l_size = 0)) THEN
+            jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jr_str("Games canvas did not give us any HighScores"), (this), jr_str("saveHighScore"))
+            IF (jexc <> 0) THEN
+                HighScoreUtil__m_saveHighScore_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_fetchHighScores_2__hOO(HighScoreUtil__uget_highScoresFactoryInterface((this)), HighScoreUtil__uget_gameInfo((this)), (this))
+            IF (jexc <> 0) THEN
+                HighScoreUtil__m_saveHighScore_0 = 0
+                EXIT FUNCTION
+            END IF
+            HighScoreUtil__m_saveHighScore_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_highScores = 0
+        l_highScoresAsString = 0
+        
+            l_index = 0
+            jfirst_N80167 = -1
+            DO
+                IF (NOT jfirst_N80167) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N80167 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_highScores = jr_aget(HighScoreUtil__uget_highScoresArray((this)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addHighScore_1__hO((l_highScores), HighScoreUtil__uget_highScore((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_highScoresAsString = jm_toString_0((l_highScores))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Added/Adding Score: ")), (l_highScoresAsString))), (this), jr_str("saveHighScore"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
             HighScoreUtil__m_saveHighScore_0 = 0
             EXIT FUNCTION
         END IF
-        HighScoreUtil__m_saveHighScore_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_highScores = 0
-    l_highScoresAsString = 0
-    l_index = 0
-    jfirst_N80081 = -1
-    DO
-        IF (NOT jfirst_N80081) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N80081 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_highScores = jr_aget(HighScoreUtil__uget_highScoresArray((this)), (l_index))
+        jdis = jm_setHighScoresArray_1__hA(HighScoreUtil__uget_highScoresHelper((this)), HighScoreUtil__uget_highScoresArray((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HighScoreUtil__m_saveHighScore_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_addHighScore_1__hO((l_highScores), HighScoreUtil__uget_highScore((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_highScoresAsString = jm_toString_0((l_highScores))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSOS(HighScoreUtil__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Added/Adding Score: ")), (l_highScoresAsString))), (this), jr_str("saveHighScore"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_saveHighScore_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setHighScoresArray_1__hA(HighScoreUtil__uget_highScoresHelper((this)), HighScoreUtil__uget_highScoresArray((this)))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_saveHighScore_0 = 0
-        EXIT FUNCTION
-    END IF
     HighScoreUtil__m_saveHighScore_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -205,16 +206,16 @@ FUNCTION HighScoreUtil__m_submit_1__pO&& (this AS _INTEGER64, p_myCanvas AS _INT
     DIM l_myCanvas AS _INTEGER64
     DIM l_commandListener AS _INTEGER64
     l_myCanvas = p_myCanvas
-    l_commandListener = jm_getCustomCommandListener_0((l_myCanvas))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_submit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_commandAction_2__hOO((l_commandListener), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND, (l_myCanvas))
-    IF (jexc <> 0) THEN
-        HighScoreUtil__m_submit_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_commandListener = jm_getCustomCommandListener_0((l_myCanvas))
+        IF (jexc <> 0) THEN
+            HighScoreUtil__m_submit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_commandAction_2__hOO((l_commandListener), HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND, (l_myCanvas))
+        IF (jexc <> 0) THEN
+            HighScoreUtil__m_submit_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HighScoreUtil__m_submit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -53,11 +53,11 @@ FUNCTION ExitCloseListener__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ExitCloseListener__m_onClose_0&& (this AS _INTEGER64)
-    jdis = System__s_exit_1__hI(((-1)))
-    IF (jexc <> 0) THEN
-        ExitCloseListener__m_onClose_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = System__s_exit_1__hI((-1))
+        IF (jexc <> 0) THEN
+            ExitCloseListener__m_onClose_0 = 0
+            EXIT FUNCTION
+        END IF
     ExitCloseListener__m_onClose_0 = 0
     EXIT FUNCTION
 END FUNCTION

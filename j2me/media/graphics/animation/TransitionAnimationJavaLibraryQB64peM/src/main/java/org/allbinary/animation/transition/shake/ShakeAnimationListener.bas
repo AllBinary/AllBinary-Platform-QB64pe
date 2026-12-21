@@ -70,8 +70,8 @@ FUNCTION ShakeAnimationListener__m_onShakeEvent_1__pO&& (this AS _INTEGER64, p_s
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ShakeAnimationListener__m_getType_0&& (this AS _INTEGER64)
-    ShakeAnimationListener__m_getType_0 = 0
-    EXIT FUNCTION
+        ShakeAnimationListener__m_getType_0 = 0
+        EXIT FUNCTION
     ShakeAnimationListener__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,8 +72,8 @@ FUNCTION AnimationFactoryImageScaleUtil__new_0&&
 END FUNCTION
 FUNCTION AnimationFactoryImageScaleUtil__s_getInstance_0&&
     jdis = AnimationFactoryImageScaleUtil__clinit
-    AnimationFactoryImageScaleUtil__s_getInstance_0 = AnimationFactoryImageScaleUtil__sget_instance
-    EXIT FUNCTION
+        AnimationFactoryImageScaleUtil__s_getInstance_0 = AnimationFactoryImageScaleUtil__sget_instance
+        EXIT FUNCTION
     AnimationFactoryImageScaleUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -93,26 +93,26 @@ FUNCTION AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII&& (this AS _INT
     l_height = p_height
     l_scaleWidth = p_scaleWidth
     l_scaleHeight = p_scaleHeight
-    l_scaledImage = 0
-    IF ((l_scaleWidth <> 0) _ANDALSO (l_scaleHeight <> 0)) THEN
-        l_scaleX = jd2f(jd((jf((jd2f(jl2d((l_scaleWidth))))) / jf((jd2f(jl2d((l_width))))))))
-        l_scaleY = jd2f(jd((jf((jd2f(jl2d((l_scaleHeight))))) / jf((jd2f(jl2d((l_height))))))))
-        IF (((jf((l_scaleX)) = jf(jd(1.0#))) _ANDALSO (jf((l_scaleY)) = jf(jd(1.0#)))) _ORELSE ((jf((l_scaleX)) = jf(jd(0.0#))) _ORELSE (jf((l_scaleY)) = jf(jd(0.0#))))) THEN
-            l_scaledImage = l_image
-        ELSE
-            l_scaledWidth = jr_d2i((jd2f(jd((jf((l_scaleX)) * jf(jd2f(jl2d((l_width)))))))))
-            l_scaledHeight = jr_d2i((jd2f(jd((jf((l_scaleY)) * jf(jd2f(jl2d((l_height)))))))))
-            l_scaledImage = jm_scale_3__hOII(AnimationFactoryImageScaleUtil__uget_imageScaleUtil((this)), (l_image), (l_scaledWidth), (l_scaledHeight))
-            IF (jexc <> 0) THEN
-                AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = 0
-                EXIT FUNCTION
+        l_scaledImage = 0
+        IF ((l_scaleWidth <> 0) _ANDALSO (l_scaleHeight <> 0)) THEN
+            l_scaleX = jd2f(jd((jf((jd2f(jl2d((l_scaleWidth))))) / jf((jd2f(jl2d((l_width))))))))
+            l_scaleY = jd2f(jd((jf((jd2f(jl2d((l_scaleHeight))))) / jf((jd2f(jl2d((l_height))))))))
+            IF ((((jf((l_scaleX)) = jf(jd(1.0#))) _ANDALSO (jf((l_scaleY)) = jf(jd(1.0#))))) _ORELSE (((jf((l_scaleX)) = jf(jd(0.0#))) _ORELSE (jf((l_scaleY)) = jf(jd(0.0#)))))) THEN
+                l_scaledImage = l_image
+            ELSE
+                l_scaledWidth = jr_d2i((jd2f(jd((jf((l_scaleX)) * jf(jd2f(jl2d((l_width)))))))))
+                l_scaledHeight = jr_d2i((jd2f(jd((jf((l_scaleY)) * jf(jd2f(jl2d((l_height)))))))))
+                l_scaledImage = jm_scale_3__hOII(AnimationFactoryImageScaleUtil__uget_imageScaleUtil((this)), (l_image), (l_scaledWidth), (l_scaledHeight))
+                IF (jexc <> 0) THEN
+                    AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+        ELSE
+            l_scaledImage = l_image
         END IF
-    ELSE
-        l_scaledImage = l_image
-    END IF
-    AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = l_scaledImage
-    EXIT FUNCTION
+        AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = l_scaledImage
+        EXIT FUNCTION
     AnimationFactoryImageScaleUtil__m_createImage_5__pOIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,26 +123,26 @@ FUNCTION AnimationFactoryImageScaleUtil__m_processAdjust_1__pO&& (this AS _INTEG
     DIM l_scaleX AS _INTEGER64
     DIM l_scaleY AS _INTEGER64
     l_baseImageAnimationFactory = p_baseImageAnimationFactory
-    l_scaleProperties = jm_getScalePropertiesP_0((l_baseImageAnimationFactory))
-    IF (jexc <> 0) THEN
-        AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jgetf_scaleWidth((l_scaleProperties)) <> 0) _ANDALSO (jgetf_scaleHeight((l_scaleProperties)) <> 0)) THEN
-        l_animationFactoryInitializationVisitor = jm_getAnimationFactoryInitializationVisitorP_0((l_baseImageAnimationFactory))
+        l_scaleProperties = jm_getScalePropertiesP_0((l_baseImageAnimationFactory))
         IF (jexc <> 0) THEN
             AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_scaleX = jd2f(jd((jf((jd2f(jl2d(jgetf_scaleWidth((l_scaleProperties)))))) / jf((jd2f(jl2d(jgetf_width((l_animationFactoryInitializationVisitor)))))))))
-        l_scaleY = jd2f(jd((jf((jd2f(jl2d(jgetf_scaleHeight((l_scaleProperties)))))) / jf((jd2f(jl2d(jgetf_height((l_animationFactoryInitializationVisitor)))))))))
-        IF (((jf((l_scaleX)) = jf(jd(1.0#))) _ANDALSO (jf((l_scaleY)) = jf(jd(1.0#)))) _ORELSE ((jf((l_scaleX)) = jf(jd(0.0#))) _ORELSE (jf((l_scaleY)) = jf(jd(0.0#))))) THEN
+        IF ((jgetf_scaleWidth((l_scaleProperties)) <> 0) _ANDALSO (jgetf_scaleHeight((l_scaleProperties)) <> 0)) THEN
+            l_animationFactoryInitializationVisitor = jm_getAnimationFactoryInitializationVisitorP_0((l_baseImageAnimationFactory))
+            IF (jexc <> 0) THEN
+                AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_scaleX = jd2f(jd((jf((jd2f(jl2d(jgetf_scaleWidth((l_scaleProperties)))))) / jf((jd2f(jl2d(jgetf_width((l_animationFactoryInitializationVisitor)))))))))
+            l_scaleY = jd2f(jd((jf((jd2f(jl2d(jgetf_scaleHeight((l_scaleProperties)))))) / jf((jd2f(jl2d(jgetf_height((l_animationFactoryInitializationVisitor)))))))))
+            IF ((((jf((l_scaleX)) = jf(jd(1.0#))) _ANDALSO (jf((l_scaleY)) = jf(jd(1.0#))))) _ORELSE (((jf((l_scaleX)) = jf(jd(0.0#))) _ORELSE (jf((l_scaleY)) = jf(jd(0.0#)))))) THEN
+            ELSE
+                jdis = jsetf_dx((l_animationFactoryInitializationVisitor), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_originalDx((l_animationFactoryInitializationVisitor))))) * jf((l_scaleX))))))))
+                jdis = jsetf_dy((l_animationFactoryInitializationVisitor), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_originalDy((l_animationFactoryInitializationVisitor))))) * jf((l_scaleY))))))))
+            END IF
         ELSE
-            jdis = jsetf_dx((l_animationFactoryInitializationVisitor), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_originalDx((l_animationFactoryInitializationVisitor))))) * jf((l_scaleX))))))))
-            jdis = jsetf_dy((l_animationFactoryInitializationVisitor), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_originalDy((l_animationFactoryInitializationVisitor))))) * jf((l_scaleY))))))))
         END IF
-    ELSE
-    END IF
     AnimationFactoryImageScaleUtil__m_processAdjust_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

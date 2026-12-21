@@ -87,8 +87,8 @@ FUNCTION WebCommandProcessor__new_0&&
 END FUNCTION
 FUNCTION WebCommandProcessor__s_getInstance_0&&
     jdis = WebCommandProcessor__clinit
-    WebCommandProcessor__s_getInstance_0 = WebCommandProcessor__sget_instance
-    EXIT FUNCTION
+        WebCommandProcessor__s_getInstance_0 = WebCommandProcessor__sget_instance
+        EXIT FUNCTION
     WebCommandProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,47 +103,47 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletC
     l_midletCommandListener = p_midletCommandListener
     l_command = p_command
     l_canvas = p_canvas
-    DO
-        l_context = jm_getContext_0(WebCommandProcessor__uget_aboutCommandProcessor((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_context = jm_getContext_0(WebCommandProcessor__uget_aboutCommandProcessor((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_intent = Intent__new_2((l_context), jm_loadClass_1__hS(jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0, (this)), WebCommandProcessor__uget_WEB_VIEW_ACTIVITY((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putExtra_2__hSO((l_intent), jgetf_URL(WebCommandProcessor__uget_aboutCommandProcessor((this))), jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setFlags_1__hU((l_intent), Intent__sget_FLAG_ACTIVITY_NEW_TASK)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_startActivity_1__hO((l_context), (l_intent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_ClassNotFoundException)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                WebCommandProcessor__m_process_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("process"), (l_e))
+            IF (jexc <> 0) THEN
+                WebCommandProcessor__m_process_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_intent = Intent__new_2((l_context), jm_loadClass_1__hS(jm_getClassClassLoader_1__hO(TsUtil__s_getInstance_0, (this)), WebCommandProcessor__uget_WEB_VIEW_ACTIVITY((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putExtra_2__hSO((l_intent), jgetf_URL(WebCommandProcessor__uget_aboutCommandProcessor((this))), jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setFlags_1__hU((l_intent), Intent__sget_FLAG_ACTIVITY_NEW_TASK)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_startActivity_1__hO((l_context), (l_intent))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_ClassNotFoundException)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             WebCommandProcessor__m_process_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("process"), (l_e))
-        IF (jexc <> 0) THEN
-            WebCommandProcessor__m_process_3__pOOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        WebCommandProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
     WebCommandProcessor__m_process_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

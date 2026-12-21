@@ -53,16 +53,16 @@ FUNCTION SubscriberUserFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SubscriberUserFactory__m_getInstance_0&& (this AS _INTEGER64)
-    SubscriberUserFactory__m_getInstance_0 = SubscriberUser__new_0
-    EXIT FUNCTION
+        SubscriberUserFactory__m_getInstance_0 = SubscriberUser__new_0
+        EXIT FUNCTION
     SubscriberUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SubscriberUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    SubscriberUserFactory__m_getInstance_1__pO = SubscriberUser__new_1((l_hashMap))
-    EXIT FUNCTION
+        SubscriberUserFactory__m_getInstance_1__pO = SubscriberUser__new_1((l_hashMap))
+        EXIT FUNCTION
     SubscriberUserFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

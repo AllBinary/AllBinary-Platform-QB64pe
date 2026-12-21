@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION CollidableCharacterBehavior__init_1&& (this AS _INTEGER64, p_collidable AS _INTEGER64)
     DIM l_collidable AS _INTEGER64
     l_collidable = p_collidable
-    jdis = CollidableDestroyableDamageableBehavior__init_1((this), (l_collidable))
-    IF (jexc <> 0) THEN
-        CollidableCharacterBehavior__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableCharacterBehavior__initFields((this))
+        jdis = CollidableDestroyableDamageableBehavior__init_1((this), (l_collidable))
+        IF (jexc <> 0) THEN
+            CollidableCharacterBehavior__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableCharacterBehavior__initFields((this))
     CollidableCharacterBehavior__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,30 +62,30 @@ FUNCTION CollidableCharacterBehavior__m_collide_2__pOO&& (this AS _INTEGER64, p_
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    l_collisionTypeFactory = CollisionTypeFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CollidableCharacterBehavior__m_collide_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_collisionType = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface)), (l_ownerLayer))
-    IF (jexc <> 0) THEN
-        CollidableCharacterBehavior__m_collide_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) THEN
-        l_collidableDestroyableDamageableLayer = l_ownerLayer
-        jdis = jm_doPickupLayer_1__hO(jm_getPickupBehavior_0((l_collidableDestroyableDamageableLayer)), (l_collidableInterfaceCompositeInterface))
+        l_collisionTypeFactory = CollisionTypeFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             CollidableCharacterBehavior__m_collide_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
+        l_collisionType = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface)), (l_ownerLayer))
         IF (jexc <> 0) THEN
             CollidableCharacterBehavior__m_collide_2__pOO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) THEN
+            l_collidableDestroyableDamageableLayer = l_ownerLayer
+            jdis = jm_doPickupLayer_1__hO(jm_getPickupBehavior_0((l_collidableDestroyableDamageableLayer)), (l_collidableInterfaceCompositeInterface))
+            IF (jexc <> 0) THEN
+                CollidableCharacterBehavior__m_collide_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
+            IF (jexc <> 0) THEN
+                CollidableCharacterBehavior__m_collide_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     CollidableCharacterBehavior__m_collide_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,11 +94,11 @@ FUNCTION CollidableCharacterBehavior__m_collideInterface_2__pOO&& (this AS _INTE
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    jdis = ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterBehavior__uget_commonStrings((this))), (this))
-    IF (jexc <> 0) THEN
-        CollidableCharacterBehavior__m_collideInterface_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterBehavior__uget_commonStrings((this))), (this))
+        IF (jexc <> 0) THEN
+            CollidableCharacterBehavior__m_collideInterface_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     CollidableCharacterBehavior__m_collideInterface_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

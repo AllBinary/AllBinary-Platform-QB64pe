@@ -64,159 +64,159 @@ FUNCTION RootCategoryPropertiesAbstract__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_getKey_0&& (this AS _INTEGER64)
-    RootCategoryPropertiesAbstract__m_getKey_0 = jm_getValue_0((this))
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_getKey_0 = jm_getValue_0((this))
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_getValue_0&& (this AS _INTEGER64)
-    RootCategoryPropertiesAbstract__m_getValue_0 = RootCategoryPropertiesAbstract__uget_category((this))
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_getValue_0 = RootCategoryPropertiesAbstract__uget_category((this))
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_getValue_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_setValue_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = jthrow(Exception__new_1(jr_str("No Value Allowed")))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_setValue_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("No Value Allowed")))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_setValue_1__pS = 0
+            EXIT FUNCTION
+        END IF
     RootCategoryPropertiesAbstract__m_setValue_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RootCategoryPropertiesAbstract__m_setRootFilePath_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_setRootFilePath_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = jthrow(Exception__new_1(jr_str("No Value Allowed")))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_setRootFilePath_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("No Value Allowed")))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_setRootFilePath_1__pS = 0
+            EXIT FUNCTION
+        END IF
     RootCategoryPropertiesAbstract__m_setRootFilePath_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_getRootFilePath_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jr_str("No Value Allowed")))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_getRootFilePath_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("No Value Allowed")))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_getRootFilePath_0 = 0
+            EXIT FUNCTION
+        END IF
     RootCategoryPropertiesAbstract__m_getRootFilePath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_isRealRoot_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jr_str("No A Real Root")))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_isRealRoot_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("No A Real Root")))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_isRealRoot_0 = 0
+            EXIT FUNCTION
+        END IF
     RootCategoryPropertiesAbstract__m_isRealRoot_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_isRoot_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jr_str("Root but not implemented")))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_isRoot_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("Root but not implemented")))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_isRoot_0 = 0
+            EXIT FUNCTION
+        END IF
     RootCategoryPropertiesAbstract__m_isRoot_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
     DIM l_categoryHierarchyInterface AS _INTEGER64
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
-    jdis = jthrow(Exception__new_1(jr_str("Not Root")))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("Not Root")))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RootCategoryPropertiesAbstract__m_getWebAppPath_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_getPath_1__pO&& (this AS _INTEGER64, p_categoryHierarchyInterface AS _INTEGER64)
     DIM l_categoryHierarchyInterface AS _INTEGER64
     l_categoryHierarchyInterface = p_categoryHierarchyInterface
-    RootCategoryPropertiesAbstract__m_getPath_1__pO = AbPath__s_createAbPath_0
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_getPath_1__pO = AbPath__s_createAbPath_0
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_getPath_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_getFileName_0&& (this AS _INTEGER64)
-    RootCategoryPropertiesAbstract__m_getFileName_0 = RootCategoryPropertiesAbstract__uget_fileName((this))
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_getFileName_0 = RootCategoryPropertiesAbstract__uget_fileName((this))
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_getFileName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_isValid_0&& (this AS _INTEGER64)
-    RootCategoryPropertiesAbstract__m_isValid_0 = 1
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_isValid_0 = 1
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_categoryHashMap AS _INTEGER64
-    l_categoryHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_toHashMap_0 = 0
+        l_categoryHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_categoryHashMap), jgetf_NAME(CategoryData__s_getInstance_0), RootCategoryPropertiesAbstract__uget_category((this)))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        RootCategoryPropertiesAbstract__m_toHashMap_0 = l_categoryHashMap
         EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_categoryHashMap), jgetf_NAME(CategoryData__s_getInstance_0), RootCategoryPropertiesAbstract__uget_category((this)))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    RootCategoryPropertiesAbstract__m_toHashMap_0 = l_categoryHashMap
-    EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_toVector_0&& (this AS _INTEGER64)
     DIM l_categoryVector AS _INTEGER64
-    l_categoryVector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_toVector_0 = 0
+        l_categoryVector = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_categoryVector), RootCategoryPropertiesAbstract__uget_category((this)))
+        IF (jexc <> 0) THEN
+            RootCategoryPropertiesAbstract__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        RootCategoryPropertiesAbstract__m_toVector_0 = l_categoryVector
         EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_categoryVector), RootCategoryPropertiesAbstract__uget_category((this)))
-    IF (jexc <> 0) THEN
-        RootCategoryPropertiesAbstract__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    RootCategoryPropertiesAbstract__m_toVector_0 = l_categoryVector
-    EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    RootCategoryPropertiesAbstract__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RootCategoryPropertiesAbstract__m_validationInfo_0&& (this AS _INTEGER64)
-    RootCategoryPropertiesAbstract__m_validationInfo_0 = 0
-    EXIT FUNCTION
+        RootCategoryPropertiesAbstract__m_validationInfo_0 = 0
+        EXIT FUNCTION
     RootCategoryPropertiesAbstract__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

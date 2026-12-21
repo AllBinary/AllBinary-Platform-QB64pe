@@ -82,8 +82,8 @@ FUNCTION PlayerTypesFactory__new_0&&
 END FUNCTION
 FUNCTION PlayerTypesFactory__s_getInstance_0&&
     jdis = PlayerTypesFactory__clinit
-    PlayerTypesFactory__s_getInstance_0 = PlayerTypesFactory__sget_SINGLETON
-    EXIT FUNCTION
+        PlayerTypesFactory__s_getInstance_0 = PlayerTypesFactory__sget_SINGLETON
+        EXIT FUNCTION
     PlayerTypesFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

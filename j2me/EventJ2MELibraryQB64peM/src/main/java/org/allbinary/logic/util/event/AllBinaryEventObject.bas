@@ -53,7 +53,7 @@ FUNCTION AllBinaryEventObject__init_1&& (this AS _INTEGER64, p_anyType AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = AllBinaryEventObject__initFields((this))
-    jdis = AllBinaryEventObject__uset_source((this), (l_anyType))
+        jdis = AllBinaryEventObject__uset_source((this), (l_anyType))
     AllBinaryEventObject__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,15 +70,15 @@ FUNCTION AllBinaryEventObject__new_1&& (p_anyType AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryEventObject__m_getSource_0&& (this AS _INTEGER64)
-    AllBinaryEventObject__m_getSource_0 = AllBinaryEventObject__uget_source((this))
-    EXIT FUNCTION
+        AllBinaryEventObject__m_getSource_0 = AllBinaryEventObject__uget_source((this))
+        EXIT FUNCTION
     AllBinaryEventObject__m_getSource_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryEventObject__m_setSource_1__pO&& (this AS _INTEGER64, p_source AS _INTEGER64)
     DIM l_source AS _INTEGER64
     l_source = p_source
-    jdis = AllBinaryEventObject__uset_source((this), (l_source))
+        jdis = AllBinaryEventObject__uset_source((this), (l_source))
     AllBinaryEventObject__m_setSource_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

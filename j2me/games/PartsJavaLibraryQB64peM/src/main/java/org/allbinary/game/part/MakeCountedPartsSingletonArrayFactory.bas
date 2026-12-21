@@ -77,8 +77,8 @@ FUNCTION MakeCountedPartsSingletonArrayFactory__new_0&&
 END FUNCTION
 FUNCTION MakeCountedPartsSingletonArrayFactory__s_getInstance_0&&
     jdis = MakeCountedPartsSingletonArrayFactory__clinit
-    MakeCountedPartsSingletonArrayFactory__s_getInstance_0 = MakeCountedPartsSingletonArrayFactory__sget_instance
-    EXIT FUNCTION
+        MakeCountedPartsSingletonArrayFactory__s_getInstance_0 = MakeCountedPartsSingletonArrayFactory__sget_instance
+        EXIT FUNCTION
     MakeCountedPartsSingletonArrayFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,126 +96,129 @@ FUNCTION MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA&& (this AS _I
     DIM l_newSize AS _INTEGER64
     DIM jfirst_N70449 AS _INTEGER64
     l_partInterfaceArray = p_partInterfaceArray
-    jdis = MakeCountedPartsSingletonArrayFactory__uset_list((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N69594 = -1
-    DO
-        IF (NOT jfirst_N69594) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N69594 = 0
-        IF (NOT (l_index < jr_alen((l_partInterfaceArray)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(MakeCountedPartsSingletonArrayFactory__uget_list((this)), jr_aget((l_partInterfaceArray), (l_index)))
+        jdis = MakeCountedPartsSingletonArrayFactory__uset_list((this), BasicArrayListD__new_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_countedBasicArrayList = jm_getList_0(CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_layerInterfaceFactoryInterface = 0
-    l_size = jm_size_0((l_countedBasicArrayList))
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N69846 = -1
-    DO
-        IF (NOT jfirst_N69846) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N69846 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_layerInterfaceFactoryInterface = jr_aget(jgetf_objectArray((l_countedBasicArrayList)), (l_index))
+        
+            l_index = 0
+            jfirst_N69594 = -1
+            DO
+                IF (NOT jfirst_N69594) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69594 = 0
+                IF (NOT (l_index < jr_alen((l_partInterfaceArray)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_add_1__hO(MakeCountedPartsSingletonArrayFactory__uget_list((this)), jr_aget((l_partInterfaceArray), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO(MakeCountedPartsSingletonArrayFactory__uget_list((this)), CountedLayerInterfaceFactoryPart__new_2(0, (l_layerInterfaceFactoryInterface)))
+        l_countedBasicArrayList = jm_getList_0(CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Total Parts: "))
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(MakeCountedPartsSingletonArrayFactory__uget_list((this))))
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Counted: "))
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_countedBasicArrayList)))
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(MakeCountedPartsSingletonArrayFactory__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_GET_INSTANCE((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_newPartInterfaceArray = jr_newArray(jm_size_0(MakeCountedPartsSingletonArrayFactory__uget_list((this))))
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_newSize = jr_alen((l_newPartInterfaceArray))
-    l_index = 0
-    jfirst_N70449 = -1
-    DO
-        IF (NOT jfirst_N70449) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70449 = 0
-        IF (NOT (l_index < l_newSize)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_newPartInterfaceArray), (l_index), jm_get_1__hI(MakeCountedPartsSingletonArrayFactory__uget_list((this)), (l_index)))
+        l_layerInterfaceFactoryInterface = 0
+        l_size = jm_size_0((l_countedBasicArrayList))
         IF (jexc <> 0) THEN
-            EXIT DO
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+        
+            l_index = 0
+            jfirst_N69846 = -1
+            DO
+                IF (NOT jfirst_N69846) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69846 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_layerInterfaceFactoryInterface = jr_aget(jgetf_objectArray((l_countedBasicArrayList)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO(MakeCountedPartsSingletonArrayFactory__uget_list((this)), CountedLayerInterfaceFactoryPart__new_2(0, (l_layerInterfaceFactoryInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Total Parts: "))
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0(MakeCountedPartsSingletonArrayFactory__uget_list((this))))
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Counted: "))
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_countedBasicArrayList)))
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(MakeCountedPartsSingletonArrayFactory__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_newPartInterfaceArray = jr_newArray(jm_size_0(MakeCountedPartsSingletonArrayFactory__uget_list((this))))
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_newSize = jr_alen((l_newPartInterfaceArray))
+        
+            l_index = 0
+            jfirst_N70449 = -1
+            DO
+                IF (NOT jfirst_N70449) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70449 = 0
+                IF (NOT (l_index < l_newSize)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset((l_newPartInterfaceArray), (l_index), jm_get_1__hI(MakeCountedPartsSingletonArrayFactory__uget_list((this)), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = l_newPartInterfaceArray
         EXIT FUNCTION
-    END IF
-    MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = l_newPartInterfaceArray
-    EXIT FUNCTION
     MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

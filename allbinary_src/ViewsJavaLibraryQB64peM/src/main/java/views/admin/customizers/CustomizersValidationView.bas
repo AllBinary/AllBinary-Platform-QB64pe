@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION CustomizersValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = CustomizersView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        CustomizersValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CustomizersValidationView__initFields((this))
+        jdis = CustomizersView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            CustomizersValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CustomizersValidationView__initFields((this))
     CustomizersValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,80 +62,80 @@ FUNCTION CustomizersValidationView__new_1&& (p_transformInfoInterface AS _INTEGE
 END FUNCTION
 FUNCTION CustomizersValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        IF (jm_size_0(CustomizersValidationView__uget_customizersVector((this))) > 0) THEN
-            CustomizersValidationView__m_isValid_0 = 1
+        DO
+            IF (jm_size_0(CustomizersValidationView__uget_customizersVector((this))) > 0) THEN
+                CustomizersValidationView__m_isValid_0 = 1
+                EXIT FUNCTION
+            ELSE
+                CustomizersValidationView__m_isValid_0 = 0
             EXIT FUNCTION
-        ELSE
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(CustomizersValidationView__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    CustomizersValidationView__m_isValid_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
             CustomizersValidationView__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(CustomizersValidationView__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                CustomizersValidationView__m_isValid_0 = 0
-                EXIT FUNCTION
-            END IF
+        IF (jexc <> 0) THEN
+            CustomizersValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        CustomizersValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        CustomizersValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
     CustomizersValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomizersValidationView__m_validationInfo_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        CustomizersValidationView__m_validationInfo_0 = jr_str("No Customizers")
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
-            IF (jexc <> 0) THEN
-                CustomizersValidationView__m_validationInfo_0 = 0
-                EXIT FUNCTION
+        DO
+            CustomizersValidationView__m_validationInfo_0 = jr_str("No Customizers")
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(CustomizersValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
+                IF (jexc <> 0) THEN
+                    CustomizersValidationView__m_validationInfo_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            CustomizersValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
+            EXIT FUNCTION
         END IF
-        CustomizersValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        CustomizersValidationView__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            CustomizersValidationView__m_validationInfo_0 = 0
+            EXIT FUNCTION
+        END IF
     CustomizersValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomizersValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    CustomizersValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        CustomizersValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     CustomizersValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomizersValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    CustomizersValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        CustomizersValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     CustomizersValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomizersValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    CustomizersValidationView__m_getTransformInfoInterface_0 = CustomizersView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        CustomizersValidationView__m_getTransformInfoInterface_0 = CustomizersView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     CustomizersValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION LogFormatUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogFormatUtil__s_getInstance_0&&
     jdis = LogFormatUtil__clinit
-    LogFormatUtil__s_getInstance_0 = LogFormatUtil__sget_instance
-    EXIT FUNCTION
+        LogFormatUtil__s_getInstance_0 = LogFormatUtil__sget_instance
+        EXIT FUNCTION
     LogFormatUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,11 +81,11 @@ FUNCTION LogFormatUtil__m_get_4__pSSSO&& (this AS _INTEGER64, p_className AS _IN
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
     l_exception = p_exception
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_get_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_get_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
     LogFormatUtil__m_get_4__pSSSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,22 +96,22 @@ FUNCTION LogFormatUtil__m_getS_3__pSSS&& (this AS _INTEGER64, p_className AS _IN
     l_className = p_className
     l_functionName = p_functionName
     l_specialMessage = p_specialMessage
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getS_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getS_3__pSSS = 0
+            EXIT FUNCTION
+        END IF
     LogFormatUtil__m_getS_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogFormatUtil__m_getO_1__pO&& (this AS _INTEGER64, p_exception AS _INTEGER64)
     DIM l_exception AS _INTEGER64
     l_exception = p_exception
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogFormatUtil__m_getO_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogFormatUtil__m_getO_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LogFormatUtil__m_getO_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

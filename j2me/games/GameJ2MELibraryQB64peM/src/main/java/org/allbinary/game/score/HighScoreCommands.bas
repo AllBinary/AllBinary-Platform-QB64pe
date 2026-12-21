@@ -82,8 +82,8 @@ FUNCTION HighScoreCommands__new_0&&
 END FUNCTION
 FUNCTION HighScoreCommands__s_getInstance_0&&
     jdis = HighScoreCommands__clinit
-    HighScoreCommands__s_getInstance_0 = HighScoreCommands__sget_instance
-    EXIT FUNCTION
+        HighScoreCommands__s_getInstance_0 = HighScoreCommands__sget_instance
+        EXIT FUNCTION
     HighScoreCommands__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

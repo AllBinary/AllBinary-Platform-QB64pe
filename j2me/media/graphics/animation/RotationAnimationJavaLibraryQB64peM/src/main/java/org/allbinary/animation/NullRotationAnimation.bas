@@ -24,8 +24,8 @@ FUNCTION NullRotationAnimation__s_createTotalAngle_3__pOIO&& (p_angleInfo AS _IN
     l_angleInfo = p_angleInfo
     l_totalAngle = p_totalAngle
     l_animationBehavior = p_animationBehavior
-    NullRotationAnimation__s_createTotalAngle_3__pOIO = NullRotationAnimation__new_3((l_angleInfo), CircularIndexUtil__s_createInstance_1__hI(jidiv((l_totalAngle), jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0((l_angleInfo))))), (l_animationBehavior))
-    EXIT FUNCTION
+        NullRotationAnimation__s_createTotalAngle_3__pOIO = NullRotationAnimation__new_3((l_angleInfo), CircularIndexUtil__s_createInstance_1__hI(jidiv((l_totalAngle), jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0((l_angleInfo))))), (l_animationBehavior))
+        EXIT FUNCTION
     NullRotationAnimation__s_createTotalAngle_3__pOIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -33,8 +33,8 @@ FUNCTION NullRotationAnimation__s_createQuarter_1__pO&& (p_animationBehavior AS 
     DIM l_animationBehavior AS _INTEGER64
     jdis = NullRotationAnimation__clinit
     l_animationBehavior = p_animationBehavior
-    NullRotationAnimation__s_createQuarter_1__pO = NullRotationAnimation__new_3(AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0)), CircularIndexUtil__s_createInstance_1__hI(4), (l_animationBehavior))
-    EXIT FUNCTION
+        NullRotationAnimation__s_createQuarter_1__pO = NullRotationAnimation__new_3(AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0)), CircularIndexUtil__s_createInstance_1__hI(4), (l_animationBehavior))
+        EXIT FUNCTION
     NullRotationAnimation__s_createQuarter_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -45,12 +45,12 @@ FUNCTION NullRotationAnimation__init_3&& (this AS _INTEGER64, p_angleInfo AS _IN
     l_angleInfo = p_angleInfo
     l_circularIndexUtil = p_circularIndexUtil
     l_animationBehavior = p_animationBehavior
-    jdis = RotationAnimation__init_3((this), (l_angleInfo), (l_circularIndexUtil), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        NullRotationAnimation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullRotationAnimation__initFields((this))
+        jdis = RotationAnimation__init_3((this), (l_angleInfo), (l_circularIndexUtil), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            NullRotationAnimation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullRotationAnimation__initFields((this))
     NullRotationAnimation__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION NullRotationAnimation__new_3&& (p_angleInfo AS _INTEGER64, p_circularIn
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullRotationAnimation__m_getAnimationSize_0&& (this AS _INTEGER64)
-    NullRotationAnimation__m_getAnimationSize_0 = 0
-    EXIT FUNCTION
+        NullRotationAnimation__m_getAnimationSize_0 = 0
+        EXIT FUNCTION
     NullRotationAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION

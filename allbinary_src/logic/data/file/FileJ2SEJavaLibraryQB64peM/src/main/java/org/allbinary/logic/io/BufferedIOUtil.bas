@@ -60,44 +60,44 @@ FUNCTION BufferedIOUtil__s_copy_2__pOO&& (p_backupFile AS _INTEGER64, p_backupFi
     jdis = BufferedIOUtil__clinit
     l_backupFile = p_backupFile
     l_backupFileBak = p_backupFileBak
-    l_line = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        BufferedIOUtil__s_copy_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_tmpOut = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO((l_backupFileBak))))
-    IF (jexc <> 0) THEN
-        BufferedIOUtil__s_copy_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_tmpIn = BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO((l_backupFile))))
-    IF (jexc <> 0) THEN
-        BufferedIOUtil__s_copy_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    DO WHILE (jm_ready_0((l_tmpIn)) <> 0)
-        l_line = jm_readLine_0((l_tmpIn))
+        l_line = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            BufferedIOUtil__s_copy_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_write_3__hSII((l_tmpOut), (l_line), 0, jm_length_0((l_line)))
+        l_tmpOut = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO((l_backupFileBak))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            BufferedIOUtil__s_copy_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_newLine_0((l_tmpOut))
+        l_tmpIn = BufferedReader__new_1(FileReader__new_1(AbFileNativeUtil__s_get_1__hO((l_backupFile))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            BufferedIOUtil__s_copy_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BufferedIOUtil__s_copy_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_flush_0((l_tmpOut))
-    IF (jexc <> 0) THEN
-        BufferedIOUtil__s_copy_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        DO WHILE (jm_ready_0((l_tmpIn)) <> 0)
+            l_line = jm_readLine_0((l_tmpIn))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_write_3__hSII((l_tmpOut), (l_line), 0, jm_length_0((l_line)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_newLine_0((l_tmpOut))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+        LOOP
+        IF (jexc <> 0) THEN
+            BufferedIOUtil__s_copy_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_flush_0((l_tmpOut))
+        IF (jexc <> 0) THEN
+            BufferedIOUtil__s_copy_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     BufferedIOUtil__s_copy_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

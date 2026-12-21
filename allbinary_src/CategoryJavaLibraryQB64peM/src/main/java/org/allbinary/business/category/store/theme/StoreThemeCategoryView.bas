@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION StoreThemeCategoryView__init_1&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     l_categoryInterface = p_categoryInterface
-    jdis = CategoryView__init_1((this), (l_categoryInterface))
-    IF (jexc <> 0) THEN
-        StoreThemeCategoryView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = StoreThemeCategoryView__initFields((this))
+        jdis = CategoryView__init_1((this), (l_categoryInterface))
+        IF (jexc <> 0) THEN
+            StoreThemeCategoryView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = StoreThemeCategoryView__initFields((this))
     StoreThemeCategoryView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,55 +61,56 @@ FUNCTION StoreThemeCategoryView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docu
     DIM l_themeValidationArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68743 AS _INTEGER64
+    DIM jfirst_N69871 AS _INTEGER64
     DIM l_themeValidation AS _INTEGER64
     l_document = p_document
-    l_node = CategoryView__m_toXmlNode_1__hO((this), (l_document))
-    IF (jexc <> 0) THEN
-        StoreThemeCategoryView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_storeThemeCategoryInterface = jm_getCategoryInterface_0((this))
-    IF (jexc <> 0) THEN
-        StoreThemeCategoryView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_themeValidationArray = jm_toArray_0(jm_getThemes_0((l_storeThemeCategoryInterface)))
-    IF (jexc <> 0) THEN
-        StoreThemeCategoryView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Arrays__s_sort_2__hAO((l_themeValidationArray), ThemeComparator__new_0)
-    IF (jexc <> 0) THEN
-        StoreThemeCategoryView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_themeValidationArray))
-    l_index = 0
-    jfirst_N68743 = -1
-    DO
-        IF (NOT jfirst_N68743) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68743 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_themeValidation = jr_aget((l_themeValidationArray), (l_index))
+        l_node = CategoryView__m_toXmlNode_1__hO((this), (l_document))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreThemeCategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_themeValidation), (l_document)))
+        l_storeThemeCategoryInterface = jm_getCategoryInterface_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreThemeCategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StoreThemeCategoryView__m_toXmlNode_1__pO = 0
+        l_themeValidationArray = jm_toArray_0(jm_getThemes_0((l_storeThemeCategoryInterface)))
+        IF (jexc <> 0) THEN
+            StoreThemeCategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Arrays__s_sort_2__hAO((l_themeValidationArray), ThemeComparator__new_0)
+        IF (jexc <> 0) THEN
+            StoreThemeCategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jr_alen((l_themeValidationArray))
+        
+            l_index = 0
+            jfirst_N69871 = -1
+            DO
+                IF (NOT jfirst_N69871) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69871 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_themeValidation = jr_aget((l_themeValidationArray), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_themeValidation), (l_document)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            StoreThemeCategoryView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        StoreThemeCategoryView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    StoreThemeCategoryView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     StoreThemeCategoryView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

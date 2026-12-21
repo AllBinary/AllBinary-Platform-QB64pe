@@ -39,12 +39,12 @@ FUNCTION SimpleCompositeShaderUpdater__init_4&& (this AS _INTEGER64, p_uniformBl
     l_uniformArray = p_uniformArray
     l_attributeArray = p_attributeArray
     l_attributeHandleArray = p_attributeHandleArray
-    jdis = CompositeShaderUpdater__init_4((this), (l_uniformBlockArray), (l_uniformArray), (l_attributeArray), (l_attributeHandleArray))
-    IF (jexc <> 0) THEN
-        SimpleCompositeShaderUpdater__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SimpleCompositeShaderUpdater__initFields((this))
+        jdis = CompositeShaderUpdater__init_4((this), (l_uniformBlockArray), (l_uniformArray), (l_attributeArray), (l_attributeHandleArray))
+        IF (jexc <> 0) THEN
+            SimpleCompositeShaderUpdater__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SimpleCompositeShaderUpdater__initFields((this))
     SimpleCompositeShaderUpdater__init_4 = 0
     EXIT FUNCTION
 END FUNCTION

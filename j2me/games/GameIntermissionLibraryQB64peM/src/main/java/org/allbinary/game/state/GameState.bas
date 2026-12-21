@@ -42,7 +42,7 @@ FUNCTION GameState__init_2&& (this AS _INTEGER64, p_name AS _INTEGER64, p_state 
         EXIT FUNCTION
     END IF
     jdis = GameState__initFields((this))
-    jdis = GameState__uset_name((this), (l_name))
+        jdis = GameState__uset_name((this), (l_name))
     GameState__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,8 +59,8 @@ FUNCTION GameState__new_2&& (p_name AS _INTEGER64, p_state AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameState__m_toString_0&& (this AS _INTEGER64)
-    GameState__m_toString_0 = GameState__uget_name((this))
-    EXIT FUNCTION
+        GameState__m_toString_0 = GameState__uget_name((this))
+        EXIT FUNCTION
     GameState__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

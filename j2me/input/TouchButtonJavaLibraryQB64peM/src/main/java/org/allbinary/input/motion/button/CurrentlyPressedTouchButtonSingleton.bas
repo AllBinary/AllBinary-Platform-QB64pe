@@ -51,8 +51,8 @@ FUNCTION CurrentlyPressedTouchButtonSingleton__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__s_getInstance_0&&
     jdis = CurrentlyPressedTouchButtonSingleton__clinit
-    CurrentlyPressedTouchButtonSingleton__s_getInstance_0 = CurrentlyPressedTouchButtonSingleton__sget_instance
-    EXIT FUNCTION
+        CurrentlyPressedTouchButtonSingleton__s_getInstance_0 = CurrentlyPressedTouchButtonSingleton__sget_instance
+        EXIT FUNCTION
     CurrentlyPressedTouchButtonSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,51 +79,51 @@ FUNCTION CurrentlyPressedTouchButtonSingleton__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__m_size_0&& (this AS _INTEGER64)
-    CurrentlyPressedTouchButtonSingleton__m_size_0 = jm_size_0(CurrentlyPressedTouchButtonSingleton__uget_list((this)))
-    EXIT FUNCTION
+        CurrentlyPressedTouchButtonSingleton__m_size_0 = jm_size_0(CurrentlyPressedTouchButtonSingleton__uget_list((this)))
+        EXIT FUNCTION
     CurrentlyPressedTouchButtonSingleton__m_size_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI = jm_removeAt_1__hI(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_index))
-    EXIT FUNCTION
+        CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI = jm_removeAt_1__hI(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_index))
+        EXIT FUNCTION
     CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__m_remove_1__pO&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
-    CurrentlyPressedTouchButtonSingleton__m_remove_1__pO = jm_remove_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
-    EXIT FUNCTION
+        CurrentlyPressedTouchButtonSingleton__m_remove_1__pO = jm_remove_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
+        EXIT FUNCTION
     CurrentlyPressedTouchButtonSingleton__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    CurrentlyPressedTouchButtonSingleton__m_get_1__pI = jr_aget(jgetf_objectArray(CurrentlyPressedTouchButtonSingleton__uget_list((this))), (l_index))
-    EXIT FUNCTION
+        CurrentlyPressedTouchButtonSingleton__m_get_1__pI = jr_aget(jgetf_objectArray(CurrentlyPressedTouchButtonSingleton__uget_list((this))), (l_index))
+        EXIT FUNCTION
     CurrentlyPressedTouchButtonSingleton__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__m_contains_1__pO&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
-    CurrentlyPressedTouchButtonSingleton__m_contains_1__pO = jm_contains_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
-    EXIT FUNCTION
+        CurrentlyPressedTouchButtonSingleton__m_contains_1__pO = jm_contains_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
+        EXIT FUNCTION
     CurrentlyPressedTouchButtonSingleton__m_contains_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CurrentlyPressedTouchButtonSingleton__m_add_1__pO&& (this AS _INTEGER64, p_touchButtonInput AS _INTEGER64)
     DIM l_touchButtonInput AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
-    jdis = jm_add_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
-    IF (jexc <> 0) THEN
-        CurrentlyPressedTouchButtonSingleton__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list((this)), (l_touchButtonInput))
+        IF (jexc <> 0) THEN
+            CurrentlyPressedTouchButtonSingleton__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     CurrentlyPressedTouchButtonSingleton__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

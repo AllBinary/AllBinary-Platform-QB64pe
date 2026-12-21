@@ -66,8 +66,8 @@ FUNCTION ItemIndexPaintable__new_0&&
 END FUNCTION
 FUNCTION ItemIndexPaintable__s_getInstance_0&&
     jdis = ItemIndexPaintable__clinit
-    ItemIndexPaintable__s_getInstance_0 = ItemIndexPaintable__sget_instance
-    EXIT FUNCTION
+        ItemIndexPaintable__s_getInstance_0 = ItemIndexPaintable__sget_instance
+        EXIT FUNCTION
     ItemIndexPaintable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,8 +82,8 @@ FUNCTION ItemIndexPaintable__m_paint_5__pOIOII&& (this AS _INTEGER64, p_graphics
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    ItemIndexPaintable__m_paint_5__pOIOII = 0
-    EXIT FUNCTION
+        ItemIndexPaintable__m_paint_5__pOIOII = 0
+        EXIT FUNCTION
     ItemIndexPaintable__m_paint_5__pOIOII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -92,8 +92,8 @@ FUNCTION PrimitiveLongSingleton__new_0&&
 END FUNCTION
 FUNCTION PrimitiveLongSingleton__s_getInstance_0&&
     jdis = PrimitiveLongSingleton__clinit
-    PrimitiveLongSingleton__s_getInstance_0 = PrimitiveLongSingleton__sget_instance
-    EXIT FUNCTION
+        PrimitiveLongSingleton__s_getInstance_0 = PrimitiveLongSingleton__sget_instance
+        EXIT FUNCTION
     PrimitiveLongSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,31 +103,32 @@ FUNCTION PrimitiveLongSingleton__m_getNumberFromChar_1__pC&& (this AS _INTEGER64
     DIM l_index AS _INTEGER64
     DIM jfirst_N66717 AS _INTEGER64
     l_numberAsChar = p_numberAsChar
-    l_size = jr_alen(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY((this)))
-    l_index = 0
-    jfirst_N66717 = -1
-    DO
-        IF (NOT jfirst_N66717) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66717 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        IF (jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY((this)), (l_index)) = l_numberAsChar) THEN
-            PrimitiveLongSingleton__m_getNumberFromChar_1__pC = jr_aget(PrimitiveLongSingleton__uget_NUMBER_ARRAY((this)), (l_index))
+        l_size = jr_alen(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY((this)))
+        
+            l_index = 0
+            jfirst_N66717 = -1
+            DO
+                IF (NOT jfirst_N66717) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66717 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            IF (jr_aget(PrimitiveLongSingleton__uget_NUMBER_CHAR_ARRAY((this)), (l_index)) = l_numberAsChar) THEN
+                PrimitiveLongSingleton__m_getNumberFromChar_1__pC = jr_aget(PrimitiveLongSingleton__uget_NUMBER_ARRAY((this)), (l_index))
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            PrimitiveLongSingleton__m_getNumberFromChar_1__pC = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PrimitiveLongSingleton__m_getNumberFromChar_1__pC = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jthrow(Exception__new_1(jm_toString_0(jm_appendchar_1__hC(jm_append_1__hS(StringMaker__new_0, jr_str("numberAsChar was not in array: ")), (l_numberAsChar)))))
-    IF (jexc <> 0) THEN
-        PrimitiveLongSingleton__m_getNumberFromChar_1__pC = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jm_toString_0(jm_appendchar_1__hC(jm_append_1__hS(StringMaker__new_0, jr_str("numberAsChar was not in array: ")), (l_numberAsChar)))))
+        IF (jexc <> 0) THEN
+            PrimitiveLongSingleton__m_getNumberFromChar_1__pC = 0
+            EXIT FUNCTION
+        END IF
     PrimitiveLongSingleton__m_getNumberFromChar_1__pC = 0
     EXIT FUNCTION
 END FUNCTION

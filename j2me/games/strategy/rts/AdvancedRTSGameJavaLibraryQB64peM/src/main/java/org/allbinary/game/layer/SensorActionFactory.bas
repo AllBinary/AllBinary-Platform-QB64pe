@@ -56,8 +56,8 @@ FUNCTION SensorActionFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SensorActionFactory__s_getInstance_0&&
     jdis = SensorActionFactory__clinit
-    SensorActionFactory__s_getInstance_0 = SensorActionFactory__sget_instance
-    EXIT FUNCTION
+        SensorActionFactory__s_getInstance_0 = SensorActionFactory__sget_instance
+        EXIT FUNCTION
     SensorActionFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

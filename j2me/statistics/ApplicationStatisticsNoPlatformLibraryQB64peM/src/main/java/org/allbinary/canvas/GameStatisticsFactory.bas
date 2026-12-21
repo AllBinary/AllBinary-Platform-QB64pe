@@ -66,8 +66,8 @@ FUNCTION GameStatisticsFactory__new_0&&
 END FUNCTION
 FUNCTION GameStatisticsFactory__s_getInstance_0&&
     jdis = GameStatisticsFactory__clinit
-    GameStatisticsFactory__s_getInstance_0 = GameStatisticsFactory__sget_instance
-    EXIT FUNCTION
+        GameStatisticsFactory__s_getInstance_0 = GameStatisticsFactory__sget_instance
+        EXIT FUNCTION
     GameStatisticsFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,11 +78,11 @@ FUNCTION GameStatisticsFactory__m_add_1__pS&& (this AS _INTEGER64, p_string AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameStatisticsFactory__m_toString_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        GameStatisticsFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            GameStatisticsFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
     GameStatisticsFactory__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

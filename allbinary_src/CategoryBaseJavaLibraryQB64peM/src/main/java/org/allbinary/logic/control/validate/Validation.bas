@@ -58,40 +58,40 @@ FUNCTION Validation__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Validation__m_isValid_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Validation__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Validation__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
     Validation__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Validation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Validation__m_toValidationInfoNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Validation__m_toValidationInfoNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
     Validation__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Validation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Validation__m_toValidationInfoDoc_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Validation__m_toValidationInfoDoc_0 = 0
+            EXIT FUNCTION
+        END IF
     Validation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Validation__m_validationInfo_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Validation__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Validation__m_validationInfo_0 = 0
+            EXIT FUNCTION
+        END IF
     Validation__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION RTSPlayerLeftGameInputProcessor__init_1&& (this AS _INTEGER64, p_rtsPlayerGameInput AS _INTEGER64)
     DIM l_rtsPlayerGameInput AS _INTEGER64
     l_rtsPlayerGameInput = p_rtsPlayerGameInput
-    jdis = RTSPlayerGameInputProcessor__init_1((this), (l_rtsPlayerGameInput))
-    IF (jexc <> 0) THEN
-        RTSPlayerLeftGameInputProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RTSPlayerLeftGameInputProcessor__initFields((this))
+        jdis = RTSPlayerGameInputProcessor__init_1((this), (l_rtsPlayerGameInput))
+        IF (jexc <> 0) THEN
+            RTSPlayerLeftGameInputProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RTSPlayerLeftGameInputProcessor__initFields((this))
     RTSPlayerLeftGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ FUNCTION RTSPlayerLeftGameInputProcessor__m_processEvent_2__pOO&& (this AS _INTE
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_left_0(RTSPlayerLeftGameInputProcessor__uget_rtsPlayerGameInput((this)))
-    IF (jexc <> 0) THEN
-        RTSPlayerLeftGameInputProcessor__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_left_0(RTSPlayerLeftGameInputProcessor__uget_rtsPlayerGameInput((this)))
+        IF (jexc <> 0) THEN
+            RTSPlayerLeftGameInputProcessor__m_processEvent_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     RTSPlayerLeftGameInputProcessor__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

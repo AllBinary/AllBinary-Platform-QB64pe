@@ -107,18 +107,18 @@ FUNCTION InputImageType__init_2&& (this AS _INTEGER64, p_name AS _INTEGER64, p_i
         EXIT FUNCTION
     END IF
     jdis = InputImageType__initFields((this))
-    jdis = InputImageType__uset_name((this), (l_name))
-    jdis = InputImageType__uset_index((this), (l_index))
-    jdis = jm_add_1__hO(InputImageType__sget_TYPE_VECTOR, (this))
-    IF (jexc <> 0) THEN
-        InputImageType__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO(InputImageType__sget_hashMap, jm_getName_0((this)), (this))
-    IF (jexc <> 0) THEN
-        InputImageType__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = InputImageType__uset_name((this), (l_name))
+        jdis = InputImageType__uset_index((this), (l_index))
+        jdis = jm_add_1__hO(InputImageType__sget_TYPE_VECTOR, (this))
+        IF (jexc <> 0) THEN
+            InputImageType__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO(InputImageType__sget_hashMap, jm_getName_0((this)), (this))
+        IF (jexc <> 0) THEN
+            InputImageType__init_2 = 0
+            EXIT FUNCTION
+        END IF
     InputImageType__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -135,14 +135,14 @@ FUNCTION InputImageType__new_2&& (p_name AS _INTEGER64, p_index AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputImageType__m_toString_0&& (this AS _INTEGER64)
-    InputImageType__m_toString_0 = jr_concat(jr_str("ImageType: "), jm_getName_0((this)))
-    EXIT FUNCTION
+        InputImageType__m_toString_0 = jr_concat(jr_str("ImageType: "), jm_getName_0((this)))
+        EXIT FUNCTION
     InputImageType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputImageType__m_getName_0&& (this AS _INTEGER64)
-    InputImageType__m_getName_0 = InputImageType__uget_name((this))
-    EXIT FUNCTION
+        InputImageType__m_getName_0 = InputImageType__uget_name((this))
+        EXIT FUNCTION
     InputImageType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -150,21 +150,21 @@ FUNCTION InputImageType__s_getInstance_1__pS&& (p_imageTypeString AS _INTEGER64)
     DIM l_imageTypeString AS _INTEGER64
     jdis = InputImageType__clinit
     l_imageTypeString = p_imageTypeString
-    InputImageType__s_getInstance_1__pS = jm_get_1__hS(InputImageType__sget_hashMap, (l_imageTypeString))
-    EXIT FUNCTION
+        InputImageType__s_getInstance_1__pS = jm_get_1__hS(InputImageType__sget_hashMap, (l_imageTypeString))
+        EXIT FUNCTION
     InputImageType__s_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputImageType__s_getAllAsVector_0&&
     jdis = InputImageType__clinit
-    InputImageType__s_getAllAsVector_0 = InputImageType__sget_TYPE_VECTOR
-    EXIT FUNCTION
+        InputImageType__s_getAllAsVector_0 = InputImageType__sget_TYPE_VECTOR
+        EXIT FUNCTION
     InputImageType__s_getAllAsVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputImageType__m_getIndex_0&& (this AS _INTEGER64)
-    InputImageType__m_getIndex_0 = InputImageType__uget_index((this))
-    EXIT FUNCTION
+        InputImageType__m_getIndex_0 = InputImageType__uget_index((this))
+        EXIT FUNCTION
     InputImageType__m_getIndex_0 = 0
     EXIT FUNCTION
 END FUNCTION

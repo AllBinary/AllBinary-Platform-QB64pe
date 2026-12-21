@@ -44,13 +44,13 @@ FUNCTION TileLayerItem__init_6&& (this AS _INTEGER64, p_label AS _INTEGER64, p_t
     l_altText = p_altText
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = ABCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        TileLayerItem__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TileLayerItem__initFields((this))
-    jdis = TileLayerItem__uset_tiledLayer((this), (l_tiledLayer))
+        jdis = ABCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            TileLayerItem__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TileLayerItem__initFields((this))
+        jdis = TileLayerItem__uset_tiledLayer((this), (l_tiledLayer))
     TileLayerItem__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,42 +73,42 @@ FUNCTION TileLayerItem__m_setOwner_1__pO&& (this AS _INTEGER64, p_owner AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getMinimumWidth_0&& (this AS _INTEGER64)
-    TileLayerItem__m_getMinimumWidth_0 = jm_getWidth_0(TileLayerItem__uget_tiledLayer((this)))
-    EXIT FUNCTION
+        TileLayerItem__m_getMinimumWidth_0 = jm_getWidth_0(TileLayerItem__uget_tiledLayer((this)))
+        EXIT FUNCTION
     TileLayerItem__m_getMinimumWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getMinimumHeight_0&& (this AS _INTEGER64)
-    TileLayerItem__m_getMinimumHeight_0 = jm_getHeight_0(TileLayerItem__uget_tiledLayer((this)))
-    EXIT FUNCTION
+        TileLayerItem__m_getMinimumHeight_0 = jm_getHeight_0(TileLayerItem__uget_tiledLayer((this)))
+        EXIT FUNCTION
     TileLayerItem__m_getMinimumHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getMinContentHeight_0&& (this AS _INTEGER64)
-    TileLayerItem__m_getMinContentHeight_0 = jm_getHeight_0(TileLayerItem__uget_tiledLayer((this)))
-    EXIT FUNCTION
+        TileLayerItem__m_getMinContentHeight_0 = jm_getHeight_0(TileLayerItem__uget_tiledLayer((this)))
+        EXIT FUNCTION
     TileLayerItem__m_getMinContentHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getMinContentWidth_0&& (this AS _INTEGER64)
-    TileLayerItem__m_getMinContentWidth_0 = jm_getWidth_0(TileLayerItem__uget_tiledLayer((this)))
-    EXIT FUNCTION
+        TileLayerItem__m_getMinContentWidth_0 = jm_getWidth_0(TileLayerItem__uget_tiledLayer((this)))
+        EXIT FUNCTION
     TileLayerItem__m_getMinContentWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getPrefContentHeight_1__pI&& (this AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_width AS _INTEGER64
     l_width = p_width
-    TileLayerItem__m_getPrefContentHeight_1__pI = jm_getHeight_0(TileLayerItem__uget_tiledLayer((this)))
-    EXIT FUNCTION
+        TileLayerItem__m_getPrefContentHeight_1__pI = jm_getHeight_0(TileLayerItem__uget_tiledLayer((this)))
+        EXIT FUNCTION
     TileLayerItem__m_getPrefContentHeight_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getPrefContentWidth_1__pI&& (this AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_height AS _INTEGER64
     l_height = p_height
-    TileLayerItem__m_getPrefContentWidth_1__pI = jm_getWidth_0(TileLayerItem__uget_tiledLayer((this)))
-    EXIT FUNCTION
+        TileLayerItem__m_getPrefContentWidth_1__pI = jm_getWidth_0(TileLayerItem__uget_tiledLayer((this)))
+        EXIT FUNCTION
     TileLayerItem__m_getPrefContentWidth_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -119,16 +119,16 @@ FUNCTION TileLayerItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_setPosition_3__hIII(TileLayerItem__uget_tiledLayer((this)), (l_x), (l_y), jm_getZP_0(TileLayerItem__uget_tiledLayer((this))))
-    IF (jexc <> 0) THEN
-        TileLayerItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paint_1__hO(TileLayerItem__uget_tiledLayer((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        TileLayerItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setPosition_3__hIII(TileLayerItem__uget_tiledLayer((this)), (l_x), (l_y), jm_getZP_0(TileLayerItem__uget_tiledLayer((this))))
+        IF (jexc <> 0) THEN
+            TileLayerItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paint_1__hO(TileLayerItem__uget_tiledLayer((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            TileLayerItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     TileLayerItem__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,8 +143,8 @@ FUNCTION TileLayerItem__m_paintUnselected_3__pOII&& (this AS _INTEGER64, p_graph
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerItem__m_getLabel_0&& (this AS _INTEGER64)
-    TileLayerItem__m_getLabel_0 = ABCustomItem__m_getLabel_0((this))
-    EXIT FUNCTION
+        TileLayerItem__m_getLabel_0 = ABCustomItem__m_getLabel_0((this))
+        EXIT FUNCTION
     TileLayerItem__m_getLabel_0 = 0
     EXIT FUNCTION
 END FUNCTION

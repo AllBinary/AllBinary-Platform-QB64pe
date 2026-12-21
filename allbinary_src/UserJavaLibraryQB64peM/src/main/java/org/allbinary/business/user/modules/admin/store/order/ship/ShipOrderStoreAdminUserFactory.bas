@@ -53,16 +53,16 @@ FUNCTION ShipOrderStoreAdminUserFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ShipOrderStoreAdminUserFactory__m_getInstance_0&& (this AS _INTEGER64)
-    ShipOrderStoreAdminUserFactory__m_getInstance_0 = ShipOrderStoreAdminUser__new_0
-    EXIT FUNCTION
+        ShipOrderStoreAdminUserFactory__m_getInstance_0 = ShipOrderStoreAdminUser__new_0
+        EXIT FUNCTION
     ShipOrderStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ShipOrderStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    ShipOrderStoreAdminUserFactory__m_getInstance_1__pO = ShipOrderStoreAdminUser__new_1((l_hashMap))
-    EXIT FUNCTION
+        ShipOrderStoreAdminUserFactory__m_getInstance_1__pO = ShipOrderStoreAdminUser__new_1((l_hashMap))
+        EXIT FUNCTION
     ShipOrderStoreAdminUserFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

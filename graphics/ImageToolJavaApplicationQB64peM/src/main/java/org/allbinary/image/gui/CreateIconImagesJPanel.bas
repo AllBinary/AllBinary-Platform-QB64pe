@@ -48,65 +48,66 @@ FUNCTION CreateIconImagesJPanel__init_1&& (this AS _INTEGER64, p_imageProcessorI
     DIM jfirst_N72981 AS _INTEGER64
     DIM l_araster AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
-    jdis = JPanel__init_0((this))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CreateIconImagesJPanel__initFields((this))
-    jdis = CreateIconImagesJPanel__u_initComponents_0((this))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CreateIconImagesJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
-    l_numberStringArray = jr_newArray(101)
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_numberStringArray), 0, jr_strOfLong(((-1))))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 1
-    jfirst_N72981 = -1
-    DO
-        IF (NOT jfirst_N72981) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N72981 = 0
-        IF (NOT (l_index < 100)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_numberStringArray), (l_index), jr_strOfLong((l_index)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_araster = jm_getAlphaRaster_0(jr_aget(jm_getBufferedImageArray_0(CreateIconImagesJPanel__uget_imageProcessorInput((this))), 0))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_araster = 0) THEN
-        jdis = jr_println(jr_str("there is no Alpha channel!!!!!!!!!"))
+        jdis = JPanel__init_0((this))
         IF (jexc <> 0) THEN
             CreateIconImagesJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jr_println(jr_str("Alpha channel found !"))
+        jdis = CreateIconImagesJPanel__initFields((this))
+        jdis = CreateIconImagesJPanel__u_initComponents_0((this))
         IF (jexc <> 0) THEN
             CreateIconImagesJPanel__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = CreateIconImagesJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
+        l_numberStringArray = jr_newArray(101)
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_numberStringArray), 0, jr_strOfLong((-1)))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 1
+            jfirst_N72981 = -1
+            DO
+                IF (NOT jfirst_N72981) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N72981 = 0
+                IF (NOT (l_index < 100)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset((l_numberStringArray), (l_index), jr_strOfLong((l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_araster = jm_getAlphaRaster_0(jr_aget(jm_getBufferedImageArray_0(CreateIconImagesJPanel__uget_imageProcessorInput((this))), 0))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_araster = 0) THEN
+            jdis = jr_println(jr_str("there is no Alpha channel!!!!!!!!!"))
+            IF (jexc <> 0) THEN
+                CreateIconImagesJPanel__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jr_println(jr_str("Alpha channel found !"))
+            IF (jexc <> 0) THEN
+                CreateIconImagesJPanel__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     CreateIconImagesJPanel__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,75 +124,75 @@ FUNCTION CreateIconImagesJPanel__new_1&& (p_imageProcessorInput AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CreateIconImagesJPanel__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_start_0(CreateIconImagesJPanel_1__new_1((this)))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_start_0(CreateIconImagesJPanel_1__new_1((this)))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     CreateIconImagesJPanel__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CreateIconImagesJPanel__m_getImageProcessorInput_0&& (this AS _INTEGER64)
-    CreateIconImagesJPanel__m_getImageProcessorInput_0 = CreateIconImagesJPanel__uget_imageProcessorInput((this))
-    EXIT FUNCTION
+        CreateIconImagesJPanel__m_getImageProcessorInput_0 = CreateIconImagesJPanel__uget_imageProcessorInput((this))
+        EXIT FUNCTION
     CreateIconImagesJPanel__m_getImageProcessorInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CreateIconImagesJPanel__m_setImageProcessorInput_1__pO&& (this AS _INTEGER64, p_imageProcessorInput AS _INTEGER64)
     DIM l_imageProcessorInput AS _INTEGER64
     l_imageProcessorInput = p_imageProcessorInput
-    jdis = CreateIconImagesJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
+        jdis = CreateIconImagesJPanel__uset_imageProcessorInput((this), (l_imageProcessorInput))
     CreateIconImagesJPanel__m_setImageProcessorInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CreateIconImagesJPanel__m_initComponents_0&& (this AS _INTEGER64)
     DIM l_layout AS _INTEGER64
-    jdis = CreateIconImagesJPanel__uset_aboveJButton((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(CreateIconImagesJPanel__uget_aboveJButton((this)), jr_str("Process"))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(CreateIconImagesJPanel__uget_aboveJButton((this)), CreateIconImagesJPanel_2__new_1((this)))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_layout = GroupLayout__new_1((this))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setLayout_1__hO((this), (l_layout))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_layout)), CreateIconImagesJPanel__uget_aboveJButton((this))), 0, 335, Short__sget_MAX_VALUE)))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), CreateIconImagesJPanel__uget_aboveJButton((this))), 286, Short__sget_MAX_VALUE)))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CreateIconImagesJPanel__uset_aboveJButton((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(CreateIconImagesJPanel__uget_aboveJButton((this)), jr_str("Process"))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(CreateIconImagesJPanel__uget_aboveJButton((this)), CreateIconImagesJPanel_2__new_1((this)))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_layout = GroupLayout__new_1((this))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLayout_1__hO((this), (l_layout))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setHorizontalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addGap_3__hIII(jm_addComponent_1__hO(jm_createSequentialGroup_0((l_layout)), CreateIconImagesJPanel__uget_aboveJButton((this))), 0, 335, Short__sget_MAX_VALUE)))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setVerticalGroup_1__hU((l_layout), jm_addGroup_1__hU(jm_createParallelGroup_1__hU((l_layout), jgetf_LEADING(GroupLayout__sget_Alignment)), jm_addContainerGap_2__hII(jm_addComponent_1__hO(jm_addContainerGap_0(jm_createSequentialGroup_0((l_layout))), CreateIconImagesJPanel__uget_aboveJButton((this))), 286, Short__sget_MAX_VALUE)))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
     CreateIconImagesJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_process_0((this))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_0((this))
+        IF (jexc <> 0) THEN
+            CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     CreateIconImagesJPanel__m_aboveJButtonActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -247,159 +248,161 @@ FUNCTION CreateIconImagesJPanel_1__m_run_0&& (this AS _INTEGER64)
     DIM l_path AS _INTEGER64
     DIM l_newFilePath AS _INTEGER64
     DIM l_e AS _INTEGER64
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel_1__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        l_imageUtil = ImageUtil__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_stringMaker = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_imageProcessorInput = jm_getImageProcessorInput_0(CreateIconImagesJPanel_1__uget_jouter((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_files = jm_getFiles_0((l_imageProcessorInput))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_iconWidthList = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_iconHeightList = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hI((l_iconWidthList), 864)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hI((l_iconHeightList), 864)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_ANDROID = jr_str("android-icon-")
-        l_IOS = jr_str("ios-icon-")
-        l_size = jm_size_0((l_iconWidthList))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_width = 0
-        l_height = 0
-        l_index2 = 0
-        jfirst_N73960 = -1
-        DO
-            IF (NOT jfirst_N73960) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N73960 = 0
-            IF (NOT (l_index2 < l_size)) THEN
-                EXIT DO
-            END IF
-            l_width = jm_intValue_0((jm_get_1__hI((l_iconWidthList), (l_index2))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_height = jm_intValue_0((jm_get_1__hI((l_iconHeightList), (l_index2))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUIIZ((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_width), (l_height), 1)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_imagePersistanceUtil = ImagePersistanceUtil__s_getInstance_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_index = 0
-            jfirst_N74241 = -1
-            DO
-                IF (NOT jfirst_N74241) THEN
-                    l_index = ji((l_index + 1))
-                END IF
-                jfirst_N74241 = 0
-                IF (NOT (l_index < jr_alen((l_generatedBufferedImageArray)))) THEN
-                    EXIT DO
-                END IF
-                l_filePath = jm_getAbsolutePath_0(jr_aget((l_files), (l_index)))
+                l_logUtil = LogUtil__s_getInstance_0
                 IF (jexc <> 0) THEN
-                    EXIT DO
+                    CreateIconImagesJPanel_1__m_run_0 = 0
+                    EXIT FUNCTION
                 END IF
-                l_endIndex = String__m_lastIndexOfChar_1((l_filePath), 92)
+                DO
+                    l_imageUtil = ImageUtil__s_getInstance_0
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_stringMaker = StringMaker__new_0
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_imageProcessorInput = jm_getImageProcessorInput_0(CreateIconImagesJPanel_1__uget_jouter((this)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_files = jm_getFiles_0((l_imageProcessorInput))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_iconWidthList = BasicArrayListD__new_0
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_iconHeightList = BasicArrayListD__new_0
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_add_1__hI((l_iconWidthList), 864)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_add_1__hI((l_iconHeightList), 864)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_ANDROID = jr_str("android-icon-")
+                    l_IOS = jr_str("ios-icon-")
+                    l_size = jm_size_0((l_iconWidthList))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    l_width = 0
+                    l_height = 0
+                    
+                        l_index2 = 0
+                        jfirst_N73960 = -1
+                        DO
+                            IF (NOT jfirst_N73960) THEN
+                                l_index2 = ji((l_index2 + 1))
+                            END IF
+                            jfirst_N73960 = 0
+                            IF (NOT (l_index2 < l_size)) THEN
+                                EXIT DO
+                            END IF
+                        l_width = jm_intValue_0((jm_get_1__hI((l_iconWidthList), (l_index2))))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        l_height = jm_intValue_0((jm_get_1__hI((l_iconHeightList), (l_index2))))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUIIZ((l_imageUtil), jm_getBufferedImageArray_0((l_imageProcessorInput)), (l_width), (l_height), 1)
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        l_imagePersistanceUtil = ImagePersistanceUtil__s_getInstance_0
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        
+                            l_index = 0
+                            jfirst_N74241 = -1
+                            DO
+                                IF (NOT jfirst_N74241) THEN
+                                    l_index = ji((l_index + 1))
+                                END IF
+                                jfirst_N74241 = 0
+                                IF (NOT (l_index < jr_alen((l_generatedBufferedImageArray)))) THEN
+                                    EXIT DO
+                                END IF
+                            l_filePath = jm_getAbsolutePath_0(jr_aget((l_files), (l_index)))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            l_endIndex = String__m_lastIndexOfChar_1((l_filePath), 92)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            l_path = jm_substring_2__hII((l_filePath), 0, ji((l_endIndex + 1)))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            jdis = jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS((l_stringMaker), (l_path)), (l_ANDROID)), (l_width)), jgetf__PNG(CanvasStrings__s_getInstance_0))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            l_newFilePath = jm_toString_0((l_stringMaker))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            jdis = jm_saveWithBatik_2__hUO((l_imagePersistanceUtil), AbFile__s_createAbFile_1__hS((l_newFilePath)), jr_aget((l_generatedBufferedImageArray), (l_index)))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            jdis = jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS((l_stringMaker), (l_path)), (l_IOS)), (l_width)), jgetf__PNG(CanvasStrings__s_getInstance_0))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            l_newFilePath = jm_toString_0((l_stringMaker))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            jdis = jm_saveWithBatik_2__hUO((l_imagePersistanceUtil), AbFile__s_createAbFile_1__hS((l_newFilePath)), jr_aget((l_generatedBufferedImageArray), (l_index)))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            LOOP
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        LOOP
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_repaint_0(jm_getParent_0(CreateIconImagesJPanel_1__uget_jouter((this))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    EXIT DO
+                LOOP
+                IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                    l_e = jexc
+                    jexc = 0
+                    jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION(CreateIconImagesJPanel_1__uget_commonStrings((this))), (this), jgetf_RUN(CreateIconImagesJPanel_1__uget_commonStrings((this))), (l_e))
+                    IF (jexc <> 0) THEN
+                        CreateIconImagesJPanel_1__m_run_0 = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
                 IF (jexc <> 0) THEN
-                    EXIT DO
+                    CreateIconImagesJPanel_1__m_run_0 = 0
+                    EXIT FUNCTION
                 END IF
-                l_path = jm_substring_2__hII((l_filePath), 0, ji((l_endIndex + 1)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS((l_stringMaker), (l_path)), (l_ANDROID)), (l_width)), jgetf__PNG(CanvasStrings__s_getInstance_0))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                l_newFilePath = jm_toString_0((l_stringMaker))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_saveWithBatik_2__hUO((l_imagePersistanceUtil), AbFile__s_createAbFile_1__hS((l_newFilePath)), jr_aget((l_generatedBufferedImageArray), (l_index)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS((l_stringMaker), (l_path)), (l_IOS)), (l_width)), jgetf__PNG(CanvasStrings__s_getInstance_0))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                l_newFilePath = jm_toString_0((l_stringMaker))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_saveWithBatik_2__hUO((l_imagePersistanceUtil), AbFile__s_createAbFile_1__hS((l_newFilePath)), jr_aget((l_generatedBufferedImageArray), (l_index)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            LOOP
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_repaint_0(jm_getParent_0(CreateIconImagesJPanel_1__uget_jouter((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION(CreateIconImagesJPanel_1__uget_commonStrings((this))), (this), jgetf_RUN(CreateIconImagesJPanel_1__uget_commonStrings((this))), (l_e))
-        IF (jexc <> 0) THEN
-            CreateIconImagesJPanel_1__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel_1__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
     CreateIconImagesJPanel_1__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -434,11 +437,11 @@ END FUNCTION
 FUNCTION CreateIconImagesJPanel_2__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = CreateIconImagesJPanel_2__u_aboveJButtonActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        CreateIconImagesJPanel_2__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = CreateIconImagesJPanel_2__u_aboveJButtonActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    CreateIconImagesJPanel_2__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     CreateIconImagesJPanel_2__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

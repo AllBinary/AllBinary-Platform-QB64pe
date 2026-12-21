@@ -58,23 +58,23 @@ FUNCTION BasicFileFilterUtil__s_getInstance_1__pS&& (p_extension AS _INTEGER64)
     DIM l_includeFileExtensionsBooleanFileVisitor AS _INTEGER64
     jdis = BasicFileFilterUtil__clinit
     l_extension = p_extension
-    l_vector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        BasicFileFilterUtil__s_getInstance_1__pS = 0
+        l_vector = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            BasicFileFilterUtil__s_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_vector), (l_extension))
+        IF (jexc <> 0) THEN
+            BasicFileFilterUtil__s_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_includeFileExtensionsBooleanFileVisitor = IncludeFileExtensionsBooleanFileVisitor__new_1((l_vector))
+        IF (jexc <> 0) THEN
+            BasicFileFilterUtil__s_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        BasicFileFilterUtil__s_getInstance_1__pS = VisitorFileFilter__new_1((l_includeFileExtensionsBooleanFileVisitor))
         EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_vector), (l_extension))
-    IF (jexc <> 0) THEN
-        BasicFileFilterUtil__s_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_includeFileExtensionsBooleanFileVisitor = IncludeFileExtensionsBooleanFileVisitor__new_1((l_vector))
-    IF (jexc <> 0) THEN
-        BasicFileFilterUtil__s_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    BasicFileFilterUtil__s_getInstance_1__pS = VisitorFileFilter__new_1((l_includeFileExtensionsBooleanFileVisitor))
-    EXIT FUNCTION
     BasicFileFilterUtil__s_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

@@ -47,8 +47,8 @@ FUNCTION MyCanvasEventSource__init_2&& (this AS _INTEGER64, p_command AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = MyCanvasEventSource__initFields((this))
-    jdis = MyCanvasEventSource__uset_command((this), (l_command))
-    jdis = MyCanvasEventSource__uset_treeNode((this), (l_treeNode))
+        jdis = MyCanvasEventSource__uset_command((this), (l_command))
+        jdis = MyCanvasEventSource__uset_treeNode((this), (l_treeNode))
     MyCanvasEventSource__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,13 +77,13 @@ FUNCTION MyCanvasEventSource__init_3&& (this AS _INTEGER64, p_command AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = MyCanvasEventSource__initFields((this))
-    jdis = MyCanvasEventSource__uset_command((this), (l_command))
-    jdis = MyCanvasEventSource__uset_treeNode((this), (l_treeNode))
-    jdis = jm_setAngle_1__hD((this), (l_angle))
-    IF (jexc <> 0) THEN
-        MyCanvasEventSource__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = MyCanvasEventSource__uset_command((this), (l_command))
+        jdis = MyCanvasEventSource__uset_treeNode((this), (l_treeNode))
+        jdis = jm_setAngle_1__hD((this), (l_angle))
+        IF (jexc <> 0) THEN
+            MyCanvasEventSource__init_3 = 0
+            EXIT FUNCTION
+        END IF
     MyCanvasEventSource__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -100,27 +100,27 @@ FUNCTION MyCanvasEventSource__new_3&& (p_command AS _INTEGER64, p_angle AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEventSource__m_getCommand_0&& (this AS _INTEGER64)
-    MyCanvasEventSource__m_getCommand_0 = MyCanvasEventSource__uget_command((this))
-    EXIT FUNCTION
+        MyCanvasEventSource__m_getCommand_0 = MyCanvasEventSource__uget_command((this))
+        EXIT FUNCTION
     MyCanvasEventSource__m_getCommand_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEventSource__m_getTreeNode_0&& (this AS _INTEGER64)
-    MyCanvasEventSource__m_getTreeNode_0 = MyCanvasEventSource__uget_treeNode((this))
-    EXIT FUNCTION
+        MyCanvasEventSource__m_getTreeNode_0 = MyCanvasEventSource__uget_treeNode((this))
+        EXIT FUNCTION
     MyCanvasEventSource__m_getTreeNode_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEventSource__m_getAngle_0&& (this AS _INTEGER64)
-    MyCanvasEventSource__m_getAngle_0 = MyCanvasEventSource__uget_angle((this))
-    EXIT FUNCTION
+        MyCanvasEventSource__m_getAngle_0 = MyCanvasEventSource__uget_angle((this))
+        EXIT FUNCTION
     MyCanvasEventSource__m_getAngle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEventSource__m_setAngle_1__pD&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-    jdis = MyCanvasEventSource__uset_angle((this), (l_angle))
+        jdis = MyCanvasEventSource__uset_angle((this), (l_angle))
     MyCanvasEventSource__m_setAngle_1__pD = 0
     EXIT FUNCTION
 END FUNCTION

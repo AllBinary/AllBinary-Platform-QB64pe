@@ -82,8 +82,8 @@ FUNCTION ThreadPoolStrings__new_0&&
 END FUNCTION
 FUNCTION ThreadPoolStrings__s_getInstance_0&&
     jdis = ThreadPoolStrings__clinit
-    ThreadPoolStrings__s_getInstance_0 = ThreadPoolStrings__sget_instance
-    EXIT FUNCTION
+        ThreadPoolStrings__s_getInstance_0 = ThreadPoolStrings__sget_instance
+        EXIT FUNCTION
     ThreadPoolStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

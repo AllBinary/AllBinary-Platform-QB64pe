@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SelectedRTSLayersPlayerUpgradeGameInputProcessor__init_1&& (this AS _INTEGER64, p_selectedRTSLayersPlayerGameInput AS _INTEGER64)
     DIM l_selectedRTSLayersPlayerGameInput AS _INTEGER64
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
-    jdis = SelectedRTSLayersPlayerGameInputProcessor__init_1((this), (l_selectedRTSLayersPlayerGameInput))
-    IF (jexc <> 0) THEN
-        SelectedRTSLayersPlayerUpgradeGameInputProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SelectedRTSLayersPlayerUpgradeGameInputProcessor__initFields((this))
+        jdis = SelectedRTSLayersPlayerGameInputProcessor__init_1((this), (l_selectedRTSLayersPlayerGameInput))
+        IF (jexc <> 0) THEN
+            SelectedRTSLayersPlayerUpgradeGameInputProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SelectedRTSLayersPlayerUpgradeGameInputProcessor__initFields((this))
     SelectedRTSLayersPlayerUpgradeGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ FUNCTION SelectedRTSLayersPlayerUpgradeGameInputProcessor__m_processEvent_2__pOO
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_upgrade_0(SelectedRTSLayersPlayerUpgradeGameInputProcessor__uget_selectedRTSLayersPlayerGameInput((this)))
-    IF (jexc <> 0) THEN
-        SelectedRTSLayersPlayerUpgradeGameInputProcessor__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_upgrade_0(SelectedRTSLayersPlayerUpgradeGameInputProcessor__uget_selectedRTSLayersPlayerGameInput((this)))
+        IF (jexc <> 0) THEN
+            SelectedRTSLayersPlayerUpgradeGameInputProcessor__m_processEvent_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     SelectedRTSLayersPlayerUpgradeGameInputProcessor__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

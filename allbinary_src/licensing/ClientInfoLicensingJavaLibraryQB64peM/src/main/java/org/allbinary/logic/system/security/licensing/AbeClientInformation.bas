@@ -45,12 +45,12 @@ FUNCTION AbeClientInformation__init_4&& (this AS _INTEGER64, p_name AS _INTEGER6
     l_version = p_version
     l_specialName = p_specialName
     l_shortName = p_shortName
-    jdis = ClientInformation__init_4((this), (l_name), (l_version), (l_specialName), (l_shortName))
-    IF (jexc <> 0) THEN
-        AbeClientInformation__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbeClientInformation__initFields((this))
+        jdis = ClientInformation__init_4((this), (l_name), (l_version), (l_specialName), (l_shortName))
+        IF (jexc <> 0) THEN
+            AbeClientInformation__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbeClientInformation__initFields((this))
     AbeClientInformation__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,67 +73,67 @@ FUNCTION AbeClientInformation__m_init_0&& (this AS _INTEGER64)
     DIM l_commonStrings AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
-    DO
-        jdis = jm_setOperatingSystemInterface_1__hU((this), jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_licenseInitInfo = jm_read_0(LicenseInitInfoUtil__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setLicenseId_1__hS((this), jm_getLicenseId_0((l_licenseInitInfo)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setLicenseServers_1__hU((this), jm_getServerList_0((l_licenseInitInfo)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_stringValidationUtil = StringValidationUtil__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_isEmpty_1__hU((l_stringValidationUtil), jm_getLicenseId_0((this))) <> 0) THEN
-            l_NONE = jr_str("No License Id")
-            jdis = jm_setLicenseId_1__hS((this), (l_NONE))
+        DO
+            jdis = jm_setOperatingSystemInterface_1__hU((this), jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
+            l_licenseInitInfo = jm_read_0(LicenseInitInfoUtil__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setLicenseId_1__hS((this), jm_getLicenseId_0((l_licenseInitInfo)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setLicenseServers_1__hU((this), jm_getServerList_0((l_licenseInitInfo)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_stringValidationUtil = StringValidationUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isEmpty_1__hU((l_stringValidationUtil), jm_getLicenseId_0((this))) <> 0) THEN
+                l_NONE = jr_str("No License Id")
+                jdis = jm_setLicenseId_1__hS((this), (l_NONE))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hU(jm_append_1__hS(StringMaker__new_0, jr_str("Special Name: ")), jm_getSpecialName_0((this)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_logUtil = LogUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AbeClientInformation__m_init_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AbeClientInformation__m_init_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                AbeClientInformation__m_init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hU(jm_append_1__hS(StringMaker__new_0, jr_str("Special Name: ")), jm_getSpecialName_0((this)))), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             AbeClientInformation__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            AbeClientInformation__m_init_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            AbeClientInformation__m_init_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AbeClientInformation__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
     AbeClientInformation__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

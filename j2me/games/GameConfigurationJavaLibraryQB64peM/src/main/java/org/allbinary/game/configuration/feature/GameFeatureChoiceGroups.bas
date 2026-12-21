@@ -86,21 +86,21 @@ FUNCTION GameFeatureChoiceGroups__new_0&&
 END FUNCTION
 FUNCTION GameFeatureChoiceGroups__s_getExclusiveInstance_0&&
     jdis = GameFeatureChoiceGroups__clinit
-    GameFeatureChoiceGroups__s_getExclusiveInstance_0 = GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive
-    EXIT FUNCTION
+        GameFeatureChoiceGroups__s_getExclusiveInstance_0 = GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive
+        EXIT FUNCTION
     GameFeatureChoiceGroups__s_getExclusiveInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameFeatureChoiceGroups__s_getMultipleInstance_0&&
     jdis = GameFeatureChoiceGroups__clinit
-    GameFeatureChoiceGroups__s_getMultipleInstance_0 = GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple
-    EXIT FUNCTION
+        GameFeatureChoiceGroups__s_getMultipleInstance_0 = GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple
+        EXIT FUNCTION
     GameFeatureChoiceGroups__s_getMultipleInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameFeatureChoiceGroups__m_get_0&& (this AS _INTEGER64)
-    GameFeatureChoiceGroups__m_get_0 = GameFeatureChoiceGroups__uget_hashtable((this))
-    EXIT FUNCTION
+        GameFeatureChoiceGroups__m_get_0 = GameFeatureChoiceGroups__uget_hashtable((this))
+        EXIT FUNCTION
     GameFeatureChoiceGroups__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,11 +109,11 @@ FUNCTION GameFeatureChoiceGroups__m_add_2__pSO&& (this AS _INTEGER64, p_name AS 
     DIM l_list AS _INTEGER64
     l_name = p_name
     l_list = p_list
-    jdis = jm_put_2__hSO(GameFeatureChoiceGroups__uget_hashtable((this)), (l_name), (l_list))
-    IF (jexc <> 0) THEN
-        GameFeatureChoiceGroups__m_add_2__pSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_put_2__hSO(GameFeatureChoiceGroups__uget_hashtable((this)), (l_name), (l_list))
+        IF (jexc <> 0) THEN
+            GameFeatureChoiceGroups__m_add_2__pSO = 0
+            EXIT FUNCTION
+        END IF
     GameFeatureChoiceGroups__m_add_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION

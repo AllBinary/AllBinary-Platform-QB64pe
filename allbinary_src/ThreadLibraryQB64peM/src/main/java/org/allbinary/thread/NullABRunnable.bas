@@ -66,14 +66,14 @@ FUNCTION NullABRunnable__new_0&&
 END FUNCTION
 FUNCTION NullABRunnable__s_getInstance_0&&
     jdis = NullABRunnable__clinit
-    NullABRunnable__s_getInstance_0 = NullABRunnable__sget_instance
-    EXIT FUNCTION
+        NullABRunnable__s_getInstance_0 = NullABRunnable__sget_instance
+        EXIT FUNCTION
     NullABRunnable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullABRunnable__m_isRunning_0&& (this AS _INTEGER64)
-    NullABRunnable__m_isRunning_0 = 0
-    EXIT FUNCTION
+        NullABRunnable__m_isRunning_0 = 0
+        EXIT FUNCTION
     NullABRunnable__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION

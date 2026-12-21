@@ -40,21 +40,21 @@ FUNCTION AdConfiguration__init_1&& (this AS _INTEGER64, p_advertIdArray AS _INTE
         EXIT FUNCTION
     END IF
     jdis = AdConfiguration__initFields((this))
-    jdis = AdConfiguration__uset_INNERACTIVE((this), jr_aget((l_advertIdArray), 0))
-    IF (jexc <> 0) THEN
-        AdConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdConfiguration__uset_ADMOB((this), jr_aget((l_advertIdArray), 1))
-    IF (jexc <> 0) THEN
-        AdConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdConfiguration__uset_LEADBOLT((this), jr_aget((l_advertIdArray), 2))
-    IF (jexc <> 0) THEN
-        AdConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AdConfiguration__uset_INNERACTIVE((this), jr_aget((l_advertIdArray), 0))
+        IF (jexc <> 0) THEN
+            AdConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdConfiguration__uset_ADMOB((this), jr_aget((l_advertIdArray), 1))
+        IF (jexc <> 0) THEN
+            AdConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdConfiguration__uset_LEADBOLT((this), jr_aget((l_advertIdArray), 2))
+        IF (jexc <> 0) THEN
+            AdConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
     AdConfiguration__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,8 +71,8 @@ FUNCTION AdConfiguration__new_1&& (p_advertIdArray AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdConfiguration__m_getValidAdSpots_0&& (this AS _INTEGER64)
-    AdConfiguration__m_getValidAdSpots_0 = jr_newArray(0)
-    EXIT FUNCTION
+        AdConfiguration__m_getValidAdSpots_0 = jr_newArray(0)
+        EXIT FUNCTION
     AdConfiguration__m_getValidAdSpots_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,8 +99,8 @@ FUNCTION AdConfiguration__m_setToggleAds_1__pZ&& (this AS _INTEGER64, p_showAds 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdConfiguration__m_isShowAds_0&& (this AS _INTEGER64)
-    AdConfiguration__m_isShowAds_0 = 1
-    EXIT FUNCTION
+        AdConfiguration__m_isShowAds_0 = 1
+        EXIT FUNCTION
     AdConfiguration__m_isShowAds_0 = 0
     EXIT FUNCTION
 END FUNCTION

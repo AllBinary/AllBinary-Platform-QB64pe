@@ -77,32 +77,32 @@ FUNCTION AbFileSystem__new_0&&
 END FUNCTION
 FUNCTION AbFileSystem__s_getInstance_0&&
     jdis = AbFileSystem__clinit
-    AbFileSystem__s_getInstance_0 = AbFileSystem__sget_instance
-    EXIT FUNCTION
+        AbFileSystem__s_getInstance_0 = AbFileSystem__sget_instance
+        EXIT FUNCTION
     AbFileSystem__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileSystem__m_isDirectoryOrFile_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
-    AbFileSystem__m_isDirectoryOrFile_1__pS = 0
-    EXIT FUNCTION
+        AbFileSystem__m_isDirectoryOrFile_1__pS = 0
+        EXIT FUNCTION
     AbFileSystem__m_isDirectoryOrFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileSystem__m_isDirectory_1__pS&& (this AS _INTEGER64, p_path AS _INTEGER64)
     DIM l_path AS _INTEGER64
     l_path = p_path
-    AbFileSystem__m_isDirectory_1__pS = 0
-    EXIT FUNCTION
+        AbFileSystem__m_isDirectory_1__pS = 0
+        EXIT FUNCTION
     AbFileSystem__m_isDirectory_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileSystem__m_getFilesAsStringArrayForPath_1__pS&& (this AS _INTEGER64, p_currentDirPath AS _INTEGER64)
     DIM l_currentDirPath AS _INTEGER64
     l_currentDirPath = p_currentDirPath
-    AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = jm_getArrayInstance_0(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = jm_getArrayInstance_0(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     AbFileSystem__m_getFilesAsStringArrayForPath_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -110,13 +110,13 @@ FUNCTION AbFileSystem__m_readAsString_1__pS&& (this AS _INTEGER64, p_fileName AS
     DIM l_fileName AS _INTEGER64
     DIM l_bytes AS _INTEGER64
     l_fileName = p_fileName
-    l_bytes = jr_newArray(1000000&&)
-    IF (jexc <> 0) THEN
-        AbFileSystem__m_readAsString_1__pS = 0
+        l_bytes = jr_newArray(1000000&&)
+        IF (jexc <> 0) THEN
+            AbFileSystem__m_readAsString_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        AbFileSystem__m_readAsString_1__pS = jm_readAsString_2__hSA((this), (l_fileName), (l_bytes))
         EXIT FUNCTION
-    END IF
-    AbFileSystem__m_readAsString_1__pS = jm_readAsString_2__hSA((this), (l_fileName), (l_bytes))
-    EXIT FUNCTION
     AbFileSystem__m_readAsString_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -125,8 +125,8 @@ FUNCTION AbFileSystem__m_readAsString_2__pSA&& (this AS _INTEGER64, p_fileName A
     DIM l_bytes AS _INTEGER64
     l_fileName = p_fileName
     l_bytes = p_bytes
-    AbFileSystem__m_readAsString_2__pSA = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        AbFileSystem__m_readAsString_2__pSA = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     AbFileSystem__m_readAsString_2__pSA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -135,33 +135,33 @@ FUNCTION AbFileSystem__m_close_1__pO&& (this AS _INTEGER64, p_closeable AS _INTE
     DIM l_inputStream AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_closeable = p_closeable
-    DO
-        IF (l_closeable <> 0) THEN
-            l_inputStream = (l_closeable)
-            jdis = jm_close_0((l_inputStream))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        DO
+            IF (l_closeable <> 0) THEN
+                l_inputStream = (l_closeable)
+                jdis = jm_close_0((l_inputStream))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            AbFileSystem__m_close_1__pO = 1
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(AbFileSystem__uget_logUtil((this)), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings((this))), (this), jgetf_CLOSE(AbFileSystem__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                AbFileSystem__m_close_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            AbFileSystem__m_close_1__pO = 0
+            EXIT FUNCTION
         END IF
-        AbFileSystem__m_close_1__pO = 1
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(AbFileSystem__uget_logUtil((this)), jgetf_EXCEPTION(AbFileSystem__uget_commonStrings((this))), (this), jgetf_CLOSE(AbFileSystem__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             AbFileSystem__m_close_1__pO = 0
             EXIT FUNCTION
         END IF
-        AbFileSystem__m_close_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AbFileSystem__m_close_1__pO = 0
-        EXIT FUNCTION
-    END IF
     AbFileSystem__m_close_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

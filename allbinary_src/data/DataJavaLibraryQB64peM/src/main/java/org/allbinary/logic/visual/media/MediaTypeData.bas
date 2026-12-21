@@ -56,8 +56,8 @@ FUNCTION MediaTypeData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION MediaTypeData__s_getInstance_0&&
     jdis = MediaTypeData__clinit
-    MediaTypeData__s_getInstance_0 = MediaTypeData__sget_instance
-    EXIT FUNCTION
+        MediaTypeData__s_getInstance_0 = MediaTypeData__sget_instance
+        EXIT FUNCTION
     MediaTypeData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

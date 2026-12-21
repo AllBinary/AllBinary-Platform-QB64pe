@@ -53,8 +53,8 @@ FUNCTION TrackingEventFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrackingEventFactory__m_getInstance_0&& (this AS _INTEGER64)
-    TrackingEventFactory__m_getInstance_0 = TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0)
-    EXIT FUNCTION
+        TrackingEventFactory__m_getInstance_0 = TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0)
+        EXIT FUNCTION
     TrackingEventFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

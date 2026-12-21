@@ -55,8 +55,8 @@ END FUNCTION
 FUNCTION ColorCacheableFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    ColorCacheableFactory__m_getInstance_1__pO = ColorCacheable__new_1((l_key))
-    EXIT FUNCTION
+        ColorCacheableFactory__m_getInstance_1__pO = ColorCacheable__new_1((l_key))
+        EXIT FUNCTION
     ColorCacheableFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

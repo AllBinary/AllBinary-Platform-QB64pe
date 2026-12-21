@@ -66,8 +66,8 @@ FUNCTION NullDropCellPositionGenerator__new_0&&
 END FUNCTION
 FUNCTION NullDropCellPositionGenerator__s_getInstance_0&&
     jdis = NullDropCellPositionGenerator__clinit
-    NullDropCellPositionGenerator__s_getInstance_0 = NullDropCellPositionGenerator__sget_instance
-    EXIT FUNCTION
+        NullDropCellPositionGenerator__s_getInstance_0 = NullDropCellPositionGenerator__sget_instance
+        EXIT FUNCTION
     NullDropCellPositionGenerator__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

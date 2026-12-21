@@ -92,8 +92,8 @@ FUNCTION MainFeatureFactory__new_0&&
 END FUNCTION
 FUNCTION MainFeatureFactory__s_getInstance_0&&
     jdis = MainFeatureFactory__clinit
-    MainFeatureFactory__s_getInstance_0 = MainFeatureFactory__sget_instance
-    EXIT FUNCTION
+        MainFeatureFactory__s_getInstance_0 = MainFeatureFactory__sget_instance
+        EXIT FUNCTION
     MainFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION LastDisplayChangeEventHandler__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LastDisplayChangeEventHandler__s_getInstance_0&&
     jdis = LastDisplayChangeEventHandler__clinit
-    LastDisplayChangeEventHandler__s_getInstance_0 = LastDisplayChangeEventHandler__sget_SINGLETON
-    EXIT FUNCTION
+        LastDisplayChangeEventHandler__s_getInstance_0 = LastDisplayChangeEventHandler__sget_SINGLETON
+        EXIT FUNCTION
     LastDisplayChangeEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION LastDisplayChangeEventHandler__m_process_2__pOO&& (this AS _INTEGER64, 
     DIM l_displayChangeEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_displayChangeEventListener = (l_eventListenerInterface)
-    jdis = jm_onDisplayChangeEvent_1__hO((l_displayChangeEventListener), (l_eventObject))
-    IF (jexc <> 0) THEN
-        LastDisplayChangeEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_displayChangeEventListener = (l_eventListenerInterface)
+        jdis = jm_onDisplayChangeEvent_1__hO((l_displayChangeEventListener), (l_eventObject))
+        IF (jexc <> 0) THEN
+            LastDisplayChangeEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     LastDisplayChangeEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -58,75 +58,76 @@ FUNCTION MethodUtil__s_viewAll_2__pOS&& (p_myClass AS _INTEGER64, p_lineBreak AS
     DIM l_stringBuffer AS _INTEGER64
     DIM l_method AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67152 AS _INTEGER64
+    DIM jfirst_N67170 AS _INTEGER64
     jdis = MethodUtil__clinit
     l_myClass = p_myClass
     l_lineBreak = p_lineBreak
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        MethodUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_method = jm_getMethods_0((l_myClass))
-    IF (jexc <> 0) THEN
-        MethodUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Methods: "))
-    IF (jexc <> 0) THEN
-        MethodUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-    IF (jexc <> 0) THEN
-        MethodUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67152 = -1
-    DO
-        IF (NOT jfirst_N67152) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67152 = 0
-        IF (NOT (l_index < jr_alen((l_method)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jm_getReturnType_0(jr_aget((l_method), (l_index)))))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            MethodUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" "))
+        l_method = jm_getMethods_0((l_myClass))
         IF (jexc <> 0) THEN
-            EXIT DO
+            MethodUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_method), (l_index))))
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Methods: "))
         IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("("))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = ParamsUtil__s_viewParams_1__hU(jm_getParameterTypes_0(jr_aget((l_method), (l_index))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(")"))
-        IF (jexc <> 0) THEN
-            EXIT DO
+            MethodUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
         jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
         IF (jexc <> 0) THEN
-            EXIT DO
+            MethodUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MethodUtil__s_viewAll_2__pOS = 0
+        
+            l_index = 0
+            jfirst_N67170 = -1
+            DO
+                IF (NOT jfirst_N67170) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67170 = 0
+                IF (NOT (l_index < jr_alen((l_method)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jm_getReturnType_0(jr_aget((l_method), (l_index)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" "))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_method), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("("))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = ParamsUtil__s_viewParams_1__hU(jm_getParameterTypes_0(jr_aget((l_method), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(")"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            MethodUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        MethodUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    MethodUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     MethodUtil__s_viewAll_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION

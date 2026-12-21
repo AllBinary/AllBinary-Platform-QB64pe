@@ -72,15 +72,15 @@ FUNCTION NumberStringHudFactory__new_0&&
 END FUNCTION
 FUNCTION NumberStringHudFactory__s_getInstance_0&&
     jdis = NumberStringHudFactory__clinit
-    IF (NumberStringHudFactory__sget_instance = NullUtil__s_getInstance_0) THEN
-        jdis = NumberStringHudFactory__sset_instance(NumberStringHudFactory__new_0)
-        IF (jexc <> 0) THEN
-            NumberStringHudFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (NumberStringHudFactory__sget_instance = NullUtil__s_getInstance_0) THEN
+            jdis = NumberStringHudFactory__sset_instance(NumberStringHudFactory__new_0)
+            IF (jexc <> 0) THEN
+                NumberStringHudFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    NumberStringHudFactory__s_getInstance_0 = NumberStringHudFactory__sget_instance
-    EXIT FUNCTION
+        NumberStringHudFactory__s_getInstance_0 = NumberStringHudFactory__sget_instance
+        EXIT FUNCTION
     NumberStringHudFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,39 +88,39 @@ FUNCTION NumberStringHudFactory__m_createHud_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        NumberStringHudFactory__m_createHud_0 = NumberStringHud__new_6(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), 9, jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0), 1, 0, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_logUtil = LogUtil__s_getInstance_0
+        DO
+            NumberStringHudFactory__m_createHud_0 = NumberStringHud__new_6(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), 9, jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0), 1, 0, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_logUtil = LogUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                NumberStringHudFactory__m_createHud_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                NumberStringHudFactory__m_createHud_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                NumberStringHudFactory__m_createHud_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jthrow(RuntimeException__new_0)
+            IF (jexc <> 0) THEN
+                NumberStringHudFactory__m_createHud_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
         IF (jexc <> 0) THEN
             NumberStringHudFactory__m_createHud_0 = 0
             EXIT FUNCTION
         END IF
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            NumberStringHudFactory__m_createHud_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            NumberStringHudFactory__m_createHud_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jthrow(RuntimeException__new_0)
-        IF (jexc <> 0) THEN
-            NumberStringHudFactory__m_createHud_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        NumberStringHudFactory__m_createHud_0 = 0
-        EXIT FUNCTION
-    END IF
     NumberStringHudFactory__m_createHud_0 = 0
     EXIT FUNCTION
 END FUNCTION

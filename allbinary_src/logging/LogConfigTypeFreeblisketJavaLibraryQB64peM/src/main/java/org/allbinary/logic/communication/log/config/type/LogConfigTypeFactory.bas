@@ -391,8 +391,8 @@ FUNCTION LogConfigTypeFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogConfigTypeFactory__s_getInstance_0&&
     jdis = LogConfigTypeFactory__clinit
-    LogConfigTypeFactory__s_getInstance_0 = LogConfigTypeFactory__sget_instance
-    EXIT FUNCTION
+        LogConfigTypeFactory__s_getInstance_0 = LogConfigTypeFactory__sget_instance
+        EXIT FUNCTION
     LogConfigTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -403,11 +403,11 @@ FUNCTION LogConfigTypeFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LogConfigTypeFactory__initFields((this))
-    jdis = PreLogUtil__s_put_3__hSOS(jr_str("FreeBlisket"), (this), jgetf_CONSTRUCTOR(CommonStrings__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        LogConfigTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PreLogUtil__s_put_3__hSOS(jr_str("FreeBlisket"), (this), jgetf_CONSTRUCTOR(CommonStrings__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            LogConfigTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     LogConfigTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -82,23 +82,23 @@ FUNCTION LicenseTypeFactory__new_0&&
 END FUNCTION
 FUNCTION LicenseTypeFactory__s_getInstance_0&&
     jdis = LicenseTypeFactory__clinit
-    LicenseTypeFactory__s_getInstance_0 = LicenseTypeFactory__sget_instance
-    EXIT FUNCTION
+        LicenseTypeFactory__s_getInstance_0 = LicenseTypeFactory__sget_instance
+        EXIT FUNCTION
     LicenseTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseTypeFactory__m_getInstance_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    IF (jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_DEMO((this))), (l_name)) = 0) THEN
-        LicenseTypeFactory__m_getInstance_1__pS = LicenseTypeFactory__uget_DEMO((this))
+        IF (jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_DEMO((this))), (l_name)) = 0) THEN
+            LicenseTypeFactory__m_getInstance_1__pS = LicenseTypeFactory__uget_DEMO((this))
+            EXIT FUNCTION
+        ELSEIF (jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_NORMAL((this))), (l_name)) = 0) THEN
+            LicenseTypeFactory__m_getInstance_1__pS = LicenseTypeFactory__uget_NORMAL((this))
+            EXIT FUNCTION
+        END IF
+        LicenseTypeFactory__m_getInstance_1__pS = LicenseTypeFactory__uget_UNKNOWN((this))
         EXIT FUNCTION
-    ELSEIF (jm_compareTo_1__hS(jm_getName_0(LicenseTypeFactory__uget_NORMAL((this))), (l_name)) = 0) THEN
-        LicenseTypeFactory__m_getInstance_1__pS = LicenseTypeFactory__uget_NORMAL((this))
-        EXIT FUNCTION
-    END IF
-    LicenseTypeFactory__m_getInstance_1__pS = LicenseTypeFactory__uget_UNKNOWN((this))
-    EXIT FUNCTION
     LicenseTypeFactory__m_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,8 +52,8 @@ FUNCTION CommandRunnable__init_2&& (this AS _INTEGER64, p_commandFormInputProces
         EXIT FUNCTION
     END IF
     jdis = CommandRunnable__initFields((this))
-    jdis = CommandRunnable__uset_commandFormInputProcessor((this), (l_commandFormInputProcessor))
-    jdis = CommandRunnable__uset_command((this), (l_command))
+        jdis = CommandRunnable__uset_commandFormInputProcessor((this), (l_commandFormInputProcessor))
+        jdis = CommandRunnable__uset_command((this), (l_command))
     CommandRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,42 +73,42 @@ FUNCTION CommandRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     DIM l_commandListener AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_putF_3__hSOS(CommandRunnable__uget_logUtil((this)), jgetf_START_RUNNABLE(CommandRunnable__uget_commonStrings((this))), (this), jgetf_RUN(CommandRunnable__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_putF_3__hSOS(CommandRunnable__uget_logUtil((this)), jgetf_START_RUNNABLE(CommandRunnable__uget_commonStrings((this))), (this), jgetf_RUN(CommandRunnable__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_canvas = jm_getCanvas_0(CommandRunnable__uget_commandFormInputProcessor((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_commandListener = jm_getCustomCommandListener_0((l_canvas))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_commandAction_2__hOO((l_commandListener), CommandRunnable__uget_command((this)), (l_canvas))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSOS(CommandRunnable__uget_logUtil((this)), jgetf_END_RUNNABLE(CommandRunnable__uget_commonStrings((this))), (this), jgetf_RUN(CommandRunnable__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(CommandRunnable__uget_logUtil((this)), jgetf_EXCEPTION(CommandRunnable__uget_commonStrings((this))), (this), jgetf_RUN(CommandRunnable__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                CommandRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_canvas = jm_getCanvas_0(CommandRunnable__uget_commandFormInputProcessor((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_commandListener = jm_getCustomCommandListener_0((l_canvas))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_commandAction_2__hOO((l_commandListener), CommandRunnable__uget_command((this)), (l_canvas))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSOS(CommandRunnable__uget_logUtil((this)), jgetf_END_RUNNABLE(CommandRunnable__uget_commonStrings((this))), (this), jgetf_RUN(CommandRunnable__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(CommandRunnable__uget_logUtil((this)), jgetf_EXCEPTION(CommandRunnable__uget_commonStrings((this))), (this), jgetf_RUN(CommandRunnable__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             CommandRunnable__m_run_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        CommandRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
     CommandRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION

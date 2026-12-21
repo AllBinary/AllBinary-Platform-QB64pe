@@ -58,14 +58,14 @@ FUNCTION ABCustomForm__new_4&& (p_title AS _INTEGER64, p_items AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomForm__m_getAllitems_0&& (this AS _INTEGER64)
-    ABCustomForm__m_getAllitems_0 = jr_newArray(0)
-    EXIT FUNCTION
+        ABCustomForm__m_getAllitems_0 = jr_newArray(0)
+        EXIT FUNCTION
     ABCustomForm__m_getAllitems_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomForm__m_size_0&& (this AS _INTEGER64)
-    ABCustomForm__m_size_0 = 0
-    EXIT FUNCTION
+        ABCustomForm__m_size_0 = 0
+        EXIT FUNCTION
     ABCustomForm__m_size_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,8 +76,8 @@ FUNCTION ABCustomForm__m_setSelectedIndex_1__pI&& (this AS _INTEGER64, p_index A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomForm__m_getSelectedIndex_0&& (this AS _INTEGER64)
-    ABCustomForm__m_getSelectedIndex_0 = 0
-    EXIT FUNCTION
+        ABCustomForm__m_getSelectedIndex_0 = 0
+        EXIT FUNCTION
     ABCustomForm__m_getSelectedIndex_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,8 +94,8 @@ END FUNCTION
 FUNCTION ABCustomForm__m_append_1__pO&& (this AS _INTEGER64, p_item AS _INTEGER64)
     DIM l_item AS _INTEGER64
     l_item = p_item
-    ABCustomForm__m_append_1__pO = ((-1))
-    EXIT FUNCTION
+        ABCustomForm__m_append_1__pO = (-1)
+        EXIT FUNCTION
     ABCustomForm__m_append_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,17 +118,17 @@ END FUNCTION
 FUNCTION ABCustomForm__m_get_1__pI&& (this AS _INTEGER64, p_itemNum AS _INTEGER64)
     DIM l_itemNum AS _INTEGER64
     l_itemNum = p_itemNum
-    ABCustomForm__m_get_1__pI = ABCustomItem__s_getNullInstance_0
-    EXIT FUNCTION
+        ABCustomForm__m_get_1__pI = ABCustomItem__s_getNullInstance_0
+        EXIT FUNCTION
     ABCustomForm__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomForm__m_getWidth_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ABCustomForm__m_getWidth_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ABCustomForm__m_getWidth_0 = 0
+            EXIT FUNCTION
+        END IF
     ABCustomForm__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -139,8 +139,8 @@ FUNCTION ABCustomForm__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomForm__m_getTitle_0&& (this AS _INTEGER64)
-    ABCustomForm__m_getTitle_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ABCustomForm__m_getTitle_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     ABCustomForm__m_getTitle_0 = 0
     EXIT FUNCTION
 END FUNCTION

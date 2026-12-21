@@ -59,10 +59,10 @@ FUNCTION ThemeComparator__m_compare_2__pOO&& (this AS _INTEGER64, p_anyType AS _
     DIM l_string2 AS _INTEGER64
     l_anyType = p_anyType
     l_object2 = p_object2
-    l_string = l_anyType
-    l_string2 = l_object2
-    ThemeComparator__m_compare_2__pOO = jm_compareTo_1__hS((l_string), (l_string2))
-    EXIT FUNCTION
+        l_string = l_anyType
+        l_string2 = l_object2
+        ThemeComparator__m_compare_2__pOO = jm_compareTo_1__hS((l_string), (l_string2))
+        EXIT FUNCTION
     ThemeComparator__m_compare_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

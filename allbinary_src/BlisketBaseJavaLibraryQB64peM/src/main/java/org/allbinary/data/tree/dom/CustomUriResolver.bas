@@ -52,8 +52,8 @@ FUNCTION CustomUriResolver__init_2&& (this AS _INTEGER64, p_path AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = CustomUriResolver__initFields((this))
-    jdis = CustomUriResolver__uset_path((this), (l_path))
-    jdis = CustomUriResolver__uset_basicURIResolver((this), (l_basicURIResolver))
+        jdis = CustomUriResolver__uset_path((this), (l_path))
+        jdis = CustomUriResolver__uset_basicURIResolver((this), (l_basicURIResolver))
     CustomUriResolver__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,33 +77,16 @@ FUNCTION CustomUriResolver__m_resolve_2__pSS&& (this AS _INTEGER64, p_href AS _I
     DIM l_e AS _INTEGER64
     l_href = p_href
     l_base = p_base
-    DO
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), CustomUriResolver__uget_path((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_href))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_fileAbPath = AbFilePath__new_1(jm_toString_0((l_stringBuffer)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        DO
+            l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_ATTEMPT(CustomUriResolver__uget_uriResolverStrings((this))))
+            jdis = jm_append_1__hS((l_stringBuffer), CustomUriResolver__uget_path((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
@@ -111,74 +94,91 @@ FUNCTION CustomUriResolver__m_resolve_2__pSS&& (this AS _INTEGER64, p_href AS _I
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_BASE(CustomUriResolver__uget_uriResolverStrings((this))))
+            l_fileAbPath = AbFilePath__new_1(jm_toString_0((l_stringBuffer)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), (l_base))
-            IF (jexc <> 0) THEN
-                EXIT DO
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_ATTEMPT(CustomUriResolver__uget_uriResolverStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), (l_href))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_BASE(CustomUriResolver__uget_uriResolverStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), (l_base))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_PATH(CustomUriResolver__uget_uriResolverStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_fileAbPath)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_NOTE(CustomUriResolver__uget_uriResolverStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_URL_GLOBAL(CustomUriResolver__uget_uriResolverStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_REQUIRED_EXTENSION(CustomUriResolver__uget_uriResolverStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jm_getExtension_0(CustomUriResolver__uget_basicURIResolver((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_PATH(CustomUriResolver__uget_uriResolverStrings((this))))
+            CustomUriResolver__m_resolve_2__pSS = StreamSource__new_1(jm_getInputStream_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)), (l_fileAbPath)))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_TransformerException)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
+                CustomUriResolver__m_resolve_2__pSS = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_fileAbPath)))
+        ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow(TransformerException__new_1((l_e)))
             IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_NOTE(CustomUriResolver__uget_uriResolverStrings((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_URL_GLOBAL(CustomUriResolver__uget_uriResolverStrings((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_REQUIRED_EXTENSION(CustomUriResolver__uget_uriResolverStrings((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_getExtension_0(CustomUriResolver__uget_basicURIResolver((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
+                CustomUriResolver__m_resolve_2__pSS = 0
+                EXIT FUNCTION
             END IF
         END IF
-        CustomUriResolver__m_resolve_2__pSS = StreamSource__new_1(jm_getInputStream_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0)), (l_fileAbPath)))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_TransformerException)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             CustomUriResolver__m_resolve_2__pSS = 0
             EXIT FUNCTION
         END IF
-    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow(TransformerException__new_1((l_e)))
-        IF (jexc <> 0) THEN
-            CustomUriResolver__m_resolve_2__pSS = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        CustomUriResolver__m_resolve_2__pSS = 0
-        EXIT FUNCTION
-    END IF
     CustomUriResolver__m_resolve_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomUriResolver__m_toString_0&& (this AS _INTEGER64)
-    CustomUriResolver__m_toString_0 = CustomUriResolver__uget_path((this))
-    EXIT FUNCTION
+        CustomUriResolver__m_toString_0 = CustomUriResolver__uget_path((this))
+        EXIT FUNCTION
     CustomUriResolver__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

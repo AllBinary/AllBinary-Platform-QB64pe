@@ -58,87 +58,87 @@ FUNCTION PlatformKeyFactory__new_0&&
 END FUNCTION
 FUNCTION PlatformKeyFactory__s_getInstance_0&&
     jdis = PlatformKeyFactory__clinit
-    IF (PlatformKeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0)
-        IF (jexc <> 0) THEN
-            PlatformKeyFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (PlatformKeyFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0)
+            IF (jexc <> 0) THEN
+                PlatformKeyFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    PlatformKeyFactory__s_getInstance_0 = PlatformKeyFactory__sget_instance
-    EXIT FUNCTION
+        PlatformKeyFactory__s_getInstance_0 = PlatformKeyFactory__sget_instance
+        EXIT FUNCTION
     PlatformKeyFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_getString_1__pI&& (this AS _INTEGER64, p_keyCode AS _INTEGER64)
     DIM l_keyCode AS _INTEGER64
     l_keyCode = p_keyCode
-    PlatformKeyFactory__m_getString_1__pI = AndroidGameKey__s_getString_1__hI((l_keyCode))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_getString_1__pI = AndroidGameKey__s_getString_1__hI((l_keyCode))
+        EXIT FUNCTION
     PlatformKeyFactory__m_getString_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isSubmission_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isSubmission_1__pO = jm_isSubmission_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isSubmission_1__pO = jm_isSubmission_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isSubmission_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isDelete_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isDelete_1__pO = jm_isDelete_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isDelete_1__pO = jm_isDelete_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isDelete_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isBackSpace_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isBackSpace_1__pO = jm_isBackSpace_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isBackSpace_1__pO = jm_isBackSpace_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isBackSpace_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isLeft_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isLeft_1__pO = jm_isLeft_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isLeft_1__pO = jm_isLeft_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isLeft_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isRight_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isRight_1__pO = jm_isRight_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isRight_1__pO = jm_isRight_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isRight_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isUp_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isUp_1__pO = jm_isUp_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isUp_1__pO = jm_isUp_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isUp_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isDown_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isDown_1__pO = jm_isDown_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isDown_1__pO = jm_isDown_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isDown_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformKeyFactory__m_isEnter_1__pO&& (this AS _INTEGER64, p_input AS _INTEGER64)
     DIM l_input AS _INTEGER64
     l_input = p_input
-    PlatformKeyFactory__m_isEnter_1__pO = jm_isEnter_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
-    EXIT FUNCTION
+        PlatformKeyFactory__m_isEnter_1__pO = jm_isEnter_1__hO(PlatformKeyFactory__uget_androidKeyFactory((this)), (l_input))
+        EXIT FUNCTION
     PlatformKeyFactory__m_isEnter_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

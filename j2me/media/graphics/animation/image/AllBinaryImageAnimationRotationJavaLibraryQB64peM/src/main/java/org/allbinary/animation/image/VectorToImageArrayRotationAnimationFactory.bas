@@ -43,17 +43,17 @@ FUNCTION VectorToImageArrayRotationAnimationFactory__init_3&& (this AS _INTEGER6
     l_vectorInfo = p_vectorInfo
     l_basicColor = p_basicColor
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = BaseImageAnimationFactory__init_7((this), jm_getInstanceTranslate_3__hIIU(AnimationFrameToImageUtil__s_getInstance_0, jm_getWidth_0((l_vectorInfo)), jm_getHeight_0((l_vectorInfo)), VectorAnimation__s_createVectorAnimation_3__hUOU(jm_getPoints_0((l_vectorInfo)), (l_basicColor), jm_getOrCreateInstance_0((l_animationBehaviorFactory)))), PrimitiveIntUtil__s_getArrayInstance_0, 0, 0, 0, 0, (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        VectorToImageArrayRotationAnimationFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VectorToImageArrayRotationAnimationFactory__initFields((this))
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        VectorToImageArrayRotationAnimationFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BaseImageAnimationFactory__init_7((this), jm_getInstanceTranslate_3__hIIU(AnimationFrameToImageUtil__s_getInstance_0, jm_getWidth_0((l_vectorInfo)), jm_getHeight_0((l_vectorInfo)), VectorAnimation__s_createVectorAnimation_3__hUOU(jm_getPoints_0((l_vectorInfo)), (l_basicColor), jm_getOrCreateInstance_0((l_animationBehaviorFactory)))), PrimitiveIntUtil__s_getArrayInstance_0, 0, 0, 0, 0, (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            VectorToImageArrayRotationAnimationFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VectorToImageArrayRotationAnimationFactory__initFields((this))
+        jdis = jm_init_0((this))
+        IF (jexc <> 0) THEN
+            VectorToImageArrayRotationAnimationFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
     VectorToImageArrayRotationAnimationFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,40 +71,40 @@ FUNCTION VectorToImageArrayRotationAnimationFactory__new_3&& (p_vectorInfo AS _I
 END FUNCTION
 FUNCTION VectorToImageArrayRotationAnimationFactory__m_init_0&& (this AS _INTEGER64)
     DIM l_angleFactory AS _INTEGER64
-    l_angleFactory = AngleFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        VectorToImageArrayRotationAnimationFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VectorToImageArrayRotationAnimationFactory__uset_angleIncrement((this), jidiv(jgetf_TOTAL_ANGLE((l_angleFactory)), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        VectorToImageArrayRotationAnimationFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VectorToImageArrayRotationAnimationFactory__uset_imageArray((this), jm_generate_3__hUII(ImageToRotationImageArrayUtil__s_getInstance_0, jm_getImage_0((this)), jm_getAngleIncrement_0((this)), jgetf_TOTAL_ANGLE((l_angleFactory))))
-    IF (jexc <> 0) THEN
-        VectorToImageArrayRotationAnimationFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_angleFactory = AngleFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            VectorToImageArrayRotationAnimationFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VectorToImageArrayRotationAnimationFactory__uset_angleIncrement((this), jidiv(jgetf_TOTAL_ANGLE((l_angleFactory)), jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            VectorToImageArrayRotationAnimationFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VectorToImageArrayRotationAnimationFactory__uset_imageArray((this), jm_generate_3__hUII(ImageToRotationImageArrayUtil__s_getInstance_0, jm_getImage_0((this)), jm_getAngleIncrement_0((this)), jgetf_TOTAL_ANGLE((l_angleFactory))))
+        IF (jexc <> 0) THEN
+            VectorToImageArrayRotationAnimationFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     VectorToImageArrayRotationAnimationFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorToImageArrayRotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    IF ((jgetf_dx(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
-        VectorToImageArrayRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__new_6(VectorToImageArrayRotationAnimationFactory__uget_imageArray((this)), AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jgetf_dx(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(VectorToImageArrayRotationAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    ELSE
-        VectorToImageArrayRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__s_createAnimation_4__hAUIU(VectorToImageArrayRotationAnimationFactory__uget_imageArray((this)), AngleInfo__s_getInstance_1__hI(jr_i16(VectorToImageArrayRotationAnimationFactory__uget_angleIncrement((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(VectorToImageArrayRotationAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    END IF
+        IF ((jgetf_dx(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+            VectorToImageArrayRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__new_6(VectorToImageArrayRotationAnimationFactory__uget_imageArray((this)), AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jgetf_dx(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(VectorToImageArrayRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSE
+            VectorToImageArrayRotationAnimationFactory__m_getInstance_1__pI = AdjustedImageArrayRotationAnimation__s_createAnimation_4__hAUIU(VectorToImageArrayRotationAnimationFactory__uget_imageArray((this)), AngleInfo__s_getInstance_1__hI(jr_i16(VectorToImageArrayRotationAnimationFactory__uget_angleIncrement((this)))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(VectorToImageArrayRotationAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        END IF
     VectorToImageArrayRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorToImageArrayRotationAnimationFactory__m_getAngleIncrement_0&& (this AS _INTEGER64)
-    VectorToImageArrayRotationAnimationFactory__m_getAngleIncrement_0 = VectorToImageArrayRotationAnimationFactory__uget_angleIncrement((this))
-    EXIT FUNCTION
+        VectorToImageArrayRotationAnimationFactory__m_getAngleIncrement_0 = VectorToImageArrayRotationAnimationFactory__uget_angleIncrement((this))
+        EXIT FUNCTION
     VectorToImageArrayRotationAnimationFactory__m_getAngleIncrement_0 = 0
     EXIT FUNCTION
 END FUNCTION

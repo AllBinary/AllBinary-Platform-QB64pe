@@ -72,14 +72,14 @@ FUNCTION InputProcessorFactory__new_0&&
 END FUNCTION
 FUNCTION InputProcessorFactory__s_getInstance_0&&
     jdis = InputProcessorFactory__clinit
-    InputProcessorFactory__s_getInstance_0 = InputProcessorFactory__sget_instance
-    EXIT FUNCTION
+        InputProcessorFactory__s_getInstance_0 = InputProcessorFactory__sget_instance
+        EXIT FUNCTION
     InputProcessorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputProcessorFactory__m_getInputProcessor_0&& (this AS _INTEGER64)
-    InputProcessorFactory__m_getInputProcessor_0 = InputProcessorFactory__uget_inputProcessor((this))
-    EXIT FUNCTION
+        InputProcessorFactory__m_getInputProcessor_0 = InputProcessorFactory__uget_inputProcessor((this))
+        EXIT FUNCTION
     InputProcessorFactory__m_getInputProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION

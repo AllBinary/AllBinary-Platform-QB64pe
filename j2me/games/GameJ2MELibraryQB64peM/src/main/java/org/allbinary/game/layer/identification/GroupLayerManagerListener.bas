@@ -56,8 +56,8 @@ FUNCTION GroupLayerManagerListener__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GroupLayerManagerListener__s_getInstance_0&&
     jdis = GroupLayerManagerListener__clinit
-    GroupLayerManagerListener__s_getInstance_0 = GroupLayerManagerListener__sget_SINGLETON
-    EXIT FUNCTION
+        GroupLayerManagerListener__s_getInstance_0 = GroupLayerManagerListener__sget_SINGLETON
+        EXIT FUNCTION
     GroupLayerManagerListener__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,11 +68,11 @@ FUNCTION GroupLayerManagerListener__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GroupLayerManagerListener__initFields((this))
-    jdis = jm_addListener_1__hO(LayerManagerEventHandler__s_getInstance_0, (this))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addListener_1__hO(LayerManagerEventHandler__s_getInstance_0, (this))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__init_0 = 0
+            EXIT FUNCTION
+        END IF
     GroupLayerManagerListener__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,36 +92,37 @@ FUNCTION GroupLayerManagerListener__m_clear_0&& (this AS _INTEGER64)
     DIM l_groupList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71357 AS _INTEGER64
-    l_groupList = 0
-    l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((l_size - 1))
-    jfirst_N71357 = -1
-    DO
-        IF (NOT jfirst_N71357) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N71357 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_index))
+    DIM jfirst_N72567 AS _INTEGER64
+        l_groupList = 0
+        l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_clear_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_clear_0((l_groupList))
+        
+            l_index = ji((l_size - 1))
+            jfirst_N72567 = -1
+            DO
+                IF (NOT jfirst_N72567) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N72567 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_clear_0((l_groupList))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_clear_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
     GroupLayerManagerListener__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -129,13 +130,13 @@ FUNCTION GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO&& (this AS
     DIM l_groupInterfaceCompositeInterface AS _INTEGER64
     DIM l_groupInterfaceArray AS _INTEGER64
     l_groupInterfaceCompositeInterface = p_groupInterfaceCompositeInterface
-    l_groupInterfaceArray = jm_getGroupInterface_0((l_groupInterfaceCompositeInterface))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = 0
+        l_groupInterfaceArray = jm_getGroupInterface_0((l_groupInterfaceCompositeInterface))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = jm_getGroupSize_1__hO((this), jr_aget((l_groupInterfaceArray), 0))
         EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = jm_getGroupSize_1__hO((this), jr_aget((l_groupInterfaceArray), 0))
-    EXIT FUNCTION
     GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,13 +144,13 @@ FUNCTION GroupLayerManagerListener__m_getGroupSize_1__pO&& (this AS _INTEGER64, 
     DIM l_groupInterface AS _INTEGER64
     DIM l_id AS _INTEGER64
     l_groupInterface = p_groupInterface
-    l_id = jm_getGroupId_0((l_groupInterface))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_getGroupSize_1__pO = 0
+        l_id = jm_getGroupId_0((l_groupInterface))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_getGroupSize_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GroupLayerManagerListener__m_getGroupSize_1__pO = jm_getGroupSizeById_1__hI((this), (l_id))
         EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_getGroupSize_1__pO = jm_getGroupSizeById_1__hI((this), (l_id))
-    EXIT FUNCTION
     GroupLayerManagerListener__m_getGroupSize_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -157,13 +158,13 @@ FUNCTION GroupLayerManagerListener__m_getList_1__pO&& (this AS _INTEGER64, p_gro
     DIM l_groupInterface AS _INTEGER64
     DIM l_id AS _INTEGER64
     l_groupInterface = p_groupInterface
-    l_id = jm_getGroupId_0((l_groupInterface))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_getList_1__pO = 0
+        l_id = jm_getGroupId_0((l_groupInterface))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_getList_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GroupLayerManagerListener__m_getList_1__pO = jm_getListById_1__hI((this), (l_id))
         EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_getList_1__pO = jm_getListById_1__hI((this), (l_id))
-    EXIT FUNCTION
     GroupLayerManagerListener__m_getList_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -171,13 +172,13 @@ FUNCTION GroupLayerManagerListener__m_getListById_1__pI&& (this AS _INTEGER64, p
     DIM l_groupId AS _INTEGER64
     DIM l_groupList AS _INTEGER64
     l_groupId = p_groupId
-    l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_groupId))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_getListById_1__pI = 0
+        l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_groupId))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_getListById_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        GroupLayerManagerListener__m_getListById_1__pI = l_groupList
         EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_getListById_1__pI = l_groupList
-    EXIT FUNCTION
     GroupLayerManagerListener__m_getListById_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -186,18 +187,18 @@ FUNCTION GroupLayerManagerListener__m_getGroupSizeById_1__pI&& (this AS _INTEGER
     DIM l_groupList AS _INTEGER64
     DIM l_size AS _INTEGER64
     l_groupId = p_groupId
-    l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_groupId))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_getGroupSizeById_1__pI = 0
+        l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_groupId))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_getGroupSizeById_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jm_size_0((l_groupList))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_getGroupSizeById_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        GroupLayerManagerListener__m_getGroupSizeById_1__pI = l_size
         EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_groupList))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_getGroupSizeById_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_getGroupSizeById_1__pI = l_size
-    EXIT FUNCTION
     GroupLayerManagerListener__m_getGroupSizeById_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -206,50 +207,51 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO&& (this AS _I
     DIM l_id AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72390 AS _INTEGER64
+    DIM jfirst_N73600 AS _INTEGER64
     DIM l_groupSize AS _INTEGER64
     l_groupInterface = p_groupInterface
-    l_id = jm_getGroupId_0((l_groupInterface))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((l_size - 1))
-    jfirst_N72390 = -1
-    DO
-        IF (NOT jfirst_N72390) THEN
-            l_index = ji((l_index - 1))
+        l_id = jm_getGroupId_0((l_groupInterface))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N72390 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
+        l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (l_id <> l_index) THEN
-            l_groupSize = jm_getGroupSizeById_1__hI((this), (l_index))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (l_groupSize <> 0) THEN
-                jdis = jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Group Size: ")), (l_groupSize))), (this), jr_str("areAllOtherGroupsEmpty"))
+        
+            l_index = ji((l_size - 1))
+            jfirst_N73600 = -1
+            DO
+                IF (NOT jfirst_N73600) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N73600 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            IF (l_id <> l_index) THEN
+                l_groupSize = jm_getGroupSizeById_1__hI((this), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
-                EXIT FUNCTION
+                IF (l_groupSize <> 0) THEN
+                    jdis = jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Group Size: ")), (l_groupSize))), (this), jr_str("areAllOtherGroupsEmpty"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
+        GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 1
         EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 1
-    EXIT FUNCTION
     GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -261,68 +263,70 @@ FUNCTION GroupLayerManagerListener__m_isIdInList_2__pIO&& (this AS _INTEGER64, p
     DIM l_groupInterface AS _INTEGER64
     DIM l_groupId AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72862 AS _INTEGER64
+    DIM jfirst_N74072 AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N72978 AS _INTEGER64
+    DIM jfirst_N74188 AS _INTEGER64
     l_id = p_id
     l_excludeGroupList = p_excludeGroupList
-    l_size = jm_size_0((l_excludeGroupList))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_isIdInList_2__pIO = 0
-        EXIT FUNCTION
-    END IF
-    l_groupInterfaceArray = 0
-    l_groupInterface = 0
-    l_groupId = 0
-    l_index = ji((l_size - 1))
-    jfirst_N72862 = -1
-    DO
-        IF (NOT jfirst_N72862) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N72862 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_groupInterfaceArray = jr_aget(jgetf_objectArray((l_excludeGroupList)), (l_index))
+        l_size = jm_size_0((l_excludeGroupList))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_isIdInList_2__pIO = 0
+            EXIT FUNCTION
         END IF
-        l_size2 = jr_alen((l_groupInterfaceArray))
-        l_index2 = 0
-        jfirst_N72978 = -1
-        DO
-            IF (NOT jfirst_N72978) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N72978 = 0
-            IF (NOT (l_index2 < l_size2)) THEN
-                EXIT DO
-            END IF
-            l_groupInterface = jr_aget((l_groupInterfaceArray), (l_index2))
+        l_groupInterfaceArray = 0
+        l_groupInterface = 0
+        l_groupId = 0
+        
+            l_index = ji((l_size - 1))
+            jfirst_N74072 = -1
+            DO
+                IF (NOT jfirst_N74072) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N74072 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_groupInterfaceArray = jr_aget(jgetf_objectArray((l_excludeGroupList)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_groupId = jm_getGroupId_0((l_groupInterface))
+            l_size2 = jr_alen((l_groupInterfaceArray))
+            
+                l_index2 = 0
+                jfirst_N74188 = -1
+                DO
+                    IF (NOT jfirst_N74188) THEN
+                        l_index2 = ji((l_index2 + 1))
+                    END IF
+                    jfirst_N74188 = 0
+                    IF (NOT (l_index2 < l_size2)) THEN
+                        EXIT DO
+                    END IF
+                l_groupInterface = jr_aget((l_groupInterfaceArray), (l_index2))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_groupId = jm_getGroupId_0((l_groupInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (l_groupId = l_id) THEN
+                    GroupLayerManagerListener__m_isIdInList_2__pIO = 1
+                    EXIT FUNCTION
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_groupId = l_id) THEN
-                GroupLayerManagerListener__m_isIdInList_2__pIO = 1
-                EXIT FUNCTION
-            END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_isIdInList_2__pIO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
         GroupLayerManagerListener__m_isIdInList_2__pIO = 0
         EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_isIdInList_2__pIO = 0
-    EXIT FUNCTION
     GroupLayerManagerListener__m_isIdInList_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -331,69 +335,70 @@ FUNCTION GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI&& (this A
     DIM l_maxSize AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73379 AS _INTEGER64
+    DIM jfirst_N74589 AS _INTEGER64
     DIM l_groupSize AS _INTEGER64
     l_excludeGroupList = p_excludeGroupList
     l_maxSize = p_maxSize
-    l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((l_size - 1))
-    jfirst_N73379 = -1
-    DO
-        IF (NOT jfirst_N73379) THEN
-            l_index = ji((l_index - 1))
+        l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N73379 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        IF (jnot(jm_isIdInList_2__hIO((this), (l_index), (l_excludeGroupList))) <> 0) THEN
-            l_groupSize = jm_getGroupSizeById_1__hI((this), (l_index))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        
+            l_index = ji((l_size - 1))
+            jfirst_N74589 = -1
+            DO
+                IF (NOT jfirst_N74589) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N74589 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            IF (jnot(jm_isIdInList_2__hIO((this), (l_index), (l_excludeGroupList))) <> 0) THEN
+                l_groupSize = jm_getGroupSizeById_1__hI((this), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (l_groupSize >= l_maxSize) THEN
+                    GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            IF (l_groupSize >= l_maxSize) THEN
-                GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
-                EXIT FUNCTION
-            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
+        GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 1
         EXIT FUNCTION
-    END IF
-    GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 1
-    EXIT FUNCTION
     GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GroupLayerManagerListener__m_init_1__pI&& (this AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_total AS _INTEGER64
     l_total = p_total
-    DO WHILE (jm_size_0(GroupLayerManagerListener__uget_list((this))) <= ji((l_total + 1)))
-        jdis = jm_add_1__hO(GroupLayerManagerListener__uget_list((this)), BasicArrayListD__new_0)
+        DO WHILE (jm_size_0(GroupLayerManagerListener__uget_list((this))) <= ji((l_total + 1)))
+            jdis = jm_add_1__hO(GroupLayerManagerListener__uget_list((this)), BasicArrayListD__new_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+        LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_init_1__pI = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
     GroupLayerManagerListener__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GroupLayerManagerListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_onEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_onEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GroupLayerManagerListener__m_onEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -405,57 +410,58 @@ FUNCTION GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO&& (this AS
     DIM l_id AS _INTEGER64
     DIM l_groupList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74131 AS _INTEGER64
+    DIM jfirst_N75341 AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
-    l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_groupInterfaceArray = jm_getGroupInterface_0((l_layerInterface))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_groupInterfaceArray))
-    l_id = 0
-    l_groupList = 0
-    l_index = 0
-    jfirst_N74131 = -1
-    DO
-        IF (NOT jfirst_N74131) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N74131 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_id = jm_getGroupId_0(jr_aget((l_groupInterfaceArray), (l_index)))
+        l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_id))
+        l_groupInterfaceArray = jm_getGroupInterface_0((l_layerInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (l_groupList = 0) THEN
-            jdis = jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("id: ")), (l_id))), (this), jr_str("onCreateLayerManagerEvent"))
+        l_size = jr_alen((l_groupInterfaceArray))
+        l_id = 0
+        l_groupList = 0
+        
+            l_index = 0
+            jfirst_N75341 = -1
+            DO
+                IF (NOT jfirst_N75341) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N75341 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_id = jm_getGroupId_0(jr_aget((l_groupInterfaceArray), (l_index)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        IF (jnot(jm_contains_1__hO((l_groupList), (l_layerInterface))) <> 0) THEN
-            jdis = jm_add_1__hO((l_groupList), (l_layerInterface))
+            l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_id))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        ELSE
+            IF (l_groupList = 0) THEN
+                jdis = jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("id: ")), (l_id))), (this), jr_str("onCreateLayerManagerEvent"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            IF (jnot(jm_contains_1__hO((l_groupList), (l_layerInterface))) <> 0) THEN
+                jdis = jm_add_1__hO((l_groupList), (l_layerInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
     GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -467,48 +473,49 @@ FUNCTION GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO&& (this AS
     DIM l_id AS _INTEGER64
     DIM l_groupList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74796 AS _INTEGER64
+    DIM jfirst_N76006 AS _INTEGER64
     l_layerManagerEvent = p_layerManagerEvent
-    l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_groupInterfaceArray = jm_getGroupInterface_0((l_layerInterface))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_groupInterfaceArray))
-    l_id = 0
-    l_groupList = 0
-    l_index = 0
-    jfirst_N74796 = -1
-    DO
-        IF (NOT jfirst_N74796) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N74796 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_id = jm_getGroupId_0(jr_aget((l_groupInterfaceArray), (l_index)))
+        l_layerInterface = jm_getLayerInterface_0((l_layerManagerEvent))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_id))
+        l_groupInterfaceArray = jm_getGroupInterface_0((l_layerInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hO((l_groupList), (l_layerInterface))
+        l_size = jr_alen((l_groupInterfaceArray))
+        l_id = 0
+        l_groupList = 0
+        
+            l_index = 0
+            jfirst_N76006 = -1
+            DO
+                IF (NOT jfirst_N76006) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N76006 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_id = jm_getGroupId_0(jr_aget((l_groupInterfaceArray), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_id))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_remove_1__hO((l_groupList), (l_layerInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
     GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -519,77 +526,78 @@ FUNCTION GroupLayerManagerListener__m_log_0&& (this AS _INTEGER64)
     DIM l_TOTAL_LABEL AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75334 AS _INTEGER64
+    DIM jfirst_N76544 AS _INTEGER64
     DIM l_groupList AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_GROUP = jr_str("Group: ")
-    l_SPACE = jgetf_SPACE(CommonSeps__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_TOTAL_LABEL = jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((l_size - 1))
-    jfirst_N75334 = -1
-    DO
-        IF (NOT jfirst_N75334) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N75334 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_index))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_log_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_GROUP))
+        l_GROUP = jr_str("Group: ")
+        l_SPACE = jgetf_SPACE(CommonSeps__s_getInstance_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_log_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
+        l_TOTAL_LABEL = jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_log_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_SPACE))
+        l_size = jm_size_0(GroupLayerManagerListener__uget_list((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_log_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_TOTAL_LABEL))
+        
+            l_index = ji((l_size - 1))
+            jfirst_N76544 = -1
+            DO
+                IF (NOT jfirst_N76544) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N76544 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_groupList = jr_aget(jgetf_objectArray(GroupLayerManagerListener__uget_list((this))), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_GROUP))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_SPACE))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_TOTAL_LABEL))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_groupList)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_SPACE))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_log_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_groupList)))
+        jdis = jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("log"))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GroupLayerManagerListener__m_log_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_SPACE))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(GroupLayerManagerListener__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("log"))
-    IF (jexc <> 0) THEN
-        GroupLayerManagerListener__m_log_0 = 0
-        EXIT FUNCTION
-    END IF
     GroupLayerManagerListener__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION

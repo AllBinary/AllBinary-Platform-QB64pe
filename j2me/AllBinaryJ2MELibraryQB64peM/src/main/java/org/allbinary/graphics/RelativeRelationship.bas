@@ -55,22 +55,22 @@ FUNCTION RelativeRelationship__init_2&& (this AS _INTEGER64, p_point AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = RelativeRelationship__initFields((this))
-    jdis = RelativeRelationship__uset_x((this), jm_getX_0((l_point)))
-    IF (jexc <> 0) THEN
-        RelativeRelationship__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RelativeRelationship__uset_y((this), jm_getY_0((l_point)))
-    IF (jexc <> 0) THEN
-        RelativeRelationship__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RelativeRelationship__uset_z((this), jm_getZ_0((l_point)))
-    IF (jexc <> 0) THEN
-        RelativeRelationship__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RelativeRelationship__uset_typesAllowedList((this), (l_typesAllowedList))
+        jdis = RelativeRelationship__uset_x((this), jm_getX_0((l_point)))
+        IF (jexc <> 0) THEN
+            RelativeRelationship__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RelativeRelationship__uset_y((this), jm_getY_0((l_point)))
+        IF (jexc <> 0) THEN
+            RelativeRelationship__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RelativeRelationship__uset_z((this), jm_getZ_0((l_point)))
+        IF (jexc <> 0) THEN
+            RelativeRelationship__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RelativeRelationship__uset_typesAllowedList((this), (l_typesAllowedList))
     RelativeRelationship__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,33 +87,33 @@ FUNCTION RelativeRelationship__new_2&& (p_point AS _INTEGER64, p_typesAllowedLis
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeRelationship__m_getX_0&& (this AS _INTEGER64)
-    RelativeRelationship__m_getX_0 = RelativeRelationship__uget_x((this))
-    EXIT FUNCTION
+        RelativeRelationship__m_getX_0 = RelativeRelationship__uget_x((this))
+        EXIT FUNCTION
     RelativeRelationship__m_getX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeRelationship__m_getY_0&& (this AS _INTEGER64)
-    RelativeRelationship__m_getY_0 = RelativeRelationship__uget_y((this))
-    EXIT FUNCTION
+        RelativeRelationship__m_getY_0 = RelativeRelationship__uget_y((this))
+        EXIT FUNCTION
     RelativeRelationship__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeRelationship__m_getZ_0&& (this AS _INTEGER64)
-    RelativeRelationship__m_getZ_0 = RelativeRelationship__uget_z((this))
-    EXIT FUNCTION
+        RelativeRelationship__m_getZ_0 = RelativeRelationship__uget_z((this))
+        EXIT FUNCTION
     RelativeRelationship__m_getZ_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeRelationship__m_getTypesAllowedList_0&& (this AS _INTEGER64)
-    RelativeRelationship__m_getTypesAllowedList_0 = RelativeRelationship__uget_typesAllowedList((this))
-    EXIT FUNCTION
+        RelativeRelationship__m_getTypesAllowedList_0 = RelativeRelationship__uget_typesAllowedList((this))
+        EXIT FUNCTION
     RelativeRelationship__m_getTypesAllowedList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RelativeRelationship__m_setTypesAllowedList_1__pO&& (this AS _INTEGER64, p_typesAllowedList AS _INTEGER64)
     DIM l_typesAllowedList AS _INTEGER64
     l_typesAllowedList = p_typesAllowedList
-    jdis = RelativeRelationship__uset_typesAllowedList((this), (l_typesAllowedList))
+        jdis = RelativeRelationship__uset_typesAllowedList((this), (l_typesAllowedList))
     RelativeRelationship__m_setTypesAllowedList_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

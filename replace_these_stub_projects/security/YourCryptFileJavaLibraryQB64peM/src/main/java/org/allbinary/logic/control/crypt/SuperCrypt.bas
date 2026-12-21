@@ -56,16 +56,16 @@ END FUNCTION
 FUNCTION SuperCrypt__m_encrypt_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    SuperCrypt__m_encrypt_1__pS = 0
-    EXIT FUNCTION
+        SuperCrypt__m_encrypt_1__pS = 0
+        EXIT FUNCTION
     SuperCrypt__m_encrypt_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SuperCrypt__m_decrypt_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    SuperCrypt__m_decrypt_1__pS = 0
-    EXIT FUNCTION
+        SuperCrypt__m_decrypt_1__pS = 0
+        EXIT FUNCTION
     SuperCrypt__m_decrypt_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

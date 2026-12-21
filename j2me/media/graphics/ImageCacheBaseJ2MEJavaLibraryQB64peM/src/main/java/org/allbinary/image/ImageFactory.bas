@@ -66,16 +66,16 @@ FUNCTION ImageFactory__new_0&&
 END FUNCTION
 FUNCTION ImageFactory__s_getInstance_0&&
     jdis = ImageFactory__clinit
-    ImageFactory__s_getInstance_0 = ImageFactory__sget_instance
-    EXIT FUNCTION
+        ImageFactory__s_getInstance_0 = ImageFactory__sget_instance
+        EXIT FUNCTION
     ImageFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageFactory__m_createImageUrl_1__pS&& (this AS _INTEGER64, p_url AS _INTEGER64)
     DIM l_url AS _INTEGER64
     l_url = p_url
-    ImageFactory__m_createImageUrl_1__pS = Image__s_createImage_1((l_url))
-    EXIT FUNCTION
+        ImageFactory__m_createImageUrl_1__pS = Image__s_createImage_1((l_url))
+        EXIT FUNCTION
     ImageFactory__m_createImageUrl_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,8 +86,8 @@ FUNCTION ImageFactory__m_createImage_3__pSII&& (this AS _INTEGER64, p_caller AS 
     l_caller = p_caller
     l_width = p_width
     l_height = p_height
-    ImageFactory__m_createImage_3__pSII = jm_createImageWH_2__hII(MIDPUtil__s_getInstance_0, (l_width), (l_height))
-    EXIT FUNCTION
+        ImageFactory__m_createImage_3__pSII = jm_createImageWH_2__hII(MIDPUtil__s_getInstance_0, (l_width), (l_height))
+        EXIT FUNCTION
     ImageFactory__m_createImage_3__pSII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,21 +97,21 @@ FUNCTION ImageFactory__m_createImageFromInputStream_2__pOO&& (this AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_key = p_key
     l_inputStream = p_inputStream
-    l_image = jm_createImageFromInputStream_1__hO(MIDPUtil__s_getInstance_0, (l_inputStream))
-    IF (jexc <> 0) THEN
-        ImageFactory__m_createImageFromInputStream_2__pOO = 0
+        l_image = jm_createImageFromInputStream_1__hO(MIDPUtil__s_getInstance_0, (l_inputStream))
+        IF (jexc <> 0) THEN
+            ImageFactory__m_createImageFromInputStream_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        ImageFactory__m_createImageFromInputStream_2__pOO = l_image
         EXIT FUNCTION
-    END IF
-    ImageFactory__m_createImageFromInputStream_2__pOO = l_image
-    EXIT FUNCTION
     ImageFactory__m_createImageFromInputStream_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageFactory__m_createImageFromInputStream_1__pO&& (this AS _INTEGER64, p_inputStream AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     l_inputStream = p_inputStream
-    ImageFactory__m_createImageFromInputStream_1__pO = jm_createImageFromInputStream_1__hO(MIDPUtil__s_getInstance_0, (l_inputStream))
-    EXIT FUNCTION
+        ImageFactory__m_createImageFromInputStream_1__pO = jm_createImageFromInputStream_1__hO(MIDPUtil__s_getInstance_0, (l_inputStream))
+        EXIT FUNCTION
     ImageFactory__m_createImageFromInputStream_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

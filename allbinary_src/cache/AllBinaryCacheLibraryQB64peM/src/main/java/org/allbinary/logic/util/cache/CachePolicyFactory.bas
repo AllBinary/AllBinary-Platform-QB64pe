@@ -102,8 +102,8 @@ FUNCTION CachePolicyFactory__new_0&&
 END FUNCTION
 FUNCTION CachePolicyFactory__s_getInstance_0&&
     jdis = CachePolicyFactory__clinit
-    CachePolicyFactory__s_getInstance_0 = CachePolicyFactory__sget_instance
-    EXIT FUNCTION
+        CachePolicyFactory__s_getInstance_0 = CachePolicyFactory__sget_instance
+        EXIT FUNCTION
     CachePolicyFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

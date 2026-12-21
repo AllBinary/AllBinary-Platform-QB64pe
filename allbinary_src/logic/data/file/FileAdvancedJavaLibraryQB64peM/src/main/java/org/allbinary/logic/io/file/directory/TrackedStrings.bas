@@ -122,8 +122,8 @@ FUNCTION TrackedStrings__new_0&&
 END FUNCTION
 FUNCTION TrackedStrings__s_getInstance_0&&
     jdis = TrackedStrings__clinit
-    TrackedStrings__s_getInstance_0 = TrackedStrings__sget_instance
-    EXIT FUNCTION
+        TrackedStrings__s_getInstance_0 = TrackedStrings__sget_instance
+        EXIT FUNCTION
     TrackedStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

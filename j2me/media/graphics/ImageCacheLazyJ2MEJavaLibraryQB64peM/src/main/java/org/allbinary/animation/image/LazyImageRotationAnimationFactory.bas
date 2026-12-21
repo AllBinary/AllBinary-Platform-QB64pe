@@ -49,20 +49,20 @@ FUNCTION LazyImageRotationAnimationFactory__init_3&& (this AS _INTEGER64, p_layo
         EXIT FUNCTION
     END IF
     jdis = LazyImageRotationAnimationFactory__initFields((this))
-    jdis = LazyImageRotationAnimationFactory__uset_layoutIndex((this), (l_layoutIndex))
-    jdis = LazyImageRotationAnimationFactory__uset_animationInterfaceFactoryInterface((this), (l_animationInterfaceFactoryInterface))
-    jdis = jsetf_hasAnyLazyAnimationFactories(ImageCacheFactory__s_getInstance_0, 1)
-    IF (jexc <> 0) THEN
-        LazyImageRotationAnimationFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this))) = AnimationBehaviorFactory__s_getInstance_0) THEN
-        jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
+        jdis = LazyImageRotationAnimationFactory__uset_layoutIndex((this), (l_layoutIndex))
+        jdis = LazyImageRotationAnimationFactory__uset_animationInterfaceFactoryInterface((this), (l_animationInterfaceFactoryInterface))
+        jdis = jsetf_hasAnyLazyAnimationFactories(ImageCacheFactory__s_getInstance_0, 1)
         IF (jexc <> 0) THEN
             LazyImageRotationAnimationFactory__init_3 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this))) = AnimationBehaviorFactory__s_getInstance_0) THEN
+            jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), (this))
+            IF (jexc <> 0) THEN
+                LazyImageRotationAnimationFactory__init_3 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     LazyImageRotationAnimationFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,25 +81,25 @@ END FUNCTION
 FUNCTION LazyImageRotationAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    IF (jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)))) <> 0) THEN
-        jdis = jm_setInitialScale_1__hO(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), LazyImageRotationAnimationFactory__uget_scaleProperties((this)))
-        IF (jexc <> 0) THEN
-            LazyImageRotationAnimationFactory__m_getInstance_1__pI = 0
+        IF (jm_isReady_0(jm_getImage_0(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)))) <> 0) THEN
+            jdis = jm_setInitialScale_1__hO(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), LazyImageRotationAnimationFactory__uget_scaleProperties((this)))
+            IF (jexc <> 0) THEN
+                LazyImageRotationAnimationFactory__m_getInstance_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            LazyImageRotationAnimationFactory__m_getInstance_1__pI = jm_getInstance_1__hI(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), (l_instanceId))
+            EXIT FUNCTION
+        ELSE
+            LazyImageRotationAnimationFactory__m_getInstance_1__pI = LazyImageRotationAnimation__new_5(LazyImageRotationAnimationFactory__uget_layoutIndex((this)), (l_instanceId), LazyImageRotationAnimationFactory__uget_scaleProperties((this)), LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), jm_getOrCreateInstance_0(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)))))
             EXIT FUNCTION
         END IF
-        LazyImageRotationAnimationFactory__m_getInstance_1__pI = jm_getInstance_1__hI(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), (l_instanceId))
-        EXIT FUNCTION
-    ELSE
-        LazyImageRotationAnimationFactory__m_getInstance_1__pI = LazyImageRotationAnimation__new_5(LazyImageRotationAnimationFactory__uget_layoutIndex((this)), (l_instanceId), LazyImageRotationAnimationFactory__uget_scaleProperties((this)), LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)), jm_getOrCreateInstance_0(jgetf_animationBehaviorFactory(LazyImageRotationAnimationFactory__uget_animationInterfaceFactoryInterface((this)))))
-        EXIT FUNCTION
-    END IF
     LazyImageRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LazyImageRotationAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    jdis = LazyImageRotationAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
+        jdis = LazyImageRotationAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
     LazyImageRotationAnimationFactory__m_setInitialScale_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

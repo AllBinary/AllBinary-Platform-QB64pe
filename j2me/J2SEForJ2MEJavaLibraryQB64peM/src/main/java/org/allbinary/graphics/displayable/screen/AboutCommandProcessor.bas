@@ -66,8 +66,8 @@ FUNCTION AboutCommandProcessor__new_0&&
 END FUNCTION
 FUNCTION AboutCommandProcessor__s_getInstance_0&&
     jdis = AboutCommandProcessor__clinit
-    AboutCommandProcessor__s_getInstance_0 = AboutCommandProcessor__sget_instance
-    EXIT FUNCTION
+        AboutCommandProcessor__s_getInstance_0 = AboutCommandProcessor__sget_instance
+        EXIT FUNCTION
     AboutCommandProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,11 +78,11 @@ FUNCTION AboutCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midle
     l_midletCommandListener = p_midletCommandListener
     l_command = p_command
     l_canvas = p_canvas
-    jdis = jm_commandAction_2__hOO((l_midletCommandListener), (l_command), (l_canvas))
-    IF (jexc <> 0) THEN
-        AboutCommandProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_commandAction_2__hOO((l_midletCommandListener), (l_command), (l_canvas))
+        IF (jexc <> 0) THEN
+            AboutCommandProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     AboutCommandProcessor__m_process_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

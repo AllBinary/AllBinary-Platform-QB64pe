@@ -42,8 +42,8 @@ FUNCTION Encoder__s_encode_1__pA&& (p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     jdis = Encoder__clinit
     l_value = p_value
-    Encoder__s_encode_1__pA = 0
-    EXIT FUNCTION
+        Encoder__s_encode_1__pA = 0
+        EXIT FUNCTION
     Encoder__s_encode_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -51,8 +51,8 @@ FUNCTION Encoder__s_decode_1__pS&& (p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     jdis = Encoder__clinit
     l_value = p_value
-    Encoder__s_decode_1__pS = 0
-    EXIT FUNCTION
+        Encoder__s_decode_1__pS = 0
+        EXIT FUNCTION
     Encoder__s_decode_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

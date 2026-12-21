@@ -40,7 +40,7 @@ FUNCTION StringLocationPaintable__init_1&& (this AS _INTEGER64, p_value AS _INTE
         EXIT FUNCTION
     END IF
     jdis = StringLocationPaintable__initFields((this))
-    jdis = StringLocationPaintable__uset_value((this), (l_value))
+        jdis = StringLocationPaintable__uset_value((this), (l_value))
     StringLocationPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,11 +63,11 @@ FUNCTION StringLocationPaintable__m_paintXY_3__pOII&& (this AS _INTEGER64, p_gra
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_drawString_4__hSIII((l_graphics), StringLocationPaintable__uget_value((this)), (l_x), (l_y), 0)
-    IF (jexc <> 0) THEN
-        StringLocationPaintable__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), StringLocationPaintable__uget_value((this)), (l_x), (l_y), 0)
+        IF (jexc <> 0) THEN
+            StringLocationPaintable__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     StringLocationPaintable__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

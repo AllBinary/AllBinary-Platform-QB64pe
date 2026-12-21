@@ -54,20 +54,20 @@ FUNCTION AdvertisementThumbnail__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementThumbnail__m_getFileName_0&& (this AS _INTEGER64)
-    AdvertisementThumbnail__m_getFileName_0 = AdvertisementThumbnail__uget_imageFileName((this))
-    EXIT FUNCTION
+        AdvertisementThumbnail__m_getFileName_0 = AdvertisementThumbnail__uget_imageFileName((this))
+        EXIT FUNCTION
     AdvertisementThumbnail__m_getFileName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementThumbnail__m_getUrl_0&& (this AS _INTEGER64)
-    AdvertisementThumbnail__m_getUrl_0 = AdvertisementThumbnail__uget_imageUrl((this))
-    EXIT FUNCTION
+        AdvertisementThumbnail__m_getUrl_0 = AdvertisementThumbnail__uget_imageUrl((this))
+        EXIT FUNCTION
     AdvertisementThumbnail__m_getUrl_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementThumbnail__m_getTwoDimensionalConstraint_0&& (this AS _INTEGER64)
-    AdvertisementThumbnail__m_getTwoDimensionalConstraint_0 = AdvertisementThumbnail__uget_constraint((this))
-    EXIT FUNCTION
+        AdvertisementThumbnail__m_getTwoDimensionalConstraint_0 = AdvertisementThumbnail__uget_constraint((this))
+        EXIT FUNCTION
     AdvertisementThumbnail__m_getTwoDimensionalConstraint_0 = 0
     EXIT FUNCTION
 END FUNCTION

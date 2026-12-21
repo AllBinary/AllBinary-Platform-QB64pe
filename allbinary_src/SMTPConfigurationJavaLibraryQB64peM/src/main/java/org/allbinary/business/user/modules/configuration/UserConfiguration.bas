@@ -38,21 +38,21 @@ FUNCTION UserConfiguration__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UserConfiguration__initFields((this))
-    jdis = UserConfiguration__uset_userEmailConfigurationInterface((this), UserEmailConfiguration__new_0)
-    IF (jexc <> 0) THEN
-        UserConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UserConfiguration__uset_timeCreated((this), TimeCreated__new_1(0))
-    IF (jexc <> 0) THEN
-        UserConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UserConfiguration__uset_timeLastModified((this), TimeLastModified__new_1(0))
-    IF (jexc <> 0) THEN
-        UserConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = UserConfiguration__uset_userEmailConfigurationInterface((this), UserEmailConfiguration__new_0)
+        IF (jexc <> 0) THEN
+            UserConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UserConfiguration__uset_timeCreated((this), TimeCreated__new_1(0))
+        IF (jexc <> 0) THEN
+            UserConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UserConfiguration__uset_timeLastModified((this), TimeLastModified__new_1(0))
+        IF (jexc <> 0) THEN
+            UserConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
     UserConfiguration__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,21 +77,21 @@ FUNCTION UserConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = UserConfiguration__initFields((this))
-    jdis = UserConfiguration__uset_userEmailConfigurationInterface((this), UserEmailConfiguration__new_1((l_hashMap)))
-    IF (jexc <> 0) THEN
-        UserConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UserConfiguration__uset_timeCreated((this), TimeCreated__new_1(jm_get_1__hS((l_hashMap), jgetf_TIMECREATED(EntryData__s_getInstance_0))))
-    IF (jexc <> 0) THEN
-        UserConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UserConfiguration__uset_timeLastModified((this), TimeLastModified__new_1(jm_get_1__hS((l_hashMap), jgetf_LASTMODIFIED(EntryData__s_getInstance_0))))
-    IF (jexc <> 0) THEN
-        UserConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = UserConfiguration__uset_userEmailConfigurationInterface((this), UserEmailConfiguration__new_1((l_hashMap)))
+        IF (jexc <> 0) THEN
+            UserConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UserConfiguration__uset_timeCreated((this), TimeCreated__new_1(jm_get_1__hS((l_hashMap), jgetf_TIMECREATED(EntryData__s_getInstance_0))))
+        IF (jexc <> 0) THEN
+            UserConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UserConfiguration__uset_timeLastModified((this), TimeLastModified__new_1(jm_get_1__hS((l_hashMap), jgetf_LASTMODIFIED(EntryData__s_getInstance_0))))
+        IF (jexc <> 0) THEN
+            UserConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
     UserConfiguration__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,41 +108,41 @@ FUNCTION UserConfiguration__new_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserConfiguration__m_getUserEmailConfigurationInterface_0&& (this AS _INTEGER64)
-    UserConfiguration__m_getUserEmailConfigurationInterface_0 = UserConfiguration__uget_userEmailConfigurationInterface((this))
-    EXIT FUNCTION
+        UserConfiguration__m_getUserEmailConfigurationInterface_0 = UserConfiguration__uget_userEmailConfigurationInterface((this))
+        EXIT FUNCTION
     UserConfiguration__m_getUserEmailConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserConfiguration__m_setUserEmailConfigurationInterface_1__pO&& (this AS _INTEGER64, p_userEmailConfigurationInterface AS _INTEGER64)
     DIM l_userEmailConfigurationInterface AS _INTEGER64
     l_userEmailConfigurationInterface = p_userEmailConfigurationInterface
-    jdis = UserConfiguration__uset_userEmailConfigurationInterface((this), (l_userEmailConfigurationInterface))
+        jdis = UserConfiguration__uset_userEmailConfigurationInterface((this), (l_userEmailConfigurationInterface))
     UserConfiguration__m_setUserEmailConfigurationInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserConfiguration__m_getTimeCreated_0&& (this AS _INTEGER64)
-    UserConfiguration__m_getTimeCreated_0 = UserConfiguration__uget_timeCreated((this))
-    EXIT FUNCTION
+        UserConfiguration__m_getTimeCreated_0 = UserConfiguration__uget_timeCreated((this))
+        EXIT FUNCTION
     UserConfiguration__m_getTimeCreated_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserConfiguration__m_getTimeLastModified_0&& (this AS _INTEGER64)
-    UserConfiguration__m_getTimeLastModified_0 = UserConfiguration__uget_timeLastModified((this))
-    EXIT FUNCTION
+        UserConfiguration__m_getTimeLastModified_0 = UserConfiguration__uget_timeLastModified((this))
+        EXIT FUNCTION
     UserConfiguration__m_getTimeLastModified_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserConfiguration__m_setTimeCreated_1__pO&& (this AS _INTEGER64, p_timeCreated AS _INTEGER64)
     DIM l_timeCreated AS _INTEGER64
     l_timeCreated = p_timeCreated
-    jdis = UserConfiguration__uset_timeCreated((this), (l_timeCreated))
+        jdis = UserConfiguration__uset_timeCreated((this), (l_timeCreated))
     UserConfiguration__m_setTimeCreated_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserConfiguration__m_setTimeLastModified_1__pO&& (this AS _INTEGER64, p_timeLastModified AS _INTEGER64)
     DIM l_timeLastModified AS _INTEGER64
     l_timeLastModified = p_timeLastModified
-    jdis = UserConfiguration__uset_timeLastModified((this), (l_timeLastModified))
+        jdis = UserConfiguration__uset_timeLastModified((this), (l_timeLastModified))
     UserConfiguration__m_setTimeLastModified_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

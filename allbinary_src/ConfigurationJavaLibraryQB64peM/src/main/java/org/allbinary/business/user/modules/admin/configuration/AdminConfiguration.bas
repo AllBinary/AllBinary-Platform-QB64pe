@@ -48,16 +48,16 @@ FUNCTION AdminConfiguration__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = AdminConfiguration__initFields((this))
-    jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdminConfiguration__uset_contextConfigurationInterface((this), jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0, AdminConfigurationData__sget_CONTEXTNAME))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdminConfiguration__uset_contextConfigurationInterface((this), jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0, AdminConfigurationData__sget_CONTEXTNAME))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfiguration__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,16 +82,16 @@ FUNCTION AdminConfiguration__init_1&& (this AS _INTEGER64, p_request AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = AdminConfiguration__initFields((this))
-    jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_getFormData_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_getFormData_1__hU((this), jm_toHashMap_0(RequestParams__new_1((l_request))))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__init_1 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfiguration__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -116,16 +116,16 @@ FUNCTION AdminConfiguration__init_b_1&& (this AS _INTEGER64, p_storeHashMap AS _
         EXIT FUNCTION
     END IF
     jdis = AdminConfiguration__initFields((this))
-    jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_getFormData_1__hO((this), (l_storeHashMap))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_getFormData_1__hO((this), (l_storeHashMap))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfiguration__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -144,50 +144,50 @@ END FUNCTION
 FUNCTION AdminConfiguration__m_getFormData_1__pO&& (this AS _INTEGER64, p_storeHashMap AS _INTEGER64)
     DIM l_storeHashMap AS _INTEGER64
     l_storeHashMap = p_storeHashMap
-    jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jr_str("getFormData"))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__m_getFormData_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setContextConfigurationInterface_1__hO((this), ContextConfiguration__new_1((l_storeHashMap)))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__m_getFormData_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(AdminConfiguration__uget_logUtil((this)), jgetf_START(AdminConfiguration__uget_commonStrings((this))), (this), jr_str("getFormData"))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__m_getFormData_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setContextConfigurationInterface_1__hO((this), ContextConfiguration__new_1((l_storeHashMap)))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__m_getFormData_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AdminConfiguration__m_getFormData_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdminConfiguration__m_write_0&& (this AS _INTEGER64)
     DIM l_contextConfigurationDomDocumentMapping AS _INTEGER64
     DIM l_cryptFileWriter AS _INTEGER64
-    l_contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0((this)))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__m_write_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_cryptFileWriter = CryptFileWriter__new_2(jgetf_UNCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__m_write_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_write_2__hUU((l_cryptFileWriter), ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME), jm_toXmlDoc_0((l_contextConfigurationDomDocumentMapping)))
-    IF (jexc <> 0) THEN
-        AdminConfiguration__m_write_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0((this)))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__m_write_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_cryptFileWriter = CryptFileWriter__new_2(jgetf_UNCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0), jgetf_ENCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__m_write_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_write_2__hUU((l_cryptFileWriter), ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME), jm_toXmlDoc_0((l_contextConfigurationDomDocumentMapping)))
+        IF (jexc <> 0) THEN
+            AdminConfiguration__m_write_0 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfiguration__m_write_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdminConfiguration__m_getContextConfigurationInterface_0&& (this AS _INTEGER64)
-    AdminConfiguration__m_getContextConfigurationInterface_0 = AdminConfiguration__uget_contextConfigurationInterface((this))
-    EXIT FUNCTION
+        AdminConfiguration__m_getContextConfigurationInterface_0 = AdminConfiguration__uget_contextConfigurationInterface((this))
+        EXIT FUNCTION
     AdminConfiguration__m_getContextConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdminConfiguration__m_setContextConfigurationInterface_1__pO&& (this AS _INTEGER64, p_contextConfigurationInterface AS _INTEGER64)
     DIM l_contextConfigurationInterface AS _INTEGER64
     l_contextConfigurationInterface = p_contextConfigurationInterface
-    jdis = AdminConfiguration__uset_contextConfigurationInterface((this), (l_contextConfigurationInterface))
+        jdis = AdminConfiguration__uset_contextConfigurationInterface((this), (l_contextConfigurationInterface))
     AdminConfiguration__m_setContextConfigurationInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION StoreFrontOrdersHistoryStatisticsView__init_1&& (this AS _INTEGER64, p_
         EXIT FUNCTION
     END IF
     jdis = StoreFrontOrdersHistoryStatisticsView__initFields((this))
-    jdis = StoreFrontOrdersHistoryStatisticsView__uset_storeFrontOrdersHistoryStatisticsInterface((this), (l_storeFrontOrdersHistoryStatisticsInterface))
+        jdis = StoreFrontOrdersHistoryStatisticsView__uset_storeFrontOrdersHistoryStatisticsInterface((this), (l_storeFrontOrdersHistoryStatisticsInterface))
     StoreFrontOrdersHistoryStatisticsView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,18 +61,18 @@ FUNCTION StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO&& (this AS _IN
     DIM l_hashMap AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_hashMap = jm_toHashMap_0(StoreFrontOrdersHistoryStatisticsView__uget_storeFrontOrdersHistoryStatisticsInterface((this)))
-    IF (jexc <> 0) THEN
-        StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = 0
+        l_hashMap = jm_toHashMap_0(StoreFrontOrdersHistoryStatisticsView__uget_storeFrontOrdersHistoryStatisticsInterface((this)))
+        IF (jexc <> 0) THEN
+            StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontOrdersHistoryStatisticsData__s_getInstance_0), (l_hashMap))
+        IF (jexc <> 0) THEN
+            StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    l_node = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), jgetf_NAME(StoreFrontOrdersHistoryStatisticsData__s_getInstance_0), (l_hashMap))
-    IF (jexc <> 0) THEN
-        StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

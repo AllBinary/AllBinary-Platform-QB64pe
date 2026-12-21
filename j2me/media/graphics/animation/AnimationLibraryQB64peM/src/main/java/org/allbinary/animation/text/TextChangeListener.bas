@@ -66,8 +66,8 @@ FUNCTION TextChangeListener__new_0&&
 END FUNCTION
 FUNCTION TextChangeListener__s_getInstance_0&&
     jdis = TextChangeListener__clinit
-    TextChangeListener__s_getInstance_0 = TextChangeListener__sget_instance
-    EXIT FUNCTION
+        TextChangeListener__s_getInstance_0 = TextChangeListener__sget_instance
+        EXIT FUNCTION
     TextChangeListener__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

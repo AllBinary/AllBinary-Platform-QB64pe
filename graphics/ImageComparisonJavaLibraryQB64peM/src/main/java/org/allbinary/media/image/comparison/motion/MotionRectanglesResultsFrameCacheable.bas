@@ -42,12 +42,12 @@ FUNCTION MotionRectanglesResultsFrameCacheable__init_2&& (this AS _INTEGER64, p_
         EXIT FUNCTION
     END IF
     jdis = MotionRectanglesResultsFrameCacheable__initFields((this))
-    jdis = MotionRectanglesResultsFrameCacheable__uset_frame((this), (l_frame))
-    jdis = jm_setMotionRectangles_1__hO((this), (l_motionRectangles))
-    IF (jexc <> 0) THEN
-        MotionRectanglesResultsFrameCacheable__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = MotionRectanglesResultsFrameCacheable__uset_frame((this), (l_frame))
+        jdis = jm_setMotionRectangles_1__hO((this), (l_motionRectangles))
+        IF (jexc <> 0) THEN
+            MotionRectanglesResultsFrameCacheable__init_2 = 0
+            EXIT FUNCTION
+        END IF
     MotionRectanglesResultsFrameCacheable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,48 +64,48 @@ FUNCTION MotionRectanglesResultsFrameCacheable__new_2&& (p_motionRectangles AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectanglesResultsFrameCacheable__m_getKey_0&& (this AS _INTEGER64)
-    MotionRectanglesResultsFrameCacheable__m_getKey_0 = MotionRectanglesResultsFrameCacheable__uget_frame((this))
-    EXIT FUNCTION
+        MotionRectanglesResultsFrameCacheable__m_getKey_0 = MotionRectanglesResultsFrameCacheable__uget_frame((this))
+        EXIT FUNCTION
     MotionRectanglesResultsFrameCacheable__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectanglesResultsFrameCacheable__m_getMotionRectangles_0&& (this AS _INTEGER64)
-    MotionRectanglesResultsFrameCacheable__m_getMotionRectangles_0 = MotionRectanglesResultsFrameCacheable__uget_motionRectangles((this))
-    EXIT FUNCTION
+        MotionRectanglesResultsFrameCacheable__m_getMotionRectangles_0 = MotionRectanglesResultsFrameCacheable__uget_motionRectangles((this))
+        EXIT FUNCTION
     MotionRectanglesResultsFrameCacheable__m_getMotionRectangles_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO&& (this AS _INTEGER64, p_motionRectangles AS _INTEGER64)
     DIM l_motionRectangles AS _INTEGER64
     l_motionRectangles = p_motionRectangles
-    jdis = MotionRectanglesResultsFrameCacheable__uset_motionRectangles((this), (l_motionRectangles))
+        jdis = MotionRectanglesResultsFrameCacheable__uset_motionRectangles((this), (l_motionRectangles))
     MotionRectanglesResultsFrameCacheable__m_setMotionRectangles_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectanglesResultsFrameCacheable__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
+        IF (jexc <> 0) THEN
+            MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Frame: "))
+        IF (jexc <> 0) THEN
+            MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jm_getKey_0((this))))
+        IF (jexc <> 0) THEN
+            MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        MotionRectanglesResultsFrameCacheable__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
-    IF (jexc <> 0) THEN
-        MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Frame: "))
-    IF (jexc <> 0) THEN
-        MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jm_getKey_0((this))))
-    IF (jexc <> 0) THEN
-        MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    MotionRectanglesResultsFrameCacheable__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     MotionRectanglesResultsFrameCacheable__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

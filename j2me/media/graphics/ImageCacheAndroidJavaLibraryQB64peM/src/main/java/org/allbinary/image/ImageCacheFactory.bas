@@ -66,8 +66,8 @@ FUNCTION ImageCacheFactory__new_0&&
 END FUNCTION
 FUNCTION ImageCacheFactory__s_getInstance_0&&
     jdis = ImageCacheFactory__clinit
-    ImageCacheFactory__s_getInstance_0 = ImageCacheFactory__sget_IMAGE_CACHE
-    EXIT FUNCTION
+        ImageCacheFactory__s_getInstance_0 = ImageCacheFactory__sget_IMAGE_CACHE
+        EXIT FUNCTION
     ImageCacheFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

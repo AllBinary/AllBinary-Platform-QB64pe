@@ -40,7 +40,7 @@ FUNCTION PaintableComposite__init_1&& (this AS _INTEGER64, p_paintableArray AS _
         EXIT FUNCTION
     END IF
     jdis = PaintableComposite__initFields((this))
-    jdis = PaintableComposite__uset_paintableArray((this), (l_paintableArray))
+        jdis = PaintableComposite__uset_paintableArray((this), (l_paintableArray))
     PaintableComposite__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,25 +61,26 @@ FUNCTION PaintableComposite__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS 
     DIM l_index AS _INTEGER64
     DIM jfirst_N66519 AS _INTEGER64
     l_graphics = p_graphics
-    l_index = ji((jr_alen(PaintableComposite__uget_paintableArray((this))) - 1))
-    jfirst_N66519 = -1
-    DO
-        IF (NOT jfirst_N66519) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N66519 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_paint_1__hO(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
+        
+            l_index = ji((jr_alen(PaintableComposite__uget_paintableArray((this))) - 1))
+            jfirst_N66519 = -1
+            DO
+                IF (NOT jfirst_N66519) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N66519 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_paint_1__hO(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            PaintableComposite__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PaintableComposite__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
     PaintableComposite__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,25 +89,26 @@ FUNCTION PaintableComposite__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphi
     DIM l_index AS _INTEGER64
     DIM jfirst_N66722 AS _INTEGER64
     l_graphics = p_graphics
-    l_index = ji((jr_alen(PaintableComposite__uget_paintableArray((this))) - 1))
-    jfirst_N66722 = -1
-    DO
-        IF (NOT jfirst_N66722) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N66722 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_paintThreed_1__hO(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
+        
+            l_index = ji((jr_alen(PaintableComposite__uget_paintableArray((this))) - 1))
+            jfirst_N66722 = -1
+            DO
+                IF (NOT jfirst_N66722) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N66722 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_paintThreed_1__hO(jr_aget(PaintableComposite__uget_paintableArray((this)), (l_index)), (l_graphics))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            PaintableComposite__m_paintThreed_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PaintableComposite__m_paintThreed_1__pO = 0
-        EXIT FUNCTION
-    END IF
     PaintableComposite__m_paintThreed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

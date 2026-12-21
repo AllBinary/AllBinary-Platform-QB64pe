@@ -105,16 +105,16 @@ FUNCTION GenericProfileDataWorkerType__init_1&& (this AS _INTEGER64, p_name AS _
         EXIT FUNCTION
     END IF
     jdis = GenericProfileDataWorkerType__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GenericProfileDataWorkerType__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSO(GenericProfileDataWorkerType__sget_hashMap, jm_getName_0((this)), (this))
-    IF (jexc <> 0) THEN
-        GenericProfileDataWorkerType__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GenericProfileDataWorkerType__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSO(GenericProfileDataWorkerType__sget_hashMap, jm_getName_0((this)), (this))
+        IF (jexc <> 0) THEN
+            GenericProfileDataWorkerType__init_1 = 0
+            EXIT FUNCTION
+        END IF
     GenericProfileDataWorkerType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,15 +131,15 @@ FUNCTION GenericProfileDataWorkerType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileDataWorkerType__m_getName_0&& (this AS _INTEGER64)
-    GenericProfileDataWorkerType__m_getName_0 = GenericProfileDataWorkerType__uget_name((this))
-    EXIT FUNCTION
+        GenericProfileDataWorkerType__m_getName_0 = GenericProfileDataWorkerType__uget_name((this))
+        EXIT FUNCTION
     GenericProfileDataWorkerType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileDataWorkerType__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = GenericProfileDataWorkerType__uset_name((this), (l_name))
+        jdis = GenericProfileDataWorkerType__uset_name((this), (l_name))
     GenericProfileDataWorkerType__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -147,19 +147,19 @@ FUNCTION GenericProfileDataWorkerType__m_toXmlNode_1__pO&& (this AS _INTEGER64, 
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_node = ModDomHelper__s_createTextNode_3__hOSS((l_document), GenericProfileDataWorkerData__sget_NAME, GenericProfileDataWorkerType__uget_name((this)))
-    IF (jexc <> 0) THEN
-        GenericProfileDataWorkerType__m_toXmlNode_1__pO = 0
+        l_node = ModDomHelper__s_createTextNode_3__hOSS((l_document), GenericProfileDataWorkerData__sget_NAME, GenericProfileDataWorkerType__uget_name((this)))
+        IF (jexc <> 0) THEN
+            GenericProfileDataWorkerType__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GenericProfileDataWorkerType__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    GenericProfileDataWorkerType__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     GenericProfileDataWorkerType__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericProfileDataWorkerType__m_toString_0&& (this AS _INTEGER64)
-    GenericProfileDataWorkerType__m_toString_0 = jr_concat(jr_str("GenericProfileDataWorkerType: "), jm_getName_0((this)))
-    EXIT FUNCTION
+        GenericProfileDataWorkerType__m_toString_0 = jr_concat(jr_str("GenericProfileDataWorkerType: "), jm_getName_0((this)))
+        EXIT FUNCTION
     GenericProfileDataWorkerType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -168,13 +168,13 @@ FUNCTION GenericProfileDataWorkerType__s_getInstance_1__pO&& (p_node AS _INTEGER
     DIM l_name AS _INTEGER64
     jdis = GenericProfileDataWorkerType__clinit
     l_node = p_node
-    l_name = DomNodeHelper__s_getTextNodeValue_1__hO((l_node))
-    IF (jexc <> 0) THEN
-        GenericProfileDataWorkerType__s_getInstance_1__pO = 0
+        l_name = DomNodeHelper__s_getTextNodeValue_1__hO((l_node))
+        IF (jexc <> 0) THEN
+            GenericProfileDataWorkerType__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GenericProfileDataWorkerType__s_getInstance_1__pO = jm_get_1__hS(GenericProfileDataWorkerType__sget_hashMap, (l_name))
         EXIT FUNCTION
-    END IF
-    GenericProfileDataWorkerType__s_getInstance_1__pO = jm_get_1__hS(GenericProfileDataWorkerType__sget_hashMap, (l_name))
-    EXIT FUNCTION
     GenericProfileDataWorkerType__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -53,8 +53,8 @@ FUNCTION TransformInfoEntityBuilder__new_0&&
 END FUNCTION
 FUNCTION TransformInfoEntityBuilder__s_getInstance_0&&
     jdis = TransformInfoEntityBuilder__clinit
-    TransformInfoEntityBuilder__s_getInstance_0 = TransformInfoEntityFactory__s_getInstance_3__hUUU(TransformInfoObjectConfigGeneratorFactory__s_getInstance_0, TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0, TransformInfoHttpStoreFactory__s_getInstance_0)
-    EXIT FUNCTION
+        TransformInfoEntityBuilder__s_getInstance_0 = TransformInfoEntityFactory__s_getInstance_3__hUUU(TransformInfoObjectConfigGeneratorFactory__s_getInstance_0, TransformInfoObjectConfigAndManipulatorFactory__s_getInstance_0, TransformInfoHttpStoreFactory__s_getInstance_0)
+        EXIT FUNCTION
     TransformInfoEntityBuilder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

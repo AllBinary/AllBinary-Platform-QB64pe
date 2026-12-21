@@ -36,13 +36,13 @@ FUNCTION DemoGameMidletEvent__init_2&& (this AS _INTEGER64, p_anyType AS _INTEGE
     DIM l_demoGameMidletState AS _INTEGER64
     l_anyType = p_anyType
     l_demoGameMidletState = p_demoGameMidletState
-    jdis = AllBinaryEventObject__init_1((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        DemoGameMidletEvent__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DemoGameMidletEvent__initFields((this))
-    jdis = DemoGameMidletEvent__uset_demoGameMidletState((this), (l_demoGameMidletState))
+        jdis = AllBinaryEventObject__init_1((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            DemoGameMidletEvent__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DemoGameMidletEvent__initFields((this))
+        jdis = DemoGameMidletEvent__uset_demoGameMidletState((this), (l_demoGameMidletState))
     DemoGameMidletEvent__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,24 +61,24 @@ END FUNCTION
 FUNCTION DemoGameMidletEvent__m_init_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_setSource_1__hO((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        DemoGameMidletEvent__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setSource_1__hO((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            DemoGameMidletEvent__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     DemoGameMidletEvent__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoGameMidletEvent__m_setDemoGameMidletState_1__pO&& (this AS _INTEGER64, p_demoGameMidletState AS _INTEGER64)
     DIM l_demoGameMidletState AS _INTEGER64
     l_demoGameMidletState = p_demoGameMidletState
-    jdis = DemoGameMidletEvent__uset_demoGameMidletState((this), (l_demoGameMidletState))
+        jdis = DemoGameMidletEvent__uset_demoGameMidletState((this), (l_demoGameMidletState))
     DemoGameMidletEvent__m_setDemoGameMidletState_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoGameMidletEvent__m_getDemoGameMidletState_0&& (this AS _INTEGER64)
-    DemoGameMidletEvent__m_getDemoGameMidletState_0 = DemoGameMidletEvent__uget_demoGameMidletState((this))
-    EXIT FUNCTION
+        DemoGameMidletEvent__m_getDemoGameMidletState_0 = DemoGameMidletEvent__uget_demoGameMidletState((this))
+        EXIT FUNCTION
     DemoGameMidletEvent__m_getDemoGameMidletState_0 = 0
     EXIT FUNCTION
 END FUNCTION

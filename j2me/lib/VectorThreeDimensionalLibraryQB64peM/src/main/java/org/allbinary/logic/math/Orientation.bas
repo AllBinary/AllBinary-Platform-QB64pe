@@ -80,23 +80,23 @@ FUNCTION Orientation__s_getInstance_3__pIII&& (p_yaw AS _INTEGER64, p_pitch AS _
     l_yaw = p_yaw
     l_pitch = p_pitch
     l_roll = p_roll
-    jdis = jm_setint_1__hI(jgetf_yaw(Orientation__sget_SINGLETON), (l_yaw))
-    IF (jexc <> 0) THEN
-        Orientation__s_getInstance_3__pIII = 0
+        jdis = jm_setint_1__hI(jgetf_yaw(Orientation__sget_SINGLETON), (l_yaw))
+        IF (jexc <> 0) THEN
+            Orientation__s_getInstance_3__pIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setint_1__hI(jgetf_pitch(Orientation__sget_SINGLETON), (l_pitch))
+        IF (jexc <> 0) THEN
+            Orientation__s_getInstance_3__pIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setint_1__hI(jgetf_roll(Orientation__sget_SINGLETON), (l_roll))
+        IF (jexc <> 0) THEN
+            Orientation__s_getInstance_3__pIII = 0
+            EXIT FUNCTION
+        END IF
+        Orientation__s_getInstance_3__pIII = Orientation__sget_SINGLETON
         EXIT FUNCTION
-    END IF
-    jdis = jm_setint_1__hI(jgetf_pitch(Orientation__sget_SINGLETON), (l_pitch))
-    IF (jexc <> 0) THEN
-        Orientation__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setint_1__hI(jgetf_roll(Orientation__sget_SINGLETON), (l_roll))
-    IF (jexc <> 0) THEN
-        Orientation__s_getInstance_3__pIII = 0
-        EXIT FUNCTION
-    END IF
-    Orientation__s_getInstance_3__pIII = Orientation__sget_SINGLETON
-    EXIT FUNCTION
     Orientation__s_getInstance_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -113,21 +113,21 @@ FUNCTION Orientation__init_3&& (this AS _INTEGER64, p_yaw AS _INTEGER64, p_pitch
         EXIT FUNCTION
     END IF
     jdis = Orientation__initFields((this))
-    jdis = jm_setint_1__hI(Orientation__uget_yaw((this)), (l_yaw))
-    IF (jexc <> 0) THEN
-        Orientation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setint_1__hI(Orientation__uget_pitch((this)), (l_pitch))
-    IF (jexc <> 0) THEN
-        Orientation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setint_1__hI(Orientation__uget_roll((this)), (l_roll))
-    IF (jexc <> 0) THEN
-        Orientation__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setint_1__hI(Orientation__uget_yaw((this)), (l_yaw))
+        IF (jexc <> 0) THEN
+            Orientation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setint_1__hI(Orientation__uget_pitch((this)), (l_pitch))
+        IF (jexc <> 0) THEN
+            Orientation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setint_1__hI(Orientation__uget_roll((this)), (l_roll))
+        IF (jexc <> 0) THEN
+            Orientation__init_3 = 0
+            EXIT FUNCTION
+        END IF
     Orientation__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -145,43 +145,43 @@ FUNCTION Orientation__new_3&& (p_yaw AS _INTEGER64, p_pitch AS _INTEGER64, p_rol
 END FUNCTION
 FUNCTION Orientation__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        Orientation__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            Orientation__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Y: "))
+        IF (jexc <> 0) THEN
+            Orientation__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Orientation__uget_yaw((this))))
+        IF (jexc <> 0) THEN
+            Orientation__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" P: "))
+        IF (jexc <> 0) THEN
+            Orientation__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Orientation__uget_pitch((this))))
+        IF (jexc <> 0) THEN
+            Orientation__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" R: "))
+        IF (jexc <> 0) THEN
+            Orientation__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Orientation__uget_roll((this))))
+        IF (jexc <> 0) THEN
+            Orientation__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        Orientation__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Y: "))
-    IF (jexc <> 0) THEN
-        Orientation__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Orientation__uget_yaw((this))))
-    IF (jexc <> 0) THEN
-        Orientation__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" P: "))
-    IF (jexc <> 0) THEN
-        Orientation__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Orientation__uget_pitch((this))))
-    IF (jexc <> 0) THEN
-        Orientation__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" R: "))
-    IF (jexc <> 0) THEN
-        Orientation__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Orientation__uget_roll((this))))
-    IF (jexc <> 0) THEN
-        Orientation__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    Orientation__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     Orientation__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

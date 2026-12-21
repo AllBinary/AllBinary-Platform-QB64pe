@@ -95,22 +95,22 @@ FUNCTION GameInputMappingInstructionsCanvas__init_2&& (this AS _INTEGER64, p_com
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_commandListener = p_commandListener
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-    jdis = GameCommandCanvas__init_4((this), (l_commandListener), GameInputMappingInstructionsCanvas__sget_NAME, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameInputMappingInstructionsCanvas__initFields((this))
-    jdis = jm_putF_3__hSOS(GameInputMappingInstructionsCanvas__uget_logUtil((this)), jgetf_START(GameInputMappingInstructionsCanvas__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(GameInputMappingInstructionsCanvas__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameInputMappingInstructionsCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GameCommandCanvas__init_4((this), (l_commandListener), GameInputMappingInstructionsCanvas__sget_NAME, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameInputMappingInstructionsCanvas__initFields((this))
+        jdis = jm_putF_3__hSOS(GameInputMappingInstructionsCanvas__uget_logUtil((this)), jgetf_START(GameInputMappingInstructionsCanvas__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(GameInputMappingInstructionsCanvas__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameInputMappingInstructionsCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__init_2 = 0
+            EXIT FUNCTION
+        END IF
     GameInputMappingInstructionsCanvas__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -129,21 +129,21 @@ END FUNCTION
 FUNCTION GameInputMappingInstructionsCanvas__m_initCommands_1__pO&& (this AS _INTEGER64, p_cmdListener AS _INTEGER64)
     DIM l_cmdListener AS _INTEGER64
     l_cmdListener = p_cmdListener
-    jdis = jm_removeAllCommands_0((this))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_initCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addCommand_1__hO((this), GameInputMappingInstructionsCanvas__sget_CLOSE)
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_initCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_initCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_removeAllCommands_0((this))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_initCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addCommand_1__hO((this), GameInputMappingInstructionsCanvas__sget_CLOSE)
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_initCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setCommandListener_1__hO((this), (l_cmdListener))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_initCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameInputMappingInstructionsCanvas__m_initCommands_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -152,46 +152,46 @@ FUNCTION GameInputMappingInstructionsCanvas__m_paint_1__pO&& (this AS _INTEGER64
     DIM l_halfWidth AS _INTEGER64
     DIM l_beginWidth AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_process_1__hO(GameInputMappingInstructionsCanvas__uget_myFontProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paint_1__hO(GameInputMappingInstructionsCanvas__uget_colorFillPaintable((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_halfWidth = jm_getLastHalfWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo((this)))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_beginWidth = (jishr(jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), GameInputMappingInstructionsCanvas__uget_TITLE((this))), 1))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setColor_1__hU((l_graphics), GameInputMappingInstructionsCanvas__uget_foregroundColor((this)))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIUI((l_graphics), GameInputMappingInstructionsCanvas__uget_TITLE((this)), ji((l_halfWidth - l_beginWidth)), GameInputMappingInstructionsCanvas__uget_fontHeight((this)), GameInputMappingInstructionsCanvas__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawCenterStrings_6__hOAIUIU(GameInputMappingInstructionsCanvas__uget_drawStringUtil((this)), (l_graphics), GameInputMappingInstructionsCanvas__uget_instructions((this)), jm_getLastWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo((this))), GameInputMappingInstructionsCanvas__uget_fontHeight((this)), (l_halfWidth), ji((3 * GameInputMappingInstructionsCanvas__uget_fontHeight((this)))))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameCommandCanvas__m_paint_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_1__hO(GameInputMappingInstructionsCanvas__uget_myFontProcessor((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paint_1__hO(GameInputMappingInstructionsCanvas__uget_colorFillPaintable((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_halfWidth = jm_getLastHalfWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo((this)))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_beginWidth = (jishr(jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), GameInputMappingInstructionsCanvas__uget_TITLE((this))), 1))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setColor_1__hU((l_graphics), GameInputMappingInstructionsCanvas__uget_foregroundColor((this)))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawString_4__hSIUI((l_graphics), GameInputMappingInstructionsCanvas__uget_TITLE((this)), ji((l_halfWidth - l_beginWidth)), GameInputMappingInstructionsCanvas__uget_fontHeight((this)), GameInputMappingInstructionsCanvas__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawCenterStrings_6__hOAIUIU(GameInputMappingInstructionsCanvas__uget_drawStringUtil((this)), (l_graphics), GameInputMappingInstructionsCanvas__uget_instructions((this)), jm_getLastWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo((this))), GameInputMappingInstructionsCanvas__uget_fontHeight((this)), (l_halfWidth), ji((3 * GameInputMappingInstructionsCanvas__uget_fontHeight((this)))))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameCommandCanvas__m_paint_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameInputMappingInstructionsCanvas__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

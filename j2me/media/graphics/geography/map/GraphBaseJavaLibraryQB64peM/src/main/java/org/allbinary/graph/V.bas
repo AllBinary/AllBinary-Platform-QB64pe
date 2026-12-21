@@ -38,8 +38,8 @@ FUNCTION V__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION V__m_getId_0&& (this AS _INTEGER64)
-    V__m_getId_0 = 0
-    EXIT FUNCTION
+        V__m_getId_0 = 0
+        EXIT FUNCTION
     V__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION

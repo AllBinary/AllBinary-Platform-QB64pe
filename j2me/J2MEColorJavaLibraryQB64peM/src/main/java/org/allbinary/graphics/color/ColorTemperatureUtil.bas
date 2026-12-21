@@ -72,8 +72,8 @@ FUNCTION ColorTemperatureUtil__new_0&&
 END FUNCTION
 FUNCTION ColorTemperatureUtil__s_getInstance_0&&
     jdis = ColorTemperatureUtil__clinit
-    ColorTemperatureUtil__s_getInstance_0 = ColorTemperatureUtil__sget_instance
-    EXIT FUNCTION
+        ColorTemperatureUtil__s_getInstance_0 = ColorTemperatureUtil__sget_instance
+        EXIT FUNCTION
     ColorTemperatureUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,24 +81,24 @@ FUNCTION ColorTemperatureUtil__m_getBasicColor_1__pI&& (this AS _INTEGER64, p_th
     DIM l_thirdTemp AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     l_thirdTemp = p_thirdTemp
-    l_basicColor = jgetf_RED(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    IF (l_thirdTemp > 3700) THEN
-        l_basicColor = jgetf_PURPLE(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    ELSEIF (l_thirdTemp > 3200) THEN
-        l_basicColor = jgetf_BLUE(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    ELSEIF (l_thirdTemp > 2700) THEN
-        l_basicColor = jgetf_PUCE(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    ELSEIF (l_thirdTemp > 2200) THEN
-        l_basicColor = jgetf_WHITE(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    ELSEIF (l_thirdTemp > 1700) THEN
-        l_basicColor = jgetf_GREEN(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    ELSEIF (l_thirdTemp > 1200) THEN
-        l_basicColor = jgetf_YELLOW(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    ELSEIF (l_thirdTemp > 700) THEN
-        l_basicColor = jgetf_ORANGE(ColorTemperatureUtil__uget_basicColorFactory((this)))
-    END IF
-    ColorTemperatureUtil__m_getBasicColor_1__pI = l_basicColor
-    EXIT FUNCTION
+        l_basicColor = jgetf_RED(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        IF (l_thirdTemp > 3700) THEN
+            l_basicColor = jgetf_PURPLE(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        ELSEIF (l_thirdTemp > 3200) THEN
+            l_basicColor = jgetf_BLUE(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        ELSEIF (l_thirdTemp > 2700) THEN
+            l_basicColor = jgetf_PUCE(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        ELSEIF (l_thirdTemp > 2200) THEN
+            l_basicColor = jgetf_WHITE(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        ELSEIF (l_thirdTemp > 1700) THEN
+            l_basicColor = jgetf_GREEN(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        ELSEIF (l_thirdTemp > 1200) THEN
+            l_basicColor = jgetf_YELLOW(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        ELSEIF (l_thirdTemp > 700) THEN
+            l_basicColor = jgetf_ORANGE(ColorTemperatureUtil__uget_basicColorFactory((this)))
+        END IF
+        ColorTemperatureUtil__m_getBasicColor_1__pI = l_basicColor
+        EXIT FUNCTION
     ColorTemperatureUtil__m_getBasicColor_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

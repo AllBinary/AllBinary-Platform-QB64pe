@@ -91,8 +91,8 @@ FUNCTION GraphicsFeatureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GraphicsFeatureFactory__s_getInstance_0&&
     jdis = GraphicsFeatureFactory__clinit
-    GraphicsFeatureFactory__s_getInstance_0 = GraphicsFeatureFactory__sget_instance
-    EXIT FUNCTION
+        GraphicsFeatureFactory__s_getInstance_0 = GraphicsFeatureFactory__sget_instance
+        EXIT FUNCTION
     GraphicsFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

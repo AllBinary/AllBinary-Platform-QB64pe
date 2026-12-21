@@ -35,22 +35,22 @@ FUNCTION EditValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterf
     DIM l_transformInfoInterface AS _INTEGER64
     DIM l_httpTransformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = ShippingAddressView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        EditValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditValidationView__initFields((this))
-    l_httpTransformInfoInterface = jm_getTransformInfoInterface_0((this))
-    IF (jexc <> 0) THEN
-        EditValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditValidationView__uset_value((this), jm_getParameter_1__hS(jm_getRequest_0(jm_getPageContext_0((l_httpTransformInfoInterface))), StreetAddressData__sget_ID))
-    IF (jexc <> 0) THEN
-        EditValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ShippingAddressView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            EditValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditValidationView__initFields((this))
+        l_httpTransformInfoInterface = jm_getTransformInfoInterface_0((this))
+        IF (jexc <> 0) THEN
+            EditValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditValidationView__uset_value((this), jm_getParameter_1__hS(jm_getRequest_0(jm_getPageContext_0((l_httpTransformInfoInterface))), StreetAddressData__sget_ID))
+        IF (jexc <> 0) THEN
+            EditValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     EditValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,52 +68,52 @@ FUNCTION EditValidationView__new_1&& (p_transformInfoInterface AS _INTEGER64)
 END FUNCTION
 FUNCTION EditValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_billingAddressesEntity AS _INTEGER64
-    IF (jm_getUserName_0(jm_getWeblisketSession_0((this))) <> 0) THEN
-        EditValidationView__m_isValid_0 = 0
+        IF (jm_getUserName_0(jm_getWeblisketSession_0((this))) <> 0) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_billingAddressesEntity = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0((this))))
+        IF (jexc <> 0) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EditValidationView__uset_streetAddress((this), jm_get_1__hO((l_billingAddressesEntity), Integer__new_1(EditValidationView__uget_value((this)))))
+        IF (jexc <> 0) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (EditValidationView__uget_streetAddress((this)) = 0) THEN
+            EditValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        EditValidationView__m_isValid_0 = jm_isValid_0(EditValidationView__uget_streetAddress((this)))
         EXIT FUNCTION
-    END IF
-    l_billingAddressesEntity = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0((this))))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EditValidationView__uset_streetAddress((this), jm_get_1__hO((l_billingAddressesEntity), Integer__new_1(EditValidationView__uget_value((this)))))
-    IF (jexc <> 0) THEN
-        EditValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (EditValidationView__uget_streetAddress((this)) = 0) THEN
-        EditValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    EditValidationView__m_isValid_0 = jm_isValid_0(EditValidationView__uget_streetAddress((this)))
-    EXIT FUNCTION
     EditValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_validationInfo_0&& (this AS _INTEGER64)
-    EditValidationView__m_validationInfo_0 = jm_validationInfo_0(EditValidationView__uget_streetAddress((this)))
-    EXIT FUNCTION
+        EditValidationView__m_validationInfo_0 = jm_validationInfo_0(EditValidationView__uget_streetAddress((this)))
+        EXIT FUNCTION
     EditValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    EditValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        EditValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     EditValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    EditValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        EditValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     EditValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EditValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    EditValidationView__m_getTransformInfoInterface_0 = ShippingAddressView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        EditValidationView__m_getTransformInfoInterface_0 = ShippingAddressView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     EditValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

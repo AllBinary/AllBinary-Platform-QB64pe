@@ -40,17 +40,17 @@ FUNCTION AdjustedImageAnimation__init_4&& (this AS _INTEGER64, p_image AS _INTEG
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = ImageAnimation__init_2((this), (l_image), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AdjustedImageAnimation__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdjustedImageAnimation__initFields((this))
-    jdis = jm_init_2__hII((this), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AdjustedImageAnimation__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageAnimation__init_2((this), (l_image), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AdjustedImageAnimation__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdjustedImageAnimation__initFields((this))
+        jdis = jm_init_2__hII((this), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AdjustedImageAnimation__init_4 = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageAnimation__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,16 +71,16 @@ FUNCTION AdjustedImageAnimation__m_init_2__pII&& (this AS _INTEGER64, p_dx AS _I
     DIM l_dy AS _INTEGER64
     l_dx = p_dx
     l_dy = p_dy
-    jdis = jm_setDx_1__hI((this), (l_dx))
-    IF (jexc <> 0) THEN
-        AdjustedImageAnimation__m_init_2__pII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setDy_1__hI((this), (l_dy))
-    IF (jexc <> 0) THEN
-        AdjustedImageAnimation__m_init_2__pII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setDx_1__hI((this), (l_dx))
+        IF (jexc <> 0) THEN
+            AdjustedImageAnimation__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setDy_1__hI((this), (l_dy))
+        IF (jexc <> 0) THEN
+            AdjustedImageAnimation__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageAnimation__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,37 +91,37 @@ FUNCTION AdjustedImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_grap
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = ImageAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedImageAnimation__uget_dx((this)))), ji((l_y + AdjustedImageAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AdjustedImageAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedImageAnimation__uget_dx((this)))), ji((l_y + AdjustedImageAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AdjustedImageAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageAnimation__m_setDx_1__pI&& (this AS _INTEGER64, p_dx AS _INTEGER64)
     DIM l_dx AS _INTEGER64
     l_dx = p_dx
-    jdis = AdjustedImageAnimation__uset_dx((this), (l_dx))
+        jdis = AdjustedImageAnimation__uset_dx((this), (l_dx))
     AdjustedImageAnimation__m_setDx_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageAnimation__m_getDx_0&& (this AS _INTEGER64)
-    AdjustedImageAnimation__m_getDx_0 = AdjustedImageAnimation__uget_dx((this))
-    EXIT FUNCTION
+        AdjustedImageAnimation__m_getDx_0 = AdjustedImageAnimation__uget_dx((this))
+        EXIT FUNCTION
     AdjustedImageAnimation__m_getDx_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageAnimation__m_setDy_1__pI&& (this AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_dy AS _INTEGER64
     l_dy = p_dy
-    jdis = AdjustedImageAnimation__uset_dy((this), (l_dy))
+        jdis = AdjustedImageAnimation__uset_dy((this), (l_dy))
     AdjustedImageAnimation__m_setDy_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageAnimation__m_getDy_0&& (this AS _INTEGER64)
-    AdjustedImageAnimation__m_getDy_0 = AdjustedImageAnimation__uget_dy((this))
-    EXIT FUNCTION
+        AdjustedImageAnimation__m_getDy_0 = AdjustedImageAnimation__uget_dy((this))
+        EXIT FUNCTION
     AdjustedImageAnimation__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION

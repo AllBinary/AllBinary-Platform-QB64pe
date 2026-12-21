@@ -40,12 +40,12 @@ FUNCTION ABCustomGaugeItem__init_5&& (this AS _INTEGER64, p_label AS _INTEGER64,
     l_initialValue = p_initialValue
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = ABCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        ABCustomGaugeItem__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ABCustomGaugeItem__initFields((this))
+        jdis = ABCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            ABCustomGaugeItem__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ABCustomGaugeItem__initFields((this))
     ABCustomGaugeItem__init_5 = 0
     EXIT FUNCTION
 END FUNCTION

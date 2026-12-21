@@ -43,13 +43,13 @@ FUNCTION GenericViewTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GenericViewTag__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(GenericViewTag__uget_logUtil((this)), jgetf_START(GenericViewTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(GenericViewTag__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            GenericViewTag__init_0 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(GenericViewTag__uget_logUtil((this)), jgetf_START(GenericViewTag__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(GenericViewTag__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                GenericViewTag__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     GenericViewTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,24 +68,24 @@ END FUNCTION
 FUNCTION GenericViewTag__m_setOutput_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = GenericViewTag__uset_output((this), (l_value))
-    jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(InputOutputTypeData__s_getInstance_0), GenericViewTag__uget_output((this)))
-    IF (jexc <> 0) THEN
-        GenericViewTag__m_setOutput_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GenericViewTag__uset_output((this), (l_value))
+        jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(InputOutputTypeData__s_getInstance_0), GenericViewTag__uget_output((this)))
+        IF (jexc <> 0) THEN
+            GenericViewTag__m_setOutput_1__pS = 0
+            EXIT FUNCTION
+        END IF
     GenericViewTag__m_setOutput_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericViewTag__m_setFile_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = GenericViewTag__uset_file((this), (l_value))
-    jdis = jm_put_2__hUS(jm_getPropertiesHashMap_0((this)), jgetf_FILE(InputOutputTypeData__s_getInstance_0), GenericViewTag__uget_file((this)))
-    IF (jexc <> 0) THEN
-        GenericViewTag__m_setFile_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GenericViewTag__uset_file((this), (l_value))
+        jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), jgetf_FILE(InputOutputTypeData__s_getInstance_0), GenericViewTag__uget_file((this)))
+        IF (jexc <> 0) THEN
+            GenericViewTag__m_setFile_1__pS = 0
+            EXIT FUNCTION
+        END IF
     GenericViewTag__m_setFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

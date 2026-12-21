@@ -55,20 +55,20 @@ END FUNCTION
 FUNCTION DirectoryBooleanFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    DirectoryBooleanFileVisitor__m_visit_1__pO = jm_visit_1__hO((this), (l_anyType))
-    EXIT FUNCTION
+        DirectoryBooleanFileVisitor__m_visit_1__pO = jm_visit_1__hO((this), (l_anyType))
+        EXIT FUNCTION
     DirectoryBooleanFileVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DirectoryBooleanFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-    IF (jm_isDirectory_0((l_file)) <> 0) THEN
-        DirectoryBooleanFileVisitor__m_visit_1__pO = 1
+        IF (jm_isDirectory_0((l_file)) <> 0) THEN
+            DirectoryBooleanFileVisitor__m_visit_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        DirectoryBooleanFileVisitor__m_visit_1__pO = 0
         EXIT FUNCTION
-    END IF
-    DirectoryBooleanFileVisitor__m_visit_1__pO = 0
-    EXIT FUNCTION
     DirectoryBooleanFileVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

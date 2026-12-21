@@ -110,11 +110,11 @@ FUNCTION GameSkillType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GameSkillType__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GameSkillType__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GameSkillType__init_1 = 0
+            EXIT FUNCTION
+        END IF
     GameSkillType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,21 +131,21 @@ FUNCTION GameSkillType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameSkillType__m_getName_0&& (this AS _INTEGER64)
-    GameSkillType__m_getName_0 = GameSkillType__uget_name((this))
-    EXIT FUNCTION
+        GameSkillType__m_getName_0 = GameSkillType__uget_name((this))
+        EXIT FUNCTION
     GameSkillType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameSkillType__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = GameSkillType__uset_name((this), (l_name))
+        jdis = GameSkillType__uset_name((this), (l_name))
     GameSkillType__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameSkillType__m_toString_0&& (this AS _INTEGER64)
-    GameSkillType__m_toString_0 = jr_concat(GameSkillType__uget_SPELL_GAME_SKILL_TYPE((this)), jm_getName_0((this)))
-    EXIT FUNCTION
+        GameSkillType__m_toString_0 = jr_concat(GameSkillType__uget_SPELL_GAME_SKILL_TYPE((this)), jm_getName_0((this)))
+        EXIT FUNCTION
     GameSkillType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

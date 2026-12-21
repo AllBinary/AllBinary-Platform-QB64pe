@@ -42,8 +42,8 @@ FUNCTION MathVector__init_2&& (this AS _INTEGER64, p_magnitudeBasicDecimal AS _I
         EXIT FUNCTION
     END IF
     jdis = MathVector__initFields((this))
-    jdis = MathVector__uset_magnitudeBasicDecimal((this), (l_magnitudeBasicDecimal))
-    jdis = MathVector__uset_direction((this), (l_direction))
+        jdis = MathVector__uset_magnitudeBasicDecimal((this), (l_magnitudeBasicDecimal))
+        jdis = MathVector__uset_direction((this), (l_direction))
     MathVector__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,20 +60,20 @@ FUNCTION MathVector__new_2&& (p_magnitudeBasicDecimal AS _INTEGER64, p_direction
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MathVector__m_getMagnitude_0&& (this AS _INTEGER64)
-    MathVector__m_getMagnitude_0 = MathVector__uget_magnitudeBasicDecimal((this))
-    EXIT FUNCTION
+        MathVector__m_getMagnitude_0 = MathVector__uget_magnitudeBasicDecimal((this))
+        EXIT FUNCTION
     MathVector__m_getMagnitude_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MathVector__m_getDirection_0&& (this AS _INTEGER64)
-    MathVector__m_getDirection_0 = MathVector__uget_direction((this))
-    EXIT FUNCTION
+        MathVector__m_getDirection_0 = MathVector__uget_direction((this))
+        EXIT FUNCTION
     MathVector__m_getDirection_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MathVector__m_getResult_0&& (this AS _INTEGER64)
-    MathVector__m_getResult_0 = MathVector__uget_resultBasicDecimal((this))
-    EXIT FUNCTION
+        MathVector__m_getResult_0 = MathVector__uget_resultBasicDecimal((this))
+        EXIT FUNCTION
     MathVector__m_getResult_0 = 0
     EXIT FUNCTION
 END FUNCTION

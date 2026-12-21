@@ -66,8 +66,8 @@ FUNCTION AdvertisementSearchData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AdvertisementSearchData__s_getInstance_0&&
     jdis = AdvertisementSearchData__clinit
-    AdvertisementSearchData__s_getInstance_0 = AdvertisementSearchData__sget_instance
-    EXIT FUNCTION
+        AdvertisementSearchData__s_getInstance_0 = AdvertisementSearchData__sget_instance
+        EXIT FUNCTION
     AdvertisementSearchData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

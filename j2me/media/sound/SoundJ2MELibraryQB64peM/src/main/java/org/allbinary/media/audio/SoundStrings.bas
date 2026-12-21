@@ -97,8 +97,8 @@ FUNCTION SoundStrings__new_0&&
 END FUNCTION
 FUNCTION SoundStrings__s_getInstance_0&&
     jdis = SoundStrings__clinit
-    SoundStrings__s_getInstance_0 = SoundStrings__sget_instance
-    EXIT FUNCTION
+        SoundStrings__s_getInstance_0 = SoundStrings__sget_instance
+        EXIT FUNCTION
     SoundStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

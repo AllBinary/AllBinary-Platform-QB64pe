@@ -110,13 +110,13 @@ END FUNCTION
 FUNCTION InitDb__m_setHelper_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = InitDb__uset_anyType((this), (l_anyType))
+        jdis = InitDb__uset_anyType((this), (l_anyType))
     InitDb__m_setHelper_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitDb__m_getHelper_0&& (this AS _INTEGER64)
-    InitDb__m_getHelper_0 = InitDb__uget_anyType((this))
-    EXIT FUNCTION
+        InitDb__m_getHelper_0 = InitDb__uget_anyType((this))
+        EXIT FUNCTION
     InitDb__m_getHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -125,33 +125,33 @@ FUNCTION InitDb__m_getHostName_0&& (this AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_GET_HOST_NAME((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            InitDb__m_getHostName_0 = l_result
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            InitDb__m_getHostName_0 = 0
+            EXIT FUNCTION
         END IF
-        l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_GET_HOST_NAME((this)), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InitDb__m_getHostName_0 = 0
+            EXIT FUNCTION
         END IF
-        l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        InitDb__m_getHostName_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        InitDb__m_getHostName_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InitDb__m_getHostName_0 = 0
-        EXIT FUNCTION
-    END IF
     InitDb__m_getHostName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -160,33 +160,33 @@ FUNCTION InitDb__m_addUsers_0&& (this AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_ADD_USERS((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            InitDb__m_addUsers_0 = jm_booleanValue_0((l_result))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            InitDb__m_addUsers_0 = 0
+            EXIT FUNCTION
         END IF
-        l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_ADD_USERS((this)), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InitDb__m_addUsers_0 = 0
+            EXIT FUNCTION
         END IF
-        l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        InitDb__m_addUsers_0 = jm_booleanValue_0((l_result))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        InitDb__m_addUsers_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InitDb__m_addUsers_0 = 0
-        EXIT FUNCTION
-    END IF
     InitDb__m_addUsers_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -195,33 +195,33 @@ FUNCTION InitDb__m_addDatabases_0&& (this AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_ADD_DATABASES((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            InitDb__m_addDatabases_0 = jm_booleanValue_0((l_result))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            InitDb__m_addDatabases_0 = 0
+            EXIT FUNCTION
         END IF
-        l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_ADD_DATABASES((this)), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InitDb__m_addDatabases_0 = 0
+            EXIT FUNCTION
         END IF
-        l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        InitDb__m_addDatabases_0 = jm_booleanValue_0((l_result))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        InitDb__m_addDatabases_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InitDb__m_addDatabases_0 = 0
-        EXIT FUNCTION
-    END IF
     InitDb__m_addDatabases_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -230,33 +230,33 @@ FUNCTION InitDb__m_addTables_0&& (this AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_ADD_TABLES((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            InitDb__m_addTables_0 = jm_booleanValue_0((l_result))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            InitDb__m_addTables_0 = 0
+            EXIT FUNCTION
         END IF
-        l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_ADD_TABLES((this)), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InitDb__m_addTables_0 = 0
+            EXIT FUNCTION
         END IF
-        l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        InitDb__m_addTables_0 = jm_booleanValue_0((l_result))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        InitDb__m_addTables_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InitDb__m_addTables_0 = 0
-        EXIT FUNCTION
-    END IF
     InitDb__m_addTables_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -265,33 +265,33 @@ FUNCTION InitDb__m_useTemporaryMainPath_0&& (this AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_TEMP_MAIN_PATH((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            InitDb__m_useTemporaryMainPath_0 = jm_booleanValue_0((l_result))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            InitDb__m_useTemporaryMainPath_0 = 0
+            EXIT FUNCTION
         END IF
-        l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_TEMP_MAIN_PATH((this)), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InitDb__m_useTemporaryMainPath_0 = 0
+            EXIT FUNCTION
         END IF
-        l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        InitDb__m_useTemporaryMainPath_0 = jm_booleanValue_0((l_result))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        InitDb__m_useTemporaryMainPath_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InitDb__m_useTemporaryMainPath_0 = 0
-        EXIT FUNCTION
-    END IF
     InitDb__m_useTemporaryMainPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -300,33 +300,33 @@ FUNCTION InitDb__m_useNormalMainPath_0&& (this AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_dynamicClass = jr_classNameOf(InitDb__uget_anyType((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_MAIN_PATH((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            InitDb__m_useNormalMainPath_0 = jm_booleanValue_0((l_result))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            InitDb__m_useNormalMainPath_0 = 0
+            EXIT FUNCTION
         END IF
-        l_method = jm_getMethod_2__hSN((l_dynamicClass), InitDb__uget_METHOD_CALL_MAIN_PATH((this)), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InitDb__m_useNormalMainPath_0 = 0
+            EXIT FUNCTION
         END IF
-        l_result = jm_invoke_2__hON((l_method), InitDb__uget_anyType((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        InitDb__m_useNormalMainPath_0 = jm_booleanValue_0((l_result))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        InitDb__m_useNormalMainPath_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InitDb__m_useNormalMainPath_0 = 0
-        EXIT FUNCTION
-    END IF
     InitDb__m_useNormalMainPath_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION TouchScreenType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TouchScreenType__initFields((this))
-    jdis = TouchScreenType__uset_name((this), (l_name))
+        jdis = TouchScreenType__uset_name((this), (l_name))
     TouchScreenType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,14 +57,14 @@ FUNCTION TouchScreenType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchScreenType__m_getName_0&& (this AS _INTEGER64)
-    TouchScreenType__m_getName_0 = TouchScreenType__uget_name((this))
-    EXIT FUNCTION
+        TouchScreenType__m_getName_0 = TouchScreenType__uget_name((this))
+        EXIT FUNCTION
     TouchScreenType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchScreenType__m_toString_0&& (this AS _INTEGER64)
-    TouchScreenType__m_toString_0 = jm_getName_0((this))
-    EXIT FUNCTION
+        TouchScreenType__m_toString_0 = jm_getName_0((this))
+        EXIT FUNCTION
     TouchScreenType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

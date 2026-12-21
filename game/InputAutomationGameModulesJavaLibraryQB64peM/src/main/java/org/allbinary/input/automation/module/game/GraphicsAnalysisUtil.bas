@@ -81,44 +81,45 @@ FUNCTION GraphicsAnalysisUtil__s_getNominator_4__pOOOO&& (p_bufferedImage AS _IN
     l_min_x = p_min_x
     l_max_x = p_max_x
     l_y = p_y
-    l_index = jm_intValue_0((l_max_x))
-    jfirst_N67176 = -1
-    DO
-        IF (NOT jfirst_N67176) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67176 = 0
-        IF (NOT (l_index > jm_intValue_0((l_min_x)))) THEN
-            EXIT DO
-        END IF
-        l_colorInteger = Integer__s_valueOf_1__hU(jm_getRGB_2__hII((l_bufferedImage), (l_index), jm_intValue_0((l_y))))
+        
+            l_index = jm_intValue_0((l_max_x))
+            jfirst_N67176 = -1
+            DO
+                IF (NOT jfirst_N67176) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N67176 = 0
+                IF (NOT (l_index > jm_intValue_0((l_min_x)))) THEN
+                    EXIT DO
+                END IF
+            l_colorInteger = Integer__s_valueOf_1__hU(jm_getRGB_2__hII((l_bufferedImage), (l_index), jm_intValue_0((l_y))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_automaticCacheInterface = ColorCacheFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_colorCacheable = jm_get_1__hO((l_automaticCacheInterface), (l_colorInteger))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_color = jm_getColor_0((l_colorCacheable))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (((jm_getRed_0((l_color)) < GraphicsAnalysisUtil__sget_MAX) _ANDALSO (jm_getGreen_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) _ANDALSO (jm_getBlue_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) THEN
+            ELSE
+                GraphicsAnalysisUtil__s_getNominator_4__pOOOO = jl2d(ji((l_index - jm_intValue_0((l_min_x)))))
+                EXIT FUNCTION
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_automaticCacheInterface = ColorCacheFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_colorCacheable = jm_get_1__hO((l_automaticCacheInterface), (l_colorInteger))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_color = jm_getColor_0((l_colorCacheable))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (((jm_getRed_0((l_color)) < GraphicsAnalysisUtil__sget_MAX) _ANDALSO (jm_getGreen_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) _ANDALSO (jm_getBlue_0((l_color)) < GraphicsAnalysisUtil__sget_MAX)) THEN
-        ELSE
-            GraphicsAnalysisUtil__s_getNominator_4__pOOOO = jl2d(ji((l_index - jm_intValue_0((l_min_x)))))
+            GraphicsAnalysisUtil__s_getNominator_4__pOOOO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GraphicsAnalysisUtil__s_getNominator_4__pOOOO = 0
+        GraphicsAnalysisUtil__s_getNominator_4__pOOOO = jd(0.0#)
         EXIT FUNCTION
-    END IF
-    GraphicsAnalysisUtil__s_getNominator_4__pOOOO = jd(0.0#)
-    EXIT FUNCTION
     GraphicsAnalysisUtil__s_getNominator_4__pOOOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -56,8 +56,8 @@ FUNCTION FilePathData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FilePathData__s_getInstance_0&&
     jdis = FilePathData__clinit
-    FilePathData__s_getInstance_0 = FilePathData__sget_instance
-    EXIT FUNCTION
+        FilePathData__s_getInstance_0 = FilePathData__sget_instance
+        EXIT FUNCTION
     FilePathData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

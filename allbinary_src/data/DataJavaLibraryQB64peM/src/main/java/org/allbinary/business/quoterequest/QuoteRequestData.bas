@@ -76,8 +76,8 @@ FUNCTION QuoteRequestData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION QuoteRequestData__s_getInstance_0&&
     jdis = QuoteRequestData__clinit
-    QuoteRequestData__s_getInstance_0 = QuoteRequestData__sget_instance
-    EXIT FUNCTION
+        QuoteRequestData__s_getInstance_0 = QuoteRequestData__sget_instance
+        EXIT FUNCTION
     QuoteRequestData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

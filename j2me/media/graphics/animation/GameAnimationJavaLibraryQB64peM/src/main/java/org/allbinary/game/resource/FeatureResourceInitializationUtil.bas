@@ -72,8 +72,8 @@ FUNCTION FeatureResourceInitializationUtil__new_0&&
 END FUNCTION
 FUNCTION FeatureResourceInitializationUtil__s_getInstance_0&&
     jdis = FeatureResourceInitializationUtil__clinit
-    FeatureResourceInitializationUtil__s_getInstance_0 = FeatureResourceInitializationUtil__sget_instance
-    EXIT FUNCTION
+        FeatureResourceInitializationUtil__s_getInstance_0 = FeatureResourceInitializationUtil__sget_instance
+        EXIT FUNCTION
     FeatureResourceInitializationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,31 +82,31 @@ FUNCTION FeatureResourceInitializationUtil__m_init_1__pI&& (this AS _INTEGER64, 
     DIM l_commonStrings AS _INTEGER64
     DIM l_featuredResourceFactory AS _INTEGER64
     l_level = p_level
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FeatureResourceInitializationUtil__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(FeatureResourceInitializationUtil__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        FeatureResourceInitializationUtil__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_featuredResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FeatureResourceInitializationUtil__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_1__hI((l_featuredResourceFactory), (l_level))
-    IF (jexc <> 0) THEN
-        FeatureResourceInitializationUtil__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_1__hI(FeaturedResourceRelativeRelationshipFactory__s_getInstance_0, (l_level))
-    IF (jexc <> 0) THEN
-        FeatureResourceInitializationUtil__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FeatureResourceInitializationUtil__m_init_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(FeatureResourceInitializationUtil__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            FeatureResourceInitializationUtil__m_init_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        l_featuredResourceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FeatureResourceInitializationUtil__m_init_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_1__hI((l_featuredResourceFactory), (l_level))
+        IF (jexc <> 0) THEN
+            FeatureResourceInitializationUtil__m_init_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_1__hI(FeaturedResourceRelativeRelationshipFactory__s_getInstance_0, (l_level))
+        IF (jexc <> 0) THEN
+            FeatureResourceInitializationUtil__m_init_1__pI = 0
+            EXIT FUNCTION
+        END IF
     FeatureResourceInitializationUtil__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

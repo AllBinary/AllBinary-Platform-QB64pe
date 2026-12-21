@@ -45,8 +45,8 @@ FUNCTION TextureAttributePointerVBOOpenGLProcessor__initFields&& (this AS _INTEG
 END FUNCTION
 FUNCTION TextureAttributePointerVBOOpenGLProcessor__s_getInstance_0&&
     jdis = TextureAttributePointerVBOOpenGLProcessor__clinit
-    TextureAttributePointerVBOOpenGLProcessor__s_getInstance_0 = TextureAttributePointerVBOOpenGLProcessor__sget_instance
-    EXIT FUNCTION
+        TextureAttributePointerVBOOpenGLProcessor__s_getInstance_0 = TextureAttributePointerVBOOpenGLProcessor__sget_instance
+        EXIT FUNCTION
     TextureAttributePointerVBOOpenGLProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,11 +77,11 @@ FUNCTION TextureAttributePointerVBOOpenGLProcessor__m_process_2__pOO&& (this AS 
     DIM l_anyType AS _INTEGER64
     l_gl = p_gl
     l_anyType = p_anyType
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TextureAttributePointerVBOOpenGLProcessor__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TextureAttributePointerVBOOpenGLProcessor__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     TextureAttributePointerVBOOpenGLProcessor__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

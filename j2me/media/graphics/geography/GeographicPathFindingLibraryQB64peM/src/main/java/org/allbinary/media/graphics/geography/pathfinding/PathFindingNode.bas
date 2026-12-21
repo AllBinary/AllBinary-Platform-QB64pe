@@ -52,19 +52,19 @@ FUNCTION PathFindingNode__init_2&& (this AS _INTEGER64, p_parent AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = PathFindingNode__initFields((this))
-    jdis = PathFindingNode__uset_parent((this), (l_parent))
-    jdis = jm_setGeographicMapCellPositionP_1__hO((this), (l_geographicMapCellPosition))
-    IF (jexc <> 0) THEN
-        PathFindingNode__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    IF (PathFindingNode__uget_geographicMapCellPosition((this)) = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) THEN
-        jdis = jthrow(Exception__new_1(jr_str("No GeographicMapCellPosition")))
+        jdis = PathFindingNode__uset_parent((this), (l_parent))
+        jdis = jm_setGeographicMapCellPositionP_1__hO((this), (l_geographicMapCellPosition))
         IF (jexc <> 0) THEN
             PathFindingNode__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (PathFindingNode__uget_geographicMapCellPosition((this)) = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) THEN
+            jdis = jthrow(Exception__new_1(jr_str("No GeographicMapCellPosition")))
+            IF (jexc <> 0) THEN
+                PathFindingNode__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     PathFindingNode__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,71 +81,71 @@ FUNCTION PathFindingNode__new_2&& (p_parent AS _INTEGER64, p_geographicMapCellPo
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNode__m_getParentP_0&& (this AS _INTEGER64)
-    PathFindingNode__m_getParentP_0 = PathFindingNode__uget_parent((this))
-    EXIT FUNCTION
+        PathFindingNode__m_getParentP_0 = PathFindingNode__uget_parent((this))
+        EXIT FUNCTION
     PathFindingNode__m_getParentP_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNode__m_setGeographicMapCellPositionP_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    jdis = PathFindingNode__uset_geographicMapCellPosition((this), (l_geographicMapCellPosition))
+        jdis = PathFindingNode__uset_geographicMapCellPosition((this), (l_geographicMapCellPosition))
     PathFindingNode__m_setGeographicMapCellPositionP_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PathFindingNode__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_pathFindingNode AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        PathFindingNode__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
-    IF (jexc <> 0) THEN
-        PathFindingNode__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON_SEP(CommonLabels__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        PathFindingNode__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Path: "))
-    IF (jexc <> 0) THEN
-        PathFindingNode__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(PathFindingNode__uget_geographicMapCellPosition((this))))
-    IF (jexc <> 0) THEN
-        PathFindingNode__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_pathFindingNode = jm_getParentP_0((this))
-    IF (jexc <> 0) THEN
-        PathFindingNode__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO WHILE (l_pathFindingNode <> 0)
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jgetf_geographicMapCellPosition((l_pathFindingNode))))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            PathFindingNode__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+        jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            PathFindingNode__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        l_pathFindingNode = jm_getParentP_0((l_pathFindingNode))
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON_SEP(CommonLabels__s_getInstance_0))
         IF (jexc <> 0) THEN
-            EXIT DO
+            PathFindingNode__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PathFindingNode__m_toString_0 = 0
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Path: "))
+        IF (jexc <> 0) THEN
+            PathFindingNode__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(PathFindingNode__uget_geographicMapCellPosition((this))))
+        IF (jexc <> 0) THEN
+            PathFindingNode__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_pathFindingNode = jm_getParentP_0((this))
+        IF (jexc <> 0) THEN
+            PathFindingNode__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        DO WHILE (l_pathFindingNode <> 0)
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jgetf_geographicMapCellPosition((l_pathFindingNode))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_pathFindingNode = jm_getParentP_0((l_pathFindingNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+        LOOP
+        IF (jexc <> 0) THEN
+            PathFindingNode__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        PathFindingNode__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    PathFindingNode__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     PathFindingNode__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

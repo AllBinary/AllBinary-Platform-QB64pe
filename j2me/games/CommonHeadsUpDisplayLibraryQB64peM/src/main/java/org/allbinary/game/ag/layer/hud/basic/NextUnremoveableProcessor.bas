@@ -40,7 +40,7 @@ FUNCTION NextUnremoveableProcessor__init_1&& (this AS _INTEGER64, p_updateMeasur
         EXIT FUNCTION
     END IF
     jdis = NextUnremoveableProcessor__initFields((this))
-    jdis = NextUnremoveableProcessor__uset_updateMeasurementProcessor((this), (l_updateMeasurementProcessor))
+        jdis = NextUnremoveableProcessor__uset_updateMeasurementProcessor((this), (l_updateMeasurementProcessor))
     NextUnremoveableProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION NextUnremoveableProcessor__new_1&& (p_updateMeasurementProcessor AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NextUnremoveableProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_setNextUnremoveableProcess_0(NextUnremoveableProcessor__uget_updateMeasurementProcessor((this)))
-    IF (jexc <> 0) THEN
-        NextUnremoveableProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setNextUnremoveableProcess_0(NextUnremoveableProcessor__uget_updateMeasurementProcessor((this)))
+        IF (jexc <> 0) THEN
+            NextUnremoveableProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     NextUnremoveableProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

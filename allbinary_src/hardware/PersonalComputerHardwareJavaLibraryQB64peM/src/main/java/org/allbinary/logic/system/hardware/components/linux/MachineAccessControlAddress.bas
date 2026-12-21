@@ -55,14 +55,14 @@ END FUNCTION
 FUNCTION MachineAccessControlAddress__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    MachineAccessControlAddress__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        MachineAccessControlAddress__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     MachineAccessControlAddress__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MachineAccessControlAddress__m_toString_0&& (this AS _INTEGER64)
-    MachineAccessControlAddress__m_toString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        MachineAccessControlAddress__m_toString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     MachineAccessControlAddress__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

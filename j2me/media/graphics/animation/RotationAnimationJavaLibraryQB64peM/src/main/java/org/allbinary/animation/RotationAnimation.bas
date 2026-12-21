@@ -48,14 +48,14 @@ FUNCTION RotationAnimation__init_3&& (this AS _INTEGER64, p_angleInfo AS _INTEGE
     l_angleInfo = p_angleInfo
     l_circularIndexUtil = p_circularIndexUtil
     l_animationBehavior = p_animationBehavior
-    jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        RotationAnimation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RotationAnimation__initFields((this))
-    jdis = RotationAnimation__uset_angleInfo((this), (l_angleInfo))
-    jdis = RotationAnimation__uset_circularIndexUtil((this), (l_circularIndexUtil))
+        jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            RotationAnimation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RotationAnimation__initFields((this))
+        jdis = RotationAnimation__uset_angleInfo((this), (l_angleInfo))
+        jdis = RotationAnimation__uset_circularIndexUtil((this), (l_circularIndexUtil))
     RotationAnimation__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,20 +80,20 @@ FUNCTION RotationAnimation__m_previousRotationX_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_nextRotation_0&& (this AS _INTEGER64)
-    jdis = jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo((this)), jm_next_0(RotationAnimation__uget_circularIndexUtil((this))))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_nextRotation_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo((this)), jm_next_0(RotationAnimation__uget_circularIndexUtil((this))))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_nextRotation_0 = 0
+            EXIT FUNCTION
+        END IF
     RotationAnimation__m_nextRotation_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_previousRotation_0&& (this AS _INTEGER64)
-    jdis = jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo((this)), jm_previous_0(RotationAnimation__uget_circularIndexUtil((this))))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_previousRotation_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo((this)), jm_previous_0(RotationAnimation__uget_circularIndexUtil((this))))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_previousRotation_0 = 0
+            EXIT FUNCTION
+        END IF
     RotationAnimation__m_previousRotation_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,21 +109,21 @@ FUNCTION RotationAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _
     DIM l_index AS _INTEGER64
     DIM l_newFrame AS _INTEGER64
     l_index = p_index
-    jdis = jm_setIndex_1__hI(RotationAnimation__uget_circularIndexUtil((this)), (l_index))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_newFrame = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo((this)), (l_newFrame))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setIndex_1__hI(RotationAnimation__uget_circularIndexUtil((this)), (l_index))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        l_newFrame = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo((this)), (l_newFrame))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
     RotationAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,73 +131,73 @@ FUNCTION RotationAnimation__m_setFrameByDirection_1__pO&& (this AS _INTEGER64, p
     DIM l_direction AS _INTEGER64
     DIM l_angle AS _INTEGER64
     l_direction = p_direction
-    l_angle = jm_getFrameAngle_1__hO(RotationAnimation__uget_directionUtil((this)), (l_direction))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_setFrameByDirection_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_setFrameByDirection_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_angle = jm_getFrameAngle_1__hO(RotationAnimation__uget_directionUtil((this)), (l_direction))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_setFrameByDirection_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_setFrameByDirection_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RotationAnimation__m_setFrameByDirection_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_setFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-    jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_setFrameToAngle_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_adjustFrameToAngle_1__hO((this), (l_angle))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_setFrameToAngle_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RotationAnimation__m_setFrameToAngle_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_adjustFrameToAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-    jdis = jm_adjustFrame_1__hI((this), jm_getValue_0((l_angle)))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_adjustFrameToAngle_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_adjustFrame_1__hI((this), jm_getValue_0((l_angle)))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_adjustFrameToAngle_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RotationAnimation__m_adjustFrameToAngle_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_adjustFrame_1__pI&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-    jdis = jm_setFrame_1__hI((this), jm_getFrameForAngle_2__hII(RotationAnimation__uget_frameUtil((this)), (l_angle), jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(RotationAnimation__uget_angleInfo((this))))))
-    IF (jexc <> 0) THEN
-        RotationAnimation__m_adjustFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setFrame_1__hI((this), jm_getFrameForAngle_2__hII(RotationAnimation__uget_frameUtil((this)), (l_angle), jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(RotationAnimation__uget_angleInfo((this))))))
+        IF (jexc <> 0) THEN
+            RotationAnimation__m_adjustFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
     RotationAnimation__m_adjustFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_getFrame_0&& (this AS _INTEGER64)
-    RotationAnimation__m_getFrame_0 = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil((this)))
-    EXIT FUNCTION
+        RotationAnimation__m_getFrame_0 = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil((this)))
+        EXIT FUNCTION
     RotationAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_getSize_0&& (this AS _INTEGER64)
-    RotationAnimation__m_getSize_0 = jm_getSize_0(RotationAnimation__uget_circularIndexUtil((this)))
-    EXIT FUNCTION
+        RotationAnimation__m_getSize_0 = jm_getSize_0(RotationAnimation__uget_circularIndexUtil((this)))
+        EXIT FUNCTION
     RotationAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_getAngleInfoP_0&& (this AS _INTEGER64)
-    RotationAnimation__m_getAngleInfoP_0 = RotationAnimation__uget_angleInfo((this))
-    EXIT FUNCTION
+        RotationAnimation__m_getAngleInfoP_0 = RotationAnimation__uget_angleInfo((this))
+        EXIT FUNCTION
     RotationAnimation__m_getAngleInfoP_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RotationAnimation__m_toString_0&& (this AS _INTEGER64)
-    RotationAnimation__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, IndexedAnimation__m_toString_0((this))), jr_str("circularIndexUtil: ")), jm_toString_0(RotationAnimation__uget_circularIndexUtil((this)))), jr_str("angleInfo: ")), jm_toString_0(RotationAnimation__uget_angleInfo((this)))))
-    EXIT FUNCTION
+        RotationAnimation__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, IndexedAnimation__m_toString_0((this))), jr_str("circularIndexUtil: ")), jm_toString_0(RotationAnimation__uget_circularIndexUtil((this)))), jr_str("angleInfo: ")), jm_toString_0(RotationAnimation__uget_angleInfo((this)))))
+        EXIT FUNCTION
     RotationAnimation__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

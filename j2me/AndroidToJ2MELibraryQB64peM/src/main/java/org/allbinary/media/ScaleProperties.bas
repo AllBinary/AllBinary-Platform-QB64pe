@@ -66,8 +66,8 @@ FUNCTION ScaleProperties__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScaleProperties__m_toString_0&& (this AS _INTEGER64)
-    ScaleProperties__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0, jgetf_COLON_SEP(CommonLabels__s_getInstance_0)), ScaleProperties__uget_shouldScale((this))), jr_str("scaleX: ")), ScaleProperties__uget_scaleX((this))), jr_str("scaleY: ")), ScaleProperties__uget_scaleY((this))), jr_str("scaleWidth: ")), ScaleProperties__uget_scaleWidth((this))), jr_str("scaleHeight: ")), ScaleProperties__uget_scaleHeight((this))))
-    EXIT FUNCTION
+        ScaleProperties__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0, jgetf_COLON_SEP(CommonLabels__s_getInstance_0)), ScaleProperties__uget_shouldScale((this))), jr_str("scaleX: ")), ScaleProperties__uget_scaleX((this))), jr_str("scaleY: ")), ScaleProperties__uget_scaleY((this))), jr_str("scaleWidth: ")), ScaleProperties__uget_scaleWidth((this))), jr_str("scaleHeight: ")), ScaleProperties__uget_scaleHeight((this))))
+        EXIT FUNCTION
     ScaleProperties__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -61,35 +61,35 @@ FUNCTION DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO&& (this AS _
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    l_visitorCanBeNull = jm_get_1__hO((l_hashtable), BasicAI__sget_AI_VISITOR)
-    IF (jexc <> 0) THEN
-        DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_visitorCanBeNull = 0) THEN
-        l_visitorCanBeNull = ThrustAIVisitorFactory__s_getInstance_0
+        l_visitorCanBeNull = jm_get_1__hO((l_hashtable), BasicAI__sget_AI_VISITOR)
         IF (jexc <> 0) THEN
             DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_hashtable2 = jm_getInstance_0(BasicProbabilityAIDataFactory__new_0)
-    IF (jexc <> 0) THEN
-        DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
+        IF (l_visitorCanBeNull = 0) THEN
+            l_visitorCanBeNull = ThrustAIVisitorFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_hashtable2 = jm_getInstance_0(BasicProbabilityAIDataFactory__new_0)
+        IF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hUU((l_hashtable2), BasicAI__sget_AI_VISITOR, LastKeyAIVisitorFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_artificialIntelligenceInterface = jm_getInstance_3__hOOO(BasicRandomAIFactory__new_0, (l_hashtable2), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = DiveAndDirectionalTrackingAI__new_4((l_ownerLayerInterface), (l_artificialIntelligenceInterface), (l_gameInput), (l_visitorCanBeNull))
         EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hUU((l_hashtable2), BasicAI__sget_AI_VISITOR, LastKeyAIVisitorFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_artificialIntelligenceInterface = jm_getInstance_3__hOOO(BasicRandomAIFactory__new_0, (l_hashtable2), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = DiveAndDirectionalTrackingAI__new_4((l_ownerLayerInterface), (l_artificialIntelligenceInterface), (l_gameInput), (l_visitorCanBeNull))
-    EXIT FUNCTION
     DiveAndDirectionalTrackingAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

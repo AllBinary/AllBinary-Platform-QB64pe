@@ -72,8 +72,8 @@ FUNCTION AxisMathVectorUtil__new_0&&
 END FUNCTION
 FUNCTION AxisMathVectorUtil__s_getInstance_0&&
     jdis = AxisMathVectorUtil__clinit
-    AxisMathVectorUtil__s_getInstance_0 = AxisMathVectorUtil__sget_instance
-    EXIT FUNCTION
+        AxisMathVectorUtil__s_getInstance_0 = AxisMathVectorUtil__sget_instance
+        EXIT FUNCTION
     AxisMathVectorUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,8 +82,8 @@ FUNCTION AxisMathVectorUtil__m_calculateX_2__pLI&& (this AS _INTEGER64, p_magnit
     DIM l_angle AS _INTEGER64
     l_magnitude = p_magnitude
     l_angle = p_angle
-    AxisMathVectorUtil__m_calculateX_2__pLI = jldiv(jlmul((l_magnitude), jm_cos_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable((this)), (l_angle))), 10)
-    EXIT FUNCTION
+        AxisMathVectorUtil__m_calculateX_2__pLI = jldiv(jlmul((l_magnitude), jm_cos_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable((this)), (l_angle))), 10)
+        EXIT FUNCTION
     AxisMathVectorUtil__m_calculateX_2__pLI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,8 +92,8 @@ FUNCTION AxisMathVectorUtil__m_calculateY_2__pLI&& (this AS _INTEGER64, p_magnit
     DIM l_angle AS _INTEGER64
     l_magnitude = p_magnitude
     l_angle = p_angle
-    AxisMathVectorUtil__m_calculateY_2__pLI = jldiv(jlmul((l_magnitude), jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable((this)), (l_angle))), 10)
-    EXIT FUNCTION
+        AxisMathVectorUtil__m_calculateY_2__pLI = jldiv(jlmul((l_magnitude), jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable((this)), (l_angle))), 10)
+        EXIT FUNCTION
     AxisMathVectorUtil__m_calculateY_2__pLI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,8 +102,8 @@ FUNCTION AxisMathVectorUtil__m_calculateZ_2__pLI&& (this AS _INTEGER64, p_magnit
     DIM l_otherAngle AS _INTEGER64
     l_magnitude = p_magnitude
     l_otherAngle = p_otherAngle
-    AxisMathVectorUtil__m_calculateZ_2__pLI = jldiv(jlmul((l_magnitude), jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable((this)), (l_otherAngle))), 10)
-    EXIT FUNCTION
+        AxisMathVectorUtil__m_calculateZ_2__pLI = jldiv(jlmul((l_magnitude), jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable((this)), (l_otherAngle))), 10)
+        EXIT FUNCTION
     AxisMathVectorUtil__m_calculateZ_2__pLI = 0
     EXIT FUNCTION
 END FUNCTION

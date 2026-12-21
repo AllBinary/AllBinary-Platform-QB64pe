@@ -60,8 +60,8 @@ FUNCTION NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO&& (this AS _INTEG
     l_artificialIntelligenceInterface = p_artificialIntelligenceInterface
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO = NumberLayersSequenceAI__new_4((l_numberOfEnemiesLeft), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
+        NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO = NumberLayersSequenceAI__new_4((l_numberOfEnemiesLeft), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
+        EXIT FUNCTION
     NumberLayersSequenceAIFactory__m_getInstance_4__pIAOO = 0
     EXIT FUNCTION
 END FUNCTION

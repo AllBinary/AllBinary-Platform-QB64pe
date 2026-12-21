@@ -40,13 +40,13 @@ FUNCTION NumberLayersSequenceAI__init_4&& (this AS _INTEGER64, p_numberOfEnemies
     l_artificialIntelligenceInterface = p_artificialIntelligenceInterface
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = SequenceAI__init_3((this), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        NumberLayersSequenceAI__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NumberLayersSequenceAI__initFields((this))
-    jdis = NumberLayersSequenceAI__uset_numberOfLayersLeft((this), (l_numberOfEnemiesLeft))
+        jdis = SequenceAI__init_3((this), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            NumberLayersSequenceAI__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NumberLayersSequenceAI__initFields((this))
+        jdis = NumberLayersSequenceAI__uset_numberOfLayersLeft((this), (l_numberOfEnemiesLeft))
     NumberLayersSequenceAI__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,20 +65,20 @@ END FUNCTION
 FUNCTION NumberLayersSequenceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    IF (jm_getIndex_0((this)) = 0) THEN
-        IF (jm_getSize_0((l_allBinaryLayerManager)) < NumberLayersSequenceAI__uget_numberOfLayersLeft((this))) THEN
-            jdis = jm_setIndex_1__hI((this), 1)
-            IF (jexc <> 0) THEN
-                NumberLayersSequenceAI__m_processAI_1__pO = 0
-                EXIT FUNCTION
+        IF (jm_getIndex_0((this)) = 0) THEN
+            IF (jm_getSize_0((l_allBinaryLayerManager)) < NumberLayersSequenceAI__uget_numberOfLayersLeft((this))) THEN
+                jdis = jm_setIndex_1__hI((this), 1)
+                IF (jexc <> 0) THEN
+                    NumberLayersSequenceAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    jdis = SequenceAI__m_processAI_1__hO((this), (l_allBinaryLayerManager))
-    IF (jexc <> 0) THEN
-        NumberLayersSequenceAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = SequenceAI__m_processAI_1__hO((this), (l_allBinaryLayerManager))
+        IF (jexc <> 0) THEN
+            NumberLayersSequenceAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NumberLayersSequenceAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -132,8 +132,8 @@ FUNCTION ComponentFactory__new_0&&
 END FUNCTION
 FUNCTION ComponentFactory__s_getInstance_0&&
     jdis = ComponentFactory__clinit
-    ComponentFactory__s_getInstance_0 = ComponentFactory__sget_instance
-    EXIT FUNCTION
+        ComponentFactory__s_getInstance_0 = ComponentFactory__sget_instance
+        EXIT FUNCTION
     ComponentFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

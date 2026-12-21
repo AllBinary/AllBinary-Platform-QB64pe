@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION StoreThemeCategoryValidationView__init_1&& (this AS _INTEGER64, p_categoryInterface AS _INTEGER64)
     DIM l_categoryInterface AS _INTEGER64
     l_categoryInterface = p_categoryInterface
-    jdis = StoreThemeCategoryView__init_1((this), (l_categoryInterface))
-    IF (jexc <> 0) THEN
-        StoreThemeCategoryValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = StoreThemeCategoryValidationView__initFields((this))
+        jdis = StoreThemeCategoryView__init_1((this), (l_categoryInterface))
+        IF (jexc <> 0) THEN
+            StoreThemeCategoryValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = StoreThemeCategoryValidationView__initFields((this))
     StoreThemeCategoryValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,28 +55,28 @@ FUNCTION StoreThemeCategoryValidationView__new_1&& (p_categoryInterface AS _INTE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreThemeCategoryValidationView__m_isValid_0&& (this AS _INTEGER64)
-    StoreThemeCategoryValidationView__m_isValid_0 = 1
-    EXIT FUNCTION
+        StoreThemeCategoryValidationView__m_isValid_0 = 1
+        EXIT FUNCTION
     StoreThemeCategoryValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreThemeCategoryValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    StoreThemeCategoryValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        StoreThemeCategoryValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     StoreThemeCategoryValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreThemeCategoryValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    StoreThemeCategoryValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        StoreThemeCategoryValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     StoreThemeCategoryValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreThemeCategoryValidationView__m_validationInfo_0&& (this AS _INTEGER64)
-    StoreThemeCategoryValidationView__m_validationInfo_0 = jr_str("Error")
-    EXIT FUNCTION
+        StoreThemeCategoryValidationView__m_validationInfo_0 = jr_str("Error")
+        EXIT FUNCTION
     StoreThemeCategoryValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

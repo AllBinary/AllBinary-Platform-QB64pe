@@ -47,13 +47,13 @@ FUNCTION RemoveActionScriptItemJPanel__init_2&& (this AS _INTEGER64, p_genericPr
         EXIT FUNCTION
     END IF
     jdis = RemoveActionScriptItemJPanel__initFields((this))
-    jdis = jm_initComponents_0((this))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RemoveActionScriptItemJPanel__uset_genericProfileActionJPanel((this), (l_genericProfileActionJPanel))
-    jdis = RemoveActionScriptItemJPanel__uset_profileActionScriptConditionInterface((this), (l_profileActionScriptConditionInterface))
+        jdis = jm_initComponents_0((this))
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RemoveActionScriptItemJPanel__uset_genericProfileActionJPanel((this), (l_genericProfileActionJPanel))
+        jdis = RemoveActionScriptItemJPanel__uset_profileActionScriptConditionInterface((this), (l_profileActionScriptConditionInterface))
     RemoveActionScriptItemJPanel__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,31 +70,31 @@ FUNCTION RemoveActionScriptItemJPanel__new_2&& (p_genericProfileActionJPanel AS 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RemoveActionScriptItemJPanel__m_initComponents_0&& (this AS _INTEGER64)
-    jdis = RemoveActionScriptItemJPanel__uset_removeJButton((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RemoveActionScriptItemJPanel__u_setLayout_1__hO((this), GridLayout__new_0)
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(RemoveActionScriptItemJPanel__uget_removeJButton((this)), jr_str("Remove"))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(RemoveActionScriptItemJPanel__uget_removeJButton((this)), RemoveActionScriptItemJPanel_1__new_1((this)))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RemoveActionScriptItemJPanel__u_add_1__hO((this), RemoveActionScriptItemJPanel__uget_removeJButton((this)))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RemoveActionScriptItemJPanel__uset_removeJButton((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RemoveActionScriptItemJPanel__u_setLayout_1__hO((this), GridLayout__new_0)
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(RemoveActionScriptItemJPanel__uget_removeJButton((this)), jr_str("Remove"))
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(RemoveActionScriptItemJPanel__uget_removeJButton((this)), RemoveActionScriptItemJPanel_1__new_1((this)))
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RemoveActionScriptItemJPanel__u_add_1__hO((this), RemoveActionScriptItemJPanel__uget_removeJButton((this)))
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
     RemoveActionScriptItemJPanel__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,30 +102,30 @@ FUNCTION RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO&& (t
     DIM l_evt AS _INTEGER64
     DIM l_genericProfileAction AS _INTEGER64
     l_evt = p_evt
-    l_genericProfileAction = jm_getGenericProfileAction_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel((this)))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_genericProfileAction = 0) THEN
-        jdis = jm_putF_3__hSOS(RemoveActionScriptItemJPanel__uget_logUtil((this)), jr_str("GenericProfileAction was null"), (this), jr_str("removeJButtonActionPerformed"))
+        l_genericProfileAction = jm_getGenericProfileAction_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel((this)))
         IF (jexc <> 0) THEN
             RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
             EXIT FUNCTION
         END IF
-        RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_removeCondition_1__hO(jm_getGenericProfileActionScript_0((l_genericProfileAction)), RemoveActionScriptItemJPanel__uget_profileActionScriptConditionInterface((this)))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_updateProfileActionUI_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel((this)))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (l_genericProfileAction = 0) THEN
+            jdis = jm_putF_3__hSOS(RemoveActionScriptItemJPanel__uget_logUtil((this)), jr_str("GenericProfileAction was null"), (this), jr_str("removeJButtonActionPerformed"))
+            IF (jexc <> 0) THEN
+                RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_removeCondition_1__hO(jm_getGenericProfileActionScript_0((l_genericProfileAction)), RemoveActionScriptItemJPanel__uget_profileActionScriptConditionInterface((this)))
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_updateProfileActionUI_0(RemoveActionScriptItemJPanel__uget_genericProfileActionJPanel((this)))
+        IF (jexc <> 0) THEN
+            RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RemoveActionScriptItemJPanel__m_removeJButtonActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -160,11 +160,11 @@ END FUNCTION
 FUNCTION RemoveActionScriptItemJPanel_1__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = RemoveActionScriptItemJPanel_1__u_removeJButtonActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        RemoveActionScriptItemJPanel_1__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = RemoveActionScriptItemJPanel_1__u_removeJButtonActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    RemoveActionScriptItemJPanel_1__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     RemoveActionScriptItemJPanel_1__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

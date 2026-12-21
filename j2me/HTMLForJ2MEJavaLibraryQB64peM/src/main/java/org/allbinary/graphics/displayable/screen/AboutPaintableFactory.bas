@@ -51,8 +51,8 @@ FUNCTION AboutPaintableFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AboutPaintableFactory__s_getInstance_0&&
     jdis = AboutPaintableFactory__clinit
-    AboutPaintableFactory__s_getInstance_0 = AboutPaintableFactory__sget_instance
-    EXIT FUNCTION
+        AboutPaintableFactory__s_getInstance_0 = AboutPaintableFactory__sget_instance
+        EXIT FUNCTION
     AboutPaintableFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,17 +65,17 @@ FUNCTION AboutPaintableFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = AboutPaintableFactory__initFields((this))
-    l_INFO = jr_ain4(jr_ain4(jr_newArray(5), 0, jr_str("Built with the"), jr_str("AllBinary Platform"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jr_str("Comments or Questions:")), 4, jr_str("support@allbinary.com"), 0, 0, 0)
-    IF (jexc <> 0) THEN
-        AboutPaintableFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_DEVELOPERS = jr_ain4(jr_newArray(2), 0, jr_str("Developed By:"), jr_str("Travis Berthelot"), 0, 0)
-    jdis = AboutPaintableFactory__uset_paintableArray((this), jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA((l_INFO), (l_DEVELOPERS))))
-    IF (jexc <> 0) THEN
-        AboutPaintableFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_INFO = jr_ain4(jr_ain4(jr_newArray(5), 0, jr_str("Built with the"), jr_str("AllBinary Platform"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jr_str("Comments or Questions:")), 4, jr_str("support@allbinary.com"), 0, 0, 0)
+        IF (jexc <> 0) THEN
+            AboutPaintableFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_DEVELOPERS = jr_ain4(jr_newArray(2), 0, jr_str("Developed By:"), jr_str("Travis Berthelot"), 0, 0)
+        jdis = AboutPaintableFactory__uset_paintableArray((this), jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA((l_INFO), (l_DEVELOPERS))))
+        IF (jexc <> 0) THEN
+            AboutPaintableFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     AboutPaintableFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

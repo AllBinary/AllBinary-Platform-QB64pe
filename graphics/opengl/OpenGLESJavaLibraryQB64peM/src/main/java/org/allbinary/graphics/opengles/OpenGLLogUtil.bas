@@ -68,8 +68,8 @@ FUNCTION OpenGLLogUtil__new_0&&
 END FUNCTION
 FUNCTION OpenGLLogUtil__s_getInstance_0&&
     jdis = OpenGLLogUtil__clinit
-    OpenGLLogUtil__s_getInstance_0 = OpenGLLogUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLLogUtil__s_getInstance_0 = OpenGLLogUtil__sget_instance
+        EXIT FUNCTION
     OpenGLLogUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,63 +79,63 @@ FUNCTION OpenGLLogUtil__m_logError_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER
     DIM l_stringBuffer AS _INTEGER64
     DIM l_maxTextureSize AS _INTEGER64
     l_gl = p_gl
-    l_error = jm_glGetError_0((l_gl))
-    IF (jexc <> 0) THEN
-        OpenGLLogUtil__m_logError_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_error <> GL10__sget_GL_NO_ERROR) THEN
-        l_stringBuffer = StringMaker__new_0
+        l_error = jm_glGetError_0((l_gl))
         IF (jexc <> 0) THEN
             OpenGLLogUtil__m_logError_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            OpenGLLogUtil__m_logError_1__pO = 0
-            EXIT FUNCTION
+        IF (l_error <> GL10__sget_GL_NO_ERROR) THEN
+            l_stringBuffer = StringMaker__new_0
+            IF (jexc <> 0) THEN
+                OpenGLLogUtil__m_logError_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                OpenGLLogUtil__m_logError_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), (l_error))
+            IF (jexc <> 0) THEN
+                OpenGLLogUtil__m_logError_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (l_error = 1281) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), OpenGLLogUtil__uget_MAX_TEXTURE((this)))
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                l_maxTextureSize = jr_newArray(1)
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_glGetIntegerv_3__hIAI((l_gl), GL10__sget_GL_MAX_TEXTURE_SIZE, (l_maxTextureSize), 0)
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget((l_maxTextureSize), 0))
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            IF (l_error = 1280) THEN
+                jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0((l_stringBuffer)), (this), jgetf_SET(OpenGLStrings__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = ForcedLogUtil__s_log_2__hSO(jm_toString_0((l_stringBuffer)), (this))
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
         END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), (l_error))
-        IF (jexc <> 0) THEN
-            OpenGLLogUtil__m_logError_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_error = 1281) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), OpenGLLogUtil__uget_MAX_TEXTURE((this)))
-            IF (jexc <> 0) THEN
-                OpenGLLogUtil__m_logError_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            l_maxTextureSize = jr_newArray(1)
-            IF (jexc <> 0) THEN
-                OpenGLLogUtil__m_logError_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_glGetIntegerv_3__hIAI((l_gl), GL10__sget_GL_MAX_TEXTURE_SIZE, (l_maxTextureSize), 0)
-            IF (jexc <> 0) THEN
-                OpenGLLogUtil__m_logError_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget((l_maxTextureSize), 0))
-            IF (jexc <> 0) THEN
-                OpenGLLogUtil__m_logError_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        IF (l_error = 1280) THEN
-            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0((l_stringBuffer)), (this), jgetf_SET(OpenGLStrings__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                OpenGLLogUtil__m_logError_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        ELSE
-            jdis = ForcedLogUtil__s_log_2__hSO(jm_toString_0((l_stringBuffer)), (this))
-            IF (jexc <> 0) THEN
-                OpenGLLogUtil__m_logError_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-    END IF
     OpenGLLogUtil__m_logError_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -147,65 +147,65 @@ FUNCTION OpenGLLogUtil__m_logError_2__pOO&& (this AS _INTEGER64, p_gl AS _INTEGE
     DIM l_maxTextureSize AS _INTEGER64
     l_gl = p_gl
     l_image = p_image
-    l_error = jm_glGetError_0((l_gl))
-    IF (jexc <> 0) THEN
-        OpenGLLogUtil__m_logError_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_error <> GL10__sget_GL_NO_ERROR) THEN
-        l_stringBuffer = StringMaker__new_0
+        l_error = jm_glGetError_0((l_gl))
         IF (jexc <> 0) THEN
             OpenGLLogUtil__m_logError_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            OpenGLLogUtil__m_logError_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), (l_error))
-        IF (jexc <> 0) THEN
-            OpenGLLogUtil__m_logError_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_error = 1281) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), OpenGLLogUtil__uget_MAX_TEXTURE((this)))
+        IF (l_error <> GL10__sget_GL_NO_ERROR) THEN
+            l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
                 OpenGLLogUtil__m_logError_2__pOO = 0
                 EXIT FUNCTION
             END IF
-            l_maxTextureSize = jr_newArray(1)
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_GL_ERROR_LABEL(OpenGLStrings__s_getInstance_0))
             IF (jexc <> 0) THEN
                 OpenGLLogUtil__m_logError_2__pOO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_glGetIntegerv_3__hIAI((l_gl), GL10__sget_GL_MAX_TEXTURE_SIZE, (l_maxTextureSize), 0)
+            jdis = jm_appendint_1__hI((l_stringBuffer), (l_error))
             IF (jexc <> 0) THEN
                 OpenGLLogUtil__m_logError_2__pOO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget((l_maxTextureSize), 0))
+            IF (l_error = 1281) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), OpenGLLogUtil__uget_MAX_TEXTURE((this)))
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                l_maxTextureSize = jr_newArray(1)
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_glGetIntegerv_3__hIAI((l_gl), GL10__sget_GL_MAX_TEXTURE_SIZE, (l_maxTextureSize), 0)
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_appendint_1__hI((l_stringBuffer), jr_aget((l_maxTextureSize), 0))
+                IF (jexc <> 0) THEN
+                    OpenGLLogUtil__m_logError_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), OpenGLLogUtil__uget_IMAGE((this)))
+            IF (jexc <> 0) THEN
+                OpenGLLogUtil__m_logError_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_image)))
+            IF (jexc <> 0) THEN
+                OpenGLLogUtil__m_logError_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0((l_stringBuffer)), (this), OpenGLLogUtil__uget_LOG_ERROR((this)))
             IF (jexc <> 0) THEN
                 OpenGLLogUtil__m_logError_2__pOO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), OpenGLLogUtil__uget_IMAGE((this)))
-        IF (jexc <> 0) THEN
-            OpenGLLogUtil__m_logError_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_image)))
-        IF (jexc <> 0) THEN
-            OpenGLLogUtil__m_logError_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0((l_stringBuffer)), (this), OpenGLLogUtil__uget_LOG_ERROR((this)))
-        IF (jexc <> 0) THEN
-            OpenGLLogUtil__m_logError_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     OpenGLLogUtil__m_logError_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

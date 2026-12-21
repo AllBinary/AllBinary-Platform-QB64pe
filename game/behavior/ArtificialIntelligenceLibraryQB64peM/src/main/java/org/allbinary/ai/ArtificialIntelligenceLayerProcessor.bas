@@ -31,12 +31,12 @@ FUNCTION ArtificialIntelligenceLayerProcessor__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ArtificialIntelligenceLayerProcessor__init_0&& (this AS _INTEGER64)
-    jdis = LayerProcessor__init_1((this), ArtificialIntelligenceLayerManager__new_0)
-    IF (jexc <> 0) THEN
-        ArtificialIntelligenceLayerProcessor__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ArtificialIntelligenceLayerProcessor__initFields((this))
+        jdis = LayerProcessor__init_1((this), ArtificialIntelligenceLayerManager__new_0)
+        IF (jexc <> 0) THEN
+            ArtificialIntelligenceLayerProcessor__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ArtificialIntelligenceLayerProcessor__initFields((this))
     ArtificialIntelligenceLayerProcessor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,25 +60,25 @@ FUNCTION ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI&& (this AS _I
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerInterface = p_layerInterface
     l_index = p_index
-    l_artificialIntelligenceCompositeInterface = l_layerInterface
-    jdis = jm_processAI_1__hO(jm_getArtificialIntelligenceInterface_0((l_artificialIntelligenceCompositeInterface)), (l_allBinaryLayerManager))
-    IF (jexc <> 0) THEN
-        ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
+        l_artificialIntelligenceCompositeInterface = l_layerInterface
+        jdis = jm_processAI_1__hO(jm_getArtificialIntelligenceInterface_0((l_artificialIntelligenceCompositeInterface)), (l_allBinaryLayerManager))
+        IF (jexc <> 0) THEN
+            ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
     ArtificialIntelligenceLayerProcessor__m_processAt_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    IF (jm_implmentsArtificialIntelligenceCompositeInterface_0((l_layerInterface)) <> 0) THEN
-        ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_implmentsArtificialIntelligenceCompositeInterface_0((l_layerInterface)) <> 0) THEN
+            ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ArtificialIntelligenceLayerProcessor__m_isProcessorLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

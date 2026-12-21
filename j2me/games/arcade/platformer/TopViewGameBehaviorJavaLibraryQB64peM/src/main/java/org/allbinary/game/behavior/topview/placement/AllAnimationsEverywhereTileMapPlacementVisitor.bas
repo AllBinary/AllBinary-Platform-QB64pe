@@ -57,74 +57,76 @@ FUNCTION AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA&& (this 
     DIM l_size AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67621 AS _INTEGER64
+    DIM jfirst_N67648 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N67629 AS _INTEGER64
+    DIM jfirst_N67656 AS _INTEGER64
     l_lastMap = p_lastMap
     l_mapData = p_mapData
-    l_size = jr_alen((l_mapData))
-    l_size2 = ji((jr_alen(jr_aget((l_mapData), 0)) - 7))
-    IF (jexc <> 0) THEN
-        AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67621 = -1
-    DO
-        IF (NOT jfirst_N67621) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67621 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_index2 = 0
-        jfirst_N67629 = -1
-        DO
-            IF (NOT jfirst_N67629) THEN
-                l_index2 = ji((l_index2 + 7))
-            END IF
-            jfirst_N67629 = 0
-            IF (NOT (l_index2 < l_size2)) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 1)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 1)), 17)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 2)), 33)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 3)), 49)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 4)), 65)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 5)), 81)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 6)), 97)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
+        l_size = jr_alen((l_mapData))
+        l_size2 = ji((jr_alen(jr_aget((l_mapData), 0)) - 7))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_index = 0
+            jfirst_N67648 = -1
+            DO
+                IF (NOT jfirst_N67648) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67648 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            
+                l_index2 = 0
+                jfirst_N67656 = -1
+                DO
+                    IF (NOT jfirst_N67656) THEN
+                        l_index2 = ji((l_index2 + 7))
+                    END IF
+                    jfirst_N67656 = 0
+                    IF (NOT (l_index2 < l_size2)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 1)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 1)), 17)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 2)), 33)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 3)), 49)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 4)), 65)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 5)), 81)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget((l_mapData), (l_index)), ji((l_index2 + 6)), 97)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
+            EXIT FUNCTION
+        END IF
     AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA = 0
     EXIT FUNCTION
 END FUNCTION

@@ -43,12 +43,12 @@ FUNCTION WorkSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/work.wav"))
-    IF (jexc <> 0) THEN
-        WorkSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = WorkSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/work.wav"))
+        IF (jexc <> 0) THEN
+            WorkSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = WorkSound__initFields((this))
     WorkSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION WorkSound__new_0&&
 END FUNCTION
 FUNCTION WorkSound__s_getInstance_0&&
     jdis = WorkSound__clinit
-    WorkSound__s_getInstance_0 = WorkSound__sget_soundInterface
-    EXIT FUNCTION
+        WorkSound__s_getInstance_0 = WorkSound__sget_soundInterface
+        EXIT FUNCTION
     WorkSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

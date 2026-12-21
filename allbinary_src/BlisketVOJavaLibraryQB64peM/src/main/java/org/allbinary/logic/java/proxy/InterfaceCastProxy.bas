@@ -40,7 +40,7 @@ FUNCTION InterfaceCastProxy__init_1&& (this AS _INTEGER64, p_anyType AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = InterfaceCastProxy__initFields((this))
-    jdis = InterfaceCastProxy__uset_anyType((this), (l_anyType))
+        jdis = InterfaceCastProxy__uset_anyType((this), (l_anyType))
     InterfaceCastProxy__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,8 +60,8 @@ FUNCTION InterfaceCastProxy__s_newInstance_1__pO&& (p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     jdis = InterfaceCastProxy__clinit
     l_anyType = p_anyType
-    InterfaceCastProxy__s_newInstance_1__pO = Proxy__s_newProxyInstance_3__hUUO(jm_getClassLoader_0(jr_classNameOf((l_anyType))), jm_getInterfaces_0(jr_classNameOf((l_anyType))), InterfaceCastProxy__new_1((l_anyType)))
-    EXIT FUNCTION
+        InterfaceCastProxy__s_newInstance_1__pO = Proxy__s_newProxyInstance_3__hUUO(jm_getClassLoader_0(jr_classNameOf((l_anyType))), jm_getInterfaces_0(jr_classNameOf((l_anyType))), InterfaceCastProxy__new_1((l_anyType)))
+        EXIT FUNCTION
     InterfaceCastProxy__s_newInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,25 +74,25 @@ FUNCTION InterfaceCastProxy__m_invoke_3__pOOA&& (this AS _INTEGER64, p_proxyObje
     l_proxyObject = p_proxyObject
     l_proxyMethod = p_proxyMethod
     l_proxyArgs = p_proxyArgs
-    l_methodName = jm_getName_0((l_proxyMethod))
-    IF (jexc <> 0) THEN
-        InterfaceCastProxy__m_invoke_3__pOOA = 0
-        EXIT FUNCTION
-    END IF
-    l_realMethod = jm_getMethod_2__hSU(jr_classNameOf(InterfaceCastProxy__uget_anyType((this))), (l_methodName), jm_getParameterTypes_0((l_proxyMethod)))
-    IF (jexc <> 0) THEN
-        InterfaceCastProxy__m_invoke_3__pOOA = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isAccessible_0((l_realMethod))) <> 0) THEN
-        jdis = jm_setAccessible_1__hZ((l_realMethod), 1)
+        l_methodName = jm_getName_0((l_proxyMethod))
         IF (jexc <> 0) THEN
             InterfaceCastProxy__m_invoke_3__pOOA = 0
             EXIT FUNCTION
         END IF
-    END IF
-    InterfaceCastProxy__m_invoke_3__pOOA = jm_invoke_2__hOA((l_proxyMethod), InterfaceCastProxy__uget_anyType((this)), (l_proxyArgs))
-    EXIT FUNCTION
+        l_realMethod = jm_getMethod_2__hSU(jr_classNameOf(InterfaceCastProxy__uget_anyType((this))), (l_methodName), jm_getParameterTypes_0((l_proxyMethod)))
+        IF (jexc <> 0) THEN
+            InterfaceCastProxy__m_invoke_3__pOOA = 0
+            EXIT FUNCTION
+        END IF
+        IF (jnot(jm_isAccessible_0((l_realMethod))) <> 0) THEN
+            jdis = jm_setAccessible_1__hZ((l_realMethod), 1)
+        IF (jexc <> 0) THEN
+            InterfaceCastProxy__m_invoke_3__pOOA = 0
+            EXIT FUNCTION
+        END IF
+        END IF
+        InterfaceCastProxy__m_invoke_3__pOOA = jm_invoke_2__hOA((l_proxyMethod), InterfaceCastProxy__uget_anyType((this)), (l_proxyArgs))
+        EXIT FUNCTION
     InterfaceCastProxy__m_invoke_3__pOOA = 0
     EXIT FUNCTION
 END FUNCTION

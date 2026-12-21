@@ -55,26 +55,26 @@ FUNCTION AcceptableResponse__init_3&& (this AS _INTEGER64, p_candidate AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = AcceptableResponse__initFields((this))
-    jdis = jm_putF_3__hSOS(AcceptableResponse__uget_logUtil((this)), (l_tagName), (this), jgetf_CONSTRUCTOR(AcceptableResponse__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        AcceptableResponse__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    l_acceptableResponseUtil = AcceptableResponseUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AcceptableResponse__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addAt_2__hIS(jgetf_candidateVector((l_acceptableResponseUtil)), (l_index), (l_candidate))
-    IF (jexc <> 0) THEN
-        AcceptableResponse__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addAt_2__hIS(jgetf_tagNameVector((l_acceptableResponseUtil)), (l_index), (l_tagName))
-    IF (jexc <> 0) THEN
-        AcceptableResponse__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(AcceptableResponse__uget_logUtil((this)), (l_tagName), (this), jgetf_CONSTRUCTOR(AcceptableResponse__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            AcceptableResponse__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        l_acceptableResponseUtil = AcceptableResponseUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AcceptableResponse__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addAt_2__hIS(jgetf_candidateVector((l_acceptableResponseUtil)), (l_index), (l_candidate))
+        IF (jexc <> 0) THEN
+            AcceptableResponse__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addAt_2__hIS(jgetf_tagNameVector((l_acceptableResponseUtil)), (l_index), (l_tagName))
+        IF (jexc <> 0) THEN
+            AcceptableResponse__init_3 = 0
+            EXIT FUNCTION
+        END IF
     AcceptableResponse__init_3 = 0
     EXIT FUNCTION
 END FUNCTION

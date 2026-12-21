@@ -38,11 +38,11 @@ FUNCTION HtmlTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = HtmlTag__initFields((this))
-    jdis = HtmlTag__uset_otherAttributes((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        HtmlTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlTag__uset_otherAttributes((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            HtmlTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
     HtmlTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,11 +63,11 @@ FUNCTION HtmlTag__m_addAttribute_2__pSS&& (this AS _INTEGER64, p_key AS _INTEGER
     DIM l_value AS _INTEGER64
     l_key = p_key
     l_value = p_value
-    jdis = jm_put_2__hSS(HtmlTag__uget_otherAttributes((this)), (l_key), (l_value))
-    IF (jexc <> 0) THEN
-        HtmlTag__m_addAttribute_2__pSS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_put_2__hSS(HtmlTag__uget_otherAttributes((this)), (l_key), (l_value))
+        IF (jexc <> 0) THEN
+            HtmlTag__m_addAttribute_2__pSS = 0
+            EXIT FUNCTION
+        END IF
     HtmlTag__m_addAttribute_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION

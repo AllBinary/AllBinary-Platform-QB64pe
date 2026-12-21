@@ -72,8 +72,8 @@ FUNCTION ThreedObjResources__new_0&&
 END FUNCTION
 FUNCTION ThreedObjResources__s_getInstance_0&&
     jdis = ThreedObjResources__clinit
-    ThreedObjResources__s_getInstance_0 = ThreedObjResources__sget_instance
-    EXIT FUNCTION
+        ThreedObjResources__s_getInstance_0 = ThreedObjResources__sget_instance
+        EXIT FUNCTION
     ThreedObjResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,17 +81,17 @@ FUNCTION ThreedObjResources__m_get_1__pS&& (this AS _INTEGER64, p_resourceName A
     DIM l_resourceName AS _INTEGER64
     DIM l_resourceName2 AS _INTEGER64
     l_resourceName = p_resourceName
-    l_resourceName2 = jm_get_1__hS(ThreedObjResources__uget_hashtable((this)), (l_resourceName))
-    IF (jexc <> 0) THEN
-        ThreedObjResources__m_get_1__pS = 0
+        l_resourceName2 = jm_get_1__hS(ThreedObjResources__uget_hashtable((this)), (l_resourceName))
+        IF (jexc <> 0) THEN
+            ThreedObjResources__m_get_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_resourceName2 <> 0) THEN
+            ThreedObjResources__m_get_1__pS = l_resourceName2
+            EXIT FUNCTION
+        END IF
+        ThreedObjResources__m_get_1__pS = l_resourceName
         EXIT FUNCTION
-    END IF
-    IF (l_resourceName2 <> 0) THEN
-        ThreedObjResources__m_get_1__pS = l_resourceName2
-        EXIT FUNCTION
-    END IF
-    ThreedObjResources__m_get_1__pS = l_resourceName
-    EXIT FUNCTION
     ThreedObjResources__m_get_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

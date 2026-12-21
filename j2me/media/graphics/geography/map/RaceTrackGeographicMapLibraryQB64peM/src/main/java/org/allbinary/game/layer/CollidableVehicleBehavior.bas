@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION CollidableVehicleBehavior__init_1&& (this AS _INTEGER64, p_collidable AS _INTEGER64)
     DIM l_collidable AS _INTEGER64
     l_collidable = p_collidable
-    jdis = CollidableDestroyableDamageableBehavior__init_1((this), (l_collidable))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableVehicleBehavior__initFields((this))
+        jdis = CollidableDestroyableDamageableBehavior__init_1((this), (l_collidable))
+        IF (jexc <> 0) THEN
+            CollidableVehicleBehavior__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableVehicleBehavior__initFields((this))
     CollidableVehicleBehavior__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,36 +68,36 @@ FUNCTION CollidableVehicleBehavior__m_collide_2__pOO&& (this AS _INTEGER64, p_ow
     DIM l_collidableDestroyableDamageableLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    l_collisionTypeFactory = CollisionTypeFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collide_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_collisionType = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface)), (l_ownerLayer))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collide_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) THEN
-        l_collidableDestroyableDamageableLayer = (l_ownerLayer)
-        jdis = jm_doPickupLayer_1__hO(jm_getPickupBehavior_0((l_collidableDestroyableDamageableLayer)), (l_collidableInterfaceCompositeInterface))
+        l_collisionTypeFactory = CollisionTypeFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             CollidableVehicleBehavior__m_collide_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSEIF (l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) THEN
-        jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
+        l_collisionType = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface)), (l_ownerLayer))
         IF (jexc <> 0) THEN
             CollidableVehicleBehavior__m_collide_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jm_collideVehicle_2__hOO((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
-        IF (jexc <> 0) THEN
-            CollidableVehicleBehavior__m_collide_2__pOO = 0
-            EXIT FUNCTION
+        IF (l_collisionType = jgetf_PICKUP((l_collisionTypeFactory))) THEN
+            l_collidableDestroyableDamageableLayer = (l_ownerLayer)
+            jdis = jm_doPickupLayer_1__hO(jm_getPickupBehavior_0((l_collidableDestroyableDamageableLayer)), (l_collidableInterfaceCompositeInterface))
+            IF (jexc <> 0) THEN
+                CollidableVehicleBehavior__m_collide_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (l_collisionType = jgetf_COLLISION((l_collisionTypeFactory))) THEN
+            jdis = CollidableDestroyableDamageableBehavior__m_collide_2__hOO((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
+            IF (jexc <> 0) THEN
+                CollidableVehicleBehavior__m_collide_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_collideVehicle_2__hOO((this), (l_ownerLayer), (l_collidableInterfaceCompositeInterface))
+            IF (jexc <> 0) THEN
+                CollidableVehicleBehavior__m_collide_2__pOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     CollidableVehicleBehavior__m_collide_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,11 +106,11 @@ FUNCTION CollidableVehicleBehavior__m_collideInterface_2__pOO&& (this AS _INTEGE
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Don't Use Interface Version It Is Slower"), (this))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideInterface_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jr_str("Don't Use Interface Version It Is Slower"), (this))
+        IF (jexc <> 0) THEN
+            CollidableVehicleBehavior__m_collideInterface_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     CollidableVehicleBehavior__m_collideInterface_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -124,66 +124,66 @@ FUNCTION CollidableVehicleBehavior__m_collideVehicle_2__pOO&& (this AS _INTEGER6
     DIM l_impactVelocityY AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_vehiclePropertiesCompositeInterface = p_vehiclePropertiesCompositeInterface
-    l_ownerVehicleLayerInterface = (l_ownerLayer)
-    l_ownerVehicleProperties = jm_getVehicleProperties_0((l_ownerVehicleLayerInterface))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_vehicleProperties = jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_impactVelocityX = jlsub(jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties)))), jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties)))))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_impactVelocityY = jlsub(jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties)))), jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties)))))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_impactVelocityX <> 0) THEN
-        jdis = CollidableVehicleBehavior__uset_halfImpactVelocityX((this), (jlshr((l_impactVelocityX), 1)))
-        jdis = jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityX((this)))
+        l_ownerVehicleLayerInterface = (l_ownerLayer)
+        l_ownerVehicleProperties = jm_getVehicleProperties_0((l_ownerVehicleLayerInterface))
         IF (jexc <> 0) THEN
             CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityX((this)))
+        l_vehicleProperties = jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface))
         IF (jexc <> 0) THEN
             CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-    END IF
-    IF (l_impactVelocityY <> 0) THEN
-        jdis = CollidableVehicleBehavior__uset_halfImpactVelocityY((this), (jlshr((l_impactVelocityY), 1)))
-        jdis = jm_addlong_1__hL(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityY((this)))
+        l_impactVelocityX = jlsub(jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties)))), jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties)))))
         IF (jexc <> 0) THEN
             CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityY((this)))
+        l_impactVelocityY = jlsub(jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties)))), jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties)))))
         IF (jexc <> 0) THEN
             CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-    END IF
-    jdis = jm_collideFriction_1__hO((this), (l_ownerVehicleLayerInterface))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_collideFriction_1__hO((this), (l_vehiclePropertiesCompositeInterface))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableVehicleBehavior__uset_totalImpactVelocity((this), jladd((l_impactVelocityX), (l_impactVelocityY)))
+        IF (l_impactVelocityX <> 0) THEN
+            jdis = CollidableVehicleBehavior__uset_halfImpactVelocityX((this), (jlshr((l_impactVelocityX), 1)))
+            jdis = jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityX((this)))
+            IF (jexc <> 0) THEN
+                CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityX((this)))
+            IF (jexc <> 0) THEN
+                CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+        END IF
+        IF (l_impactVelocityY <> 0) THEN
+            jdis = CollidableVehicleBehavior__uset_halfImpactVelocityY((this), (jlshr((l_impactVelocityY), 1)))
+            jdis = jm_addlong_1__hL(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0((l_ownerVehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityY((this)))
+            IF (jexc <> 0) THEN
+                CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addlong_1__hL(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0((l_vehicleProperties))), CollidableVehicleBehavior__uget_halfImpactVelocityY((this)))
+            IF (jexc <> 0) THEN
+                CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+        END IF
+        jdis = jm_collideFriction_1__hO((this), (l_ownerVehicleLayerInterface))
+        IF (jexc <> 0) THEN
+            CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_collideFriction_1__hO((this), (l_vehiclePropertiesCompositeInterface))
+        IF (jexc <> 0) THEN
+            CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableVehicleBehavior__uset_totalImpactVelocity((this), jladd((l_impactVelocityX), (l_impactVelocityY)))
     CollidableVehicleBehavior__m_collideVehicle_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -191,16 +191,16 @@ FUNCTION CollidableVehicleBehavior__m_collideFriction_1__pO&& (this AS _INTEGER6
     DIM l_vehiclePropertiesCompositeInterface AS _INTEGER64
     DIM l_vehicleFrictionProperties AS _INTEGER64
     l_vehiclePropertiesCompositeInterface = p_vehiclePropertiesCompositeInterface
-    l_vehicleFrictionProperties = jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface)))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideFriction_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_friction_2__hUI(jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface))), jm_getVelocityProperties_0(jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface))), jm_getCrashFrictionNominator_0((l_vehicleFrictionProperties)))
-    IF (jexc <> 0) THEN
-        CollidableVehicleBehavior__m_collideFriction_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_vehicleFrictionProperties = jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface)))
+        IF (jexc <> 0) THEN
+            CollidableVehicleBehavior__m_collideFriction_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_friction_2__hUI(jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface))), jm_getVelocityProperties_0(jm_getVehicleProperties_0((l_vehiclePropertiesCompositeInterface))), jm_getCrashFrictionNominator_0((l_vehicleFrictionProperties)))
+        IF (jexc <> 0) THEN
+            CollidableVehicleBehavior__m_collideFriction_1__pO = 0
+            EXIT FUNCTION
+        END IF
     CollidableVehicleBehavior__m_collideFriction_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

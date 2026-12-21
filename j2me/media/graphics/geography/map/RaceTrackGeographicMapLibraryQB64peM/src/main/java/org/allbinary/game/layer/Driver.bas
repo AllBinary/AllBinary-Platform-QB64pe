@@ -67,17 +67,17 @@ FUNCTION Driver__init_3&& (this AS _INTEGER64, p_turnSpeed AS _INTEGER64, p_trac
         EXIT FUNCTION
     END IF
     jdis = Driver__initFields((this))
-    jdis = jm_setTurnSpeed_1__hO((this), (l_turnSpeed))
-    IF (jexc <> 0) THEN
-        Driver__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTrackPathSelectionSkill_1__hO((this), (l_trackPathSelectionSkill))
-    IF (jexc <> 0) THEN
-        Driver__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Driver__uset_aggression((this), (l_aggression))
+        jdis = jm_setTurnSpeed_1__hO((this), (l_turnSpeed))
+        IF (jexc <> 0) THEN
+            Driver__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTrackPathSelectionSkill_1__hO((this), (l_trackPathSelectionSkill))
+        IF (jexc <> 0) THEN
+            Driver__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Driver__uset_aggression((this), (l_aggression))
     Driver__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,41 +94,41 @@ FUNCTION Driver__new_3&& (p_turnSpeed AS _INTEGER64, p_trackPathSelectionSkill A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Driver__m_getTurnSpeed_0&& (this AS _INTEGER64)
-    Driver__m_getTurnSpeed_0 = Driver__uget_turnSpeed((this))
-    EXIT FUNCTION
+        Driver__m_getTurnSpeed_0 = Driver__uget_turnSpeed((this))
+        EXIT FUNCTION
     Driver__m_getTurnSpeed_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Driver__m_setTurnSpeed_1__pO&& (this AS _INTEGER64, p_turnSpeed AS _INTEGER64)
     DIM l_turnSpeed AS _INTEGER64
     l_turnSpeed = p_turnSpeed
-    jdis = Driver__uset_turnSpeed((this), (l_turnSpeed))
+        jdis = Driver__uset_turnSpeed((this), (l_turnSpeed))
     Driver__m_setTurnSpeed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Driver__m_getTrackPathSelectionSkill_0&& (this AS _INTEGER64)
-    Driver__m_getTrackPathSelectionSkill_0 = Driver__uget_trackPathSelectionSkill((this))
-    EXIT FUNCTION
+        Driver__m_getTrackPathSelectionSkill_0 = Driver__uget_trackPathSelectionSkill((this))
+        EXIT FUNCTION
     Driver__m_getTrackPathSelectionSkill_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Driver__m_setTrackPathSelectionSkill_1__pO&& (this AS _INTEGER64, p_trackPathSelectionSkill AS _INTEGER64)
     DIM l_trackPathSelectionSkill AS _INTEGER64
     l_trackPathSelectionSkill = p_trackPathSelectionSkill
-    jdis = Driver__uset_trackPathSelectionSkill((this), (l_trackPathSelectionSkill))
+        jdis = Driver__uset_trackPathSelectionSkill((this), (l_trackPathSelectionSkill))
     Driver__m_setTrackPathSelectionSkill_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Driver__m_getAggression_0&& (this AS _INTEGER64)
-    Driver__m_getAggression_0 = Driver__uget_aggression((this))
-    EXIT FUNCTION
+        Driver__m_getAggression_0 = Driver__uget_aggression((this))
+        EXIT FUNCTION
     Driver__m_getAggression_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Driver__m_setAggression_1__pO&& (this AS _INTEGER64, p_aggression AS _INTEGER64)
     DIM l_aggression AS _INTEGER64
     l_aggression = p_aggression
-    jdis = Driver__uset_aggression((this), (l_aggression))
+        jdis = Driver__uset_aggression((this), (l_aggression))
     Driver__m_setAggression_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

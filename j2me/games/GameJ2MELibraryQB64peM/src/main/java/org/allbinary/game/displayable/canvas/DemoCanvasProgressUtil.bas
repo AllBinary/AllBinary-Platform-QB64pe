@@ -55,11 +55,11 @@ FUNCTION DemoCanvasProgressUtil__s_showProgress_1__pO&& (p_demoCanvas AS _INTEGE
     DIM l_demoCanvas AS _INTEGER64
     jdis = DemoCanvasProgressUtil__clinit
     l_demoCanvas = p_demoCanvas
-    jdis = DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__hOZ((l_demoCanvas), 0)
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgress_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__hOZ((l_demoCanvas), 0)
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgress_1__pO = 0
+            EXIT FUNCTION
+        END IF
     DemoCanvasProgressUtil__s_showProgress_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,41 +71,41 @@ FUNCTION DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ&
     jdis = DemoCanvasProgressUtil__clinit
     l_demoCanvas = p_demoCanvas
     l_background = p_background
-    l_progressCanvas = ProgressCanvasFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_startBackground_1__hZ((l_progressCanvas), (l_background))
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
-    l_paintableArray = jr_newArray(2)
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_paintableArray), 0, (l_progressCanvas))
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_paintableArray), 1, jm_getDefaultPaintableInterface_0((l_demoCanvas)))
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setDefaultPaintableInterface_1__hO((l_demoCanvas), PaintableComposite__new_1((l_paintableArray)))
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setPaintableInterface_1__hU((l_demoCanvas), jm_getDefaultPaintableInterface_0((l_demoCanvas)))
-    IF (jexc <> 0) THEN
-        DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
+        l_progressCanvas = ProgressCanvasFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_startBackground_1__hZ((l_progressCanvas), (l_background))
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
+        l_paintableArray = jr_newArray(2)
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_paintableArray), 0, (l_progressCanvas))
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_paintableArray), 1, jm_getDefaultPaintableInterface_0((l_demoCanvas)))
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setDefaultPaintableInterface_1__hO((l_demoCanvas), PaintableComposite__new_1((l_paintableArray)))
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setPaintableInterface_1__hU((l_demoCanvas), jm_getDefaultPaintableInterface_0((l_demoCanvas)))
+        IF (jexc <> 0) THEN
+            DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
     DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ = 0
     EXIT FUNCTION
 END FUNCTION

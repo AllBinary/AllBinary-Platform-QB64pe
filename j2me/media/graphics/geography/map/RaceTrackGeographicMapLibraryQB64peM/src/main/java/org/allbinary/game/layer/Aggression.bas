@@ -59,21 +59,21 @@ FUNCTION Aggression__init_3&& (this AS _INTEGER64, p_ram AS _INTEGER64, p_projec
         EXIT FUNCTION
     END IF
     jdis = Aggression__initFields((this))
-    jdis = jm_setRam_1__hO((this), (l_ram))
-    IF (jexc <> 0) THEN
-        Aggression__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setProjectile_1__hO((this), (l_projectile))
-    IF (jexc <> 0) THEN
-        Aggression__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setDrops_1__hO((this), (l_drops))
-    IF (jexc <> 0) THEN
-        Aggression__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setRam_1__hO((this), (l_ram))
+        IF (jexc <> 0) THEN
+            Aggression__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setProjectile_1__hO((this), (l_projectile))
+        IF (jexc <> 0) THEN
+            Aggression__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setDrops_1__hO((this), (l_drops))
+        IF (jexc <> 0) THEN
+            Aggression__init_3 = 0
+            EXIT FUNCTION
+        END IF
     Aggression__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,41 +90,41 @@ FUNCTION Aggression__new_3&& (p_ram AS _INTEGER64, p_projectile AS _INTEGER64, p
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Aggression__m_getRam_0&& (this AS _INTEGER64)
-    Aggression__m_getRam_0 = Aggression__uget_ram((this))
-    EXIT FUNCTION
+        Aggression__m_getRam_0 = Aggression__uget_ram((this))
+        EXIT FUNCTION
     Aggression__m_getRam_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Aggression__m_setRam_1__pO&& (this AS _INTEGER64, p_ram AS _INTEGER64)
     DIM l_ram AS _INTEGER64
     l_ram = p_ram
-    jdis = Aggression__uset_ram((this), (l_ram))
+        jdis = Aggression__uset_ram((this), (l_ram))
     Aggression__m_setRam_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Aggression__m_getProjectile_0&& (this AS _INTEGER64)
-    Aggression__m_getProjectile_0 = Aggression__uget_projectile((this))
-    EXIT FUNCTION
+        Aggression__m_getProjectile_0 = Aggression__uget_projectile((this))
+        EXIT FUNCTION
     Aggression__m_getProjectile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Aggression__m_setProjectile_1__pO&& (this AS _INTEGER64, p_projectile AS _INTEGER64)
     DIM l_projectile AS _INTEGER64
     l_projectile = p_projectile
-    jdis = Aggression__uset_projectile((this), (l_projectile))
+        jdis = Aggression__uset_projectile((this), (l_projectile))
     Aggression__m_setProjectile_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Aggression__m_getDrops_0&& (this AS _INTEGER64)
-    Aggression__m_getDrops_0 = Aggression__uget_drops((this))
-    EXIT FUNCTION
+        Aggression__m_getDrops_0 = Aggression__uget_drops((this))
+        EXIT FUNCTION
     Aggression__m_getDrops_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Aggression__m_setDrops_1__pO&& (this AS _INTEGER64, p_drops AS _INTEGER64)
     DIM l_drops AS _INTEGER64
     l_drops = p_drops
-    jdis = Aggression__uset_drops((this), (l_drops))
+        jdis = Aggression__uset_drops((this), (l_drops))
     Aggression__m_setDrops_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

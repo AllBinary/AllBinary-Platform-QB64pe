@@ -52,8 +52,8 @@ FUNCTION PGUtil__new_0&&
 END FUNCTION
 FUNCTION PGUtil__s_getInstance_0&&
     jdis = PGUtil__clinit
-    PGUtil__s_getInstance_0 = PGUtil__sget_instance
-    EXIT FUNCTION
+        PGUtil__s_getInstance_0 = PGUtil__sget_instance
+        EXIT FUNCTION
     PGUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,70 +94,71 @@ FUNCTION PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI&& (this AS _INTEGER64, p
     l_outY = p_outY
     l_count = p_count
     l_maxPoints = p_maxPoints
-    l_fixedPoint = FixedPoint__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
-        EXIT FUNCTION
-    END IF
-    l_steps = 10
-    l_i = 1
-    jfirst_N65848 = -1
-    DO
-        IF (NOT jfirst_N65848) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N65848 = 0
-        IF (NOT (l_i <= l_steps)) THEN
-            EXIT DO
-        END IF
-        l_t = jm_div_2__hII((l_fixedPoint), jm_toFixed_1__hD((l_fixedPoint), jl2d((l_i))), jm_toFixed_1__hI((l_fixedPoint), (l_steps)))
+        l_fixedPoint = FixedPoint__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
+            EXIT FUNCTION
         END IF
-        l_mt = ji((jgetf_ONE((l_fixedPoint)) - l_t))
-        l_mt3 = jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_mt), (l_mt)), (l_mt))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_mt2t3 = ji((3 * jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_mt), (l_mt)), (l_t))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_mtt23 = ji((3 * jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_mt), (l_t)), (l_t))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_t3 = jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_t), (l_t)), (l_t))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_x = ji((ji((ji((jm_mul_2__hII((l_fixedPoint), (l_mt3), (l_x0)) + jm_mul_2__hII((l_fixedPoint), (l_mt2t3), (l_x1)))) + jm_mul_2__hII((l_fixedPoint), (l_mtt23), (l_x2)))) + jm_mul_2__hII((l_fixedPoint), (l_t3), (l_x3))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_y = ji((ji((ji((jm_mul_2__hII((l_fixedPoint), (l_mt3), (l_y0)) + jm_mul_2__hII((l_fixedPoint), (l_mt2t3), (l_y1)))) + jm_mul_2__hII((l_fixedPoint), (l_mtt23), (l_y2)))) + jm_mul_2__hII((l_fixedPoint), (l_t3), (l_y3))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jr_aget((l_count), 0) < l_maxPoints) THEN
-            jdis = jr_aset((l_outX), jr_aget((l_count), 0), (l_x))
+        l_steps = 10
+        
+            l_i = 1
+            jfirst_N65848 = -1
+            DO
+                IF (NOT jfirst_N65848) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N65848 = 0
+                IF (NOT (l_i <= l_steps)) THEN
+                    EXIT DO
+                END IF
+            l_t = jm_div_2__hII((l_fixedPoint), jm_toFixed_1__hD((l_fixedPoint), jl2d((l_i))), jm_toFixed_1__hI((l_fixedPoint), (l_steps)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_outY), jr_aget((l_count), 0), (l_y))
+            l_mt = ji((jgetf_ONE((l_fixedPoint)) - l_t))
+            l_mt3 = jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_mt), (l_mt)), (l_mt))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset((l_count), 0, ji((jr_aget((l_count), 0) + 1)))
+            l_mt2t3 = ji((3 * jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_mt), (l_mt)), (l_t))))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            l_mtt23 = ji((3 * jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_mt), (l_t)), (l_t))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_t3 = jm_mul_2__hII((l_fixedPoint), jm_mul_2__hII((l_fixedPoint), (l_t), (l_t)), (l_t))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_x = ji((ji((ji((jm_mul_2__hII((l_fixedPoint), (l_mt3), (l_x0)) + jm_mul_2__hII((l_fixedPoint), (l_mt2t3), (l_x1)))) + jm_mul_2__hII((l_fixedPoint), (l_mtt23), (l_x2)))) + jm_mul_2__hII((l_fixedPoint), (l_t3), (l_x3))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_y = ji((ji((ji((jm_mul_2__hII((l_fixedPoint), (l_mt3), (l_y0)) + jm_mul_2__hII((l_fixedPoint), (l_mt2t3), (l_y1)))) + jm_mul_2__hII((l_fixedPoint), (l_mtt23), (l_y2)))) + jm_mul_2__hII((l_fixedPoint), (l_t3), (l_y3))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jr_aget((l_count), 0) < l_maxPoints) THEN
+                jdis = jr_aset((l_outX), jr_aget((l_count), 0), (l_x))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset((l_outY), jr_aget((l_count), 0), (l_y))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset((l_count), 0, ji((jr_aget((l_count), 0) + 1)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
-        EXIT FUNCTION
-    END IF
     PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI = 0
     EXIT FUNCTION
 END FUNCTION

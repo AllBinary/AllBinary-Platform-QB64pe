@@ -66,8 +66,8 @@ FUNCTION LicenseLevelUtil__new_0&&
 END FUNCTION
 FUNCTION LicenseLevelUtil__s_getInstance_0&&
     jdis = LicenseLevelUtil__clinit
-    LicenseLevelUtil__s_getInstance_0 = LicenseLevelUtil__sget_instance
-    EXIT FUNCTION
+        LicenseLevelUtil__s_getInstance_0 = LicenseLevelUtil__sget_instance
+        EXIT FUNCTION
     LicenseLevelUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,8 +76,8 @@ FUNCTION LicenseLevelUtil__m_getMaxLevel_2__pII&& (this AS _INTEGER64, p_maxLeve
     DIM l_demoLevel AS _INTEGER64
     l_maxLevel = p_maxLevel
     l_demoLevel = p_demoLevel
-    LicenseLevelUtil__m_getMaxLevel_2__pII = l_demoLevel
-    EXIT FUNCTION
+        LicenseLevelUtil__m_getMaxLevel_2__pII = l_demoLevel
+        EXIT FUNCTION
     LicenseLevelUtil__m_getMaxLevel_2__pII = 0
     EXIT FUNCTION
 END FUNCTION

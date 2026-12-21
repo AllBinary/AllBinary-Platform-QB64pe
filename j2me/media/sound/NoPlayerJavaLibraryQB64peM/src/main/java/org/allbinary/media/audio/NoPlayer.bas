@@ -70,22 +70,22 @@ FUNCTION NoPlayer__m_close_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoPlayer__m_getContentType_0&& (this AS _INTEGER64)
-    NoPlayer__m_getContentType_0 = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NoPlayer__m_getContentType_0 = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     NoPlayer__m_getContentType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoPlayer__m_getControl_1__pS&& (this AS _INTEGER64, p_controlType AS _INTEGER64)
     DIM l_controlType AS _INTEGER64
     l_controlType = p_controlType
-    NoPlayer__m_getControl_1__pS = NullControl__new_0
-    EXIT FUNCTION
+        NoPlayer__m_getControl_1__pS = NullControl__new_0
+        EXIT FUNCTION
     NoPlayer__m_getControl_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoPlayer__m_getControls_0&& (this AS _INTEGER64)
-    NoPlayer__m_getControls_0 = jr_newArray(0)
-    EXIT FUNCTION
+        NoPlayer__m_getControls_0 = jr_newArray(0)
+        EXIT FUNCTION
     NoPlayer__m_getControls_0 = 0
     EXIT FUNCTION
 END FUNCTION

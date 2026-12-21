@@ -87,8 +87,8 @@ FUNCTION EventStrings__new_0&&
 END FUNCTION
 FUNCTION EventStrings__s_getInstance_0&&
     jdis = EventStrings__clinit
-    EventStrings__s_getInstance_0 = EventStrings__sget_instance
-    EXIT FUNCTION
+        EventStrings__s_getInstance_0 = EventStrings__sget_instance
+        EXIT FUNCTION
     EventStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

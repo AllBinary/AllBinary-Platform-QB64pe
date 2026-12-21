@@ -61,8 +61,8 @@ FUNCTION AdvertisementCampaignData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AdvertisementCampaignData__s_getInstance_0&&
     jdis = AdvertisementCampaignData__clinit
-    AdvertisementCampaignData__s_getInstance_0 = AdvertisementCampaignData__sget_instance
-    EXIT FUNCTION
+        AdvertisementCampaignData__s_getInstance_0 = AdvertisementCampaignData__sget_instance
+        EXIT FUNCTION
     AdvertisementCampaignData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -37,29 +37,29 @@ FUNCTION J2MEGameKey__init_2&& (this AS _INTEGER64, p_key AS _INTEGER64, p_keyNa
     DIM l_inputFactory AS _INTEGER64
     l_key = p_key
     l_keyName = p_keyName
-    jdis = Input__init_2((this), (l_key), (l_keyName))
-    IF (jexc <> 0) THEN
-        J2MEGameKey__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = J2MEGameKey__initFields((this))
-    l_id = jm_getId_0((this))
-    IF (jexc <> 0) THEN
-        J2MEGameKey__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_id >= 0) THEN
-        l_inputFactory = InputFactory__s_getInstance_0
+        jdis = Input__init_2((this), (l_key), (l_keyName))
         IF (jexc <> 0) THEN
             J2MEGameKey__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_add_2__hIO((l_inputFactory), (l_id), (this))
+        jdis = J2MEGameKey__initFields((this))
+        l_id = jm_getId_0((this))
         IF (jexc <> 0) THEN
             J2MEGameKey__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (l_id >= 0) THEN
+            l_inputFactory = InputFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                J2MEGameKey__init_2 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_add_2__hIO((l_inputFactory), (l_id), (this))
+            IF (jexc <> 0) THEN
+                J2MEGameKey__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     J2MEGameKey__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,8 +76,8 @@ FUNCTION J2MEGameKey__new_2&& (p_key AS _INTEGER64, p_keyName AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION J2MEGameKey__m_toString_0&& (this AS _INTEGER64)
-    J2MEGameKey__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("J2MEGameKey: ")), Input__m_toString_0((this))))
-    EXIT FUNCTION
+        J2MEGameKey__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("J2MEGameKey: ")), Input__m_toString_0((this))))
+        EXIT FUNCTION
     J2MEGameKey__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,18 +86,18 @@ FUNCTION J2MEGameKey__s_getString_1__pI&& (p_keyCode AS _INTEGER64)
     DIM l_input AS _INTEGER64
     jdis = J2MEGameKey__clinit
     l_keyCode = p_keyCode
-    l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0, (l_keyCode))
-    IF (jexc <> 0) THEN
-        J2MEGameKey__s_getString_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_input <> 0) THEN
-        J2MEGameKey__s_getString_1__pI = jm_getName_0((l_input))
-        EXIT FUNCTION
-    ELSE
-        J2MEGameKey__s_getString_1__pI = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
+        l_input = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0, (l_keyCode))
+        IF (jexc <> 0) THEN
+            J2MEGameKey__s_getString_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_input <> 0) THEN
+            J2MEGameKey__s_getString_1__pI = jm_getName_0((l_input))
+            EXIT FUNCTION
+        ELSE
+            J2MEGameKey__s_getString_1__pI = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            EXIT FUNCTION
+        END IF
     J2MEGameKey__s_getString_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

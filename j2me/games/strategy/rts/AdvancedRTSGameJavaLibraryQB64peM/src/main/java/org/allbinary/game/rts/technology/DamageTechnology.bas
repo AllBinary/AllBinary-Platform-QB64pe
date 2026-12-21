@@ -40,7 +40,7 @@ FUNCTION DamageTechnology__init_1&& (this AS _INTEGER64, p_maxLevel AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = DamageTechnology__initFields((this))
-    jdis = DamageTechnology__uset_maxLevel((this), (l_maxLevel))
+        jdis = DamageTechnology__uset_maxLevel((this), (l_maxLevel))
     DamageTechnology__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,32 +57,32 @@ FUNCTION DamageTechnology__new_1&& (p_maxLevel AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_isCompleted_0&& (this AS _INTEGER64)
-    DamageTechnology__m_isCompleted_0 = 0
-    EXIT FUNCTION
+        DamageTechnology__m_isCompleted_0 = 0
+        EXIT FUNCTION
     DamageTechnology__m_isCompleted_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_getPercentComplete_0&& (this AS _INTEGER64)
-    DamageTechnology__m_getPercentComplete_0 = 0
-    EXIT FUNCTION
+        DamageTechnology__m_getPercentComplete_0 = 0
+        EXIT FUNCTION
     DamageTechnology__m_getPercentComplete_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_getLevel_0&& (this AS _INTEGER64)
-    DamageTechnology__m_getLevel_0 = DamageTechnology__uget_level((this))
-    EXIT FUNCTION
+        DamageTechnology__m_getLevel_0 = DamageTechnology__uget_level((this))
+        EXIT FUNCTION
     DamageTechnology__m_getLevel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_getMaxLevel_0&& (this AS _INTEGER64)
-    DamageTechnology__m_getMaxLevel_0 = DamageTechnology__uget_maxLevel((this))
-    EXIT FUNCTION
+        DamageTechnology__m_getMaxLevel_0 = DamageTechnology__uget_maxLevel((this))
+        EXIT FUNCTION
     DamageTechnology__m_getMaxLevel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_getCost_0&& (this AS _INTEGER64)
-    DamageTechnology__m_getCost_0 = 0
-    EXIT FUNCTION
+        DamageTechnology__m_getCost_0 = 0
+        EXIT FUNCTION
     DamageTechnology__m_getCost_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,53 +91,53 @@ FUNCTION DamageTechnology__m_downgrade_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_getDowngradeCost_0&& (this AS _INTEGER64)
-    DamageTechnology__m_getDowngradeCost_0 = 0
-    EXIT FUNCTION
+        DamageTechnology__m_getDowngradeCost_0 = 0
+        EXIT FUNCTION
     DamageTechnology__m_getDowngradeCost_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_isDowngradeable_0&& (this AS _INTEGER64)
-    DamageTechnology__m_isDowngradeable_0 = 0
-    EXIT FUNCTION
+        DamageTechnology__m_isDowngradeable_0 = 0
+        EXIT FUNCTION
     DamageTechnology__m_isDowngradeable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_getUpgradeCost_0&& (this AS _INTEGER64)
-    DamageTechnology__m_getUpgradeCost_0 = ji(((ji((jm_getLevel_0((this)) * jm_getLevel_0((this))))) * 1000))
-    EXIT FUNCTION
+        DamageTechnology__m_getUpgradeCost_0 = ji(((ji((jm_getLevel_0((this)) * jm_getLevel_0((this))))) * 1000))
+        EXIT FUNCTION
     DamageTechnology__m_getUpgradeCost_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_isUpgradeable_0&& (this AS _INTEGER64)
-    IF (jm_getLevel_0((this)) < jm_getMaxLevel_0((this))) THEN
-        DamageTechnology__m_isUpgradeable_0 = 1
-        EXIT FUNCTION
-    ELSE
-        DamageTechnology__m_isUpgradeable_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_getLevel_0((this)) < jm_getMaxLevel_0((this))) THEN
+            DamageTechnology__m_isUpgradeable_0 = 1
+            EXIT FUNCTION
+        ELSE
+            DamageTechnology__m_isUpgradeable_0 = 0
+            EXIT FUNCTION
+        END IF
     DamageTechnology__m_isUpgradeable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_upgrade_0&& (this AS _INTEGER64)
     DIM l_unitTechnologySingletonFactory AS _INTEGER64
-    jdis = DamageTechnology__uset_level((this), ji((DamageTechnology__uget_level((this)) + 1)))
-    l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DamageTechnology__m_upgrade_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setDamage_1__hI((l_unitTechnologySingletonFactory), ji((jm_getDamage_0((l_unitTechnologySingletonFactory)) + (ji((jm_getLevel_0((this)) * 100))))))
-    IF (jexc <> 0) THEN
-        DamageTechnology__m_upgrade_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = DamageTechnology__uset_level((this), ji((DamageTechnology__uget_level((this)) + 1)))
+        l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            DamageTechnology__m_upgrade_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setDamage_1__hI((l_unitTechnologySingletonFactory), ji((jm_getDamage_0((l_unitTechnologySingletonFactory)) + (ji((jm_getLevel_0((this)) * 100))))))
+        IF (jexc <> 0) THEN
+            DamageTechnology__m_upgrade_0 = 0
+            EXIT FUNCTION
+        END IF
     DamageTechnology__m_upgrade_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DamageTechnology__m_isSelfUpgradeable_0&& (this AS _INTEGER64)
-    DamageTechnology__m_isSelfUpgradeable_0 = 0
-    EXIT FUNCTION
+        DamageTechnology__m_isSelfUpgradeable_0 = 0
+        EXIT FUNCTION
     DamageTechnology__m_isSelfUpgradeable_0 = 0
     EXIT FUNCTION
 END FUNCTION

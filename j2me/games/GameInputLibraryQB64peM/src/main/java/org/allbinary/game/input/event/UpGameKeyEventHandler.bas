@@ -64,8 +64,8 @@ FUNCTION UpGameKeyEventHandler__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION UpGameKeyEventHandler__s_getInstance_0&&
     jdis = UpGameKeyEventHandler__clinit
-    UpGameKeyEventHandler__s_getInstance_0 = UpGameKeyEventHandler__sget_instance
-    EXIT FUNCTION
+        UpGameKeyEventHandler__s_getInstance_0 = UpGameKeyEventHandler__sget_instance
+        EXIT FUNCTION
     UpGameKeyEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,21 +73,21 @@ FUNCTION UpGameKeyEventHandler__m_getInstanceForDevice_1__pI&& (this AS _INTEGER
     DIM l_deviceId AS _INTEGER64
     DIM l_playerInputId AS _INTEGER64
     l_deviceId = p_deviceId
-    l_playerInputId = jm_getPlayerForDevice_1__hI(UpGameKeyEventHandler__uget_playerInputIdFactory((this)), (l_deviceId))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandler__m_getInstanceForDevice_1__pI = 0
+        l_playerInputId = jm_getPlayerForDevice_1__hI(UpGameKeyEventHandler__uget_playerInputIdFactory((this)), (l_deviceId))
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandler__m_getInstanceForDevice_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        UpGameKeyEventHandler__m_getInstanceForDevice_1__pI = jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_playerInputId))
         EXIT FUNCTION
-    END IF
-    UpGameKeyEventHandler__m_getInstanceForDevice_1__pI = jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_playerInputId))
-    EXIT FUNCTION
     UpGameKeyEventHandler__m_getInstanceForDevice_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpGameKeyEventHandler__m_getInstanceForPlayer_1__pI&& (this AS _INTEGER64, p_playerInputId AS _INTEGER64)
     DIM l_playerInputId AS _INTEGER64
     l_playerInputId = p_playerInputId
-    UpGameKeyEventHandler__m_getInstanceForPlayer_1__pI = jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_playerInputId))
-    EXIT FUNCTION
+        UpGameKeyEventHandler__m_getInstanceForPlayer_1__pI = jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_playerInputId))
+        EXIT FUNCTION
     UpGameKeyEventHandler__m_getInstanceForPlayer_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -116,30 +116,31 @@ END FUNCTION
 FUNCTION UpGameKeyEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
     DIM jfirst_N67439 AS _INTEGER64
-    jdis = UpGameKeyEventHandlerBase__m_removeAllListeners_0((this))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandler__m_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray) - 1))
-    jfirst_N67439 = -1
-    DO
-        IF (NOT jfirst_N67439) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67439 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_removeAllListeners_0(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)))
+        jdis = UpGameKeyEventHandlerBase__m_removeAllListeners_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            UpGameKeyEventHandler__m_removeAllListeners_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandler__m_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_index = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray) - 1))
+            jfirst_N67439 = -1
+            DO
+                IF (NOT jfirst_N67439) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N67439 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_removeAllListeners_0(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandler__m_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -148,30 +149,31 @@ FUNCTION UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO&& (this AS 
     DIM l_index AS _INTEGER64
     DIM jfirst_N67640 AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-    jdis = UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO((this), (l_eventListenerInterface))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray) - 1))
-    jfirst_N67640 = -1
-    DO
-        IF (NOT jfirst_N67640) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67640 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_removeListenerSingleThreaded_1__hO(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
+        jdis = UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_index = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray) - 1))
+            jfirst_N67640 = -1
+            DO
+                IF (NOT jfirst_N67640) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N67640 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_removeListenerSingleThreaded_1__hO(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -180,30 +182,31 @@ FUNCTION UpGameKeyEventHandler__m_removeListener_1__pO&& (this AS _INTEGER64, p_
     DIM l_index AS _INTEGER64
     DIM jfirst_N67872 AS _INTEGER64
     l_eventListenerInterface = p_eventListenerInterface
-    jdis = UpGameKeyEventHandlerBase__m_removeListener_1__hO((this), (l_eventListenerInterface))
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandler__m_removeListener_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray) - 1))
-    jfirst_N67872 = -1
-    DO
-        IF (NOT jfirst_N67872) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67872 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_removeListener_1__hO(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
+        jdis = UpGameKeyEventHandlerBase__m_removeListener_1__hO((this), (l_eventListenerInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            UpGameKeyEventHandler__m_removeListener_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        UpGameKeyEventHandler__m_removeListener_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_index = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray) - 1))
+            jfirst_N67872 = -1
+            DO
+                IF (NOT jfirst_N67872) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N67872 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_removeListener_1__hO(jr_aget(UpGameKeyEventHandler__sget_instanceArray, (l_index)), (l_eventListenerInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            UpGameKeyEventHandler__m_removeListener_1__pO = 0
+            EXIT FUNCTION
+        END IF
     UpGameKeyEventHandler__m_removeListener_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

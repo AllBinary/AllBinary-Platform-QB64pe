@@ -53,7 +53,7 @@ FUNCTION BasicTerrainInfo__init_1&& (this AS _INTEGER64, p_angle AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = BasicTerrainInfo__initFields((this))
-    jdis = BasicTerrainInfo__uset_angle((this), (l_angle))
+        jdis = BasicTerrainInfo__uset_angle((this), (l_angle))
     BasicTerrainInfo__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,15 +70,15 @@ FUNCTION BasicTerrainInfo__new_1&& (p_angle AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicTerrainInfo__m_getAngle_0&& (this AS _INTEGER64)
-    BasicTerrainInfo__m_getAngle_0 = BasicTerrainInfo__uget_angle((this))
-    EXIT FUNCTION
+        BasicTerrainInfo__m_getAngle_0 = BasicTerrainInfo__uget_angle((this))
+        EXIT FUNCTION
     BasicTerrainInfo__m_getAngle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicTerrainInfo__m_setAngle_1__pO&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-    jdis = BasicTerrainInfo__uset_angle((this), (l_angle))
+        jdis = BasicTerrainInfo__uset_angle((this), (l_angle))
     BasicTerrainInfo__m_setAngle_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

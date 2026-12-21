@@ -58,8 +58,8 @@ FUNCTION UpDownVectorAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_h
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    UpDownVectorAIFactory__m_getInstance_3__pOOO = UpDownVectorAI__new_2((l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
+        UpDownVectorAIFactory__m_getInstance_3__pOOO = UpDownVectorAI__new_2((l_ownerLayerInterface), (l_gameInput))
+        EXIT FUNCTION
     UpDownVectorAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

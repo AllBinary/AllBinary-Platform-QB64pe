@@ -72,17 +72,17 @@ FUNCTION TrackingEventCircularStaticPool__new_0&&
 END FUNCTION
 FUNCTION TrackingEventCircularStaticPool__s_getInstance_0&&
     jdis = TrackingEventCircularStaticPool__clinit
-    TrackingEventCircularStaticPool__s_getInstance_0 = TrackingEventCircularStaticPool__sget_instance
-    EXIT FUNCTION
+        TrackingEventCircularStaticPool__s_getInstance_0 = TrackingEventCircularStaticPool__sget_instance
+        EXIT FUNCTION
     TrackingEventCircularStaticPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrackingEventCircularStaticPool__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_initAllBinaryEventCircularPool_1__hO(TrackingEventCircularStaticPool__uget_EVENT_POOL((this)), TrackingEventFactory__new_0)
-    IF (jexc <> 0) THEN
-        TrackingEventCircularStaticPool__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_initAllBinaryEventCircularPool_1__hO(TrackingEventCircularStaticPool__uget_EVENT_POOL((this)), TrackingEventFactory__new_0)
+        IF (jexc <> 0) THEN
+            TrackingEventCircularStaticPool__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     TrackingEventCircularStaticPool__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,18 +90,18 @@ FUNCTION TrackingEventCircularStaticPool__m_getNextInstance_1__pO&& (this AS _IN
     DIM l_layerInterface AS _INTEGER64
     DIM l_trackingEvent AS _INTEGER64
     l_layerInterface = p_layerInterface
-    l_trackingEvent = jm_getNextInstance_0(TrackingEventCircularStaticPool__uget_EVENT_POOL((this)))
-    IF (jexc <> 0) THEN
-        TrackingEventCircularStaticPool__m_getNextInstance_1__pO = 0
+        l_trackingEvent = jm_getNextInstance_0(TrackingEventCircularStaticPool__uget_EVENT_POOL((this)))
+        IF (jexc <> 0) THEN
+            TrackingEventCircularStaticPool__m_getNextInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLayerInterfaceForCircularStaticPool_1__hO((l_trackingEvent), (l_layerInterface))
+        IF (jexc <> 0) THEN
+            TrackingEventCircularStaticPool__m_getNextInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        TrackingEventCircularStaticPool__m_getNextInstance_1__pO = l_trackingEvent
         EXIT FUNCTION
-    END IF
-    jdis = jm_setLayerInterfaceForCircularStaticPool_1__hO((l_trackingEvent), (l_layerInterface))
-    IF (jexc <> 0) THEN
-        TrackingEventCircularStaticPool__m_getNextInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    TrackingEventCircularStaticPool__m_getNextInstance_1__pO = l_trackingEvent
-    EXIT FUNCTION
     TrackingEventCircularStaticPool__m_getNextInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -96,8 +96,8 @@ FUNCTION DirectionFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION DirectionFactory__s_getInstance_0&&
     jdis = DirectionFactory__clinit
-    DirectionFactory__s_getInstance_0 = DirectionFactory__sget_instance
-    EXIT FUNCTION
+        DirectionFactory__s_getInstance_0 = DirectionFactory__sget_instance
+        EXIT FUNCTION
     DirectionFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -110,51 +110,51 @@ FUNCTION DirectionFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = DirectionFactory__initFields((this))
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DirectionFactory__uset_UP_LEFT((this), Direction__new_4(jr_str("UP LEFT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_UP((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_LEFT((this))))), 4, 0))
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DirectionFactory__uset_UP_RIGHT((this), Direction__new_4(jr_str("UP RIGHT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_UP((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_RIGHT((this))))), 5, 0))
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DirectionFactory__uset_DOWN_LEFT((this), Direction__new_4(jr_str("DOWN LEFT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_DOWN((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_LEFT((this))))), 6, 0))
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DirectionFactory__uset_DOWN_RIGHT((this), Direction__new_4(jr_str("DOWN RIGHT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_DOWN((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_RIGHT((this))))), 7, 0))
-    IF (jexc <> 0) THEN
-        DirectionFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DirectionFactory__uset_UP_LEFT((this), Direction__new_4(jr_str("UP LEFT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_UP((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_LEFT((this))))), 4, 0))
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DirectionFactory__uset_UP_RIGHT((this), Direction__new_4(jr_str("UP RIGHT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_UP((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_RIGHT((this))))), 5, 0))
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DirectionFactory__uset_DOWN_LEFT((this), Direction__new_4(jr_str("DOWN LEFT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_DOWN((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_LEFT((this))))), 6, 0))
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DirectionFactory__uset_DOWN_RIGHT((this), Direction__new_4(jr_str("DOWN RIGHT"), jm_toString_0(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS((l_stringBuffer), jm_getOtherName_0(DirectionFactory__uget_DOWN((this)))), jgetf_SPACE((l_commonSeps))), jm_getOtherName_0(DirectionFactory__uget_RIGHT((this))))), 7, 0))
+        IF (jexc <> 0) THEN
+            DirectionFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     DirectionFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

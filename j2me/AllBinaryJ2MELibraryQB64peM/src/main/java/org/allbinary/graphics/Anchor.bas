@@ -35,7 +35,7 @@ FUNCTION Anchor__clinit&&
     END IF
     Anchor__sinit = 1
     jdis = Object__clinit
-    Anchor__sv_TOP_LEFT = ((Graphics__sget_TOP AND Graphics__sget_LEFT))
+    Anchor__sv_TOP_LEFT = (Graphics__sget_TOP AND Graphics__sget_LEFT)
     Anchor__clinit = 0
     EXIT FUNCTION
 END FUNCTION

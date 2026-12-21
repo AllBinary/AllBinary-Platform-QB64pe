@@ -76,8 +76,8 @@ FUNCTION ImageSwtRotationUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageSwtRotationUtil__s_getInstance_0&&
     jdis = ImageSwtRotationUtil__clinit
-    ImageSwtRotationUtil__s_getInstance_0 = ImageSwtRotationUtil__sget_instance
-    EXIT FUNCTION
+        ImageSwtRotationUtil__s_getInstance_0 = ImageSwtRotationUtil__sget_instance
+        EXIT FUNCTION
     ImageSwtRotationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,17 +108,17 @@ FUNCTION ImageSwtRotationUtil__m_getRotatedImage_2__pOI&& (this AS _INTEGER64, p
     DIM l_totalAngle AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_totalAngle = p_totalAngle
-    IF (jnot(jm_isFeature_1__hU(ImageSwtRotationUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageSwtRotationUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
-        jdis = jm_putF_3__hSOS(ImageSwtRotationUtil__uget_logUtil((this)), ImageSwtRotationUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageSwtRotationUtil__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            ImageSwtRotationUtil__m_getRotatedImage_2__pOI = 0
+        IF (jnot(jm_isFeature_1__hU(ImageSwtRotationUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageSwtRotationUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+            jdis = jm_putF_3__hSOS(ImageSwtRotationUtil__uget_logUtil((this)), ImageSwtRotationUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageSwtRotationUtil__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                ImageSwtRotationUtil__m_getRotatedImage_2__pOI = 0
+                EXIT FUNCTION
+            END IF
+            ImageSwtRotationUtil__m_getRotatedImage_2__pOI = l_bufferedImage
             EXIT FUNCTION
         END IF
         ImageSwtRotationUtil__m_getRotatedImage_2__pOI = l_bufferedImage
         EXIT FUNCTION
-    END IF
-    ImageSwtRotationUtil__m_getRotatedImage_2__pOI = l_bufferedImage
-    EXIT FUNCTION
     ImageSwtRotationUtil__m_getRotatedImage_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,17 +131,17 @@ FUNCTION ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD&& (this AS _INTEGER64
     l_newBufferedImage = p_newBufferedImage
     l_gc = p_gc
     l_angle = p_angle
-    IF (jnot(jm_isFeature_1__hU(ImageSwtRotationUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageSwtRotationUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
-        jdis = jm_putF_3__hSOS(ImageSwtRotationUtil__uget_logUtil((this)), ImageSwtRotationUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageSwtRotationUtil__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD = 0
+        IF (jnot(jm_isFeature_1__hU(ImageSwtRotationUtil__uget_features((this)), jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageSwtRotationUtil__uget_gameFeatureFactory((this))))) <> 0) THEN
+            jdis = jm_putF_3__hSOS(ImageSwtRotationUtil__uget_logUtil((this)), ImageSwtRotationUtil__uget_NO_COPY((this)), (this), jgetf_CONSTRUCTOR(ImageSwtRotationUtil__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD = 0
+                EXIT FUNCTION
+            END IF
+            ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD = l_bufferedImage
             EXIT FUNCTION
         END IF
         ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD = l_bufferedImage
         EXIT FUNCTION
-    END IF
-    ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD = l_bufferedImage
-    EXIT FUNCTION
     ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -154,8 +154,8 @@ FUNCTION ImageSwtRotationUtil__m_rotateImage_4__pOOOI&& (this AS _INTEGER64, p_o
     l_newSwtImage = p_newSwtImage
     l_gc = p_gc
     l_totalAngle = p_totalAngle
-    ImageSwtRotationUtil__m_rotateImage_4__pOOOI = jm_getRotatedImage2_4__hOOOI((this), (l_originalSwtImage), (l_newSwtImage), (l_gc), (l_totalAngle))
-    EXIT FUNCTION
+        ImageSwtRotationUtil__m_rotateImage_4__pOOOI = jm_getRotatedImage2_4__hOOOI((this), (l_originalSwtImage), (l_newSwtImage), (l_gc), (l_totalAngle))
+        EXIT FUNCTION
     ImageSwtRotationUtil__m_rotateImage_4__pOOOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -168,8 +168,8 @@ FUNCTION ImageSwtRotationUtil__m_getRotatedImageSWT_4__pOOOI&& (this AS _INTEGER
     l_newSwtImage = p_newSwtImage
     l_gc = p_gc
     l_totalAngle = p_totalAngle
-    ImageSwtRotationUtil__m_getRotatedImageSWT_4__pOOOI = jm_getRotatedImage2_4__hOOOI((this), (l_bufferedImage), (l_newSwtImage), (l_gc), (l_totalAngle))
-    EXIT FUNCTION
+        ImageSwtRotationUtil__m_getRotatedImageSWT_4__pOOOI = jm_getRotatedImage2_4__hOOOI((this), (l_bufferedImage), (l_newSwtImage), (l_gc), (l_totalAngle))
+        EXIT FUNCTION
     ImageSwtRotationUtil__m_getRotatedImageSWT_4__pOOOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -181,39 +181,40 @@ FUNCTION ImageSwtRotationUtil__m_getRotatedImages_3__pOII&& (this AS _INTEGER64,
     DIM l_angle AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N76485 AS _INTEGER64
+    DIM jfirst_N76512 AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_numberOfFrames = p_numberOfFrames
     l_totalAngle = p_totalAngle
-    l_bufferedImageArray = jr_newArray((l_numberOfFrames))
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_getRotatedImages_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    l_angle = 0
-    l_size = jr_alen((l_bufferedImageArray))
-    l_index = 0
-    jfirst_N76485 = -1
-    DO
-        IF (NOT jfirst_N76485) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N76485 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_angle = ji(((jidiv((l_totalAngle), (l_size))) * l_index))
-        jdis = jr_aset((l_bufferedImageArray), (l_index), jm_getRotatedImage_2__hOI((this), (l_bufferedImage), (l_angle)))
+        l_bufferedImageArray = jr_newArray((l_numberOfFrames))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageSwtRotationUtil__m_getRotatedImages_3__pOII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_getRotatedImages_3__pOII = 0
+        l_angle = 0
+        l_size = jr_alen((l_bufferedImageArray))
+        
+            l_index = 0
+            jfirst_N76512 = -1
+            DO
+                IF (NOT jfirst_N76512) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N76512 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_angle = ji(((jidiv((l_totalAngle), (l_size))) * l_index))
+            jdis = jr_aset((l_bufferedImageArray), (l_index), jm_getRotatedImage_2__hOI((this), (l_bufferedImage), (l_angle)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageSwtRotationUtil__m_getRotatedImages_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        ImageSwtRotationUtil__m_getRotatedImages_3__pOII = l_bufferedImageArray
         EXIT FUNCTION
-    END IF
-    ImageSwtRotationUtil__m_getRotatedImages_3__pOII = l_bufferedImageArray
-    EXIT FUNCTION
     ImageSwtRotationUtil__m_getRotatedImages_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -230,90 +231,91 @@ FUNCTION ImageSwtRotationUtil__m_createSpriteImage_1__pA&& (this AS _INTEGER64, 
     DIM l_rowIndex AS _INTEGER64
     DIM l_nextBufferedImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N77475 AS _INTEGER64
+    DIM jfirst_N77502 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
-    l_columns = 9
-    l_rows = 0
-    l_size = jr_alen((l_bufferedImageArray))
-    IF (l_size < l_columns) THEN
-        l_columns = l_size
-    END IF
-    l_rows = (jidiv((l_size), (l_columns)))
-    IF (jirem((l_size), (l_columns)) <> 0) THEN
-        l_rows = ji((l_rows + 1))
-    END IF
-    l_firstBufferedImage = jr_aget((l_bufferedImageArray), 0)
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_imageData = jm_getImageData_0((l_firstBufferedImage))
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_bufferedImage = jm_create_2__hII(ImageSwtRotationUtil__uget_imageUtil((this)), ji((jgetf_width((l_imageData)) * l_columns)), ji((jgetf_height((l_imageData)) * l_rows)))
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_gc = GC__new_1((l_bufferedImage))
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setAntialias_1__hI((l_gc), SWT__sget_ON)
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setInterpolation_1__hI((l_gc), SWT__sget_HIGH)
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_columnIndex = 0
-    l_rowIndex = 0
-    l_nextBufferedImage = 0
-    l_index = 0
-    jfirst_N77475 = -1
-    DO
-        IF (NOT jfirst_N77475) THEN
-            l_index = ji((l_index + 1))
+        l_columns = 9
+        l_rows = 0
+        l_size = jr_alen((l_bufferedImageArray))
+        IF (l_size < l_columns) THEN
+            l_columns = l_size
         END IF
-        jfirst_N77475 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
+        l_rows = (jidiv((l_size), (l_columns)))
+        IF (jirem((l_size), (l_columns)) <> 0) THEN
+            l_rows = ji((l_rows + 1))
         END IF
-        IF ((jidiv((l_index), 9) <> 0) _ANDALSO (jirem((l_index), 9) = 0)) THEN
-            l_rowIndex = ji((l_rowIndex + 1))
-            l_columnIndex = 0
-        END IF
-        l_nextBufferedImage = jr_aget((l_bufferedImageArray), (l_index))
+        l_firstBufferedImage = jr_aget((l_bufferedImageArray), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
         END IF
-        l_imageData = jm_getImageData_0((l_nextBufferedImage))
+        l_imageData = jm_getImageData_0((l_firstBufferedImage))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_drawImage_9__hOIIUIIIII((l_gc), (l_bufferedImage), 0, 0, jgetf_width(jm_getBounds_0((l_bufferedImage))), jgetf_height(jm_getBounds_0((l_bufferedImage))), ji((jgetf_width((l_imageData)) * l_columnIndex)), ji((jgetf_height((l_imageData)) * l_rowIndex)), jgetf_width((l_imageData)), jgetf_height((l_imageData)))
+        l_bufferedImage = jm_create_2__hII(ImageSwtRotationUtil__uget_imageUtil((this)), ji((jgetf_width((l_imageData)) * l_columns)), ji((jgetf_height((l_imageData)) * l_rows)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
         END IF
-        l_columnIndex = ji((l_columnIndex + 1))
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+        l_gc = GC__new_1((l_bufferedImage))
+        IF (jexc <> 0) THEN
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setAntialias_1__hI((l_gc), SWT__sget_ON)
+        IF (jexc <> 0) THEN
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setInterpolation_1__hI((l_gc), SWT__sget_HIGH)
+        IF (jexc <> 0) THEN
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_columnIndex = 0
+        l_rowIndex = 0
+        l_nextBufferedImage = 0
+        
+            l_index = 0
+            jfirst_N77502 = -1
+            DO
+                IF (NOT jfirst_N77502) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N77502 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            IF ((jidiv((l_index), 9) <> 0) _ANDALSO (jirem((l_index), 9) = 0)) THEN
+                l_rowIndex = ji((l_rowIndex + 1))
+                l_columnIndex = 0
+            END IF
+            l_nextBufferedImage = jr_aget((l_bufferedImageArray), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_imageData = jm_getImageData_0((l_nextBufferedImage))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_drawImage_9__hOIIUIIIII((l_gc), (l_bufferedImage), 0, 0, jgetf_width(jm_getBounds_0((l_bufferedImage))), jgetf_height(jm_getBounds_0((l_bufferedImage))), ji((jgetf_width((l_imageData)) * l_columnIndex)), ji((jgetf_height((l_imageData)) * l_rowIndex)), jgetf_width((l_imageData)), jgetf_height((l_imageData)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_columnIndex = ji((l_columnIndex + 1))
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_dispose_0((l_gc))
+        IF (jexc <> 0) THEN
+            ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        ImageSwtRotationUtil__m_createSpriteImage_1__pA = l_bufferedImage
         EXIT FUNCTION
-    END IF
-    jdis = jm_dispose_0((l_gc))
-    IF (jexc <> 0) THEN
-        ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    ImageSwtRotationUtil__m_createSpriteImage_1__pA = l_bufferedImage
-    EXIT FUNCTION
     ImageSwtRotationUtil__m_createSpriteImage_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

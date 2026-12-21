@@ -72,8 +72,8 @@ FUNCTION MidletStrings__new_0&&
 END FUNCTION
 FUNCTION MidletStrings__s_getInstance_0&&
     jdis = MidletStrings__clinit
-    MidletStrings__s_getInstance_0 = MidletStrings__sget_instance
-    EXIT FUNCTION
+        MidletStrings__s_getInstance_0 = MidletStrings__sget_instance
+        EXIT FUNCTION
     MidletStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -63,11 +63,11 @@ FUNCTION HighScoresBase__m_fetchHighScores_2__pOO&& (this AS _INTEGER64, p_gameI
     DIM l_highScoresResultsListener AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        HighScoresBase__m_fetchHighScores_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            HighScoresBase__m_fetchHighScores_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     HighScoresBase__m_fetchHighScores_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,20 +78,20 @@ FUNCTION HighScoresBase__m_fetchHighScoresPreload_3__pOOZ&& (this AS _INTEGER64,
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
     l_preload = p_preload
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        HighScoresBase__m_fetchHighScoresPreload_3__pOOZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            HighScoresBase__m_fetchHighScoresPreload_3__pOOZ = 0
+            EXIT FUNCTION
+        END IF
     HighScoresBase__m_fetchHighScoresPreload_3__pOOZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoresBase__m_createHighScoresHelper_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        HighScoresBase__m_createHighScoresHelper_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            HighScoresBase__m_createHighScoresHelper_0 = 0
+            EXIT FUNCTION
+        END IF
     HighScoresBase__m_createHighScoresHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION

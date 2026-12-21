@@ -72,42 +72,42 @@ FUNCTION BasicTouchButtonsBuilder__new_0&&
 END FUNCTION
 FUNCTION BasicTouchButtonsBuilder__s_getInstance_0&&
     jdis = BasicTouchButtonsBuilder__clinit
-    BasicTouchButtonsBuilder__s_getInstance_0 = BasicTouchButtonsBuilder__sget_SINGLETON
-    EXIT FUNCTION
+        BasicTouchButtonsBuilder__s_getInstance_0 = BasicTouchButtonsBuilder__sget_SINGLETON
+        EXIT FUNCTION
     BasicTouchButtonsBuilder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicTouchButtonsBuilder__m_getList_0&& (this AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_putF_3__hSOS(BasicTouchButtonsBuilder__uget_logUtil((this)), jgetf_START(BasicTouchButtonsBuilder__uget_commonStrings((this))), (this), jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_putF_3__hSOS(BasicTouchButtonsBuilder__uget_logUtil((this)), jgetf_START(BasicTouchButtonsBuilder__uget_commonStrings((this))), (this), jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            BasicTouchButtonsBuilder__m_getList_0 = l_list
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(BasicTouchButtonsBuilder__uget_logUtil((this)), jgetf_EXCEPTION(BasicTouchButtonsBuilder__uget_commonStrings((this))), (this), jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                BasicTouchButtonsBuilder__m_getList_0 = 0
+                EXIT FUNCTION
+            END IF
+            BasicTouchButtonsBuilder__m_getList_0 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)
+            EXIT FUNCTION
         END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        BasicTouchButtonsBuilder__m_getList_0 = l_list
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(BasicTouchButtonsBuilder__uget_logUtil((this)), jgetf_EXCEPTION(BasicTouchButtonsBuilder__uget_commonStrings((this))), (this), jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             BasicTouchButtonsBuilder__m_getList_0 = 0
             EXIT FUNCTION
         END IF
-        BasicTouchButtonsBuilder__m_getList_0 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        BasicTouchButtonsBuilder__m_getList_0 = 0
-        EXIT FUNCTION
-    END IF
     BasicTouchButtonsBuilder__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION

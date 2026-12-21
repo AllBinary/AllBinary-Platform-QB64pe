@@ -87,8 +87,8 @@ FUNCTION TouchScreenTypesFactory__new_0&&
 END FUNCTION
 FUNCTION TouchScreenTypesFactory__s_getInstance_0&&
     jdis = TouchScreenTypesFactory__clinit
-    TouchScreenTypesFactory__s_getInstance_0 = TouchScreenTypesFactory__sget_instance
-    EXIT FUNCTION
+        TouchScreenTypesFactory__s_getInstance_0 = TouchScreenTypesFactory__sget_instance
+        EXIT FUNCTION
     TouchScreenTypesFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

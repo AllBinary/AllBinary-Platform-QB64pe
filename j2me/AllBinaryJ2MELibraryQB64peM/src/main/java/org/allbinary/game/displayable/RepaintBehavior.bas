@@ -77,8 +77,8 @@ FUNCTION RepaintBehavior__new_0&&
 END FUNCTION
 FUNCTION RepaintBehavior__s_getInstance_0&&
     jdis = RepaintBehavior__clinit
-    RepaintBehavior__s_getInstance_0 = RepaintBehavior__sget_instance
-    EXIT FUNCTION
+        RepaintBehavior__s_getInstance_0 = RepaintBehavior__sget_instance
+        EXIT FUNCTION
     RepaintBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,34 +94,34 @@ FUNCTION RepaintBehavior__m_onChangeRepaint_1__pO&& (this AS _INTEGER64, p_canva
     DIM l_openGLFeatureFactory AS _INTEGER64
     DIM l_thread AS _INTEGER64
     l_canvas = p_canvas
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        RepaintBehavior__m_onChangeRepaint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        RepaintBehavior__m_onChangeRepaint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFeature_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory))) <> 0) THEN
-        jdis = jm_process_0(DisplayInfoSingleton__s_getInstance_0)
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             RepaintBehavior__m_onChangeRepaint_1__pO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        l_thread = Thread__new_2(RepaintRunnable__new_1((l_canvas)), RepaintBehavior__uget_NAME((this)))
+        l_openGLFeatureFactory = OpenGLFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             RepaintBehavior__m_onChangeRepaint_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_start_0((l_thread))
-        IF (jexc <> 0) THEN
-            RepaintBehavior__m_onChangeRepaint_1__pO = 0
-            EXIT FUNCTION
+        IF (jm_isFeature_1__hU((l_features), jgetf_OPENGL((l_openGLFeatureFactory))) <> 0) THEN
+            jdis = jm_process_0(DisplayInfoSingleton__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                RepaintBehavior__m_onChangeRepaint_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            l_thread = Thread__new_2(RepaintRunnable__new_1((l_canvas)), RepaintBehavior__uget_NAME((this)))
+            IF (jexc <> 0) THEN
+                RepaintBehavior__m_onChangeRepaint_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_start_0((l_thread))
+            IF (jexc <> 0) THEN
+                RepaintBehavior__m_onChangeRepaint_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     RepaintBehavior__m_onChangeRepaint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

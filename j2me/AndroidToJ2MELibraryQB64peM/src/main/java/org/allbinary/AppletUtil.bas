@@ -56,8 +56,8 @@ FUNCTION AppletUtil__s_isAppletLoader_1__pO&& (p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     jdis = AppletUtil__clinit
     l_anyType = p_anyType
-    AppletUtil__s_isAppletLoader_1__pO = 0
-    EXIT FUNCTION
+        AppletUtil__s_isAppletLoader_1__pO = 0
+        EXIT FUNCTION
     AppletUtil__s_isAppletLoader_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

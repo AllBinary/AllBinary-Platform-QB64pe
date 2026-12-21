@@ -43,12 +43,12 @@ FUNCTION BuildingSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BuildingSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/building.wav"))
-    IF (jexc <> 0) THEN
-        BuildingSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BuildingSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/building.wav"))
+        IF (jexc <> 0) THEN
+            BuildingSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BuildingSound__initFields((this))
     BuildingSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION BuildingSound__new_0&&
 END FUNCTION
 FUNCTION BuildingSound__s_getInstance_0&&
     jdis = BuildingSound__clinit
-    BuildingSound__s_getInstance_0 = BuildingSound__sget_soundInterface
-    EXIT FUNCTION
+        BuildingSound__s_getInstance_0 = BuildingSound__sget_soundInterface
+        EXIT FUNCTION
     BuildingSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

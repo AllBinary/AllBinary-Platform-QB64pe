@@ -34,7 +34,7 @@ END FUNCTION
 FUNCTION JOGL11__init_1&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    jdis = JOGL11__init_2((this), (l_gl), (l_gl))
+        jdis = JOGL11__init_2((this), (l_gl), (l_gl))
     JOGL11__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,17 +55,17 @@ FUNCTION JOGL11__init_2&& (this AS _INTEGER64, p_gl AS _INTEGER64, p_gl2 AS _INT
     DIM l_gl2 AS _INTEGER64
     l_gl = p_gl
     l_gl2 = p_gl2
-    jdis = JOGL10__init_2((this), (l_gl), (l_gl2))
-    IF (jexc <> 0) THEN
-        JOGL11__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = JOGL11__initFields((this))
-    jdis = JOGL11__uset_gl11((this), JOGL11__u_getJOGLGL_0((this)))
-    IF (jexc <> 0) THEN
-        JOGL11__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = JOGL10__init_2((this), (l_gl), (l_gl2))
+        IF (jexc <> 0) THEN
+            JOGL11__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = JOGL11__initFields((this))
+        jdis = JOGL11__uset_gl11((this), JOGL11__u_getJOGLGL_0((this)))
+        IF (jexc <> 0) THEN
+            JOGL11__init_2 = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,11 +86,11 @@ FUNCTION JOGL11__m_glBindBuffer_2__pII&& (this AS _INTEGER64, p_target AS _INTEG
     DIM l_buffer AS _INTEGER64
     l_target = p_target
     l_buffer = p_buffer
-    jdis = jm_glBindBuffer_2__hII(JOGL11__uget_gl11((this)), (l_target), (l_buffer))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glBindBuffer_2__pII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glBindBuffer_2__hII(JOGL11__uget_gl11((this)), (l_target), (l_buffer))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glBindBuffer_2__pII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glBindBuffer_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,11 +103,11 @@ FUNCTION JOGL11__m_glBufferData_4__pIIOI&& (this AS _INTEGER64, p_target AS _INT
     l_size = p_size
     l_data = p_data
     l_usage = p_usage
-    jdis = jm_glBufferData_4__hIIOI(JOGL11__uget_gl11((this)), (l_target), (l_size), (l_data), (l_usage))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glBufferData_4__pIIOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glBufferData_4__hIIOI(JOGL11__uget_gl11((this)), (l_target), (l_size), (l_data), (l_usage))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glBufferData_4__pIIOI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glBufferData_4__pIIOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -120,11 +120,11 @@ FUNCTION JOGL11__m_glBufferSubData_4__pIIIO&& (this AS _INTEGER64, p_target AS _
     l_offset = p_offset
     l_size = p_size
     l_data = p_data
-    jdis = jm_glBufferSubData_4__hIIIO(JOGL11__uget_gl11((this)), (l_target), (l_offset), (l_size), (l_data))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glBufferSubData_4__pIIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glBufferSubData_4__hIIIO(JOGL11__uget_gl11((this)), (l_target), (l_offset), (l_size), (l_data))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glBufferSubData_4__pIIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glBufferSubData_4__pIIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -135,11 +135,11 @@ FUNCTION JOGL11__m_glClipPlanef_3__pIAI&& (this AS _INTEGER64, p_plane AS _INTEG
     l_plane = p_plane
     l_equation = p_equation
     l_offset = p_offset
-    jdis = jm_glClipPlanef_3__hIAI(JOGL11__uget_gl11((this)), (l_plane), (l_equation), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glClipPlanef_3__pIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glClipPlanef_3__hIAI(JOGL11__uget_gl11((this)), (l_plane), (l_equation), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glClipPlanef_3__pIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glClipPlanef_3__pIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -148,11 +148,11 @@ FUNCTION JOGL11__m_glClipPlanef_2__pIO&& (this AS _INTEGER64, p_plane AS _INTEGE
     DIM l_equation AS _INTEGER64
     l_plane = p_plane
     l_equation = p_equation
-    jdis = jm_glClipPlanef_2__hIO(JOGL11__uget_gl11((this)), (l_plane), (l_equation))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glClipPlanef_2__pIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glClipPlanef_2__hIO(JOGL11__uget_gl11((this)), (l_plane), (l_equation))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glClipPlanef_2__pIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glClipPlanef_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -165,11 +165,11 @@ FUNCTION JOGL11__m_glColor4ub_4__pIIII&& (this AS _INTEGER64, p_red AS _INTEGER6
     l_green = p_green
     l_blue = p_blue
     l_alpha = p_alpha
-    jdis = jm_glColor4ub_4__hIIII(JOGL11__uget_gl11((this)), (l_red), (l_green), (l_blue), (l_alpha))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glColor4ub_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glColor4ub_4__hIIII(JOGL11__uget_gl11((this)), (l_red), (l_green), (l_blue), (l_alpha))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glColor4ub_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glColor4ub_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -182,11 +182,11 @@ FUNCTION JOGL11__m_glColorPointer_4__pIIII&& (this AS _INTEGER64, p_size AS _INT
     l_type = p_type
     l_stride = p_stride
     l_offset = p_offset
-    jdis = jm_glColorPointer_4__hIIII(JOGL11__uget_gl11((this)), (l_size), (l_type), (l_stride), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glColorPointer_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glColorPointer_4__hIIII(JOGL11__uget_gl11((this)), (l_size), (l_type), (l_stride), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glColorPointer_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glColorPointer_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -197,11 +197,11 @@ FUNCTION JOGL11__m_glDeleteBuffers_3__pIAI&& (this AS _INTEGER64, p_n AS _INTEGE
     l_n = p_n
     l_buffers = p_buffers
     l_offset = p_offset
-    jdis = jm_glDeleteBuffers_3__hIAI(JOGL11__uget_gl11((this)), (l_n), (l_buffers), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glDeleteBuffers_3__pIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glDeleteBuffers_3__hIAI(JOGL11__uget_gl11((this)), (l_n), (l_buffers), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glDeleteBuffers_3__pIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glDeleteBuffers_3__pIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -210,11 +210,11 @@ FUNCTION JOGL11__m_glDeleteBuffers_2__pIO&& (this AS _INTEGER64, p_n AS _INTEGER
     DIM l_buffers AS _INTEGER64
     l_n = p_n
     l_buffers = p_buffers
-    jdis = jm_glDeleteBuffers_2__hIO(JOGL11__uget_gl11((this)), (l_n), (l_buffers))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glDeleteBuffers_2__pIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glDeleteBuffers_2__hIO(JOGL11__uget_gl11((this)), (l_n), (l_buffers))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glDeleteBuffers_2__pIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glDeleteBuffers_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -227,11 +227,11 @@ FUNCTION JOGL11__m_glDrawElements_4__pIIII&& (this AS _INTEGER64, p_mode AS _INT
     l_count = p_count
     l_type = p_type
     l_offset = p_offset
-    jdis = jm_glDrawElements_4__hIIII(JOGL11__uget_gl11((this)), (l_mode), (l_count), (l_type), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glDrawElements_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glDrawElements_4__hIIII(JOGL11__uget_gl11((this)), (l_mode), (l_count), (l_type), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glDrawElements_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glDrawElements_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -242,11 +242,11 @@ FUNCTION JOGL11__m_glGenBuffers_3__pIAI&& (this AS _INTEGER64, p_n AS _INTEGER64
     l_n = p_n
     l_buffers = p_buffers
     l_offset = p_offset
-    jdis = jm_glGenBuffers_3__hIAI(JOGL11__uget_gl11((this)), (l_n), (l_buffers), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGenBuffers_3__pIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGenBuffers_3__hIAI(JOGL11__uget_gl11((this)), (l_n), (l_buffers), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGenBuffers_3__pIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGenBuffers_3__pIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -255,11 +255,11 @@ FUNCTION JOGL11__m_glGenBuffers_2__pIO&& (this AS _INTEGER64, p_n AS _INTEGER64,
     DIM l_buffers AS _INTEGER64
     l_n = p_n
     l_buffers = p_buffers
-    jdis = jm_glGenBuffers_2__hIO(JOGL11__uget_gl11((this)), (l_n), (l_buffers))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGenBuffers_2__pIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGenBuffers_2__hIO(JOGL11__uget_gl11((this)), (l_n), (l_buffers))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGenBuffers_2__pIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGenBuffers_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -272,11 +272,11 @@ FUNCTION JOGL11__m_glGetBufferParameteriv_4__pIIAI&& (this AS _INTEGER64, p_targ
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glGetBufferParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetBufferParameteriv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetBufferParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetBufferParameteriv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetBufferParameteriv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -287,11 +287,11 @@ FUNCTION JOGL11__m_glGetBufferParameteriv_3__pIIO&& (this AS _INTEGER64, p_targe
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glGetBufferParameteriv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetBufferParameteriv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetBufferParameteriv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetBufferParameteriv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetBufferParameteriv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -302,11 +302,11 @@ FUNCTION JOGL11__m_glGetClipPlanef_3__pIAI&& (this AS _INTEGER64, p_pname AS _IN
     l_pname = p_pname
     l_eqn = p_eqn
     l_offset = p_offset
-    jdis = jm_glGetClipPlanef_3__hIAI(JOGL11__uget_gl11((this)), (l_pname), (l_eqn), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetClipPlanef_3__pIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetClipPlanef_3__hIAI(JOGL11__uget_gl11((this)), (l_pname), (l_eqn), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetClipPlanef_3__pIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetClipPlanef_3__pIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -315,11 +315,11 @@ FUNCTION JOGL11__m_glGetClipPlanef_2__pIO&& (this AS _INTEGER64, p_pname AS _INT
     DIM l_eqn AS _INTEGER64
     l_pname = p_pname
     l_eqn = p_eqn
-    jdis = jm_glGetClipPlanef_2__hIO(JOGL11__uget_gl11((this)), (l_pname), (l_eqn))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetClipPlanef_2__pIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetClipPlanef_2__hIO(JOGL11__uget_gl11((this)), (l_pname), (l_eqn))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetClipPlanef_2__pIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetClipPlanef_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -330,11 +330,11 @@ FUNCTION JOGL11__m_glGetFloatv_3__pIAI&& (this AS _INTEGER64, p_pname AS _INTEGE
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glGetFloatv_3__hIAI(JOGL11__uget_gl11((this)), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetFloatv_3__pIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetFloatv_3__hIAI(JOGL11__uget_gl11((this)), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetFloatv_3__pIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetFloatv_3__pIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -343,11 +343,11 @@ FUNCTION JOGL11__m_glGetFloatv_2__pIO&& (this AS _INTEGER64, p_pname AS _INTEGER
     DIM l_params AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glGetFloatv_2__hIO(JOGL11__uget_gl11((this)), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetFloatv_2__pIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetFloatv_2__hIO(JOGL11__uget_gl11((this)), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetFloatv_2__pIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetFloatv_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -360,11 +360,11 @@ FUNCTION JOGL11__m_glGetLightfv_4__pIIAI&& (this AS _INTEGER64, p_light AS _INTE
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glGetLightfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_light), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetLightfv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetLightfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_light), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetLightfv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetLightfv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -375,11 +375,11 @@ FUNCTION JOGL11__m_glGetLightfv_3__pIIO&& (this AS _INTEGER64, p_light AS _INTEG
     l_light = p_light
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glGetLightfv_3__hIIO(JOGL11__uget_gl11((this)), (l_light), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetLightfv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetLightfv_3__hIIO(JOGL11__uget_gl11((this)), (l_light), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetLightfv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetLightfv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -392,11 +392,11 @@ FUNCTION JOGL11__m_glGetMaterialfv_4__pIIAI&& (this AS _INTEGER64, p_face AS _IN
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glGetMaterialfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_face), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetMaterialfv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetMaterialfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_face), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetMaterialfv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetMaterialfv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -407,11 +407,11 @@ FUNCTION JOGL11__m_glGetMaterialfv_3__pIIO&& (this AS _INTEGER64, p_face AS _INT
     l_face = p_face
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glGetMaterialfv_3__hIIO(JOGL11__uget_gl11((this)), (l_face), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetMaterialfv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetMaterialfv_3__hIIO(JOGL11__uget_gl11((this)), (l_face), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetMaterialfv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetMaterialfv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -424,11 +424,11 @@ FUNCTION JOGL11__m_glGetTexEnviv_4__pIIAI&& (this AS _INTEGER64, p_env AS _INTEG
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glGetTexEnviv_4__hIIAI(JOGL11__uget_gl11((this)), (l_env), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetTexEnviv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetTexEnviv_4__hIIAI(JOGL11__uget_gl11((this)), (l_env), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetTexEnviv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetTexEnviv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -439,11 +439,11 @@ FUNCTION JOGL11__m_glGetTexEnviv_3__pIIO&& (this AS _INTEGER64, p_env AS _INTEGE
     l_env = p_env
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glGetTexEnviv_3__hIIO(JOGL11__uget_gl11((this)), (l_env), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetTexEnviv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetTexEnviv_3__hIIO(JOGL11__uget_gl11((this)), (l_env), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetTexEnviv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetTexEnviv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -456,11 +456,11 @@ FUNCTION JOGL11__m_glGetTexParameterfv_4__pIIAI&& (this AS _INTEGER64, p_target 
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glGetTexParameterfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetTexParameterfv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetTexParameterfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetTexParameterfv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetTexParameterfv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -471,11 +471,11 @@ FUNCTION JOGL11__m_glGetTexParameterfv_3__pIIO&& (this AS _INTEGER64, p_target A
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glGetTexParameterfv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetTexParameterfv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetTexParameterfv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetTexParameterfv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetTexParameterfv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -488,11 +488,11 @@ FUNCTION JOGL11__m_glGetTexParameteriv_4__pIIAI&& (this AS _INTEGER64, p_target 
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glGetTexParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetTexParameteriv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetTexParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetTexParameteriv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetTexParameteriv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -503,35 +503,35 @@ FUNCTION JOGL11__m_glGetTexParameteriv_3__pIIO&& (this AS _INTEGER64, p_target A
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glGetTexParameteriv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glGetTexParameteriv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glGetTexParameteriv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glGetTexParameteriv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glGetTexParameteriv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JOGL11__m_glIsBuffer_1__pI&& (this AS _INTEGER64, p_buffer AS _INTEGER64)
     DIM l_buffer AS _INTEGER64
     l_buffer = p_buffer
-    JOGL11__m_glIsBuffer_1__pI = jm_glIsBuffer_1__hI(JOGL11__uget_gl11((this)), (l_buffer))
-    EXIT FUNCTION
+        JOGL11__m_glIsBuffer_1__pI = jm_glIsBuffer_1__hI(JOGL11__uget_gl11((this)), (l_buffer))
+        EXIT FUNCTION
     JOGL11__m_glIsBuffer_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JOGL11__m_glIsEnabled_1__pI&& (this AS _INTEGER64, p_cap AS _INTEGER64)
     DIM l_cap AS _INTEGER64
     l_cap = p_cap
-    JOGL11__m_glIsEnabled_1__pI = jm_glIsEnabled_1__hI(JOGL11__uget_gl11((this)), (l_cap))
-    EXIT FUNCTION
+        JOGL11__m_glIsEnabled_1__pI = jm_glIsEnabled_1__hI(JOGL11__uget_gl11((this)), (l_cap))
+        EXIT FUNCTION
     JOGL11__m_glIsEnabled_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JOGL11__m_glIsTexture_1__pI&& (this AS _INTEGER64, p_texture AS _INTEGER64)
     DIM l_texture AS _INTEGER64
     l_texture = p_texture
-    JOGL11__m_glIsTexture_1__pI = jm_glIsTexture_1__hI(JOGL11__uget_gl11((this)), (l_texture))
-    EXIT FUNCTION
+        JOGL11__m_glIsTexture_1__pI = jm_glIsTexture_1__hI(JOGL11__uget_gl11((this)), (l_texture))
+        EXIT FUNCTION
     JOGL11__m_glIsTexture_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -542,11 +542,11 @@ FUNCTION JOGL11__m_glNormalPointer_3__pIII&& (this AS _INTEGER64, p_type AS _INT
     l_type = p_type
     l_stride = p_stride
     l_offset = p_offset
-    jdis = jm_glNormalPointer_3__hIII(JOGL11__uget_gl11((this)), (l_type), (l_stride), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glNormalPointer_3__pIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glNormalPointer_3__hIII(JOGL11__uget_gl11((this)), (l_type), (l_stride), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glNormalPointer_3__pIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glNormalPointer_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -555,11 +555,11 @@ FUNCTION JOGL11__m_glPointParameterf_2__pID&& (this AS _INTEGER64, p_pname AS _I
     DIM l_param AS _INTEGER64
     l_pname = p_pname
     l_param = p_param
-    jdis = jm_glPointParameterf_2__hID(JOGL11__uget_gl11((this)), (l_pname), (l_param))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glPointParameterf_2__pID = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glPointParameterf_2__hID(JOGL11__uget_gl11((this)), (l_pname), (l_param))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glPointParameterf_2__pID = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glPointParameterf_2__pID = 0
     EXIT FUNCTION
 END FUNCTION
@@ -570,11 +570,11 @@ FUNCTION JOGL11__m_glPointParameterfv_3__pIAI&& (this AS _INTEGER64, p_pname AS 
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glPointParameterfv_3__hIAI(JOGL11__uget_gl11((this)), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glPointParameterfv_3__pIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glPointParameterfv_3__hIAI(JOGL11__uget_gl11((this)), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glPointParameterfv_3__pIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glPointParameterfv_3__pIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -583,11 +583,11 @@ FUNCTION JOGL11__m_glPointParameterfv_2__pIO&& (this AS _INTEGER64, p_pname AS _
     DIM l_params AS _INTEGER64
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glPointParameterfv_2__hIO(JOGL11__uget_gl11((this)), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glPointParameterfv_2__pIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glPointParameterfv_2__hIO(JOGL11__uget_gl11((this)), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glPointParameterfv_2__pIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glPointParameterfv_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -600,11 +600,11 @@ FUNCTION JOGL11__m_glTexCoordPointer_4__pIIII&& (this AS _INTEGER64, p_size AS _
     l_type = p_type
     l_stride = p_stride
     l_offset = p_offset
-    jdis = jm_glTexCoordPointer_4__hIIII(JOGL11__uget_gl11((this)), (l_size), (l_type), (l_stride), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexCoordPointer_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexCoordPointer_4__hIIII(JOGL11__uget_gl11((this)), (l_size), (l_type), (l_stride), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexCoordPointer_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexCoordPointer_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -615,11 +615,11 @@ FUNCTION JOGL11__m_glTexEnvi_3__pIII&& (this AS _INTEGER64, p_target AS _INTEGER
     l_target = p_target
     l_pname = p_pname
     l_param = p_param
-    jdis = jm_glTexEnvi_3__hIII(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_param))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexEnvi_3__pIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexEnvi_3__hIII(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_param))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexEnvi_3__pIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexEnvi_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -632,11 +632,11 @@ FUNCTION JOGL11__m_glTexEnviv_4__pIIAI&& (this AS _INTEGER64, p_target AS _INTEG
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glTexEnviv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexEnviv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexEnviv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexEnviv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexEnviv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -647,11 +647,11 @@ FUNCTION JOGL11__m_glTexEnviv_3__pIIO&& (this AS _INTEGER64, p_target AS _INTEGE
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glTexEnviv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexEnviv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexEnviv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexEnviv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexEnviv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -664,11 +664,11 @@ FUNCTION JOGL11__m_glTexParameterfv_4__pIIAI&& (this AS _INTEGER64, p_target AS 
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glTexParameterfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexParameterfv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexParameterfv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexParameterfv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexParameterfv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -679,11 +679,11 @@ FUNCTION JOGL11__m_glTexParameterfv_3__pIIO&& (this AS _INTEGER64, p_target AS _
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glTexParameterfv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexParameterfv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexParameterfv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexParameterfv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexParameterfv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -694,11 +694,11 @@ FUNCTION JOGL11__m_glTexParameteri_3__pIII&& (this AS _INTEGER64, p_target AS _I
     l_target = p_target
     l_pname = p_pname
     l_param = p_param
-    jdis = jm_glTexParameteri_3__hIII(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_param))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexParameteri_3__pIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexParameteri_3__hIII(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_param))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexParameteri_3__pIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexParameteri_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -711,11 +711,11 @@ FUNCTION JOGL11__m_glTexParameteriv_4__pIIAI&& (this AS _INTEGER64, p_target AS 
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glTexParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexParameteriv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexParameteriv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexParameteriv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -726,11 +726,11 @@ FUNCTION JOGL11__m_glTexParameteriv_3__pIIO&& (this AS _INTEGER64, p_target AS _
     l_target = p_target
     l_pname = p_pname
     l_params = p_params
-    jdis = jm_glTexParameteriv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexParameteriv_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexParameteriv_3__hIIO(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexParameteriv_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexParameteriv_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -743,11 +743,11 @@ FUNCTION JOGL11__m_glTexParameterxv_4__pIIAI&& (this AS _INTEGER64, p_target AS 
     l_pname = p_pname
     l_params = p_params
     l_offset = p_offset
-    jdis = jm_glTexParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glTexParameterxv_4__pIIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTexParameteriv_4__hIIAI(JOGL11__uget_gl11((this)), (l_target), (l_pname), (l_params), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glTexParameterxv_4__pIIAI = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glTexParameterxv_4__pIIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -760,11 +760,11 @@ FUNCTION JOGL11__m_glVertexPointer_4__pIIII&& (this AS _INTEGER64, p_size AS _IN
     l_type = p_type
     l_stride = p_stride
     l_offset = p_offset
-    jdis = jm_glVertexPointer_4__hIIII(JOGL11__uget_gl11((this)), (l_size), (l_type), (l_stride), (l_offset))
-    IF (jexc <> 0) THEN
-        JOGL11__m_glVertexPointer_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glVertexPointer_4__hIIII(JOGL11__uget_gl11((this)), (l_size), (l_type), (l_stride), (l_offset))
+        IF (jexc <> 0) THEN
+            JOGL11__m_glVertexPointer_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     JOGL11__m_glVertexPointer_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION

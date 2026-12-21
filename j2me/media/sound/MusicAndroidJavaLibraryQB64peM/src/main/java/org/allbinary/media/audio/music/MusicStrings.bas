@@ -82,8 +82,8 @@ FUNCTION MusicStrings__new_0&&
 END FUNCTION
 FUNCTION MusicStrings__s_getInstance_0&&
     jdis = MusicStrings__clinit
-    MusicStrings__s_getInstance_0 = MusicStrings__sget_instance
-    EXIT FUNCTION
+        MusicStrings__s_getInstance_0 = MusicStrings__sget_instance
+        EXIT FUNCTION
     MusicStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

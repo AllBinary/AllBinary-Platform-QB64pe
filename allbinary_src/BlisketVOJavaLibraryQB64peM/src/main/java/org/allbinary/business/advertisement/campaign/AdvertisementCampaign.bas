@@ -40,7 +40,7 @@ FUNCTION AdvertisementCampaign__init_1&& (this AS _INTEGER64, p_hashMap AS _INTE
         EXIT FUNCTION
     END IF
     jdis = AdvertisementCampaign__initFields((this))
-    jdis = AdvertisementCampaign__uset_hashMap((this), (l_hashMap))
+        jdis = AdvertisementCampaign__uset_hashMap((this), (l_hashMap))
     AdvertisementCampaign__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,44 +57,44 @@ FUNCTION AdvertisementCampaign__new_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaign__m_getComponent_0&& (this AS _INTEGER64)
-    AdvertisementCampaign__m_getComponent_0 = 0
-    EXIT FUNCTION
+        AdvertisementCampaign__m_getComponent_0 = 0
+        EXIT FUNCTION
     AdvertisementCampaign__m_getComponent_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaign__m_getName_0&& (this AS _INTEGER64)
-    AdvertisementCampaign__m_getName_0 = jm_get_1__hS(AdvertisementCampaign__uget_hashMap((this)), jgetf_NAME(AdvertisementCampaignData__s_getInstance_0))
-    EXIT FUNCTION
+        AdvertisementCampaign__m_getName_0 = jm_get_1__hS(AdvertisementCampaign__uget_hashMap((this)), jgetf_NAME(AdvertisementCampaignData__s_getInstance_0))
+        EXIT FUNCTION
     AdvertisementCampaign__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaign__m_setComponentName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = jm_put_2__hSS(AdvertisementCampaign__uget_hashMap((this)), DynamicObjectData__sget_NAME, (l_name))
-    IF (jexc <> 0) THEN
-        AdvertisementCampaign__m_setComponentName_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_put_2__hSS(AdvertisementCampaign__uget_hashMap((this)), DynamicObjectData__sget_NAME, (l_name))
+        IF (jexc <> 0) THEN
+            AdvertisementCampaign__m_setComponentName_1__pS = 0
+            EXIT FUNCTION
+        END IF
     AdvertisementCampaign__m_setComponentName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaign__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = jm_put_2__hSS(AdvertisementCampaign__uget_hashMap((this)), jgetf_NAME(AdvertisementCampaignData__s_getInstance_0), (l_name))
-    IF (jexc <> 0) THEN
-        AdvertisementCampaign__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_put_2__hSS(AdvertisementCampaign__uget_hashMap((this)), jgetf_NAME(AdvertisementCampaignData__s_getInstance_0), (l_name))
+        IF (jexc <> 0) THEN
+            AdvertisementCampaign__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
     AdvertisementCampaign__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementCampaign__m_search_1__pO&& (this AS _INTEGER64, p_advertisementSearchInterface AS _INTEGER64)
     DIM l_advertisementSearchInterface AS _INTEGER64
     l_advertisementSearchInterface = p_advertisementSearchInterface
-    AdvertisementCampaign__m_search_1__pO = 0
-    EXIT FUNCTION
+        AdvertisementCampaign__m_search_1__pO = 0
+        EXIT FUNCTION
     AdvertisementCampaign__m_search_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

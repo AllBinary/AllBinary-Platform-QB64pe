@@ -66,8 +66,8 @@ FUNCTION AllBinaryThreedTiledLayerFactory__new_0&&
 END FUNCTION
 FUNCTION AllBinaryThreedTiledLayerFactory__s_getInstance_0&&
     jdis = AllBinaryThreedTiledLayerFactory__clinit
-    AllBinaryThreedTiledLayerFactory__s_getInstance_0 = AllBinaryThreedTiledLayerFactory__sget_instance
-    EXIT FUNCTION
+        AllBinaryThreedTiledLayerFactory__s_getInstance_0 = AllBinaryThreedTiledLayerFactory__sget_instance
+        EXIT FUNCTION
     AllBinaryThreedTiledLayerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,11 +76,11 @@ FUNCTION AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO&& (this AS _INTE
     DIM l_raceTrackData AS _INTEGER64
     l_raceTrackInfo = p_raceTrackInfo
     l_raceTrackData = p_raceTrackData
-    jdis = jthrow(Exception__new_1(jr_str("No Threed")))
-    IF (jexc <> 0) THEN
-        AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("No Threed")))
+        IF (jexc <> 0) THEN
+            AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryThreedTiledLayerFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

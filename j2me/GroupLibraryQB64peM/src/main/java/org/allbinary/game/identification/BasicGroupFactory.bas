@@ -117,15 +117,15 @@ FUNCTION BasicGroupFactory__new_0&&
 END FUNCTION
 FUNCTION BasicGroupFactory__s_getInstance_0&&
     jdis = BasicGroupFactory__clinit
-    IF (BasicGroupFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = BasicGroupFactory__sset_instance(BasicGroupFactory__new_0)
-        IF (jexc <> 0) THEN
-            BasicGroupFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (BasicGroupFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = BasicGroupFactory__sset_instance(BasicGroupFactory__new_0)
+            IF (jexc <> 0) THEN
+                BasicGroupFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    BasicGroupFactory__s_getInstance_0 = BasicGroupFactory__sget_instance
-    EXIT FUNCTION
+        BasicGroupFactory__s_getInstance_0 = BasicGroupFactory__sget_instance
+        EXIT FUNCTION
     BasicGroupFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

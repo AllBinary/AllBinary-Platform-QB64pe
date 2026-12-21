@@ -45,20 +45,20 @@ FUNCTION SpecialAnimation__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SpecialAnimation__s_getInstance_0&&
     jdis = SpecialAnimation__clinit
-    SpecialAnimation__s_getInstance_0 = SpecialAnimation__sget_NULL_SPECIAL_ANIMATION
-    EXIT FUNCTION
+        SpecialAnimation__s_getInstance_0 = SpecialAnimation__sget_NULL_SPECIAL_ANIMATION
+        EXIT FUNCTION
     SpecialAnimation__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpecialAnimation__init_1&& (this AS _INTEGER64, p_animationBehavior AS _INTEGER64)
     DIM l_animationBehavior AS _INTEGER64
     l_animationBehavior = p_animationBehavior
-    jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        SpecialAnimation__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SpecialAnimation__initFields((this))
+        jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            SpecialAnimation__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SpecialAnimation__initFields((this))
     SpecialAnimation__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,8 +76,8 @@ FUNCTION SpecialAnimation__new_1&& (p_animationBehavior AS _INTEGER64)
 END FUNCTION
 FUNCTION SpecialAnimation__m_nextFrame_0&& (this AS _INTEGER64)
     DIM l_indexedAnimationBehavior AS _INTEGER64
-    l_indexedAnimationBehavior = (SpecialAnimation__uget_animationBehaviorP((this)))
-    jdis = jsetf_loopIndex((l_indexedAnimationBehavior), ji((jgetf_loopIndex((l_indexedAnimationBehavior)) + 1)))
+        l_indexedAnimationBehavior = (SpecialAnimation__uget_animationBehaviorP((this)))
+        jdis = jsetf_loopIndex((l_indexedAnimationBehavior), ji((jgetf_loopIndex((l_indexedAnimationBehavior)) + 1)))
     SpecialAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,8 +86,8 @@ FUNCTION SpecialAnimation__m_setLastFrame_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpecialAnimation__m_isComplete_0&& (this AS _INTEGER64)
-    SpecialAnimation__m_isComplete_0 = 0
-    EXIT FUNCTION
+        SpecialAnimation__m_isComplete_0 = 0
+        EXIT FUNCTION
     SpecialAnimation__m_isComplete_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -42,29 +42,29 @@ FUNCTION AdminEmailInfo__init_2&& (this AS _INTEGER64, p_subject AS _INTEGER64, 
     DIM l_commonStrings AS _INTEGER64
     l_subject = p_subject
     l_textBody = p_textBody
-    jdis = BasicEmailInfo__init_2((this), (l_subject), (l_textBody))
-    IF (jexc <> 0) THEN
-        AdminEmailInfo__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdminEmailInfo__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
+        jdis = BasicEmailInfo__init_2((this), (l_subject), (l_textBody))
         IF (jexc <> 0) THEN
             AdminEmailInfo__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(AdminEmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+        jdis = AdminEmailInfo__initFields((this))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AdminEmailInfo__init_2 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(AdminEmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                AdminEmailInfo__init_2 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_init_0((this))
         IF (jexc <> 0) THEN
             AdminEmailInfo__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        AdminEmailInfo__init_2 = 0
-        EXIT FUNCTION
-    END IF
     AdminEmailInfo__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,26 +84,26 @@ FUNCTION AdminEmailInfo__m_init_0&& (this AS _INTEGER64)
     DIM l_adminConfigurationInterface AS _INTEGER64
     DIM l_contextConfigurationInterface AS _INTEGER64
     DIM l_emailServerConfigurationInterface AS _INTEGER64
-    l_adminConfigurationInterface = AdminConfiguration__new_0
-    IF (jexc <> 0) THEN
-        AdminEmailInfo__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_contextConfigurationInterface = jm_getContextConfigurationInterface_0((l_adminConfigurationInterface))
-    IF (jexc <> 0) THEN
-        AdminEmailInfo__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_emailServerConfigurationInterface = jm_getEmailServerConfigurationInterface_0((l_contextConfigurationInterface))
-    IF (jexc <> 0) THEN
-        AdminEmailInfo__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setEmailServerConfigurationInterface_1__hO((this), (l_emailServerConfigurationInterface))
-    IF (jexc <> 0) THEN
-        AdminEmailInfo__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_adminConfigurationInterface = AdminConfiguration__new_0
+        IF (jexc <> 0) THEN
+            AdminEmailInfo__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_contextConfigurationInterface = jm_getContextConfigurationInterface_0((l_adminConfigurationInterface))
+        IF (jexc <> 0) THEN
+            AdminEmailInfo__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_emailServerConfigurationInterface = jm_getEmailServerConfigurationInterface_0((l_contextConfigurationInterface))
+        IF (jexc <> 0) THEN
+            AdminEmailInfo__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setEmailServerConfigurationInterface_1__hO((this), (l_emailServerConfigurationInterface))
+        IF (jexc <> 0) THEN
+            AdminEmailInfo__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     AdminEmailInfo__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

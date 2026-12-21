@@ -212,16 +212,16 @@ FUNCTION BasicColorFactory__new_0&&
 END FUNCTION
 FUNCTION BasicColorFactory__s_getInstance_0&&
     jdis = BasicColorFactory__clinit
-    BasicColorFactory__s_getInstance_0 = BasicColorFactory__sget_instance
-    EXIT FUNCTION
+        BasicColorFactory__s_getInstance_0 = BasicColorFactory__sget_instance
+        EXIT FUNCTION
     BasicColorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicColorFactory__m_createInstance_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    BasicColorFactory__m_createInstance_1__pI = BasicColor__new_3(jgetf_ALPHA(BasicColorUtil__s_getInstance_0), (l_value), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    EXIT FUNCTION
+        BasicColorFactory__m_createInstance_1__pI = BasicColor__new_3(jgetf_ALPHA(BasicColorUtil__s_getInstance_0), (l_value), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        EXIT FUNCTION
     BasicColorFactory__m_createInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -230,8 +230,8 @@ FUNCTION BasicColorFactory__m_createInstanceA_2__pII&& (this AS _INTEGER64, p_al
     DIM l_value AS _INTEGER64
     l_alphaValue = p_alphaValue
     l_value = p_value
-    BasicColorFactory__m_createInstanceA_2__pII = BasicColor__new_3((l_alphaValue), (l_value), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    EXIT FUNCTION
+        BasicColorFactory__m_createInstanceA_2__pII = BasicColor__new_3((l_alphaValue), (l_value), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        EXIT FUNCTION
     BasicColorFactory__m_createInstanceA_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -242,8 +242,8 @@ FUNCTION BasicColorFactory__m_createInstanceAN_3__pIIS&& (this AS _INTEGER64, p_
     l_alphaValue = p_alphaValue
     l_value = p_value
     l_name = p_name
-    BasicColorFactory__m_createInstanceAN_3__pIIS = BasicColor__new_3((l_alphaValue), (l_value), (l_name))
-    EXIT FUNCTION
+        BasicColorFactory__m_createInstanceAN_3__pIIS = BasicColor__new_3((l_alphaValue), (l_value), (l_name))
+        EXIT FUNCTION
     BasicColorFactory__m_createInstanceAN_3__pIIS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -259,9 +259,9 @@ FUNCTION BasicColorFactory__m_createInstanceARGB_5__pIIIIS&& (this AS _INTEGER64
     l_g = p_g
     l_b = p_b
     l_name = p_name
-    l_ALPHA_MASK = ji(&HFF000000&&)
-    BasicColorFactory__m_createInstanceARGB_5__pIIIIS = BasicColor__new_3((l_alphaValue), ji((ji((ji((((((jishl((l_alphaValue), 24)) AND l_ALPHA_MASK))) + ((((jishl((l_r), 16)) AND &H00FF0000&&))))) + ((((jishl((l_g), 8)) AND &H0000FF00&&))))) + (((l_b AND &H000000FF&&))))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    EXIT FUNCTION
+        l_ALPHA_MASK = ji(&HFF000000&&)
+        BasicColorFactory__m_createInstanceARGB_5__pIIIIS = BasicColor__new_3((l_alphaValue), ji((ji((ji(((((jishl((l_alphaValue), 24)) AND l_ALPHA_MASK)) + (((jishl((l_r), 16)) AND &H00FF0000&&)))) + (((jishl((l_g), 8)) AND &H0000FF00&&)))) + ((l_b AND &H000000FF&&)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        EXIT FUNCTION
     BasicColorFactory__m_createInstanceARGB_5__pIIIIS = 0
     EXIT FUNCTION
 END FUNCTION

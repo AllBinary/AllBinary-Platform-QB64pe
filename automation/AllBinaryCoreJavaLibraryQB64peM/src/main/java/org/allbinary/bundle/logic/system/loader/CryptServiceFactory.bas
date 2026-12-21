@@ -73,13 +73,13 @@ FUNCTION CryptServiceFactory__m_getService_2__pOO&& (this AS _INTEGER64, p_bundl
     DIM l_registration AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
-    jdis = jm_putF_3__hSOS(CryptServiceFactory__uget_logUtil((this)), jgetf_START(CryptServiceFactory__uget_commonStrings((this))), (this), jr_str("getService"))
-    IF (jexc <> 0) THEN
-        CryptServiceFactory__m_getService_2__pOO = 0
+        jdis = jm_putF_3__hSOS(CryptServiceFactory__uget_logUtil((this)), jgetf_START(CryptServiceFactory__uget_commonStrings((this))), (this), jr_str("getService"))
+        IF (jexc <> 0) THEN
+            CryptServiceFactory__m_getService_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        CryptServiceFactory__m_getService_2__pOO = CryptServiceFactory__uget_cryptService((this))
         EXIT FUNCTION
-    END IF
-    CryptServiceFactory__m_getService_2__pOO = CryptServiceFactory__uget_cryptService((this))
-    EXIT FUNCTION
     CryptServiceFactory__m_getService_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

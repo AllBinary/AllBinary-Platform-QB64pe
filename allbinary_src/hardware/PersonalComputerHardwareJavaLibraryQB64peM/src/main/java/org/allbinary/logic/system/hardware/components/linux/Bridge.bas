@@ -40,7 +40,7 @@ FUNCTION Bridge__init_1&& (this AS _INTEGER64, p_data AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Bridge__initFields((this))
-    jdis = Bridge__uset_data((this), (l_data))
+        jdis = Bridge__uset_data((this), (l_data))
     Bridge__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ END FUNCTION
 FUNCTION Bridge__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    Bridge__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        Bridge__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     Bridge__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Bridge__m_toString_0&& (this AS _INTEGER64)
-    Bridge__m_toString_0 = Bridge__uget_data((this))
-    EXIT FUNCTION
+        Bridge__m_toString_0 = Bridge__uget_data((this))
+        EXIT FUNCTION
     Bridge__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

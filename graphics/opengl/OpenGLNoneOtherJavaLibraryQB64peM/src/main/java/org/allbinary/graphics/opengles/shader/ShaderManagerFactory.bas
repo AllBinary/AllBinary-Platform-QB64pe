@@ -66,14 +66,14 @@ FUNCTION ShaderManagerFactory__new_0&&
 END FUNCTION
 FUNCTION ShaderManagerFactory__s_getInstance_0&&
     jdis = ShaderManagerFactory__clinit
-    ShaderManagerFactory__s_getInstance_0 = ShaderManagerFactory__sget_instance
-    EXIT FUNCTION
+        ShaderManagerFactory__s_getInstance_0 = ShaderManagerFactory__sget_instance
+        EXIT FUNCTION
     ShaderManagerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ShaderManagerFactory__m_create_0&& (this AS _INTEGER64)
-    ShaderManagerFactory__m_create_0 = ShaderManager__s_getInstance_0
-    EXIT FUNCTION
+        ShaderManagerFactory__m_create_0 = ShaderManager__s_getInstance_0
+        EXIT FUNCTION
     ShaderManagerFactory__m_create_0 = 0
     EXIT FUNCTION
 END FUNCTION

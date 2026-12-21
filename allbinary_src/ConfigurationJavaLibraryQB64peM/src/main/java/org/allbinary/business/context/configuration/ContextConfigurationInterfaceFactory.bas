@@ -45,8 +45,8 @@ FUNCTION ContextConfigurationInterfaceFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ContextConfigurationInterfaceFactory__s_getInstance_0&&
     jdis = ContextConfigurationInterfaceFactory__clinit
-    ContextConfigurationInterfaceFactory__s_getInstance_0 = ContextConfigurationInterfaceFactory__sget_instance
-    EXIT FUNCTION
+        ContextConfigurationInterfaceFactory__s_getInstance_0 = ContextConfigurationInterfaceFactory__sget_instance
+        EXIT FUNCTION
     ContextConfigurationInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,18 +77,18 @@ FUNCTION ContextConfigurationInterfaceFactory__m_getInstance_1__pO&& (this AS _I
     DIM l_contextConfigurationData AS _INTEGER64
     DIM l_contextConfigurationNode AS _INTEGER64
     l_document = p_document
-    l_contextConfigurationData = ContextConfigurationData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
+        l_contextConfigurationData = ContextConfigurationData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_contextConfigurationNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME((l_contextConfigurationData)), jm_getChildNodes_0((l_document)))
+        IF (jexc <> 0) THEN
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        ContextConfigurationInterfaceFactory__m_getInstance_1__pO = jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1((l_contextConfigurationNode)))
         EXIT FUNCTION
-    END IF
-    l_contextConfigurationNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME((l_contextConfigurationData)), jm_getChildNodes_0((l_document)))
-    IF (jexc <> 0) THEN
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    ContextConfigurationInterfaceFactory__m_getInstance_1__pO = jm_getContextConfigurationInterface_0(ContextConfigurationView__new_1((l_contextConfigurationNode)))
-    EXIT FUNCTION
     ContextConfigurationInterfaceFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,28 +99,28 @@ FUNCTION ContextConfigurationInterfaceFactory__m_getInstance_1__pS&& (this AS _I
     DIM l_documentString AS _INTEGER64
     DIM l_document AS _INTEGER64
     l_contextName = p_contextName
-    l_abPath = ContextConfigurationPathUtil__s_getAbPath_1__hS((l_contextName))
-    IF (jexc <> 0) THEN
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
+        l_abPath = ContextConfigurationPathUtil__s_getAbPath_1__hS((l_contextName))
+        IF (jexc <> 0) THEN
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_contextConfigurationData = ContextConfigurationData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_documentString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_contextConfigurationData)), jgetf_ENCRYPTED_EXTENSION((l_contextConfigurationData))), (l_abPath))
+        IF (jexc <> 0) THEN
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_document = DomDocumentHelper__s_create_1__hS((l_documentString))
+        IF (jexc <> 0) THEN
+            ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        ContextConfigurationInterfaceFactory__m_getInstance_1__pS = jm_getInstance_1__hO((this), (l_document))
         EXIT FUNCTION
-    END IF
-    l_contextConfigurationData = ContextConfigurationData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_documentString = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_contextConfigurationData)), jgetf_ENCRYPTED_EXTENSION((l_contextConfigurationData))), (l_abPath))
-    IF (jexc <> 0) THEN
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_document = DomDocumentHelper__s_create_1__hS((l_documentString))
-    IF (jexc <> 0) THEN
-        ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    ContextConfigurationInterfaceFactory__m_getInstance_1__pS = jm_getInstance_1__hO((this), (l_document))
-    EXIT FUNCTION
     ContextConfigurationInterfaceFactory__m_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

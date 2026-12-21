@@ -92,20 +92,20 @@ FUNCTION MidletActivityBase__m_onShowProgress_2__pZA&& (this AS _INTEGER64, p_in
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MidletActivityBase__m_getRootView_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        MidletActivityBase__m_getRootView_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            MidletActivityBase__m_getRootView_0 = 0
+            EXIT FUNCTION
+        END IF
     MidletActivityBase__m_getRootView_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MidletActivityBase__m_getView_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        MidletActivityBase__m_getView_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            MidletActivityBase__m_getView_0 = 0
+            EXIT FUNCTION
+        END IF
     MidletActivityBase__m_getView_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,11 +118,11 @@ END FUNCTION
 FUNCTION MidletActivityBase__m_onGenericMotionEvent_1__pO&& (this AS _INTEGER64, p_event AS _INTEGER64)
     DIM l_event AS _INTEGER64
     l_event = p_event
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        MidletActivityBase__m_onGenericMotionEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            MidletActivityBase__m_onGenericMotionEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MidletActivityBase__m_onGenericMotionEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

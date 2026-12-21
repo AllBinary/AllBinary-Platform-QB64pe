@@ -79,20 +79,20 @@ FUNCTION PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO&& (this AS _INTE
     l_geographicMapInterface = p_geographicMapInterface
     l_comingFromGeographicMapCellPosition = p_comingFromGeographicMapCellPosition
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    l_geographicMapCellType = jm_getCellTypeAt_1__hO((l_geographicMapInterface), (l_comingFromGeographicMapCellPosition))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
+        l_geographicMapCellType = jm_getCellTypeAt_1__hO((l_geographicMapInterface), (l_comingFromGeographicMapCellPosition))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_geographicMapCellType2 = jm_getCellTypeAt_1__hO((l_geographicMapInterface), (l_geographicMapCellPosition))
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_raceTrackGeographicMapCellType = l_geographicMapCellType
+        l_raceTrackGeographicMapCellType2 = l_geographicMapCellType2
+        PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = jladd(jm_getTravelCost_0((l_raceTrackGeographicMapCellType)), jm_getTravelCost_0((l_raceTrackGeographicMapCellType2)))
         EXIT FUNCTION
-    END IF
-    l_geographicMapCellType2 = jm_getCellTypeAt_1__hO((l_geographicMapInterface), (l_geographicMapCellPosition))
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_raceTrackGeographicMapCellType = l_geographicMapCellType
-    l_raceTrackGeographicMapCellType2 = l_geographicMapCellType2
-    PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = jladd(jm_getTravelCost_0((l_raceTrackGeographicMapCellType)), jm_getTravelCost_0((l_raceTrackGeographicMapCellType2)))
-    EXIT FUNCTION
     PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

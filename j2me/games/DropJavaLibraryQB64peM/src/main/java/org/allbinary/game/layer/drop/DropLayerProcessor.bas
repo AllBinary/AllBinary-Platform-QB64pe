@@ -67,8 +67,8 @@ FUNCTION DropLayerProcessor__new_0&&
 END FUNCTION
 FUNCTION DropLayerProcessor__s_getInstance_0&&
     jdis = DropLayerProcessor__clinit
-    DropLayerProcessor__s_getInstance_0 = DropLayerProcessor__sget_LAYER_PROCESSOR
-    EXIT FUNCTION
+        DropLayerProcessor__s_getInstance_0 = DropLayerProcessor__sget_LAYER_PROCESSOR
+        EXIT FUNCTION
     DropLayerProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,53 +79,54 @@ FUNCTION DropLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryL
     DIM l_layerInterface AS _INTEGER64
     DIM l_dropLayerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70131 AS _INTEGER64
+    DIM jfirst_N70146 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_list = jm_getList_0((this))
-    IF (jexc <> 0) THEN
-        DropLayerProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        DropLayerProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_layerInterface = 0
-    l_dropLayerInterface = 0
-    l_index = 0
-    jfirst_N70131 = -1
-    DO
-        IF (NOT jfirst_N70131) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70131 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_layerInterface = jr_aget(jgetf_objectArray((l_list)), (l_index))
+        l_list = jm_getList_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            DropLayerProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_dropLayerInterface = l_layerInterface
-        l_layerInterface = jm_getDroppedLayer_0((l_dropLayerInterface))
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            DropLayerProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1((l_allBinaryLayerManager), jr_strOf((l_layerInterface)))
+        l_layerInterface = 0
+        l_dropLayerInterface = 0
+        
+            l_index = 0
+            jfirst_N70146 = -1
+            DO
+                IF (NOT jfirst_N70146) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70146 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_layerInterface = jr_aget(jgetf_objectArray((l_list)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_dropLayerInterface = l_layerInterface
+            l_layerInterface = jm_getDroppedLayer_0((l_dropLayerInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1((l_allBinaryLayerManager), jr_strOf((l_layerInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            DropLayerProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DropLayerProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0((l_list))
-    IF (jexc <> 0) THEN
-        DropLayerProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0((l_list))
+        IF (jexc <> 0) THEN
+            DropLayerProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     DropLayerProcessor__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

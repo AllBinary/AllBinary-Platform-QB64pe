@@ -60,41 +60,42 @@ FUNCTION GameInputProcessorUtil__s_init_1__pA&& (p_inputProcessorArray AS _INTEG
     DIM l_inputProcessorCanBeNull AS _INTEGER64
     jdis = GameInputProcessorUtil__clinit
     l_inputProcessorArray = p_inputProcessorArray
-    l_noInputProcessor = GameInputProcessor__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GameInputProcessorUtil__s_init_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_total = jgetf_MAX(InputFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameInputProcessorUtil__s_init_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66597 = -1
-    DO
-        IF (NOT jfirst_N66597) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66597 = 0
-        IF (NOT (l_index < l_total)) THEN
-            EXIT DO
-        END IF
-        l_inputProcessorCanBeNull = jr_aget((l_inputProcessorArray), (l_index))
+        l_noInputProcessor = GameInputProcessor__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            GameInputProcessorUtil__s_init_1__pA = 0
+            EXIT FUNCTION
         END IF
-        IF (l_inputProcessorCanBeNull = 0) THEN
-            jdis = jr_aset((l_inputProcessorArray), (l_index), (l_noInputProcessor))
+        l_total = jgetf_MAX(InputFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameInputProcessorUtil__s_init_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N66597 = -1
+            DO
+                IF (NOT jfirst_N66597) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66597 = 0
+                IF (NOT (l_index < l_total)) THEN
+                    EXIT DO
+                END IF
+            l_inputProcessorCanBeNull = jr_aget((l_inputProcessorArray), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            IF (l_inputProcessorCanBeNull = 0) THEN
+                jdis = jr_aset((l_inputProcessorArray), (l_index), (l_noInputProcessor))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            GameInputProcessorUtil__s_init_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GameInputProcessorUtil__s_init_1__pA = 0
-        EXIT FUNCTION
-    END IF
     GameInputProcessorUtil__s_init_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

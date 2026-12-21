@@ -67,8 +67,8 @@ FUNCTION FrictionData__new_0&&
 END FUNCTION
 FUNCTION FrictionData__s_getFrictionDenominator_0&&
     jdis = FrictionData__clinit
-    FrictionData__s_getFrictionDenominator_0 = FrictionData__sget_FRICTION_DENOMINATOR
-    EXIT FUNCTION
+        FrictionData__s_getFrictionDenominator_0 = FrictionData__sget_FRICTION_DENOMINATOR
+        EXIT FUNCTION
     FrictionData__s_getFrictionDenominator_0 = 0
     EXIT FUNCTION
 END FUNCTION

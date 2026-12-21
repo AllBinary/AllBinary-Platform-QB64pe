@@ -43,53 +43,53 @@ FUNCTION TransformStoreDocument__init_2&& (this AS _INTEGER64, p_pageContext AS 
     DIM l_e AS _INTEGER64
     l_pageContext = p_pageContext
     l_weblisketSession = p_weblisketSession
-    jdis = TransformHttpRequestDocument__init_2((this), (l_pageContext), (l_weblisketSession))
-    IF (jexc <> 0) THEN
-        TransformStoreDocument__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TransformStoreDocument__initFields((this))
-    DO
-        l_storeName = jm_getStoreName_0((l_weblisketSession))
+        jdis = TransformHttpRequestDocument__init_2((this), (l_pageContext), (l_weblisketSession))
         IF (jexc <> 0) THEN
-            EXIT DO
+            TransformStoreDocument__init_2 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(TransformStoreDocument__uget_logUtil((this)), jr_concat(jr_str("Using Session StoreName: "), (l_storeName)), (this), jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings((this))))
+        jdis = TransformStoreDocument__initFields((this))
+        DO
+            l_storeName = jm_getStoreName_0((l_weblisketSession))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_toXmlNode_1__hU(StoreFrontViewFactory__s_getInstance_1__hS((l_storeName)), jm_getDoc_0((this))))
-        IF (jexc <> 0) THEN
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(TransformStoreDocument__uget_logUtil((this)), jr_concat(jr_str("Using Session StoreName: "), (l_storeName)), (this), jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_toXmlNode_1__hU(StoreFrontViewFactory__s_getInstance_1__hS((l_storeName)), jm_getDoc_0((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_toXmlNode_1__hU(RequestParams__new_1(jm_getRequest_0((l_pageContext))), jm_getDoc_0((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
-        END IF
-        jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_toXmlNode_1__hU(RequestParams__new_1(jm_getRequest_0((l_pageContext))), jm_getDoc_0((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(TransformStoreDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings((this))), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(TransformStoreDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformStoreDocument__init_2 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 TransformStoreDocument__init_2 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             TransformStoreDocument__init_2 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TransformStoreDocument__init_2 = 0
-        EXIT FUNCTION
-    END IF
     TransformStoreDocument__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,43 +109,43 @@ FUNCTION TransformStoreDocument__init_1&& (this AS _INTEGER64, p_searchRequest A
     DIM l_searchRequest AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_searchRequest = p_searchRequest
-    jdis = TransformHttpRequestDocument__init_1((this), (l_searchRequest))
-    IF (jexc <> 0) THEN
-        TransformStoreDocument__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TransformStoreDocument__initFields((this))
-    DO
-        jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_toXmlNode_1__hU(StoreFrontViewFactory__s_getInstance_1__hS(jm_getName_0(jm_getStoreFront_0((l_searchRequest)))), jm_getDoc_0((this))))
+        jdis = TransformHttpRequestDocument__init_1((this), (l_searchRequest))
         IF (jexc <> 0) THEN
-            EXIT DO
+            TransformStoreDocument__init_1 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_getParamsNode_1__hU(jm_getParams_0((l_searchRequest)), jm_getDoc_0((this))))
-        IF (jexc <> 0) THEN
+        jdis = TransformStoreDocument__initFields((this))
+        DO
+            jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_toXmlNode_1__hU(StoreFrontViewFactory__s_getInstance_1__hS(jm_getName_0(jm_getStoreFront_0((l_searchRequest)))), jm_getDoc_0((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU(jm_getBaseNode_0((this)), jm_getParamsNode_1__hU(jm_getParams_0((l_searchRequest)), jm_getDoc_0((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(TransformStoreDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings((this))), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(TransformStoreDocument__uget_logUtil((this)), jgetf_EXCEPTION(TransformStoreDocument__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(TransformStoreDocument__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformStoreDocument__init_1 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 TransformStoreDocument__init_1 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             TransformStoreDocument__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TransformStoreDocument__init_1 = 0
-        EXIT FUNCTION
-    END IF
     TransformStoreDocument__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

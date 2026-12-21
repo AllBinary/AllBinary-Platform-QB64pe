@@ -67,8 +67,8 @@ FUNCTION RaceTrackRoadsGeographicMapCellHistoryFactory__new_0&&
 END FUNCTION
 FUNCTION RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0&&
     jdis = RaceTrackRoadsGeographicMapCellHistoryFactory__clinit
-    RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0 = RaceTrackRoadsGeographicMapCellHistoryFactory__sget_geographicMapCellHistory
-    EXIT FUNCTION
+        RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0 = RaceTrackRoadsGeographicMapCellHistoryFactory__sget_geographicMapCellHistory
+        EXIT FUNCTION
     RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

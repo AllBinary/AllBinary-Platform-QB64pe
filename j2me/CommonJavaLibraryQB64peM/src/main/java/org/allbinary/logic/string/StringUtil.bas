@@ -76,8 +76,8 @@ FUNCTION StringUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION StringUtil__s_getInstance_0&&
     jdis = StringUtil__clinit
-    StringUtil__s_getInstance_0 = StringUtil__sget_instance
-    EXIT FUNCTION
+        StringUtil__s_getInstance_0 = StringUtil__sget_instance
+        EXIT FUNCTION
     StringUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,14 +106,14 @@ END FUNCTION
 FUNCTION StringUtil__m_getNonNull_1__pS&& (this AS _INTEGER64, p_string AS _INTEGER64)
     DIM l_string AS _INTEGER64
     l_string = p_string
-    StringUtil__m_getNonNull_1__pS = l_string
-    EXIT FUNCTION
+        StringUtil__m_getNonNull_1__pS = l_string
+        EXIT FUNCTION
     StringUtil__m_getNonNull_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StringUtil__m_getArrayInstance_0&& (this AS _INTEGER64)
-    StringUtil__m_getArrayInstance_0 = StringUtil__uget_stringArray((this))
-    EXIT FUNCTION
+        StringUtil__m_getArrayInstance_0 = StringUtil__uget_stringArray((this))
+        EXIT FUNCTION
     StringUtil__m_getArrayInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -126,45 +126,46 @@ FUNCTION StringUtil__m_count_2__pSC&& (this AS _INTEGER64, p_string AS _INTEGER6
     DIM jfirst_N66891 AS _INTEGER64
     l_string = p_string
     l_aChar = p_aChar
-    l_count = 0
-    l_size = jm_length_0((l_string))
-    IF (jexc <> 0) THEN
-        StringUtil__m_count_2__pSC = 0
+        l_count = 0
+        l_size = jm_length_0((l_string))
+        IF (jexc <> 0) THEN
+            StringUtil__m_count_2__pSC = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N66891 = -1
+            DO
+                IF (NOT jfirst_N66891) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66891 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            IF (jm_charAt_1__hI((l_string), (l_index)) = l_aChar) THEN
+                l_count = ji((l_count + 1))
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            StringUtil__m_count_2__pSC = 0
+            EXIT FUNCTION
+        END IF
+        StringUtil__m_count_2__pSC = l_count
         EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66891 = -1
-    DO
-        IF (NOT jfirst_N66891) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66891 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        IF (jm_charAt_1__hI((l_string), (l_index)) = l_aChar) THEN
-            l_count = ji((l_count + 1))
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StringUtil__m_count_2__pSC = 0
-        EXIT FUNCTION
-    END IF
-    StringUtil__m_count_2__pSC = l_count
-    EXIT FUNCTION
     StringUtil__m_count_2__pSC = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StringUtil__m_toString_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    IF (l_anyType <> 0) THEN
-        StringUtil__m_toString_1__pO = jm_toString_0((l_anyType))
-        EXIT FUNCTION
-    ELSE
-        StringUtil__m_toString_1__pO = StringUtil__uget_NULL_STRING((this))
-        EXIT FUNCTION
-    END IF
+        IF (l_anyType <> 0) THEN
+            StringUtil__m_toString_1__pO = jm_toString_0((l_anyType))
+            EXIT FUNCTION
+        ELSE
+            StringUtil__m_toString_1__pO = StringUtil__uget_NULL_STRING((this))
+            EXIT FUNCTION
+        END IF
     StringUtil__m_toString_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

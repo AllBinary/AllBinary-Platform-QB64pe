@@ -42,8 +42,8 @@ FUNCTION Resource__m_dispose_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Resource__m_isDisposed_0&& (this AS _INTEGER64)
-    Resource__m_isDisposed_0 = 0
-    EXIT FUNCTION
+        Resource__m_isDisposed_0 = 0
+        EXIT FUNCTION
     Resource__m_isDisposed_0 = 0
     EXIT FUNCTION
 END FUNCTION

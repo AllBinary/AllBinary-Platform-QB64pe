@@ -58,13 +58,13 @@ FUNCTION TerrainPatrolAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = jm_put_2__hUU((l_hashtable), BasePatrolAI__sget_MAX_DISTANCE, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, 220))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAIFactory__m_getInstance_3__pOOO = 0
+        jdis = jm_put_2__hUU((l_hashtable), BasePatrolAI__sget_MAX_DISTANCE, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, 220))
+        IF (jexc <> 0) THEN
+            TerrainPatrolAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        TerrainPatrolAIFactory__m_getInstance_3__pOOO = TerrainPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
         EXIT FUNCTION
-    END IF
-    TerrainPatrolAIFactory__m_getInstance_3__pOOO = TerrainPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
     TerrainPatrolAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -43,12 +43,12 @@ FUNCTION AttackSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AttackSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/attack.wav"))
-    IF (jexc <> 0) THEN
-        AttackSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AttackSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/attack.wav"))
+        IF (jexc <> 0) THEN
+            AttackSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AttackSound__initFields((this))
     AttackSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION AttackSound__new_0&&
 END FUNCTION
 FUNCTION AttackSound__s_getInstance_0&&
     jdis = AttackSound__clinit
-    AttackSound__s_getInstance_0 = AttackSound__sget_soundInterface
-    EXIT FUNCTION
+        AttackSound__s_getInstance_0 = AttackSound__sget_soundInterface
+        EXIT FUNCTION
     AttackSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION TimeStampUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TimeStampUtil__s_getInstance_0&&
     jdis = TimeStampUtil__clinit
-    TimeStampUtil__s_getInstance_0 = TimeStampUtil__sget_instance
-    EXIT FUNCTION
+        TimeStampUtil__s_getInstance_0 = TimeStampUtil__sget_instance
+        EXIT FUNCTION
     TimeStampUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,18 +75,18 @@ END FUNCTION
 FUNCTION TimeStampUtil__m_getAsString_0&& (this AS _INTEGER64)
     DIM l_simpleDataFormat AS _INTEGER64
     DIM l_date AS _INTEGER64
-    l_simpleDataFormat = DateTimeFormat__s_getFormat_1__hS(jr_str("yyyy-MM-dd HH:mm:ss.SSS"))
-    IF (jexc <> 0) THEN
-        TimeStampUtil__m_getAsString_0 = 0
+        l_simpleDataFormat = DateTimeFormat__s_getFormat_1__hS(jr_str("yyyy-MM-dd HH:mm:ss.SSS"))
+        IF (jexc <> 0) THEN
+            TimeStampUtil__m_getAsString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_date = Date__new_0
+        IF (jexc <> 0) THEN
+            TimeStampUtil__m_getAsString_0 = 0
+            EXIT FUNCTION
+        END IF
+        TimeStampUtil__m_getAsString_0 = jm_format_1__hO((l_simpleDataFormat), (l_date))
         EXIT FUNCTION
-    END IF
-    l_date = Date__new_0
-    IF (jexc <> 0) THEN
-        TimeStampUtil__m_getAsString_0 = 0
-        EXIT FUNCTION
-    END IF
-    TimeStampUtil__m_getAsString_0 = jm_format_1__hO((l_simpleDataFormat), (l_date))
-    EXIT FUNCTION
     TimeStampUtil__m_getAsString_0 = 0
     EXIT FUNCTION
 END FUNCTION

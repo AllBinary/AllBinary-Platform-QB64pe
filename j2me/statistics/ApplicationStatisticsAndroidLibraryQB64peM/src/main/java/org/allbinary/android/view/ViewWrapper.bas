@@ -40,7 +40,7 @@ FUNCTION ViewWrapper__init_1&& (this AS _INTEGER64, p_view AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ViewWrapper__initFields((this))
-    jdis = ViewWrapper__uset_view((this), (l_view))
+        jdis = ViewWrapper__uset_view((this), (l_view))
     ViewWrapper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,20 +57,20 @@ FUNCTION ViewWrapper__new_1&& (p_view AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewWrapper__m_invalidate_0&& (this AS _INTEGER64)
-    jdis = jm_invalidate_0(ViewWrapper__uget_view((this)))
-    IF (jexc <> 0) THEN
-        ViewWrapper__m_invalidate_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_invalidate_0(ViewWrapper__uget_view((this)))
+        IF (jexc <> 0) THEN
+            ViewWrapper__m_invalidate_0 = 0
+            EXIT FUNCTION
+        END IF
     ViewWrapper__m_invalidate_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewWrapper__m_postInvalidate_0&& (this AS _INTEGER64)
-    jdis = jm_postInvalidate_0(ViewWrapper__uget_view((this)))
-    IF (jexc <> 0) THEN
-        ViewWrapper__m_postInvalidate_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_postInvalidate_0(ViewWrapper__uget_view((this)))
+        IF (jexc <> 0) THEN
+            ViewWrapper__m_postInvalidate_0 = 0
+            EXIT FUNCTION
+        END IF
     ViewWrapper__m_postInvalidate_0 = 0
     EXIT FUNCTION
 END FUNCTION

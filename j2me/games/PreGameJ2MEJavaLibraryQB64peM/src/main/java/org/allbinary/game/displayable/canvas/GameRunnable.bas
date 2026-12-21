@@ -69,20 +69,20 @@ FUNCTION GameRunnable__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameRunnable__m_run_0&& (this AS _INTEGER64)
-    jdis = jm_process_0(DisplayInfoSingleton__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_0(DisplayInfoSingleton__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameRunnable__m_run_0 = 0
+            EXIT FUNCTION
+        END IF
     GameRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameRunnable__m_processLoopSleep_0&& (this AS _INTEGER64)
-    jdis = Thread__s_sleep_1__hL(GameRunnable__uget_waitInMillis((this)))
-    IF (jexc <> 0) THEN
-        GameRunnable__m_processLoopSleep_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Thread__s_sleep_1__hL(GameRunnable__uget_waitInMillis((this)))
+        IF (jexc <> 0) THEN
+            GameRunnable__m_processLoopSleep_0 = 0
+            EXIT FUNCTION
+        END IF
     GameRunnable__m_processLoopSleep_0 = 0
     EXIT FUNCTION
 END FUNCTION

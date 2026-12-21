@@ -61,12 +61,12 @@ FUNCTION TestInputExample__m_down_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestInputExample__m_left_0&& (this AS _INTEGER64)
-    jdis = TestInputExample__uset_testValue((this), ji((TestInputExample__uget_testValue((this)) + 1)))
+        jdis = TestInputExample__uset_testValue((this), ji((TestInputExample__uget_testValue((this)) + 1)))
     TestInputExample__m_left_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestInputExample__m_right_0&& (this AS _INTEGER64)
-    jdis = TestInputExample__uset_testValue((this), ji((TestInputExample__uget_testValue((this)) - 1)))
+        jdis = TestInputExample__uset_testValue((this), ji((TestInputExample__uget_testValue((this)) - 1)))
     TestInputExample__m_right_0 = 0
     EXIT FUNCTION
 END FUNCTION

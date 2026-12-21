@@ -63,11 +63,11 @@ FUNCTION CaptionAnimationHelper__init_5&& (this AS _INTEGER64, p_captionAnimatio
         EXIT FUNCTION
     END IF
     jdis = CaptionAnimationHelper__initFields((this))
-    jdis = CaptionAnimationHelper__uset_captionAnimation((this), CaptionAnimation__new_6((l_captionAnimation), CaptionAnimationHelper__uget_textAnimation((this)), (l_captionDx), (l_captionDy), (l_dx), (l_dy)))
-    IF (jexc <> 0) THEN
-        CaptionAnimationHelper__init_5 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CaptionAnimationHelper__uset_captionAnimation((this), CaptionAnimation__new_6((l_captionAnimation), CaptionAnimationHelper__uget_textAnimation((this)), (l_captionDx), (l_captionDy), (l_dx), (l_dy)))
+        IF (jexc <> 0) THEN
+            CaptionAnimationHelper__init_5 = 0
+            EXIT FUNCTION
+        END IF
     CaptionAnimationHelper__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,24 +84,24 @@ FUNCTION CaptionAnimationHelper__new_5&& (p_captionAnimation AS _INTEGER64, p_ca
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CaptionAnimationHelper__m_isShowing_0&& (this AS _INTEGER64)
-    IF (CaptionAnimationHelper__uget_animation((this)) = CaptionAnimationHelper__uget_captionAnimation((this))) THEN
-        CaptionAnimationHelper__m_isShowing_0 = 1
-        EXIT FUNCTION
-    ELSE
-        CaptionAnimationHelper__m_isShowing_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (CaptionAnimationHelper__uget_animation((this)) = CaptionAnimationHelper__uget_captionAnimation((this))) THEN
+            CaptionAnimationHelper__m_isShowing_0 = 1
+            EXIT FUNCTION
+        ELSE
+            CaptionAnimationHelper__m_isShowing_0 = 0
+            EXIT FUNCTION
+        END IF
     CaptionAnimationHelper__m_isShowing_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CaptionAnimationHelper__m_tick_0&& (this AS _INTEGER64)
-    IF (jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
-        jdis = CaptionAnimationHelper__uset_animation((this), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0))
-        IF (jexc <> 0) THEN
-            CaptionAnimationHelper__m_tick_0 = 0
-            EXIT FUNCTION
+        IF (jm_isTime_1__hL(CaptionAnimationHelper__uget_timeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
+            jdis = CaptionAnimationHelper__uset_animation((this), jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0))
+            IF (jexc <> 0) THEN
+                CaptionAnimationHelper__m_tick_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     CaptionAnimationHelper__m_tick_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -110,22 +110,22 @@ FUNCTION CaptionAnimationHelper__m_update_2__pSO&& (this AS _INTEGER64, p_messag
     DIM l_basicColor AS _INTEGER64
     l_message = p_message
     l_basicColor = p_basicColor
-    jdis = jm_setBasicColorP_1__hO(CaptionAnimationHelper__uget_textAnimation((this)), (l_basicColor))
-    IF (jexc <> 0) THEN
-        CaptionAnimationHelper__m_update_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(CaptionAnimationHelper__uget_textAnimation((this)), (l_message))
-    IF (jexc <> 0) THEN
-        CaptionAnimationHelper__m_update_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CaptionAnimationHelper__uset_animation((this), CaptionAnimationHelper__uget_captionAnimation((this)))
-    jdis = jm_setStartTimeTNT_0(CaptionAnimationHelper__uget_timeHelper((this)))
-    IF (jexc <> 0) THEN
-        CaptionAnimationHelper__m_update_2__pSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setBasicColorP_1__hO(CaptionAnimationHelper__uget_textAnimation((this)), (l_basicColor))
+        IF (jexc <> 0) THEN
+            CaptionAnimationHelper__m_update_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(CaptionAnimationHelper__uget_textAnimation((this)), (l_message))
+        IF (jexc <> 0) THEN
+            CaptionAnimationHelper__m_update_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CaptionAnimationHelper__uset_animation((this), CaptionAnimationHelper__uget_captionAnimation((this)))
+        jdis = jm_setStartTimeTNT_0(CaptionAnimationHelper__uget_timeHelper((this)))
+        IF (jexc <> 0) THEN
+            CaptionAnimationHelper__m_update_2__pSO = 0
+            EXIT FUNCTION
+        END IF
     CaptionAnimationHelper__m_update_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -136,11 +136,11 @@ FUNCTION CaptionAnimationHelper__m_paintXY_3__pOII&& (this AS _INTEGER64, p_grap
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_paintXY_3__hOII(CaptionAnimationHelper__uget_animation((this)), (l_graphics), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        CaptionAnimationHelper__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paintXY_3__hOII(CaptionAnimationHelper__uget_animation((this)), (l_graphics), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            CaptionAnimationHelper__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     CaptionAnimationHelper__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

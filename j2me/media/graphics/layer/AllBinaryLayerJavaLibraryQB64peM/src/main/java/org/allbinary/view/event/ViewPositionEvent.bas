@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION ViewPositionEvent__init_1&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = AllBinaryEventObject__init_1((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        ViewPositionEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ViewPositionEvent__initFields((this))
+        jdis = AllBinaryEventObject__init_1((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            ViewPositionEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ViewPositionEvent__initFields((this))
     ViewPositionEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

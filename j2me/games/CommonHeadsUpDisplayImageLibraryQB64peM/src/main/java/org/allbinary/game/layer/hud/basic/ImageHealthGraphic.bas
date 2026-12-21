@@ -38,82 +38,85 @@ FUNCTION ImageHealthGraphic__init_4&& (this AS _INTEGER64, p_animationInterface 
     DIM l_direction AS _INTEGER64
     DIM l_imageCacheFactory AS _INTEGER64
     DIM l_numOfHealth AS _INTEGER64
-    DIM jfirst_N71179 AS _INTEGER64
-    DIM jfirst_N71337 AS _INTEGER64
+    DIM jfirst_N71206 AS _INTEGER64
+    DIM jfirst_N71364 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71345 AS _INTEGER64
+    DIM jfirst_N71372 AS _INTEGER64
     l_animationInterface = p_animationInterface
     l_healthInterface = p_healthInterface
     l_location = p_location
     l_direction = p_direction
-    jdis = HealthGraphic__init_4((this), (l_animationInterface), (l_healthInterface), (l_location), (l_direction))
-    IF (jexc <> 0) THEN
-        ImageHealthGraphic__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageHealthGraphic__initFields((this))
-    jdis = ImageHealthGraphic__uset_image((this), jr_newArray(jm_getMaxHealth_0(ImageHealthGraphic__uget_healthInterface((this)))))
-    IF (jexc <> 0) THEN
-        ImageHealthGraphic__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    l_imageCacheFactory = ImageCacheFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageHealthGraphic__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    l_numOfHealth = 0
-    jfirst_N71179 = -1
-    DO
-        IF (NOT jfirst_N71179) THEN
-            l_numOfHealth = ji((l_numOfHealth + 1))
-        END IF
-        jfirst_N71179 = 0
-        IF (NOT (l_numOfHealth <= ImageHealthGraphic__uget_max((this)))) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(ImageHealthGraphic__uget_image((this)), (l_numOfHealth), jm_get_3__hOII((l_imageCacheFactory), (this), ji((l_numOfHealth + ji((1 * 10)))), 10))
+        jdis = HealthGraphic__init_4((this), (l_animationInterface), (l_healthInterface), (l_location), (l_direction))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageHealthGraphic__init_4 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageHealthGraphic__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    l_numOfHealth = 0
-    jfirst_N71337 = -1
-    DO
-        IF (NOT jfirst_N71337) THEN
-            l_numOfHealth = ji((l_numOfHealth + 1))
+        jdis = ImageHealthGraphic__initFields((this))
+        jdis = ImageHealthGraphic__uset_image((this), jr_newArray(jm_getMaxHealth_0(ImageHealthGraphic__uget_healthInterface((this)))))
+        IF (jexc <> 0) THEN
+            ImageHealthGraphic__init_4 = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N71337 = 0
-        IF (NOT (l_numOfHealth <= ImageHealthGraphic__uget_max((this)))) THEN
-            EXIT DO
+        l_imageCacheFactory = ImageCacheFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ImageHealthGraphic__init_4 = 0
+            EXIT FUNCTION
         END IF
-        l_index = 0
-        jfirst_N71345 = -1
-        DO
-            IF (NOT jfirst_N71345) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N71345 = 0
-            IF (NOT (l_index < l_numOfHealth)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_paint_3__hUII(ImageHealthGraphic__uget_animationInterface((this)), jm_getGraphics_0(jr_aget(ImageHealthGraphic__uget_image((this)), (l_numOfHealth))), ji((l_numOfHealth * 10)), 0)
+        
+            l_numOfHealth = 0
+            jfirst_N71206 = -1
+            DO
+                IF (NOT jfirst_N71206) THEN
+                    l_numOfHealth = ji((l_numOfHealth + 1))
+                END IF
+                jfirst_N71206 = 0
+                IF (NOT (l_numOfHealth <= ImageHealthGraphic__uget_max((this)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(ImageHealthGraphic__uget_image((this)), (l_numOfHealth), jm_get_3__hOII((l_imageCacheFactory), (this), ji((l_numOfHealth + ji((1 * 10)))), 10))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageHealthGraphic__init_4 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageHealthGraphic__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_numOfHealth = 0
+            jfirst_N71364 = -1
+            DO
+                IF (NOT jfirst_N71364) THEN
+                    l_numOfHealth = ji((l_numOfHealth + 1))
+                END IF
+                jfirst_N71364 = 0
+                IF (NOT (l_numOfHealth <= ImageHealthGraphic__uget_max((this)))) THEN
+                    EXIT DO
+                END IF
+            
+                l_index = 0
+                jfirst_N71372 = -1
+                DO
+                    IF (NOT jfirst_N71372) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N71372 = 0
+                    IF (NOT (l_index < l_numOfHealth)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_paint_3__hUII(ImageHealthGraphic__uget_animationInterface((this)), jm_getGraphics_0(jr_aget(ImageHealthGraphic__uget_image((this)), (l_numOfHealth))), ji((l_numOfHealth * 10)), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageHealthGraphic__init_4 = 0
+            EXIT FUNCTION
+        END IF
     ImageHealthGraphic__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -132,11 +135,11 @@ END FUNCTION
 FUNCTION ImageHealthGraphic__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_drawImage_4__hOUUI((l_graphics), jr_aget(ImageHealthGraphic__uget_image((this)), ImageHealthGraphic__uget_max((this))), ImageHealthGraphic__uget_x((this)), ImageHealthGraphic__uget_y((this)), Anchor__sget_TOP_LEFT)
-    IF (jexc <> 0) THEN
-        ImageHealthGraphic__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawImage_4__hOUUI((l_graphics), jr_aget(ImageHealthGraphic__uget_image((this)), ImageHealthGraphic__uget_max((this))), ImageHealthGraphic__uget_x((this)), ImageHealthGraphic__uget_y((this)), Anchor__sget_TOP_LEFT)
+        IF (jexc <> 0) THEN
+            ImageHealthGraphic__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ImageHealthGraphic__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

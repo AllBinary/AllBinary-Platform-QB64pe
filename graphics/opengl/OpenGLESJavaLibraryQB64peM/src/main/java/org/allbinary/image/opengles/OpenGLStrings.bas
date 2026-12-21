@@ -63,8 +63,8 @@ FUNCTION OpenGLStrings__new_0&&
 END FUNCTION
 FUNCTION OpenGLStrings__s_getInstance_0&&
     jdis = OpenGLStrings__clinit
-    OpenGLStrings__s_getInstance_0 = OpenGLStrings__sget_instance
-    EXIT FUNCTION
+        OpenGLStrings__s_getInstance_0 = OpenGLStrings__sget_instance
+        EXIT FUNCTION
     OpenGLStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

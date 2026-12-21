@@ -73,8 +73,8 @@ FUNCTION ScreenInfo__new_0&&
 END FUNCTION
 FUNCTION ScreenInfo__s_getInstance_0&&
     jdis = ScreenInfo__clinit
-    ScreenInfo__s_getInstance_0 = ScreenInfo__sget_instance
-    EXIT FUNCTION
+        ScreenInfo__s_getInstance_0 = ScreenInfo__sget_instance
+        EXIT FUNCTION
     ScreenInfo__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

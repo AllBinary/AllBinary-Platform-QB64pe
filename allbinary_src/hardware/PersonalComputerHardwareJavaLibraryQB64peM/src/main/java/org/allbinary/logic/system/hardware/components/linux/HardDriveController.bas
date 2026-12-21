@@ -40,7 +40,7 @@ FUNCTION HardDriveController__init_1&& (this AS _INTEGER64, p_data AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = HardDriveController__initFields((this))
-    jdis = HardDriveController__uset_data((this), (l_data))
+        jdis = HardDriveController__uset_data((this), (l_data))
     HardDriveController__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ END FUNCTION
 FUNCTION HardDriveController__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    HardDriveController__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        HardDriveController__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     HardDriveController__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HardDriveController__m_toString_0&& (this AS _INTEGER64)
-    HardDriveController__m_toString_0 = HardDriveController__uget_data((this))
-    EXIT FUNCTION
+        HardDriveController__m_toString_0 = HardDriveController__uget_data((this))
+        EXIT FUNCTION
     HardDriveController__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,18 +45,18 @@ FUNCTION GamePersistanceSingleton__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GamePersistanceSingleton__s_getInstance_0&&
     jdis = GamePersistanceSingleton__clinit
-    GamePersistanceSingleton__s_getInstance_0 = GamePersistanceSingleton__sget_GAME_PERSISTANCE
-    EXIT FUNCTION
+        GamePersistanceSingleton__s_getInstance_0 = GamePersistanceSingleton__sget_GAME_PERSISTANCE
+        EXIT FUNCTION
     GamePersistanceSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GamePersistanceSingleton__init_0&& (this AS _INTEGER64)
-    jdis = KeyValuePersistance__init_1((this), jgetf_SAVED_GAME_RECORD_ID(GamePersistanceStrings__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        GamePersistanceSingleton__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GamePersistanceSingleton__initFields((this))
+        jdis = KeyValuePersistance__init_1((this), jgetf_SAVED_GAME_RECORD_ID(GamePersistanceStrings__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            GamePersistanceSingleton__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GamePersistanceSingleton__initFields((this))
     GamePersistanceSingleton__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

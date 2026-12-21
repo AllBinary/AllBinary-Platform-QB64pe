@@ -69,14 +69,14 @@ FUNCTION WebappClassLoaderInfo__s_setLoader_1__pO&& (p_classLoader AS _INTEGER64
     DIM l_classLoader AS _INTEGER64
     jdis = WebappClassLoaderInfo__clinit
     l_classLoader = p_classLoader
-    jdis = WebappClassLoaderInfo__sset_classLoader((l_classLoader))
+        jdis = WebappClassLoaderInfo__sset_classLoader((l_classLoader))
     WebappClassLoaderInfo__s_setLoader_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WebappClassLoaderInfo__s_getLoader_0&&
     jdis = WebappClassLoaderInfo__clinit
-    WebappClassLoaderInfo__s_getLoader_0 = WebappClassLoaderInfo__sget_classLoader
-    EXIT FUNCTION
+        WebappClassLoaderInfo__s_getLoader_0 = WebappClassLoaderInfo__sget_classLoader
+        EXIT FUNCTION
     WebappClassLoaderInfo__s_getLoader_0 = 0
     EXIT FUNCTION
 END FUNCTION

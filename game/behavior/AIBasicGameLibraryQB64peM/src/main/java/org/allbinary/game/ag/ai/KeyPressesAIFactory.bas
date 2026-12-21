@@ -59,18 +59,18 @@ FUNCTION KeyPressesAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_has
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    l_isSingleKeyProcessing = jm_isSingleKeyProcessing_0(InputFeatureFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        KeyPressesAIFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_isSingleKeyProcessing <> 0) THEN
-        KeyPressesAIFactory__m_getInstance_3__pOOO = KeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
-        EXIT FUNCTION
-    ELSE
-        KeyPressesAIFactory__m_getInstance_3__pOOO = MultiKeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
-        EXIT FUNCTION
-    END IF
+        l_isSingleKeyProcessing = jm_isSingleKeyProcessing_0(InputFeatureFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            KeyPressesAIFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_isSingleKeyProcessing <> 0) THEN
+            KeyPressesAIFactory__m_getInstance_3__pOOO = KeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+            EXIT FUNCTION
+        ELSE
+            KeyPressesAIFactory__m_getInstance_3__pOOO = MultiKeyPressesAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+            EXIT FUNCTION
+        END IF
     KeyPressesAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

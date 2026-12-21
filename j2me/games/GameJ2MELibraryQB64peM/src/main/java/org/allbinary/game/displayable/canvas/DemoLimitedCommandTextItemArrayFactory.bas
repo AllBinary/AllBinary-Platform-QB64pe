@@ -72,14 +72,14 @@ FUNCTION DemoLimitedCommandTextItemArrayFactory__new_0&&
 END FUNCTION
 FUNCTION DemoLimitedCommandTextItemArrayFactory__s_getInstance_0&&
     jdis = DemoLimitedCommandTextItemArrayFactory__clinit
-    DemoLimitedCommandTextItemArrayFactory__s_getInstance_0 = DemoLimitedCommandTextItemArrayFactory__sget_instance
-    EXIT FUNCTION
+        DemoLimitedCommandTextItemArrayFactory__s_getInstance_0 = DemoLimitedCommandTextItemArrayFactory__sget_instance
+        EXIT FUNCTION
     DemoLimitedCommandTextItemArrayFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0&& (this AS _INTEGER64)
-    DemoLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0 = DemoLimitedCommandTextItemArrayFactory__uget_commandTextItemArrayFactory((this))
-    EXIT FUNCTION
+        DemoLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0 = DemoLimitedCommandTextItemArrayFactory__uget_commandTextItemArrayFactory((this))
+        EXIT FUNCTION
     DemoLimitedCommandTextItemArrayFactory__m_getCommandTextItemArrayFactory_0 = 0
     EXIT FUNCTION
 END FUNCTION

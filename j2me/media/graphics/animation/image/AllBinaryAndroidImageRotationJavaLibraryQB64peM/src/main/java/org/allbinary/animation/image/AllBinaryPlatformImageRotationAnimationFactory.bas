@@ -43,12 +43,12 @@ FUNCTION AllBinaryPlatformImageRotationAnimationFactory__init_6&& (this AS _INTE
     l_angleIncrement = p_angleIncrement
     l_animationBehaviorFactory = p_animationBehaviorFactory
     l_resizeCanvasForRotation = p_resizeCanvasForRotation
-    jdis = AllBinaryAndroidImageRotationAnimationFactory__init_6((this), (l_image), (l_width), (l_height), (l_angleIncrement), (l_animationBehaviorFactory), (l_resizeCanvasForRotation))
-    IF (jexc <> 0) THEN
-        AllBinaryPlatformImageRotationAnimationFactory__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryPlatformImageRotationAnimationFactory__initFields((this))
+        jdis = AllBinaryAndroidImageRotationAnimationFactory__init_6((this), (l_image), (l_width), (l_height), (l_angleIncrement), (l_animationBehaviorFactory), (l_resizeCanvasForRotation))
+        IF (jexc <> 0) THEN
+            AllBinaryPlatformImageRotationAnimationFactory__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryPlatformImageRotationAnimationFactory__initFields((this))
     AllBinaryPlatformImageRotationAnimationFactory__init_6 = 0
     EXIT FUNCTION
 END FUNCTION

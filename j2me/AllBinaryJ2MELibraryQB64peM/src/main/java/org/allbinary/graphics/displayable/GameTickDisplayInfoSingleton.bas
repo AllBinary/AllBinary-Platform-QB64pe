@@ -92,56 +92,56 @@ FUNCTION GameTickDisplayInfoSingleton__new_0&&
 END FUNCTION
 FUNCTION GameTickDisplayInfoSingleton__s_getInstance_0&&
     jdis = GameTickDisplayInfoSingleton__clinit
-    GameTickDisplayInfoSingleton__s_getInstance_0 = GameTickDisplayInfoSingleton__sget_instance
-    EXIT FUNCTION
+        GameTickDisplayInfoSingleton__s_getInstance_0 = GameTickDisplayInfoSingleton__sget_instance
+        EXIT FUNCTION
     GameTickDisplayInfoSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickDisplayInfoSingleton__m_update_0&& (this AS _INTEGER64)
-    jdis = GameTickDisplayInfoSingleton__uset_lastWidth((this), jm_getLastWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
-    IF (jexc <> 0) THEN
-        GameTickDisplayInfoSingleton__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameTickDisplayInfoSingleton__uset_lastHeight((this), jm_getLastHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
-    IF (jexc <> 0) THEN
-        GameTickDisplayInfoSingleton__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameTickDisplayInfoSingleton__uset_lastHalfWidth((this), jm_getLastHalfWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
-    IF (jexc <> 0) THEN
-        GameTickDisplayInfoSingleton__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameTickDisplayInfoSingleton__uset_lastHalfHeight((this), jm_getLastHalfHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
-    IF (jexc <> 0) THEN
-        GameTickDisplayInfoSingleton__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GameTickDisplayInfoSingleton__uset_lastWidth((this), jm_getLastWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
+        IF (jexc <> 0) THEN
+            GameTickDisplayInfoSingleton__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameTickDisplayInfoSingleton__uset_lastHeight((this), jm_getLastHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
+        IF (jexc <> 0) THEN
+            GameTickDisplayInfoSingleton__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameTickDisplayInfoSingleton__uset_lastHalfWidth((this), jm_getLastHalfWidth_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
+        IF (jexc <> 0) THEN
+            GameTickDisplayInfoSingleton__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameTickDisplayInfoSingleton__uset_lastHalfHeight((this), jm_getLastHalfHeight_0(GameTickDisplayInfoSingleton__uget_displayInfoSingleton((this))))
+        IF (jexc <> 0) THEN
+            GameTickDisplayInfoSingleton__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     GameTickDisplayInfoSingleton__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickDisplayInfoSingleton__m_getLastWidth_0&& (this AS _INTEGER64)
-    GameTickDisplayInfoSingleton__m_getLastWidth_0 = GameTickDisplayInfoSingleton__uget_lastWidth((this))
-    EXIT FUNCTION
+        GameTickDisplayInfoSingleton__m_getLastWidth_0 = GameTickDisplayInfoSingleton__uget_lastWidth((this))
+        EXIT FUNCTION
     GameTickDisplayInfoSingleton__m_getLastWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickDisplayInfoSingleton__m_getLastHeight_0&& (this AS _INTEGER64)
-    GameTickDisplayInfoSingleton__m_getLastHeight_0 = GameTickDisplayInfoSingleton__uget_lastHeight((this))
-    EXIT FUNCTION
+        GameTickDisplayInfoSingleton__m_getLastHeight_0 = GameTickDisplayInfoSingleton__uget_lastHeight((this))
+        EXIT FUNCTION
     GameTickDisplayInfoSingleton__m_getLastHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickDisplayInfoSingleton__m_getLastHalfWidth_0&& (this AS _INTEGER64)
-    GameTickDisplayInfoSingleton__m_getLastHalfWidth_0 = GameTickDisplayInfoSingleton__uget_lastHalfWidth((this))
-    EXIT FUNCTION
+        GameTickDisplayInfoSingleton__m_getLastHalfWidth_0 = GameTickDisplayInfoSingleton__uget_lastHalfWidth((this))
+        EXIT FUNCTION
     GameTickDisplayInfoSingleton__m_getLastHalfWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickDisplayInfoSingleton__m_getLastHalfHeight_0&& (this AS _INTEGER64)
-    GameTickDisplayInfoSingleton__m_getLastHalfHeight_0 = GameTickDisplayInfoSingleton__uget_lastHalfHeight((this))
-    EXIT FUNCTION
+        GameTickDisplayInfoSingleton__m_getLastHalfHeight_0 = GameTickDisplayInfoSingleton__uget_lastHalfHeight((this))
+        EXIT FUNCTION
     GameTickDisplayInfoSingleton__m_getLastHalfHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION

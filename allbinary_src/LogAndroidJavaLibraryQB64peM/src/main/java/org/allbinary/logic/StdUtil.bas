@@ -82,32 +82,32 @@ FUNCTION StdUtil__new_0&&
 END FUNCTION
 FUNCTION StdUtil__s_getInstance_0&&
     jdis = StdUtil__clinit
-    StdUtil__s_getInstance_0 = StdUtil__sget_instance
-    EXIT FUNCTION
+        StdUtil__s_getInstance_0 = StdUtil__sget_instance
+        EXIT FUNCTION
     StdUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StdUtil__m_createStack_0&& (this AS _INTEGER64)
-    StdUtil__m_createStack_0 = ABStack__new_0
-    EXIT FUNCTION
+        StdUtil__m_createStack_0 = ABStack__new_0
+        EXIT FUNCTION
     StdUtil__m_createStack_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StdUtil__m_createVector_0&& (this AS _INTEGER64)
-    StdUtil__m_createVector_0 = ABVector__new_0
-    EXIT FUNCTION
+        StdUtil__m_createVector_0 = ABVector__new_0
+        EXIT FUNCTION
     StdUtil__m_createVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StdUtil__m_createHashtable_0&& (this AS _INTEGER64)
-    StdUtil__m_createHashtable_0 = ABHashtable__new_0
-    EXIT FUNCTION
+        StdUtil__m_createHashtable_0 = ABHashtable__new_0
+        EXIT FUNCTION
     StdUtil__m_createHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StdUtil__m_createHashMap_0&& (this AS _INTEGER64)
-    StdUtil__m_createHashMap_0 = ABHashMap__new_0
-    EXIT FUNCTION
+        StdUtil__m_createHashMap_0 = ABHashMap__new_0
+        EXIT FUNCTION
     StdUtil__m_createHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -472,8 +472,8 @@ FUNCTION PaymentTransactionKeysFactory__new_0&&
 END FUNCTION
 FUNCTION PaymentTransactionKeysFactory__s_getInstance_0&&
     jdis = PaymentTransactionKeysFactory__clinit
-    PaymentTransactionKeysFactory__s_getInstance_0 = PaymentTransactionKeysFactory__sget_instance
-    EXIT FUNCTION
+        PaymentTransactionKeysFactory__s_getInstance_0 = PaymentTransactionKeysFactory__sget_instance
+        EXIT FUNCTION
     PaymentTransactionKeysFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

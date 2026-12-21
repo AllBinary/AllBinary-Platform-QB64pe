@@ -147,8 +147,8 @@ FUNCTION RTSGameStrings__new_0&&
 END FUNCTION
 FUNCTION RTSGameStrings__s_getInstance_0&&
     jdis = RTSGameStrings__clinit
-    RTSGameStrings__s_getInstance_0 = RTSGameStrings__sget_instance
-    EXIT FUNCTION
+        RTSGameStrings__s_getInstance_0 = RTSGameStrings__sget_instance
+        EXIT FUNCTION
     RTSGameStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

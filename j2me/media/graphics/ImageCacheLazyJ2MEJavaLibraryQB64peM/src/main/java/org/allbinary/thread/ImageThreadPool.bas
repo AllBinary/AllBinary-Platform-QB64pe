@@ -51,8 +51,8 @@ FUNCTION ImageThreadPool__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageThreadPool__s_getInstance_0&&
     jdis = ImageThreadPool__clinit
-    ImageThreadPool__s_getInstance_0 = ImageThreadPool__sget_instance
-    EXIT FUNCTION
+        ImageThreadPool__s_getInstance_0 = ImageThreadPool__sget_instance
+        EXIT FUNCTION
     ImageThreadPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,12 +63,12 @@ FUNCTION ImageThreadPool__init_3&& (this AS _INTEGER64, p_poolName AS _INTEGER64
     l_poolName = p_poolName
     l_numThreads = p_numThreads
     l_priority = p_priority
-    jdis = ThreadPool__init_3((this), (l_poolName), (l_numThreads), (l_priority))
-    IF (jexc <> 0) THEN
-        ImageThreadPool__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageThreadPool__initFields((this))
+        jdis = ThreadPool__init_3((this), (l_poolName), (l_numThreads), (l_priority))
+        IF (jexc <> 0) THEN
+            ImageThreadPool__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageThreadPool__initFields((this))
     ImageThreadPool__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,11 +87,11 @@ END FUNCTION
 FUNCTION ImageThreadPool__m_runTask_1__pO&& (this AS _INTEGER64, p_task AS _INTEGER64)
     DIM l_task AS _INTEGER64
     l_task = p_task
-    jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
-    IF (jexc <> 0) THEN
-        ImageThreadPool__m_runTask_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ThreadPool__m_runTask_1__hO((this), (l_task))
+        IF (jexc <> 0) THEN
+            ImageThreadPool__m_runTask_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ImageThreadPool__m_runTask_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

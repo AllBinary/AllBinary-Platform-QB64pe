@@ -66,8 +66,8 @@ FUNCTION TouchFeatureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchFeatureFactory__s_getInstance_0&&
     jdis = TouchFeatureFactory__clinit
-    TouchFeatureFactory__s_getInstance_0 = TouchFeatureFactory__sget_instance
-    EXIT FUNCTION
+        TouchFeatureFactory__s_getInstance_0 = TouchFeatureFactory__sget_instance
+        EXIT FUNCTION
     TouchFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

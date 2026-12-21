@@ -56,8 +56,8 @@ FUNCTION TimedVectorAnimationFactory__m_getInstance_2__pAO&& (this AS _INTEGER64
     DIM l_basicColor AS _INTEGER64
     l_points = p_points
     l_basicColor = p_basicColor
-    TimedVectorAnimationFactory__m_getInstance_2__pAO = TimedVectorAnimation__new_3((l_points), (l_basicColor), AnimationBehavior__s_getInstance_0)
-    EXIT FUNCTION
+        TimedVectorAnimationFactory__m_getInstance_2__pAO = TimedVectorAnimation__new_3((l_points), (l_basicColor), AnimationBehavior__s_getInstance_0)
+        EXIT FUNCTION
     TimedVectorAnimationFactory__m_getInstance_2__pAO = 0
     EXIT FUNCTION
 END FUNCTION

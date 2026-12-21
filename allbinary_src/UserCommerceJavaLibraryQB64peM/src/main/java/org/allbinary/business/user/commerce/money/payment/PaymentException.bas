@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION PaymentException__init_1&& (this AS _INTEGER64, p_error AS _INTEGER64)
     DIM l_error AS _INTEGER64
     l_error = p_error
-    jdis = Exception__init_1((this), (l_error))
-    IF (jexc <> 0) THEN
-        PaymentException__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PaymentException__initFields((this))
+        jdis = Exception__init_1((this), (l_error))
+        IF (jexc <> 0) THEN
+            PaymentException__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PaymentException__initFields((this))
     PaymentException__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,14 +72,14 @@ FUNCTION NoMovementFactory__new_0&&
 END FUNCTION
 FUNCTION NoMovementFactory__s_getInstance_0&&
     jdis = NoMovementFactory__clinit
-    NoMovementFactory__s_getInstance_0 = NoMovementFactory__sget_instance
-    EXIT FUNCTION
+        NoMovementFactory__s_getInstance_0 = NoMovementFactory__sget_instance
+        EXIT FUNCTION
     NoMovementFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoMovementFactory__m_getMovmentInstance_0&& (this AS _INTEGER64)
-    NoMovementFactory__m_getMovmentInstance_0 = NoMovementFactory__uget_movement((this))
-    EXIT FUNCTION
+        NoMovementFactory__m_getMovmentInstance_0 = NoMovementFactory__uget_movement((this))
+        EXIT FUNCTION
     NoMovementFactory__m_getMovmentInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

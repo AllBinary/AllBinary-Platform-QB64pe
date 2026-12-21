@@ -37,16 +37,16 @@ FUNCTION UpdateOrderTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UpdateOrderTag__initFields((this))
-    jdis = jm_setTagHelperFactory_1__hO((this), UpdateOrderHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        UpdateOrderTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTagRequestHelperFactory_1__hO((this), UpdateOrderHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        UpdateOrderTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTagHelperFactory_1__hO((this), UpdateOrderHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            UpdateOrderTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTagRequestHelperFactory_1__hO((this), UpdateOrderHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            UpdateOrderTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
     UpdateOrderTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

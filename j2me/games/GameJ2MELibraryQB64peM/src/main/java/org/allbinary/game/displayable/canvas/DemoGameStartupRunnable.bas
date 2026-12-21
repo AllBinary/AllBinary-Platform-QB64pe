@@ -58,7 +58,7 @@ FUNCTION DemoGameStartupRunnable__init_1&& (this AS _INTEGER64, p_demoCanvas AS 
         EXIT FUNCTION
     END IF
     jdis = DemoGameStartupRunnable__initFields((this))
-    jdis = DemoGameStartupRunnable__uset_demoCanvas((this), (l_demoCanvas))
+        jdis = DemoGameStartupRunnable__uset_demoCanvas((this), (l_demoCanvas))
     DemoGameStartupRunnable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,58 +77,58 @@ END FUNCTION
 FUNCTION DemoGameStartupRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        jdis = jm_setRunning_1__hZ((this), 1)
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_setRunning_1__hZ((this), 1)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_stopGameDemo_0(DemoGameStartupRunnable__uget_demoCanvas((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_create_0(DemoGameStartupRunnable__uget_demoCanvas((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_start_0(DemoGameStartupRunnable__uget_demoCanvas((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setRunning_1__hZ((this), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_setRunning_1__hZ((this), 0)
+            IF (jexc <> 0) THEN
+                DemoGameStartupRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                DemoGameStartupRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(DemoGameStartupRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                DemoGameStartupRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_stopGameDemo_0(DemoGameStartupRunnable__uget_demoCanvas((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_create_0(DemoGameStartupRunnable__uget_demoCanvas((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_start_0(DemoGameStartupRunnable__uget_demoCanvas((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setRunning_1__hZ((this), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_setRunning_1__hZ((this), 0)
         IF (jexc <> 0) THEN
             DemoGameStartupRunnable__m_run_0 = 0
             EXIT FUNCTION
         END IF
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            DemoGameStartupRunnable__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_put_4__hSOSU(DemoGameStartupRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            DemoGameStartupRunnable__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        DemoGameStartupRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
     DemoGameStartupRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DemoGameStartupRunnable__m_getType_0&& (this AS _INTEGER64)
-    DemoGameStartupRunnable__m_getType_0 = DemoGameStartupRunnable__sget_TYPE
-    EXIT FUNCTION
+        DemoGameStartupRunnable__m_getType_0 = DemoGameStartupRunnable__sget_TYPE
+        EXIT FUNCTION
     DemoGameStartupRunnable__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION

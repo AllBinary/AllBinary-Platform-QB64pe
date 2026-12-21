@@ -56,40 +56,41 @@ FUNCTION DomNodeListHelper__s_getVector_1__pO&& (p_nodeList AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67539 AS _INTEGER64
+    DIM jfirst_N67641 AS _INTEGER64
     jdis = DomNodeListHelper__clinit
     l_nodeList = p_nodeList
-    l_vector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        DomNodeListHelper__s_getVector_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_getLength_0((l_nodeList))
-    IF (jexc <> 0) THEN
-        DomNodeListHelper__s_getVector_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67539 = -1
-    DO
-        IF (NOT jfirst_N67539) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67539 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hS((l_vector), DomNodeHelper__s_getTextNodeValue_1__hU(jm_item_1__hI((l_nodeList), (l_index))))
+        l_vector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            DomNodeListHelper__s_getVector_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DomNodeListHelper__s_getVector_1__pO = 0
+        l_size = jm_getLength_0((l_nodeList))
+        IF (jexc <> 0) THEN
+            DomNodeListHelper__s_getVector_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N67641 = -1
+            DO
+                IF (NOT jfirst_N67641) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67641 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_add_1__hS((l_vector), DomNodeHelper__s_getTextNodeValue_1__hU(jm_item_1__hI((l_nodeList), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            DomNodeListHelper__s_getVector_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        DomNodeListHelper__s_getVector_1__pO = l_vector
         EXIT FUNCTION
-    END IF
-    DomNodeListHelper__s_getVector_1__pO = l_vector
-    EXIT FUNCTION
     DomNodeListHelper__s_getVector_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

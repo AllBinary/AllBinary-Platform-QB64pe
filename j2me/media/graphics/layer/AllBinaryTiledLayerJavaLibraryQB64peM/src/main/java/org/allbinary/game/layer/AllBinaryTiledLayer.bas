@@ -42,42 +42,42 @@ FUNCTION AllBinaryTiledLayer__init_5&& (this AS _INTEGER64, p_dataId AS _INTEGER
     l_height = p_height
     l_cellWidth = p_cellWidth
     l_cellHeight = p_cellHeight
-    jdis = Layer__init_2((this), 0, 0)
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryTiledLayer__initFields((this))
-    jdis = AllBinaryTiledLayer__uset_dataId((this), (l_dataId))
-    jdis = jm_setLayerWidth_1__hI((this), (l_width))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setLayerHeight_1__hI((this), (l_height))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Layer__m_setPosition_3__hIII((this), 0, 0, 0)
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryTiledLayer__uset_cellWidth((this), (l_cellWidth))
-    jdis = AllBinaryTiledLayer__uset_cellHeight((this), (l_cellHeight))
-    jdis = AllBinaryTiledLayer__uset_halfWidth((this), (jishr(jm_getWidth_0((this)), 1)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryTiledLayer__uset_halfHeight((this), (jishr(jm_getHeight_0((this)), 1)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryTiledLayer__uset_halfCellWidth((this), (jishr((l_cellWidth), 1)))
-    jdis = AllBinaryTiledLayer__uset_halfCellHeight((this), (jishr((l_cellHeight), 1)))
+        jdis = Layer__init_2((this), 0, 0)
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryTiledLayer__initFields((this))
+        jdis = AllBinaryTiledLayer__uset_dataId((this), (l_dataId))
+        jdis = jm_setLayerWidth_1__hI((this), (l_width))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLayerHeight_1__hI((this), (l_height))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Layer__m_setPosition_3__hIII((this), 0, 0, 0)
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryTiledLayer__uset_cellWidth((this), (l_cellWidth))
+        jdis = AllBinaryTiledLayer__uset_cellHeight((this), (l_cellHeight))
+        jdis = AllBinaryTiledLayer__uset_halfWidth((this), (jishr(jm_getWidth_0((this)), 1)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryTiledLayer__uset_halfHeight((this), (jishr(jm_getHeight_0((this)), 1)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryTiledLayer__uset_halfCellWidth((this), (jishr((l_cellWidth), 1)))
+        jdis = AllBinaryTiledLayer__uset_halfCellHeight((this), (jishr((l_cellHeight), 1)))
     AllBinaryTiledLayer__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,99 +103,101 @@ FUNCTION AllBinaryTiledLayer__m_setCells_1__pA&& (this AS _INTEGER64, p_mapTwoDA
     DIM l_row AS _INTEGER64
     DIM jfirst_N70282 AS _INTEGER64
     l_mapTwoDArray = p_mapTwoDArray
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Start: r: "))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen((l_mapTwoDArray)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" c: "))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen(jr_aget((l_mapTwoDArray), 0)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" rows: "))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_getRows_0((this)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" columns: "))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_getColumns_0((this)))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(AllBinaryTiledLayer__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("setCells"))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_rows = jm_getRows_0((this))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_columns = jm_getColumns_0((this))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_col = 0
-    jfirst_N70274 = -1
-    DO
-        IF (NOT jfirst_N70274) THEN
-            l_col = ji((l_col + 1))
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N70274 = 0
-        IF (NOT (l_col < l_columns)) THEN
-            EXIT DO
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Start: r: "))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
         END IF
-        l_row = 0
-        jfirst_N70282 = -1
-        DO
-            IF (NOT jfirst_N70282) THEN
-                l_row = ji((l_row + 1))
-            END IF
-            jfirst_N70282 = 0
-            IF (NOT (l_row < l_rows)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setCell_3__hIIU((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
+        jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen((l_mapTwoDArray)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" c: "))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen(jr_aget((l_mapTwoDArray), 0)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" rows: "))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_getRows_0((this)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" columns: "))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_getColumns_0((this)))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(AllBinaryTiledLayer__uget_logUtil((this)), jm_toString_0((l_stringBuffer)), (this), jr_str("setCells"))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_rows = jm_getRows_0((this))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_columns = jm_getColumns_0((this))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_col = 0
+            jfirst_N70274 = -1
+            DO
+                IF (NOT jfirst_N70274) THEN
+                    l_col = ji((l_col + 1))
+                END IF
+                jfirst_N70274 = 0
+                IF (NOT (l_col < l_columns)) THEN
+                    EXIT DO
+                END IF
+            
+                l_row = 0
+                jfirst_N70282 = -1
+                DO
+                    IF (NOT jfirst_N70282) THEN
+                        l_row = ji((l_row + 1))
+                    END IF
+                    jfirst_N70282 = 0
+                    IF (NOT (l_row < l_rows)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_setCell_3__hIIU((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllBinaryTiledLayer__m_setCells_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_setCells_1__pA = 0
-        EXIT FUNCTION
-    END IF
     AllBinaryTiledLayer__m_setCells_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -212,61 +214,63 @@ FUNCTION AllBinaryTiledLayer__m_updateCells_3__pAII&& (this AS _INTEGER64, p_map
     l_mapTwoDArray = p_mapTwoDArray
     l_fromTileId = p_fromTileId
     l_toTileId = p_toTileId
-    l_rows = jm_getRows_0((this))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_updateCells_3__pAII = 0
-        EXIT FUNCTION
-    END IF
-    l_columns = jm_getColumns_0((this))
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_updateCells_3__pAII = 0
-        EXIT FUNCTION
-    END IF
-    l_col = 0
-    jfirst_N70632 = -1
-    DO
-        IF (NOT jfirst_N70632) THEN
-            l_col = ji((l_col + 1))
+        l_rows = jm_getRows_0((this))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_updateCells_3__pAII = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N70632 = 0
-        IF (NOT (l_col < l_columns)) THEN
-            EXIT DO
+        l_columns = jm_getColumns_0((this))
+        IF (jexc <> 0) THEN
+            AllBinaryTiledLayer__m_updateCells_3__pAII = 0
+            EXIT FUNCTION
         END IF
-        l_row = 0
-        jfirst_N70640 = -1
-        DO
-            IF (NOT jfirst_N70640) THEN
-                l_row = ji((l_row + 1))
-            END IF
-            jfirst_N70640 = 0
-            IF (NOT (l_row < l_rows)) THEN
+        
+            l_col = 0
+            jfirst_N70632 = -1
+            DO
+                IF (NOT jfirst_N70632) THEN
+                    l_col = ji((l_col + 1))
+                END IF
+                jfirst_N70632 = 0
+                IF (NOT (l_col < l_columns)) THEN
+                    EXIT DO
+                END IF
+            
+                l_row = 0
+                jfirst_N70640 = -1
+                DO
+                    IF (NOT jfirst_N70640) THEN
+                        l_row = ji((l_row + 1))
+                    END IF
+                    jfirst_N70640 = 0
+                    IF (NOT (l_row < l_rows)) THEN
+                        EXIT DO
+                    END IF
+                IF (l_fromTileId = jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col))) THEN
+                    jdis = jr_aset(jr_aget((l_mapTwoDArray), (l_row)), (l_col), (l_toTileId))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_setCell_3__hIIU((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_fromTileId = jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col))) THEN
-                jdis = jr_aset(jr_aget((l_mapTwoDArray), (l_row)), (l_col), (l_toTileId))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_setCell_3__hIIU((this), (l_col), (l_row), jr_aget(jr_aget((l_mapTwoDArray), (l_row)), (l_col)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllBinaryTiledLayer__m_updateCells_3__pAII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllBinaryTiledLayer__m_updateCells_3__pAII = 0
-        EXIT FUNCTION
-    END IF
     AllBinaryTiledLayer__m_updateCells_3__pAII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getName_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getName_0 = jr_classNameOf((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getName_0 = jr_classNameOf((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -283,32 +287,32 @@ FUNCTION AllBinaryTiledLayer__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graph
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getX2_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getX2_0 = ji((AllBinaryTiledLayer__uget_x((this)) + jm_getWidth_0((this))))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getX2_0 = ji((AllBinaryTiledLayer__uget_x((this)) + jm_getWidth_0((this))))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getX2_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getY2_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getY2_0 = ji((AllBinaryTiledLayer__uget_y((this)) + jm_getHeight_0((this))))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getY2_0 = ji((AllBinaryTiledLayer__uget_y((this)) + jm_getHeight_0((this))))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getY2_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getZ2_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getZ2_0 = ji((jladd(AllBinaryTiledLayer__uget_z((this)), jm_getDepth_0((this)))))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getZ2_0 = ji((jladd(AllBinaryTiledLayer__uget_z((this)), jm_getDepth_0((this)))))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getZ2_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getCellWidth_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getCellWidth_0 = AllBinaryTiledLayer__uget_cellWidth((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getCellWidth_0 = AllBinaryTiledLayer__uget_cellWidth((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getCellWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getCellHeight_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getCellHeight_0 = AllBinaryTiledLayer__uget_cellHeight((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getCellHeight_0 = AllBinaryTiledLayer__uget_cellHeight((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getCellHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -317,20 +321,20 @@ FUNCTION AllBinaryTiledLayer__m_getCell_2__pII&& (this AS _INTEGER64, p_col AS _
     DIM l_row AS _INTEGER64
     l_col = p_col
     l_row = p_row
-    AllBinaryTiledLayer__m_getCell_2__pII = ((-1))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getCell_2__pII = (-1)
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getCell_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getColumns_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getColumns_0 = ((-1))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getColumns_0 = (-1)
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getColumns_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getRows_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getRows_0 = ((-1))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getRows_0 = (-1)
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getRows_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -345,32 +349,32 @@ FUNCTION AllBinaryTiledLayer__m_setCell_3__pIII&& (this AS _INTEGER64, p_col AS 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getHalfWidth_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getHalfWidth_0 = AllBinaryTiledLayer__uget_halfWidth((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getHalfWidth_0 = AllBinaryTiledLayer__uget_halfWidth((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getHalfWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getHalfHeight_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getHalfHeight_0 = AllBinaryTiledLayer__uget_halfHeight((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getHalfHeight_0 = AllBinaryTiledLayer__uget_halfHeight((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getHalfHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getDataId_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getDataId_0 = AllBinaryTiledLayer__uget_dataId((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getDataId_0 = AllBinaryTiledLayer__uget_dataId((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getDataId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getHalfCellWidth_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getHalfCellWidth_0 = AllBinaryTiledLayer__uget_halfCellWidth((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getHalfCellWidth_0 = AllBinaryTiledLayer__uget_halfCellWidth((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getHalfCellWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getHalfCellHeight_0&& (this AS _INTEGER64)
-    AllBinaryTiledLayer__m_getHalfCellHeight_0 = AllBinaryTiledLayer__uget_halfCellHeight((this))
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getHalfCellHeight_0 = AllBinaryTiledLayer__uget_halfCellHeight((this))
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getHalfCellHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -379,21 +383,21 @@ FUNCTION AllBinaryTiledLayer__m_isOnTileLayer_2__pII&& (this AS _INTEGER64, p_co
     DIM l_row AS _INTEGER64
     l_column = p_column
     l_row = p_row
-    IF ((((jm_getColumns_0((this)) > l_column) _ANDALSO (jm_getRows_0((this)) > l_row)) _ANDALSO (l_row >= 0)) _ANDALSO (l_column >= 0)) THEN
-        AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 1
-        EXIT FUNCTION
-    ELSE
-        AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 0
-        EXIT FUNCTION
-    END IF
+        IF ((((jm_getColumns_0((this)) > l_column) _ANDALSO (jm_getRows_0((this)) > l_row)) _ANDALSO (l_row >= 0)) _ANDALSO (l_column >= 0)) THEN
+            AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 1
+            EXIT FUNCTION
+        ELSE
+            AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryTiledLayer__m_isOnTileLayer_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryTiledLayer__m_getAnimatedTile_1__pI&& (this AS _INTEGER64, p_animationTileIndex AS _INTEGER64)
     DIM l_animationTileIndex AS _INTEGER64
     l_animationTileIndex = p_animationTileIndex
-    AllBinaryTiledLayer__m_getAnimatedTile_1__pI = l_animationTileIndex
-    EXIT FUNCTION
+        AllBinaryTiledLayer__m_getAnimatedTile_1__pI = l_animationTileIndex
+        EXIT FUNCTION
     AllBinaryTiledLayer__m_getAnimatedTile_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

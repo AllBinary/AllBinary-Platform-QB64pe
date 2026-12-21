@@ -53,21 +53,21 @@ FUNCTION GameEventHandlerUtil__new_0&&
 END FUNCTION
 FUNCTION GameEventHandlerUtil__s_removeAllListeners_0&&
     jdis = GameEventHandlerUtil__clinit
-    jdis = jm_removeAllListeners_0(BasicMotionGesturesHandler__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameEventHandlerUtil__s_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_removeAllListeners_0(GameKeyEventHandler__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameEventHandlerUtil__s_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListener_0(GameInputMotionEventProcessorFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameEventHandlerUtil__s_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_removeAllListeners_0(BasicMotionGesturesHandler__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameEventHandlerUtil__s_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_removeAllListeners_0(GameKeyEventHandler__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameEventHandlerUtil__s_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListener_0(GameInputMotionEventProcessorFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameEventHandlerUtil__s_removeAllListeners_0 = 0
+            EXIT FUNCTION
+        END IF
     GameEventHandlerUtil__s_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -36,17 +36,17 @@ FUNCTION ImageComparisonSearchResultsEvent__init_2&& (this AS _INTEGER64, p_anyT
     DIM l_imageComparisonSearch AS _INTEGER64
     l_anyType = p_anyType
     l_imageComparisonSearch = p_imageComparisonSearch
-    jdis = AllBinaryEventObject__init_1((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        ImageComparisonSearchResultsEvent__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageComparisonSearchResultsEvent__initFields((this))
-    jdis = jm_setImageComparisonSearch_1__hO((this), (l_imageComparisonSearch))
-    IF (jexc <> 0) THEN
-        ImageComparisonSearchResultsEvent__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryEventObject__init_1((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            ImageComparisonSearchResultsEvent__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageComparisonSearchResultsEvent__initFields((this))
+        jdis = jm_setImageComparisonSearch_1__hO((this), (l_imageComparisonSearch))
+        IF (jexc <> 0) THEN
+            ImageComparisonSearchResultsEvent__init_2 = 0
+            EXIT FUNCTION
+        END IF
     ImageComparisonSearchResultsEvent__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,15 +63,15 @@ FUNCTION ImageComparisonSearchResultsEvent__new_2&& (p_anyType AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonSearchResultsEvent__m_getImageComparisonSearch_0&& (this AS _INTEGER64)
-    ImageComparisonSearchResultsEvent__m_getImageComparisonSearch_0 = ImageComparisonSearchResultsEvent__uget_imageComparisonSearch((this))
-    EXIT FUNCTION
+        ImageComparisonSearchResultsEvent__m_getImageComparisonSearch_0 = ImageComparisonSearchResultsEvent__uget_imageComparisonSearch((this))
+        EXIT FUNCTION
     ImageComparisonSearchResultsEvent__m_getImageComparisonSearch_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonSearchResultsEvent__m_setImageComparisonSearch_1__pO&& (this AS _INTEGER64, p_imageComparisonSearch AS _INTEGER64)
     DIM l_imageComparisonSearch AS _INTEGER64
     l_imageComparisonSearch = p_imageComparisonSearch
-    jdis = ImageComparisonSearchResultsEvent__uset_imageComparisonSearch((this), (l_imageComparisonSearch))
+        jdis = ImageComparisonSearchResultsEvent__uset_imageComparisonSearch((this), (l_imageComparisonSearch))
     ImageComparisonSearchResultsEvent__m_setImageComparisonSearch_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

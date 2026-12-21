@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION MiddleRelativeLayerRelationship__init_1&& (this AS _INTEGER64, p_layer AS _INTEGER64)
     DIM l_layer AS _INTEGER64
     l_layer = p_layer
-    jdis = RelativeLayerRelationship__init_3((this), (l_layer), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getHalfWidth_0((l_layer)), jm_getHalfHeight_0((l_layer))), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        MiddleRelativeLayerRelationship__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MiddleRelativeLayerRelationship__initFields((this))
+        jdis = RelativeLayerRelationship__init_3((this), (l_layer), jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getHalfWidth_0((l_layer)), jm_getHalfHeight_0((l_layer))), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            MiddleRelativeLayerRelationship__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MiddleRelativeLayerRelationship__initFields((this))
     MiddleRelativeLayerRelationship__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

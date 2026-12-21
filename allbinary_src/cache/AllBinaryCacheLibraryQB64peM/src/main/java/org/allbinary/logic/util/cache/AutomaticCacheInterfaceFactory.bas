@@ -60,11 +60,11 @@ FUNCTION AutomaticCacheInterfaceFactory__s_getInstance_3__pOOO&& (p_cacheableInt
     l_cacheableInterfaceFactoryInterface = p_cacheableInterfaceFactoryInterface
     l_cacheType = p_cacheType
     l_cachePolicy = p_cachePolicy
-    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No such "), jm_toString_0((l_cacheType)))))
-    IF (jexc <> 0) THEN
-        AutomaticCacheInterfaceFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_concat(jr_str("No such "), jm_toString_0((l_cacheType)))))
+        IF (jexc <> 0) THEN
+            AutomaticCacheInterfaceFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     AutomaticCacheInterfaceFactory__s_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

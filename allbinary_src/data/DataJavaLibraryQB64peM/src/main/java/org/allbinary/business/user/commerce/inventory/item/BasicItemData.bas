@@ -212,8 +212,8 @@ FUNCTION BasicItemData__new_0&&
 END FUNCTION
 FUNCTION BasicItemData__s_getInstance_0&&
     jdis = BasicItemData__clinit
-    BasicItemData__s_getInstance_0 = BasicItemData__sget_instance
-    EXIT FUNCTION
+        BasicItemData__s_getInstance_0 = BasicItemData__sget_instance
+        EXIT FUNCTION
     BasicItemData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

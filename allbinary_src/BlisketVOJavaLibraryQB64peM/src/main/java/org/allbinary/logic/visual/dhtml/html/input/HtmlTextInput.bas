@@ -39,22 +39,22 @@ FUNCTION HtmlTextInput__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64, p_
     l_name = p_name
     l_value = p_value
     l_after = p_after
-    jdis = HtmlLengthInput__init_5((this), (l_before), jgetf_TEXT(HtmlInputData__s_getInstance_0), (l_name), (l_value), (l_after))
-    IF (jexc <> 0) THEN
-        HtmlTextInput__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlTextInput__initFields((this))
-    jdis = HtmlTextInput__u_setSize_1__hO((this), Integer__new_1(19))
-    IF (jexc <> 0) THEN
-        HtmlTextInput__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlTextInput__u_setMaxLength_1__hO((this), Integer__new_1(60))
-    IF (jexc <> 0) THEN
-        HtmlTextInput__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlLengthInput__init_5((this), (l_before), jgetf_TEXT(HtmlInputData__s_getInstance_0), (l_name), (l_value), (l_after))
+        IF (jexc <> 0) THEN
+            HtmlTextInput__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlTextInput__initFields((this))
+        jdis = HtmlTextInput__u_setSize_1__hO((this), Integer__new_1(19))
+        IF (jexc <> 0) THEN
+            HtmlTextInput__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlTextInput__u_setMaxLength_1__hO((this), Integer__new_1(60))
+        IF (jexc <> 0) THEN
+            HtmlTextInput__init_4 = 0
+            EXIT FUNCTION
+        END IF
     HtmlTextInput__init_4 = 0
     EXIT FUNCTION
 END FUNCTION

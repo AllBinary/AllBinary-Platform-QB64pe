@@ -48,17 +48,17 @@ FUNCTION MultiKeyPressesAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGE
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = KeyPressesAI__init_3((this), (l_hashtable), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        MultiKeyPressesAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MultiKeyPressesAI__initFields((this))
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        MultiKeyPressesAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = KeyPressesAI__init_3((this), (l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            MultiKeyPressesAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MultiKeyPressesAI__initFields((this))
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            MultiKeyPressesAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
     MultiKeyPressesAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,117 +85,119 @@ FUNCTION MultiKeyPressesAI__m_update_0&& (this AS _INTEGER64)
     DIM l_keys AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71785 AS _INTEGER64
+    DIM jfirst_N71843 AS _INTEGER64
     DIM l_key AS _INTEGER64
-    DIM jfirst_N71564 AS _INTEGER64
-    l_gameInput = jm_getGameInput_0((this))
-    IF (jexc <> 0) THEN
-        MultiKeyPressesAI__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_keys = MultiKeyPressesAI__uget_keys((this))
-    l_size = jr_alen((l_keys))
-    IF (jm_isOn_0((this)) <> 0) THEN
-        l_index = 0
-        jfirst_N71785 = -1
-        DO
-            IF (NOT jfirst_N71785) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N71785 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_key = jm_intValue_0(jr_aget((l_keys), (l_index)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (l_key <> ((-1))) THEN
-                jdis = jm_add_1__hU((l_gameInput), jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            END IF
-        LOOP
+    DIM jfirst_N71622 AS _INTEGER64
+        l_gameInput = jm_getGameInput_0((this))
         IF (jexc <> 0) THEN
             MultiKeyPressesAI__m_update_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        l_index = 0
-        jfirst_N71564 = -1
-        DO
-            IF (NOT jfirst_N71564) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N71564 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_key = jm_intValue_0(jr_aget((l_keys), (l_index)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (l_key <> ((-1))) THEN
-                jdis = jm_addForRemoval_1__hU((l_gameInput), jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
+        l_keys = MultiKeyPressesAI__uget_keys((this))
+        l_size = jr_alen((l_keys))
+        IF (jm_isOn_0((this)) <> 0) THEN
+            
+                l_index = 0
+                jfirst_N71843 = -1
+                DO
+                    IF (NOT jfirst_N71843) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N71843 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_key = jm_intValue_0(jr_aget((l_keys), (l_index)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                IF (l_key <> (-1)) THEN
+                    jdis = jm_add_1__hU((l_gameInput), jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_update_0 = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            MultiKeyPressesAI__m_update_0 = 0
-            EXIT FUNCTION
+        ELSE
+            
+                l_index = 0
+                jfirst_N71622 = -1
+                DO
+                    IF (NOT jfirst_N71622) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N71622 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_key = jm_intValue_0(jr_aget((l_keys), (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (l_key <> (-1)) THEN
+                    jdis = jm_addForRemoval_1__hU((l_gameInput), jm_getInstanceForKey_2__hOI(MultiKeyPressesAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_update_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     MultiKeyPressesAI__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiKeyPressesAI__m_toggle_0&& (this AS _INTEGER64)
-    IF (jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper((this)), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
-        jdis = KeyPressesAI__m_toggle_0((this))
-        IF (jexc <> 0) THEN
-            MultiKeyPressesAI__m_toggle_0 = 0
-            EXIT FUNCTION
+        IF (jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper((this)), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+            jdis = KeyPressesAI__m_toggle_0((this))
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_toggle_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_0((this))
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_toggle_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_update_0((this))
-        IF (jexc <> 0) THEN
-            MultiKeyPressesAI__m_toggle_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     MultiKeyPressesAI__m_toggle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiKeyPressesAI__m_disable_0&& (this AS _INTEGER64)
-    IF (jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper((this)), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
-        jdis = KeyPressesAI__m_disable_0((this))
-        IF (jexc <> 0) THEN
-            MultiKeyPressesAI__m_disable_0 = 0
-            EXIT FUNCTION
+        IF (jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper((this)), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+            jdis = KeyPressesAI__m_disable_0((this))
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_disable_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_0((this))
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_disable_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_update_0((this))
-        IF (jexc <> 0) THEN
-            MultiKeyPressesAI__m_disable_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     MultiKeyPressesAI__m_disable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiKeyPressesAI__m_enable_0&& (this AS _INTEGER64)
-    IF (jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper((this)), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
-        jdis = KeyPressesAI__m_enable_0((this))
-        IF (jexc <> 0) THEN
-            MultiKeyPressesAI__m_enable_0 = 0
-            EXIT FUNCTION
+        IF (jm_isTime_1__hL(MultiKeyPressesAI__uget_toggleTimeHelper((this)), jgetf_startTime(MultiKeyPressesAI__uget_gameTickTimeDelayHelper((this)))) <> 0) THEN
+            jdis = KeyPressesAI__m_enable_0((this))
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_enable_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_0((this))
+            IF (jexc <> 0) THEN
+                MultiKeyPressesAI__m_enable_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_update_0((this))
-        IF (jexc <> 0) THEN
-            MultiKeyPressesAI__m_enable_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     MultiKeyPressesAI__m_enable_0 = 0
     EXIT FUNCTION
 END FUNCTION

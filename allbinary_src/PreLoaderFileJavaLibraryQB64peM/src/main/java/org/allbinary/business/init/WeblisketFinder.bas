@@ -74,8 +74,8 @@ FUNCTION WeblisketFinder__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION WeblisketFinder__s_getInstance_0&&
     jdis = WeblisketFinder__clinit
-    WeblisketFinder__s_getInstance_0 = WeblisketFinder__sget_instance
-    EXIT FUNCTION
+        WeblisketFinder__s_getInstance_0 = WeblisketFinder__sget_instance
+        EXIT FUNCTION
     WeblisketFinder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,37 +105,37 @@ FUNCTION WeblisketFinder__m_findAll_1__pS&& (this AS _INTEGER64, p_path AS _INTE
     DIM l_path AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_path = p_path
-    DO
-        jdis = jm_putF_3__hSOS(WeblisketFinder__uget_logUtil((this)), jgetf_START(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("findAll"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        WeblisketFinder__m_findAll_1__pS = jm_search_2__hSU(WeblisketFinder__uget_subDirectory((this)), WeblisketFinder__sget_KEY, AbFile__s_createAbFile_1__hS((l_path)))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(WeblisketFinder__uget_logUtil((this)), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("findAll"), (l_e))
-        IF (jexc <> 0) THEN
-            WeblisketFinder__m_findAll_1__pS = 0
+        DO
+            jdis = jm_putF_3__hSOS(WeblisketFinder__uget_logUtil((this)), jgetf_START(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("findAll"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            WeblisketFinder__m_findAll_1__pS = jm_search_2__hSU(WeblisketFinder__uget_subDirectory((this)), WeblisketFinder__sget_KEY, AbFile__s_createAbFile_1__hS((l_path)))
             EXIT FUNCTION
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
             jdis = jm_put_4__hSOSU(WeblisketFinder__uget_logUtil((this)), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("findAll"), (l_e))
             IF (jexc <> 0) THEN
                 WeblisketFinder__m_findAll_1__pS = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(WeblisketFinder__uget_logUtil((this)), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("findAll"), (l_e))
+                IF (jexc <> 0) THEN
+                    WeblisketFinder__m_findAll_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            WeblisketFinder__m_findAll_1__pS = 0
+            EXIT FUNCTION
         END IF
-        WeblisketFinder__m_findAll_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WeblisketFinder__m_findAll_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            WeblisketFinder__m_findAll_1__pS = 0
+            EXIT FUNCTION
+        END IF
     WeblisketFinder__m_findAll_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -145,40 +145,40 @@ FUNCTION WeblisketFinder__m_getInstallationPath_1__pO&& (this AS _INTEGER64, p_f
     DIM l_end AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_file = p_file
-    DO
-        l_filePath = jm_getPath_0((l_file))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_end = jm_indexOf_1__hS((l_filePath), WeblisketFinder__uget_KEY((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_end < 0) THEN
-            WeblisketFinder__m_getInstallationPath_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        WeblisketFinder__m_getInstallationPath_1__pO = jm_substring_2__hII((l_filePath), 0, (l_end))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(WeblisketFinder__uget_logUtil((this)), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("getInstallationPath"), (l_e))
+        DO
+            l_filePath = jm_getPath_0((l_file))
             IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_end = jm_indexOf_1__hS((l_filePath), WeblisketFinder__uget_KEY((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_end < 0) THEN
                 WeblisketFinder__m_getInstallationPath_1__pO = 0
                 EXIT FUNCTION
             END IF
+            WeblisketFinder__m_getInstallationPath_1__pO = jm_substring_2__hII((l_filePath), 0, (l_end))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(WeblisketFinder__uget_logUtil((this)), jgetf_EXCEPTION(WeblisketFinder__uget_commonStrings((this))), (this), jr_str("getInstallationPath"), (l_e))
+                IF (jexc <> 0) THEN
+                    WeblisketFinder__m_getInstallationPath_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            WeblisketFinder__m_getInstallationPath_1__pO = 0
+            EXIT FUNCTION
         END IF
-        WeblisketFinder__m_getInstallationPath_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WeblisketFinder__m_getInstallationPath_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            WeblisketFinder__m_getInstallationPath_1__pO = 0
+            EXIT FUNCTION
+        END IF
     WeblisketFinder__m_getInstallationPath_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -188,21 +188,21 @@ FUNCTION WeblisketFinder__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     jdis = WeblisketFinder__clinit
     l_args = p_args
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        WeblisketFinder__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_vector = jm_findAll_1__hS(WeblisketFinder__s_getInstance_0, jgetf_EMPTY_STRING((l_stringUtil)))
-    IF (jexc <> 0) THEN
-        WeblisketFinder__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_println(jr_strOfLong(jm_size_0((l_vector))))
-    IF (jexc <> 0) THEN
-        WeblisketFinder__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        l_stringUtil = StringUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            WeblisketFinder__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_vector = jm_findAll_1__hS(WeblisketFinder__s_getInstance_0, jgetf_EMPTY_STRING((l_stringUtil)))
+        IF (jexc <> 0) THEN
+            WeblisketFinder__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_println(jr_strOfLong(jm_size_0((l_vector))))
+        IF (jexc <> 0) THEN
+            WeblisketFinder__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
     WeblisketFinder__s_main_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

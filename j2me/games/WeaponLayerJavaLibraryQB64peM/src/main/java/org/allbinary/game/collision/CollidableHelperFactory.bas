@@ -53,13 +53,13 @@ FUNCTION CollidableHelperFactory__new_0&&
 END FUNCTION
 FUNCTION CollidableHelperFactory__s_getInstance_0&&
     jdis = CollidableHelperFactory__clinit
-    IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
-        CollidableHelperFactory__s_getInstance_0 = CollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER)
-        EXIT FUNCTION
-    ELSE
-        CollidableHelperFactory__s_getInstance_0 = SourceCollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER)
-        EXIT FUNCTION
-    END IF
+        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_COLLISIONS_WITH_SOURCE(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+            CollidableHelperFactory__s_getInstance_0 = CollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER)
+            EXIT FUNCTION
+        ELSE
+            CollidableHelperFactory__s_getInstance_0 = SourceCollisionHelper__new_1(AllBinaryLayer__sget_NULL_ALLBINARY_LAYER)
+            EXIT FUNCTION
+        END IF
     CollidableHelperFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

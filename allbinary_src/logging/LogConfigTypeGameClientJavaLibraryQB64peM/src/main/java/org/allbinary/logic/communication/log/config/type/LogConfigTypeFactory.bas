@@ -61,8 +61,8 @@ FUNCTION LogConfigTypeFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogConfigTypeFactory__s_getInstance_0&&
     jdis = LogConfigTypeFactory__clinit
-    LogConfigTypeFactory__s_getInstance_0 = LogConfigTypeFactory__sget_instance
-    EXIT FUNCTION
+        LogConfigTypeFactory__s_getInstance_0 = LogConfigTypeFactory__sget_instance
+        EXIT FUNCTION
     LogConfigTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,16 +73,16 @@ FUNCTION LogConfigTypeFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LogConfigTypeFactory__initFields((this))
-    jdis = jm_add_1__hO(LogConfigTypes__sget_LOGGING, LogConfigTypeFactory__uget_OS((this)))
-    IF (jexc <> 0) THEN
-        LogConfigTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(LogConfigTypes__sget_LOGGING, LogConfigTypeFactory__uget_FACTORYERROR((this)))
-    IF (jexc <> 0) THEN
-        LogConfigTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(LogConfigTypes__sget_LOGGING, LogConfigTypeFactory__uget_OS((this)))
+        IF (jexc <> 0) THEN
+            LogConfigTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(LogConfigTypes__sget_LOGGING, LogConfigTypeFactory__uget_FACTORYERROR((this)))
+        IF (jexc <> 0) THEN
+            LogConfigTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     LogConfigTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

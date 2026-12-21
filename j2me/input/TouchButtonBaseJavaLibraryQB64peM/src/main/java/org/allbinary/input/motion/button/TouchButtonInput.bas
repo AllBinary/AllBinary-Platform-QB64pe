@@ -57,22 +57,22 @@ FUNCTION TouchButtonInput__init_2&& (this AS _INTEGER64, p_id AS _INTEGER64, p_n
     DIM l_inputFactory AS _INTEGER64
     l_id = p_id
     l_name = p_name
-    jdis = Input__init_2((this), (l_id), (l_name))
-    IF (jexc <> 0) THEN
-        TouchButtonInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonInput__initFields((this))
-    l_inputFactory = InputFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TouchButtonInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_2__hIO((l_inputFactory), jm_getId_0((this)), (this))
-    IF (jexc <> 0) THEN
-        TouchButtonInput__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Input__init_2((this), (l_id), (l_name))
+        IF (jexc <> 0) THEN
+            TouchButtonInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonInput__initFields((this))
+        l_inputFactory = InputFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TouchButtonInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_2__hIO((l_inputFactory), jm_getId_0((this)), (this))
+        IF (jexc <> 0) THEN
+            TouchButtonInput__init_2 = 0
+            EXIT FUNCTION
+        END IF
     TouchButtonInput__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,47 +94,47 @@ FUNCTION TouchButtonInput__m_update_1__pO&& (this AS _INTEGER64, p_inputToGameKe
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_inputToGameKeyMapping = p_inputToGameKeyMapping
-    DO
-        l_gameKey = jm_getInstance_1__hI((l_inputToGameKeyMapping), jm_getId_0((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_gameKey = jm_getInstance_1__hI((l_inputToGameKeyMapping), jm_getId_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = TouchButtonInput__uset_gameKeyEvent((this), jm_getInstanceForInput_2__hOO(TouchButtonInput__uget_gameKeyEventFactory((this)), (this), (l_gameKey)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                TouchButtonInput__m_update_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(TouchButtonInput__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_UPDATE((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                TouchButtonInput__m_update_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = TouchButtonInput__uset_gameKeyEvent((this), jm_getInstanceForInput_2__hOO(TouchButtonInput__uget_gameKeyEventFactory((this)), (this), (l_gameKey)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             TouchButtonInput__m_update_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(TouchButtonInput__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_UPDATE((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            TouchButtonInput__m_update_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TouchButtonInput__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
     TouchButtonInput__m_update_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonInput__m_getSourceId_0&& (this AS _INTEGER64)
-    TouchButtonInput__m_getSourceId_0 = TouchButtonInput__uget_TOUCH_BUTTON_SOURCE_ID((this))
-    EXIT FUNCTION
+        TouchButtonInput__m_getSourceId_0 = TouchButtonInput__uget_TOUCH_BUTTON_SOURCE_ID((this))
+        EXIT FUNCTION
     TouchButtonInput__m_getSourceId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonInput__m_getGameKeyEvent_0&& (this AS _INTEGER64)
-    TouchButtonInput__m_getGameKeyEvent_0 = TouchButtonInput__uget_gameKeyEvent((this))
-    EXIT FUNCTION
+        TouchButtonInput__m_getGameKeyEvent_0 = TouchButtonInput__uget_gameKeyEvent((this))
+        EXIT FUNCTION
     TouchButtonInput__m_getGameKeyEvent_0 = 0
     EXIT FUNCTION
 END FUNCTION

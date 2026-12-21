@@ -40,7 +40,7 @@ FUNCTION PaymentTransactionKeys__init_1&& (this AS _INTEGER64, p_value AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = PaymentTransactionKeys__initFields((this))
-    jdis = PaymentTransactionKeys__uset_key((this), (l_value))
+        jdis = PaymentTransactionKeys__uset_key((this), (l_value))
     PaymentTransactionKeys__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION PaymentTransactionKeys__new_1&& (p_value AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentTransactionKeys__m_toString_0&& (this AS _INTEGER64)
-    PaymentTransactionKeys__m_toString_0 = PaymentTransactionKeys__uget_key((this))
-    EXIT FUNCTION
+        PaymentTransactionKeys__m_toString_0 = PaymentTransactionKeys__uget_key((this))
+        EXIT FUNCTION
     PaymentTransactionKeys__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

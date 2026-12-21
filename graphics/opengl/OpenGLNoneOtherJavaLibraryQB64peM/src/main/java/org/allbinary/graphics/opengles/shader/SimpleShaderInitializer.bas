@@ -66,8 +66,8 @@ FUNCTION SimpleShaderInitializer__new_0&&
 END FUNCTION
 FUNCTION SimpleShaderInitializer__s_getInstance_0&&
     jdis = SimpleShaderInitializer__clinit
-    SimpleShaderInitializer__s_getInstance_0 = SimpleShaderInitializer__sget_instanceC
-    EXIT FUNCTION
+        SimpleShaderInitializer__s_getInstance_0 = SimpleShaderInitializer__sget_instanceC
+        EXIT FUNCTION
     SimpleShaderInitializer__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

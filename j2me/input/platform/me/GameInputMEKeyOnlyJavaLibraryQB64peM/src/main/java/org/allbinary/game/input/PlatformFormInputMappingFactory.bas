@@ -77,15 +77,15 @@ FUNCTION PlatformFormInputMappingFactory__new_0&&
 END FUNCTION
 FUNCTION PlatformFormInputMappingFactory__s_getInstance_0&&
     jdis = PlatformFormInputMappingFactory__clinit
-    IF (PlatformFormInputMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0)
-        IF (jexc <> 0) THEN
-            PlatformFormInputMappingFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (PlatformFormInputMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0)
+            IF (jexc <> 0) THEN
+                PlatformFormInputMappingFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    PlatformFormInputMappingFactory__s_getInstance_0 = PlatformFormInputMappingFactory__sget_instance
-    EXIT FUNCTION
+        PlatformFormInputMappingFactory__s_getInstance_0 = PlatformFormInputMappingFactory__sget_instance
+        EXIT FUNCTION
     PlatformFormInputMappingFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,60 +94,60 @@ FUNCTION PlatformFormInputMappingFactory__m_getOrCreate_0&& (this AS _INTEGER64)
     DIM l_gameKeyFactory AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        IF (PlatformFormInputMappingFactory__uget_inputToGameKeyMapping((this)) = InputToGameKeyMapping__s_getNullInstance_0) THEN
-            l_inputToGameKeyMapping = InputToGameKeyMapping__new_0
-            IF (jexc <> 0) THEN
-                EXIT DO
+        DO
+            IF (PlatformFormInputMappingFactory__uget_inputToGameKeyMapping((this)) = InputToGameKeyMapping__s_getNullInstance_0) THEN
+                l_inputToGameKeyMapping = InputToGameKeyMapping__new_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_gameKeyFactory = GameKeyFactory__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_UP((l_gameKeyFactory)), jgetf_UP((l_gameKeyFactory)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_DOWN((l_gameKeyFactory)), jgetf_DOWN((l_gameKeyFactory)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_LEFT((l_gameKeyFactory)), jgetf_LEFT((l_gameKeyFactory)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_RIGHT((l_gameKeyFactory)), jgetf_RIGHT((l_gameKeyFactory)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_KEY_NUM1((l_gameKeyFactory)), jgetf_GAME_A((l_gameKeyFactory)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = PlatformFormInputMappingFactory__uset_inputToGameKeyMapping((this), (l_inputToGameKeyMapping))
             END IF
-            l_gameKeyFactory = GameKeyFactory__s_getInstance_0
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                PlatformFormInputMappingFactory__m_getOrCreate_0 = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_UP((l_gameKeyFactory)), jgetf_UP((l_gameKeyFactory)))
+            jdis = jm_put_4__hSOSU(PlatformFormInputMappingFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
+                PlatformFormInputMappingFactory__m_getOrCreate_0 = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_DOWN((l_gameKeyFactory)), jgetf_DOWN((l_gameKeyFactory)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_LEFT((l_gameKeyFactory)), jgetf_LEFT((l_gameKeyFactory)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_RIGHT((l_gameKeyFactory)), jgetf_RIGHT((l_gameKeyFactory)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_2__hUU((l_inputToGameKeyMapping), jgetf_KEY_NUM1((l_gameKeyFactory)), jgetf_GAME_A((l_gameKeyFactory)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = PlatformFormInputMappingFactory__uset_inputToGameKeyMapping((this), (l_inputToGameKeyMapping))
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             PlatformFormInputMappingFactory__m_getOrCreate_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(PlatformFormInputMappingFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            PlatformFormInputMappingFactory__m_getOrCreate_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PlatformFormInputMappingFactory__m_getOrCreate_0 = 0
+        PlatformFormInputMappingFactory__m_getOrCreate_0 = PlatformFormInputMappingFactory__uget_inputToGameKeyMapping((this))
         EXIT FUNCTION
-    END IF
-    PlatformFormInputMappingFactory__m_getOrCreate_0 = PlatformFormInputMappingFactory__uget_inputToGameKeyMapping((this))
-    EXIT FUNCTION
     PlatformFormInputMappingFactory__m_getOrCreate_0 = 0
     EXIT FUNCTION
 END FUNCTION

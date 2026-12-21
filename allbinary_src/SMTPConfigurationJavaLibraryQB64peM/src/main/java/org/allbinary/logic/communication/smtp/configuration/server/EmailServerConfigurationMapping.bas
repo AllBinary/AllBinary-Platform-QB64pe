@@ -40,7 +40,7 @@ FUNCTION EmailServerConfigurationMapping__init_1&& (this AS _INTEGER64, p_emailS
         EXIT FUNCTION
     END IF
     jdis = EmailServerConfigurationMapping__initFields((this))
-    jdis = EmailServerConfigurationMapping__uset_emailServerConfigurationInterface((this), (l_emailServerConfigurationInterface))
+        jdis = EmailServerConfigurationMapping__uset_emailServerConfigurationInterface((this), (l_emailServerConfigurationInterface))
     EmailServerConfigurationMapping__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,51 +58,51 @@ FUNCTION EmailServerConfigurationMapping__new_1&& (p_emailServerConfigurationInt
 END FUNCTION
 FUNCTION EmailServerConfigurationMapping__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        EmailServerConfigurationMapping__m_toHashMap_0 = 0
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            EmailServerConfigurationMapping__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), EmailServerConfigurationData__sget_SERVER, jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
+        IF (jexc <> 0) THEN
+            EmailServerConfigurationMapping__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), EmailServerConfigurationData__sget_ACCOUNT, jm_getAccountName_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
+        IF (jexc <> 0) THEN
+            EmailServerConfigurationMapping__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), EmailServerConfigurationData__sget_PASSWORD, jm_getPassword_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
+        IF (jexc <> 0) THEN
+            EmailServerConfigurationMapping__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        EmailServerConfigurationMapping__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), EmailServerConfigurationData__sget_SERVER, jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
-    IF (jexc <> 0) THEN
-        EmailServerConfigurationMapping__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), EmailServerConfigurationData__sget_ACCOUNT, jm_getAccountName_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
-    IF (jexc <> 0) THEN
-        EmailServerConfigurationMapping__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), EmailServerConfigurationData__sget_PASSWORD, jm_getPassword_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
-    IF (jexc <> 0) THEN
-        EmailServerConfigurationMapping__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    EmailServerConfigurationMapping__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     EmailServerConfigurationMapping__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfigurationMapping__m_getKey_0&& (this AS _INTEGER64)
-    EmailServerConfigurationMapping__m_getKey_0 = EmailServerConfigurationData__sget_NAME
-    EXIT FUNCTION
+        EmailServerConfigurationMapping__m_getKey_0 = EmailServerConfigurationData__sget_NAME
+        EXIT FUNCTION
     EmailServerConfigurationMapping__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EmailServerConfigurationMapping__m_toVector_0&& (this AS _INTEGER64)
     DIM l_vector AS _INTEGER64
-    l_vector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        EmailServerConfigurationMapping__m_toVector_0 = 0
+        l_vector = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            EmailServerConfigurationMapping__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_vector), jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
+        IF (jexc <> 0) THEN
+            EmailServerConfigurationMapping__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        EmailServerConfigurationMapping__m_toVector_0 = l_vector
         EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_vector), jm_getSmtpServer_0(EmailServerConfigurationMapping__uget_emailServerConfigurationInterface((this))))
-    IF (jexc <> 0) THEN
-        EmailServerConfigurationMapping__m_toVector_0 = 0
-        EXIT FUNCTION
-    END IF
-    EmailServerConfigurationMapping__m_toVector_0 = l_vector
-    EXIT FUNCTION
     EmailServerConfigurationMapping__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION

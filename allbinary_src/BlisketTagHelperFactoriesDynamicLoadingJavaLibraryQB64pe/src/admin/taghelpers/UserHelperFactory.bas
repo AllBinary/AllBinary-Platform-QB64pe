@@ -83,8 +83,8 @@ FUNCTION UserHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_hashMa
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    UserHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(UserHelperFactory__uget_FACTORYNAME((this)), UserHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
-    EXIT FUNCTION
+        UserHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(UserHelperFactory__uget_FACTORYNAME((this)), UserHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
+        EXIT FUNCTION
     UserHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

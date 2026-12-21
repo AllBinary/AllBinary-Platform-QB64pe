@@ -63,47 +63,47 @@ FUNCTION AndroidMediaPlayerWrapperListener__init_1&& (this AS _INTEGER64, p_andr
         EXIT FUNCTION
     END IF
     jdis = AndroidMediaPlayerWrapperListener__initFields((this))
-    DO
-        jdis = jm_putF_3__hSOS(AndroidMediaPlayerWrapperListener__uget_logUtil((this)), jgetf_START(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_putF_3__hSOS(AndroidMediaPlayerWrapperListener__uget_logUtil((this)), jgetf_START(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapper((this), (l_androidMediaPlayerWrapper))
+            l_mediaPlayer = jm_getMediaPlayer_0((l_androidMediaPlayerWrapper))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setOnCompletionListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnCompletionListener((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setOnBufferingUpdateListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnBufferingUpdateListener((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setOnPreparedListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnPreparedListener((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setOnErrorListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnErrorListener((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(AndroidMediaPlayerWrapperListener__uget_logUtil((this)), jgetf_EXCEPTION(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerWrapperListener__init_1 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapper((this), (l_androidMediaPlayerWrapper))
-        l_mediaPlayer = jm_getMediaPlayer_0((l_androidMediaPlayerWrapper))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setOnCompletionListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnCompletionListener((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setOnBufferingUpdateListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnBufferingUpdateListener((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setOnPreparedListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnPreparedListener((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setOnErrorListener_1__hO((l_mediaPlayer), AndroidMediaPlayerWrapperListener__uget_mOnErrorListener((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(AndroidMediaPlayerWrapperListener__uget_logUtil((this)), jgetf_EXCEPTION(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             AndroidMediaPlayerWrapperListener__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__init_1 = 0
-        EXIT FUNCTION
-    END IF
     AndroidMediaPlayerWrapperListener__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -159,12 +159,12 @@ FUNCTION MediaPlayerOnBufferingUpdateListener__new_1&& (p_jouter AS _INTEGER64)
     MediaPlayerOnBufferingUpdateListener__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64, p_i AS _INTEGER64)
+FUNCTION MediaPlayerOnBufferingUpdateListener__m_onBufferingUpdate_2__pOI&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64, p_i AS _INTEGER64)
     DIM l_mediaPlayer AS _INTEGER64
     DIM l_i AS _INTEGER64
     l_mediaPlayer = p_mediaPlayer
     l_i = p_i
-    AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI = 0
+    MediaPlayerOnBufferingUpdateListener__m_onBufferingUpdate_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MediaPlayerOnPreparedListener extends Object implements OnPreparedListener
@@ -207,10 +207,10 @@ FUNCTION MediaPlayerOnPreparedListener__new_1&& (p_jouter AS _INTEGER64)
     MediaPlayerOnPreparedListener__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
+FUNCTION MediaPlayerOnPreparedListener__m_onPrepared_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
     DIM l_mp AS _INTEGER64
     l_mp = p_mp
-    AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO = 0
+    MediaPlayerOnPreparedListener__m_onPrepared_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MediaPlayerOnErrorListener extends Object implements OnErrorListener
@@ -253,16 +253,16 @@ FUNCTION MediaPlayerOnErrorListener__new_1&& (p_jouter AS _INTEGER64)
     MediaPlayerOnErrorListener__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onError_3__pOII&& (this AS _INTEGER64, p_mp AS _INTEGER64, p_what AS _INTEGER64, p_extra AS _INTEGER64)
+FUNCTION MediaPlayerOnErrorListener__m_onError_3__pOII&& (this AS _INTEGER64, p_mp AS _INTEGER64, p_what AS _INTEGER64, p_extra AS _INTEGER64)
     DIM l_mp AS _INTEGER64
     DIM l_what AS _INTEGER64
     DIM l_extra AS _INTEGER64
     l_mp = p_mp
     l_what = p_what
     l_extra = p_extra
-    AndroidMediaPlayerWrapperListener__m_onError_3__pOII = 0
-    EXIT FUNCTION
-    AndroidMediaPlayerWrapperListener__m_onError_3__pOII = 0
+            MediaPlayerOnErrorListener__m_onError_3__pOII = 0
+            EXIT FUNCTION
+    MediaPlayerOnErrorListener__m_onError_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
 ' jclass MediaPlayerOnCompletionListener extends Object implements OnCompletionListener
@@ -305,13 +305,13 @@ FUNCTION MediaPlayerOnCompletionListener__new_1&& (p_jouter AS _INTEGER64)
     MediaPlayerOnCompletionListener__new_1 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
+FUNCTION MediaPlayerOnCompletionListener__m_onCompletion_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
     DIM l_mp AS _INTEGER64
     l_mp = p_mp
-    AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO = 0
+    MediaPlayerOnCompletionListener__m_onCompletion_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass AndroidMediaPlayerOnBufferingUpdateListener extends Object
+' jclass AndroidMediaPlayerOnBufferingUpdateListener extends MediaPlayerOnBufferingUpdateListener
 ' jfield AndroidMediaPlayerOnBufferingUpdateListener jouter ON_BUFFERING_UPDATE androidMediaPlayerWrapperListener
 ' jouter AndroidMediaPlayerOnBufferingUpdateListener AndroidMediaPlayerWrapperListener
 DIM SHARED AndroidMediaPlayerOnBufferingUpdateListener__sinit AS _INTEGER64
@@ -321,7 +321,7 @@ FUNCTION AndroidMediaPlayerOnBufferingUpdateListener__clinit&&
         EXIT FUNCTION
     END IF
     AndroidMediaPlayerOnBufferingUpdateListener__sinit = 1
-    jdis = Object__clinit
+    jdis = MediaPlayerOnBufferingUpdateListener__clinit
     AndroidMediaPlayerOnBufferingUpdateListener__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -334,56 +334,57 @@ FUNCTION AndroidMediaPlayerOnBufferingUpdateListener__initFields&& (this AS _INT
     AndroidMediaPlayerOnBufferingUpdateListener__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__init_1&& (this AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnBufferingUpdateListener__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM l_androidMediaPlayerWrapperListener AS _INTEGER64
+    jdis = AndroidMediaPlayerOnBufferingUpdateListener__uset_jouter((this), (p_jouter))
     l_androidMediaPlayerWrapperListener = p_androidMediaPlayerWrapperListener
-    jdis = Object__init_0((this))
+    jdis = MediaPlayerOnBufferingUpdateListener__init_0((this))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__init_1 = 0
+        AndroidMediaPlayerOnBufferingUpdateListener__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = AndroidMediaPlayerWrapperListener__initFields((this))
-    jdis = AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
-    AndroidMediaPlayerWrapperListener__init_1 = 0
+    jdis = AndroidMediaPlayerOnBufferingUpdateListener__initFields((this))
+            jdis = AndroidMediaPlayerOnBufferingUpdateListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
+    AndroidMediaPlayerOnBufferingUpdateListener__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__new_1&& (p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnBufferingUpdateListener__new_2&& (p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = AndroidMediaPlayerWrapperListener__clinit
-    this = jnew((jcid_AndroidMediaPlayerWrapperListener), (jsize_AndroidMediaPlayerWrapperListener))
-    jdis = AndroidMediaPlayerWrapperListener__init_1((this), (p_androidMediaPlayerWrapperListener))
+    jdis = AndroidMediaPlayerOnBufferingUpdateListener__clinit
+    this = jnew((jcid_AndroidMediaPlayerOnBufferingUpdateListener), (jsize_AndroidMediaPlayerOnBufferingUpdateListener))
+    jdis = AndroidMediaPlayerOnBufferingUpdateListener__init_2((this), (p_jouter), (p_androidMediaPlayerWrapperListener))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__new_1 = 0
+        AndroidMediaPlayerOnBufferingUpdateListener__new_2 = 0
         EXIT FUNCTION
     END IF
-    AndroidMediaPlayerWrapperListener__new_1 = this
+    AndroidMediaPlayerOnBufferingUpdateListener__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64, p_i AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnBufferingUpdateListener__m_onBufferingUpdate_2__pOI&& (this AS _INTEGER64, p_mediaPlayer AS _INTEGER64, p_i AS _INTEGER64)
     DIM l_mediaPlayer AS _INTEGER64
     DIM l_i AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     l_mediaPlayer = p_mediaPlayer
     l_i = p_i
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Update buffer: ")), (l_i)), jr_str("%"))), (this), AndroidMediaPlayerWrapperListener__uget_ON_BUFFERING_UPDATE((this)))
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_DEVICE_UNAVAILABLE)
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI = 0
+            l_logUtil = LogUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnBufferingUpdateListener__m_onBufferingUpdate_2__pOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Update buffer: ")), (l_i)), jr_str("%"))), (this), AndroidMediaPlayerOnBufferingUpdateListener__uget_ON_BUFFERING_UPDATE((this)))
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnBufferingUpdateListener__m_onBufferingUpdate_2__pOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerOnBufferingUpdateListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_DEVICE_UNAVAILABLE)
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnBufferingUpdateListener__m_onBufferingUpdate_2__pOI = 0
+                EXIT FUNCTION
+            END IF
+    AndroidMediaPlayerOnBufferingUpdateListener__m_onBufferingUpdate_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass AndroidMediaPlayerOnPreparedListener extends Object
+' jclass AndroidMediaPlayerOnPreparedListener extends MediaPlayerOnPreparedListener
 ' jfield AndroidMediaPlayerOnPreparedListener jouter ON_PREPARE androidMediaPlayerWrapperListener
 ' jouter AndroidMediaPlayerOnPreparedListener AndroidMediaPlayerWrapperListener
 DIM SHARED AndroidMediaPlayerOnPreparedListener__sinit AS _INTEGER64
@@ -393,7 +394,7 @@ FUNCTION AndroidMediaPlayerOnPreparedListener__clinit&&
         EXIT FUNCTION
     END IF
     AndroidMediaPlayerOnPreparedListener__sinit = 1
-    jdis = Object__clinit
+    jdis = MediaPlayerOnPreparedListener__clinit
     AndroidMediaPlayerOnPreparedListener__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -406,60 +407,61 @@ FUNCTION AndroidMediaPlayerOnPreparedListener__initFields&& (this AS _INTEGER64)
     AndroidMediaPlayerOnPreparedListener__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__init_1&& (this AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnPreparedListener__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM l_androidMediaPlayerWrapperListener AS _INTEGER64
+    jdis = AndroidMediaPlayerOnPreparedListener__uset_jouter((this), (p_jouter))
     l_androidMediaPlayerWrapperListener = p_androidMediaPlayerWrapperListener
-    jdis = Object__init_0((this))
+    jdis = MediaPlayerOnPreparedListener__init_0((this))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__init_1 = 0
+        AndroidMediaPlayerOnPreparedListener__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = AndroidMediaPlayerWrapperListener__initFields((this))
-    jdis = AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
-    AndroidMediaPlayerWrapperListener__init_1 = 0
+    jdis = AndroidMediaPlayerOnPreparedListener__initFields((this))
+            jdis = AndroidMediaPlayerOnPreparedListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
+    AndroidMediaPlayerOnPreparedListener__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__new_1&& (p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnPreparedListener__new_2&& (p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = AndroidMediaPlayerWrapperListener__clinit
-    this = jnew((jcid_AndroidMediaPlayerWrapperListener), (jsize_AndroidMediaPlayerWrapperListener))
-    jdis = AndroidMediaPlayerWrapperListener__init_1((this), (p_androidMediaPlayerWrapperListener))
+    jdis = AndroidMediaPlayerOnPreparedListener__clinit
+    this = jnew((jcid_AndroidMediaPlayerOnPreparedListener), (jsize_AndroidMediaPlayerOnPreparedListener))
+    jdis = AndroidMediaPlayerOnPreparedListener__init_2((this), (p_jouter), (p_androidMediaPlayerWrapperListener))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__new_1 = 0
+        AndroidMediaPlayerOnPreparedListener__new_2 = 0
         EXIT FUNCTION
     END IF
-    AndroidMediaPlayerWrapperListener__new_1 = this
+    AndroidMediaPlayerOnPreparedListener__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnPreparedListener__m_onPrepared_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
     DIM l_mp AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_mp = p_mp
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), (this), AndroidMediaPlayerWrapperListener__uget_ON_PREPARE((this)))
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_DEVICE_AVAILABLE)
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO = 0
+            l_logUtil = LogUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnPreparedListener__m_onPrepared_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnPreparedListener__m_onPrepared_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), (this), AndroidMediaPlayerOnPreparedListener__uget_ON_PREPARE((this)))
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnPreparedListener__m_onPrepared_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerOnPreparedListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_DEVICE_AVAILABLE)
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnPreparedListener__m_onPrepared_1__pO = 0
+                EXIT FUNCTION
+            END IF
+    AndroidMediaPlayerOnPreparedListener__m_onPrepared_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass AndroidMediaPlayerOnErrorListener extends Object
+' jclass AndroidMediaPlayerOnErrorListener extends MediaPlayerOnErrorListener
 ' jfield AndroidMediaPlayerOnErrorListener jouter ON_ERROR androidMediaPlayerWrapperListener
 ' jouter AndroidMediaPlayerOnErrorListener AndroidMediaPlayerWrapperListener
 DIM SHARED AndroidMediaPlayerOnErrorListener__sinit AS _INTEGER64
@@ -469,7 +471,7 @@ FUNCTION AndroidMediaPlayerOnErrorListener__clinit&&
         EXIT FUNCTION
     END IF
     AndroidMediaPlayerOnErrorListener__sinit = 1
-    jdis = Object__clinit
+    jdis = MediaPlayerOnErrorListener__clinit
     AndroidMediaPlayerOnErrorListener__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -482,32 +484,33 @@ FUNCTION AndroidMediaPlayerOnErrorListener__initFields&& (this AS _INTEGER64)
     AndroidMediaPlayerOnErrorListener__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__init_1&& (this AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnErrorListener__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM l_androidMediaPlayerWrapperListener AS _INTEGER64
+    jdis = AndroidMediaPlayerOnErrorListener__uset_jouter((this), (p_jouter))
     l_androidMediaPlayerWrapperListener = p_androidMediaPlayerWrapperListener
-    jdis = Object__init_0((this))
+    jdis = MediaPlayerOnErrorListener__init_0((this))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__init_1 = 0
+        AndroidMediaPlayerOnErrorListener__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = AndroidMediaPlayerWrapperListener__initFields((this))
-    jdis = AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
-    AndroidMediaPlayerWrapperListener__init_1 = 0
+    jdis = AndroidMediaPlayerOnErrorListener__initFields((this))
+            jdis = AndroidMediaPlayerOnErrorListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
+    AndroidMediaPlayerOnErrorListener__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__new_1&& (p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnErrorListener__new_2&& (p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = AndroidMediaPlayerWrapperListener__clinit
-    this = jnew((jcid_AndroidMediaPlayerWrapperListener), (jsize_AndroidMediaPlayerWrapperListener))
-    jdis = AndroidMediaPlayerWrapperListener__init_1((this), (p_androidMediaPlayerWrapperListener))
+    jdis = AndroidMediaPlayerOnErrorListener__clinit
+    this = jnew((jcid_AndroidMediaPlayerOnErrorListener), (jsize_AndroidMediaPlayerOnErrorListener))
+    jdis = AndroidMediaPlayerOnErrorListener__init_2((this), (p_jouter), (p_androidMediaPlayerWrapperListener))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__new_1 = 0
+        AndroidMediaPlayerOnErrorListener__new_2 = 0
         EXIT FUNCTION
     END IF
-    AndroidMediaPlayerWrapperListener__new_1 = this
+    AndroidMediaPlayerOnErrorListener__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onError_3__pOII&& (this AS _INTEGER64, p_mp AS _INTEGER64, p_what AS _INTEGER64, p_extra AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnErrorListener__m_onError_3__pOII&& (this AS _INTEGER64, p_mp AS _INTEGER64, p_what AS _INTEGER64, p_extra AS _INTEGER64)
     DIM l_mp AS _INTEGER64
     DIM l_what AS _INTEGER64
     DIM l_extra AS _INTEGER64
@@ -515,27 +518,27 @@ FUNCTION AndroidMediaPlayerWrapperListener__m_onError_3__pOII&& (this AS _INTEGE
     l_mp = p_mp
     l_what = p_what
     l_extra = p_extra
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onError_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jr_str("What: ")), (l_what)), jr_str(" Extra: ")), (l_extra))), (this), AndroidMediaPlayerWrapperListener__uget_ON_ERROR((this)))
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onError_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_ERROR)
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onError_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    AndroidMediaPlayerWrapperListener__m_onError_3__pOII = 1
-    EXIT FUNCTION
-    AndroidMediaPlayerWrapperListener__m_onError_3__pOII = 0
+            l_logUtil = LogUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnErrorListener__m_onError_3__pOII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jr_str("What: ")), (l_what)), jr_str(" Extra: ")), (l_extra))), (this), AndroidMediaPlayerOnErrorListener__uget_ON_ERROR((this)))
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnErrorListener__m_onError_3__pOII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerOnErrorListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_ERROR)
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnErrorListener__m_onError_3__pOII = 0
+                EXIT FUNCTION
+            END IF
+            AndroidMediaPlayerOnErrorListener__m_onError_3__pOII = 1
+            EXIT FUNCTION
+    AndroidMediaPlayerOnErrorListener__m_onError_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
-' jclass AndroidMediaPlayerOnCompletionListener extends Object
+' jclass AndroidMediaPlayerOnCompletionListener extends MediaPlayerOnCompletionListener
 ' jfield AndroidMediaPlayerOnCompletionListener jouter ON_COMPLETE androidMediaPlayerWrapperListener
 ' jouter AndroidMediaPlayerOnCompletionListener AndroidMediaPlayerWrapperListener
 DIM SHARED AndroidMediaPlayerOnCompletionListener__sinit AS _INTEGER64
@@ -545,7 +548,7 @@ FUNCTION AndroidMediaPlayerOnCompletionListener__clinit&&
         EXIT FUNCTION
     END IF
     AndroidMediaPlayerOnCompletionListener__sinit = 1
-    jdis = Object__clinit
+    jdis = MediaPlayerOnCompletionListener__clinit
     AndroidMediaPlayerOnCompletionListener__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -558,57 +561,58 @@ FUNCTION AndroidMediaPlayerOnCompletionListener__initFields&& (this AS _INTEGER6
     AndroidMediaPlayerOnCompletionListener__initFields = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__init_1&& (this AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnCompletionListener__init_2&& (this AS _INTEGER64, p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM l_androidMediaPlayerWrapperListener AS _INTEGER64
+    jdis = AndroidMediaPlayerOnCompletionListener__uset_jouter((this), (p_jouter))
     l_androidMediaPlayerWrapperListener = p_androidMediaPlayerWrapperListener
-    jdis = Object__init_0((this))
+    jdis = MediaPlayerOnCompletionListener__init_0((this))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__init_1 = 0
+        AndroidMediaPlayerOnCompletionListener__init_2 = 0
         EXIT FUNCTION
     END IF
-    jdis = AndroidMediaPlayerWrapperListener__initFields((this))
-    jdis = AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
-    AndroidMediaPlayerWrapperListener__init_1 = 0
+    jdis = AndroidMediaPlayerOnCompletionListener__initFields((this))
+            jdis = AndroidMediaPlayerOnCompletionListener__uset_androidMediaPlayerWrapperListener((this), (l_androidMediaPlayerWrapperListener))
+    AndroidMediaPlayerOnCompletionListener__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__new_1&& (p_androidMediaPlayerWrapperListener AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnCompletionListener__new_2&& (p_jouter AS _INTEGER64, p_androidMediaPlayerWrapperListener AS _INTEGER64)
     DIM this AS _INTEGER64
-    jdis = AndroidMediaPlayerWrapperListener__clinit
-    this = jnew((jcid_AndroidMediaPlayerWrapperListener), (jsize_AndroidMediaPlayerWrapperListener))
-    jdis = AndroidMediaPlayerWrapperListener__init_1((this), (p_androidMediaPlayerWrapperListener))
+    jdis = AndroidMediaPlayerOnCompletionListener__clinit
+    this = jnew((jcid_AndroidMediaPlayerOnCompletionListener), (jsize_AndroidMediaPlayerOnCompletionListener))
+    jdis = AndroidMediaPlayerOnCompletionListener__init_2((this), (p_jouter), (p_androidMediaPlayerWrapperListener))
     IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__new_1 = 0
+        AndroidMediaPlayerOnCompletionListener__new_2 = 0
         EXIT FUNCTION
     END IF
-    AndroidMediaPlayerWrapperListener__new_1 = this
+    AndroidMediaPlayerOnCompletionListener__new_2 = this
     EXIT FUNCTION
 END FUNCTION
-FUNCTION AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
+FUNCTION AndroidMediaPlayerOnCompletionListener__m_onCompletion_1__pO&& (this AS _INTEGER64, p_mp AS _INTEGER64)
     DIM l_mp AS _INTEGER64
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_mp = p_mp
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), (this), AndroidMediaPlayerWrapperListener__uget_ON_COMPLETE((this)))
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_END_OF_MEDIA)
-    IF (jexc <> 0) THEN
-        AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO = 0
+            l_logUtil = LogUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnCompletionListener__m_onCompletion_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnCompletionListener__m_onCompletion_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), (this), AndroidMediaPlayerOnCompletionListener__uget_ON_COMPLETE((this)))
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnCompletionListener__m_onCompletion_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_1__hS(jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerOnCompletionListener__uget_androidMediaPlayerWrapperListener((this))), PlayerListener__sget_END_OF_MEDIA)
+            IF (jexc <> 0) THEN
+                AndroidMediaPlayerOnCompletionListener__m_onCompletion_1__pO = 0
+                EXIT FUNCTION
+            END IF
+    AndroidMediaPlayerOnCompletionListener__m_onCompletion_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 

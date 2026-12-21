@@ -40,7 +40,7 @@ FUNCTION Monitor__init_1&& (this AS _INTEGER64, p_data AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Monitor__initFields((this))
-    jdis = Monitor__uset_data((this), (l_data))
+        jdis = Monitor__uset_data((this), (l_data))
     Monitor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ END FUNCTION
 FUNCTION Monitor__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    Monitor__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        Monitor__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     Monitor__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Monitor__m_toString_0&& (this AS _INTEGER64)
-    Monitor__m_toString_0 = Monitor__uget_data((this))
-    EXIT FUNCTION
+        Monitor__m_toString_0 = Monitor__uget_data((this))
+        EXIT FUNCTION
     Monitor__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

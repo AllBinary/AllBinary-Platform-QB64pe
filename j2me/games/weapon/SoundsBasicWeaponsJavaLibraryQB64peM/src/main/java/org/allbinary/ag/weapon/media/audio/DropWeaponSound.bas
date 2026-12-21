@@ -44,12 +44,12 @@ FUNCTION DropWeaponSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DropWeaponSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/mine.wav"))
-    IF (jexc <> 0) THEN
-        DropWeaponSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DropWeaponSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/mine.wav"))
+        IF (jexc <> 0) THEN
+            DropWeaponSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DropWeaponSound__initFields((this))
     DropWeaponSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION DropWeaponSound__new_0&&
 END FUNCTION
 FUNCTION DropWeaponSound__s_getInstance_0&&
     jdis = DropWeaponSound__clinit
-    DropWeaponSound__s_getInstance_0 = DropWeaponSound__sget_soundInterface
-    EXIT FUNCTION
+        DropWeaponSound__s_getInstance_0 = DropWeaponSound__sget_soundInterface
+        EXIT FUNCTION
     DropWeaponSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

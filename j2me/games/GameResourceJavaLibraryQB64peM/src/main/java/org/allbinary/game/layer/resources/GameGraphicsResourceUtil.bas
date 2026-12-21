@@ -66,15 +66,15 @@ FUNCTION GameGraphicsResourceUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameGraphicsResourceUtil__s_getInstance_0&&
     jdis = GameGraphicsResourceUtil__clinit
-    IF (GameGraphicsResourceUtil__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = GameGraphicsResourceUtil__sset_instance(GameGraphicsResourceUtil__new_0)
-        IF (jexc <> 0) THEN
-            GameGraphicsResourceUtil__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (GameGraphicsResourceUtil__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = GameGraphicsResourceUtil__sset_instance(GameGraphicsResourceUtil__new_0)
+            IF (jexc <> 0) THEN
+                GameGraphicsResourceUtil__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    GameGraphicsResourceUtil__s_getInstance_0 = GameGraphicsResourceUtil__sget_instance
-    EXIT FUNCTION
+        GameGraphicsResourceUtil__s_getInstance_0 = GameGraphicsResourceUtil__sget_instance
+        EXIT FUNCTION
     GameGraphicsResourceUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,31 +87,31 @@ FUNCTION GameGraphicsResourceUtil__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GameGraphicsResourceUtil__initFields((this))
-    DO
-        jdis = GameGraphicsResourceUtil__uset_name((this), jm_getString_0((this)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = GameGraphicsResourceUtil__uset_name((this), jm_getString_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                GameGraphicsResourceUtil__init_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(GameGraphicsResourceUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                GameGraphicsResourceUtil__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             GameGraphicsResourceUtil__init_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(GameGraphicsResourceUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            GameGraphicsResourceUtil__init_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        GameGraphicsResourceUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
     GameGraphicsResourceUtil__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,28 +131,28 @@ FUNCTION GameGraphicsResourceUtil__m_getString_0&& (this AS _INTEGER64)
     DIM l_graphicsFeatureFactory AS _INTEGER64
     DIM l_graphicsFeature AS _INTEGER64
     DIM l_features AS _INTEGER64
-    l_graphicsFeatureFactory = GraphicsFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GameGraphicsResourceUtil__m_getString_0 = 0
+        l_graphicsFeatureFactory = GraphicsFeatureFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GameGraphicsResourceUtil__m_getString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_graphicsFeature = jgetf_NONE((l_graphicsFeatureFactory))
+        l_features = Features__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GameGraphicsResourceUtil__m_getString_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isFeature_1__hU((l_features), jgetf_IMAGE_TO_ARRAY_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
+            l_graphicsFeature = jgetf_IMAGE_TO_ARRAY_GRAPHICS((l_graphicsFeatureFactory))
+        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_SPRITE_FULL_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
+            l_graphicsFeature = jgetf_SPRITE_FULL_GRAPHICS((l_graphicsFeatureFactory))
+        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
+            l_graphicsFeature = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS((l_graphicsFeatureFactory))
+        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_IMAGE_ROTATION_ON_THE_FLY((l_graphicsFeatureFactory))) <> 0) THEN
+            l_graphicsFeature = jgetf_IMAGE_ROTATION_ON_THE_FLY((l_graphicsFeatureFactory))
+        END IF
+        GameGraphicsResourceUtil__m_getString_0 = jm_getStringForFeature_1__hO((this), (l_graphicsFeature))
         EXIT FUNCTION
-    END IF
-    l_graphicsFeature = jgetf_NONE((l_graphicsFeatureFactory))
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GameGraphicsResourceUtil__m_getString_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFeature_1__hU((l_features), jgetf_IMAGE_TO_ARRAY_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
-        l_graphicsFeature = jgetf_IMAGE_TO_ARRAY_GRAPHICS((l_graphicsFeatureFactory))
-    ELSEIF (jm_isFeature_1__hU((l_features), jgetf_SPRITE_FULL_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
-        l_graphicsFeature = jgetf_SPRITE_FULL_GRAPHICS((l_graphicsFeatureFactory))
-    ELSEIF (jm_isFeature_1__hU((l_features), jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
-        l_graphicsFeature = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS((l_graphicsFeatureFactory))
-    ELSEIF (jm_isFeature_1__hU((l_features), jgetf_IMAGE_ROTATION_ON_THE_FLY((l_graphicsFeatureFactory))) <> 0) THEN
-        l_graphicsFeature = jgetf_IMAGE_ROTATION_ON_THE_FLY((l_graphicsFeatureFactory))
-    END IF
-    GameGraphicsResourceUtil__m_getString_0 = jm_getStringForFeature_1__hO((this), (l_graphicsFeature))
-    EXIT FUNCTION
     GameGraphicsResourceUtil__m_getString_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -162,74 +162,74 @@ FUNCTION GameGraphicsResourceUtil__m_getStringForFeature_1__pO&& (this AS _INTEG
     DIM l_graphicsFeatureFactory AS _INTEGER64
     DIM l_features AS _INTEGER64
     l_graphicsFeature = p_graphicsFeature
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_graphicsFeatureFactory = GraphicsFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFeature_1__hU((l_features), jgetf_VECTOR_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
-    ELSEIF (jm_isFeature_1__hU((l_features), jgetf_IMAGE_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
-        IF ((l_graphicsFeature = jgetf_IMAGE_TO_ARRAY_GRAPHICS((l_graphicsFeatureFactory))) _ORELSE (l_graphicsFeature = jgetf_IMAGE_ROTATION_ON_THE_FLY((l_graphicsFeatureFactory)))) THEN
-        ELSEIF (l_graphicsFeature = jgetf_SPRITE_FULL_GRAPHICS((l_graphicsFeatureFactory))) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), GameGraphicsResourceUtil__uget_SPRITE((this)))
-            IF (jexc <> 0) THEN
-                GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-                EXIT FUNCTION
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_graphicsFeatureFactory = GraphicsFeatureFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_features = Features__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isFeature_1__hU((l_features), jgetf_VECTOR_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
+        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_IMAGE_GRAPHICS((l_graphicsFeatureFactory))) <> 0) THEN
+            IF ((l_graphicsFeature = jgetf_IMAGE_TO_ARRAY_GRAPHICS((l_graphicsFeatureFactory))) _ORELSE (l_graphicsFeature = jgetf_IMAGE_ROTATION_ON_THE_FLY((l_graphicsFeatureFactory)))) THEN
+            ELSEIF (l_graphicsFeature = jgetf_SPRITE_FULL_GRAPHICS((l_graphicsFeatureFactory))) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), GameGraphicsResourceUtil__uget_SPRITE((this)))
+                IF (jexc <> 0) THEN
+                    GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSEIF (l_graphicsFeature = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS((l_graphicsFeatureFactory))) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), GameGraphicsResourceUtil__uget_QUARTER((this)))
+                IF (jexc <> 0) THEN
+                    GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), GameGraphicsResourceUtil__uget_SPRITE((this)))
+                IF (jexc <> 0) THEN
+                    GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = jthrow(Exception__new_1(jr_str("None/Unknown Sub Image Resource Type Specified")))
+                IF (jexc <> 0) THEN
+                    GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-        ELSEIF (l_graphicsFeature = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS((l_graphicsFeatureFactory))) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), GameGraphicsResourceUtil__uget_QUARTER((this)))
-            IF (jexc <> 0) THEN
-                GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), GameGraphicsResourceUtil__uget_SPRITE((this)))
+        ELSEIF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_OBJ_MODEL(CanvasStrings__s_getInstance_0))
             IF (jexc <> 0) THEN
                 GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
                 EXIT FUNCTION
             END IF
         ELSE
-            jdis = jthrow(Exception__new_1(jr_str("None/Unknown Sub Image Resource Type Specified")))
+            jdis = jthrow(Exception__new_1(jr_str("None/Unknown Main Image Resource Type Specified")))
             IF (jexc <> 0) THEN
                 GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-    ELSEIF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_OBJ_MODEL(CanvasStrings__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_str("None/Unknown Main Image Resource Type Specified")))
-        IF (jexc <> 0) THEN
-            GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    GameGraphicsResourceUtil__m_getStringForFeature_1__pO = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
+        GameGraphicsResourceUtil__m_getStringForFeature_1__pO = jm_toString_0((l_stringBuffer))
+        EXIT FUNCTION
     GameGraphicsResourceUtil__m_getStringForFeature_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameGraphicsResourceUtil__m_getName_0&& (this AS _INTEGER64)
-    GameGraphicsResourceUtil__m_getName_0 = GameGraphicsResourceUtil__uget_name((this))
-    EXIT FUNCTION
+        GameGraphicsResourceUtil__m_getName_0 = GameGraphicsResourceUtil__uget_name((this))
+        EXIT FUNCTION
     GameGraphicsResourceUtil__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

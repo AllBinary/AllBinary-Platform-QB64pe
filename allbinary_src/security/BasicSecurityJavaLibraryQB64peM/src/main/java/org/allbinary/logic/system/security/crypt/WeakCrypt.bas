@@ -78,31 +78,31 @@ FUNCTION WeakCrypt__init_1&& (this AS _INTEGER64, p_key AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = WeakCrypt__initFields((this))
-    DO
-        jdis = jm_init_1__hU(WeakCrypt__uget_abCrypt((this)), jr_aget(WeakCrypt__sget_keys, (l_key)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_init_1__hU(WeakCrypt__uget_abCrypt((this)), jr_aget(WeakCrypt__sget_keys, (l_key)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                WeakCrypt__init_1 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("SuperCrypt(key)"), (l_e))
+            IF (jexc <> 0) THEN
+                WeakCrypt__init_1 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             WeakCrypt__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("SuperCrypt(key)"), (l_e))
-        IF (jexc <> 0) THEN
-            WeakCrypt__init_1 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        WeakCrypt__init_1 = 0
-        EXIT FUNCTION
-    END IF
     WeakCrypt__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,30 +123,30 @@ FUNCTION WeakCrypt__m_encrypt_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64
     DIM l_crypted AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_value = p_value
-    DO
-        l_crypted = jm_encrypt_1__hU(WeakCrypt__uget_abCrypt((this)), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil((this)), (l_value)))
-        IF (jexc <> 0) THEN
+        DO
+            l_crypted = jm_encrypt_1__hU(WeakCrypt__uget_abCrypt((this)), jm_getByteArray_1__hS(WeakCrypt__uget_tsUtil((this)), (l_value)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            WeakCrypt__m_encrypt_1__pS = DatabaseEncoder__s_encode_1__hA((l_crypted))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("Encrypt Failed"), (this), jr_str("encrypt"), (l_e))
+            IF (jexc <> 0) THEN
+                WeakCrypt__m_encrypt_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            WeakCrypt__m_encrypt_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            EXIT FUNCTION
         END IF
-        WeakCrypt__m_encrypt_1__pS = DatabaseEncoder__s_encode_1__hA((l_crypted))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("Encrypt Failed"), (this), jr_str("encrypt"), (l_e))
         IF (jexc <> 0) THEN
             WeakCrypt__m_encrypt_1__pS = 0
             EXIT FUNCTION
         END IF
-        WeakCrypt__m_encrypt_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WeakCrypt__m_encrypt_1__pS = 0
-        EXIT FUNCTION
-    END IF
     WeakCrypt__m_encrypt_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -155,30 +155,30 @@ FUNCTION WeakCrypt__m_decrypt_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64
     DIM l_decrypted AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_value = p_value
-    DO
-        l_decrypted = jm_decrypt_1__hU(WeakCrypt__uget_abCrypt((this)), DatabaseEncoder__s_decode_1__hS((l_value)))
-        IF (jexc <> 0) THEN
+        DO
+            l_decrypted = jm_decrypt_1__hU(WeakCrypt__uget_abCrypt((this)), DatabaseEncoder__s_decode_1__hS((l_value)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            WeakCrypt__m_decrypt_1__pS = jr_newString1((l_decrypted))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("decrypt Failed"), (this), jr_str("decrypt"), (l_e))
+            IF (jexc <> 0) THEN
+                WeakCrypt__m_decrypt_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            WeakCrypt__m_decrypt_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            EXIT FUNCTION
         END IF
-        WeakCrypt__m_decrypt_1__pS = jr_newString1((l_decrypted))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_putOE_4__hSOSU(jr_str("decrypt Failed"), (this), jr_str("decrypt"), (l_e))
         IF (jexc <> 0) THEN
             WeakCrypt__m_decrypt_1__pS = 0
             EXIT FUNCTION
         END IF
-        WeakCrypt__m_decrypt_1__pS = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WeakCrypt__m_decrypt_1__pS = 0
-        EXIT FUNCTION
-    END IF
     WeakCrypt__m_decrypt_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

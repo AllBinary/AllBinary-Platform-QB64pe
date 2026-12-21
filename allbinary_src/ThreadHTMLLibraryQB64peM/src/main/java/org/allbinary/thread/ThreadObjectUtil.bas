@@ -58,8 +58,8 @@ FUNCTION ThreadObjectUtil__new_0&&
 END FUNCTION
 FUNCTION ThreadObjectUtil__s_getInstance_0&&
     jdis = ThreadObjectUtil__clinit
-    ThreadObjectUtil__s_getInstance_0 = ThreadObjectUtil__sget_instance
-    EXIT FUNCTION
+        ThreadObjectUtil__s_getInstance_0 = ThreadObjectUtil__sget_instance
+        EXIT FUNCTION
     ThreadObjectUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,11 +86,11 @@ END FUNCTION
 FUNCTION ThreadObjectUtil__m_processThread_1__pO&& (this AS _INTEGER64, p_runnable AS _INTEGER64)
     DIM l_runnable AS _INTEGER64
     l_runnable = p_runnable
-    jdis = jm_run_0((l_runnable))
-    IF (jexc <> 0) THEN
-        ThreadObjectUtil__m_processThread_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_run_0((l_runnable))
+        IF (jexc <> 0) THEN
+            ThreadObjectUtil__m_processThread_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ThreadObjectUtil__m_processThread_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

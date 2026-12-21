@@ -59,38 +59,38 @@ FUNCTION InventoryViewFactory__s_getInstance_1__pO&& (p_searchRequest AS _INTEGE
     DIM l_commonStrings AS _INTEGER64
     jdis = InventoryViewFactory__clinit
     l_searchRequest = p_searchRequest
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        InventoryViewFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        InventoryViewFactory__s_getInstance_1__pO = InventorySearch__new_1((l_searchRequest))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                InventoryViewFactory__s_getInstance_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("InventoryViewFactory"), jr_str("getInstance(SearchRequest)"), (l_e))
-            IF (jexc <> 0) THEN
-                InventoryViewFactory__s_getInstance_1__pO = 0
-                EXIT FUNCTION
-            END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            InventoryViewFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
-        InventoryViewFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InventoryViewFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        DO
+            InventoryViewFactory__s_getInstance_1__pO = InventorySearch__new_1((l_searchRequest))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    InventoryViewFactory__s_getInstance_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("InventoryViewFactory"), jr_str("getInstance(SearchRequest)"), (l_e))
+                IF (jexc <> 0) THEN
+                    InventoryViewFactory__s_getInstance_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            InventoryViewFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jexc <> 0) THEN
+            InventoryViewFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
     InventoryViewFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

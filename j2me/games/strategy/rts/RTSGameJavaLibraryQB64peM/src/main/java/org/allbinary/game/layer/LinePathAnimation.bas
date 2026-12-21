@@ -66,8 +66,8 @@ FUNCTION LinePathAnimation__new_0&&
 END FUNCTION
 FUNCTION LinePathAnimation__s_getInstance_0&&
     jdis = LinePathAnimation__clinit
-    LinePathAnimation__s_getInstance_0 = LinePathAnimation__sget_instance
-    EXIT FUNCTION
+        LinePathAnimation__s_getInstance_0 = LinePathAnimation__sget_instance
+        EXIT FUNCTION
     LinePathAnimation__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,11 +80,11 @@ FUNCTION LinePathAnimation__m_paint_4__pOOOO&& (this AS _INTEGER64, p_graphics A
     l_point = p_point
     l_nextPoint = p_nextPoint
     l_tiledLayer = p_tiledLayer
-    jdis = jm_drawLine_4__hIIII((l_graphics), jm_getX_0((l_nextPoint)), jm_getY_0((l_nextPoint)), jm_getX_0((l_point)), jm_getY_0((l_point)))
-    IF (jexc <> 0) THEN
-        LinePathAnimation__m_paint_4__pOOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawLine_4__hIIII((l_graphics), jm_getX_0((l_nextPoint)), jm_getY_0((l_nextPoint)), jm_getX_0((l_point)), jm_getY_0((l_point)))
+        IF (jexc <> 0) THEN
+            LinePathAnimation__m_paint_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
     LinePathAnimation__m_paint_4__pOOOO = 0
     EXIT FUNCTION
 END FUNCTION

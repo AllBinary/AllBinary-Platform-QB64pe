@@ -27,12 +27,12 @@ FUNCTION PreciseConstantVelocityMovement__init_2&& (this AS _INTEGER64, p_basicD
     DIM l_velocityProperties AS _INTEGER64
     l_basicDecimal = p_basicDecimal
     l_velocityProperties = p_velocityProperties
-    jdis = BasicConstantVelocityMovement__init_2((this), (l_basicDecimal), (l_velocityProperties))
-    IF (jexc <> 0) THEN
-        PreciseConstantVelocityMovement__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PreciseConstantVelocityMovement__initFields((this))
+        jdis = BasicConstantVelocityMovement__init_2((this), (l_basicDecimal), (l_velocityProperties))
+        IF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PreciseConstantVelocityMovement__initFields((this))
     PreciseConstantVelocityMovement__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,45 +63,45 @@ FUNCTION PreciseConstantVelocityMovement__m_process_1__pO&& (this AS _INTEGER64,
     DIM l_mathUtil AS _INTEGER64
     DIM l_velocityProperties AS _INTEGER64
     l_layer = p_layer
-    l_mathUtil = MathUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PreciseConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_velocityProperties = jm_getVelocityProperties_0((this))
-    IF (jexc <> 0) THEN
-        PreciseConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PreciseConstantVelocityMovement__uset_accumulatedX((this), ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedX((this)), jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0((l_velocityProperties)))))))
-    IF (jexc <> 0) THEN
-        PreciseConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PreciseConstantVelocityMovement__uset_accumulatedY((this), ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedY((this)), jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0((l_velocityProperties)))))))
-    IF (jexc <> 0) THEN
-        PreciseConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PreciseConstantVelocityMovement__uset_accumulatedZ((this), ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedZ((this)), jm_getUnscaled_0(jm_getVelocityZBasicDecimalP_0((l_velocityProperties)))))))
-    IF (jexc <> 0) THEN
-        PreciseConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_moveDXYZ_3__hIII((l_layer), jidiv(PreciseConstantVelocityMovement__uget_accumulatedX((this)), PreciseConstantVelocityMovement__uget_factorValue((this))), jidiv(PreciseConstantVelocityMovement__uget_accumulatedY((this)), PreciseConstantVelocityMovement__uget_factorValue((this))), jidiv(PreciseConstantVelocityMovement__uget_accumulatedZ((this)), PreciseConstantVelocityMovement__uget_factorValue((this))))
-    IF (jexc <> 0) THEN
-        PreciseConstantVelocityMovement__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedX((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
-        jdis = PreciseConstantVelocityMovement__uset_accumulatedX((this), 0)
-    END IF
-    IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedY((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
-        jdis = PreciseConstantVelocityMovement__uset_accumulatedY((this), 0)
-    END IF
-    IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedZ((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
-        jdis = PreciseConstantVelocityMovement__uset_accumulatedZ((this), 0)
-    END IF
+        l_mathUtil = MathUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_velocityProperties = jm_getVelocityProperties_0((this))
+        IF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PreciseConstantVelocityMovement__uset_accumulatedX((this), ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedX((this)), jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0((l_velocityProperties)))))))
+        IF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PreciseConstantVelocityMovement__uset_accumulatedY((this), ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedY((this)), jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0((l_velocityProperties)))))))
+        IF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PreciseConstantVelocityMovement__uset_accumulatedZ((this), ji((jladd(PreciseConstantVelocityMovement__uget_accumulatedZ((this)), jm_getUnscaled_0(jm_getVelocityZBasicDecimalP_0((l_velocityProperties)))))))
+        IF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_moveDXYZ_3__hIII((l_layer), jidiv(PreciseConstantVelocityMovement__uget_accumulatedX((this)), PreciseConstantVelocityMovement__uget_factorValue((this))), jidiv(PreciseConstantVelocityMovement__uget_accumulatedY((this)), PreciseConstantVelocityMovement__uget_factorValue((this))), jidiv(PreciseConstantVelocityMovement__uget_accumulatedZ((this)), PreciseConstantVelocityMovement__uget_factorValue((this))))
+        IF (jexc <> 0) THEN
+            PreciseConstantVelocityMovement__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedX((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
+            jdis = PreciseConstantVelocityMovement__uset_accumulatedX((this), 0)
+        END IF
+        IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedY((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
+            jdis = PreciseConstantVelocityMovement__uset_accumulatedY((this), 0)
+        END IF
+        IF (jm_abs_1__hI((l_mathUtil), PreciseConstantVelocityMovement__uget_accumulatedZ((this))) > PreciseConstantVelocityMovement__uget_factorValue((this))) THEN
+            jdis = PreciseConstantVelocityMovement__uset_accumulatedZ((this), 0)
+        END IF
     PreciseConstantVelocityMovement__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

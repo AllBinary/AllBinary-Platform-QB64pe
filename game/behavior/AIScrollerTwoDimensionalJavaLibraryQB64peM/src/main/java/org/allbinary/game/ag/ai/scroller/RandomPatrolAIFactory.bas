@@ -58,8 +58,8 @@ FUNCTION RandomPatrolAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_h
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    RandomPatrolAIFactory__m_getInstance_3__pOOO = RandomPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
+        RandomPatrolAIFactory__m_getInstance_3__pOOO = RandomPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+        EXIT FUNCTION
     RandomPatrolAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

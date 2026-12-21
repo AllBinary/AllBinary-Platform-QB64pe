@@ -80,8 +80,8 @@ FUNCTION AllBinaryMediaManager__new_0&&
 END FUNCTION
 FUNCTION AllBinaryMediaManager__s_isMuted_0&&
     jdis = AllBinaryMediaManager__clinit
-    AllBinaryMediaManager__s_isMuted_0 = 0
-    EXIT FUNCTION
+        AllBinaryMediaManager__s_isMuted_0 = 0
+        EXIT FUNCTION
     AllBinaryMediaManager__s_isMuted_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,8 +94,8 @@ FUNCTION AllBinaryMediaManager__s_setMuted_1__pZ&& (p_aMuted AS _INTEGER64)
 END FUNCTION
 FUNCTION AllBinaryMediaManager__s_update_0&&
     jdis = AllBinaryMediaManager__clinit
-    AllBinaryMediaManager__s_update_0 = 1
-    EXIT FUNCTION
+        AllBinaryMediaManager__s_update_0 = 1
+        EXIT FUNCTION
     AllBinaryMediaManager__s_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,31 +105,31 @@ FUNCTION AllBinaryMediaManager__s_init_1__pO&& (p_soundsFactoryInterface AS _INT
     DIM l_commonString AS _INTEGER64
     jdis = AllBinaryMediaManager__clinit
     l_soundsFactoryInterface = p_soundsFactoryInterface
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonString = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonString)), AllBinaryMediaManager__sget_THIS, jgetf_INIT((l_commonString)))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0, 50, jr_str("Media Manager"))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_0(Sounds__new_1((l_soundsFactoryInterface)))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_commonString = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonString)), AllBinaryMediaManager__sget_THIS, jgetf_INIT((l_commonString)))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0, 50, jr_str("Media Manager"))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_0(Sounds__new_1((l_soundsFactoryInterface)))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryMediaManager__s_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -137,21 +137,21 @@ FUNCTION AllBinaryMediaManager__s_shutdown_1__pO&& (p_soundsFactoryInterface AS 
     DIM l_soundsFactoryInterface AS _INTEGER64
     jdis = AllBinaryMediaManager__clinit
     l_soundsFactoryInterface = p_soundsFactoryInterface
-    jdis = jm_stopAll_0(Sounds__new_1((l_soundsFactoryInterface)))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_closeAll_0(Sounds__new_1((l_soundsFactoryInterface)))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_gc_0(TsUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_stopAll_0(Sounds__new_1((l_soundsFactoryInterface)))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_closeAll_0(Sounds__new_1((l_soundsFactoryInterface)))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_gc_0(TsUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryMediaManager__s_shutdown_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -164,52 +164,52 @@ FUNCTION AllBinaryMediaManager__s_createPlayer_1__pS&& (p_resource AS _INTEGER64
     DIM l_commonString AS _INTEGER64
     jdis = AllBinaryMediaManager__clinit
     l_resource = p_resource
-    IF (jm_startsWith_1__hS((l_resource), Manager__sget_TONE_DEVICE_LOCATOR) <> 0) THEN
-        AllBinaryMediaManager__s_createPlayer_1__pS = AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0)))
-        EXIT FUNCTION
-    ELSEIF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
-        DO
-            l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_resource))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_bufferedInputStream = BufferedInputStream__new_1((l_inputStream))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            AllBinaryMediaManager__s_createPlayer_1__pS = PCClipWavPlayer__new_1((l_bufferedInputStream))
+        IF (((l_resource <> 0) _ANDALSO (Manager__sget_TONE_DEVICE_LOCATOR <> 0)) _ANDALSO (jm_startsWith_1__hS((l_resource), Manager__sget_TONE_DEVICE_LOCATOR) <> 0)) THEN
+            AllBinaryMediaManager__s_createPlayer_1__pS = AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS(ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0)), jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0)))
             EXIT FUNCTION
-            EXIT DO
-        LOOP
-        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-            l_e = jexc
-            jexc = 0
-            l_logUtil = LogUtil__s_getInstance_0
+        ELSEIF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_SOUND(GameFeatureFactory__s_getInstance_0)) <> 0) THEN
+            DO
+                l_inputStream = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0, (l_resource))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_bufferedInputStream = BufferedInputStream__new_1((l_inputStream))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                AllBinaryMediaManager__s_createPlayer_1__pS = PCClipWavPlayer__new_1((l_bufferedInputStream))
+                EXIT FUNCTION
+                EXIT DO
+            LOOP
+            IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                l_e = jexc
+                jexc = 0
+                l_logUtil = LogUtil__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    AllBinaryMediaManager__s_createPlayer_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+                l_commonString = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    AllBinaryMediaManager__s_createPlayer_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonString)), AllBinaryMediaManager__sget_THIS, AllBinaryMediaManager__uget_CREATE_PLAYER(0), (l_e))
+                IF (jexc <> 0) THEN
+                    AllBinaryMediaManager__s_createPlayer_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+                AllBinaryMediaManager__s_createPlayer_1__pS = NoPlayer__sget_NO_PLAYER
+                EXIT FUNCTION
+            END IF
             IF (jexc <> 0) THEN
                 AllBinaryMediaManager__s_createPlayer_1__pS = 0
                 EXIT FUNCTION
             END IF
-            l_commonString = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                AllBinaryMediaManager__s_createPlayer_1__pS = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonString)), AllBinaryMediaManager__sget_THIS, AllBinaryMediaManager__uget_CREATE_PLAYER(0), (l_e))
-            IF (jexc <> 0) THEN
-                AllBinaryMediaManager__s_createPlayer_1__pS = 0
-                EXIT FUNCTION
-            END IF
+        ELSE
             AllBinaryMediaManager__s_createPlayer_1__pS = NoPlayer__sget_NO_PLAYER
             EXIT FUNCTION
         END IF
-        IF (jexc <> 0) THEN
-            AllBinaryMediaManager__s_createPlayer_1__pS = 0
-            EXIT FUNCTION
-        END IF
-    ELSE
-        AllBinaryMediaManager__s_createPlayer_1__pS = NoPlayer__sget_NO_PLAYER
-        EXIT FUNCTION
-    END IF
     AllBinaryMediaManager__s_createPlayer_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -219,11 +219,11 @@ FUNCTION AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS&& (p_stream
     jdis = AllBinaryMediaManager__clinit
     l_stream = p_stream
     l_type = p_type
-    jdis = jthrow(MediaException__new_1(jr_str("No Impl")))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(MediaException__new_1(jr_str("No Impl")))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -235,18 +235,18 @@ FUNCTION AllBinaryMediaManager__s_playTone_3__pIII&& (p_frequency AS _INTEGER64,
     l_frequency = p_frequency
     l_time = p_time
     l_volume = p_volume
-    jdis = jthrow(MediaException__new_1(jr_str("No Impl")))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManager__s_playTone_3__pIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(MediaException__new_1(jr_str("No Impl")))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManager__s_playTone_3__pIII = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryMediaManager__s_playTone_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryMediaManager__s_isInitialized_0&&
     jdis = AllBinaryMediaManager__clinit
-    AllBinaryMediaManager__s_isInitialized_0 = 1
-    EXIT FUNCTION
+        AllBinaryMediaManager__s_isInitialized_0 = 1
+        EXIT FUNCTION
     AllBinaryMediaManager__s_isInitialized_0 = 0
     EXIT FUNCTION
 END FUNCTION

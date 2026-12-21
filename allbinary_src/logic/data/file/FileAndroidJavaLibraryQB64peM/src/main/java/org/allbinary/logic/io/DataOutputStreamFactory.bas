@@ -66,8 +66,8 @@ FUNCTION DataOutputStreamFactory__new_0&&
 END FUNCTION
 FUNCTION DataOutputStreamFactory__s_getInstance_0&&
     jdis = DataOutputStreamFactory__clinit
-    DataOutputStreamFactory__s_getInstance_0 = DataOutputStreamFactory__sget_instance
-    EXIT FUNCTION
+        DataOutputStreamFactory__s_getInstance_0 = DataOutputStreamFactory__sget_instance
+        EXIT FUNCTION
     DataOutputStreamFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,18 +76,18 @@ FUNCTION DataOutputStreamFactory__m_getInstanceForAbFile_1__pO&& (this AS _INTEG
     DIM l_idFileOutputStream AS _INTEGER64
     DIM l_idOutData AS _INTEGER64
     l_file = p_file
-    l_idFileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO((l_file))
-    IF (jexc <> 0) THEN
-        DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
+        l_idFileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO((l_file))
+        IF (jexc <> 0) THEN
+            DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_idOutData = AbDataOutputStream__new_1((l_idFileOutputStream))
+        IF (jexc <> 0) THEN
+            DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = l_idOutData
         EXIT FUNCTION
-    END IF
-    l_idOutData = AbDataOutputStream__new_1((l_idFileOutputStream))
-    IF (jexc <> 0) THEN
-        DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = l_idOutData
-    EXIT FUNCTION
     DataOutputStreamFactory__m_getInstanceForAbFile_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,23 +99,23 @@ FUNCTION DataOutputStreamFactory__m_getInstance_2__pSS&& (this AS _INTEGER64, p_
     DIM l_idOutData AS _INTEGER64
     l_filePath = p_filePath
     l_fileName = p_fileName
-    l_fileStreamFactory = FileStreamFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DataOutputStreamFactory__m_getInstance_2__pSS = 0
+        l_fileStreamFactory = FileStreamFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            DataOutputStreamFactory__m_getInstance_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS((l_fileStreamFactory), (l_filePath), (l_fileName))
+        IF (jexc <> 0) THEN
+            DataOutputStreamFactory__m_getInstance_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        l_idOutData = AbDataOutputStream__new_1((l_fileOutputStream))
+        IF (jexc <> 0) THEN
+            DataOutputStreamFactory__m_getInstance_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        DataOutputStreamFactory__m_getInstance_2__pSS = l_idOutData
         EXIT FUNCTION
-    END IF
-    l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS((l_fileStreamFactory), (l_filePath), (l_fileName))
-    IF (jexc <> 0) THEN
-        DataOutputStreamFactory__m_getInstance_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    l_idOutData = AbDataOutputStream__new_1((l_fileOutputStream))
-    IF (jexc <> 0) THEN
-        DataOutputStreamFactory__m_getInstance_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    DataOutputStreamFactory__m_getInstance_2__pSS = l_idOutData
-    EXIT FUNCTION
     DataOutputStreamFactory__m_getInstance_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION

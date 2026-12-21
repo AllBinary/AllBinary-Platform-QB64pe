@@ -43,20 +43,20 @@ FUNCTION TopToBottomImageAnimation__init_3&& (this AS _INTEGER64, p_image AS _IN
     l_image = p_image
     l_sequenceArray = p_sequenceArray
     l_animationBehavior = p_animationBehavior
-    jdis = ImageSegmentAnimation__init_3((this), (l_image), (l_sequenceArray), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        TopToBottomImageAnimation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TopToBottomImageAnimation__initFields((this))
-    jdis = TopToBottomImageAnimation__uset_currentHeight((this), 0)
-    IF (jr_aget(jm_getSequence_0((this)), 0) = ((-1))) THEN
-        jdis = jm_setFrame_1__hI((this), ji((jm_getSize_0((this)) - 1)))
+        jdis = ImageSegmentAnimation__init_3((this), (l_image), (l_sequenceArray), (l_animationBehavior))
         IF (jexc <> 0) THEN
             TopToBottomImageAnimation__init_3 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = TopToBottomImageAnimation__initFields((this))
+        jdis = TopToBottomImageAnimation__uset_currentHeight((this), 0)
+        IF (jr_aget(jm_getSequence_0((this)), 0) = (-1)) THEN
+            jdis = jm_setFrame_1__hI((this), ji((jm_getSize_0((this)) - 1)))
+            IF (jexc <> 0) THEN
+                TopToBottomImageAnimation__init_3 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     TopToBottomImageAnimation__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,71 +73,71 @@ FUNCTION TopToBottomImageAnimation__new_3&& (p_image AS _INTEGER64, p_sequenceAr
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TopToBottomImageAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-    IF (jr_aget(jm_getSequence_0((this)), 0) = ((-1))) THEN
-        jdis = ImageSegmentAnimation__m_previousFrame_0((this))
+        IF (jr_aget(jm_getSequence_0((this)), 0) = (-1)) THEN
+            jdis = ImageSegmentAnimation__m_previousFrame_0((this))
+            IF (jexc <> 0) THEN
+                TopToBottomImageAnimation__m_nextFrame_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = ImageSegmentAnimation__m_nextFrame_0((this))
+            IF (jexc <> 0) THEN
+                TopToBottomImageAnimation__m_nextFrame_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
             TopToBottomImageAnimation__m_nextFrame_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = ImageSegmentAnimation__m_nextFrame_0((this))
-        IF (jexc <> 0) THEN
-            TopToBottomImageAnimation__m_nextFrame_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        TopToBottomImageAnimation__m_nextFrame_0 = 0
-        EXIT FUNCTION
-    END IF
     TopToBottomImageAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TopToBottomImageAnimation__m_previousFrame_0&& (this AS _INTEGER64)
-    IF (jr_aget(jm_getSequence_0((this)), 0) = ((-1))) THEN
-        jdis = ImageSegmentAnimation__m_nextFrame_0((this))
+        IF (jr_aget(jm_getSequence_0((this)), 0) = (-1)) THEN
+            jdis = ImageSegmentAnimation__m_nextFrame_0((this))
+            IF (jexc <> 0) THEN
+                TopToBottomImageAnimation__m_previousFrame_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = ImageSegmentAnimation__m_previousFrame_0((this))
+            IF (jexc <> 0) THEN
+                TopToBottomImageAnimation__m_previousFrame_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_update_0((this))
         IF (jexc <> 0) THEN
             TopToBottomImageAnimation__m_previousFrame_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = ImageSegmentAnimation__m_previousFrame_0((this))
-        IF (jexc <> 0) THEN
-            TopToBottomImageAnimation__m_previousFrame_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        TopToBottomImageAnimation__m_previousFrame_0 = 0
-        EXIT FUNCTION
-    END IF
     TopToBottomImageAnimation__m_previousFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TopToBottomImageAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = ImageSegmentAnimation__m_setFrame_1__hI((this), (l_index))
-    IF (jexc <> 0) THEN
-        TopToBottomImageAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_update_0((this))
-    IF (jexc <> 0) THEN
-        TopToBottomImageAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageSegmentAnimation__m_setFrame_1__hI((this), (l_index))
+        IF (jexc <> 0) THEN
+            TopToBottomImageAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_update_0((this))
+        IF (jexc <> 0) THEN
+            TopToBottomImageAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
     TopToBottomImageAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TopToBottomImageAnimation__m_update_0&& (this AS _INTEGER64)
-    jdis = TopToBottomImageAnimation__uset_currentHeight((this), jidiv(ji((jm_getDrawHeight_0((this)) * jm_getFrame_0((this)))), jm_getSize_0((this))))
-    IF (jexc <> 0) THEN
-        TopToBottomImageAnimation__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TopToBottomImageAnimation__uset_currentHeight((this), jidiv(ji((jm_getDrawHeight_0((this)) * jm_getFrame_0((this)))), jm_getSize_0((this))))
+        IF (jexc <> 0) THEN
+            TopToBottomImageAnimation__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     TopToBottomImageAnimation__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -148,11 +148,11 @@ FUNCTION TopToBottomImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_drawRegion_9__hUIIIIIIII((l_graphics), jm_getImage_0((this)), jm_getStartX_0((this)), jm_getStartY_0((this)), jm_getDrawWidth_0((this)), TopToBottomImageAnimation__uget_currentHeight((this)), Sprite__sget_TRANS_NONE, (l_x), (l_y), TopToBottomImageAnimation__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        TopToBottomImageAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawRegion_9__hUIIIIIIII((l_graphics), jm_getImage_0((this)), jm_getStartX_0((this)), jm_getStartY_0((this)), jm_getDrawWidth_0((this)), TopToBottomImageAnimation__uget_currentHeight((this)), Sprite__sget_TRANS_NONE, (l_x), (l_y), TopToBottomImageAnimation__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            TopToBottomImageAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     TopToBottomImageAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -256,8 +256,8 @@ FUNCTION BasicViewData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicViewData__s_getInstance_0&&
     jdis = BasicViewData__clinit
-    BasicViewData__s_getInstance_0 = BasicViewData__sget_instance
-    EXIT FUNCTION
+        BasicViewData__s_getInstance_0 = BasicViewData__sget_instance
+        EXIT FUNCTION
     BasicViewData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

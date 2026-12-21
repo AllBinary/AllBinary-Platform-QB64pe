@@ -51,8 +51,8 @@ FUNCTION CustomItemsEntityFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CustomItemsEntityFactory__s_getInstance_0&&
     jdis = CustomItemsEntityFactory__clinit
-    CustomItemsEntityFactory__s_getInstance_0 = CustomItemsEntityFactory__sget_instance
-    EXIT FUNCTION
+        CustomItemsEntityFactory__s_getInstance_0 = CustomItemsEntityFactory__sget_instance
+        EXIT FUNCTION
     CustomItemsEntityFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,33 +81,33 @@ END FUNCTION
 FUNCTION CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = CustomItemsEntity__new_0
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
+        DO
+            CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = CustomItemsEntity__new_0
             EXIT FUNCTION
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(CustomItemsEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(CustomItemsEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     CustomItemsEntityFactory__m_getCustomItemsEntityInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

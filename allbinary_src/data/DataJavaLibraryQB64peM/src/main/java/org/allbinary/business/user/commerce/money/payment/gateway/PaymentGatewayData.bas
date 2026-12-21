@@ -456,7 +456,7 @@ FUNCTION PaymentGatewayData__init_1&& (this AS _INTEGER64, p_value AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = PaymentGatewayData__initFields((this))
-    jdis = PaymentGatewayData__uset_key((this), (l_value))
+        jdis = PaymentGatewayData__uset_key((this), (l_value))
     PaymentGatewayData__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -473,8 +473,8 @@ FUNCTION PaymentGatewayData__new_1&& (p_value AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayData__m_toString_0&& (this AS _INTEGER64)
-    PaymentGatewayData__m_toString_0 = PaymentGatewayData__uget_key((this))
-    EXIT FUNCTION
+        PaymentGatewayData__m_toString_0 = PaymentGatewayData__uget_key((this))
+        EXIT FUNCTION
     PaymentGatewayData__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

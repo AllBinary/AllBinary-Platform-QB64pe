@@ -35,17 +35,17 @@ FUNCTION StoreTransformer__init_2&& (this AS _INTEGER64, p_abeClientInformation 
     DIM l_transformInfoInterface AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = BasicTransformer__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        StoreTransformer__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = StoreTransformer__initFields((this))
-    jdis = jm_setURIResolver_1__hO((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
-    IF (jexc <> 0) THEN
-        StoreTransformer__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicTransformer__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            StoreTransformer__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = StoreTransformer__initFields((this))
+        jdis = jm_setURIResolver_1__hO((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
+        IF (jexc <> 0) THEN
+            StoreTransformer__init_2 = 0
+            EXIT FUNCTION
+        END IF
     StoreTransformer__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

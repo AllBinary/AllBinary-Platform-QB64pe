@@ -66,8 +66,8 @@ FUNCTION LocationPaintable__new_0&&
 END FUNCTION
 FUNCTION LocationPaintable__s_getInstance_0&&
     jdis = LocationPaintable__clinit
-    LocationPaintable__s_getInstance_0 = LocationPaintable__sget_instance
-    EXIT FUNCTION
+        LocationPaintable__s_getInstance_0 = LocationPaintable__sget_instance
+        EXIT FUNCTION
     LocationPaintable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

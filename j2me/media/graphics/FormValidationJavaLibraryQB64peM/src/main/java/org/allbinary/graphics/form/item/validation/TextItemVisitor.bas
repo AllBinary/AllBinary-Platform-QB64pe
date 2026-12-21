@@ -56,14 +56,14 @@ FUNCTION TextItemVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INT
     DIM l_anyType AS _INTEGER64
     DIM l_value AS _INTEGER64
     l_anyType = p_anyType
-    l_value = l_anyType
-    IF (jm_length_0((l_value)) < 2) THEN
-        TextItemVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
-        EXIT FUNCTION
-    ELSE
-        TextItemVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
+        l_value = l_anyType
+        IF (jm_length_0((l_value)) < 2) THEN
+            TextItemVisitor__m_visit_1__pO = jgetf_TRUE(BooleanFactory__s_getInstance_0)
+            EXIT FUNCTION
+        ELSE
+            TextItemVisitor__m_visit_1__pO = jgetf_FALSE(BooleanFactory__s_getInstance_0)
+            EXIT FUNCTION
+        END IF
     TextItemVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

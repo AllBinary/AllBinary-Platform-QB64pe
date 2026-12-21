@@ -66,8 +66,8 @@ FUNCTION ImageCopyUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageCopyUtil__s_getInstance_0&&
     jdis = ImageCopyUtil__clinit
-    ImageCopyUtil__s_getInstance_0 = ImageCopyUtil__sget_instance
-    EXIT FUNCTION
+        ImageCopyUtil__s_getInstance_0 = ImageCopyUtil__sget_instance
+        EXIT FUNCTION
     ImageCopyUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,8 +96,8 @@ END FUNCTION
 FUNCTION ImageCopyUtil__m_createImageForRotation_1__pO&& (this AS _INTEGER64, p_originalImage AS _INTEGER64)
     DIM l_originalImage AS _INTEGER64
     l_originalImage = p_originalImage
-    ImageCopyUtil__m_createImageForRotation_1__pO = jm_createImage_1__hO((this), (l_originalImage))
-    EXIT FUNCTION
+        ImageCopyUtil__m_createImageForRotation_1__pO = jm_createImage_1__hO((this), (l_originalImage))
+        EXIT FUNCTION
     ImageCopyUtil__m_createImageForRotation_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,26 +105,26 @@ FUNCTION ImageCopyUtil__m_createImage_1__pO&& (this AS _INTEGER64, p_originalIma
     DIM l_originalImage AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_originalImage = p_originalImage
-    l_image = jm_createImageWH_2__hII(ImageCopyUtil__uget_imageCreationUtil((this)), jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
-    IF (jexc <> 0) THEN
-        ImageCopyUtil__m_createImage_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isMutable_0((l_image)) <> 0) THEN
-        jdis = jm_drawImage_4__hOIII(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageCopyUtil__uget_anchor((this)))
+        l_image = jm_createImageWH_2__hII(ImageCopyUtil__uget_imageCreationUtil((this)), jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
         IF (jexc <> 0) THEN
             ImageCopyUtil__m_createImage_1__pO = 0
             EXIT FUNCTION
         END IF
-        ImageCopyUtil__m_createImage_1__pO = l_image
-        EXIT FUNCTION
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
-        IF (jexc <> 0) THEN
-            ImageCopyUtil__m_createImage_1__pO = 0
+        IF (jm_isMutable_0((l_image)) <> 0) THEN
+            jdis = jm_drawImage_4__hOIII(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, ImageCopyUtil__uget_anchor((this)))
+            IF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImage_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            ImageCopyUtil__m_createImage_1__pO = l_image
             EXIT FUNCTION
+        ELSE
+            jdis = jthrow(Exception__new_1(jr_str("Not Mutable")))
+            IF (jexc <> 0) THEN
+                ImageCopyUtil__m_createImage_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     ImageCopyUtil__m_createImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -140,41 +140,41 @@ FUNCTION ImageCopyUtil__m_createImageScale_3__pODZ&& (this AS _INTEGER64, p_orig
     l_originalImage = p_originalImage
     l_canvasScale = p_canvasScale
     l_resize = p_resize
-    l_newWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))) * jf((l_canvasScale)))))))
-    IF (jexc <> 0) THEN
-        ImageCopyUtil__m_createImageScale_3__pODZ = 0
-        EXIT FUNCTION
-    END IF
-    l_newHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0((l_originalImage))))) * jf((l_canvasScale)))))))
-    IF (jexc <> 0) THEN
-        ImageCopyUtil__m_createImageScale_3__pODZ = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_resize <> 0) THEN
-        IF (l_newWidth < l_newHeight) THEN
-            l_newWidth = l_newHeight
+        l_newWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))) * jf((l_canvasScale)))))))
+        IF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            EXIT FUNCTION
         END IF
-        IF (l_newHeight < l_newWidth) THEN
-            l_newHeight = l_newWidth
+        l_newHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0((l_originalImage))))) * jf((l_canvasScale)))))))
+        IF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            EXIT FUNCTION
         END IF
-    END IF
-    l_originalBufferedImage = jm_getBufferedImage_1__hO(ImageCopyUtil__uget_imageUtil((this)), (l_originalImage))
-    IF (jexc <> 0) THEN
-        ImageCopyUtil__m_createImageScale_3__pODZ = 0
+        IF (l_resize <> 0) THEN
+            IF (l_newWidth < l_newHeight) THEN
+                l_newWidth = l_newHeight
+            END IF
+            IF (l_newHeight < l_newWidth) THEN
+                l_newHeight = l_newWidth
+            END IF
+        END IF
+        l_originalBufferedImage = jm_getBufferedImage_1__hO(ImageCopyUtil__uget_imageUtil((this)), (l_originalImage))
+        IF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            EXIT FUNCTION
+        END IF
+        l_bufferedImage = jm_createBufferedImageWithLargerCanvas_3__hOII(ImageCopyUtil__uget_imageUtil((this)), (l_originalBufferedImage), (l_newWidth), (l_newHeight))
+        IF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            EXIT FUNCTION
+        END IF
+        l_image = J2SEImmutableImage__new_1((l_bufferedImage))
+        IF (jexc <> 0) THEN
+            ImageCopyUtil__m_createImageScale_3__pODZ = 0
+            EXIT FUNCTION
+        END IF
+        ImageCopyUtil__m_createImageScale_3__pODZ = l_image
         EXIT FUNCTION
-    END IF
-    l_bufferedImage = jm_createBufferedImageWithLargerCanvas_3__hOII(ImageCopyUtil__uget_imageUtil((this)), (l_originalBufferedImage), (l_newWidth), (l_newHeight))
-    IF (jexc <> 0) THEN
-        ImageCopyUtil__m_createImageScale_3__pODZ = 0
-        EXIT FUNCTION
-    END IF
-    l_image = J2SEImmutableImage__new_1((l_bufferedImage))
-    IF (jexc <> 0) THEN
-        ImageCopyUtil__m_createImageScale_3__pODZ = 0
-        EXIT FUNCTION
-    END IF
-    ImageCopyUtil__m_createImageScale_3__pODZ = l_image
-    EXIT FUNCTION
     ImageCopyUtil__m_createImageScale_3__pODZ = 0
     EXIT FUNCTION
 END FUNCTION

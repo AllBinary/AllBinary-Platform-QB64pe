@@ -31,12 +31,12 @@ FUNCTION OptimizedAllBinaryCollisionLayerManager__initFields&& (this AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OptimizedAllBinaryCollisionLayerManager__init_0&& (this AS _INTEGER64)
-    jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        OptimizedAllBinaryCollisionLayerManager__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OptimizedAllBinaryCollisionLayerManager__initFields((this))
+        jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            OptimizedAllBinaryCollisionLayerManager__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OptimizedAllBinaryCollisionLayerManager__initFields((this))
     OptimizedAllBinaryCollisionLayerManager__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

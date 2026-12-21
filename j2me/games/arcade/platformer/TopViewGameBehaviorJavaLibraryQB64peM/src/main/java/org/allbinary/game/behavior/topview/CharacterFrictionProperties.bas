@@ -44,21 +44,21 @@ FUNCTION CharacterFrictionProperties__init_3&& (this AS _INTEGER64, p_airFrictio
         EXIT FUNCTION
     END IF
     jdis = CharacterFrictionProperties__initFields((this))
-    jdis = CharacterFrictionProperties__uset_AIR_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_airFriction)))
-    IF (jexc <> 0) THEN
-        CharacterFrictionProperties__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CharacterFrictionProperties__uset_COLLISION_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_collisionFriction)))
-    IF (jexc <> 0) THEN
-        CharacterFrictionProperties__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CharacterFrictionProperties__uset_WATER_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_waterFriction)))
-    IF (jexc <> 0) THEN
-        CharacterFrictionProperties__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CharacterFrictionProperties__uset_AIR_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_airFriction)))
+        IF (jexc <> 0) THEN
+            CharacterFrictionProperties__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CharacterFrictionProperties__uset_COLLISION_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_collisionFriction)))
+        IF (jexc <> 0) THEN
+            CharacterFrictionProperties__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CharacterFrictionProperties__uset_WATER_FRICTION_NOMINATOR((this), ji((FrictionData__s_getFrictionDenominator_0 - l_waterFriction)))
+        IF (jexc <> 0) THEN
+            CharacterFrictionProperties__init_3 = 0
+            EXIT FUNCTION
+        END IF
     CharacterFrictionProperties__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,20 +75,20 @@ FUNCTION CharacterFrictionProperties__new_3&& (p_airFriction AS _INTEGER64, p_wa
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CharacterFrictionProperties__m_getWATER_FRICTION_NOMINATOR_0&& (this AS _INTEGER64)
-    CharacterFrictionProperties__m_getWATER_FRICTION_NOMINATOR_0 = CharacterFrictionProperties__uget_WATER_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        CharacterFrictionProperties__m_getWATER_FRICTION_NOMINATOR_0 = CharacterFrictionProperties__uget_WATER_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     CharacterFrictionProperties__m_getWATER_FRICTION_NOMINATOR_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CharacterFrictionProperties__m_getAIR_FRICTION_NOMINATOR_0&& (this AS _INTEGER64)
-    CharacterFrictionProperties__m_getAIR_FRICTION_NOMINATOR_0 = CharacterFrictionProperties__uget_AIR_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        CharacterFrictionProperties__m_getAIR_FRICTION_NOMINATOR_0 = CharacterFrictionProperties__uget_AIR_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     CharacterFrictionProperties__m_getAIR_FRICTION_NOMINATOR_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CharacterFrictionProperties__m_getCOLLISION_FRICTION_NOMINATOR_0&& (this AS _INTEGER64)
-    CharacterFrictionProperties__m_getCOLLISION_FRICTION_NOMINATOR_0 = CharacterFrictionProperties__uget_COLLISION_FRICTION_NOMINATOR((this))
-    EXIT FUNCTION
+        CharacterFrictionProperties__m_getCOLLISION_FRICTION_NOMINATOR_0 = CharacterFrictionProperties__uget_COLLISION_FRICTION_NOMINATOR((this))
+        EXIT FUNCTION
     CharacterFrictionProperties__m_getCOLLISION_FRICTION_NOMINATOR_0 = 0
     EXIT FUNCTION
 END FUNCTION

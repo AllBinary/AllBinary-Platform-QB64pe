@@ -58,8 +58,8 @@ FUNCTION OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO&& (this AS _INTEGER6
     l_image = p_image
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory
-    OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO = OpenGLESGL10Image__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
-    EXIT FUNCTION
+        OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO = OpenGLESGL10Image__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
+        EXIT FUNCTION
     OpenGLESGL11VBOImageFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,8 +72,8 @@ FUNCTION TagStrings__new_0&&
 END FUNCTION
 FUNCTION TagStrings__s_getInstance_0&&
     jdis = TagStrings__clinit
-    TagStrings__s_getInstance_0 = TagStrings__sget_instance
-    EXIT FUNCTION
+        TagStrings__s_getInstance_0 = TagStrings__sget_instance
+        EXIT FUNCTION
     TagStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

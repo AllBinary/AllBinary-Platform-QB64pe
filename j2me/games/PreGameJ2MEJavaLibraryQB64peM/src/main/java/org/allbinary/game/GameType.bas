@@ -40,7 +40,7 @@ FUNCTION GameType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GameType__initFields((this))
-    jdis = GameType__uset_name((this), (l_name))
+        jdis = GameType__uset_name((this), (l_name))
     GameType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION GameType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameType__m_toString_0&& (this AS _INTEGER64)
-    GameType__m_toString_0 = GameType__uget_name((this))
-    EXIT FUNCTION
+        GameType__m_toString_0 = GameType__uget_name((this))
+        EXIT FUNCTION
     GameType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

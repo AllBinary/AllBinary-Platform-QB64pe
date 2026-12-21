@@ -56,8 +56,8 @@ FUNCTION CssElementValidationFactory__s_getInstance_1__pO&& (p_node AS _INTEGER6
     DIM l_node AS _INTEGER64
     jdis = CssElementValidationFactory__clinit
     l_node = p_node
-    CssElementValidationFactory__s_getInstance_1__pO = CssElementValidation__new_1((l_node))
-    EXIT FUNCTION
+        CssElementValidationFactory__s_getInstance_1__pO = CssElementValidation__new_1((l_node))
+        EXIT FUNCTION
     CssElementValidationFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

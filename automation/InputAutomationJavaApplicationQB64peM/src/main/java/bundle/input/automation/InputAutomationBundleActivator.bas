@@ -88,8 +88,8 @@ FUNCTION InputAutomationBundleActivator__new_0&&
 END FUNCTION
 FUNCTION InputAutomationBundleActivator__s_getBundleContext_0&&
     jdis = InputAutomationBundleActivator__clinit
-    InputAutomationBundleActivator__s_getBundleContext_0 = InputAutomationBundleActivator__sget_bundleContext
-    EXIT FUNCTION
+        InputAutomationBundleActivator__s_getBundleContext_0 = InputAutomationBundleActivator__sget_bundleContext
+        EXIT FUNCTION
     InputAutomationBundleActivator__s_getBundleContext_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,96 +97,96 @@ FUNCTION InputAutomationBundleActivator__m_start_1__pO&& (this AS _INTEGER64, p_
     DIM l_bundleContext AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_bundleContext = p_bundleContext
-    DO
-        jdis = jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil((this)), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))), (this), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil((this)), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))), (this), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = InputAutomationBundleActivator__uset_bundleContext((this), (l_bundleContext))
+            jdis = InputAutomationBundleActivator__sset_moduleManagementThread(Thread__new_1(InputAutomationNewBundleRunnable__new_1((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_start_0(InputAutomationBundleActivator__sget_moduleManagementThread)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = InputAutomationJFrame__s_create_1__hO((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(InputAutomationBundleActivator__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationBundleActivator__uget_commonStrings((this))), (this), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                InputAutomationBundleActivator__m_start_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jthrow((l_e))
+            IF (jexc <> 0) THEN
+                InputAutomationBundleActivator__m_start_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = InputAutomationBundleActivator__uset_bundleContext((this), (l_bundleContext))
-        jdis = InputAutomationBundleActivator__sset_moduleManagementThread(Thread__new_1(InputAutomationNewBundleRunnable__new_1((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_start_0(InputAutomationBundleActivator__sget_moduleManagementThread)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = InputAutomationJFrame__s_create_1__hO((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(InputAutomationBundleActivator__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationBundleActivator__uget_commonStrings((this))), (this), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             InputAutomationBundleActivator__m_start_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jthrow((l_e))
-        IF (jexc <> 0) THEN
-            InputAutomationBundleActivator__m_start_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        InputAutomationBundleActivator__m_start_1__pO = 0
-        EXIT FUNCTION
-    END IF
     InputAutomationBundleActivator__m_start_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationBundleActivator__m_registerAsService_0&& (this AS _INTEGER64)
-    jdis = OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0((this)), InputAutomationServiceFactory__s_getInstance_0, jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener")))
-    IF (jexc <> 0) THEN
-        InputAutomationBundleActivator__m_registerAsService_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0((this)), InputAutomationServiceFactory__s_getInstance_0, jm_getName_0(jr_str("InputAutomationRobotChangeListener")))
-    IF (jexc <> 0) THEN
-        InputAutomationBundleActivator__m_registerAsService_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0((this)), InputAutomationServiceFactory__s_getInstance_0, jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener")))
+        IF (jexc <> 0) THEN
+            InputAutomationBundleActivator__m_registerAsService_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OSGIActivatorUtil__s_registerAsService_3__hOUS(jm_getBundleContext_0((this)), InputAutomationServiceFactory__s_getInstance_0, jm_getName_0(jr_str("InputAutomationRobotChangeListener")))
+        IF (jexc <> 0) THEN
+            InputAutomationBundleActivator__m_registerAsService_0 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationBundleActivator__m_registerAsService_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationBundleActivator__m_useServices_0&& (this AS _INTEGER64)
-    jdis = jm_process_0(InputAutomationRobotServiceConsumer__new_1(jm_getBundleContext_0((this))))
-    IF (jexc <> 0) THEN
-        InputAutomationBundleActivator__m_useServices_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_process_0(InputAutomationModuleServiceConsumer__new_1(jm_getBundleContext_0((this))))
-    IF (jexc <> 0) THEN
-        InputAutomationBundleActivator__m_useServices_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_0(InputAutomationRobotServiceConsumer__new_1(jm_getBundleContext_0((this))))
+        IF (jexc <> 0) THEN
+            InputAutomationBundleActivator__m_useServices_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_process_0(InputAutomationModuleServiceConsumer__new_1(jm_getBundleContext_0((this))))
+        IF (jexc <> 0) THEN
+            InputAutomationBundleActivator__m_useServices_0 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationBundleActivator__m_useServices_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationBundleActivator__m_stop_1__pO&& (this AS _INTEGER64, p_context AS _INTEGER64)
     DIM l_context AS _INTEGER64
     l_context = p_context
-    jdis = jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil((this)), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))), (this), jr_str("stop"))
-    IF (jexc <> 0) THEN
-        InputAutomationBundleActivator__m_stop_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (InputAutomationJFrame__s_getInstance_0 <> 0) THEN
-        jdis = InputAutomationJFrame__s_destroy_0
+        jdis = jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil((this)), jgetf_START(InputAutomationBundleActivator__uget_commonStrings((this))), (this), jr_str("stop"))
         IF (jexc <> 0) THEN
             InputAutomationBundleActivator__m_stop_1__pO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil((this)), jr_str("Nothing to stop"), (this), jr_str("stop"))
-        IF (jexc <> 0) THEN
-            InputAutomationBundleActivator__m_stop_1__pO = 0
-            EXIT FUNCTION
+        IF (InputAutomationJFrame__s_getInstance_0 <> 0) THEN
+            jdis = InputAutomationJFrame__s_destroy_0
+            IF (jexc <> 0) THEN
+                InputAutomationBundleActivator__m_stop_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_putF_3__hSOS(InputAutomationBundleActivator__uget_logUtil((this)), jr_str("Nothing to stop"), (this), jr_str("stop"))
+            IF (jexc <> 0) THEN
+                InputAutomationBundleActivator__m_stop_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     InputAutomationBundleActivator__m_stop_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -37,11 +37,11 @@ FUNCTION TransformInfoTableTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TransformInfoTableTag__initFields((this))
-    jdis = jm_setTagHelperFactory_1__hO((this), TransformInfoHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        TransformInfoTableTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTagHelperFactory_1__hO((this), TransformInfoHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            TransformInfoTableTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoTableTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

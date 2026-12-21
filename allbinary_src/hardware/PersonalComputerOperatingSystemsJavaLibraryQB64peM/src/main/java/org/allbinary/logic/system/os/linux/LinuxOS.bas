@@ -37,7 +37,7 @@ FUNCTION LinuxOS__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LinuxOS__initFields((this))
-    jdis = LinuxOS__uset_scalable((this), 1)
+        jdis = LinuxOS__uset_scalable((this), 1)
     LinuxOS__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -54,8 +54,8 @@ FUNCTION LinuxOS__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxOS__m_isAutoHide_0&& (this AS _INTEGER64)
-    LinuxOS__m_isAutoHide_0 = 1
-    EXIT FUNCTION
+        LinuxOS__m_isAutoHide_0 = 1
+        EXIT FUNCTION
     LinuxOS__m_isAutoHide_0 = 0
     EXIT FUNCTION
 END FUNCTION

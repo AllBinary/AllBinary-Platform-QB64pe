@@ -40,7 +40,7 @@ FUNCTION MultipleScrollSelectionFormHorizontalPaintable__init_1&& (this AS _INTE
         EXIT FUNCTION
     END IF
     jdis = MultipleScrollSelectionFormHorizontalPaintable__initFields((this))
-    jdis = MultipleScrollSelectionFormHorizontalPaintable__uset_multipleScrollSelectionForm((this), (l_multipleScrollSelectionForm))
+        jdis = MultipleScrollSelectionFormHorizontalPaintable__uset_multipleScrollSelectionForm((this), (l_multipleScrollSelectionForm))
     MultipleScrollSelectionFormHorizontalPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII&& (th
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = jm_paintHorizontal_5__hOIOII(MultipleScrollSelectionFormHorizontalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
-    EXIT FUNCTION
+        MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = jm_paintHorizontal_5__hOIOII(MultipleScrollSelectionFormHorizontalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
+        EXIT FUNCTION
     MultipleScrollSelectionFormHorizontalPaintable__m_paint_5__pOIOII = 0
     EXIT FUNCTION
 END FUNCTION

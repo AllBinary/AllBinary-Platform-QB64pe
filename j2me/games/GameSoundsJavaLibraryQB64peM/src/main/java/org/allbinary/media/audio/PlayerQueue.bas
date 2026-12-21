@@ -63,7 +63,7 @@ FUNCTION PlayerQueue__init_1&& (this AS _INTEGER64, p_max AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = PlayerQueue__initFields((this))
-    jdis = PlayerQueue__uset_max((this), (l_max))
+        jdis = PlayerQueue__uset_max((this), (l_max))
     PlayerQueue__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,28 +83,28 @@ FUNCTION PlayerQueue__m_add_1__pO&& (this AS _INTEGER64, p_sound AS _INTEGER64)
     DIM l_sound AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_sound = p_sound
-    DO
-        IF (jnot(jm_contains_1__hO(PlayerQueue__uget_list((this)), (l_sound))) <> 0) THEN
-            jdis = jm_add_1__hO(PlayerQueue__uget_list((this)), (l_sound))
+        DO
+            IF (jnot(jm_contains_1__hO(PlayerQueue__uget_list((this)), (l_sound))) <> 0) THEN
+                jdis = jm_add_1__hO(PlayerQueue__uget_list((this)), (l_sound))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(PlayerQueue__uget_commonStrings((this))), (this), jgetf_ADD(PlayerQueue__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
-                EXIT DO
+                PlayerQueue__m_add_1__pO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_put_3__hSOS(jgetf_EXCEPTION(PlayerQueue__uget_commonStrings((this))), (this), jgetf_ADD(PlayerQueue__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
             PlayerQueue__m_add_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PlayerQueue__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
     PlayerQueue__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -113,81 +113,81 @@ FUNCTION PlayerQueue__m_process_0&& (this AS _INTEGER64)
     DIM l_played AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_resource AS _INTEGER64
-    l_sound = NoSound__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PlayerQueue__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        l_played = 0
-        IF (jm_size_0(PlayerQueue__uget_list((this))) > 0) THEN
-            l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list((this)), 0)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (l_sound <> 0) THEN
-                jdis = jm_start_0(jm_getPlayerP_0((l_sound)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            END IF
-            DO WHILE (jm_size_0(PlayerQueue__uget_list((this))) > PlayerQueue__uget_max((this)))
-                jdis = jm_removeAt_1__hI(PlayerQueue__uget_list((this)), 0)
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            LOOP
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_played = 1
-        END IF
-        PlayerQueue__m_process_0 = l_played
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_resource = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        l_sound = NoSound__s_getInstance_0
         IF (jexc <> 0) THEN
             PlayerQueue__m_process_0 = 0
             EXIT FUNCTION
         END IF
-        IF (l_sound <> 0) THEN
-            l_resource = jm_getResource_0((l_sound))
+        DO
+            l_played = 0
+            IF (jm_size_0(PlayerQueue__uget_list((this))) > 0) THEN
+                l_sound = jm_removeAt_1__hI(PlayerQueue__uget_list((this)), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (l_sound <> 0) THEN
+                    jdis = jm_start_0(jm_getPlayerP_0((l_sound)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                DO WHILE (jm_size_0(PlayerQueue__uget_list((this))) > PlayerQueue__uget_max((this)))
+                    jdis = jm_removeAt_1__hI(PlayerQueue__uget_list((this)), 0)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                LOOP
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_played = 1
+            END IF
+            PlayerQueue__m_process_0 = l_played
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_resource = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
             IF (jexc <> 0) THEN
                 PlayerQueue__m_process_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (l_sound <> 0) THEN
+                l_resource = jm_getResource_0((l_sound))
+                IF (jexc <> 0) THEN
+                    PlayerQueue__m_process_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(PlayerQueue__uget_commonStrings((this)))), (l_resource))), (this), jgetf_PROCESS(PlayerQueue__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                PlayerQueue__m_process_0 = 0
+                EXIT FUNCTION
+            END IF
+            PlayerQueue__m_process_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_EXCEPTION_LABEL(PlayerQueue__uget_commonStrings((this)))), (l_resource))), (this), jgetf_PROCESS(PlayerQueue__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
             PlayerQueue__m_process_0 = 0
             EXIT FUNCTION
         END IF
-        PlayerQueue__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        PlayerQueue__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
     PlayerQueue__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerQueue__m_clear_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(PlayerQueue__uget_list((this)))
-    IF (jexc <> 0) THEN
-        PlayerQueue__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(PlayerQueue__uget_list((this)))
+        IF (jexc <> 0) THEN
+            PlayerQueue__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     PlayerQueue__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerQueue__m_toString_0&& (this AS _INTEGER64)
-    PlayerQueue__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, PlayerQueue__sget_TOTAL), jm_size_0(PlayerQueue__uget_list((this)))))
-    EXIT FUNCTION
+        PlayerQueue__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, PlayerQueue__sget_TOTAL), jm_size_0(PlayerQueue__uget_list((this)))))
+        EXIT FUNCTION
     PlayerQueue__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

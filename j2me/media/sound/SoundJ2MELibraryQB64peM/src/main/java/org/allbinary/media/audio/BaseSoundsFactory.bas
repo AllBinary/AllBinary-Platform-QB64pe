@@ -57,21 +57,21 @@ FUNCTION BaseSoundsFactory__m_init_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseSoundsFactory__m_getSoundInterfaceArray_0&& (this AS _INTEGER64)
-    BaseSoundsFactory__m_getSoundInterfaceArray_0 = jr_newArray(0)
-    EXIT FUNCTION
+        BaseSoundsFactory__m_getSoundInterfaceArray_0 = jr_newArray(0)
+        EXIT FUNCTION
     BaseSoundsFactory__m_getSoundInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseSoundsFactory__m_setInitialized_1__pZ&& (this AS _INTEGER64, p_initialized AS _INTEGER64)
     DIM l_initialized AS _INTEGER64
     l_initialized = p_initialized
-    jdis = BaseSoundsFactory__uset_initialized((this), (l_initialized))
+        jdis = BaseSoundsFactory__uset_initialized((this), (l_initialized))
     BaseSoundsFactory__m_setInitialized_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseSoundsFactory__m_isInitialized_0&& (this AS _INTEGER64)
-    BaseSoundsFactory__m_isInitialized_0 = BaseSoundsFactory__uget_initialized((this))
-    EXIT FUNCTION
+        BaseSoundsFactory__m_isInitialized_0 = BaseSoundsFactory__uget_initialized((this))
+        EXIT FUNCTION
     BaseSoundsFactory__m_isInitialized_0 = 0
     EXIT FUNCTION
 END FUNCTION

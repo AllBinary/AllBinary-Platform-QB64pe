@@ -44,16 +44,16 @@ FUNCTION NullCompleteMotionGestureReceiver__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = NullCompleteMotionGestureReceiver__initFields((this))
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        NullCompleteMotionGestureReceiver__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(NullCompleteMotionGestureReceiver__uget_logUtil((this)), jr_str("Null Gesture Reciever"), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        NullCompleteMotionGestureReceiver__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            NullCompleteMotionGestureReceiver__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(NullCompleteMotionGestureReceiver__uget_logUtil((this)), jr_str("Null Gesture Reciever"), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            NullCompleteMotionGestureReceiver__init_0 = 0
+            EXIT FUNCTION
+        END IF
     NullCompleteMotionGestureReceiver__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

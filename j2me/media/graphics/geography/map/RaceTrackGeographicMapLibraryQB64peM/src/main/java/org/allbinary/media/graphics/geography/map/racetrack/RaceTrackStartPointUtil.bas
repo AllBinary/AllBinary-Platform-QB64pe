@@ -63,24 +63,24 @@ FUNCTION RaceTrackStartPointUtil__s_get_3__pOOI&& (p_geographicMapInterface AS _
     l_geographicMapInterface = p_geographicMapInterface
     l_pathFindingInfo = p_pathFindingInfo
     l_index = p_index
-    l_list = jm_getStartPathFindingNodeList_0((l_pathFindingInfo))
-    IF (jexc <> 0) THEN
-        RaceTrackStartPointUtil__s_get_3__pOOI = 0
+        l_list = jm_getStartPathFindingNodeList_0((l_pathFindingInfo))
+        IF (jexc <> 0) THEN
+            RaceTrackStartPointUtil__s_get_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
+        l_startPathFindingNode = jm_get_1__hI((l_list), (l_index))
+        IF (jexc <> 0) THEN
+            RaceTrackStartPointUtil__s_get_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
+        l_geographicMapCellPosition = jgetf_geographicMapCellPosition((l_startPathFindingNode))
+        l_point = jm_getPoint_0((l_geographicMapCellPosition))
+        IF (jexc <> 0) THEN
+            RaceTrackStartPointUtil__s_get_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
+        RaceTrackStartPointUtil__s_get_3__pOOI = jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getX_0((l_point)), ji((jm_getY_0((l_point)) + jm_getHalfCellHeight_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))))))
         EXIT FUNCTION
-    END IF
-    l_startPathFindingNode = jm_get_1__hI((l_list), (l_index))
-    IF (jexc <> 0) THEN
-        RaceTrackStartPointUtil__s_get_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
-    l_geographicMapCellPosition = jgetf_geographicMapCellPosition((l_startPathFindingNode))
-    l_point = jm_getPoint_0((l_geographicMapCellPosition))
-    IF (jexc <> 0) THEN
-        RaceTrackStartPointUtil__s_get_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
-    RaceTrackStartPointUtil__s_get_3__pOOI = jm_createXY_2__hII(PointFactory__s_getInstance_0, jm_getX_0((l_point)), ji((jm_getY_0((l_point)) + jm_getHalfCellHeight_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))))))
-    EXIT FUNCTION
     RaceTrackStartPointUtil__s_get_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION

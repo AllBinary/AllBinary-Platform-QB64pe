@@ -42,8 +42,8 @@ FUNCTION CollisionProcessor__m_isCollision_2__pOO&& (this AS _INTEGER64, p_myLay
     DIM l_myLayer2 AS _INTEGER64
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
-    CollisionProcessor__m_isCollision_2__pOO = 0
-    EXIT FUNCTION
+        CollisionProcessor__m_isCollision_2__pOO = 0
+        EXIT FUNCTION
     CollisionProcessor__m_isCollision_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

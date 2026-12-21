@@ -66,8 +66,8 @@ FUNCTION StatePaintableFactory__new_0&&
 END FUNCTION
 FUNCTION StatePaintableFactory__s_getInstance_0&&
     jdis = StatePaintableFactory__clinit
-    StatePaintableFactory__s_getInstance_0 = StatePaintableFactory__sget_instance
-    EXIT FUNCTION
+        StatePaintableFactory__s_getInstance_0 = StatePaintableFactory__sget_instance
+        EXIT FUNCTION
     StatePaintableFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

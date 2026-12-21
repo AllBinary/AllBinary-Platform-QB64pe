@@ -72,21 +72,21 @@ FUNCTION PointFactory__s_getInstance_2__pII&& (p_x AS _INTEGER64, p_y AS _INTEGE
     jdis = PointFactory__clinit
     l_x = p_x
     l_y = p_y
-    l_point = jr_aget(jr_aget(PointFactory__sget_pointArray, (l_x)), (l_y))
-    IF (jexc <> 0) THEN
-        PointFactory__s_getInstance_2__pII = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_point = 0) THEN
-        jdis = jr_aset(jr_aget(PointFactory__sget_pointArray, (l_x)), (l_y), Point__new_2((l_x), (l_y)))
         l_point = jr_aget(jr_aget(PointFactory__sget_pointArray, (l_x)), (l_y))
         IF (jexc <> 0) THEN
             PointFactory__s_getInstance_2__pII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    PointFactory__s_getInstance_2__pII = l_point
-    EXIT FUNCTION
+        IF (l_point = 0) THEN
+            jdis = jr_aset(jr_aget(PointFactory__sget_pointArray, (l_x)), (l_y), Point__new_2((l_x), (l_y)))
+            l_point = jr_aget(jr_aget(PointFactory__sget_pointArray, (l_x)), (l_y))
+            IF (jexc <> 0) THEN
+                PointFactory__s_getInstance_2__pII = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        PointFactory__s_getInstance_2__pII = l_point
+        EXIT FUNCTION
     PointFactory__s_getInstance_2__pII = 0
     EXIT FUNCTION
 END FUNCTION

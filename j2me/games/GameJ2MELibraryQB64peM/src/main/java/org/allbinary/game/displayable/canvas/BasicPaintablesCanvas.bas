@@ -40,18 +40,18 @@ FUNCTION BasicPaintablesCanvas__init_4&& (this AS _INTEGER64, p_cmdListener AS _
     l_name = p_name
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
     l_paintableArray = p_paintableArray
-    jdis = GameCommandCanvas__init_4((this), (l_cmdListener), (l_name), jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
-    IF (jexc <> 0) THEN
-        BasicPaintablesCanvas__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicPaintablesCanvas__initFields((this))
-    jdis = BasicPaintablesCanvas__uset_paintableArray((this), (l_paintableArray))
-    jdis = BasicPaintablesCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
-    IF (jexc <> 0) THEN
-        BasicPaintablesCanvas__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GameCommandCanvas__init_4((this), (l_cmdListener), (l_name), jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), jm_getForegroundBasicColor_0((l_allBinaryGameLayerManager)))
+        IF (jexc <> 0) THEN
+            BasicPaintablesCanvas__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicPaintablesCanvas__initFields((this))
+        jdis = BasicPaintablesCanvas__uset_paintableArray((this), (l_paintableArray))
+        jdis = BasicPaintablesCanvas__uset_colorFillPaintable((this), jm_getInstance_2__hUZ(ColorFillPaintableFactory__s_getInstance_0, jm_getBackgroundBasicColor_0((l_allBinaryGameLayerManager)), 0))
+        IF (jexc <> 0) THEN
+            BasicPaintablesCanvas__init_4 = 0
+            EXIT FUNCTION
+        END IF
     BasicPaintablesCanvas__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,42 +70,43 @@ END FUNCTION
 FUNCTION BasicPaintablesCanvas__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78999 AS _INTEGER64
+    DIM jfirst_N79104 AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paint_1__hO(BasicPaintablesCanvas__uget_colorFillPaintable((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        BasicPaintablesCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setColor_1__hU((l_graphics), BasicPaintablesCanvas__uget_foregroundColor((this)))
-    IF (jexc <> 0) THEN
-        BasicPaintablesCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((jr_alen(BasicPaintablesCanvas__uget_paintableArray((this))) - 1))
-    jfirst_N78999 = -1
-    DO
-        IF (NOT jfirst_N78999) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N78999 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_paint_1__hO(jr_aget(BasicPaintablesCanvas__uget_paintableArray((this)), (l_index)), (l_graphics))
+        jdis = jm_paint_1__hO(BasicPaintablesCanvas__uget_colorFillPaintable((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicPaintablesCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicPaintablesCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameCommandCanvas__m_paint_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        BasicPaintablesCanvas__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setColor_1__hU((l_graphics), BasicPaintablesCanvas__uget_foregroundColor((this)))
+        IF (jexc <> 0) THEN
+            BasicPaintablesCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = ji((jr_alen(BasicPaintablesCanvas__uget_paintableArray((this))) - 1))
+            jfirst_N79104 = -1
+            DO
+                IF (NOT jfirst_N79104) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N79104 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_paint_1__hO(jr_aget(BasicPaintablesCanvas__uget_paintableArray((this)), (l_index)), (l_graphics))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            BasicPaintablesCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameCommandCanvas__m_paint_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            BasicPaintablesCanvas__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicPaintablesCanvas__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

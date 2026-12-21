@@ -54,8 +54,8 @@ END FUNCTION
 FUNCTION PlatformImage__m_getImage_1__pO&& (this AS _INTEGER64, p_graphicsSurface2 AS _INTEGER64)
     DIM l_graphicsSurface2 AS _INTEGER64
     l_graphicsSurface2 = p_graphicsSurface2
-    PlatformImage__m_getImage_1__pO = NullImage__sget_NULL_IMAGE
-    EXIT FUNCTION
+        PlatformImage__m_getImage_1__pO = NullImage__sget_NULL_IMAGE
+        EXIT FUNCTION
     PlatformImage__m_getImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,8 +64,8 @@ FUNCTION PlatformImage__m_getSurfaceWidth_2__pOI&& (this AS _INTEGER64, p_graphi
     DIM l_width AS _INTEGER64
     l_graphicsSurface2 = p_graphicsSurface2
     l_width = p_width
-    PlatformImage__m_getSurfaceWidth_2__pOI = l_width
-    EXIT FUNCTION
+        PlatformImage__m_getSurfaceWidth_2__pOI = l_width
+        EXIT FUNCTION
     PlatformImage__m_getSurfaceWidth_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,8 +74,8 @@ FUNCTION PlatformImage__m_getSurfaceHeight_2__pOI&& (this AS _INTEGER64, p_graph
     DIM l_height AS _INTEGER64
     l_graphicsSurface2 = p_graphicsSurface2
     l_height = p_height
-    PlatformImage__m_getSurfaceHeight_2__pOI = l_height
-    EXIT FUNCTION
+        PlatformImage__m_getSurfaceHeight_2__pOI = l_height
+        EXIT FUNCTION
     PlatformImage__m_getSurfaceHeight_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,8 +84,8 @@ FUNCTION PlatformImage__m_getWidth_2__pOI&& (this AS _INTEGER64, p_image AS _INT
     DIM l_width AS _INTEGER64
     l_image = p_image
     l_width = p_width
-    PlatformImage__m_getWidth_2__pOI = l_width
-    EXIT FUNCTION
+        PlatformImage__m_getWidth_2__pOI = l_width
+        EXIT FUNCTION
     PlatformImage__m_getWidth_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,8 +94,8 @@ FUNCTION PlatformImage__m_getHeight_2__pOI&& (this AS _INTEGER64, p_image AS _IN
     DIM l_height AS _INTEGER64
     l_image = p_image
     l_height = p_height
-    PlatformImage__m_getHeight_2__pOI = l_height
-    EXIT FUNCTION
+        PlatformImage__m_getHeight_2__pOI = l_height
+        EXIT FUNCTION
     PlatformImage__m_getHeight_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,11 +108,11 @@ FUNCTION PlatformImage__m_getGraphics_4__pOIIO&& (this AS _INTEGER64, p_graphics
     l_width = p_width
     l_height = p_height
     l_image = p_image
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PlatformImage__m_getGraphics_4__pOIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PlatformImage__m_getGraphics_4__pOIIO = 0
+            EXIT FUNCTION
+        END IF
     PlatformImage__m_getGraphics_4__pOIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -199,8 +199,8 @@ END FUNCTION
 FUNCTION PlatformImage__m_getData_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-    PlatformImage__m_getData_1__pO = jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        PlatformImage__m_getData_1__pO = jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     PlatformImage__m_getData_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

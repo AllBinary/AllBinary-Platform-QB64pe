@@ -58,8 +58,8 @@ FUNCTION FontDebugBase__new_0&&
 END FUNCTION
 FUNCTION FontDebugBase__s_getInstance_0&&
     jdis = FontDebugBase__clinit
-    FontDebugBase__s_getInstance_0 = FontDebugBase__sget_instanceBase
-    EXIT FUNCTION
+        FontDebugBase__s_getInstance_0 = FontDebugBase__sget_instanceBase
+        EXIT FUNCTION
     FontDebugBase__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

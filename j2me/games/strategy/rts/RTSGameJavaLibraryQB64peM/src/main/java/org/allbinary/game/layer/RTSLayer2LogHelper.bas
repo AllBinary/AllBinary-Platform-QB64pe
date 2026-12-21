@@ -66,8 +66,8 @@ FUNCTION RTSLayer2LogHelper__new_0&&
 END FUNCTION
 FUNCTION RTSLayer2LogHelper__s_getInstance_0&&
     jdis = RTSLayer2LogHelper__clinit
-    RTSLayer2LogHelper__s_getInstance_0 = RTSLayer2LogHelper__sget_instance
-    EXIT FUNCTION
+        RTSLayer2LogHelper__s_getInstance_0 = RTSLayer2LogHelper__sget_instance
+        EXIT FUNCTION
     RTSLayer2LogHelper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

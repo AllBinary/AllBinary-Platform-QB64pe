@@ -57,24 +57,24 @@ FUNCTION HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI&& (t
     DIM l_location AS _INTEGER64
     l_layerInterface = p_layerInterface
     l_location = p_location
-    HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI = HealthBarThreedAnimation__new_2((l_layerInterface), (l_location))
-    EXIT FUNCTION
+        HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI = HealthBarThreedAnimation__new_2((l_layerInterface), (l_location))
+        EXIT FUNCTION
     HealthBarAnimationInterfaceFactory__m_getInstanceByLocation_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthBarAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    HealthBarAnimationInterfaceFactory__m_getInstance_1__pI = 0
-    EXIT FUNCTION
+        HealthBarAnimationInterfaceFactory__m_getInstance_1__pI = 0
+        EXIT FUNCTION
     HealthBarAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-    HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = 0
-    EXIT FUNCTION
+        HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = 0
+        EXIT FUNCTION
     HealthBarAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

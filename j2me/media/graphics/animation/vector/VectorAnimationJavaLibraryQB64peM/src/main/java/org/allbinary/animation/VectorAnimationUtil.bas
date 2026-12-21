@@ -45,8 +45,8 @@ FUNCTION VectorAnimationUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION VectorAnimationUtil__s_getInstance_0&&
     jdis = VectorAnimationUtil__clinit
-    VectorAnimationUtil__s_getInstance_0 = VectorAnimationUtil__sget_instance
-    EXIT FUNCTION
+        VectorAnimationUtil__s_getInstance_0 = VectorAnimationUtil__sget_instance
+        EXIT FUNCTION
     VectorAnimationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,65 +85,67 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPer
     DIM jfirst_N66784 AS _INTEGER64
     l_vector = p_vector
     l_pointsPerFrame = p_pointsPerFrame
-    l_size = jm_size_0((l_vector))
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    l_points = jr_newArray3((l_size), (l_pointsPerFrame), 2)
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    l_nextBasicArrayList = 0
-    l_framePoints = 0
-    l_index = 0
-    jfirst_N66680 = -1
-    DO
-        IF (NOT jfirst_N66680) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66680 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextBasicArrayList = jr_aget(jgetf_objectArray((l_vector)), (l_index))
+        l_size = jm_size_0((l_vector))
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+            EXIT FUNCTION
         END IF
-        l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO((this), (l_nextBasicArrayList))
+        l_points = jr_newArray3((l_size), (l_pointsPerFrame), 2)
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+            EXIT FUNCTION
         END IF
-        l_pointIndex = 0
-        jfirst_N66784 = -1
-        DO
-            IF (NOT jfirst_N66784) THEN
-                l_pointIndex = ji((l_pointIndex + 1))
-            END IF
-            jfirst_N66784 = 0
-            IF (NOT (l_pointIndex < jr_alen((l_framePoints)))) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 0, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 0))
+        l_nextBasicArrayList = 0
+        l_framePoints = 0
+        
+            l_index = 0
+            jfirst_N66680 = -1
+            DO
+                IF (NOT jfirst_N66680) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66680 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextBasicArrayList = jr_aget(jgetf_objectArray((l_vector)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 1, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 1))
+            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO((this), (l_nextBasicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
+            
+                l_pointIndex = 0
+                jfirst_N66784 = -1
+                DO
+                    IF (NOT jfirst_N66784) THEN
+                        l_pointIndex = ji((l_pointIndex + 1))
+                    END IF
+                    jfirst_N66784 = 0
+                    IF (NOT (l_pointIndex < jr_alen((l_framePoints)))) THEN
+                        EXIT DO
+                    END IF
+                jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 0, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 1, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 1))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
+        VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = l_points
         EXIT FUNCTION
-    END IF
-    VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = l_points
-    EXIT FUNCTION
     VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -158,69 +160,71 @@ FUNCTION VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO&& (thi
     DIM l_pointIndex AS _INTEGER64
     DIM jfirst_N67548 AS _INTEGER64
     l_vector = p_vector
-    l_size = jm_size_0((l_vector))
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_points = jr_newArray3((l_size), 0, 0)
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_nextBasicArrayList = 0
-    l_framePoints = 0
-    l_index = 0
-    jfirst_N67376 = -1
-    DO
-        IF (NOT jfirst_N67376) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67376 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextBasicArrayList = jr_aget(jgetf_objectArray((l_vector)), (l_index))
+        l_size = jm_size_0((l_vector))
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO((this), (l_nextBasicArrayList))
+        l_points = jr_newArray3((l_size), 0, 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset((l_points), (l_index), jr_newArray2(jr_alen((l_framePoints)), 2))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_pointIndex = 0
-        jfirst_N67548 = -1
-        DO
-            IF (NOT jfirst_N67548) THEN
-                l_pointIndex = ji((l_pointIndex + 1))
-            END IF
-            jfirst_N67548 = 0
-            IF (NOT (l_pointIndex < jr_alen((l_framePoints)))) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 0, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 0))
+        l_nextBasicArrayList = 0
+        l_framePoints = 0
+        
+            l_index = 0
+            jfirst_N67376 = -1
+            DO
+                IF (NOT jfirst_N67376) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67376 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextBasicArrayList = jr_aget(jgetf_objectArray((l_vector)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 1, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 1))
+            l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO((this), (l_nextBasicArrayList))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
+            jdis = jr_aset((l_points), (l_index), jr_newArray2(jr_alen((l_framePoints)), 2))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            
+                l_pointIndex = 0
+                jfirst_N67548 = -1
+                DO
+                    IF (NOT jfirst_N67548) THEN
+                        l_pointIndex = ji((l_pointIndex + 1))
+                    END IF
+                    jfirst_N67548 = 0
+                    IF (NOT (l_pointIndex < jr_alen((l_framePoints)))) THEN
+                        EXIT DO
+                    END IF
+                jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 0, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(jr_aget(jr_aget((l_points), (l_index)), (l_pointIndex)), 1, jr_aget(jr_aget((l_framePoints), (l_pointIndex)), 1))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
+        VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = l_points
         EXIT FUNCTION
-    END IF
-    VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = l_points
-    EXIT FUNCTION
     VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -232,45 +236,46 @@ FUNCTION VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO&& (thi
     DIM jfirst_N68045 AS _INTEGER64
     DIM l_nextPoint AS _INTEGER64
     l_list = p_list
-    l_points = jr_newArray2(jm_size_0((l_list)), 2)
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68045 = -1
-    DO
-        IF (NOT jfirst_N68045) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68045 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextPoint = jr_aget(jgetf_objectArray((l_list)), (l_index))
+        l_points = jr_newArray2(jm_size_0((l_list)), 2)
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset(jr_aget((l_points), (l_index)), 0, jm_getX_0((l_nextPoint)))
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset(jr_aget((l_points), (l_index)), 1, jm_getY_0((l_nextPoint)))
+        
+            l_index = 0
+            jfirst_N68045 = -1
+            DO
+                IF (NOT jfirst_N68045) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68045 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextPoint = jr_aget(jgetf_objectArray((l_list)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset(jr_aget((l_points), (l_index)), 0, jm_getX_0((l_nextPoint)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset(jr_aget((l_points), (l_index)), 1, jm_getY_0((l_nextPoint)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
+        VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = l_points
         EXIT FUNCTION
-    END IF
-    VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = l_points
-    EXIT FUNCTION
     VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

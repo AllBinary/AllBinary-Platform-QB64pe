@@ -237,8 +237,8 @@ FUNCTION StoreFrontData__new_0&&
 END FUNCTION
 FUNCTION StoreFrontData__s_getInstance_0&&
     jdis = StoreFrontData__clinit
-    StoreFrontData__s_getInstance_0 = StoreFrontData__sget_instance
-    EXIT FUNCTION
+        StoreFrontData__s_getInstance_0 = StoreFrontData__sget_instance
+        EXIT FUNCTION
     StoreFrontData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

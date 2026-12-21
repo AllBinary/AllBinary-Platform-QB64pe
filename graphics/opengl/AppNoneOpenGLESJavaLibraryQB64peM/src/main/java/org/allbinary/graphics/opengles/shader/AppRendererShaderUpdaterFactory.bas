@@ -82,14 +82,14 @@ FUNCTION AppRendererShaderUpdaterFactory__new_0&&
 END FUNCTION
 FUNCTION AppRendererShaderUpdaterFactory__s_getInstance_0&&
     jdis = AppRendererShaderUpdaterFactory__clinit
-    AppRendererShaderUpdaterFactory__s_getInstance_0 = AppRendererShaderUpdaterFactory__sget_instanceC
-    EXIT FUNCTION
+        AppRendererShaderUpdaterFactory__s_getInstance_0 = AppRendererShaderUpdaterFactory__sget_instanceC
+        EXIT FUNCTION
     AppRendererShaderUpdaterFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AppRendererShaderUpdaterFactory__m_getTestShaders_0&& (this AS _INTEGER64)
-    AppRendererShaderUpdaterFactory__m_getTestShaders_0 = AppRendererShaderUpdaterFactory__uget_shaderOpenGLProcessorArray((this))
-    EXIT FUNCTION
+        AppRendererShaderUpdaterFactory__m_getTestShaders_0 = AppRendererShaderUpdaterFactory__uget_shaderOpenGLProcessorArray((this))
+        EXIT FUNCTION
     AppRendererShaderUpdaterFactory__m_getTestShaders_0 = 0
     EXIT FUNCTION
 END FUNCTION

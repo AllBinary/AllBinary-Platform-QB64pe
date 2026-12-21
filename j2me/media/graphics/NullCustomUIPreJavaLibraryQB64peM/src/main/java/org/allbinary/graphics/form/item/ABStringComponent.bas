@@ -30,8 +30,8 @@ FUNCTION ABStringComponent__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABStringComponent__m_getBackgroundBasicColor_0&& (this AS _INTEGER64)
-    ABStringComponent__m_getBackgroundBasicColor_0 = jgetf_WHITE(BasicColorFactory__s_getInstance_0)
-    EXIT FUNCTION
+        ABStringComponent__m_getBackgroundBasicColor_0 = jgetf_WHITE(BasicColorFactory__s_getInstance_0)
+        EXIT FUNCTION
     ABStringComponent__m_getBackgroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,8 +62,8 @@ FUNCTION ABStringComponent__new_2&& (p_backgroundBasicColor AS _INTEGER64, p_for
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABStringComponent__m_getForegroundBasicColor_0&& (this AS _INTEGER64)
-    ABStringComponent__m_getForegroundBasicColor_0 = jgetf_WHITE(BasicColorFactory__s_getInstance_0)
-    EXIT FUNCTION
+        ABStringComponent__m_getForegroundBasicColor_0 = jgetf_WHITE(BasicColorFactory__s_getInstance_0)
+        EXIT FUNCTION
     ABStringComponent__m_getForegroundBasicColor_0 = 0
     EXIT FUNCTION
 END FUNCTION

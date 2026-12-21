@@ -42,8 +42,8 @@ FUNCTION CacheType__init_2&& (this AS _INTEGER64, p_vendor AS _INTEGER64, p_type
         EXIT FUNCTION
     END IF
     jdis = CacheType__initFields((this))
-    jdis = CacheType__uset_vendor((this), (l_vendor))
-    jdis = CacheType__uset_type((this), (l_type))
+        jdis = CacheType__uset_vendor((this), (l_vendor))
+        jdis = CacheType__uset_type((this), (l_type))
     CacheType__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,46 +60,46 @@ FUNCTION CacheType__new_2&& (p_vendor AS _INTEGER64, p_type AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CacheType__m_getVendor_0&& (this AS _INTEGER64)
-    CacheType__m_getVendor_0 = CacheType__uget_vendor((this))
-    EXIT FUNCTION
+        CacheType__m_getVendor_0 = CacheType__uget_vendor((this))
+        EXIT FUNCTION
     CacheType__m_getVendor_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CacheType__m_getType_0&& (this AS _INTEGER64)
-    CacheType__m_getType_0 = CacheType__uget_type((this))
-    EXIT FUNCTION
+        CacheType__m_getType_0 = CacheType__uget_type((this))
+        EXIT FUNCTION
     CacheType__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CacheType__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        CacheType__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            CacheType__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("CacheType: Vendor: "))
+        IF (jexc <> 0) THEN
+            CacheType__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getVendor_0((this))))
+        IF (jexc <> 0) THEN
+            CacheType__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Type: "))
+        IF (jexc <> 0) THEN
+            CacheType__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getType_0((this))))
+        IF (jexc <> 0) THEN
+            CacheType__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        CacheType__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("CacheType: Vendor: "))
-    IF (jexc <> 0) THEN
-        CacheType__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getVendor_0((this))))
-    IF (jexc <> 0) THEN
-        CacheType__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Type: "))
-    IF (jexc <> 0) THEN
-        CacheType__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1((l_stringBuffer), jr_strOf(jm_getType_0((this))))
-    IF (jexc <> 0) THEN
-        CacheType__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    CacheType__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     CacheType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

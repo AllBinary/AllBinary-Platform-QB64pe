@@ -47,8 +47,8 @@ FUNCTION PlayerType__init_2&& (this AS _INTEGER64, p_name AS _INTEGER64, p_value
         EXIT FUNCTION
     END IF
     jdis = PlayerType__initFields((this))
-    jdis = PlayerType__uset_name((this), (l_name))
-    jdis = PlayerType__uset_id((this), (l_value))
+        jdis = PlayerType__uset_name((this), (l_name))
+        jdis = PlayerType__uset_id((this), (l_value))
     PlayerType__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,20 +65,20 @@ FUNCTION PlayerType__new_2&& (p_name AS _INTEGER64, p_value AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerType__m_getId_0&& (this AS _INTEGER64)
-    PlayerType__m_getId_0 = PlayerType__uget_id((this))
-    EXIT FUNCTION
+        PlayerType__m_getId_0 = PlayerType__uget_id((this))
+        EXIT FUNCTION
     PlayerType__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerType__m_getName_0&& (this AS _INTEGER64)
-    PlayerType__m_getName_0 = PlayerType__uget_name((this))
-    EXIT FUNCTION
+        PlayerType__m_getName_0 = PlayerType__uget_name((this))
+        EXIT FUNCTION
     PlayerType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerType__m_toString_0&& (this AS _INTEGER64)
-    PlayerType__m_toString_0 = jm_getName_0((this))
-    EXIT FUNCTION
+        PlayerType__m_toString_0 = jm_getName_0((this))
+        EXIT FUNCTION
     PlayerType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

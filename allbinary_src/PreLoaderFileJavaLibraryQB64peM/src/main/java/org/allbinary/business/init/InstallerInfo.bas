@@ -143,63 +143,63 @@ FUNCTION InstallerInfo__m_write_0&& (this AS _INTEGER64)
     DIM l_cryptedUserName AS _INTEGER64
     DIM l_cryptedPassword AS _INTEGER64
     DIM l_e AS _INTEGER64
-    l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, InstallerInfo__sget_PACKAGE), InstallerInfo__sget_INITFILENAME)
-    IF (jexc <> 0) THEN
-        InstallerInfo__m_write_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        l_newFile = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+        l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, InstallerInfo__sget_PACKAGE), InstallerInfo__sget_INITFILENAME)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InstallerInfo__m_write_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_createNewFile_0((l_newFile))
-        IF (jexc <> 0) THEN
+        DO
+            l_newFile = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_createNewFile_0((l_newFile))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(1), jm_getUserName_0((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(2), jm_getPassword_0((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedUserName)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedPassword)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = InstallerInfo__sset_hasRead(0)
             EXIT DO
-        END IF
-        l_dataOutputStream = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0, (l_newFile))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_cryptedUserName = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(1), jm_getUserName_0((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_cryptedPassword = jm_getBytes_0(jm_encrypt_1__hO(WeakCrypt__new_1(2), jm_getPassword_0((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedUserName)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_writeUTF_1__hS((l_dataOutputStream), DatabaseEncoder__s_encode_1__hA((l_cryptedPassword)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = InstallerInfo__sset_hasRead(0)
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_str("Failed"), (this), jr_str("write"))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_str("Failed"), (this), jr_str("write"))
+                IF (jexc <> 0) THEN
+                    InstallerInfo__m_write_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 InstallerInfo__m_write_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             InstallerInfo__m_write_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        InstallerInfo__m_write_0 = 0
-        EXIT FUNCTION
-    END IF
     InstallerInfo__m_write_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -211,66 +211,66 @@ FUNCTION InstallerInfo__m_read_0&& (this AS _INTEGER64)
     DIM l_decryptedUserName AS _INTEGER64
     DIM l_decryptedPassword AS _INTEGER64
     DIM l_e AS _INTEGER64
-    l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, InstallerInfo__sget_PACKAGE), InstallerInfo__sget_INITFILENAME)
-    IF (jexc <> 0) THEN
-        InstallerInfo__m_read_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
+        l_FILEABPATH = AbPath__new_2(jr_concat(URLGLOBALS__s_getMainPath_0, InstallerInfo__sget_PACKAGE), InstallerInfo__sget_INITFILENAME)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InstallerInfo__m_read_0 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isFile_0((l_file)) <> 0) THEN
-            l_iFile = AbFileLocalInputStream__new_1((l_file))
+        DO
+            l_file = AbFile__s_createAbFileFromAbPath_1__hO((l_FILEABPATH))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_iData = AbDataInputStream__new_1((l_iFile))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_decryptedUserName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0((l_iData))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_decryptedPassword = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0((l_iData))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setUserName_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(1), (l_decryptedUserName)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setPassword_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(2), (l_decryptedPassword)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_concat(jr_str("Not a File - Failed Loading: "), jm_toString_0((l_FILEABPATH))), (this), jr_str("read"))
+            IF (jm_isFile_0((l_file)) <> 0) THEN
+                l_iFile = AbFileLocalInputStream__new_1((l_file))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                l_iData = AbDataInputStream__new_1((l_iFile))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_decryptedUserName = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0((l_iData))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_decryptedPassword = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0((l_iData))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setUserName_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(1), (l_decryptedUserName)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setPassword_1__hU((this), jm_decrypt_1__hS(WeakCrypt__new_1(2), (l_decryptedPassword)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_concat(jr_str("Not a File - Failed Loading: "), jm_toString_0((l_FILEABPATH))), (this), jr_str("read"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_str("Failed"), (this), jr_str("read"))
+                IF (jexc <> 0) THEN
+                    InstallerInfo__m_read_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_str("Failed"), (this), jr_str("read"))
-            IF (jexc <> 0) THEN
-                InstallerInfo__m_read_0 = 0
-                EXIT FUNCTION
-            END IF
+        IF (jexc <> 0) THEN
+            InstallerInfo__m_read_0 = 0
+            EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        InstallerInfo__m_read_0 = 0
-        EXIT FUNCTION
-    END IF
     InstallerInfo__m_read_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -278,64 +278,64 @@ FUNCTION InstallerInfo__s_setHasRead_1__pZ&& (p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     jdis = InstallerInfo__clinit
     l_value = p_value
-    jdis = InstallerInfo__sset_hasRead((l_value))
+        jdis = InstallerInfo__sset_hasRead((l_value))
     InstallerInfo__s_setHasRead_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InstallerInfo__m_setUserName_1__pS&& (this AS _INTEGER64, p_userName AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     l_userName = p_userName
-    jdis = InstallerInfo__sset_userName((l_userName))
+        jdis = InstallerInfo__sset_userName((l_userName))
     InstallerInfo__m_setUserName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InstallerInfo__m_setPassword_1__pS&& (this AS _INTEGER64, p_password AS _INTEGER64)
     DIM l_password AS _INTEGER64
     l_password = p_password
-    jdis = InstallerInfo__sset_password((l_password))
+        jdis = InstallerInfo__sset_password((l_password))
     InstallerInfo__m_setPassword_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InstallerInfo__m_updateIfNeeded_0&& (this AS _INTEGER64)
-    IF (jnot(InstallerInfo__sget_hasRead) <> 0) THEN
-        jdis = InstallerInfo__sset_hasRead(1)
-        jdis = jm_read_0((this))
-        IF (jexc <> 0) THEN
-            InstallerInfo__m_updateIfNeeded_0 = 0
-            EXIT FUNCTION
-        END IF
-        IF ((InstallerInfo__sget_userName = 0) _ORELSE (InstallerInfo__sget_password = 0)) THEN
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_str("Failed"), (this), jr_str("updateIfNeeded"))
-                IF (jexc <> 0) THEN
-                    InstallerInfo__m_updateIfNeeded_0 = 0
-                    EXIT FUNCTION
+        IF (jnot(InstallerInfo__sget_hasRead) <> 0) THEN
+            jdis = InstallerInfo__sset_hasRead(1)
+            jdis = jm_read_0((this))
+            IF (jexc <> 0) THEN
+                InstallerInfo__m_updateIfNeeded_0 = 0
+                EXIT FUNCTION
+            END IF
+            IF ((InstallerInfo__sget_userName = 0) _ORELSE (InstallerInfo__sget_password = 0)) THEN
+                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    jdis = jm_putF_3__hSOS(InstallerInfo__uget_logUtil((this)), jr_str("Failed"), (this), jr_str("updateIfNeeded"))
+                    IF (jexc <> 0) THEN
+                        InstallerInfo__m_updateIfNeeded_0 = 0
+                        EXIT FUNCTION
+                    END IF
                 END IF
             END IF
         END IF
-    END IF
     InstallerInfo__m_updateIfNeeded_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InstallerInfo__m_getUserName_0&& (this AS _INTEGER64)
-    jdis = jm_updateIfNeeded_0((this))
-    IF (jexc <> 0) THEN
-        InstallerInfo__m_getUserName_0 = 0
+        jdis = jm_updateIfNeeded_0((this))
+        IF (jexc <> 0) THEN
+            InstallerInfo__m_getUserName_0 = 0
+            EXIT FUNCTION
+        END IF
+        InstallerInfo__m_getUserName_0 = InstallerInfo__sget_userName
         EXIT FUNCTION
-    END IF
-    InstallerInfo__m_getUserName_0 = InstallerInfo__sget_userName
-    EXIT FUNCTION
     InstallerInfo__m_getUserName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InstallerInfo__m_getPassword_0&& (this AS _INTEGER64)
-    jdis = jm_updateIfNeeded_0((this))
-    IF (jexc <> 0) THEN
-        InstallerInfo__m_getPassword_0 = 0
+        jdis = jm_updateIfNeeded_0((this))
+        IF (jexc <> 0) THEN
+            InstallerInfo__m_getPassword_0 = 0
+            EXIT FUNCTION
+        END IF
+        InstallerInfo__m_getPassword_0 = InstallerInfo__sget_password
         EXIT FUNCTION
-    END IF
-    InstallerInfo__m_getPassword_0 = InstallerInfo__sget_password
-    EXIT FUNCTION
     InstallerInfo__m_getPassword_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -344,17 +344,17 @@ FUNCTION InstallerInfo__m_isValid_2__pSS&& (this AS _INTEGER64, p_userName AS _I
     DIM l_password AS _INTEGER64
     l_userName = p_userName
     l_password = p_password
-    jdis = jm_updateIfNeeded_0((this))
-    IF (jexc <> 0) THEN
+        jdis = jm_updateIfNeeded_0((this))
+        IF (jexc <> 0) THEN
+            InstallerInfo__m_isValid_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        IF ((((InstallerInfo__uget_userName((this)) <> 0) _ANDALSO (jm_compareTo_1__hS(InstallerInfo__uget_userName((this)), (l_userName)) = 0)) _ANDALSO (InstallerInfo__uget_password((this)) <> 0)) _ANDALSO (jm_compareTo_1__hS(InstallerInfo__uget_password((this)), (l_password)) = 0)) THEN
+            InstallerInfo__m_isValid_2__pSS = 1
+            EXIT FUNCTION
+        END IF
         InstallerInfo__m_isValid_2__pSS = 0
         EXIT FUNCTION
-    END IF
-    IF ((((InstallerInfo__uget_userName((this)) <> 0) _ANDALSO (jm_compareTo_1__hS(InstallerInfo__uget_userName((this)), (l_userName)) = 0)) _ANDALSO (InstallerInfo__uget_password((this)) <> 0)) _ANDALSO (jm_compareTo_1__hS(InstallerInfo__uget_password((this)), (l_password)) = 0)) THEN
-        InstallerInfo__m_isValid_2__pSS = 1
-        EXIT FUNCTION
-    END IF
-    InstallerInfo__m_isValid_2__pSS = 0
-    EXIT FUNCTION
     InstallerInfo__m_isValid_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION

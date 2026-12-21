@@ -45,18 +45,18 @@ FUNCTION TouchButtonStrafeLeftResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonStrafeLeftResource__s_getInstance_0&&
     jdis = TouchButtonStrafeLeftResource__clinit
-    TouchButtonStrafeLeftResource__s_getInstance_0 = TouchButtonStrafeLeftResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonStrafeLeftResource__s_getInstance_0 = TouchButtonStrafeLeftResource__sget_instance
+        EXIT FUNCTION
     TouchButtonStrafeLeftResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonStrafeLeftResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_strafe_left_arrow_64_by_64.png"), jr_str("/touch_button_strafe_left_arrow_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonStrafeLeftResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonStrafeLeftResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_strafe_left_arrow_64_by_64.png"), jr_str("/touch_button_strafe_left_arrow_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonStrafeLeftResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonStrafeLeftResource__initFields((this))
     TouchButtonStrafeLeftResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

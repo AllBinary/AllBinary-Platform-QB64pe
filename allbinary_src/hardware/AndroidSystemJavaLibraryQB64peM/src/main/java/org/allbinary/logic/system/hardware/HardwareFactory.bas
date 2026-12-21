@@ -56,8 +56,8 @@ FUNCTION HardwareFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HardwareFactory__s_getInstance_0&&
     jdis = HardwareFactory__clinit
-    HardwareFactory__s_getInstance_0 = HardwareFactory__sget_instance
-    EXIT FUNCTION
+        HardwareFactory__s_getInstance_0 = HardwareFactory__sget_instance
+        EXIT FUNCTION
     HardwareFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,44 +89,44 @@ FUNCTION HardwareFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_os AS _IN
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_os = p_os
-    DO
-        l_operatingSystems = OperatingSystems__s_getInstance_0
-        IF (jexc <> 0) THEN
+        DO
+            l_operatingSystems = OperatingSystems__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_ANDROID((l_operatingSystems))) = 0) THEN
+                HardwareFactory__m_getInstance_1__pO = AndroidHardware__new_0
+                EXIT FUNCTION
+            ELSEIF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_HARMONY((l_operatingSystems))) = 0) THEN
+                HardwareFactory__m_getInstance_1__pO = AndroidHardware__new_0
+                EXIT FUNCTION
+            END IF
+            jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0((l_os)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
-        END IF
-        IF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_ANDROID((l_operatingSystems))) = 0) THEN
-            HardwareFactory__m_getInstance_1__pO = AndroidHardware__new_0
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                HardwareFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(HardwareFactory__uget_logUtil((this)), jr_str("Ignoring Exception Returning NoHardware"), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                HardwareFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            HardwareFactory__m_getInstance_1__pO = NoHardware__new_0
             EXIT FUNCTION
-        ELSEIF (jm_compareTo_2__hSS(HardwareFactory__uget_tsUtil((this)), jm_getName_0((l_os)), jgetf_HARMONY((l_operatingSystems))) = 0) THEN
-            HardwareFactory__m_getInstance_1__pO = AndroidHardware__new_0
-            EXIT FUNCTION
         END IF
-        jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0((l_os)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             HardwareFactory__m_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(HardwareFactory__uget_logUtil((this)), jr_str("Ignoring Exception Returning NoHardware"), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            HardwareFactory__m_getInstance_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        HardwareFactory__m_getInstance_1__pO = NoHardware__new_0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        HardwareFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
     HardwareFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

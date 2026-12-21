@@ -81,8 +81,8 @@ FUNCTION FREEBLISKET_PATH_GLOBALS__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FREEBLISKET_PATH_GLOBALS__s_getInstance_0&&
     jdis = FREEBLISKET_PATH_GLOBALS__clinit
-    FREEBLISKET_PATH_GLOBALS__s_getInstance_0 = FREEBLISKET_PATH_GLOBALS__sget_instance
-    EXIT FUNCTION
+        FREEBLISKET_PATH_GLOBALS__s_getInstance_0 = FREEBLISKET_PATH_GLOBALS__sget_instance
+        EXIT FUNCTION
     FREEBLISKET_PATH_GLOBALS__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,131 +94,131 @@ FUNCTION FREEBLISKET_PATH_GLOBALS__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = FREEBLISKET_PATH_GLOBALS__initFields((this))
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("install"))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FREEBLISKET_PATH_GLOBALS__uset_INSTALLPATH((this), jm_toString_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("views"))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FREEBLISKET_PATH_GLOBALS__uset_XSLPATH((this), jm_toString_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), FREEBLISKET_PATH_GLOBALS__uget_XSLPATH((this)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("configuration"))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FREEBLISKET_PATH_GLOBALS__uset_CONFIGURATIONPATH((this), jm_toString_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH((this)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("user"))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FREEBLISKET_PATH_GLOBALS__uset_USERCONFIGURATIONPATH((this), jm_toString_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH((this)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("context"))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FREEBLISKET_PATH_GLOBALS__uset_CONTEXTCONFIGURATIONPATH((this), jm_toString_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        FREEBLISKET_PATH_GLOBALS__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("install"))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FREEBLISKET_PATH_GLOBALS__uset_INSTALLPATH((this), jm_toString_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("views"))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FREEBLISKET_PATH_GLOBALS__uset_XSLPATH((this), jm_toString_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), FREEBLISKET_PATH_GLOBALS__uget_XSLPATH((this)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("configuration"))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FREEBLISKET_PATH_GLOBALS__uset_CONFIGURATIONPATH((this), jm_toString_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH((this)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("user"))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FREEBLISKET_PATH_GLOBALS__uset_USERCONFIGURATIONPATH((this), jm_toString_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH((this)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("context"))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FREEBLISKET_PATH_GLOBALS__uset_CONTEXTCONFIGURATIONPATH((this), jm_toString_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII((l_stringBuffer), 0, jm_length_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            FREEBLISKET_PATH_GLOBALS__init_0 = 0
+            EXIT FUNCTION
+        END IF
     FREEBLISKET_PATH_GLOBALS__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

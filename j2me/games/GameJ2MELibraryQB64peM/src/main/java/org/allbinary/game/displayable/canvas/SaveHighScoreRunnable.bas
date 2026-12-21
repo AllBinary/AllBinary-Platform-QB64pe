@@ -47,8 +47,8 @@ FUNCTION SaveHighScoreRunnable__init_2&& (this AS _INTEGER64, p_isLast AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = SaveHighScoreRunnable__initFields((this))
-    jdis = SaveHighScoreRunnable__uset_isLast((this), (l_isLast))
-    jdis = SaveHighScoreRunnable__uset_textBox((this), (l_textBox))
+        jdis = SaveHighScoreRunnable__uset_isLast((this), (l_isLast))
+        jdis = SaveHighScoreRunnable__uset_textBox((this), (l_textBox))
     SaveHighScoreRunnable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,48 +68,48 @@ FUNCTION SaveHighScoreRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        SaveHighScoreRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        IF (SaveHighScoreRunnable__uget_isLast((this)) <> 0) THEN
-            jdis = jm_submit_0(SaveHighScoreRunnable__uget_textBox((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            SaveHighScoreRunnable__m_run_0 = 0
+            EXIT FUNCTION
+        END IF
+        DO
+            IF (SaveHighScoreRunnable__uget_isLast((this)) <> 0) THEN
+                jdis = jm_submit_0(SaveHighScoreRunnable__uget_textBox((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jm_saveHighScore_0(SaveHighScoreRunnable__uget_textBox((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-        ELSE
-            jdis = jm_saveHighScore_0(SaveHighScoreRunnable__uget_textBox((this)))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                SaveHighScoreRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("run"), (l_e))
+            IF (jexc <> 0) THEN
+                SaveHighScoreRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_end_0(SaveHighScoreRunnable__uget_progressCanvas((this)))
+            IF (jexc <> 0) THEN
+                SaveHighScoreRunnable__m_run_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             SaveHighScoreRunnable__m_run_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("run"), (l_e))
-        IF (jexc <> 0) THEN
-            SaveHighScoreRunnable__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_end_0(SaveHighScoreRunnable__uget_progressCanvas((this)))
-        IF (jexc <> 0) THEN
-            SaveHighScoreRunnable__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        SaveHighScoreRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
     SaveHighScoreRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION

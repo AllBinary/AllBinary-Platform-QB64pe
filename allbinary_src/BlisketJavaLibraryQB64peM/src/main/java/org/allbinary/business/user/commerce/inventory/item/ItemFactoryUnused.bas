@@ -56,8 +56,8 @@ FUNCTION ItemFactoryUnused__s_getInstance_1__pO&& (p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     jdis = ItemFactoryUnused__clinit
     l_hashMap = p_hashMap
-    ItemFactoryUnused__s_getInstance_1__pO = Item__new_1((l_hashMap))
-    EXIT FUNCTION
+        ItemFactoryUnused__s_getInstance_1__pO = Item__new_1((l_hashMap))
+        EXIT FUNCTION
     ItemFactoryUnused__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ FUNCTION ItemFactoryUnused__s_getInstance_1__pO&& (p_request AS _INTEGER64)
     DIM l_request AS _INTEGER64
     jdis = ItemFactoryUnused__clinit
     l_request = p_request
-    ItemFactoryUnused__s_getInstance_1__pO = Item__new_1(jm_toHashMap_0(RequestParams__new_1((l_request))))
-    EXIT FUNCTION
+        ItemFactoryUnused__s_getInstance_1__pO = Item__new_1(jm_toHashMap_0(RequestParams__new_1((l_request))))
+        EXIT FUNCTION
     ItemFactoryUnused__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

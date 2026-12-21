@@ -86,21 +86,21 @@ FUNCTION InGameFeatureChoiceGroups__new_0&&
 END FUNCTION
 FUNCTION InGameFeatureChoiceGroups__s_getExclusiveInstance_0&&
     jdis = InGameFeatureChoiceGroups__clinit
-    InGameFeatureChoiceGroups__s_getExclusiveInstance_0 = InGameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive
-    EXIT FUNCTION
+        InGameFeatureChoiceGroups__s_getExclusiveInstance_0 = InGameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive
+        EXIT FUNCTION
     InGameFeatureChoiceGroups__s_getExclusiveInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InGameFeatureChoiceGroups__s_getMultipleInstance_0&&
     jdis = InGameFeatureChoiceGroups__clinit
-    InGameFeatureChoiceGroups__s_getMultipleInstance_0 = InGameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple
-    EXIT FUNCTION
+        InGameFeatureChoiceGroups__s_getMultipleInstance_0 = InGameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple
+        EXIT FUNCTION
     InGameFeatureChoiceGroups__s_getMultipleInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InGameFeatureChoiceGroups__m_get_0&& (this AS _INTEGER64)
-    InGameFeatureChoiceGroups__m_get_0 = InGameFeatureChoiceGroups__uget_hashtable((this))
-    EXIT FUNCTION
+        InGameFeatureChoiceGroups__m_get_0 = InGameFeatureChoiceGroups__uget_hashtable((this))
+        EXIT FUNCTION
     InGameFeatureChoiceGroups__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,11 +109,11 @@ FUNCTION InGameFeatureChoiceGroups__m_add_2__pSO&& (this AS _INTEGER64, p_name A
     DIM l_list AS _INTEGER64
     l_name = p_name
     l_list = p_list
-    jdis = jm_put_2__hSO(InGameFeatureChoiceGroups__uget_hashtable((this)), (l_name), (l_list))
-    IF (jexc <> 0) THEN
-        InGameFeatureChoiceGroups__m_add_2__pSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_put_2__hSO(InGameFeatureChoiceGroups__uget_hashtable((this)), (l_name), (l_list))
+        IF (jexc <> 0) THEN
+            InGameFeatureChoiceGroups__m_add_2__pSO = 0
+            EXIT FUNCTION
+        END IF
     InGameFeatureChoiceGroups__m_add_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION

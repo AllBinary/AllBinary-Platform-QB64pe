@@ -51,8 +51,8 @@ FUNCTION E__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION E__m_newInstance_0&& (this AS _INTEGER64)
-    E__m_newInstance_0 = E__sget_e
-    EXIT FUNCTION
+        E__m_newInstance_0 = E__sget_e
+        EXIT FUNCTION
     E__m_newInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

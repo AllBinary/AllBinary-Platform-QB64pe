@@ -75,34 +75,34 @@ FUNCTION GeographicMapCellType__init_2&& (this AS _INTEGER64, p_type AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = GeographicMapCellType__initFields((this))
-    jdis = GeographicMapCellType__uset_type((this), (l_type))
-    IF (l_type <> Integer__sget_MIN_VALUE) THEN
-        l_geographicMapCellTypeFactory = GeographicMapCellTypeFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            GeographicMapCellType__init_2 = 0
-            EXIT FUNCTION
-        END IF
-        l_geographicMapCellTypeArray = jm_getGeographicMapCellTypeArray_0((l_geographicMapCellTypeFactory))
-        IF (jexc <> 0) THEN
-            GeographicMapCellType__init_2 = 0
-            EXIT FUNCTION
-        END IF
-        IF ((jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) _ORELSE (l_reset = 1)) THEN
-            jdis = jr_aset((l_geographicMapCellTypeArray), (l_type), (this))
+        jdis = GeographicMapCellType__uset_type((this), (l_type))
+        IF (l_type <> Integer__sget_MIN_VALUE) THEN
+            l_geographicMapCellTypeFactory = GeographicMapCellTypeFactory__s_getInstance_0
             IF (jexc <> 0) THEN
                 GeographicMapCellType__init_2 = 0
                 EXIT FUNCTION
             END IF
-        ELSE
-            IF (l_reset <> ((-1))) THEN
-                jdis = jthrow(RuntimeException__new_0)
+            l_geographicMapCellTypeArray = jm_getGeographicMapCellTypeArray_0((l_geographicMapCellTypeFactory))
+            IF (jexc <> 0) THEN
+                GeographicMapCellType__init_2 = 0
+                EXIT FUNCTION
+            END IF
+            IF ((jr_aget((l_geographicMapCellTypeArray), (l_type)) = 0) _ORELSE (l_reset = 1)) THEN
+                jdis = jr_aset((l_geographicMapCellTypeArray), (l_type), (this))
                 IF (jexc <> 0) THEN
                     GeographicMapCellType__init_2 = 0
                     EXIT FUNCTION
                 END IF
+            ELSE
+                IF (l_reset <> (-1)) THEN
+                    jdis = jthrow(RuntimeException__new_0)
+                    IF (jexc <> 0) THEN
+                        GeographicMapCellType__init_2 = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
             END IF
         END IF
-    END IF
     GeographicMapCellType__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -119,14 +119,14 @@ FUNCTION GeographicMapCellType__new_2&& (p_type AS _INTEGER64, p_reset AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellType__m_getType_0&& (this AS _INTEGER64)
-    GeographicMapCellType__m_getType_0 = GeographicMapCellType__uget_type((this))
-    EXIT FUNCTION
+        GeographicMapCellType__m_getType_0 = GeographicMapCellType__uget_type((this))
+        EXIT FUNCTION
     GeographicMapCellType__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellType__m_toString_0&& (this AS _INTEGER64)
-    GeographicMapCellType__m_toString_0 = jm_toString_0(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, GeographicMapCellType__uget_type((this))))
-    EXIT FUNCTION
+        GeographicMapCellType__m_toString_0 = jm_toString_0(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, GeographicMapCellType__uget_type((this))))
+        EXIT FUNCTION
     GeographicMapCellType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

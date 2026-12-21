@@ -52,8 +52,8 @@ FUNCTION BasicArrayListCacheable__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayListCacheable__m_getKey_0&& (this AS _INTEGER64)
-    BasicArrayListCacheable__m_getKey_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        BasicArrayListCacheable__m_getKey_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     BasicArrayListCacheable__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION

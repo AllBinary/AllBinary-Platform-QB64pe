@@ -66,8 +66,8 @@ FUNCTION RemoteErrorHighScoresSingletonFactory__new_0&&
 END FUNCTION
 FUNCTION RemoteErrorHighScoresSingletonFactory__s_getInstance_0&&
     jdis = RemoteErrorHighScoresSingletonFactory__clinit
-    RemoteErrorHighScoresSingletonFactory__s_getInstance_0 = RemoteErrorHighScoresSingletonFactory__sget_SINGLETON
-    EXIT FUNCTION
+        RemoteErrorHighScoresSingletonFactory__s_getInstance_0 = RemoteErrorHighScoresSingletonFactory__sget_SINGLETON
+        EXIT FUNCTION
     RemoteErrorHighScoresSingletonFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

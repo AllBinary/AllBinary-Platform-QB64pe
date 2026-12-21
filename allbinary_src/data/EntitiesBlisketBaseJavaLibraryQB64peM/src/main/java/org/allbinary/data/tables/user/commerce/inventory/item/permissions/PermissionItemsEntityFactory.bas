@@ -51,8 +51,8 @@ FUNCTION PermissionItemsEntityFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PermissionItemsEntityFactory__s_getInstance_0&&
     jdis = PermissionItemsEntityFactory__clinit
-    PermissionItemsEntityFactory__s_getInstance_0 = PermissionItemsEntityFactory__sget_instance
-    EXIT FUNCTION
+        PermissionItemsEntityFactory__s_getInstance_0 = PermissionItemsEntityFactory__sget_instance
+        EXIT FUNCTION
     PermissionItemsEntityFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,38 +83,38 @@ FUNCTION PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0&&
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     jdis = PermissionItemsEntityFactory__clinit
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = PermissionItemsEntity__new_0
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("PermissionItemsEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        DO
+            PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = PermissionItemsEntity__new_0
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("PermissionItemsEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

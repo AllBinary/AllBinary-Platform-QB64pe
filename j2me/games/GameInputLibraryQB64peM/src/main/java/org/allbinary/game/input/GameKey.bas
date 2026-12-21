@@ -35,7 +35,7 @@ FUNCTION GameKey__clinit&&
     END IF
     GameKey__sinit = 1
     jdis = Input__clinit
-    GameKey__sv_NULL_GAME_KEY = GameKey__new_2(((-1)), jgetf_NULL_STRING(StringUtil__s_getInstance_0))
+    GameKey__sv_NULL_GAME_KEY = GameKey__new_2((-1), jgetf_NULL_STRING(StringUtil__s_getInstance_0))
     GameKey__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -48,12 +48,12 @@ FUNCTION GameKey__init_2&& (this AS _INTEGER64, p_key AS _INTEGER64, p_name AS _
     DIM l_name AS _INTEGER64
     l_key = p_key
     l_name = p_name
-    jdis = Input__init_2((this), (l_key), (l_name))
-    IF (jexc <> 0) THEN
-        GameKey__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameKey__initFields((this))
+        jdis = Input__init_2((this), (l_key), (l_name))
+        IF (jexc <> 0) THEN
+            GameKey__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameKey__initFields((this))
     GameKey__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,8 +70,8 @@ FUNCTION GameKey__new_2&& (p_key AS _INTEGER64, p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKey__m_toString_0&& (this AS _INTEGER64)
-    GameKey__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("GameKey ")), Input__m_toString_0((this))))
-    EXIT FUNCTION
+        GameKey__m_toString_0 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("GameKey ")), Input__m_toString_0((this))))
+        EXIT FUNCTION
     GameKey__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

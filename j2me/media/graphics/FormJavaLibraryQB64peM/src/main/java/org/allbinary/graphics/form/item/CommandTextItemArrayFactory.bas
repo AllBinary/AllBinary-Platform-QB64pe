@@ -45,7 +45,7 @@ FUNCTION CommandTextItemArrayFactory__init_1&& (this AS _INTEGER64, p_visitorInt
         EXIT FUNCTION
     END IF
     jdis = CommandTextItemArrayFactory__initFields((this))
-    jdis = CommandTextItemArrayFactory__uset_visitorInterface((this), (l_visitorInterface))
+        jdis = CommandTextItemArrayFactory__uset_visitorInterface((this), (l_visitorInterface))
     CommandTextItemArrayFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,107 +73,109 @@ FUNCTION CommandTextItemArrayFactory__m_getInstance_3__pOOO&& (this AS _INTEGER6
     DIM l_isLargeEnoughDisplayForBigMenu AS _INTEGER64
     DIM l_command AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73682 AS _INTEGER64
+    DIM jfirst_N73768 AS _INTEGER64
     DIM l_aBoolean AS _INTEGER64
     DIM l_textItemArray AS _INTEGER64
     DIM l_size2 AS _INTEGER64
-    DIM jfirst_N74217 AS _INTEGER64
+    DIM jfirst_N74303 AS _INTEGER64
     l_vector = p_vector
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    l_vectorUtil = VectorUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_getSize_1__hO((l_vectorUtil), (l_vector))
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0(CommandTextItemArrayFactory__uget_list((this)))
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_textItem = 0
-    l_priorityLimit = 7
-    l_displayInfo = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_isLargeEnoughDisplayForBigMenu = (-(((jm_isPortrait_0((l_displayInfo)) <> 0) _ANDALSO (jm_getLastHeight_0((l_displayInfo)) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0))) _ORELSE ((jnot(jm_isPortrait_0((l_displayInfo))) <> 0) _ANDALSO (jm_getLastWidth_0((l_displayInfo)) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0)))))
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jnot((l_isLargeEnoughDisplayForBigMenu)) <> 0) _ANDALSO (l_size > 3)) THEN
-        l_priorityLimit = 3
-    END IF
-    l_command = 0
-    l_index = 0
-    jfirst_N73682 = -1
-    DO
-        IF (NOT jfirst_N73682) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N73682 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_command = jm_elementAt_2__hOI((l_vectorUtil), (l_vector), (l_index))
+        l_vectorUtil = VectorUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_getPriority_0((l_command)) < l_priorityLimit) THEN
-            l_aBoolean = jm_visit_1__hO(CommandTextItemArrayFactory__uget_visitorInterface((this)), (l_command))
+        l_size = jm_getSize_1__hO((l_vectorUtil), (l_vector))
+        IF (jexc <> 0) THEN
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clear_0(CommandTextItemArrayFactory__uget_list((this)))
+        IF (jexc <> 0) THEN
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_textItem = 0
+        l_priorityLimit = 7
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_isLargeEnoughDisplayForBigMenu = (-((((jm_isPortrait_0((l_displayInfo)) <> 0) _ANDALSO (jm_getLastHeight_0((l_displayInfo)) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0)))) _ORELSE (((jnot(jm_isPortrait_0((l_displayInfo))) <> 0) _ANDALSO (jm_getLastWidth_0((l_displayInfo)) >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0))))))
+        IF (jexc <> 0) THEN
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jnot((l_isLargeEnoughDisplayForBigMenu)) <> 0) _ANDALSO (l_size > 3)) THEN
+            l_priorityLimit = 3
+        END IF
+        l_command = 0
+        
+            l_index = 0
+            jfirst_N73768 = -1
+            DO
+                IF (NOT jfirst_N73768) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N73768 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_command = jm_elementAt_2__hOI((l_vectorUtil), (l_vector), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jm_booleanValue_0((l_aBoolean)) <> 0) THEN
-                l_textItem = CommandTextItem__new_5((l_command), LcduiImageItem__sget_LAYOUT_DEFAULT, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), (l_backgroundBasicColor), (l_foregroundBasicColor))
+            IF (jm_getPriority_0((l_command)) < l_priorityLimit) THEN
+                l_aBoolean = jm_visit_1__hO(CommandTextItemArrayFactory__uget_visitorInterface((this)), (l_command))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = jm_add_1__hO(CommandTextItemArrayFactory__uget_list((this)), (l_textItem))
-                IF (jexc <> 0) THEN
-                    EXIT DO
+                IF (jm_booleanValue_0((l_aBoolean)) <> 0) THEN
+                    l_textItem = CommandTextItem__new_5((l_command), LcduiImageItem__sget_LAYOUT_DEFAULT, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), (l_backgroundBasicColor), (l_foregroundBasicColor))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_add_1__hO(CommandTextItemArrayFactory__uget_list((this)), (l_textItem))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                 END IF
             END IF
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_textItemArray = jr_newArray(jm_size_0(CommandTextItemArrayFactory__uget_list((this))))
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size2 = jr_alen((l_textItemArray))
-    l_index = 0
-    jfirst_N74217 = -1
-    DO
-        IF (NOT jfirst_N74217) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N74217 = 0
-        IF (NOT (l_index < l_size2)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_textItemArray), (l_index), jr_aget(jgetf_objectArray(CommandTextItemArrayFactory__uget_list((this))), (l_index)))
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+        l_textItemArray = jr_newArray(jm_size_0(CommandTextItemArrayFactory__uget_list((this))))
+        IF (jexc <> 0) THEN
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_size2 = jr_alen((l_textItemArray))
+        
+            l_index = 0
+            jfirst_N74303 = -1
+            DO
+                IF (NOT jfirst_N74303) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N74303 = 0
+                IF (NOT (l_index < l_size2)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset((l_textItemArray), (l_index), jr_aget(jgetf_objectArray(CommandTextItemArrayFactory__uget_list((this))), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        CommandTextItemArrayFactory__m_getInstance_3__pOOO = l_textItemArray
         EXIT FUNCTION
-    END IF
-    CommandTextItemArrayFactory__m_getInstance_3__pOOO = l_textItemArray
-    EXIT FUNCTION
     CommandTextItemArrayFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

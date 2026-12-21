@@ -66,8 +66,8 @@ FUNCTION SWTRunnableProcessor__new_0&&
 END FUNCTION
 FUNCTION SWTRunnableProcessor__s_getInstance_0&&
     jdis = SWTRunnableProcessor__clinit
-    SWTRunnableProcessor__s_getInstance_0 = SWTRunnableProcessor__sget_instanceR
-    EXIT FUNCTION
+        SWTRunnableProcessor__s_getInstance_0 = SWTRunnableProcessor__sget_instanceR
+        EXIT FUNCTION
     SWTRunnableProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

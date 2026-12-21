@@ -62,8 +62,8 @@ FUNCTION BasicGeographicMapFactory__m_getInstance_5__pOOOOO&& (this AS _INTEGER6
     l_tiledLayerFactoryInterface = p_tiledLayerFactoryInterface
     l_geographicMapCellPositionFactoryInterface = p_geographicMapCellPositionFactoryInterface
     l_geographicMapCellTypeFactory = p_geographicMapCellTypeFactory
-    BasicGeographicMapFactory__m_getInstance_5__pOOOOO = BasicGeographicMap__new_9(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, ji((ji((jm_intValue_0(jm_getId_0((l_raceTrackInfo))) + 100)) + 1))), jm_getName_0((l_raceTrackInfo)), jm_getCellTypeIdToGeographicMapCellTypeArray_0((l_raceTrackData)), jm_getMiniInstance_1__hO((l_tiledLayerFactoryInterface), (l_raceTrackData)), jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0), jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0), (l_geographicMapCellPositionFactoryInterface), GeographicMapCellPositionBaseFactory__new_0, (l_geographicMapCellTypeFactory))
-    EXIT FUNCTION
+        BasicGeographicMapFactory__m_getInstance_5__pOOOOO = BasicGeographicMap__new_9(jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, ji((ji((jm_intValue_0(jm_getId_0((l_raceTrackInfo))) + 100)) + 1))), jm_getName_0((l_raceTrackInfo)), jm_getCellTypeIdToGeographicMapCellTypeArray_0((l_raceTrackData)), jm_getMiniInstance_1__hO((l_tiledLayerFactoryInterface), (l_raceTrackData)), jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0), jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0), (l_geographicMapCellPositionFactoryInterface), GeographicMapCellPositionBaseFactory__new_0, (l_geographicMapCellTypeFactory))
+        EXIT FUNCTION
     BasicGeographicMapFactory__m_getInstance_5__pOOOOO = 0
     EXIT FUNCTION
 END FUNCTION

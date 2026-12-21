@@ -56,12 +56,12 @@ FUNCTION ScreenRepaintUtil__s_repaint_1__pO&& (p_displayable AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     jdis = ScreenRepaintUtil__clinit
     l_displayable = p_displayable
-    l_canvas = l_displayable
-    jdis = jm_repaint_0((l_canvas))
-    IF (jexc <> 0) THEN
-        ScreenRepaintUtil__s_repaint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_canvas = l_displayable
+        jdis = jm_repaint_0((l_canvas))
+        IF (jexc <> 0) THEN
+            ScreenRepaintUtil__s_repaint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ScreenRepaintUtil__s_repaint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

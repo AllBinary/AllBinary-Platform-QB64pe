@@ -36,13 +36,13 @@ FUNCTION ImmutableBasicArrayList__init_2&& (this AS _INTEGER64, p_name AS _INTEG
     DIM l_size AS _INTEGER64
     l_name = p_name
     l_size = p_size
-    jdis = BasicArrayListS__init_1((this), (l_size))
-    IF (jexc <> 0) THEN
-        ImmutableBasicArrayList__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImmutableBasicArrayList__initFields((this))
-    jdis = ImmutableBasicArrayList__uset_name((this), (l_name))
+        jdis = BasicArrayListS__init_1((this), (l_size))
+        IF (jexc <> 0) THEN
+            ImmutableBasicArrayList__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImmutableBasicArrayList__initFields((this))
+        jdis = ImmutableBasicArrayList__uset_name((this), (l_name))
     ImmutableBasicArrayList__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,13 +61,13 @@ END FUNCTION
 FUNCTION ImmutableBasicArrayList__m_add_1__pO&& (this AS _INTEGER64, p_e AS _INTEGER64)
     DIM l_e AS _INTEGER64
     l_e = p_e
-    jdis = ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name((this)), (this))
-    IF (jexc <> 0) THEN
-        ImmutableBasicArrayList__m_add_1__pO = 0
+        jdis = ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name((this)), (this))
+        IF (jexc <> 0) THEN
+            ImmutableBasicArrayList__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        ImmutableBasicArrayList__m_add_1__pO = 1
         EXIT FUNCTION
-    END IF
-    ImmutableBasicArrayList__m_add_1__pO = 1
-    EXIT FUNCTION
     ImmutableBasicArrayList__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,17 +76,17 @@ FUNCTION ImmutableBasicArrayList__m_addAt_2__pIO&& (this AS _INTEGER64, p_index 
     DIM l_element AS _INTEGER64
     l_index = p_index
     l_element = p_element
-    jdis = ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name((this)), (this))
-    IF (jexc <> 0) THEN
-        ImmutableBasicArrayList__m_addAt_2__pIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name((this)), (this))
+        IF (jexc <> 0) THEN
+            ImmutableBasicArrayList__m_addAt_2__pIO = 0
+            EXIT FUNCTION
+        END IF
     ImmutableBasicArrayList__m_addAt_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImmutableBasicArrayList__m_toString_0&& (this AS _INTEGER64)
-    ImmutableBasicArrayList__m_toString_0 = ImmutableBasicArrayList__uget_name((this))
-    EXIT FUNCTION
+        ImmutableBasicArrayList__m_toString_0 = ImmutableBasicArrayList__uget_name((this))
+        EXIT FUNCTION
     ImmutableBasicArrayList__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

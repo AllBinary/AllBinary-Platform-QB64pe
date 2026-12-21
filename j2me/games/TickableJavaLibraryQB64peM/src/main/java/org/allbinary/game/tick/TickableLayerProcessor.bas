@@ -31,12 +31,12 @@ FUNCTION TickableLayerProcessor__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TickableLayerProcessor__init_0&& (this AS _INTEGER64)
-    jdis = LayerProcessor__init_1((this), TickableLayerManager__new_0)
-    IF (jexc <> 0) THEN
-        TickableLayerProcessor__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TickableLayerProcessor__initFields((this))
+        jdis = LayerProcessor__init_1((this), TickableLayerManager__new_0)
+        IF (jexc <> 0) THEN
+            TickableLayerProcessor__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TickableLayerProcessor__initFields((this))
     TickableLayerProcessor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,25 +60,25 @@ FUNCTION TickableLayerProcessor__m_processAt_3__pOOI&& (this AS _INTEGER64, p_al
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerInterface = p_layerInterface
     l_index = p_index
-    l_tickableInterface = l_layerInterface
-    jdis = jm_processTick_1__hO((l_tickableInterface), (l_allBinaryLayerManager))
-    IF (jexc <> 0) THEN
-        TickableLayerProcessor__m_processAt_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
+        l_tickableInterface = l_layerInterface
+        jdis = jm_processTick_1__hO((l_tickableInterface), (l_allBinaryLayerManager))
+        IF (jexc <> 0) THEN
+            TickableLayerProcessor__m_processAt_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
     TickableLayerProcessor__m_processAt_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TickableLayerProcessor__m_isProcessorLayer_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    IF (jm_implmentsTickableInterface_0((l_layerInterface)) <> 0) THEN
-        TickableLayerProcessor__m_isProcessorLayer_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        TickableLayerProcessor__m_isProcessorLayer_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_implmentsTickableInterface_0((l_layerInterface)) <> 0) THEN
+            TickableLayerProcessor__m_isProcessorLayer_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            TickableLayerProcessor__m_isProcessorLayer_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TickableLayerProcessor__m_isProcessorLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

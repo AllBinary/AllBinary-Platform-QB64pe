@@ -63,12 +63,12 @@ FUNCTION NullInputRobot__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__init_0&& (this AS _INTEGER64)
-    jdis = AbstractInputRobot__init_1((this), 0)
-    IF (jexc <> 0) THEN
-        NullInputRobot__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullInputRobot__initFields((this))
+        jdis = AbstractInputRobot__init_1((this), 0)
+        IF (jexc <> 0) THEN
+            NullInputRobot__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullInputRobot__initFields((this))
     NullInputRobot__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,42 +85,42 @@ FUNCTION NullInputRobot__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_getName_0&& (this AS _INTEGER64)
-    NullInputRobot__m_getName_0 = NullInputRobot__sget_NAME
-    EXIT FUNCTION
+        NullInputRobot__m_getName_0 = NullInputRobot__sget_NAME
+        EXIT FUNCTION
     NullInputRobot__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_getHelpSet_0&& (this AS _INTEGER64)
-    NullInputRobot__m_getHelpSet_0 = 0
-    EXIT FUNCTION
+        NullInputRobot__m_getHelpSet_0 = 0
+        EXIT FUNCTION
     NullInputRobot__m_getHelpSet_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_getMousePoint_0&& (this AS _INTEGER64)
-    NullInputRobot__m_getMousePoint_0 = PointFactory__s_getInstance_2__hII(0, 0)
-    EXIT FUNCTION
+        NullInputRobot__m_getMousePoint_0 = PointFactory__s_getInstance_2__hII(0, 0)
+        EXIT FUNCTION
     NullInputRobot__m_getMousePoint_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_keyPress_1__pO&& (this AS _INTEGER64, p_keycode AS _INTEGER64)
     DIM l_keycode AS _INTEGER64
     l_keycode = p_keycode
-    jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("KeyCode: "), jr_strOf((l_keycode))), (this), jr_str("keyPress"))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_keyPress_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("KeyCode: "), jr_strOf((l_keycode))), (this), jr_str("keyPress"))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_keyPress_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_keyPress_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_keyRelease_1__pO&& (this AS _INTEGER64, p_keycode AS _INTEGER64)
     DIM l_keycode AS _INTEGER64
     l_keycode = p_keycode
-    jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("KeyCode: "), jr_strOf((l_keycode))), (this), jr_str("keyRelease"))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_keyRelease_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("KeyCode: "), jr_strOf((l_keycode))), (this), jr_str("keyRelease"))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_keyRelease_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_keyRelease_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -129,41 +129,41 @@ FUNCTION NullInputRobot__m_mouseMove_2__pOO&& (this AS _INTEGER64, p_x AS _INTEG
     DIM l_y AS _INTEGER64
     l_x = p_x
     l_y = p_y
-    jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("X: "), jr_strOf((l_x))), jr_str(" Y: ")), jr_strOf((l_y))), (this), jr_str("mouseMove"))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_mouseMove_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("X: "), jr_strOf((l_x))), jr_str(" Y: ")), jr_strOf((l_y))), (this), jr_str("mouseMove"))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_mouseMove_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_mouseMove_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_mousePress_1__pO&& (this AS _INTEGER64, p_buttons AS _INTEGER64)
     DIM l_buttons AS _INTEGER64
     l_buttons = p_buttons
-    jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("Buttons: "), jr_strOf((l_buttons))), (this), jr_str("mousePress"))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_mousePress_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("Buttons: "), jr_strOf((l_buttons))), (this), jr_str("mousePress"))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_mousePress_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_mousePress_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_mouseRelease_1__pO&& (this AS _INTEGER64, p_buttons AS _INTEGER64)
     DIM l_buttons AS _INTEGER64
     l_buttons = p_buttons
-    jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("Buttons: "), jr_strOf((l_buttons))), (this), jr_str("mouseRelease"))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_mouseRelease_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(NullInputRobot__uget_logUtil((this)), jr_concat(jr_str("Buttons: "), jr_strOf((l_buttons))), (this), jr_str("mouseRelease"))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_mouseRelease_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_mouseRelease_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_createScreenCapture_1__pO&& (this AS _INTEGER64, p_screenRect AS _INTEGER64)
     DIM l_screenRect AS _INTEGER64
     l_screenRect = p_screenRect
-    NullInputRobot__m_createScreenCapture_1__pO = 0
-    EXIT FUNCTION
+        NullInputRobot__m_createScreenCapture_1__pO = 0
+        EXIT FUNCTION
     NullInputRobot__m_createScreenCapture_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -174,8 +174,8 @@ FUNCTION NullInputRobot__m_delay_1__pO&& (this AS _INTEGER64, p_ms AS _INTEGER64
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_getAutoDelay_0&& (this AS _INTEGER64)
-    NullInputRobot__m_getAutoDelay_0 = ((-1))
-    EXIT FUNCTION
+        NullInputRobot__m_getAutoDelay_0 = (-1)
+        EXIT FUNCTION
     NullInputRobot__m_getAutoDelay_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -184,14 +184,14 @@ FUNCTION NullInputRobot__m_getPixelColor_2__pOO&& (this AS _INTEGER64, p_x AS _I
     DIM l_y AS _INTEGER64
     l_x = p_x
     l_y = p_y
-    NullInputRobot__m_getPixelColor_2__pOO = 0
-    EXIT FUNCTION
+        NullInputRobot__m_getPixelColor_2__pOO = 0
+        EXIT FUNCTION
     NullInputRobot__m_getPixelColor_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_isAutoWaitForIdle_0&& (this AS _INTEGER64)
-    NullInputRobot__m_isAutoWaitForIdle_0 = 0
-    EXIT FUNCTION
+        NullInputRobot__m_isAutoWaitForIdle_0 = 0
+        EXIT FUNCTION
     NullInputRobot__m_isAutoWaitForIdle_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -214,8 +214,8 @@ FUNCTION NullInputRobot__m_setAutoWaitForIdle_1__pZ&& (this AS _INTEGER64, p_isO
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_toString_0&& (this AS _INTEGER64)
-    NullInputRobot__m_toString_0 = jr_str("DirectXWindowsInputRobot")
-    EXIT FUNCTION
+        NullInputRobot__m_toString_0 = jr_str("DirectXWindowsInputRobot")
+        EXIT FUNCTION
     NullInputRobot__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -226,22 +226,22 @@ END FUNCTION
 FUNCTION NullInputRobot__m_mouseMove_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
-    jdis = AbstractInputRobot__m_mouseMove_1__hO((this), (l_point))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_mouseMove_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AbstractInputRobot__m_mouseMove_1__hO((this), (l_point))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_mouseMove_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_mouseMove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullInputRobot__m_mouseMoveToTarget_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-    jdis = AbstractInputRobot__m_mouseMoveToTarget_1__hO((this), (l_rectangle))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_mouseMoveToTarget_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AbstractInputRobot__m_mouseMoveToTarget_1__hO((this), (l_rectangle))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_mouseMoveToTarget_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_mouseMoveToTarget_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -252,11 +252,11 @@ FUNCTION NullInputRobot__m_mouseMoveToTarget_3__pOOO&& (this AS _INTEGER64, p_re
     l_rectangle = p_rectangle
     l_x = p_x
     l_y = p_y
-    jdis = AbstractInputRobot__m_mouseMoveToTarget_3__hOOO((this), (l_rectangle), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        NullInputRobot__m_mouseMoveToTarget_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AbstractInputRobot__m_mouseMoveToTarget_3__hOOO((this), (l_rectangle), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            NullInputRobot__m_mouseMoveToTarget_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     NullInputRobot__m_mouseMoveToTarget_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

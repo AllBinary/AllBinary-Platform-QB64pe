@@ -40,7 +40,7 @@ FUNCTION ShapeType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ShapeType__initFields((this))
-    jdis = ShapeType__uset_name((this), (l_name))
+        jdis = ShapeType__uset_name((this), (l_name))
     ShapeType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION ShapeType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ShapeType__m_getName_0&& (this AS _INTEGER64)
-    ShapeType__m_getName_0 = ShapeType__uget_name((this))
-    EXIT FUNCTION
+        ShapeType__m_getName_0 = ShapeType__uget_name((this))
+        EXIT FUNCTION
     ShapeType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

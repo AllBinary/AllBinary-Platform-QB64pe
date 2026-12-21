@@ -45,7 +45,7 @@ FUNCTION LockablePaintable__init_1&& (this AS _INTEGER64, p_lockedIndex AS _INTE
         EXIT FUNCTION
     END IF
     jdis = LockablePaintable__initFields((this))
-    jdis = LockablePaintable__uset_lockedIndex((this), (l_lockedIndex))
+        jdis = LockablePaintable__uset_lockedIndex((this), (l_lockedIndex))
     LockablePaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,25 +70,25 @@ FUNCTION LockablePaintable__m_paint_4__pOIII&& (this AS _INTEGER64, p_graphics A
     l_currentIndex = p_currentIndex
     l_x = p_x
     l_y = p_y
-    IF ((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (l_currentIndex >= jm_getLockedIndex_0((this)))) THEN
-        jdis = jm_paintXY_3__hOII(jm_getAnimation_0((this)), (l_graphics), (l_x), (l_y))
-        IF (jexc <> 0) THEN
-            LockablePaintable__m_paint_4__pOIII = 0
-            EXIT FUNCTION
+        IF ((jm_isLocked_0(LockedUtil__s_getInstance_0) <> 0) _ANDALSO (l_currentIndex >= jm_getLockedIndex_0((this)))) THEN
+            jdis = jm_paintXY_3__hOII(jm_getAnimation_0((this)), (l_graphics), (l_x), (l_y))
+            IF (jexc <> 0) THEN
+                LockablePaintable__m_paint_4__pOIII = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     LockablePaintable__m_paint_4__pOIII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockablePaintable__m_getLockedIndex_0&& (this AS _INTEGER64)
-    LockablePaintable__m_getLockedIndex_0 = LockablePaintable__uget_lockedIndex((this))
-    EXIT FUNCTION
+        LockablePaintable__m_getLockedIndex_0 = LockablePaintable__uget_lockedIndex((this))
+        EXIT FUNCTION
     LockablePaintable__m_getLockedIndex_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockablePaintable__m_getAnimation_0&& (this AS _INTEGER64)
-    LockablePaintable__m_getAnimation_0 = LockablePaintable__uget_animation((this))
-    EXIT FUNCTION
+        LockablePaintable__m_getAnimation_0 = LockablePaintable__uget_animation((this))
+        EXIT FUNCTION
     LockablePaintable__m_getAnimation_0 = 0
     EXIT FUNCTION
 END FUNCTION

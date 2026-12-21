@@ -54,26 +54,26 @@ FUNCTION AdvertisementProduct__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementProduct__m_getType_0&& (this AS _INTEGER64)
-    AdvertisementProduct__m_getType_0 = AdvertisementProduct__uget_type((this))
-    EXIT FUNCTION
+        AdvertisementProduct__m_getType_0 = AdvertisementProduct__uget_type((this))
+        EXIT FUNCTION
     AdvertisementProduct__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementProduct__m_getLink_0&& (this AS _INTEGER64)
-    AdvertisementProduct__m_getLink_0 = AdvertisementProduct__uget_link((this))
-    EXIT FUNCTION
+        AdvertisementProduct__m_getLink_0 = AdvertisementProduct__uget_link((this))
+        EXIT FUNCTION
     AdvertisementProduct__m_getLink_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementProduct__m_getNumber_0&& (this AS _INTEGER64)
-    AdvertisementProduct__m_getNumber_0 = AdvertisementProduct__uget_number((this))
-    EXIT FUNCTION
+        AdvertisementProduct__m_getNumber_0 = AdvertisementProduct__uget_number((this))
+        EXIT FUNCTION
     AdvertisementProduct__m_getNumber_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementProduct__m_getTwoDimensionalConstraint_0&& (this AS _INTEGER64)
-    AdvertisementProduct__m_getTwoDimensionalConstraint_0 = AdvertisementProduct__uget_constraint((this))
-    EXIT FUNCTION
+        AdvertisementProduct__m_getTwoDimensionalConstraint_0 = AdvertisementProduct__uget_constraint((this))
+        EXIT FUNCTION
     AdvertisementProduct__m_getTwoDimensionalConstraint_0 = 0
     EXIT FUNCTION
 END FUNCTION

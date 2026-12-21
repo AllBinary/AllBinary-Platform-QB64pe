@@ -40,11 +40,11 @@ FUNCTION InputAutomationConfigurationModuleChangeEvent__init_1&& (this AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = InputAutomationConfigurationModuleChangeEvent__initFields((this))
-    jdis = jm_setInputAutomationModuleConfiguration_1__hO((this), (l_inputAutomationModuleConfiguration))
-    IF (jexc <> 0) THEN
-        InputAutomationConfigurationModuleChangeEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setInputAutomationModuleConfiguration_1__hO((this), (l_inputAutomationModuleConfiguration))
+        IF (jexc <> 0) THEN
+            InputAutomationConfigurationModuleChangeEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationConfigurationModuleChangeEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,15 +61,15 @@ FUNCTION InputAutomationConfigurationModuleChangeEvent__new_1&& (p_inputAutomati
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationConfigurationModuleChangeEvent__m_getInputAutomationModuleConfiguration_0&& (this AS _INTEGER64)
-    InputAutomationConfigurationModuleChangeEvent__m_getInputAutomationModuleConfiguration_0 = InputAutomationConfigurationModuleChangeEvent__uget_inputAutomationModuleConfiguration((this))
-    EXIT FUNCTION
+        InputAutomationConfigurationModuleChangeEvent__m_getInputAutomationModuleConfiguration_0 = InputAutomationConfigurationModuleChangeEvent__uget_inputAutomationModuleConfiguration((this))
+        EXIT FUNCTION
     InputAutomationConfigurationModuleChangeEvent__m_getInputAutomationModuleConfiguration_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationConfigurationModuleChangeEvent__m_setInputAutomationModuleConfiguration_1__pO&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
-    jdis = InputAutomationConfigurationModuleChangeEvent__uset_inputAutomationModuleConfiguration((this), (l_inputAutomationModuleConfiguration))
+        jdis = InputAutomationConfigurationModuleChangeEvent__uset_inputAutomationModuleConfiguration((this), (l_inputAutomationModuleConfiguration))
     InputAutomationConfigurationModuleChangeEvent__m_setInputAutomationModuleConfiguration_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

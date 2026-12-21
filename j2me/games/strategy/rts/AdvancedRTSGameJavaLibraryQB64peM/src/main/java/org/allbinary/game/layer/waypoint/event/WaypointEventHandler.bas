@@ -57,12 +57,12 @@ FUNCTION WaypointEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventOb
     DIM l_waypointEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_waypointEventListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onWaypointEvent_1__hO((l_waypointEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        WaypointEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_waypointEventListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onWaypointEvent_1__hO((l_waypointEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            WaypointEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     WaypointEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

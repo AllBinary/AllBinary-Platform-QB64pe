@@ -56,8 +56,8 @@ FUNCTION MirrorImageUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION MirrorImageUtil__s_getInstance_0&&
     jdis = MirrorImageUtil__clinit
-    MirrorImageUtil__s_getInstance_0 = MirrorImageUtil__sget_instance
-    EXIT FUNCTION
+        MirrorImageUtil__s_getInstance_0 = MirrorImageUtil__sget_instance
+        EXIT FUNCTION
     MirrorImageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,77 +94,77 @@ FUNCTION MirrorImageUtil__m_getImage_3__pOZZ&& (this AS _INTEGER64, p_bufferedIm
     l_bufferedImage = p_bufferedImage
     l_verticle = p_verticle
     l_horizontal = p_horizontal
-    jdis = jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil((this)), jr_str("Starting"), (this), jr_str("getImage"))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImage_3__pOZZ = 0
+        jdis = jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil((this)), jr_str("Starting"), (this), jr_str("getImage"))
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        l_newBufferedImage = jm_create_2__hUU(MirrorImageUtil__uget_imageUtil((this)), jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0))
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        l_g = jm_createGraphics_0((l_newBufferedImage))
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_verticle <> 0) THEN
+            l_tx = AffineTransform__s_getScaleInstance_2__hII(1, (-1))
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_translate_2__hIU((l_tx), 0, ji((0 - jm_getHeight_1__hN((l_bufferedImage), 0))))
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+            l_op = AffineTransformOp__new_2((l_tx), AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR)
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+            l_bufferedImage = jm_filter_2__hON((l_op), (l_bufferedImage), 0)
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (l_horizontal <> 0) THEN
+            l_tx = AffineTransform__s_getScaleInstance_2__hII((-1), 1)
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_translate_2__hUI((l_tx), ji((0 - jm_getWidth_1__hN((l_bufferedImage), 0))), 0)
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+            l_op = AffineTransformOp__new_2((l_tx), AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR)
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+            l_bufferedImage = jm_filter_2__hON((l_op), (l_bufferedImage), 0)
+            IF (jexc <> 0) THEN
+                MirrorImageUtil__m_getImage_3__pOZZ = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_drawImage_6__hOIIUUN((l_g), (l_bufferedImage), 0, 0, jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0), 0)
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_dispose_0((l_g))
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImage_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        MirrorImageUtil__m_getImage_3__pOZZ = l_newBufferedImage
         EXIT FUNCTION
-    END IF
-    l_newBufferedImage = jm_create_2__hUU(MirrorImageUtil__uget_imageUtil((this)), jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImage_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_g = jm_createGraphics_0((l_newBufferedImage))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImage_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_verticle <> 0) THEN
-        l_tx = AffineTransform__s_getScaleInstance_2__hII(1, ((-1)))
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_translate_2__hIU((l_tx), 0, ji((0 - jm_getHeight_1__hN((l_bufferedImage), 0))))
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-        l_op = AffineTransformOp__new_2((l_tx), AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR)
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-        l_bufferedImage = jm_filter_2__hON((l_op), (l_bufferedImage), 0)
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (l_horizontal <> 0) THEN
-        l_tx = AffineTransform__s_getScaleInstance_2__hII(((-1)), 1)
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_translate_2__hUI((l_tx), ji((0 - jm_getWidth_1__hN((l_bufferedImage), 0))), 0)
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-        l_op = AffineTransformOp__new_2((l_tx), AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR)
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-        l_bufferedImage = jm_filter_2__hON((l_op), (l_bufferedImage), 0)
-        IF (jexc <> 0) THEN
-            MirrorImageUtil__m_getImage_3__pOZZ = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_drawImage_6__hOIIUUN((l_g), (l_bufferedImage), 0, 0, jm_getWidth_1__hN((l_bufferedImage), 0), jm_getHeight_1__hN((l_bufferedImage), 0), 0)
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImage_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_dispose_0((l_g))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImage_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    MirrorImageUtil__m_getImage_3__pOZZ = l_newBufferedImage
-    EXIT FUNCTION
     MirrorImageUtil__m_getImage_3__pOZZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -187,78 +187,80 @@ FUNCTION MirrorImageUtil__m_getImages_3__pOZZ&& (this AS _INTEGER64, p_bufferedI
     l_bufferedImage = p_bufferedImage
     l_verticle = p_verticle
     l_horizontal = p_horizontal
-    l_width = jm_getWidth_0((l_bufferedImage))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImages_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_height = jm_getHeight_0((l_bufferedImage))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImages_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_cellHeight = l_height
-    l_cellWidth = l_height
-    l_numberOfFramesPerOrientation = jidiv((l_width), (l_cellWidth))
-    l_numberOfFrames = l_numberOfFramesPerOrientation
-    IF (l_verticle <> 0) THEN
-        l_numberOfFrames = ji((l_numberOfFrames * 2))
-    END IF
-    IF (l_horizontal <> 0) THEN
-        l_numberOfFrames = ji((l_numberOfFrames * 2))
-    END IF
-    jdis = jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong((l_numberOfFramesPerOrientation))), jr_str(" numberOfFrames: ")), jr_strOfLong((l_numberOfFrames))), (this), jr_str("getImages"))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImages_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_bufferedImageArray = jr_newArray((l_numberOfFrames))
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImages_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_y = 0
-    l_index = 0
-    jfirst_N70448 = -1
-    DO
-        IF (NOT jfirst_N70448) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70448 = 0
-        IF (NOT (l_index < l_numberOfFramesPerOrientation)) THEN
-            EXIT DO
-        END IF
-        l_x = ji((l_index * l_cellWidth))
-        jdis = jr_aset((l_bufferedImageArray), (l_index), jm_getSubimage_4__hIIII((l_bufferedImage), (l_x), (l_y), (l_cellWidth), (l_cellHeight)))
+        l_width = jm_getWidth_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            EXIT DO
+            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImages_3__pOZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N70646 = -1
-    DO
-        IF (NOT jfirst_N70646) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70646 = 0
-        IF (NOT (l_index < l_numberOfFramesPerOrientation)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_bufferedImageArray), ji((l_index + l_numberOfFramesPerOrientation)), jm_getImage_3__hOZZ((this), jr_aget((l_bufferedImageArray), (l_index)), (l_verticle), (l_horizontal)))
+        l_height = jm_getHeight_0((l_bufferedImage))
         IF (jexc <> 0) THEN
-            EXIT DO
+            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MirrorImageUtil__m_getImages_3__pOZZ = 0
+        l_cellHeight = l_height
+        l_cellWidth = l_height
+        l_numberOfFramesPerOrientation = jidiv((l_width), (l_cellWidth))
+        l_numberOfFrames = l_numberOfFramesPerOrientation
+        IF (l_verticle <> 0) THEN
+            l_numberOfFrames = ji((l_numberOfFrames * 2))
+        END IF
+        IF (l_horizontal <> 0) THEN
+            l_numberOfFrames = ji((l_numberOfFrames * 2))
+        END IF
+        jdis = jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil((this)), jr_concat(jr_concat(jr_concat(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong((l_numberOfFramesPerOrientation))), jr_str(" numberOfFrames: ")), jr_strOfLong((l_numberOfFrames))), (this), jr_str("getImages"))
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        l_bufferedImageArray = jr_newArray((l_numberOfFrames))
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        l_y = 0
+        
+            l_index = 0
+            jfirst_N70448 = -1
+            DO
+                IF (NOT jfirst_N70448) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70448 = 0
+                IF (NOT (l_index < l_numberOfFramesPerOrientation)) THEN
+                    EXIT DO
+                END IF
+            l_x = ji((l_index * l_cellWidth))
+            jdis = jr_aset((l_bufferedImageArray), (l_index), jm_getSubimage_4__hIIII((l_bufferedImage), (l_x), (l_y), (l_cellWidth), (l_cellHeight)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N70646 = -1
+            DO
+                IF (NOT jfirst_N70646) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70646 = 0
+                IF (NOT (l_index < l_numberOfFramesPerOrientation)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset((l_bufferedImageArray), ji((l_index + l_numberOfFramesPerOrientation)), jm_getImage_3__hOZZ((this), jr_aget((l_bufferedImageArray), (l_index)), (l_verticle), (l_horizontal)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            MirrorImageUtil__m_getImages_3__pOZZ = 0
+            EXIT FUNCTION
+        END IF
+        MirrorImageUtil__m_getImages_3__pOZZ = l_bufferedImageArray
         EXIT FUNCTION
-    END IF
-    MirrorImageUtil__m_getImages_3__pOZZ = l_bufferedImageArray
-    EXIT FUNCTION
     MirrorImageUtil__m_getImages_3__pOZZ = 0
     EXIT FUNCTION
 END FUNCTION

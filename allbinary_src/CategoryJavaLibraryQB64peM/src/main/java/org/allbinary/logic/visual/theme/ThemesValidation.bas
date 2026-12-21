@@ -38,11 +38,11 @@ FUNCTION ThemesValidation__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ThemesValidation__initFields((this))
-    jdis = ThemesValidation__uset_themeVector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        ThemesValidation__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ThemesValidation__uset_themeVector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            ThemesValidation__init_0 = 0
+            EXIT FUNCTION
+        END IF
     ThemesValidation__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,28 +107,28 @@ FUNCTION ThemesValidation__new_b_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemesValidation__m_isValid_0&& (this AS _INTEGER64)
-    ThemesValidation__m_isValid_0 = 1
-    EXIT FUNCTION
+        ThemesValidation__m_isValid_0 = 1
+        EXIT FUNCTION
     ThemesValidation__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemesValidation__m_validationInfo_0&& (this AS _INTEGER64)
-    ThemesValidation__m_validationInfo_0 = 0
-    EXIT FUNCTION
+        ThemesValidation__m_validationInfo_0 = 0
+        EXIT FUNCTION
     ThemesValidation__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemesValidation__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    ThemesValidation__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        ThemesValidation__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     ThemesValidation__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemesValidation__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    ThemesValidation__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        ThemesValidation__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     ThemesValidation__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -137,44 +137,45 @@ FUNCTION ThemesValidation__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document A
     DIM l_node AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N68921 AS _INTEGER64
+    DIM jfirst_N70219 AS _INTEGER64
     DIM l_themeDomNodeInterface AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), jgetf_NAME(ThemesData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        ThemesValidation__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(ThemesValidation__uget_themeVector((this)))
-    IF (jexc <> 0) THEN
-        ThemesValidation__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N68921 = -1
-    DO
-        IF (NOT jfirst_N68921) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N68921 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_themeDomNodeInterface = jm_get_1__hI(ThemesValidation__uget_themeVector((this)), (l_i))
+        l_node = jm_createElement_1__hS((l_document), jgetf_NAME(ThemesData__s_getInstance_0))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ThemesValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_themeDomNodeInterface), (l_document)))
+        l_size = jm_size_0(ThemesValidation__uget_themeVector((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ThemesValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ThemesValidation__m_toXmlNode_1__pO = 0
+        
+            l_i = 0
+            jfirst_N70219 = -1
+            DO
+                IF (NOT jfirst_N70219) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N70219 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_themeDomNodeInterface = jm_get_1__hI(ThemesValidation__uget_themeVector((this)), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hU((l_node), jm_toXmlNode_1__hO((l_themeDomNodeInterface), (l_document)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ThemesValidation__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        ThemesValidation__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    ThemesValidation__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     ThemesValidation__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

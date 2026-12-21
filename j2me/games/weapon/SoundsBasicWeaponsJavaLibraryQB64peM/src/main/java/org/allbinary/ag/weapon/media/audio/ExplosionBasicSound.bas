@@ -44,12 +44,12 @@ FUNCTION ExplosionBasicSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ExplosionBasicSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/explosion.wav"))
-    IF (jexc <> 0) THEN
-        ExplosionBasicSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ExplosionBasicSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/explosion.wav"))
+        IF (jexc <> 0) THEN
+            ExplosionBasicSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ExplosionBasicSound__initFields((this))
     ExplosionBasicSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION ExplosionBasicSound__new_0&&
 END FUNCTION
 FUNCTION ExplosionBasicSound__s_getInstance_0&&
     jdis = ExplosionBasicSound__clinit
-    ExplosionBasicSound__s_getInstance_0 = ExplosionBasicSound__sget_soundInterface
-    EXIT FUNCTION
+        ExplosionBasicSound__s_getInstance_0 = ExplosionBasicSound__sget_soundInterface
+        EXIT FUNCTION
     ExplosionBasicSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

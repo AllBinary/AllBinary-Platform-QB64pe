@@ -45,25 +45,25 @@ FUNCTION RightTouchInputToGameKeyEventAction__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION RightTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = RightTouchInputToGameKeyEventAction__clinit
-    IF (RightTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = RightTouchInputToGameKeyEventAction__sset_instance(RightTouchInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            RightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (RightTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = RightTouchInputToGameKeyEventAction__sset_instance(RightTouchInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                RightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    RightTouchInputToGameKeyEventAction__s_getInstance_0 = RightTouchInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        RightTouchInputToGameKeyEventAction__s_getInstance_0 = RightTouchInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     RightTouchInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RightTouchInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Right Action"), jgetf_RIGHT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        RightTouchInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RightTouchInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Right Action"), jgetf_RIGHT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            RightTouchInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RightTouchInputToGameKeyEventAction__initFields((this))
     RightTouchInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

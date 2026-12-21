@@ -45,25 +45,25 @@ FUNCTION RightOrientationInputToGameKeyEventAction__initFields&& (this AS _INTEG
 END FUNCTION
 FUNCTION RightOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = RightOrientationInputToGameKeyEventAction__clinit
-    IF (RightOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = RightOrientationInputToGameKeyEventAction__sset_instance(RightOrientationInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            RightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (RightOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = RightOrientationInputToGameKeyEventAction__sset_instance(RightOrientationInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                RightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    RightOrientationInputToGameKeyEventAction__s_getInstance_0 = RightOrientationInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        RightOrientationInputToGameKeyEventAction__s_getInstance_0 = RightOrientationInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     RightOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RightOrientationInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Right Action"), jgetf_RIGHT(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        RightOrientationInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RightOrientationInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Right Action"), jgetf_RIGHT(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            RightOrientationInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RightOrientationInputToGameKeyEventAction__initFields((this))
     RightOrientationInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

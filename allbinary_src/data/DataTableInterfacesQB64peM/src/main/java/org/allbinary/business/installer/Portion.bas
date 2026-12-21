@@ -40,16 +40,16 @@ FUNCTION Portion__init_1&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Portion__initFields((this))
-    jdis = Portion__uset_current((this), jm_get_1__hS((l_hashMap), jr_str("current")))
-    IF (jexc <> 0) THEN
-        Portion__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Portion__uset_total((this), jm_get_1__hS((l_hashMap), jr_str("total")))
-    IF (jexc <> 0) THEN
-        Portion__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Portion__uset_current((this), jm_get_1__hS((l_hashMap), jr_str("current")))
+        IF (jexc <> 0) THEN
+            Portion__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Portion__uset_total((this), jm_get_1__hS((l_hashMap), jr_str("total")))
+        IF (jexc <> 0) THEN
+            Portion__init_1 = 0
+            EXIT FUNCTION
+        END IF
     Portion__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,14 +66,14 @@ FUNCTION Portion__new_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Portion__m_getCurrent_0&& (this AS _INTEGER64)
-    Portion__m_getCurrent_0 = Portion__uget_current((this))
-    EXIT FUNCTION
+        Portion__m_getCurrent_0 = Portion__uget_current((this))
+        EXIT FUNCTION
     Portion__m_getCurrent_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Portion__m_getTotal_0&& (this AS _INTEGER64)
-    Portion__m_getTotal_0 = Portion__uget_total((this))
-    EXIT FUNCTION
+        Portion__m_getTotal_0 = Portion__uget_total((this))
+        EXIT FUNCTION
     Portion__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION

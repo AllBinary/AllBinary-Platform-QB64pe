@@ -44,12 +44,12 @@ FUNCTION GameYouWinSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameYouWinSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/youwin.wav"))
-    IF (jexc <> 0) THEN
-        GameYouWinSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameYouWinSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/youwin.wav"))
+        IF (jexc <> 0) THEN
+            GameYouWinSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameYouWinSound__initFields((this))
     GameYouWinSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION GameYouWinSound__new_0&&
 END FUNCTION
 FUNCTION GameYouWinSound__s_getInstance_0&&
     jdis = GameYouWinSound__clinit
-    GameYouWinSound__s_getInstance_0 = GameYouWinSound__sget_soundInterface
-    EXIT FUNCTION
+        GameYouWinSound__s_getInstance_0 = GameYouWinSound__sget_soundInterface
+        EXIT FUNCTION
     GameYouWinSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

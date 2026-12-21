@@ -65,33 +65,33 @@ FUNCTION InventoryHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_h
     DIM l_commonStrings AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    DO
-        InventoryHelperFactory__m_getInstance_2__pOO = InventoryHelper__new_2((l_hashMap), (l_pageContext))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                InventoryHelperFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
+        DO
+            InventoryHelperFactory__m_getInstance_2__pOO = InventoryHelper__new_2((l_hashMap), (l_pageContext))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    InventoryHelperFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(InventoryHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    InventoryHelperFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            jdis = jm_put_4__hSOSU(InventoryHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-            IF (jexc <> 0) THEN
-                InventoryHelperFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
+            InventoryHelperFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        InventoryHelperFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        InventoryHelperFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            InventoryHelperFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     InventoryHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

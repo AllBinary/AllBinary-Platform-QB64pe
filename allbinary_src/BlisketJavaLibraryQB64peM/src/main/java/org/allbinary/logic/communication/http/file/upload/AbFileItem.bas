@@ -54,9 +54,9 @@ FUNCTION AbFileItem__init_3&& (this AS _INTEGER64, p_name AS _INTEGER64, p_field
         EXIT FUNCTION
     END IF
     jdis = AbFileItem__initFields((this))
-    jdis = AbFileItem__uset_name((this), (l_name))
-    jdis = AbFileItem__uset_fieldName((this), (l_fieldName))
-    jdis = AbFileItem__uset_byteArray((this), (l_byteArray))
+        jdis = AbFileItem__uset_name((this), (l_name))
+        jdis = AbFileItem__uset_fieldName((this), (l_fieldName))
+        jdis = AbFileItem__uset_byteArray((this), (l_byteArray))
     AbFileItem__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,131 +73,131 @@ FUNCTION AbFileItem__new_3&& (p_name AS _INTEGER64, p_fieldName AS _INTEGER64, p
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getInputStream_0&& (this AS _INTEGER64)
-    jdis = jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbFileItem__m_getInputStream_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbFileItem__m_getInputStream_0 = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_getInputStream_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getContentType_0&& (this AS _INTEGER64)
-    AbFileItem__m_getContentType_0 = 0
-    EXIT FUNCTION
+        AbFileItem__m_getContentType_0 = 0
+        EXIT FUNCTION
     AbFileItem__m_getContentType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getName_0&& (this AS _INTEGER64)
-    AbFileItem__m_getName_0 = AbFileItem__uget_name((this))
-    EXIT FUNCTION
+        AbFileItem__m_getName_0 = AbFileItem__uget_name((this))
+        EXIT FUNCTION
     AbFileItem__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_isInMemory_0&& (this AS _INTEGER64)
-    AbFileItem__m_isInMemory_0 = 1
-    EXIT FUNCTION
+        AbFileItem__m_isInMemory_0 = 1
+        EXIT FUNCTION
     AbFileItem__m_isInMemory_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getSize_0&& (this AS _INTEGER64)
-    AbFileItem__m_getSize_0 = jr_alen(AbFileItem__uget_byteArray((this)))
-    EXIT FUNCTION
+        AbFileItem__m_getSize_0 = jr_alen(AbFileItem__uget_byteArray((this)))
+        EXIT FUNCTION
     AbFileItem__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_get_0&& (this AS _INTEGER64)
-    AbFileItem__m_get_0 = AbFileItem__uget_byteArray((this))
-    EXIT FUNCTION
+        AbFileItem__m_get_0 = AbFileItem__uget_byteArray((this))
+        EXIT FUNCTION
     AbFileItem__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getString_1__pS&& (this AS _INTEGER64, p_encoding AS _INTEGER64)
     DIM l_encoding AS _INTEGER64
     l_encoding = p_encoding
-    AbFileItem__m_getString_1__pS = jr_newString1(AbFileItem__uget_byteArray((this)))
-    EXIT FUNCTION
+        AbFileItem__m_getString_1__pS = jr_newString1(AbFileItem__uget_byteArray((this)))
+        EXIT FUNCTION
     AbFileItem__m_getString_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getString_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        AbFileItem__m_getString_0 = jm_getString_1__hA(FileItemUtil__s_getInstance_0, AbFileItem__uget_byteArray((this)))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(AbFileItem__uget_logUtil((this)), jgetf_EXCEPTION(AbFileItem__uget_commonStrings((this))), (this), jr_str("getString"), (l_e))
-            IF (jexc <> 0) THEN
-                AbFileItem__m_getString_0 = 0
-                EXIT FUNCTION
+        DO
+            AbFileItem__m_getString_0 = jm_getString_1__hA(FileItemUtil__s_getInstance_0, AbFileItem__uget_byteArray((this)))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(AbFileItem__uget_logUtil((this)), jgetf_EXCEPTION(AbFileItem__uget_commonStrings((this))), (this), jr_str("getString"), (l_e))
+                IF (jexc <> 0) THEN
+                    AbFileItem__m_getString_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            AbFileItem__m_getString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            EXIT FUNCTION
         END IF
-        AbFileItem__m_getString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AbFileItem__m_getString_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            AbFileItem__m_getString_0 = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_getString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_write_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbFileItem__m_write_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbFileItem__m_write_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_write_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_write_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbFileItem__m_write_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbFileItem__m_write_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_write_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_delete_0&& (this AS _INTEGER64)
-    jdis = ForcedLogUtil__s_log_2__hSS(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this))), jr_str("delete()"))
-    IF (jexc <> 0) THEN
-        AbFileItem__m_delete_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSS(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this))), jr_str("delete()"))
+        IF (jexc <> 0) THEN
+            AbFileItem__m_delete_0 = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_delete_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getFieldName_0&& (this AS _INTEGER64)
-    AbFileItem__m_getFieldName_0 = AbFileItem__uget_fieldName((this))
-    EXIT FUNCTION
+        AbFileItem__m_getFieldName_0 = AbFileItem__uget_fieldName((this))
+        EXIT FUNCTION
     AbFileItem__m_getFieldName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_setFieldName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = AbFileItem__uset_fieldName((this), (l_name))
+        jdis = AbFileItem__uset_fieldName((this), (l_name))
     AbFileItem__m_setFieldName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_isFormField_0&& (this AS _INTEGER64)
-    IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, AbFileItem__uget_fieldName((this))) <> 0) THEN
-        AbFileItem__m_isFormField_0 = 0
-        EXIT FUNCTION
-    ELSE
-        AbFileItem__m_isFormField_0 = 1
-        EXIT FUNCTION
-    END IF
+        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, AbFileItem__uget_fieldName((this))) <> 0) THEN
+            AbFileItem__m_isFormField_0 = 0
+            EXIT FUNCTION
+        ELSE
+            AbFileItem__m_isFormField_0 = 1
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_isFormField_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -208,31 +208,31 @@ FUNCTION AbFileItem__m_setFormField_1__pZ&& (this AS _INTEGER64, p_state AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getOutputStream_0&& (this AS _INTEGER64)
-    jdis = jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbFileItem__m_getOutputStream_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbFileItem__m_getOutputStream_0 = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_getOutputStream_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_getHeaders_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbFileItem__m_getHeaders_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbFileItem__m_getHeaders_0 = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_getHeaders_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbFileItem__m_setHeaders_1__pO&& (this AS _INTEGER64, p_fih AS _INTEGER64)
     DIM l_fih AS _INTEGER64
     l_fih = p_fih
-    jdis = jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbFileItem__m_setHeaders_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbFileItem__m_setHeaders_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AbFileItem__m_setHeaders_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

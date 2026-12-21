@@ -39,15 +39,15 @@ FUNCTION KotlinUtil__new_0&&
 END FUNCTION
 FUNCTION KotlinUtil__s_isKotlin_0&&
     jdis = KotlinUtil__clinit
-    KotlinUtil__s_isKotlin_0 = 0
-    EXIT FUNCTION
+        KotlinUtil__s_isKotlin_0 = 0
+        EXIT FUNCTION
     KotlinUtil__s_isKotlin_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KotlinUtil__s_getShortName_0&&
     jdis = KotlinUtil__clinit
-    KotlinUtil__s_getShortName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        KotlinUtil__s_getShortName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     KotlinUtil__s_getShortName_0 = 0
     EXIT FUNCTION
 END FUNCTION

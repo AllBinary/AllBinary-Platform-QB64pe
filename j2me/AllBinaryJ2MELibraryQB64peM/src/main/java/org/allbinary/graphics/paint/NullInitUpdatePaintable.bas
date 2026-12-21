@@ -67,8 +67,8 @@ FUNCTION NullInitUpdatePaintable__new_0&&
 END FUNCTION
 FUNCTION NullInitUpdatePaintable__s_getInstance_0&&
     jdis = NullInitUpdatePaintable__clinit
-    NullInitUpdatePaintable__s_getInstance_0 = NullInitUpdatePaintable__sget_SINGLETON
-    EXIT FUNCTION
+        NullInitUpdatePaintable__s_getInstance_0 = NullInitUpdatePaintable__sget_SINGLETON
+        EXIT FUNCTION
     NullInitUpdatePaintable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

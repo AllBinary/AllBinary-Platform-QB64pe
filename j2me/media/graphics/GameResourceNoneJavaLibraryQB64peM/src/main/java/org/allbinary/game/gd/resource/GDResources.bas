@@ -72,8 +72,8 @@ FUNCTION GDResources__new_0&&
 END FUNCTION
 FUNCTION GDResources__s_getInstance_0&&
     jdis = GDResources__clinit
-    GDResources__s_getInstance_0 = GDResources__sget_instance
-    EXIT FUNCTION
+        GDResources__s_getInstance_0 = GDResources__sget_instance
+        EXIT FUNCTION
     GDResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

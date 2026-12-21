@@ -117,8 +117,8 @@ FUNCTION NullUtil__new_0&&
 END FUNCTION
 FUNCTION NullUtil__s_getInstance_0&&
     jdis = NullUtil__clinit
-    NullUtil__s_getInstance_0 = NullUtil__sget_instance
-    EXIT FUNCTION
+        NullUtil__s_getInstance_0 = NullUtil__sget_instance
+        EXIT FUNCTION
     NullUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

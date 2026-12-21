@@ -43,46 +43,47 @@ FUNCTION KeyPressesAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGER64, 
     DIM l_objectArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71134 AS _INTEGER64
+    DIM jfirst_N71192 AS _INTEGER64
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        KeyPressesAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = KeyPressesAI__initFields((this))
-    jdis = KeyPressesAI__uset_keys((this), jr_newArray(jm_size_0((l_hashtable))))
-    IF (jexc <> 0) THEN
-        KeyPressesAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
-    IF (jexc <> 0) THEN
-        KeyPressesAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_objectArray))
-    l_index = 0
-    jfirst_N71134 = -1
-    DO
-        IF (NOT jfirst_N71134) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71134 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(KeyPressesAI__uget_keys((this)), (l_index), jm_get_1__hO((l_hashtable), jr_aget((l_objectArray), (l_index))))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
         IF (jexc <> 0) THEN
-            EXIT DO
+            KeyPressesAI__init_3 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        KeyPressesAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = KeyPressesAI__initFields((this))
+        jdis = KeyPressesAI__uset_keys((this), jr_newArray(jm_size_0((l_hashtable))))
+        IF (jexc <> 0) THEN
+            KeyPressesAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        l_objectArray = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0, (l_hashtable))
+        IF (jexc <> 0) THEN
+            KeyPressesAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jr_alen((l_objectArray))
+        
+            l_index = 0
+            jfirst_N71192 = -1
+            DO
+                IF (NOT jfirst_N71192) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71192 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(KeyPressesAI__uget_keys((this)), (l_index), jm_get_1__hO((l_hashtable), jr_aget((l_objectArray), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            KeyPressesAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
     KeyPressesAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -101,77 +102,78 @@ END FUNCTION
 FUNCTION KeyPressesAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71417 AS _INTEGER64
+    DIM jfirst_N71475 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    IF (KeyPressesAI__uget_on((this)) <> 0) THEN
-        l_index = 0
-        jfirst_N71417 = -1
-        DO
-            IF (NOT jfirst_N71417) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N71417 = 0
-            IF (NOT (l_index < jr_alen(KeyPressesAI__uget_keys((this))))) THEN
-                EXIT DO
-            END IF
-            jdis = BasicAI__m_processKeyAI_1__hI((this), jm_intValue_0(jr_aget(KeyPressesAI__uget_keys((this)), (l_index))))
+        IF (KeyPressesAI__uget_on((this)) <> 0) THEN
+            
+                l_index = 0
+                jfirst_N71475 = -1
+                DO
+                    IF (NOT jfirst_N71475) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N71475 = 0
+                    IF (NOT (l_index < jr_alen(KeyPressesAI__uget_keys((this))))) THEN
+                        EXIT DO
+                    END IF
+                jdis = BasicAI__m_processKeyAI_1__hI((this), jm_intValue_0(jr_aget(KeyPressesAI__uget_keys((this)), (l_index))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
-                EXIT DO
+                KeyPressesAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            KeyPressesAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
         END IF
-    END IF
     KeyPressesAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyPressesAI__m_toggle_0&& (this AS _INTEGER64)
-    IF (jm_isOn_0((this)) <> 0) THEN
-        jdis = jm_setOn_1__hZ((this), 0)
-        IF (jexc <> 0) THEN
-            KeyPressesAI__m_toggle_0 = 0
-            EXIT FUNCTION
+        IF (jm_isOn_0((this)) <> 0) THEN
+            jdis = jm_setOn_1__hZ((this), 0)
+            IF (jexc <> 0) THEN
+                KeyPressesAI__m_toggle_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_setOn_1__hZ((this), 1)
+            IF (jexc <> 0) THEN
+                KeyPressesAI__m_toggle_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jm_setOn_1__hZ((this), 1)
-        IF (jexc <> 0) THEN
-            KeyPressesAI__m_toggle_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     KeyPressesAI__m_toggle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyPressesAI__m_disable_0&& (this AS _INTEGER64)
-    jdis = jm_setOn_1__hZ((this), 0)
-    IF (jexc <> 0) THEN
-        KeyPressesAI__m_disable_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setOn_1__hZ((this), 0)
+        IF (jexc <> 0) THEN
+            KeyPressesAI__m_disable_0 = 0
+            EXIT FUNCTION
+        END IF
     KeyPressesAI__m_disable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyPressesAI__m_enable_0&& (this AS _INTEGER64)
-    jdis = jm_setOn_1__hZ((this), 1)
-    IF (jexc <> 0) THEN
-        KeyPressesAI__m_enable_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setOn_1__hZ((this), 1)
+        IF (jexc <> 0) THEN
+            KeyPressesAI__m_enable_0 = 0
+            EXIT FUNCTION
+        END IF
     KeyPressesAI__m_enable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyPressesAI__m_setOn_1__pZ&& (this AS _INTEGER64, p_on AS _INTEGER64)
     DIM l_on AS _INTEGER64
     l_on = p_on
-    jdis = KeyPressesAI__uset_on((this), (l_on))
+        jdis = KeyPressesAI__uset_on((this), (l_on))
     KeyPressesAI__m_setOn_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyPressesAI__m_isOn_0&& (this AS _INTEGER64)
-    KeyPressesAI__m_isOn_0 = KeyPressesAI__uget_on((this))
-    EXIT FUNCTION
+        KeyPressesAI__m_isOn_0 = KeyPressesAI__uget_on((this))
+        EXIT FUNCTION
     KeyPressesAI__m_isOn_0 = 0
     EXIT FUNCTION
 END FUNCTION

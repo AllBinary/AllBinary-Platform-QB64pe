@@ -38,13 +38,13 @@ FUNCTION TransformInfoBasic__init_3&& (this AS _INTEGER64, p_storeFrontInterface
     l_storeFrontInterface = p_storeFrontInterface
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    jdis = AbContext__init_2((this), (l_propertiesHashMap), (l_pageContext))
-    IF (jexc <> 0) THEN
-        TransformInfoBasic__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TransformInfoBasic__initFields((this))
-    jdis = TransformInfoBasic__uset_storeFrontInterface((this), (l_storeFrontInterface))
+        jdis = AbContext__init_2((this), (l_propertiesHashMap), (l_pageContext))
+        IF (jexc <> 0) THEN
+            TransformInfoBasic__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TransformInfoBasic__initFields((this))
+        jdis = TransformInfoBasic__uset_storeFrontInterface((this), (l_storeFrontInterface))
     TransformInfoBasic__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,14 +61,14 @@ FUNCTION TransformInfoBasic__new_3&& (p_storeFrontInterface AS _INTEGER64, p_pro
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getStoreName_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getStoreName_0 = jm_getName_0(TransformInfoBasic__uget_storeFrontInterface((this)))
-    EXIT FUNCTION
+        TransformInfoBasic__m_getStoreName_0 = jm_getName_0(TransformInfoBasic__uget_storeFrontInterface((this)))
+        EXIT FUNCTION
     TransformInfoBasic__m_getStoreName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_log_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_log_0 = jgetf_NOT_IMPLEMENTED(TransformInfoBasic__uget_commonStrings((this)))
-    EXIT FUNCTION
+        TransformInfoBasic__m_log_0 = jgetf_NOT_IMPLEMENTED(TransformInfoBasic__uget_commonStrings((this)))
+        EXIT FUNCTION
     TransformInfoBasic__m_log_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,26 +79,26 @@ FUNCTION TransformInfoBasic__m_override_1__pO&& (this AS _INTEGER64, p_hashMap A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getName_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getName_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getName_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getObjectFile_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getObjectFile_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getObjectFile_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getObjectFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getObject_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getObject_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getObject_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getObject_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getObjectConfigInterface_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getObjectConfigInterface_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getObjectConfigInterface_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getObjectConfigInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,41 +109,41 @@ FUNCTION TransformInfoBasic__m_setObjectConfigInterface_1__pO&& (this AS _INTEGE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getTemplateFilePath_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getTemplateFilePath_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getTemplateFilePath_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getTemplateFilePath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getTemplateFile_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getTemplateFile_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getTemplateFile_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getTemplateFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getTemplate_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getTemplate_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getTemplate_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getTemplate_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getDataFilePath_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getDataFilePath_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getDataFilePath_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getDataFilePath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getDataFile_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getDataFile_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getDataFile_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getDataFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getDataDocument_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(TransformInfoBasic__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        TransformInfoBasic__m_getDataDocument_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(TransformInfoBasic__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            TransformInfoBasic__m_getDataDocument_0 = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoBasic__m_getDataDocument_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -206,14 +206,14 @@ FUNCTION TransformInfoBasic__m_setChild_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_isChild_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_isChild_0 = 1
-    EXIT FUNCTION
+        TransformInfoBasic__m_isChild_0 = 1
+        EXIT FUNCTION
     TransformInfoBasic__m_isChild_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getImportUriPath_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getImportUriPath_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getImportUriPath_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getImportUriPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -224,38 +224,38 @@ FUNCTION TransformInfoBasic__m_setImportUriPath_1__pS&& (this AS _INTEGER64, p_i
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getKey_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getKey_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_getKey_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_toVector_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_toVector_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_toVector_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_toHashMap_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_toHashMap_0 = 0
-    EXIT FUNCTION
+        TransformInfoBasic__m_toHashMap_0 = 0
+        EXIT FUNCTION
     TransformInfoBasic__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getWeblisketSession_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getWeblisketSession_0 = AbContext__m_getWeblisketSession_0((this))
-    EXIT FUNCTION
+        TransformInfoBasic__m_getWeblisketSession_0 = AbContext__m_getWeblisketSession_0((this))
+        EXIT FUNCTION
     TransformInfoBasic__m_getWeblisketSession_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getPageContext_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getPageContext_0 = AbContext__m_getPageContext_0((this))
-    EXIT FUNCTION
+        TransformInfoBasic__m_getPageContext_0 = AbContext__m_getPageContext_0((this))
+        EXIT FUNCTION
     TransformInfoBasic__m_getPageContext_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransformInfoBasic__m_getPropertiesHashMap_0&& (this AS _INTEGER64)
-    TransformInfoBasic__m_getPropertiesHashMap_0 = AbContext__m_getPropertiesHashMap_0((this))
-    EXIT FUNCTION
+        TransformInfoBasic__m_getPropertiesHashMap_0 = AbContext__m_getPropertiesHashMap_0((this))
+        EXIT FUNCTION
     TransformInfoBasic__m_getPropertiesHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION

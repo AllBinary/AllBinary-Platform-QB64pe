@@ -47,8 +47,8 @@ FUNCTION BasicTextEmailHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = BasicTextEmailHelper__initFields((this))
-    jdis = BasicTextEmailHelper__uset_pageContext((this), (l_pageContext))
-    jdis = BasicTextEmailHelper__uset_hashMap((this), (l_hashMap))
+        jdis = BasicTextEmailHelper__uset_pageContext((this), (l_pageContext))
+        jdis = BasicTextEmailHelper__uset_hashMap((this), (l_hashMap))
     BasicTextEmailHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,36 +70,36 @@ FUNCTION BasicTextEmailHelper__m_send_0&& (this AS _INTEGER64)
     DIM l_adminBasicEmailInfo AS _INTEGER64
     DIM l_adminEmailInfo AS _INTEGER64
     DIM l_adminUserEmailEventHandler AS _INTEGER64
-    l_adminEmailSubject = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap((this)), jr_str("Subject"))
-    IF (jexc <> 0) THEN
-        BasicTextEmailHelper__m_send_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_adminEmailTextBody = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap((this)), jr_str("Body"))
-    IF (jexc <> 0) THEN
-        BasicTextEmailHelper__m_send_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_adminBasicEmailInfo = AdminEmailInfo__new_2((l_adminEmailSubject), (l_adminEmailTextBody))
-    IF (jexc <> 0) THEN
-        BasicTextEmailHelper__m_send_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_adminEmailInfo = EmailInfo__new_1((l_adminBasicEmailInfo))
-    IF (jexc <> 0) THEN
-        BasicTextEmailHelper__m_send_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_adminUserEmailEventHandler = jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0, BasicTextEmailHelper__uget_abeClientInformation((this)), UserEmailEventNameData__sget_INSTALLER)
-    IF (jexc <> 0) THEN
-        BasicTextEmailHelper__m_send_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_receiveEmailInfo_2__hUO((l_adminUserEmailEventHandler), UserEmailEventNameData__sget_INSTALLER, (l_adminEmailInfo))
-    IF (jexc <> 0) THEN
-        BasicTextEmailHelper__m_send_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_adminEmailSubject = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap((this)), jr_str("Subject"))
+        IF (jexc <> 0) THEN
+            BasicTextEmailHelper__m_send_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_adminEmailTextBody = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap((this)), jr_str("Body"))
+        IF (jexc <> 0) THEN
+            BasicTextEmailHelper__m_send_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_adminBasicEmailInfo = AdminEmailInfo__new_2((l_adminEmailSubject), (l_adminEmailTextBody))
+        IF (jexc <> 0) THEN
+            BasicTextEmailHelper__m_send_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_adminEmailInfo = EmailInfo__new_1((l_adminBasicEmailInfo))
+        IF (jexc <> 0) THEN
+            BasicTextEmailHelper__m_send_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_adminUserEmailEventHandler = jm_getInstance_2__hOU(AdminUserEmailEventHandlerSingletons__s_getInstance_0, BasicTextEmailHelper__uget_abeClientInformation((this)), UserEmailEventNameData__sget_INSTALLER)
+        IF (jexc <> 0) THEN
+            BasicTextEmailHelper__m_send_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_receiveEmailInfo_2__hUO((l_adminUserEmailEventHandler), UserEmailEventNameData__sget_INSTALLER, (l_adminEmailInfo))
+        IF (jexc <> 0) THEN
+            BasicTextEmailHelper__m_send_0 = 0
+            EXIT FUNCTION
+        END IF
     BasicTextEmailHelper__m_send_0 = 0
     EXIT FUNCTION
 END FUNCTION

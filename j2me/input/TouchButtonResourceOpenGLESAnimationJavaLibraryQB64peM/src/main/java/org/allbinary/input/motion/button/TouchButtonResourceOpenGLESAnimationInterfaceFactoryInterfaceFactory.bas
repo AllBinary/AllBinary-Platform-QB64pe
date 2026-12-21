@@ -31,12 +31,12 @@ FUNCTION TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__i
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__init_1((this), jr_str("OpenGL TouchButton Animations"))
-    IF (jexc <> 0) THEN
-        TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__initFields((this))
+        jdis = TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__init_1((this), jr_str("OpenGL TouchButton Animations"))
+        IF (jexc <> 0) THEN
+            TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__initFields((this))
     TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,22 +55,22 @@ END FUNCTION
 FUNCTION TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_level AS _INTEGER64
     l_level = p_level
-    jdis = TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__hUI((this), OpenGLImageCacheFactory__s_getInstance_0, (l_level))
-    IF (jexc <> 0) THEN
-        TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__hUI((this), OpenGLImageCacheFactory__s_getInstance_0, (l_level))
+        IF (jexc <> 0) THEN
+            TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = 0
+            EXIT FUNCTION
+        END IF
     TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0&& (this AS _INTEGER64)
-    IF (jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-        TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 1
-        EXIT FUNCTION
-    ELSE
-        TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+            TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 1
+            EXIT FUNCTION
+        ELSE
+            TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 0
+            EXIT FUNCTION
+        END IF
     TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0 = 0
     EXIT FUNCTION
 END FUNCTION

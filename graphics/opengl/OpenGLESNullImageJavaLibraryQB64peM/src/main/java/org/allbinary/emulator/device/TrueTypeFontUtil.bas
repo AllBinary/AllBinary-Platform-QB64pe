@@ -51,18 +51,18 @@ FUNCTION TrueTypeFontUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TrueTypeFontUtil__s_getInstance_0&&
     jdis = TrueTypeFontUtil__clinit
-    TrueTypeFontUtil__s_getInstance_0 = TrueTypeFontUtil__sget_instance
-    EXIT FUNCTION
+        TrueTypeFontUtil__s_getInstance_0 = TrueTypeFontUtil__sget_instance
+        EXIT FUNCTION
     TrueTypeFontUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtil__init_0&& (this AS _INTEGER64)
-    jdis = TrueTypeFontUtilBase__init_1((this), 1)
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TrueTypeFontUtil__initFields((this))
+        jdis = TrueTypeFontUtilBase__init_1((this), 1)
+        IF (jexc <> 0) THEN
+            TrueTypeFontUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TrueTypeFontUtil__initFields((this))
     TrueTypeFontUtil__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,22 +81,22 @@ END FUNCTION
 FUNCTION TrueTypeFontUtil__m_getAsTextureSize_1__pI&& (this AS _INTEGER64, p_textureSize AS _INTEGER64)
     DIM l_textureSize AS _INTEGER64
     l_textureSize = p_textureSize
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtil__m_getAsTextureSize_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TrueTypeFontUtil__m_getAsTextureSize_1__pI = 0
+            EXIT FUNCTION
+        END IF
     TrueTypeFontUtil__m_getAsTextureSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TrueTypeFontUtil__m_getCellSize_1__pI&& (this AS _INTEGER64, p_cellSize AS _INTEGER64)
     DIM l_cellSize AS _INTEGER64
     l_cellSize = p_cellSize
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtil__m_getCellSize_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TrueTypeFontUtil__m_getCellSize_1__pI = 0
+            EXIT FUNCTION
+        END IF
     TrueTypeFontUtil__m_getCellSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,11 +109,11 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmap_4__pSIIO&& (this AS _INTEGER64, p_fil
     l_fontSize = p_fontSize
     l_cellSize = p_cellSize
     l_basicColor = p_basicColor
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtil__m_getFontBitmap_4__pSIIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TrueTypeFontUtil__m_getFontBitmap_4__pSIIO = 0
+            EXIT FUNCTION
+        END IF
     TrueTypeFontUtil__m_getFontBitmap_4__pSIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -130,11 +130,11 @@ FUNCTION TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO&& (this AS _INTEGER64, p_g
     l_filename = p_filename
     l_cellSize = p_cellSize
     l_basicColor = p_basicColor
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
+            EXIT FUNCTION
+        END IF
     TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,11 +143,11 @@ FUNCTION TrueTypeFontUtil__m_getFontWidths_2__pSI&& (this AS _INTEGER64, p_filen
     DIM l_fontSize AS _INTEGER64
     l_filename = p_filename
     l_fontSize = p_fontSize
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TrueTypeFontUtil__m_getFontWidths_2__pSI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TrueTypeFontUtil__m_getFontWidths_2__pSI = 0
+            EXIT FUNCTION
+        END IF
     TrueTypeFontUtil__m_getFontWidths_2__pSI = 0
     EXIT FUNCTION
 END FUNCTION

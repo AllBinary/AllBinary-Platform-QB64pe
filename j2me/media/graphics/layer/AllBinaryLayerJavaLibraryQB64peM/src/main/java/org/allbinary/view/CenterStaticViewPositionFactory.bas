@@ -56,13 +56,13 @@ FUNCTION CenterStaticViewPositionFactory__m_getInstance_1__pI&& (this AS _INTEGE
     DIM l_z AS _INTEGER64
     DIM l_displayInfoSingleton AS _INTEGER64
     l_z = p_z
-    l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CenterStaticViewPositionFactory__m_getInstance_1__pI = 0
+        l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            CenterStaticViewPositionFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        CenterStaticViewPositionFactory__m_getInstance_1__pI = StaticViewPosition__new_3((jishr(jm_getLastWidth_0((l_displayInfoSingleton)), 1)), (jishr(jm_getLastHeight_0((l_displayInfoSingleton)), 1)), (l_z))
         EXIT FUNCTION
-    END IF
-    CenterStaticViewPositionFactory__m_getInstance_1__pI = StaticViewPosition__new_3((jishr(jm_getLastWidth_0((l_displayInfoSingleton)), 1)), (jishr(jm_getLastHeight_0((l_displayInfoSingleton)), 1)), (l_z))
-    EXIT FUNCTION
     CenterStaticViewPositionFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

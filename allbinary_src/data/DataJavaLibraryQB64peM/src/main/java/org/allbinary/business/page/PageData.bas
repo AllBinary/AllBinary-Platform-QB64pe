@@ -51,8 +51,8 @@ FUNCTION PageData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PageData__s_getInstance_0&&
     jdis = PageData__clinit
-    PageData__s_getInstance_0 = PageData__sget_instance
-    EXIT FUNCTION
+        PageData__s_getInstance_0 = PageData__sget_instance
+        EXIT FUNCTION
     PageData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

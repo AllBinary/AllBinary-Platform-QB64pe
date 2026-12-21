@@ -40,7 +40,7 @@ FUNCTION EndLevelIntermissionProcessor__init_1&& (this AS _INTEGER64, p_gameCanv
         EXIT FUNCTION
     END IF
     jdis = EndLevelIntermissionProcessor__initFields((this))
-    jdis = EndLevelIntermissionProcessor__uset_gameCanvas((this), (l_gameCanvas))
+        jdis = EndLevelIntermissionProcessor__uset_gameCanvas((this), (l_gameCanvas))
     EndLevelIntermissionProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION EndLevelIntermissionProcessor__new_1&& (p_gameCanvas AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EndLevelIntermissionProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_processEndLevelIntermissionGameState_0(EndLevelIntermissionProcessor__uget_gameCanvas((this)))
-    IF (jexc <> 0) THEN
-        EndLevelIntermissionProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processEndLevelIntermissionGameState_0(EndLevelIntermissionProcessor__uget_gameCanvas((this)))
+        IF (jexc <> 0) THEN
+            EndLevelIntermissionProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     EndLevelIntermissionProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

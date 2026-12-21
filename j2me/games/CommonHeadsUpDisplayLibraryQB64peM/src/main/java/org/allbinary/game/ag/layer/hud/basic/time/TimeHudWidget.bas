@@ -61,8 +61,8 @@ FUNCTION TimeHudWidget__s_getInstance_4__pIIOO&& (p_location AS _INTEGER64, p_di
     l_direction = p_direction
     l_basicColor = p_basicColor
     l_timer = p_timer
-    TimeHudWidget__s_getInstance_4__pIIOO = TimeHudWidget__new_5((l_location), (l_direction), 2, (l_basicColor), (l_timer))
-    EXIT FUNCTION
+        TimeHudWidget__s_getInstance_4__pIIOO = TimeHudWidget__new_5((l_location), (l_direction), 2, (l_basicColor), (l_timer))
+        EXIT FUNCTION
     TimeHudWidget__s_getInstance_4__pIIOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,19 +77,19 @@ FUNCTION TimeHudWidget__init_5&& (this AS _INTEGER64, p_location AS _INTEGER64, 
     l_bufferZone = p_bufferZone
     l_basicColor = p_basicColor
     l_timer = p_timer
-    jdis = BasicHud__init_4((this), (l_location), (l_direction), (l_bufferZone), (l_basicColor))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimeHudWidget__initFields((this))
-    jdis = TimeHudWidget__uset_timer((this), (l_timer))
-    jdis = jm_set_0((this))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimeHudWidget__uset_updateMaxHeight((this), 14)
+        jdis = BasicHud__init_4((this), (l_location), (l_direction), (l_bufferZone), (l_basicColor))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimeHudWidget__initFields((this))
+        jdis = TimeHudWidget__uset_timer((this), (l_timer))
+        jdis = jm_set_0((this))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimeHudWidget__uset_updateMaxHeight((this), 14)
     TimeHudWidget__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,71 +109,71 @@ FUNCTION TimeHudWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_graph
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimeHudWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * 5)))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimeHudWidget__uset_offset((this), ji((jm_stringWidth_1__hS((l_font), TimeHudWidget__uget_TIME_STRING((this))) + MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 3))))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_font = jm_getFont_0((l_graphics))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimeHudWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * 5)))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimeHudWidget__uset_offset((this), ji((jm_stringWidth_1__hS((l_font), TimeHudWidget__uget_TIME_STRING((this))) + MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 3))))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TimeHudWidget__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeHudWidget__m_update_0&& (this AS _INTEGER64)
-    jdis = jm_update_0(TimeHudWidget__uget_timer((this)))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_set_0((this))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_update_0(TimeHudWidget__uget_timer((this)))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_set_0((this))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     TimeHudWidget__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeHudWidget__m_set_0&& (this AS _INTEGER64)
-    jdis = TimeHudWidget__uset_string((this), jm_getTimeChars_0(TimeHudWidget__uget_timer((this))))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_set_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimeHudWidget__uset_totalDigits((this), jm_getCurrentTotalDigits_0(TimeHudWidget__uget_timer((this))))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_set_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TimeHudWidget__uset_string((this), jm_getTimeChars_0(TimeHudWidget__uget_timer((this))))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_set_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimeHudWidget__uset_totalDigits((this), jm_getCurrentTotalDigits_0(TimeHudWidget__uget_timer((this))))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_set_0 = 0
+            EXIT FUNCTION
+        END IF
     TimeHudWidget__m_set_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeHudWidget__m_getTimer_0&& (this AS _INTEGER64)
-    TimeHudWidget__m_getTimer_0 = TimeHudWidget__uget_timer((this))
-    EXIT FUNCTION
+        TimeHudWidget__m_getTimer_0 = TimeHudWidget__uget_timer((this))
+        EXIT FUNCTION
     TimeHudWidget__m_getTimer_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeHudWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = BasicHud__m_paintDX_8__hOAIIAIII((this), (l_graphics), TimeHudWidget__uget_TIME_CHAR_ARRAY((this)), 0, jr_alen(TimeHudWidget__uget_TIME_CHAR_ARRAY((this))), TimeHudWidget__uget_string((this)), 0, TimeHudWidget__uget_totalDigits((this)), TimeHudWidget__uget_offset((this)))
-    IF (jexc <> 0) THEN
-        TimeHudWidget__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicHud__m_paintDX_8__hOAIIAIII((this), (l_graphics), TimeHudWidget__uget_TIME_CHAR_ARRAY((this)), 0, jr_alen(TimeHudWidget__uget_TIME_CHAR_ARRAY((this))), TimeHudWidget__uget_string((this)), 0, TimeHudWidget__uget_totalDigits((this)), TimeHudWidget__uget_offset((this)))
+        IF (jexc <> 0) THEN
+            TimeHudWidget__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TimeHudWidget__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

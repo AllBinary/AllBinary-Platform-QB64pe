@@ -37,12 +37,12 @@ FUNCTION TileLayerPositionIntoViewPosition__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerPositionIntoViewPosition__init_0&& (this AS _INTEGER64)
-    jdis = ViewPosition__init_3((this), 0, 0, 0)
-    IF (jexc <> 0) THEN
-        TileLayerPositionIntoViewPosition__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TileLayerPositionIntoViewPosition__initFields((this))
+        jdis = ViewPosition__init_3((this), 0, 0, 0)
+        IF (jexc <> 0) THEN
+            TileLayerPositionIntoViewPosition__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TileLayerPositionIntoViewPosition__initFields((this))
     TileLayerPositionIntoViewPosition__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,27 +59,27 @@ FUNCTION TileLayerPositionIntoViewPosition__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerPositionIntoViewPosition__m_getX_0&& (this AS _INTEGER64)
-    TileLayerPositionIntoViewPosition__m_getX_0 = ji((ViewPosition__m_getX_0((this)) - jm_getXP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer((this)))))
-    EXIT FUNCTION
+        TileLayerPositionIntoViewPosition__m_getX_0 = ji((ViewPosition__m_getX_0((this)) - jm_getXP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer((this)))))
+        EXIT FUNCTION
     TileLayerPositionIntoViewPosition__m_getX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerPositionIntoViewPosition__m_getY_0&& (this AS _INTEGER64)
-    TileLayerPositionIntoViewPosition__m_getY_0 = ji((ViewPosition__m_getY_0((this)) - jm_getYP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer((this)))))
-    EXIT FUNCTION
+        TileLayerPositionIntoViewPosition__m_getY_0 = ji((ViewPosition__m_getY_0((this)) - jm_getYP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer((this)))))
+        EXIT FUNCTION
     TileLayerPositionIntoViewPosition__m_getY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerPositionIntoViewPosition__m_getZ_0&& (this AS _INTEGER64)
-    TileLayerPositionIntoViewPosition__m_getZ_0 = ji((ViewPosition__m_getZ_0((this)) - jm_getZP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer((this)))))
-    EXIT FUNCTION
+        TileLayerPositionIntoViewPosition__m_getZ_0 = ji((ViewPosition__m_getZ_0((this)) - jm_getZP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer((this)))))
+        EXIT FUNCTION
     TileLayerPositionIntoViewPosition__m_getZ_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO&& (this AS _INTEGER64, p_tiledLayer AS _INTEGER64)
     DIM l_tiledLayer AS _INTEGER64
     l_tiledLayer = p_tiledLayer
-    jdis = TileLayerPositionIntoViewPosition__uset_tiledLayer((this), (l_tiledLayer))
+        jdis = TileLayerPositionIntoViewPosition__uset_tiledLayer((this), (l_tiledLayer))
     TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

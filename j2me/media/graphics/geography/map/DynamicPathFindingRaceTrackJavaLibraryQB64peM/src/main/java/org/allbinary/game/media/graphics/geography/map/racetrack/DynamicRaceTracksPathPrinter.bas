@@ -70,57 +70,58 @@ FUNCTION DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI&& (this AS _INTEG
     l_raceTrackGeographicMapInterfaceFactoryInterface = p_raceTrackGeographicMapInterfaceFactoryInterface
     l_pathFindingInfo = p_pathFindingInfo
     l_size = p_size
-    DO
-        l_index = 0
-        jfirst_N70585 = -1
         DO
-            IF (NOT jfirst_N70585) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N70585 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_geographicMapInterface = jm_getTrackInstance_1__hU((l_raceTrackGeographicMapInterfaceFactoryInterface), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, (l_index)))
+            
+                l_index = 0
+                jfirst_N70585 = -1
+                DO
+                    IF (NOT jfirst_N70585) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N70585 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_geographicMapInterface = jm_getTrackInstance_1__hU((l_raceTrackGeographicMapInterfaceFactoryInterface), jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0, (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_list = jm_createList_4__hOUOI(PathGenerator__s_getInstance_0, (l_geographicMapInterface), RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0, (l_pathFindingInfo), 10)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_println(jr_concat(jr_str("Track "), jr_strOfLong((l_index))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_printPaths_1__hO((this), (l_list))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_list = jm_createList_4__hOUOI(PathGenerator__s_getInstance_0, (l_geographicMapInterface), RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0, (l_pathFindingInfo), 10)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_println(jr_concat(jr_str("Track "), jr_strOfLong((l_index))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_printPaths_1__hO((this), (l_list))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
-        IF (jexc <> 0) THEN
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(DynamicRaceTracksPathPrinter__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(DynamicRaceTracksPathPrinter__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
     DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION

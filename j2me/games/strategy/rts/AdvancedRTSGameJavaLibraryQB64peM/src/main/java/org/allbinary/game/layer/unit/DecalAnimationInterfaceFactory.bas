@@ -66,8 +66,8 @@ FUNCTION DecalAnimationInterfaceFactory__new_0&&
 END FUNCTION
 FUNCTION DecalAnimationInterfaceFactory__s_getInstance_0&&
     jdis = DecalAnimationInterfaceFactory__clinit
-    DecalAnimationInterfaceFactory__s_getInstance_0 = DecalAnimationInterfaceFactory__sget_instance
-    EXIT FUNCTION
+        DecalAnimationInterfaceFactory__s_getInstance_0 = DecalAnimationInterfaceFactory__sget_instance
+        EXIT FUNCTION
     DecalAnimationInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,22 +77,22 @@ FUNCTION DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO&& (this AS
     DIM l_animationInterfaceFactoryInterface AS _INTEGER64
     l_basicGameResources = p_basicGameResources
     l_basicColor = p_basicColor
-    l_animationInterfaceFactoryInterface = 0
-    IF (l_basicColor = jgetf_RED(BasicColorFactory__s_getInstance_0)) THEN
-        l_animationInterfaceFactoryInterface = jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE((l_basicGameResources)))
-        IF (jexc <> 0) THEN
-            DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
-            EXIT FUNCTION
+        l_animationInterfaceFactoryInterface = 0
+        IF (l_basicColor = jgetf_RED(BasicColorFactory__s_getInstance_0)) THEN
+            l_animationInterfaceFactoryInterface = jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE((l_basicGameResources)))
+            IF (jexc <> 0) THEN
+                DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0
+            IF (jexc <> 0) THEN
+                DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0
-        IF (jexc <> 0) THEN
-            DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = l_animationInterfaceFactoryInterface
-    EXIT FUNCTION
+        DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = l_animationInterfaceFactoryInterface
+        EXIT FUNCTION
     DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

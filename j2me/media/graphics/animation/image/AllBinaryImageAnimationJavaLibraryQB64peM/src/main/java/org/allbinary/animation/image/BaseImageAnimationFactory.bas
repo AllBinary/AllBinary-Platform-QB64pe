@@ -53,8 +53,8 @@ FUNCTION BaseImageAnimationFactory__s_createFactoryBase_5__pOAIIO&& (p_image AS 
     l_width = p_width
     l_height = p_height
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    BaseImageAnimationFactory__s_createFactoryBase_5__pOAIIO = BaseImageAnimationFactory__new_7((l_image), (l_sequenceArray), (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
-    EXIT FUNCTION
+        BaseImageAnimationFactory__s_createFactoryBase_5__pOAIIO = BaseImageAnimationFactory__new_7((l_image), (l_sequenceArray), (l_width), (l_height), 0, 0, (l_animationBehaviorFactory))
+        EXIT FUNCTION
     BaseImageAnimationFactory__s_createFactoryBase_5__pOAIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,18 +79,18 @@ FUNCTION BaseImageAnimationFactory__init_7&& (this AS _INTEGER64, p_image AS _IN
         EXIT FUNCTION
     END IF
     jdis = BaseImageAnimationFactory__initFields((this))
-    jdis = BaseImageAnimationFactory__uset_animationFactoryInitializationVisitor((this), AnimationFactoryInitializationVisitor__new_0)
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BaseImageAnimationFactory__uset_image((this), (l_image))
-    jdis = jsetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_width))
-    jdis = jsetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_height))
-    jdis = BaseImageAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
-    jdis = BaseImageAnimationFactory__uset_sequenceArray((this), (l_sequenceArray))
-    jdis = jsetf_dx(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
-    jdis = jsetf_dy(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
+        jdis = BaseImageAnimationFactory__uset_animationFactoryInitializationVisitor((this), AnimationFactoryInitializationVisitor__new_0)
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BaseImageAnimationFactory__uset_image((this), (l_image))
+        jdis = jsetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_width))
+        jdis = jsetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_height))
+        jdis = BaseImageAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
+        jdis = BaseImageAnimationFactory__uset_sequenceArray((this), (l_sequenceArray))
+        jdis = jsetf_dx(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dx))
+        jdis = jsetf_dy(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)), (l_dy))
     BaseImageAnimationFactory__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,44 +109,44 @@ END FUNCTION
 FUNCTION BaseImageAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    BaseImageAnimationFactory__m_getInstance_1__pI = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, (l_instanceId))
-    EXIT FUNCTION
+        BaseImageAnimationFactory__m_getInstance_1__pI = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, (l_instanceId))
+        EXIT FUNCTION
     BaseImageAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseImageAnimationFactory__m_getImage_0&& (this AS _INTEGER64)
-    BaseImageAnimationFactory__m_getImage_0 = BaseImageAnimationFactory__uget_image((this))
-    EXIT FUNCTION
+        BaseImageAnimationFactory__m_getImage_0 = BaseImageAnimationFactory__uget_image((this))
+        EXIT FUNCTION
     BaseImageAnimationFactory__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseImageAnimationFactory__m_getSequenceArray_0&& (this AS _INTEGER64)
-    BaseImageAnimationFactory__m_getSequenceArray_0 = BaseImageAnimationFactory__uget_sequenceArray((this))
-    EXIT FUNCTION
+        BaseImageAnimationFactory__m_getSequenceArray_0 = BaseImageAnimationFactory__uget_sequenceArray((this))
+        EXIT FUNCTION
     BaseImageAnimationFactory__m_getSequenceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseImageAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER64, p_scaleProperties AS _INTEGER64)
     DIM l_scaleProperties AS _INTEGER64
     l_scaleProperties = p_scaleProperties
-    jdis = BaseImageAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
-    IF (jgetf_shouldScale(BaseImageAnimationFactory__uget_scaleProperties((this))) <> 0) THEN
-        jdis = jsetf_scaleWidth(BaseImageAnimationFactory__uget_scaleProperties((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)))))) * jf(jgetf_scaleX(BaseImageAnimationFactory__uget_scaleProperties((this))))))))))
-        jdis = jsetf_scaleHeight(BaseImageAnimationFactory__uget_scaleProperties((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)))))) * jf(jgetf_scaleY(BaseImageAnimationFactory__uget_scaleProperties((this))))))))))
-    ELSE
-    END IF
+        jdis = BaseImageAnimationFactory__uset_scaleProperties((this), (l_scaleProperties))
+        IF (jgetf_shouldScale(BaseImageAnimationFactory__uget_scaleProperties((this))) <> 0) THEN
+            jdis = jsetf_scaleWidth(BaseImageAnimationFactory__uget_scaleProperties((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_width(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)))))) * jf(jgetf_scaleX(BaseImageAnimationFactory__uget_scaleProperties((this))))))))))
+            jdis = jsetf_scaleHeight(BaseImageAnimationFactory__uget_scaleProperties((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_height(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this)))))) * jf(jgetf_scaleY(BaseImageAnimationFactory__uget_scaleProperties((this))))))))))
+        ELSE
+        END IF
     BaseImageAnimationFactory__m_setInitialScale_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseImageAnimationFactory__m_getAnimationFactoryInitializationVisitorP_0&& (this AS _INTEGER64)
-    BaseImageAnimationFactory__m_getAnimationFactoryInitializationVisitorP_0 = BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))
-    EXIT FUNCTION
+        BaseImageAnimationFactory__m_getAnimationFactoryInitializationVisitorP_0 = BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))
+        EXIT FUNCTION
     BaseImageAnimationFactory__m_getAnimationFactoryInitializationVisitorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseImageAnimationFactory__m_getScalePropertiesP_0&& (this AS _INTEGER64)
-    BaseImageAnimationFactory__m_getScalePropertiesP_0 = BaseImageAnimationFactory__uget_scaleProperties((this))
-    EXIT FUNCTION
+        BaseImageAnimationFactory__m_getScalePropertiesP_0 = BaseImageAnimationFactory__uget_scaleProperties((this))
+        EXIT FUNCTION
     BaseImageAnimationFactory__m_getScalePropertiesP_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -154,48 +154,48 @@ FUNCTION BaseImageAnimationFactory__m_toString_0&& (this AS _INTEGER64)
     DIM l_commonSeps AS _INTEGER64
     DIM l_commonLabels AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_commonLabels = CommonLabels__s_getInstance_0
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), Object__m_toString_0((this)))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), jm_getHeight_0(BaseImageAnimationFactory__uget_image((this))))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))))
+        IF (jexc <> 0) THEN
+            BaseImageAnimationFactory__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        BaseImageAnimationFactory__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    l_commonLabels = CommonLabels__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), Object__m_toString_0((this)))
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), jm_getHeight_0(BaseImageAnimationFactory__uget_image((this))))
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(BaseImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))))
-    IF (jexc <> 0) THEN
-        BaseImageAnimationFactory__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    BaseImageAnimationFactory__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     BaseImageAnimationFactory__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

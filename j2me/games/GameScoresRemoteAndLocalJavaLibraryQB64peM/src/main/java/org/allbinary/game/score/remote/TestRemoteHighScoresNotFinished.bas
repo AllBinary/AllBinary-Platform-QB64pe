@@ -69,11 +69,11 @@ FUNCTION TestRemoteHighScoresNotFinished__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_args AS _INTEGER64
     jdis = TestRemoteHighScoresNotFinished__clinit
     l_args = p_args
-    jdis = TestRemoteHighScoresNotFinished__new_0
-    IF (jexc <> 0) THEN
-        TestRemoteHighScoresNotFinished__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TestRemoteHighScoresNotFinished__new_0
+        IF (jexc <> 0) THEN
+            TestRemoteHighScoresNotFinished__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
     TestRemoteHighScoresNotFinished__s_main_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

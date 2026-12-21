@@ -52,11 +52,11 @@ FUNCTION CollidableBaseBehaviorFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableBaseBehaviorFactory__m_createBehavior_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        CollidableBaseBehaviorFactory__m_createBehavior_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            CollidableBaseBehaviorFactory__m_createBehavior_0 = 0
+            EXIT FUNCTION
+        END IF
     CollidableBaseBehaviorFactory__m_createBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION

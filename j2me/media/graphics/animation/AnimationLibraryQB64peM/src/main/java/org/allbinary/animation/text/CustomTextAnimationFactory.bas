@@ -64,15 +64,15 @@ FUNCTION CustomTextAnimationFactory__s_createDXY_5__pSIIIO&& (p_text AS _INTEGER
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    l_customTextAnimationFactory = CustomTextAnimationFactory__new_3((l_text), (l_fontSize), (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        CustomTextAnimationFactory__s_createDXY_5__pSIIIO = 0
+        l_customTextAnimationFactory = CustomTextAnimationFactory__new_3((l_text), (l_fontSize), (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            CustomTextAnimationFactory__s_createDXY_5__pSIIIO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jsetf_dx((l_customTextAnimationFactory), (l_dx))
+        jdis = jsetf_dy((l_customTextAnimationFactory), (l_dy))
+        CustomTextAnimationFactory__s_createDXY_5__pSIIIO = l_customTextAnimationFactory
         EXIT FUNCTION
-    END IF
-    jdis = jsetf_dx((l_customTextAnimationFactory), (l_dx))
-    jdis = jsetf_dy((l_customTextAnimationFactory), (l_dy))
-    CustomTextAnimationFactory__s_createDXY_5__pSIIIO = l_customTextAnimationFactory
-    EXIT FUNCTION
     CustomTextAnimationFactory__s_createDXY_5__pSIIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,20 +89,20 @@ FUNCTION CustomTextAnimationFactory__init_3&& (this AS _INTEGER64, p_text AS _IN
         EXIT FUNCTION
     END IF
     jdis = CustomTextAnimationFactory__initFields((this))
-    jdis = CustomTextAnimationFactory__uset_scaleProperties((this), ScaleProperties__new_0)
-    IF (jexc <> 0) THEN
-        CustomTextAnimationFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CustomTextAnimationFactory__uset_text((this), (l_text))
-    jdis = jsetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this)), ji((l_fontSize - (jidiv((l_fontSize), 4)))))
-    jdis = CustomTextAnimationFactory__uset_initScaleHeight((this), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this))))
-    jdis = CustomTextAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
-    jdis = CustomTextAnimationFactory__uset_font((this), Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM, Font__sget_STYLE_PLAIN, CustomTextAnimationFactory__uget_initScaleHeight((this))))
-    IF (jexc <> 0) THEN
-        CustomTextAnimationFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CustomTextAnimationFactory__uset_scaleProperties((this), ScaleProperties__new_0)
+        IF (jexc <> 0) THEN
+            CustomTextAnimationFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CustomTextAnimationFactory__uset_text((this), (l_text))
+        jdis = jsetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this)), ji((l_fontSize - (jidiv((l_fontSize), 4)))))
+        jdis = CustomTextAnimationFactory__uset_initScaleHeight((this), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this))))
+        jdis = CustomTextAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
+        jdis = CustomTextAnimationFactory__uset_font((this), Font__s_getFont_3__hIII(Font__sget_FACE_SYSTEM, Font__sget_STYLE_PLAIN, CustomTextAnimationFactory__uget_initScaleHeight((this))))
+        IF (jexc <> 0) THEN
+            CustomTextAnimationFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
     CustomTextAnimationFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -122,27 +122,27 @@ FUNCTION CustomTextAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, 
     DIM l_instanceId AS _INTEGER64
     DIM l_customTextAnimation AS _INTEGER64
     l_instanceId = p_instanceId
-    l_customTextAnimation = 0
-    IF ((CustomTextAnimationFactory__uget_dx((this)) <> 0) _ORELSE (CustomTextAnimationFactory__uget_dy((this)) <> 0)) THEN
-        l_customTextAnimation = AdjustCustomTextAnimation__new_5(CustomTextAnimationFactory__uget_text((this)), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this))), CustomTextAnimationFactory__uget_dx((this)), CustomTextAnimationFactory__uget_dy((this)), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory((this))))
+        l_customTextAnimation = 0
+        IF ((CustomTextAnimationFactory__uget_dx((this)) <> 0) _ORELSE (CustomTextAnimationFactory__uget_dy((this)) <> 0)) THEN
+            l_customTextAnimation = AdjustCustomTextAnimation__new_5(CustomTextAnimationFactory__uget_text((this)), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this))), CustomTextAnimationFactory__uget_dx((this)), CustomTextAnimationFactory__uget_dy((this)), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory((this))))
+            IF (jexc <> 0) THEN
+                CustomTextAnimationFactory__m_getInstance_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            l_customTextAnimation = CustomTextAnimation__new_3(CustomTextAnimationFactory__uget_text((this)), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this))), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory((this))))
+            IF (jexc <> 0) THEN
+                CustomTextAnimationFactory__m_getInstance_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_setBasicColorP_1__hO((l_customTextAnimation), CustomTextAnimationFactory__uget_basicColor((this)))
         IF (jexc <> 0) THEN
             CustomTextAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        l_customTextAnimation = CustomTextAnimation__new_3(CustomTextAnimationFactory__uget_text((this)), jgetf_scaleHeight(CustomTextAnimationFactory__uget_scaleProperties((this))), jm_getOrCreateInstance_0(CustomTextAnimationFactory__uget_animationBehaviorFactory((this))))
-        IF (jexc <> 0) THEN
-            CustomTextAnimationFactory__m_getInstance_1__pI = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    jdis = jm_setBasicColorP_1__hO((l_customTextAnimation), CustomTextAnimationFactory__uget_basicColor((this)))
-    IF (jexc <> 0) THEN
-        CustomTextAnimationFactory__m_getInstance_1__pI = 0
+        CustomTextAnimationFactory__m_getInstance_1__pI = l_customTextAnimation
         EXIT FUNCTION
-    END IF
-    CustomTextAnimationFactory__m_getInstance_1__pI = l_customTextAnimation
-    EXIT FUNCTION
     CustomTextAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -153,14 +153,14 @@ FUNCTION CustomTextAnimationFactory__m_setInitialScale_1__pO&& (this AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomTextAnimationFactory__m_getWidth_0&& (this AS _INTEGER64)
-    CustomTextAnimationFactory__m_getWidth_0 = jm_stringWidth_1__hS(CustomTextAnimationFactory__uget_font((this)), CustomTextAnimationFactory__uget_text((this)))
-    EXIT FUNCTION
+        CustomTextAnimationFactory__m_getWidth_0 = jm_stringWidth_1__hS(CustomTextAnimationFactory__uget_font((this)), CustomTextAnimationFactory__uget_text((this)))
+        EXIT FUNCTION
     CustomTextAnimationFactory__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomTextAnimationFactory__m_getHeight_0&& (this AS _INTEGER64)
-    CustomTextAnimationFactory__m_getHeight_0 = jm_getHeight_0(CustomTextAnimationFactory__uget_font((this)))
-    EXIT FUNCTION
+        CustomTextAnimationFactory__m_getHeight_0 = jm_getHeight_0(CustomTextAnimationFactory__uget_font((this)))
+        EXIT FUNCTION
     CustomTextAnimationFactory__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION

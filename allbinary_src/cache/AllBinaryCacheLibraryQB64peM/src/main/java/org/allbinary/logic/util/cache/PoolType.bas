@@ -40,7 +40,7 @@ FUNCTION PoolType__init_1&& (this AS _INTEGER64, p_cacheType AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = PoolType__initFields((this))
-    jdis = PoolType__uset_cacheType((this), (l_cacheType))
+        jdis = PoolType__uset_cacheType((this), (l_cacheType))
     PoolType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,16 +57,16 @@ FUNCTION PoolType__new_1&& (p_cacheType AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PoolType__m_getCacheType_0&& (this AS _INTEGER64)
-    PoolType__m_getCacheType_0 = PoolType__uget_cacheType((this))
-    EXIT FUNCTION
+        PoolType__m_getCacheType_0 = PoolType__uget_cacheType((this))
+        EXIT FUNCTION
     PoolType__m_getCacheType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PoolType__m_toString_0&& (this AS _INTEGER64)
     DIM l_POOL_TYPE AS _INTEGER64
-    l_POOL_TYPE = jr_str("PoolType: ")
-    PoolType__m_toString_0 = jr_concat((l_POOL_TYPE), jm_toString_0(jm_getCacheType_0((this))))
-    EXIT FUNCTION
+        l_POOL_TYPE = jr_str("PoolType: ")
+        PoolType__m_toString_0 = jr_concat((l_POOL_TYPE), jm_toString_0(jm_getCacheType_0((this))))
+        EXIT FUNCTION
     PoolType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

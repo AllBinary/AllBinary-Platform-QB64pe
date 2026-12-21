@@ -68,35 +68,35 @@ FUNCTION URLGLOBALS__s_init_1__pO&& (p_urlGlobalsInterface AS _INTEGER64)
     DIM l_urlGlobalsInterface AS _INTEGER64
     jdis = URLGLOBALS__clinit
     l_urlGlobalsInterface = p_urlGlobalsInterface
-    jdis = URLGLOBALS__sset_urlGlobalsInterface((l_urlGlobalsInterface))
+        jdis = URLGLOBALS__sset_urlGlobalsInterface((l_urlGlobalsInterface))
     URLGLOBALS__s_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION URLGLOBALS__s_isTestingMode_0&&
     jdis = URLGLOBALS__clinit
-    URLGLOBALS__s_isTestingMode_0 = jm_isTestingMode_0(URLGLOBALS__sget_urlGlobalsInterface)
-    EXIT FUNCTION
+        URLGLOBALS__s_isTestingMode_0 = jm_isTestingMode_0(URLGLOBALS__sget_urlGlobalsInterface)
+        EXIT FUNCTION
     URLGLOBALS__s_isTestingMode_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION URLGLOBALS__s_getWebappPath_0&&
     jdis = URLGLOBALS__clinit
-    URLGLOBALS__s_getWebappPath_0 = jm_getWebappPath_0(URLGLOBALS__sget_urlGlobalsInterface)
-    EXIT FUNCTION
+        URLGLOBALS__s_getWebappPath_0 = jm_getWebappPath_0(URLGLOBALS__sget_urlGlobalsInterface)
+        EXIT FUNCTION
     URLGLOBALS__s_getWebappPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION URLGLOBALS__s_getTestHtmlPath_0&&
     jdis = URLGLOBALS__clinit
-    URLGLOBALS__s_getTestHtmlPath_0 = jm_getTestHtmlPath_0(URLGLOBALS__sget_urlGlobalsInterface)
-    EXIT FUNCTION
+        URLGLOBALS__s_getTestHtmlPath_0 = jm_getTestHtmlPath_0(URLGLOBALS__sget_urlGlobalsInterface)
+        EXIT FUNCTION
     URLGLOBALS__s_getTestHtmlPath_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION URLGLOBALS__s_getMainPath_0&&
     jdis = URLGLOBALS__clinit
-    URLGLOBALS__s_getMainPath_0 = jm_getMainPath_0(URLGLOBALS__sget_urlGlobalsInterface)
-    EXIT FUNCTION
+        URLGLOBALS__s_getMainPath_0 = jm_getMainPath_0(URLGLOBALS__sget_urlGlobalsInterface)
+        EXIT FUNCTION
     URLGLOBALS__s_getMainPath_0 = 0
     EXIT FUNCTION
 END FUNCTION

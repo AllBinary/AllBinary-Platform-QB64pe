@@ -31,12 +31,12 @@ FUNCTION UserDbInitInfo__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserDbInitInfo__init_0&& (this AS _INTEGER64)
-    jdis = DbInitInfo__init_2((this), 0, 0)
-    IF (jexc <> 0) THEN
-        UserDbInitInfo__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UserDbInitInfo__initFields((this))
+        jdis = DbInitInfo__init_2((this), 0, 0)
+        IF (jexc <> 0) THEN
+            UserDbInitInfo__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UserDbInitInfo__initFields((this))
     UserDbInitInfo__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,12 +55,12 @@ END FUNCTION
 FUNCTION UserDbInitInfo__init_1&& (this AS _INTEGER64, p_read AS _INTEGER64)
     DIM l_read AS _INTEGER64
     l_read = p_read
-    jdis = DbInitInfo__init_2((this), 0, 0)
-    IF (jexc <> 0) THEN
-        UserDbInitInfo__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UserDbInitInfo__initFields((this))
+        jdis = DbInitInfo__init_2((this), 0, 0)
+        IF (jexc <> 0) THEN
+            UserDbInitInfo__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UserDbInitInfo__initFields((this))
     UserDbInitInfo__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

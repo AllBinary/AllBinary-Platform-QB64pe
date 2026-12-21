@@ -36,13 +36,13 @@ FUNCTION GameFeatureEvent__init_2&& (this AS _INTEGER64, p_anyType AS _INTEGER64
     DIM l_whatChanged AS _INTEGER64
     l_anyType = p_anyType
     l_whatChanged = p_whatChanged
-    jdis = AllBinaryEventObject__init_1((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        GameFeatureEvent__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameFeatureEvent__initFields((this))
-    jdis = GameFeatureEvent__uset_whatChanged((this), (l_whatChanged))
+        jdis = AllBinaryEventObject__init_1((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            GameFeatureEvent__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameFeatureEvent__initFields((this))
+        jdis = GameFeatureEvent__uset_whatChanged((this), (l_whatChanged))
     GameFeatureEvent__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ FUNCTION GameFeatureEvent__new_2&& (p_anyType AS _INTEGER64, p_whatChanged AS _I
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameFeatureEvent__m_getWhatChanged_0&& (this AS _INTEGER64)
-    GameFeatureEvent__m_getWhatChanged_0 = GameFeatureEvent__uget_whatChanged((this))
-    EXIT FUNCTION
+        GameFeatureEvent__m_getWhatChanged_0 = GameFeatureEvent__uget_whatChanged((this))
+        EXIT FUNCTION
     GameFeatureEvent__m_getWhatChanged_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameFeatureEvent__m_getGameOption_0&& (this AS _INTEGER64)
-    GameFeatureEvent__m_getGameOption_0 = jm_getSource_0((this))
-    EXIT FUNCTION
+        GameFeatureEvent__m_getGameOption_0 = jm_getSource_0((this))
+        EXIT FUNCTION
     GameFeatureEvent__m_getGameOption_0 = 0
     EXIT FUNCTION
 END FUNCTION

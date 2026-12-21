@@ -44,9 +44,9 @@ FUNCTION PathFinderGraphHackVisitorFactory__init_3&& (this AS _INTEGER64, p_edge
         EXIT FUNCTION
     END IF
     jdis = PathFinderGraphHackVisitorFactory__initFields((this))
-    jdis = PathFinderGraphHackVisitorFactory__uset_edgeMinimum((this), (l_edgeMinimum))
-    jdis = PathFinderGraphHackVisitorFactory__uset_minPathWeight((this), (l_minPathWeight))
-    jdis = PathFinderGraphHackVisitorFactory__uset_maxPathWeight((this), (l_maxPathWeight))
+        jdis = PathFinderGraphHackVisitorFactory__uset_edgeMinimum((this), (l_edgeMinimum))
+        jdis = PathFinderGraphHackVisitorFactory__uset_minPathWeight((this), (l_minPathWeight))
+        jdis = PathFinderGraphHackVisitorFactory__uset_maxPathWeight((this), (l_maxPathWeight))
     PathFinderGraphHackVisitorFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ END FUNCTION
 FUNCTION PathFinderGraphHackVisitorFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-    PathFinderGraphHackVisitorFactory__m_getInstance_1__pO = PathFinderGraphHackVisitor__new_4((l_geographicMapInterface), PathFinderGraphHackVisitorFactory__uget_edgeMinimum((this)), PathFinderGraphHackVisitorFactory__uget_minPathWeight((this)), PathFinderGraphHackVisitorFactory__uget_maxPathWeight((this)))
-    EXIT FUNCTION
+        PathFinderGraphHackVisitorFactory__m_getInstance_1__pO = PathFinderGraphHackVisitor__new_4((l_geographicMapInterface), PathFinderGraphHackVisitorFactory__uget_edgeMinimum((this)), PathFinderGraphHackVisitorFactory__uget_minPathWeight((this)), PathFinderGraphHackVisitorFactory__uget_maxPathWeight((this)))
+        EXIT FUNCTION
     PathFinderGraphHackVisitorFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

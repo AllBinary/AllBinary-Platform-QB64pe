@@ -40,7 +40,7 @@ FUNCTION ScrollSelectionFormVericalDx__init_1&& (this AS _INTEGER64, p_scrollSel
         EXIT FUNCTION
     END IF
     jdis = ScrollSelectionFormVericalDx__initFields((this))
-    jdis = ScrollSelectionFormVericalDx__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
+        jdis = ScrollSelectionFormVericalDx__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
     ScrollSelectionFormVericalDx__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ FUNCTION ScrollSelectionFormVericalDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    ScrollSelectionFormVericalDx__m_getDx_4__pIOII = jm_getSelectedIndexForPointVerticalDx_4__hIOII(ScrollSelectionFormVericalDx__uget_scrollSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
-    EXIT FUNCTION
+        ScrollSelectionFormVericalDx__m_getDx_4__pIOII = jm_getSelectedIndexForPointVerticalDx_4__hIOII(ScrollSelectionFormVericalDx__uget_scrollSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
+        EXIT FUNCTION
     ScrollSelectionFormVericalDx__m_getDx_4__pIOII = 0
     EXIT FUNCTION
 END FUNCTION

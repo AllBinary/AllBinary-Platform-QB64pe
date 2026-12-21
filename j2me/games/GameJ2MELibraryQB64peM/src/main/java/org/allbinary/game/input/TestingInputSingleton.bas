@@ -56,23 +56,23 @@ FUNCTION TestingInputSingleton__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TestingInputSingleton__s_getInstance_0&&
     jdis = TestingInputSingleton__clinit
-    TestingInputSingleton__s_getInstance_0 = TestingInputSingleton__sget_instance
-    EXIT FUNCTION
+        TestingInputSingleton__s_getInstance_0 = TestingInputSingleton__sget_instance
+        EXIT FUNCTION
     TestingInputSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestingInputSingleton__init_0&& (this AS _INTEGER64)
-    jdis = AllBinaryGameLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), RectangleFactory__sget_SINGLETON, ViewPosition__s_getInstanceD_0)
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TestingInputSingleton__initFields((this))
-    jdis = GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryGameLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), RectangleFactory__sget_SINGLETON, ViewPosition__s_getInstanceD_0)
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TestingInputSingleton__initFields((this))
+        jdis = GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray((this)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TestingInputSingleton__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,43 +96,43 @@ FUNCTION TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO&& (this 
     DIM l_aTestInputInterface AS _INTEGER64
     DIM l_testInputInterface AS _INTEGER64
     l_aTestInputInterface = p_aTestInputInterface
-    l_testInputInterface = l_aTestInputInterface
-    jdis = TestingInputSingleton__uset_testInputPaintable((this), (l_testInputInterface))
-    jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_UP, TestingInputSingleton_1__new_2((this), (l_testInputInterface)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_DOWN, TestingInputSingleton_2__new_2((this), (l_testInputInterface)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_LEFT, TestingInputSingleton_3__new_2((this), (l_testInputInterface)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_RIGHT, TestingInputSingleton_4__new_2((this), (l_testInputInterface)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_KEY_NUM7, TestingInputSingleton_5__new_2((this), (l_testInputInterface)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_KEY_NUM9, TestingInputSingleton_6__new_2((this), (l_testInputInterface)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_testInputInterface = l_aTestInputInterface
+        jdis = TestingInputSingleton__uset_testInputPaintable((this), (l_testInputInterface))
+        jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_UP, TestingInputSingleton_1__new_2((this), (l_testInputInterface)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_DOWN, TestingInputSingleton_2__new_2((this), (l_testInputInterface)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_LEFT, TestingInputSingleton_3__new_2((this), (l_testInputInterface)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_RIGHT, TestingInputSingleton_4__new_2((this), (l_testInputInterface)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_KEY_NUM7, TestingInputSingleton_5__new_2((this), (l_testInputInterface)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(TestingInputSingleton__uget_inputProcessorArray((this)), Canvas__sget_KEY_NUM9, TestingInputSingleton_6__new_2((this), (l_testInputInterface)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameInputProcessorUtil__s_init_1__hA(TestingInputSingleton__uget_inputProcessorArray((this)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,76 +143,77 @@ FUNCTION TestingInputSingleton__m_processInputList_2__pOO&& (this AS _INTEGER64,
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79115 AS _INTEGER64
+    DIM jfirst_N79235 AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_list = p_list
-    l_key = 0
-    l_gameKeyEvent = 0
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_processInputList_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N79115 = -1
-    DO
-        IF (NOT jfirst_N79115) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N79115 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_gameKeyEvent = (jr_aget(jgetf_objectArray((l_list)), (l_index)))
+        l_key = 0
+        l_gameKeyEvent = 0
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            TestingInputSingleton__m_processInputList_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        l_key = jm_getKey_0((l_gameKeyEvent))
+        
+            l_index = 0
+            jfirst_N79235 = -1
+            DO
+                IF (NOT jfirst_N79235) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N79235 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_gameKeyEvent = (jr_aget(jgetf_objectArray((l_list)), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_key = jm_getKey_0((l_gameKeyEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_processEvent_2__hOU(jr_aget(TestingInputSingleton__uget_inputProcessorArray((this)), (l_key)), (l_allbinaryLayerManager), GameKeyEvent__sget_NONE)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            TestingInputSingleton__m_processInputList_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_processEvent_2__hOU(jr_aget(TestingInputSingleton__uget_inputProcessorArray((this)), (l_key)), (l_allbinaryLayerManager), GameKeyEvent__sget_NONE)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_processInputList_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     TestingInputSingleton__m_processInputList_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestingInputSingleton__m_processInput_1__pO&& (this AS _INTEGER64, p_allbinaryLayerManager AS _INTEGER64)
     DIM l_allbinaryLayerManager AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
-    jdis = jm_processInputList_2__hOU((this), (l_allbinaryLayerManager), jm_getGameKeyEventList_0((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_processInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0(jm_getGameKeyEventList_0((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_processInput_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processInputList_2__hOU((this), (l_allbinaryLayerManager), jm_getGameKeyEventList_0((this)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_processInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clear_0(jm_getGameKeyEventList_0((this)))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_processInput_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TestingInputSingleton__m_processInput_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestingInputSingleton__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paint_1__hO(TestingInputSingleton__uget_testInputPaintable((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paint_1__hO(TestingInputSingleton__uget_testInputPaintable((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            TestingInputSingleton__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TestingInputSingleton__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestingInputSingleton__m_implmentsGameInputInterface_0&& (this AS _INTEGER64)
-    TestingInputSingleton__m_implmentsGameInputInterface_0 = 1
-    EXIT FUNCTION
+        TestingInputSingleton__m_implmentsGameInputInterface_0 = 1
+        EXIT FUNCTION
     TestingInputSingleton__m_implmentsGameInputInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -250,11 +251,11 @@ FUNCTION TestingInputSingleton_1__m_processEvent_2__pOO&& (this AS _INTEGER64, p
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_up_0(TestingInputSingleton_1__uget_c_testInputInterface((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton_1__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = jm_up_0(TestingInputSingleton_1__uget_c_testInputInterface((this)))
+                IF (jexc <> 0) THEN
+                    TestingInputSingleton_1__m_processEvent_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
     TestingInputSingleton_1__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -292,11 +293,11 @@ FUNCTION TestingInputSingleton_2__m_processEvent_2__pOO&& (this AS _INTEGER64, p
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_down_0(TestingInputSingleton_2__uget_c_testInputInterface((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton_2__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = jm_down_0(TestingInputSingleton_2__uget_c_testInputInterface((this)))
+                IF (jexc <> 0) THEN
+                    TestingInputSingleton_2__m_processEvent_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
     TestingInputSingleton_2__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -334,11 +335,11 @@ FUNCTION TestingInputSingleton_3__m_processEvent_2__pOO&& (this AS _INTEGER64, p
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_left_0(TestingInputSingleton_3__uget_c_testInputInterface((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton_3__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = jm_left_0(TestingInputSingleton_3__uget_c_testInputInterface((this)))
+                IF (jexc <> 0) THEN
+                    TestingInputSingleton_3__m_processEvent_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
     TestingInputSingleton_3__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -376,11 +377,11 @@ FUNCTION TestingInputSingleton_4__m_processEvent_2__pOO&& (this AS _INTEGER64, p
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_right_0(TestingInputSingleton_4__uget_c_testInputInterface((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton_4__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = jm_right_0(TestingInputSingleton_4__uget_c_testInputInterface((this)))
+                IF (jexc <> 0) THEN
+                    TestingInputSingleton_4__m_processEvent_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
     TestingInputSingleton_4__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -418,11 +419,11 @@ FUNCTION TestingInputSingleton_5__m_processEvent_2__pOO&& (this AS _INTEGER64, p
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_strafeLeft_0(TestingInputSingleton_5__uget_c_testInputInterface((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton_5__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = jm_strafeLeft_0(TestingInputSingleton_5__uget_c_testInputInterface((this)))
+                IF (jexc <> 0) THEN
+                    TestingInputSingleton_5__m_processEvent_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
     TestingInputSingleton_5__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -460,11 +461,11 @@ FUNCTION TestingInputSingleton_6__m_processEvent_2__pOO&& (this AS _INTEGER64, p
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_strafeRight_0(TestingInputSingleton_6__uget_c_testInputInterface((this)))
-    IF (jexc <> 0) THEN
-        TestingInputSingleton_6__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = jm_strafeRight_0(TestingInputSingleton_6__uget_c_testInputInterface((this)))
+                IF (jexc <> 0) THEN
+                    TestingInputSingleton_6__m_processEvent_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
     TestingInputSingleton_6__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

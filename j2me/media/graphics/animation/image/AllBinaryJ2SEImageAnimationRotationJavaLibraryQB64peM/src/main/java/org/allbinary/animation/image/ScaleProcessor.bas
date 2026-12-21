@@ -82,8 +82,8 @@ FUNCTION ScaleProcessor__new_0&&
 END FUNCTION
 FUNCTION ScaleProcessor__s_getInstance_0&&
     jdis = ScaleProcessor__clinit
-    ScaleProcessor__s_getInstance_0 = ScaleProcessor__sget_instanceC
-    EXIT FUNCTION
+        ScaleProcessor__s_getInstance_0 = ScaleProcessor__sget_instanceC
+        EXIT FUNCTION
     ScaleProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,26 +105,26 @@ FUNCTION ScaleProcessor__m_update_8__pOAAIDDDD&& (this AS _INTEGER64, p_original
     l_scaleY = p_scaleY
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
-    DO
-        jdis = jm_scale2_8__hOAAIDDDD(ScaleProcessor__uget_imageScaleUtil((this)), (l_originalImage), (l_originalImageArray), (l_ximageToShowArray), (l_unused), (l_scaleX), (l_scaleY), (l_maxScaleX), (l_maxScaleY))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_scale2_8__hOAAIDDDD(ScaleProcessor__uget_imageScaleUtil((this)), (l_originalImage), (l_originalImageArray), (l_ximageToShowArray), (l_unused), (l_scaleX), (l_scaleY), (l_maxScaleX), (l_maxScaleY))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(ScaleProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ScaleProcessor__uget_commonStrings((this))), (this), jgetf_UPDATE(ScaleProcessor__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                ScaleProcessor__m_update_8__pOAAIDDDD = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(ScaleProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ScaleProcessor__uget_commonStrings((this))), (this), jgetf_UPDATE(ScaleProcessor__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             ScaleProcessor__m_update_8__pOAAIDDDD = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ScaleProcessor__m_update_8__pOAAIDDDD = 0
-        EXIT FUNCTION
-    END IF
     ScaleProcessor__m_update_8__pOAAIDDDD = 0
     EXIT FUNCTION
 END FUNCTION

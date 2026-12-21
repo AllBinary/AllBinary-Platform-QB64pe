@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION MyCanvasEvent__init_1&& (this AS _INTEGER64, p_source AS _INTEGER64)
     DIM l_source AS _INTEGER64
     l_source = p_source
-    jdis = EventObject__init_1((this), (l_source))
-    IF (jexc <> 0) THEN
-        MyCanvasEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyCanvasEvent__initFields((this))
+        jdis = EventObject__init_1((this), (l_source))
+        IF (jexc <> 0) THEN
+            MyCanvasEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyCanvasEvent__initFields((this))
     MyCanvasEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,50 +55,50 @@ FUNCTION MyCanvasEvent__new_1&& (p_source AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEvent__m_getSource_0&& (this AS _INTEGER64)
-    MyCanvasEvent__m_getSource_0 = EventObject__m_getSource_0((this))
-    EXIT FUNCTION
+        MyCanvasEvent__m_getSource_0 = EventObject__m_getSource_0((this))
+        EXIT FUNCTION
     MyCanvasEvent__m_getSource_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEvent__m_toString_0&& (this AS _INTEGER64)
-    MyCanvasEvent__m_toString_0 = EventObject__m_toString_0((this))
-    EXIT FUNCTION
+        MyCanvasEvent__m_toString_0 = EventObject__m_toString_0((this))
+        EXIT FUNCTION
     MyCanvasEvent__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEvent__m_getCommand_0&& (this AS _INTEGER64)
     DIM l_myEventSource AS _INTEGER64
-    l_myEventSource = jm_getSource_0((this))
-    IF (jexc <> 0) THEN
-        MyCanvasEvent__m_getCommand_0 = 0
+        l_myEventSource = jm_getSource_0((this))
+        IF (jexc <> 0) THEN
+            MyCanvasEvent__m_getCommand_0 = 0
+            EXIT FUNCTION
+        END IF
+        MyCanvasEvent__m_getCommand_0 = jm_getCommand_0((l_myEventSource))
         EXIT FUNCTION
-    END IF
-    MyCanvasEvent__m_getCommand_0 = jm_getCommand_0((l_myEventSource))
-    EXIT FUNCTION
     MyCanvasEvent__m_getCommand_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEvent__m_getTreeNode_0&& (this AS _INTEGER64)
     DIM l_myEventSource AS _INTEGER64
-    l_myEventSource = jm_getSource_0((this))
-    IF (jexc <> 0) THEN
-        MyCanvasEvent__m_getTreeNode_0 = 0
+        l_myEventSource = jm_getSource_0((this))
+        IF (jexc <> 0) THEN
+            MyCanvasEvent__m_getTreeNode_0 = 0
+            EXIT FUNCTION
+        END IF
+        MyCanvasEvent__m_getTreeNode_0 = jm_getTreeNode_0((l_myEventSource))
         EXIT FUNCTION
-    END IF
-    MyCanvasEvent__m_getTreeNode_0 = jm_getTreeNode_0((l_myEventSource))
-    EXIT FUNCTION
     MyCanvasEvent__m_getTreeNode_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCanvasEvent__m_getAngle_0&& (this AS _INTEGER64)
     DIM l_myEventSource AS _INTEGER64
-    l_myEventSource = jm_getSource_0((this))
-    IF (jexc <> 0) THEN
-        MyCanvasEvent__m_getAngle_0 = 0
+        l_myEventSource = jm_getSource_0((this))
+        IF (jexc <> 0) THEN
+            MyCanvasEvent__m_getAngle_0 = 0
+            EXIT FUNCTION
+        END IF
+        MyCanvasEvent__m_getAngle_0 = jm_getAngle_0((l_myEventSource))
         EXIT FUNCTION
-    END IF
-    MyCanvasEvent__m_getAngle_0 = jm_getAngle_0((l_myEventSource))
-    EXIT FUNCTION
     MyCanvasEvent__m_getAngle_0 = 0
     EXIT FUNCTION
 END FUNCTION

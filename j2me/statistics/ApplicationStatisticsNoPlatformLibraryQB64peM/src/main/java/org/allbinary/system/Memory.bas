@@ -53,11 +53,11 @@ FUNCTION Memory__new_0&&
 END FUNCTION
 FUNCTION Memory__s_getInfo_0&&
     jdis = Memory__clinit
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
     Memory__s_getInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -77,43 +77,43 @@ FUNCTION PlatformInputMappingFactory__new_0&&
 END FUNCTION
 FUNCTION PlatformInputMappingFactory__s_getInstance_0&&
     jdis = PlatformInputMappingFactory__clinit
-    PlatformInputMappingFactory__s_getInstance_0 = PlatformInputMappingFactory__sget_instance
-    EXIT FUNCTION
+        PlatformInputMappingFactory__s_getInstance_0 = PlatformInputMappingFactory__sget_instance
+        EXIT FUNCTION
     PlatformInputMappingFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        IF (PlatformInputMappingFactory__uget_inputToGameKeyMapping((this)) = PersistentInputMapping__s_getNullInstance_0) THEN
-            jdis = PlatformInputMappingFactory__uset_inputToGameKeyMapping((this), NormalJ2MEGameInputMapping__new_0)
+        DO
+            IF (PlatformInputMappingFactory__uget_inputToGameKeyMapping((this)) = PersistentInputMapping__s_getNullInstance_0) THEN
+                jdis = PlatformInputMappingFactory__uset_inputToGameKeyMapping((this), NormalJ2MEGameInputMapping__new_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(PlatformInputMappingFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(PlatformInputMappingFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = 0
+        PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = PlatformInputMappingFactory__uget_inputToGameKeyMapping((this))
         EXIT FUNCTION
-    END IF
-    PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = PlatformInputMappingFactory__uget_inputToGameKeyMapping((this))
-    EXIT FUNCTION
     PlatformInputMappingFactory__m_getPersistentInputMappingInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

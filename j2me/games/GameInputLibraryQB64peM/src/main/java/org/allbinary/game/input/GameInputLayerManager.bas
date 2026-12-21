@@ -31,12 +31,12 @@ FUNCTION GameInputLayerManager__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputLayerManager__init_0&& (this AS _INTEGER64)
-    jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameInputLayerManager__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameInputLayerManager__initFields((this))
+        jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameInputLayerManager__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameInputLayerManager__initFields((this))
     GameInputLayerManager__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

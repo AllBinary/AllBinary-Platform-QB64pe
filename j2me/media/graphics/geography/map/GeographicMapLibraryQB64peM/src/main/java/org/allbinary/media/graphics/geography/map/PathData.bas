@@ -72,8 +72,8 @@ FUNCTION PathData__new_0&&
 END FUNCTION
 FUNCTION PathData__s_getInstance_0&&
     jdis = PathData__clinit
-    PathData__s_getInstance_0 = PathData__sget_instance
-    EXIT FUNCTION
+        PathData__s_getInstance_0 = PathData__sget_instance
+        EXIT FUNCTION
     PathData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

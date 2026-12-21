@@ -67,20 +67,20 @@ END FUNCTION
 FUNCTION GameKeyUtil__m_isDirectionKey_1__pI&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    IF ((((l_key = Canvas__sget_UP) _ORELSE (l_key = Canvas__sget_DOWN)) _ORELSE (l_key = Canvas__sget_LEFT)) _ORELSE (l_key = Canvas__sget_RIGHT)) THEN
-        GameKeyUtil__m_isDirectionKey_1__pI = 1
-        EXIT FUNCTION
-    ELSE
-        GameKeyUtil__m_isDirectionKey_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        IF ((((l_key = Canvas__sget_UP) _ORELSE (l_key = Canvas__sget_DOWN)) _ORELSE (l_key = Canvas__sget_LEFT)) _ORELSE (l_key = Canvas__sget_RIGHT)) THEN
+            GameKeyUtil__m_isDirectionKey_1__pI = 1
+            EXIT FUNCTION
+        ELSE
+            GameKeyUtil__m_isDirectionKey_1__pI = 0
+            EXIT FUNCTION
+        END IF
     GameKeyUtil__m_isDirectionKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyUtil__s_getInstance_0&&
     jdis = GameKeyUtil__clinit
-    GameKeyUtil__s_getInstance_0 = GameKeyUtil__sget_instance
-    EXIT FUNCTION
+        GameKeyUtil__s_getInstance_0 = GameKeyUtil__sget_instance
+        EXIT FUNCTION
     GameKeyUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

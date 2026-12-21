@@ -51,8 +51,8 @@ FUNCTION ImageAnalysis__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageAnalysis__s_getInstance_0&&
     jdis = ImageAnalysis__clinit
-    ImageAnalysis__s_getInstance_0 = ImageAnalysis__sget_instance
-    EXIT FUNCTION
+        ImageAnalysis__s_getInstance_0 = ImageAnalysis__sget_instance
+        EXIT FUNCTION
     ImageAnalysis__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,42 +87,43 @@ FUNCTION ImageAnalysis__m_process_2__pAO&& (this AS _INTEGER64, p_bufferedImageA
     DIM jfirst_N69377 AS _INTEGER64
     l_bufferedImageArray = p_bufferedImageArray
     l_colorRangeInterface = p_colorRangeInterface
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageAnalysis__m_process_2__pAO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(ImageAnalysis__uget_logUtil((this)), jr_concat(jgetf_START(CommonLabels__s_getInstance_0), jm_toString_0((l_colorRangeInterface))), (this), jgetf_PROCESS((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__m_process_2__pAO = 0
-        EXIT FUNCTION
-    END IF
-    l_imageAnalysisResultsArray = jr_newArray(jr_alen((l_bufferedImageArray)))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__m_process_2__pAO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N69377 = -1
-    DO
-        IF (NOT jfirst_N69377) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N69377 = 0
-        IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_imageAnalysisResultsArray), (l_index), ImageAnalysis__s_process_2__hOO(jr_aget((l_bufferedImageArray), (l_index)), (l_colorRangeInterface)))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageAnalysis__m_process_2__pAO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageAnalysis__m_process_2__pAO = 0
+        jdis = jm_putF_3__hSOS(ImageAnalysis__uget_logUtil((this)), jr_concat(jgetf_START(CommonLabels__s_getInstance_0), jm_toString_0((l_colorRangeInterface))), (this), jgetf_PROCESS((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            ImageAnalysis__m_process_2__pAO = 0
+            EXIT FUNCTION
+        END IF
+        l_imageAnalysisResultsArray = jr_newArray(jr_alen((l_bufferedImageArray)))
+        IF (jexc <> 0) THEN
+            ImageAnalysis__m_process_2__pAO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N69377 = -1
+            DO
+                IF (NOT jfirst_N69377) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69377 = 0
+                IF (NOT (l_index < jr_alen((l_bufferedImageArray)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset((l_imageAnalysisResultsArray), (l_index), ImageAnalysis__s_process_2__hOO(jr_aget((l_bufferedImageArray), (l_index)), (l_colorRangeInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageAnalysis__m_process_2__pAO = 0
+            EXIT FUNCTION
+        END IF
+        ImageAnalysis__m_process_2__pAO = l_imageAnalysisResultsArray
         EXIT FUNCTION
-    END IF
-    ImageAnalysis__m_process_2__pAO = l_imageAnalysisResultsArray
-    EXIT FUNCTION
     ImageAnalysis__m_process_2__pAO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -145,102 +146,104 @@ FUNCTION ImageAnalysis__s_process_2__pOO&& (p_bufferedImage AS _INTEGER64, p_col
     jdis = ImageAnalysis__clinit
     l_bufferedImage = p_bufferedImage
     l_colorRangeInterface = p_colorRangeInterface
-    l_imageAnalysisResults = ImageAnalysisResults__new_0
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_redTotal = 0
-    l_greenTotal = 0
-    l_blueTotal = 0
-    l_indexY = 0
-    jfirst_N69755 = -1
-    DO
-        IF (NOT jfirst_N69755) THEN
-            l_indexY = ji((l_indexY + 1))
-        END IF
-        jfirst_N69755 = 0
-        IF (NOT (l_indexY < jm_getHeight_0((l_bufferedImage)))) THEN
-            EXIT DO
-        END IF
-        l_indexX = 0
-        jfirst_N69763 = -1
-        DO
-            IF (NOT jfirst_N69763) THEN
-                l_indexX = ji((l_indexX + 1))
-            END IF
-            jfirst_N69763 = 0
-            IF (NOT (l_indexX < jm_getWidth_0((l_bufferedImage)))) THEN
-                EXIT DO
-            END IF
-            l_keyInteger = Integer__s_valueOf_1__hU(jm_getRGB_2__hII((l_bufferedImage), (l_indexX), (l_indexY)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_colorCacheable = jm_get_1__hO(ColorCacheFactory__s_getInstance_0, (l_keyInteger))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_color = jm_getColor_0((l_colorCacheable))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = ImageAnalysis__s_processColorRangeResults_3__hOOO((l_imageAnalysisResults), (l_colorRangeInterface), (l_color))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = ImageAnalysis__s_processImageColorResults_3__hUOO(jm_getImageColorResults_0((l_imageAnalysisResults)), (l_colorRangeInterface), (l_color))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_redTotal = jladd((l_redTotal), jm_getRed_0((l_color)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_greenTotal = jladd((l_greenTotal), jm_getGreen_0((l_color)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_blueTotal = jladd((l_blueTotal), jm_getBlue_0((l_color)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
+        l_imageAnalysisResults = ImageAnalysisResults__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageAnalysis__s_process_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_process_2__pOO = 0
+        l_redTotal = 0
+        l_greenTotal = 0
+        l_blueTotal = 0
+        
+            l_indexY = 0
+            jfirst_N69755 = -1
+            DO
+                IF (NOT jfirst_N69755) THEN
+                    l_indexY = ji((l_indexY + 1))
+                END IF
+                jfirst_N69755 = 0
+                IF (NOT (l_indexY < jm_getHeight_0((l_bufferedImage)))) THEN
+                    EXIT DO
+                END IF
+            
+                l_indexX = 0
+                jfirst_N69763 = -1
+                DO
+                    IF (NOT jfirst_N69763) THEN
+                        l_indexX = ji((l_indexX + 1))
+                    END IF
+                    jfirst_N69763 = 0
+                    IF (NOT (l_indexX < jm_getWidth_0((l_bufferedImage)))) THEN
+                        EXIT DO
+                    END IF
+                l_keyInteger = Integer__s_valueOf_1__hU(jm_getRGB_2__hII((l_bufferedImage), (l_indexX), (l_indexY)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_colorCacheable = jm_get_1__hO(ColorCacheFactory__s_getInstance_0, (l_keyInteger))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_color = jm_getColor_0((l_colorCacheable))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = ImageAnalysis__s_processColorRangeResults_3__hOOO((l_imageAnalysisResults), (l_colorRangeInterface), (l_color))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = ImageAnalysis__s_processImageColorResults_3__hUOO(jm_getImageColorResults_0((l_imageAnalysisResults)), (l_colorRangeInterface), (l_color))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_redTotal = jladd((l_redTotal), jm_getRed_0((l_color)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_greenTotal = jladd((l_greenTotal), jm_getGreen_0((l_color)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_blueTotal = jladd((l_blueTotal), jm_getBlue_0((l_color)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageAnalysis__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_totalPixels = jm_getTotalPixelsChecked_0(jm_getImageColorRangeResults_0((l_imageAnalysisResults)))
+        IF (jexc <> 0) THEN
+            ImageAnalysis__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_colorAverage = jm_getColorAverage_0(jm_getImageColorResults_0((l_imageAnalysisResults)))
+        IF (jexc <> 0) THEN
+            ImageAnalysis__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setAvgRed_1__hD((l_colorAverage), jd2f(jd((jf(jd2f(jl2d((l_redTotal)))) / jf(jd2f(jl2d((l_totalPixels))))))))
+        IF (jexc <> 0) THEN
+            ImageAnalysis__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setAvgGreen_1__hD((l_colorAverage), jd2f(jd((jf(jd2f(jl2d((l_greenTotal)))) / jf(jd2f(jl2d((l_totalPixels))))))))
+        IF (jexc <> 0) THEN
+            ImageAnalysis__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setAvgBlue_1__hD((l_colorAverage), jd2f(jd((jf(jd2f(jl2d((l_blueTotal)))) / jf(jd2f(jl2d((l_totalPixels))))))))
+        IF (jexc <> 0) THEN
+            ImageAnalysis__s_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        ImageAnalysis__s_process_2__pOO = l_imageAnalysisResults
         EXIT FUNCTION
-    END IF
-    l_totalPixels = jm_getTotalPixelsChecked_0(jm_getImageColorRangeResults_0((l_imageAnalysisResults)))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_colorAverage = jm_getColorAverage_0(jm_getImageColorResults_0((l_imageAnalysisResults)))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setAvgRed_1__hD((l_colorAverage), jd2f(jd((jf(jd2f(jl2d((l_redTotal)))) / jf(jd2f(jl2d((l_totalPixels))))))))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setAvgGreen_1__hD((l_colorAverage), jd2f(jd((jf(jd2f(jl2d((l_greenTotal)))) / jf(jd2f(jl2d((l_totalPixels))))))))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setAvgBlue_1__hD((l_colorAverage), jd2f(jd((jf(jd2f(jl2d((l_blueTotal)))) / jf(jd2f(jl2d((l_totalPixels))))))))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    ImageAnalysis__s_process_2__pOO = l_imageAnalysisResults
-    EXIT FUNCTION
     ImageAnalysis__s_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -252,19 +255,19 @@ FUNCTION ImageAnalysis__s_processColorRangeResults_3__pOOO&& (p_imageAnalysisRes
     l_imageAnalysisResults = p_imageAnalysisResults
     l_colorRangeInterface = p_colorRangeInterface
     l_color = p_color
-    IF (jm_isInRange_1__hO((l_colorRangeInterface), (l_color)) <> 0) THEN
-        jdis = jm_addMatchingPixelsChecked_0(jm_getImageColorRangeResults_0((l_imageAnalysisResults)))
+        IF (jm_isInRange_1__hO((l_colorRangeInterface), (l_color)) <> 0) THEN
+            jdis = jm_addMatchingPixelsChecked_0(jm_getImageColorRangeResults_0((l_imageAnalysisResults)))
+            IF (jexc <> 0) THEN
+                ImageAnalysis__s_processColorRangeResults_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+        END IF
+        jdis = jm_addTotalPixelsChecked_0(jm_getImageColorRangeResults_0((l_imageAnalysisResults)))
         IF (jexc <> 0) THEN
             ImageAnalysis__s_processColorRangeResults_3__pOOO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-    END IF
-    jdis = jm_addTotalPixelsChecked_0(jm_getImageColorRangeResults_0((l_imageAnalysisResults)))
-    IF (jexc <> 0) THEN
-        ImageAnalysis__s_processColorRangeResults_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
     ImageAnalysis__s_processColorRangeResults_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -276,48 +279,48 @@ FUNCTION ImageAnalysis__s_processImageColorResults_3__pOOO&& (p_imageColorResult
     l_imageColorResults = p_imageColorResults
     l_colorRangeInterface = p_colorRangeInterface
     l_color = p_color
-    IF (jm_getRed_0((l_color)) < jm_getMinRed_0(jm_getColorRange_0((l_imageColorResults)))) THEN
-        jdis = jm_setMinRed_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getRed_0((l_color)))
-        IF (jexc <> 0) THEN
-            ImageAnalysis__s_processImageColorResults_3__pOOO = 0
-            EXIT FUNCTION
+        IF (jm_getRed_0((l_color)) < jm_getMinRed_0(jm_getColorRange_0((l_imageColorResults)))) THEN
+            jdis = jm_setMinRed_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getRed_0((l_color)))
+            IF (jexc <> 0) THEN
+                ImageAnalysis__s_processImageColorResults_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (jm_getGreen_0((l_color)) < jm_getMinGreen_0(jm_getColorRange_0((l_imageColorResults)))) THEN
-        jdis = jm_setMinGreen_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getGreen_0((l_color)))
-        IF (jexc <> 0) THEN
-            ImageAnalysis__s_processImageColorResults_3__pOOO = 0
-            EXIT FUNCTION
+        IF (jm_getGreen_0((l_color)) < jm_getMinGreen_0(jm_getColorRange_0((l_imageColorResults)))) THEN
+            jdis = jm_setMinGreen_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getGreen_0((l_color)))
+            IF (jexc <> 0) THEN
+                ImageAnalysis__s_processImageColorResults_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (jm_getBlue_0((l_color)) < jm_getMinBlue_0(jm_getColorRange_0((l_imageColorResults)))) THEN
-        jdis = jm_setMinBlue_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getBlue_0((l_color)))
-        IF (jexc <> 0) THEN
-            ImageAnalysis__s_processImageColorResults_3__pOOO = 0
-            EXIT FUNCTION
+        IF (jm_getBlue_0((l_color)) < jm_getMinBlue_0(jm_getColorRange_0((l_imageColorResults)))) THEN
+            jdis = jm_setMinBlue_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getBlue_0((l_color)))
+            IF (jexc <> 0) THEN
+                ImageAnalysis__s_processImageColorResults_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (jm_getRed_0((l_color)) > jm_getMaxRed_0(jm_getColorRange_0((l_imageColorResults)))) THEN
-        jdis = jm_setMaxRed_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getRed_0((l_color)))
-        IF (jexc <> 0) THEN
-            ImageAnalysis__s_processImageColorResults_3__pOOO = 0
-            EXIT FUNCTION
+        IF (jm_getRed_0((l_color)) > jm_getMaxRed_0(jm_getColorRange_0((l_imageColorResults)))) THEN
+            jdis = jm_setMaxRed_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getRed_0((l_color)))
+            IF (jexc <> 0) THEN
+                ImageAnalysis__s_processImageColorResults_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (jm_getGreen_0((l_color)) > jm_getMaxGreen_0(jm_getColorRange_0((l_imageColorResults)))) THEN
-        jdis = jm_setMaxGreen_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getGreen_0((l_color)))
-        IF (jexc <> 0) THEN
-            ImageAnalysis__s_processImageColorResults_3__pOOO = 0
-            EXIT FUNCTION
+        IF (jm_getGreen_0((l_color)) > jm_getMaxGreen_0(jm_getColorRange_0((l_imageColorResults)))) THEN
+            jdis = jm_setMaxGreen_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getGreen_0((l_color)))
+            IF (jexc <> 0) THEN
+                ImageAnalysis__s_processImageColorResults_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    IF (jm_getBlue_0((l_color)) > jm_getMaxBlue_0(jm_getColorRange_0((l_imageColorResults)))) THEN
-        jdis = jm_setMaxBlue_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getBlue_0((l_color)))
-        IF (jexc <> 0) THEN
-            ImageAnalysis__s_processImageColorResults_3__pOOO = 0
-            EXIT FUNCTION
+        IF (jm_getBlue_0((l_color)) > jm_getMaxBlue_0(jm_getColorRange_0((l_imageColorResults)))) THEN
+            jdis = jm_setMaxBlue_1__hI(jm_getColorRange_0((l_imageColorResults)), jm_getBlue_0((l_color)))
+            IF (jexc <> 0) THEN
+                ImageAnalysis__s_processImageColorResults_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     ImageAnalysis__s_processImageColorResults_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

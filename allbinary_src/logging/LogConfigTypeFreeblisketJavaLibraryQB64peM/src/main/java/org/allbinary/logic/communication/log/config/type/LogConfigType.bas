@@ -60,13 +60,13 @@ FUNCTION LogConfigType__init_2&& (this AS _INTEGER64, p_name AS _INTEGER64, p_de
         EXIT FUNCTION
     END IF
     jdis = LogConfigType__initFields((this))
-    jdis = LogConfigType__uset_name((this), (l_name))
-    jdis = LogConfigType__uset_description((this), (l_description))
-    jdis = jm_add_1__hO(LogConfigType__sget_availableLogConfigTypes, (this))
-    IF (jexc <> 0) THEN
-        LogConfigType__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LogConfigType__uset_name((this), (l_name))
+        jdis = LogConfigType__uset_description((this), (l_description))
+        jdis = jm_add_1__hO(LogConfigType__sget_availableLogConfigTypes, (this))
+        IF (jexc <> 0) THEN
+            LogConfigType__init_2 = 0
+            EXIT FUNCTION
+        END IF
     LogConfigType__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,28 +83,28 @@ FUNCTION LogConfigType__new_2&& (p_name AS _INTEGER64, p_description AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfigType__m_getName_0&& (this AS _INTEGER64)
-    LogConfigType__m_getName_0 = LogConfigType__uget_name((this))
-    EXIT FUNCTION
+        LogConfigType__m_getName_0 = LogConfigType__uget_name((this))
+        EXIT FUNCTION
     LogConfigType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfigType__m_getDescription_0&& (this AS _INTEGER64)
-    LogConfigType__m_getDescription_0 = LogConfigType__uget_description((this))
-    EXIT FUNCTION
+        LogConfigType__m_getDescription_0 = LogConfigType__uget_description((this))
+        EXIT FUNCTION
     LogConfigType__m_getDescription_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfigType__m_setName_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = LogConfigType__uset_name((this), (l_value))
+        jdis = LogConfigType__uset_name((this), (l_value))
     LogConfigType__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfigType__m_setDescription_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = LogConfigType__uset_description((this), (l_value))
+        jdis = LogConfigType__uset_description((this), (l_value))
     LogConfigType__m_setDescription_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

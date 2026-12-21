@@ -66,8 +66,8 @@ FUNCTION ScreenCaptureNoneFactory__new_0&&
 END FUNCTION
 FUNCTION ScreenCaptureNoneFactory__s_getInstance_0&&
     jdis = ScreenCaptureNoneFactory__clinit
-    ScreenCaptureNoneFactory__s_getInstance_0 = ScreenCaptureNoneFactory__sget_instance
-    EXIT FUNCTION
+        ScreenCaptureNoneFactory__s_getInstance_0 = ScreenCaptureNoneFactory__sget_instance
+        EXIT FUNCTION
     ScreenCaptureNoneFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,14 +40,14 @@ FUNCTION RaceTrackGeographicMapCellType__init_4&& (this AS _INTEGER64, p_name AS
     l_type = p_type
     l_travelCost = p_travelCost
     l_reset = p_reset
-    jdis = GeographicMapCellType__init_2((this), (l_type), (l_reset))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellType__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellType__initFields((this))
-    jdis = RaceTrackGeographicMapCellType__uset_name((this), (l_name))
-    jdis = RaceTrackGeographicMapCellType__uset_travelCost((this), (l_travelCost))
+        jdis = GeographicMapCellType__init_2((this), (l_type), (l_reset))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellType__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellType__initFields((this))
+        jdis = RaceTrackGeographicMapCellType__uset_name((this), (l_name))
+        jdis = RaceTrackGeographicMapCellType__uset_travelCost((this), (l_travelCost))
     RaceTrackGeographicMapCellType__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,8 +64,8 @@ FUNCTION RaceTrackGeographicMapCellType__new_4&& (p_name AS _INTEGER64, p_type A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackGeographicMapCellType__m_getTravelCost_0&& (this AS _INTEGER64)
-    RaceTrackGeographicMapCellType__m_getTravelCost_0 = RaceTrackGeographicMapCellType__uget_travelCost((this))
-    EXIT FUNCTION
+        RaceTrackGeographicMapCellType__m_getTravelCost_0 = RaceTrackGeographicMapCellType__uget_travelCost((this))
+        EXIT FUNCTION
     RaceTrackGeographicMapCellType__m_getTravelCost_0 = 0
     EXIT FUNCTION
 END FUNCTION

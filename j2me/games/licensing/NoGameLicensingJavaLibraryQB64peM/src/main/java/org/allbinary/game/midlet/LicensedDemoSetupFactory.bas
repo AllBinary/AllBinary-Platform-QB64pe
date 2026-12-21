@@ -52,8 +52,8 @@ FUNCTION LicensedDemoSetupFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicensedDemoSetupFactory__m_getInstance_0&& (this AS _INTEGER64)
-    LicensedDemoSetupFactory__m_getInstance_0 = DemoSetup__new_0
-    EXIT FUNCTION
+        LicensedDemoSetupFactory__m_getInstance_0 = DemoSetup__new_0
+        EXIT FUNCTION
     LicensedDemoSetupFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION Component__init_1&& (this AS _INTEGER64, p_componentName AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Component__initFields((this))
-    jdis = Component__uset_name((this), (l_componentName))
+        jdis = Component__uset_name((this), (l_componentName))
     Component__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION Component__new_1&& (p_componentName AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Component__m_toString_0&& (this AS _INTEGER64)
-    Component__m_toString_0 = Component__uget_name((this))
-    EXIT FUNCTION
+        Component__m_toString_0 = Component__uget_name((this))
+        EXIT FUNCTION
     Component__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

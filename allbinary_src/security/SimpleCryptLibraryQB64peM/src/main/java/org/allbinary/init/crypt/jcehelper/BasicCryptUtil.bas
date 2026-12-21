@@ -82,8 +82,8 @@ FUNCTION BasicCryptUtil__new_0&&
 END FUNCTION
 FUNCTION BasicCryptUtil__s_getInstance_0&&
     jdis = BasicCryptUtil__clinit
-    BasicCryptUtil__s_getInstance_0 = BasicCryptUtil__sget_instance
-    EXIT FUNCTION
+        BasicCryptUtil__s_getInstance_0 = BasicCryptUtil__sget_instance
+        EXIT FUNCTION
     BasicCryptUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,53 +97,53 @@ FUNCTION BasicCryptUtil__m_getDecryptedInputStream_2__pOO&& (this AS _INTEGER64,
     DIM l_index AS _INTEGER64
     l_inputStream = p_inputStream
     l_cryptInterface = p_cryptInterface
-    l_buffer = ByteArrayOutputStream__new_0
-    IF (jexc <> 0) THEN
-        BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_ch = 0
-    DO WHILE (1 <> 0)
-        l_ch = jm_read_0((l_inputStream))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_ch = ((-1))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_write_1__hI((l_buffer), (l_ch))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_decrypted = jm_decrypt_1__hU((l_cryptInterface), jm_toByteArray_0((l_buffer)))
-    IF (jexc <> 0) THEN
-        BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_decryptedString = jr_newString1((l_decrypted))
-    IF (jexc <> 0) THEN
-        BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = jm_indexOf_1__hS((l_decryptedString), BasicCryptUtil__uget_XML_START((this)))
-    IF (jexc <> 0) THEN
-        BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_index > 0) THEN
-        l_decryptedString = jm_substring_1__hI((l_decryptedString), (l_index))
+        l_buffer = ByteArrayOutputStream__new_0
         IF (jexc <> 0) THEN
             BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    BasicCryptUtil__m_getDecryptedInputStream_2__pOO = ByteArrayInputStream__new_1(jm_getByteArray_1__hS(BasicCryptUtil__uget_tsUtil((this)), (l_decryptedString)))
-    EXIT FUNCTION
+        l_ch = 0
+        DO WHILE (1 <> 0)
+            l_ch = jm_read_0((l_inputStream))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_ch = (-1)) THEN
+                EXIT DO
+            END IF
+            jdis = jm_write_1__hI((l_buffer), (l_ch))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+        LOOP
+        IF (jexc <> 0) THEN
+            BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_decrypted = jm_decrypt_1__hU((l_cryptInterface), jm_toByteArray_0((l_buffer)))
+        IF (jexc <> 0) THEN
+            BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_decryptedString = jr_newString1((l_decrypted))
+        IF (jexc <> 0) THEN
+            BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_index = jm_indexOf_1__hS((l_decryptedString), BasicCryptUtil__uget_XML_START((this)))
+        IF (jexc <> 0) THEN
+            BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_index > 0) THEN
+            l_decryptedString = jm_substring_1__hI((l_decryptedString), (l_index))
+            IF (jexc <> 0) THEN
+                BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        BasicCryptUtil__m_getDecryptedInputStream_2__pOO = ByteArrayInputStream__new_1(jm_getByteArray_1__hS(BasicCryptUtil__uget_tsUtil((this)), (l_decryptedString)))
+        EXIT FUNCTION
     BasicCryptUtil__m_getDecryptedInputStream_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

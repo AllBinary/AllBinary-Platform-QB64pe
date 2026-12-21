@@ -40,7 +40,7 @@ FUNCTION ContextConfigurationTableMapping__init_1&& (this AS _INTEGER64, p_conte
         EXIT FUNCTION
     END IF
     jdis = ContextConfigurationTableMapping__initFields((this))
-    jdis = ContextConfigurationTableMapping__uset_contextConfigurationInterface((this), (l_contextConfigurationInterface))
+        jdis = ContextConfigurationTableMapping__uset_contextConfigurationInterface((this), (l_contextConfigurationInterface))
     ContextConfigurationTableMapping__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,31 +58,31 @@ FUNCTION ContextConfigurationTableMapping__new_1&& (p_contextConfigurationInterf
 END FUNCTION
 FUNCTION ContextConfigurationTableMapping__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        ContextConfigurationTableMapping__m_toHashMap_0 = 0
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            ContextConfigurationTableMapping__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        ContextConfigurationTableMapping__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    ContextConfigurationTableMapping__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     ContextConfigurationTableMapping__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ContextConfigurationTableMapping__m_getKey_0&& (this AS _INTEGER64)
-    ContextConfigurationTableMapping__m_getKey_0 = jgetf_NAME(ContextConfigurationData__s_getInstance_0)
-    EXIT FUNCTION
+        ContextConfigurationTableMapping__m_getKey_0 = jgetf_NAME(ContextConfigurationData__s_getInstance_0)
+        EXIT FUNCTION
     ContextConfigurationTableMapping__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ContextConfigurationTableMapping__m_toVector_0&& (this AS _INTEGER64)
     DIM l_vector AS _INTEGER64
-    l_vector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        ContextConfigurationTableMapping__m_toVector_0 = 0
+        l_vector = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            ContextConfigurationTableMapping__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        ContextConfigurationTableMapping__m_toVector_0 = l_vector
         EXIT FUNCTION
-    END IF
-    ContextConfigurationTableMapping__m_toVector_0 = l_vector
-    EXIT FUNCTION
     ContextConfigurationTableMapping__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION

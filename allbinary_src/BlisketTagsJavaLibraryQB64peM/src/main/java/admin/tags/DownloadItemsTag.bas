@@ -37,16 +37,16 @@ FUNCTION DownloadItemsTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = DownloadItemsTag__initFields((this))
-    jdis = jm_setTagHelperFactory_1__hO((this), DownloadItemsHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        DownloadItemsTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTagRequestHelperFactory_1__hO((this), DownloadItemsRequestHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        DownloadItemsTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTagHelperFactory_1__hO((this), DownloadItemsHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            DownloadItemsTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTagRequestHelperFactory_1__hO((this), DownloadItemsRequestHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            DownloadItemsTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
     DownloadItemsTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,46 +65,46 @@ END FUNCTION
 FUNCTION DownloadItemsTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_parentTag AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        IF (jm_isEnabled_0((this)) <> 0) THEN
-            IF (jm_getCommand_0((this)) <> 0) THEN
-                IF ((((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_BACKUP) <> 0) _ANDALSO (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_RESTORE) <> 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_CREATE(DownloadItemsTag__uget_commonStrings((this)))) <> 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DROP(DownloadItemsTag__uget_commonStrings((this)))) <> 0)) THEN
-                    l_parentTag = jm_getParent_0((this))
-                    IF (jexc <> 0) THEN
-                        EXIT DO
+        DO
+            IF (jm_isEnabled_0((this)) <> 0) THEN
+                IF (jm_getCommand_0((this)) <> 0) THEN
+                    IF ((((jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_BACKUP) <> 0) _ANDALSO (jm_compareTo_1__hS(jm_getCommand_0((this)), GLOBALS2__sget_RESTORE) <> 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_CREATE(DownloadItemsTag__uget_commonStrings((this)))) <> 0)) _ANDALSO (jm_compareTo_1__hS(jm_getCommand_0((this)), jgetf_DROP(DownloadItemsTag__uget_commonStrings((this)))) <> 0)) THEN
+                        l_parentTag = jm_getParent_0((this))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        jdis = jm_isValid_2__hOO(ParentInventoryTagHelper__s_getInstance_0, (this), (l_parentTag))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        jdis = jm_put_2__hSO(jm_getPropertiesHashMap_0((this)), AbTagData__sget_PARENT, (l_parentTag))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
                     END IF
-                    jdis = jm_isValid_2__hOO(ParentInventoryTagHelper__s_getInstance_0, (this), (l_parentTag))
-                    IF (jexc <> 0) THEN
-                        EXIT DO
-                    END IF
-                    jdis = jm_put_2__hSO(jm_getPropertiesHashMap_0((this)), AbTagData__sget_PARENT, (l_parentTag))
-                    IF (jexc <> 0) THEN
-                        EXIT DO
-                    END IF
+                    DownloadItemsTag__m_doStartTag_0 = TableTag__m_doStartTag_0((this))
+                    EXIT FUNCTION
                 END IF
-                DownloadItemsTag__m_doStartTag_0 = TableTag__m_doStartTag_0((this))
+            END IF
+            DownloadItemsTag__m_doStartTag_0 = DownloadItemsTag__uget_SKIP_BODY((this))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = AbResponseHandler__s_sendJspTagRedirect_2__hUU(DownloadItemsTag__uget_pageContext((this)), (l_e))
+            IF (jexc <> 0) THEN
+                DownloadItemsTag__m_doStartTag_0 = 0
                 EXIT FUNCTION
             END IF
+            DownloadItemsTag__m_doStartTag_0 = DownloadItemsTag__uget_SKIP_BODY((this))
+            EXIT FUNCTION
         END IF
-        DownloadItemsTag__m_doStartTag_0 = DownloadItemsTag__uget_SKIP_BODY((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = AbResponseHandler__s_sendJspTagRedirect_2__hUU(DownloadItemsTag__uget_pageContext((this)), (l_e))
         IF (jexc <> 0) THEN
             DownloadItemsTag__m_doStartTag_0 = 0
             EXIT FUNCTION
         END IF
-        DownloadItemsTag__m_doStartTag_0 = DownloadItemsTag__uget_SKIP_BODY((this))
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        DownloadItemsTag__m_doStartTag_0 = 0
-        EXIT FUNCTION
-    END IF
     DownloadItemsTag__m_doStartTag_0 = 0
     EXIT FUNCTION
 END FUNCTION

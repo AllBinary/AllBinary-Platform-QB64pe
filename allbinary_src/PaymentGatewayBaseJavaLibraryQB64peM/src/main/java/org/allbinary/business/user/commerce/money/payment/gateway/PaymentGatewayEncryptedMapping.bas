@@ -40,7 +40,7 @@ FUNCTION PaymentGatewayEncryptedMapping__init_1&& (this AS _INTEGER64, p_payment
         EXIT FUNCTION
     END IF
     jdis = PaymentGatewayEncryptedMapping__initFields((this))
-    jdis = PaymentGatewayEncryptedMapping__uset_paymentGatewayInterface((this), (l_paymentGatewayInterface))
+        jdis = PaymentGatewayEncryptedMapping__uset_paymentGatewayInterface((this), (l_paymentGatewayInterface))
     PaymentGatewayEncryptedMapping__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,20 +57,20 @@ FUNCTION PaymentGatewayEncryptedMapping__new_1&& (p_paymentGatewayInterface AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayEncryptedMapping__m_toHashMap_0&& (this AS _INTEGER64)
-    PaymentGatewayEncryptedMapping__m_toHashMap_0 = jm_toHashMap_1__hZ(PaymentGatewayEncryptedMapping__uget_paymentGatewayInterface((this)), 1)
-    EXIT FUNCTION
+        PaymentGatewayEncryptedMapping__m_toHashMap_0 = jm_toHashMap_1__hZ(PaymentGatewayEncryptedMapping__uget_paymentGatewayInterface((this)), 1)
+        EXIT FUNCTION
     PaymentGatewayEncryptedMapping__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayEncryptedMapping__m_toVector_0&& (this AS _INTEGER64)
-    PaymentGatewayEncryptedMapping__m_toVector_0 = jm_toVector_1__hZ(PaymentGatewayEncryptedMapping__uget_paymentGatewayInterface((this)), 1)
-    EXIT FUNCTION
+        PaymentGatewayEncryptedMapping__m_toVector_0 = jm_toVector_1__hZ(PaymentGatewayEncryptedMapping__uget_paymentGatewayInterface((this)), 1)
+        EXIT FUNCTION
     PaymentGatewayEncryptedMapping__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentGatewayEncryptedMapping__m_getKey_0&& (this AS _INTEGER64)
-    PaymentGatewayEncryptedMapping__m_getKey_0 = jm_getKey_0(PaymentGatewayEncryptedMapping__uget_paymentGatewayInterface((this)))
-    EXIT FUNCTION
+        PaymentGatewayEncryptedMapping__m_getKey_0 = jm_getKey_0(PaymentGatewayEncryptedMapping__uget_paymentGatewayInterface((this)))
+        EXIT FUNCTION
     PaymentGatewayEncryptedMapping__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,8 +52,8 @@ FUNCTION PaintableFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaintableFactory__m_getInstance_0&& (this AS _INTEGER64)
-    PaintableFactory__m_getInstance_0 = NullPaintable__s_getInstance_0
-    EXIT FUNCTION
+        PaintableFactory__m_getInstance_0 = NullPaintable__s_getInstance_0
+        EXIT FUNCTION
     PaintableFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

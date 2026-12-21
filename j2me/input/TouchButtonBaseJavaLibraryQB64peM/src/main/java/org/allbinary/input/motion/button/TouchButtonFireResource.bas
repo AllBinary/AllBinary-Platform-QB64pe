@@ -45,18 +45,18 @@ FUNCTION TouchButtonFireResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonFireResource__s_getInstance_0&&
     jdis = TouchButtonFireResource__clinit
-    TouchButtonFireResource__s_getInstance_0 = TouchButtonFireResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonFireResource__s_getInstance_0 = TouchButtonFireResource__sget_instance
+        EXIT FUNCTION
     TouchButtonFireResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonFireResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_fire_64_by_64.png"), jr_str("/touch_button_fire_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonFireResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonFireResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_fire_64_by_64.png"), jr_str("/touch_button_fire_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonFireResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonFireResource__initFields((this))
     TouchButtonFireResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

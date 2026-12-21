@@ -39,17 +39,17 @@ END FUNCTION
 FUNCTION TerrainEvent__init_1&& (this AS _INTEGER64, p_basicTerrainInfo AS _INTEGER64)
     DIM l_basicTerrainInfo AS _INTEGER64
     l_basicTerrainInfo = p_basicTerrainInfo
-    jdis = AllBinaryEventObject__init_1((this), (l_basicTerrainInfo))
-    IF (jexc <> 0) THEN
-        TerrainEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TerrainEvent__initFields((this))
-    jdis = jm_setBasicTerrainInfo_1__hO((this), TerrainEvent__uget_basicTerrainInfo((this)))
-    IF (jexc <> 0) THEN
-        TerrainEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryEventObject__init_1((this), (l_basicTerrainInfo))
+        IF (jexc <> 0) THEN
+            TerrainEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TerrainEvent__initFields((this))
+        jdis = jm_setBasicTerrainInfo_1__hO((this), TerrainEvent__uget_basicTerrainInfo((this)))
+        IF (jexc <> 0) THEN
+            TerrainEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
     TerrainEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,48 +67,48 @@ FUNCTION TerrainEvent__new_1&& (p_basicTerrainInfo AS _INTEGER64)
 END FUNCTION
 FUNCTION TerrainEvent__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        TerrainEvent__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            TerrainEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("TerrainEvent: " + CHR$(10)))
+        IF (jexc <> 0) THEN
+            TerrainEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("LayerInterface: "))
+        IF (jexc <> 0) THEN
+            TerrainEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(TerrainEvent__uget_basicTerrainInfo((this))))
+        IF (jexc <> 0) THEN
+            TerrainEvent__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        TerrainEvent__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("TerrainEvent: " + CHR$(10)))
-    IF (jexc <> 0) THEN
-        TerrainEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("LayerInterface: "))
-    IF (jexc <> 0) THEN
-        TerrainEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(TerrainEvent__uget_basicTerrainInfo((this))))
-    IF (jexc <> 0) THEN
-        TerrainEvent__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    TerrainEvent__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     TerrainEvent__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TerrainEvent__m_getBasicTerrainInfo_0&& (this AS _INTEGER64)
-    TerrainEvent__m_getBasicTerrainInfo_0 = TerrainEvent__uget_basicTerrainInfo((this))
-    EXIT FUNCTION
+        TerrainEvent__m_getBasicTerrainInfo_0 = TerrainEvent__uget_basicTerrainInfo((this))
+        EXIT FUNCTION
     TerrainEvent__m_getBasicTerrainInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TerrainEvent__m_setBasicTerrainInfo_1__pO&& (this AS _INTEGER64, p_basicTerrainInfo AS _INTEGER64)
     DIM l_basicTerrainInfo AS _INTEGER64
     l_basicTerrainInfo = p_basicTerrainInfo
-    jdis = TerrainEvent__uset_basicTerrainInfo((this), (l_basicTerrainInfo))
+        jdis = TerrainEvent__uset_basicTerrainInfo((this), (l_basicTerrainInfo))
     TerrainEvent__m_setBasicTerrainInfo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO&& (this AS _INTEGER64, p_basicTerrainInfo AS _INTEGER64)
     DIM l_basicTerrainInfo AS _INTEGER64
     l_basicTerrainInfo = p_basicTerrainInfo
-    jdis = TerrainEvent__uset_basicTerrainInfo((this), (l_basicTerrainInfo))
+        jdis = TerrainEvent__uset_basicTerrainInfo((this), (l_basicTerrainInfo))
     TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

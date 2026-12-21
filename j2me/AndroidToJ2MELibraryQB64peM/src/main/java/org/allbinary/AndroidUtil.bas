@@ -79,19 +79,19 @@ FUNCTION AndroidUtil__new_0&&
 END FUNCTION
 FUNCTION AndroidUtil__s_isMemoryRestrictive_0&&
     jdis = AndroidUtil__clinit
-    IF (AndroidUtil__sget_version < 30) THEN
-        AndroidUtil__s_isMemoryRestrictive_0 = 1
+        IF (AndroidUtil__sget_version < 30) THEN
+            AndroidUtil__s_isMemoryRestrictive_0 = 1
+            EXIT FUNCTION
+        END IF
+        AndroidUtil__s_isMemoryRestrictive_0 = 0
         EXIT FUNCTION
-    END IF
-    AndroidUtil__s_isMemoryRestrictive_0 = 0
-    EXIT FUNCTION
     AndroidUtil__s_isMemoryRestrictive_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidUtil__s_isAndroid_0&&
     jdis = AndroidUtil__clinit
-    AndroidUtil__s_isAndroid_0 = 1
-    EXIT FUNCTION
+        AndroidUtil__s_isAndroid_0 = 1
+        EXIT FUNCTION
     AndroidUtil__s_isAndroid_0 = 0
     EXIT FUNCTION
 END FUNCTION

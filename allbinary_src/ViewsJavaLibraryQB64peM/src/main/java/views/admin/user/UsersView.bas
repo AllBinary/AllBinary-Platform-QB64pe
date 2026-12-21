@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION UsersView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = HttpContextView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        UsersView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UsersView__initFields((this))
+        jdis = HttpContextView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            UsersView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UsersView__initFields((this))
     UsersView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,117 +65,118 @@ FUNCTION UsersView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTE
     DIM l_usersNode AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73486 AS _INTEGER64
+    DIM jfirst_N73431 AS _INTEGER64
     DIM l_userInterface AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_document = p_document
-    DO
-        l_usersNode = jm_createElement_1__hS((l_document), UsersData__sget_NAME)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_size = jm_size_0(UsersView__uget_userVector((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_index = 0
-        jfirst_N73486 = -1
         DO
-            IF (NOT jfirst_N73486) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N73486 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_userInterface = jm_get_1__hI(UsersView__uget_userVector((this)), (l_index))
+            l_usersNode = jm_createElement_1__hS((l_document), UsersData__sget_NAME)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_userInterface <> 0) THEN
-                l_node = jm_toXmlNode_1__hO(UserDomNode__new_1((l_userInterface)), (l_document))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_appendChild_1__hO((l_usersNode), (l_node))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            ELSE
-                jdis = jm_putF_3__hSOS(UsersView__uget_logUtil((this)), jr_str("UserHelper"), (this), jr_str("toXmlNode"))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
+            l_size = jm_size_0(UsersView__uget_userVector((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
+            
+                l_index = 0
+                jfirst_N73431 = -1
+                DO
+                    IF (NOT jfirst_N73431) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N73431 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_userInterface = jm_get_1__hI(UsersView__uget_userVector((this)), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (l_userInterface <> 0) THEN
+                    l_node = jm_toXmlNode_1__hO(UserDomNode__new_1((l_userInterface)), (l_document))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_appendChild_1__hO((l_usersNode), (l_node))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                ELSE
+                    jdis = jm_putF_3__hSOS(UsersView__uget_logUtil((this)), jr_str("UserHelper"), (this), jr_str("toXmlNode"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            UsersView__m_toXmlNode_1__pO = l_usersNode
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        UsersView__m_toXmlNode_1__pO = l_usersNode
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(UsersView__uget_logUtil((this)), jgetf_FAILURE(UsersView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
-            IF (jexc <> 0) THEN
-                UsersView__m_toXmlNode_1__pO = 0
-                EXIT FUNCTION
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(UsersView__uget_logUtil((this)), jgetf_FAILURE(UsersView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
+                IF (jexc <> 0) THEN
+                    UsersView__m_toXmlNode_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            UsersView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        UsersView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        UsersView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            UsersView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
     UsersView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UsersView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-    jdis = jm_addDomNodeInterface_1__hO((this), (this))
-    IF (jexc <> 0) THEN
-        UsersView__m_addDomNodeInterfaces_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        IF (jexc <> 0) THEN
+            UsersView__m_addDomNodeInterfaces_0 = 0
+            EXIT FUNCTION
+        END IF
     UsersView__m_addDomNodeInterfaces_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UsersView__m_view_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_addDomNodeInterfaces_0((this))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_addDomNodeInterfaces_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            UsersView__m_view_0 = HttpContextView__m_view_0((this))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        UsersView__m_view_0 = HttpContextView__m_view_0((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(UsersView__uget_logUtil((this)), jgetf_EXCEPTION(UsersView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(UsersView__uget_logUtil((this)), jgetf_EXCEPTION(UsersView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    UsersView__m_view_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 UsersView__m_view_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             UsersView__m_view_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        UsersView__m_view_0 = 0
-        EXIT FUNCTION
-    END IF
     UsersView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION

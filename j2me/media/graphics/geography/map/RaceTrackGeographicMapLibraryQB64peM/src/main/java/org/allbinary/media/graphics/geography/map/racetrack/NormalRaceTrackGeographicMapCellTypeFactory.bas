@@ -45,8 +45,8 @@ FUNCTION NormalRaceTrackGeographicMapCellTypeFactory__initFields&& (this AS _INT
 END FUNCTION
 FUNCTION NormalRaceTrackGeographicMapCellTypeFactory__s_getInstance_0&&
     jdis = NormalRaceTrackGeographicMapCellTypeFactory__clinit
-    NormalRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = NormalRaceTrackGeographicMapCellTypeFactory__sget_instanceC
-    EXIT FUNCTION
+        NormalRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = NormalRaceTrackGeographicMapCellTypeFactory__sget_instanceC
+        EXIT FUNCTION
     NormalRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,13 +57,13 @@ FUNCTION NormalRaceTrackGeographicMapCellTypeFactory__init_0&& (this AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = NormalRaceTrackGeographicMapCellTypeFactory__initFields((this))
-    jdis = NormalRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE((this), jgetf_EMPTY_CELL_TYPE(EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        NormalRaceTrackGeographicMapCellTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NormalRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE((this), NormalRaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE((this)))
-    jdis = NormalRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE((this), NormalRaceTrackGeographicMapCellTypeFactory__uget_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((this)))
+        jdis = NormalRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE((this), jgetf_EMPTY_CELL_TYPE(EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            NormalRaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NormalRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE((this), NormalRaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE((this)))
+        jdis = NormalRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE((this), NormalRaceTrackGeographicMapCellTypeFactory__uget_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((this)))
     NormalRaceTrackGeographicMapCellTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

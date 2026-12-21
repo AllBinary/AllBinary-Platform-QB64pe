@@ -72,17 +72,17 @@ FUNCTION CompleteMotionGestureInputToGameMotionGestureInput__new_0&&
 END FUNCTION
 FUNCTION CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0&&
     jdis = CompleteMotionGestureInputToGameMotionGestureInput__clinit
-    CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = CompleteMotionGestureInputToGameMotionGestureInput__sget_instance
-    EXIT FUNCTION
+        CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = CompleteMotionGestureInputToGameMotionGestureInput__sget_instance
+        EXIT FUNCTION
     CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CompleteMotionGestureInputToGameMotionGestureInput__m_init_0&& (this AS _INTEGER64)
-    jdis = PreLogUtil__s_put_3__hSOS(jr_str("No Touch Button = No Compound Motion Gestures"), (this), jgetf_INIT(CompleteMotionGestureInputToGameMotionGestureInput__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PreLogUtil__s_put_3__hSOS(jr_str("No Touch Button = No Compound Motion Gestures"), (this), jgetf_INIT(CompleteMotionGestureInputToGameMotionGestureInput__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

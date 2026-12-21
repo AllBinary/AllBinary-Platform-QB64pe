@@ -40,7 +40,7 @@ FUNCTION MultipleScrollSelectionFormVerticalPaintable__init_1&& (this AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = MultipleScrollSelectionFormVerticalPaintable__initFields((this))
-    jdis = MultipleScrollSelectionFormVerticalPaintable__uset_multipleScrollSelectionForm((this), (l_multipleScrollSelectionForm))
+        jdis = MultipleScrollSelectionFormVerticalPaintable__uset_multipleScrollSelectionForm((this), (l_multipleScrollSelectionForm))
     MultipleScrollSelectionFormVerticalPaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII&& (this
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII = jm_paintVertical_5__hOIOII(MultipleScrollSelectionFormVerticalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
-    EXIT FUNCTION
+        MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII = jm_paintVertical_5__hOIOII(MultipleScrollSelectionFormVerticalPaintable__uget_multipleScrollSelectionForm((this)), (l_graphics), (l_index), (l_item), (l_dx), (l_dy))
+        EXIT FUNCTION
     MultipleScrollSelectionFormVerticalPaintable__m_paint_5__pOIOII = 0
     EXIT FUNCTION
 END FUNCTION

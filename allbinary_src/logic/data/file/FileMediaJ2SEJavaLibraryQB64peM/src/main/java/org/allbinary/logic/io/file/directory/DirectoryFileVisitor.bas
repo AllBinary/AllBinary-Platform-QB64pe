@@ -55,8 +55,8 @@ END FUNCTION
 FUNCTION DirectoryFileVisitor__m_accept_1__pO&& (this AS _INTEGER64, p_arg0 AS _INTEGER64)
     DIM l_arg0 AS _INTEGER64
     l_arg0 = p_arg0
-    DirectoryFileVisitor__m_accept_1__pO = jm_booleanValue_0((jm_visit_1__hO((this), (l_arg0))))
-    EXIT FUNCTION
+        DirectoryFileVisitor__m_accept_1__pO = jm_booleanValue_0((jm_visit_1__hO((this), (l_arg0))))
+        EXIT FUNCTION
     DirectoryFileVisitor__m_accept_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,26 +66,26 @@ FUNCTION DirectoryFileVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS
     DIM l_index AS _INTEGER64
     DIM l_aFile AS _INTEGER64
     l_anyType = p_anyType
-    l_file = l_anyType
-    l_index = 1
-    l_aFile = jm_getParentFile_0((l_file))
-    IF (jexc <> 0) THEN
+        l_file = l_anyType
+        l_index = 1
+        l_aFile = jm_getParentFile_0((l_file))
+        IF (jexc <> 0) THEN
+            DirectoryFileVisitor__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        DO WHILE ((jasg(l_aFile, jm_getParentFile_0((l_aFile)))) <> 0)
+            l_index = ji((l_index + 1))
+        LOOP
+        IF (jexc <> 0) THEN
+            DirectoryFileVisitor__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (l_index < 5)) THEN
+            DirectoryFileVisitor__m_visit_1__pO = 1
+            EXIT FUNCTION
+        END IF
         DirectoryFileVisitor__m_visit_1__pO = 0
         EXIT FUNCTION
-    END IF
-    DO WHILE ((jasg(l_aFile, jm_getParentFile_0((l_aFile)))) <> 0)
-        l_index = ji((l_index + 1))
-    LOOP
-    IF (jexc <> 0) THEN
-        DirectoryFileVisitor__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jm_isDirectory_0((l_file)) <> 0) _ANDALSO (l_index < 5)) THEN
-        DirectoryFileVisitor__m_visit_1__pO = 1
-        EXIT FUNCTION
-    END IF
-    DirectoryFileVisitor__m_visit_1__pO = 0
-    EXIT FUNCTION
     DirectoryFileVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

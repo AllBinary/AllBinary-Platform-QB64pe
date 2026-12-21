@@ -66,8 +66,8 @@ FUNCTION RemoteHighScoresSubmissionProcessorFactory__new_0&&
 END FUNCTION
 FUNCTION RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0&&
     jdis = RemoteHighScoresSubmissionProcessorFactory__clinit
-    RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0 = RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON
-    EXIT FUNCTION
+        RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0 = RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON
+        EXIT FUNCTION
     RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

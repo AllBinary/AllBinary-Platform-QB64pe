@@ -58,8 +58,8 @@ FUNCTION HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO&& (this AS _
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO = HorizontaRotationManeuverAI__new_2((l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
+        HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO = HorizontaRotationManeuverAI__new_2((l_ownerLayerInterface), (l_gameInput))
+        EXIT FUNCTION
     HorizontalRotationManeuverAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

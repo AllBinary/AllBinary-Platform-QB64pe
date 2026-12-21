@@ -74,34 +74,34 @@ END FUNCTION
 FUNCTION GameNotificationEventHandler__m_removeAllListeners_0&& (this AS _INTEGER64)
     DIM l_eventListenerInterface AS _INTEGER64
     DIM l_list AS _INTEGER64
-    l_eventListenerInterface = NullEventListener__sget_NULL_EVENT_LISTENER
-    l_list = GameNotificationEventHandler__uget_eventListenerInterfaceList((this))
-    IF (jm_size_0((l_list)) > 0) THEN
-        l_eventListenerInterface = jr_aget(jgetf_objectArray((l_list)), 0)
+        l_eventListenerInterface = NullEventListener__sget_NULL_EVENT_LISTENER
+        l_list = GameNotificationEventHandler__uget_eventListenerInterfaceList((this))
+        IF (jm_size_0((l_list)) > 0) THEN
+            l_eventListenerInterface = jr_aget(jgetf_objectArray((l_list)), 0)
+            IF (jexc <> 0) THEN
+                GameNotificationEventHandler__m_removeAllListeners_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = BasicEventHandler__m_removeAllListeners_0((this))
         IF (jexc <> 0) THEN
             GameNotificationEventHandler__m_removeAllListeners_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = BasicEventHandler__m_removeAllListeners_0((this))
-    IF (jexc <> 0) THEN
-        GameNotificationEventHandler__m_removeAllListeners_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_eventListenerInterface <> NullEventListener__sget_NULL_EVENT_LISTENER) THEN
-        jdis = jm_addListenerInterface_1__hO((this), (l_eventListenerInterface))
-        IF (jexc <> 0) THEN
-            GameNotificationEventHandler__m_removeAllListeners_0 = 0
-            EXIT FUNCTION
+        IF (l_eventListenerInterface <> NullEventListener__sget_NULL_EVENT_LISTENER) THEN
+            jdis = jm_addListenerInterface_1__hO((this), (l_eventListenerInterface))
+            IF (jexc <> 0) THEN
+                GameNotificationEventHandler__m_removeAllListeners_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     GameNotificationEventHandler__m_removeAllListeners_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameNotificationEventHandler__s_getInstance_0&&
     jdis = GameNotificationEventHandler__clinit
-    GameNotificationEventHandler__s_getInstance_0 = GameNotificationEventHandler__sget_instance
-    EXIT FUNCTION
+        GameNotificationEventHandler__s_getInstance_0 = GameNotificationEventHandler__sget_instance
+        EXIT FUNCTION
     GameNotificationEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -111,16 +111,16 @@ FUNCTION GameNotificationEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p
     DIM l_gameNotificationListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    IF (jnot(GameNotificationEventHandler__uget_enabled((this))) <> 0) THEN
-        GameNotificationEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_gameNotificationListenerInterface = l_eventListenerInterface
-    jdis = jm_onGameNotificationEvent_1__hO((l_gameNotificationListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        GameNotificationEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jnot(GameNotificationEventHandler__uget_enabled((this))) <> 0) THEN
+            GameNotificationEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_gameNotificationListenerInterface = l_eventListenerInterface
+        jdis = jm_onGameNotificationEvent_1__hO((l_gameNotificationListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            GameNotificationEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     GameNotificationEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

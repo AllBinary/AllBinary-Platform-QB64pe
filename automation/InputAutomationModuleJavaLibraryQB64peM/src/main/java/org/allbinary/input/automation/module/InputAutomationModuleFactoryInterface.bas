@@ -52,26 +52,26 @@ FUNCTION InputAutomationModuleFactoryInterface__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleFactoryInterface__m_getName_0&& (this AS _INTEGER64)
-    InputAutomationModuleFactoryInterface__m_getName_0 = 0
-    EXIT FUNCTION
+        InputAutomationModuleFactoryInterface__m_getName_0 = 0
+        EXIT FUNCTION
     InputAutomationModuleFactoryInterface__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleFactoryInterface__m_getConfigurationJPanel_0&& (this AS _INTEGER64)
-    InputAutomationModuleFactoryInterface__m_getConfigurationJPanel_0 = 0
-    EXIT FUNCTION
+        InputAutomationModuleFactoryInterface__m_getConfigurationJPanel_0 = 0
+        EXIT FUNCTION
     InputAutomationModuleFactoryInterface__m_getConfigurationJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleFactoryInterface__m_getHelpSet_0&& (this AS _INTEGER64)
-    InputAutomationModuleFactoryInterface__m_getHelpSet_0 = 0
-    EXIT FUNCTION
+        InputAutomationModuleFactoryInterface__m_getHelpSet_0 = 0
+        EXIT FUNCTION
     InputAutomationModuleFactoryInterface__m_getHelpSet_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleFactoryInterface__m_getInstance_0&& (this AS _INTEGER64)
-    InputAutomationModuleFactoryInterface__m_getInstance_0 = 0
-    EXIT FUNCTION
+        InputAutomationModuleFactoryInterface__m_getInstance_0 = 0
+        EXIT FUNCTION
     InputAutomationModuleFactoryInterface__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

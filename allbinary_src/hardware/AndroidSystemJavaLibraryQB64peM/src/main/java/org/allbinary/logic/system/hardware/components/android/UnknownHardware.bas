@@ -40,7 +40,7 @@ FUNCTION UnknownHardware__init_1&& (this AS _INTEGER64, p_data AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UnknownHardware__initFields((this))
-    jdis = UnknownHardware__uset_data((this), (l_data))
+        jdis = UnknownHardware__uset_data((this), (l_data))
     UnknownHardware__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ END FUNCTION
 FUNCTION UnknownHardware__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    UnknownHardware__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        UnknownHardware__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     UnknownHardware__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnknownHardware__m_toString_0&& (this AS _INTEGER64)
-    UnknownHardware__m_toString_0 = UnknownHardware__uget_data((this))
-    EXIT FUNCTION
+        UnknownHardware__m_toString_0 = UnknownHardware__uget_data((this))
+        EXIT FUNCTION
     UnknownHardware__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

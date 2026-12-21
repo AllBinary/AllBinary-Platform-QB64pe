@@ -51,8 +51,8 @@ FUNCTION TransformTemplateFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TransformTemplateFactory__s_getInstance_0&&
     jdis = TransformTemplateFactory__clinit
-    TransformTemplateFactory__s_getInstance_0 = TransformTemplateFactory__sget_instance
-    EXIT FUNCTION
+        TransformTemplateFactory__s_getInstance_0 = TransformTemplateFactory__sget_instance
+        EXIT FUNCTION
     TransformTemplateFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,40 +91,40 @@ FUNCTION TransformTemplateFactory__m_getInstance_4__pOSOO&& (this AS _INTEGER64,
     l_templateName = p_templateName
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    DO
-        l_transformInfoEntity = TransformInfoEntityBuilder__s_getInstance_0
-        IF (jexc <> 0) THEN
+        DO
+            l_transformInfoEntity = TransformInfoEntityBuilder__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_transformInfoInterface = jm_get_3__hSOO((l_transformInfoEntity), (l_templateName), (l_propertiesHashMap), (l_pageContext))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            TransformTemplateFactory__m_getInstance_4__pOSOO = jm_getInstance_2__hOO(TransformInfoObjectFactory__s_getInstance_0, (l_abeClientInformation), (l_transformInfoInterface))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_transformInfoInterface = jm_get_3__hSOO((l_transformInfoEntity), (l_templateName), (l_propertiesHashMap), (l_pageContext))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        TransformTemplateFactory__m_getInstance_4__pOSOO = jm_getInstance_2__hOO(TransformInfoObjectFactory__s_getInstance_0, (l_abeClientInformation), (l_transformInfoInterface))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed To Get Instance")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(TransformTemplateFactory__uget_logUtil((this)), jr_concat(jr_concat((l_error), (l_templateName)), jr_str("->TemplateFactory")), (this), jr_str("getInstance(viewName, HashMap, PageContext)"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed To Get Instance")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(TransformTemplateFactory__uget_logUtil((this)), jr_concat(jr_concat((l_error), (l_templateName)), jr_str("->TemplateFactory")), (this), jr_str("getInstance(viewName, HashMap, PageContext)"), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformTemplateFactory__m_getInstance_4__pOSOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 TransformTemplateFactory__m_getInstance_4__pOSOO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             TransformTemplateFactory__m_getInstance_4__pOSOO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TransformTemplateFactory__m_getInstance_4__pOSOO = 0
-        EXIT FUNCTION
-    END IF
     TransformTemplateFactory__m_getInstance_4__pOSOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -54,22 +54,22 @@ FUNCTION J2MEUtil__new_0&&
 END FUNCTION
 FUNCTION J2MEUtil__s_isJ2ME_0&&
     jdis = J2MEUtil__clinit
-    J2MEUtil__s_isJ2ME_0 = 0
-    EXIT FUNCTION
+        J2MEUtil__s_isJ2ME_0 = 0
+        EXIT FUNCTION
     J2MEUtil__s_isJ2ME_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION J2MEUtil__s_isJ2SE_0&&
     jdis = J2MEUtil__clinit
-    J2MEUtil__s_isJ2SE_0 = 0
-    EXIT FUNCTION
+        J2MEUtil__s_isJ2SE_0 = 0
+        EXIT FUNCTION
     J2MEUtil__s_isJ2SE_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION J2MEUtil__s_isHTML_0&&
     jdis = J2MEUtil__clinit
-    J2MEUtil__s_isHTML_0 = 1
-    EXIT FUNCTION
+        J2MEUtil__s_isHTML_0 = 1
+        EXIT FUNCTION
     J2MEUtil__s_isHTML_0 = 0
     EXIT FUNCTION
 END FUNCTION

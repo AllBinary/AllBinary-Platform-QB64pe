@@ -272,65 +272,65 @@ FUNCTION InitializerData__new_0&&
 END FUNCTION
 FUNCTION InitializerData__s_getInstance_0&&
     jdis = InitializerData__clinit
-    InitializerData__s_getInstance_0 = InitializerData__sget_instance
-    EXIT FUNCTION
+        InitializerData__s_getInstance_0 = InitializerData__sget_instance
+        EXIT FUNCTION
     InitializerData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitializerData__m_getJdbcDriverSolutionInfo_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("1. A JDBC driver you specified is not in your classpath.<br/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("2. The JDBC driver you specified does not exit.<br/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution: Get a JDBC driver. <br/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("3. The JDBC driver you specified is not valid.<br/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution: Use a valid JDBC driver.<p/>"))
+        IF (jexc <> 0) THEN
+            InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        InitializerData__m_getJdbcDriverSolutionInfo_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("1. A JDBC driver you specified is not in your classpath.<br/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("2. The JDBC driver you specified does not exit.<br/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution: Get a JDBC driver. <br/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("3. The JDBC driver you specified is not valid.<br/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Solution: Use a valid JDBC driver.<p/>"))
-    IF (jexc <> 0) THEN
-        InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    InitializerData__m_getJdbcDriverSolutionInfo_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     InitializerData__m_getJdbcDriverSolutionInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

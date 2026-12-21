@@ -40,7 +40,7 @@ FUNCTION LockableFeature__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LockableFeature__initFields((this))
-    jdis = LockableFeature__uset_name((this), (l_name))
+        jdis = LockableFeature__uset_name((this), (l_name))
     LockableFeature__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION LockableFeature__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockableFeature__m_getName_0&& (this AS _INTEGER64)
-    LockableFeature__m_getName_0 = LockableFeature__uget_name((this))
-    EXIT FUNCTION
+        LockableFeature__m_getName_0 = LockableFeature__uget_name((this))
+        EXIT FUNCTION
     LockableFeature__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,35 +72,35 @@ FUNCTION ScreenListenerHandler__new_0&&
 END FUNCTION
 FUNCTION ScreenListenerHandler__s_getInstance_0&&
     jdis = ScreenListenerHandler__clinit
-    ScreenListenerHandler__s_getInstance_0 = ScreenListenerHandler__sget_instance
-    EXIT FUNCTION
+        ScreenListenerHandler__s_getInstance_0 = ScreenListenerHandler__sget_instance
+        EXIT FUNCTION
     ScreenListenerHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScreenListenerHandler__m_setListener_1__pO&& (this AS _INTEGER64, p_screenListenerInterface AS _INTEGER64)
     DIM l_screenListenerInterface AS _INTEGER64
     l_screenListenerInterface = p_screenListenerInterface
-    jdis = ScreenListenerHandler__uset_screenListenerInterface((this), (l_screenListenerInterface))
+        jdis = ScreenListenerHandler__uset_screenListenerInterface((this), (l_screenListenerInterface))
     ScreenListenerHandler__m_setListener_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScreenListenerHandler__m_fireWithState_1__pZ&& (this AS _INTEGER64, p_isFullScreen AS _INTEGER64)
     DIM l_isFullScreen AS _INTEGER64
     l_isFullScreen = p_isFullScreen
-    jdis = jm_onFullScreen_1__hZ(ScreenListenerHandler__uget_screenListenerInterface((this)), (l_isFullScreen))
-    IF (jexc <> 0) THEN
-        ScreenListenerHandler__m_fireWithState_1__pZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_onFullScreen_1__hZ(ScreenListenerHandler__uget_screenListenerInterface((this)), (l_isFullScreen))
+        IF (jexc <> 0) THEN
+            ScreenListenerHandler__m_fireWithState_1__pZ = 0
+            EXIT FUNCTION
+        END IF
     ScreenListenerHandler__m_fireWithState_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScreenListenerHandler__m_fire_0&& (this AS _INTEGER64)
-    jdis = jm_onFullScreenDisplay_0(ScreenListenerHandler__uget_screenListenerInterface((this)))
-    IF (jexc <> 0) THEN
-        ScreenListenerHandler__m_fire_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_onFullScreenDisplay_0(ScreenListenerHandler__uget_screenListenerInterface((this)))
+        IF (jexc <> 0) THEN
+            ScreenListenerHandler__m_fire_0 = 0
+            EXIT FUNCTION
+        END IF
     ScreenListenerHandler__m_fire_0 = 0
     EXIT FUNCTION
 END FUNCTION

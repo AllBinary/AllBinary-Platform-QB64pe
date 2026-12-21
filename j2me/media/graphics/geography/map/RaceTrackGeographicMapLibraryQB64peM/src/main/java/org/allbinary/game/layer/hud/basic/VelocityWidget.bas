@@ -70,21 +70,21 @@ FUNCTION VelocityWidget__init_4&& (this AS _INTEGER64, p_powerOfTenVelocity AS _
     l_location = p_location
     l_direction = p_direction
     l_basicColor = p_basicColor
-    jdis = BasicHud__init_4((this), (l_location), (l_direction), 2, (l_basicColor))
-    IF (jexc <> 0) THEN
-        VelocityWidget__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VelocityWidget__initFields((this))
-    jdis = VelocityWidget__uset_powerOfTenVelocity((this), (l_powerOfTenVelocity))
-    jdis = VelocityWidget__uset_maxVelocity((this), (l_powerOfTenVelocity))
-    jdis = VelocityWidget__uset_velocity((this), 0)
-    jdis = VelocityWidget__uset_primitiveLongUtil((this), PrimitiveLongUtil__s_createPowerOfTen_1__hI((l_powerOfTenVelocity)))
-    IF (jexc <> 0) THEN
-        VelocityWidget__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VelocityWidget__uset_updateMaxHeight((this), 14)
+        jdis = BasicHud__init_4((this), (l_location), (l_direction), 2, (l_basicColor))
+        IF (jexc <> 0) THEN
+            VelocityWidget__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VelocityWidget__initFields((this))
+        jdis = VelocityWidget__uset_powerOfTenVelocity((this), (l_powerOfTenVelocity))
+        jdis = VelocityWidget__uset_maxVelocity((this), (l_powerOfTenVelocity))
+        jdis = VelocityWidget__uset_velocity((this), 0)
+        jdis = VelocityWidget__uset_primitiveLongUtil((this), PrimitiveLongUtil__s_createPowerOfTen_1__hI((l_powerOfTenVelocity)))
+        IF (jexc <> 0) THEN
+            VelocityWidget__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VelocityWidget__uset_updateMaxHeight((this), 14)
     VelocityWidget__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -104,48 +104,48 @@ FUNCTION VelocityWidget__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_grap
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VelocityWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * (ji((ji((5 + jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0, VelocityWidget__uget_powerOfTenVelocity((this))))) + 1))))))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VelocityWidget__uset_offset((this), ji((MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), jm_getMaxDigits_0(VelocityWidget__uget_primitiveLongUtil((this)))) + MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 2))))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VelocityWidget__uset_offset2((this), ji((ji((VelocityWidget__uget_offset((this)) - MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), VelocityWidget__uget_totalDigits((this))))) - MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 2))))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_font = jm_getFont_0((l_graphics))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VelocityWidget__uset_updateMaxWidth((this), ji((jm_getSize_0((l_font)) * (ji((ji((5 + jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0, VelocityWidget__uget_powerOfTenVelocity((this))))) + 1))))))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicHud__m_updateMeasurement_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VelocityWidget__uset_offset((this), ji((MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), jm_getMaxDigits_0(VelocityWidget__uget_primitiveLongUtil((this)))) + MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 2))))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VelocityWidget__uset_offset2((this), ji((ji((VelocityWidget__uget_offset((this)) - MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), VelocityWidget__uget_totalDigits((this))))) - MyFontProcessor__s_defaultStringWidth_2__hOI((l_font), 2))))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     VelocityWidget__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VelocityWidget__m_get_0&& (this AS _INTEGER64)
-    VelocityWidget__m_get_0 = VelocityWidget__uget_velocity((this))
-    EXIT FUNCTION
+        VelocityWidget__m_get_0 = VelocityWidget__uget_velocity((this))
+        EXIT FUNCTION
     VelocityWidget__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VelocityWidget__m_add_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = jm_set_1__hI((this), ji((VelocityWidget__uget_velocity((this)) + l_value)))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_add_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_set_1__hI((this), ji((VelocityWidget__uget_velocity((this)) + l_value)))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_add_1__pI = 0
+            EXIT FUNCTION
+        END IF
     VelocityWidget__m_add_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -153,54 +153,54 @@ FUNCTION VelocityWidget__m_set_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER6
     DIM l_value AS _INTEGER64
     DIM l_lastVelocity AS _INTEGER64
     l_value = p_value
-    l_lastVelocity = VelocityWidget__uget_velocity((this))
-    jdis = VelocityWidget__uset_velocity((this), (l_value))
-    IF (VelocityWidget__uget_velocity((this)) > VelocityWidget__uget_maxVelocity((this))) THEN
-        jdis = VelocityWidget__uset_velocity((this), 0)
-    END IF
-    IF (l_lastVelocity <> VelocityWidget__uget_velocity((this))) THEN
-        jdis = VelocityWidget__uset_string((this), jm_getCharArray_1__hI(VelocityWidget__uget_primitiveLongUtil((this)), ji((VelocityWidget__uget_velocity((this)) * 18))))
-        IF (jexc <> 0) THEN
-            VelocityWidget__m_set_1__pI = 0
-            EXIT FUNCTION
+        l_lastVelocity = VelocityWidget__uget_velocity((this))
+        jdis = VelocityWidget__uset_velocity((this), (l_value))
+        IF (VelocityWidget__uget_velocity((this)) > VelocityWidget__uget_maxVelocity((this))) THEN
+            jdis = VelocityWidget__uset_velocity((this), 0)
         END IF
-        IF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
-            jdis = VelocityWidget__uset_totalDigits((this), ji((jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil((this))) + 1)))
+        IF (l_lastVelocity <> VelocityWidget__uget_velocity((this))) THEN
+            jdis = VelocityWidget__uset_string((this), jm_getCharArray_1__hI(VelocityWidget__uget_primitiveLongUtil((this)), ji((VelocityWidget__uget_velocity((this)) * 18))))
             IF (jexc <> 0) THEN
                 VelocityWidget__m_set_1__pI = 0
                 EXIT FUNCTION
             END IF
-        ELSE
-            jdis = VelocityWidget__uset_totalDigits((this), jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil((this))))
-            IF (jexc <> 0) THEN
-                VelocityWidget__m_set_1__pI = 0
-                EXIT FUNCTION
+            IF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
+                jdis = VelocityWidget__uset_totalDigits((this), ji((jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil((this))) + 1)))
+                IF (jexc <> 0) THEN
+                    VelocityWidget__m_set_1__pI = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = VelocityWidget__uset_totalDigits((this), jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil((this))))
+                IF (jexc <> 0) THEN
+                    VelocityWidget__m_set_1__pI = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            jdis = VelocityWidget__uset_myFontProcessor((this), VelocityWidget__uget_updateMyFontProcessor((this)))
         END IF
-        jdis = VelocityWidget__uset_myFontProcessor((this), VelocityWidget__uget_updateMyFontProcessor((this)))
-    END IF
     VelocityWidget__m_set_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VelocityWidget__m_reduce_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = jm_set_1__hI((this), ji((VelocityWidget__uget_velocity((this)) - l_value)))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_reduce_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_set_1__hI((this), ji((VelocityWidget__uget_velocity((this)) - l_value)))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_reduce_1__pI = 0
+            EXIT FUNCTION
+        END IF
     VelocityWidget__m_reduce_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VelocityWidget__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = BasicHud__m_paintDXY_9__hOAIIAIIII((this), (l_graphics), VelocityWidget__uget_string((this)), 0, VelocityWidget__uget_totalDigits((this)), VelocityWidget__uget_KILOMETERS_PER_HOUR_STR((this)), 0, VelocityWidget__uget_totalChars((this)), VelocityWidget__uget_offset2((this)), VelocityWidget__uget_offset((this)))
-    IF (jexc <> 0) THEN
-        VelocityWidget__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicHud__m_paintDXY_9__hOAIIAIIII((this), (l_graphics), VelocityWidget__uget_string((this)), 0, VelocityWidget__uget_totalDigits((this)), VelocityWidget__uget_KILOMETERS_PER_HOUR_STR((this)), 0, VelocityWidget__uget_totalChars((this)), VelocityWidget__uget_offset2((this)), VelocityWidget__uget_offset((this)))
+        IF (jexc <> 0) THEN
+            VelocityWidget__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     VelocityWidget__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

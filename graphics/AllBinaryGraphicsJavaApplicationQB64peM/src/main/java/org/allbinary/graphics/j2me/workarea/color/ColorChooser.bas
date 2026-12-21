@@ -38,11 +38,11 @@ FUNCTION ColorChooser__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ColorChooser__initFields((this))
-    jdis = jm_initComponents_0((this))
-    IF (jexc <> 0) THEN
-        ColorChooser__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_initComponents_0((this))
+        IF (jexc <> 0) THEN
+            ColorChooser__init_0 = 0
+            EXIT FUNCTION
+        END IF
     ColorChooser__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,21 +59,21 @@ FUNCTION ColorChooser__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ColorChooser__m_initComponents_0&& (this AS _INTEGER64)
-    jdis = ColorChooser__uset_jColorChooser1((this), JColorChooser__new_0)
-    IF (jexc <> 0) THEN
-        ColorChooser__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ColorChooser__u_setLayout_1__hO((this), BorderLayout__new_0)
-    IF (jexc <> 0) THEN
-        ColorChooser__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ColorChooser__u_add_2__hOU((this), ColorChooser__uget_jColorChooser1((this)), BorderLayout__sget_CENTER)
-    IF (jexc <> 0) THEN
-        ColorChooser__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ColorChooser__uset_jColorChooser1((this), JColorChooser__new_0)
+        IF (jexc <> 0) THEN
+            ColorChooser__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ColorChooser__u_setLayout_1__hO((this), BorderLayout__new_0)
+        IF (jexc <> 0) THEN
+            ColorChooser__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ColorChooser__u_add_2__hOU((this), ColorChooser__uget_jColorChooser1((this)), BorderLayout__sget_CENTER)
+        IF (jexc <> 0) THEN
+            ColorChooser__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
     ColorChooser__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION

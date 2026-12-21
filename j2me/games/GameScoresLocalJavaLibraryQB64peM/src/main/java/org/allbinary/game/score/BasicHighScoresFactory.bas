@@ -58,7 +58,7 @@ FUNCTION BasicHighScoresFactory__init_2&& (this AS _INTEGER64, p_abeClientInform
         EXIT FUNCTION
     END IF
     jdis = BasicHighScoresFactory__initFields((this))
-    jdis = BasicHighScoresFactory__uset_abeClientInformation((this), (l_abeClientInformation))
+        jdis = BasicHighScoresFactory__uset_abeClientInformation((this), (l_abeClientInformation))
     BasicHighScoresFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,16 +79,16 @@ FUNCTION BasicHighScoresFactory__m_fetchHighScores_2__pOO&& (this AS _INTEGER64,
     DIM l_highScoresResultsListener AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
-    jdis = jm_putF_3__hSOS(BasicHighScoresFactory__uget_logUtil((this)), jr_str("Getting Local HighScores"), (this), BasicHighScoresFactory__uget_FETCH((this)))
-    IF (jexc <> 0) THEN
-        BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fetchHighScoresPreload_3__hOOZ((this), (l_gameInfo), (l_highScoresResultsListener), 1)
-    IF (jexc <> 0) THEN
-        BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(BasicHighScoresFactory__uget_logUtil((this)), jr_str("Getting Local HighScores"), (this), BasicHighScoresFactory__uget_FETCH((this)))
+        IF (jexc <> 0) THEN
+            BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fetchHighScoresPreload_3__hOOZ((this), (l_gameInfo), (l_highScoresResultsListener), 1)
+        IF (jexc <> 0) THEN
+            BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     BasicHighScoresFactory__m_fetchHighScores_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -100,36 +100,36 @@ FUNCTION BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ&& (this AS _IN
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
     l_preload = p_preload
-    DO
-        jdis = jr_aset(BasicHighScoresFactory__uget_highScoresArray((this)), 0, RecordStoreHighScores__s_getInstance_6__hOOSSSO(BasicHighScoresFactory__uget_abeClientInformation((this)), (l_gameInfo), BasicHighScoresFactory__uget_TOP((this)), BasicHighScoresFactory__uget_PERSONAL_HIGH_SCORES((this)), BasicHighScoresFactory__uget_SCORES((this)), ScoreComparator__new_1(1)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jr_aset(BasicHighScoresFactory__uget_highScoresArray((this)), 0, RecordStoreHighScores__s_getInstance_6__hOOSSSO(BasicHighScoresFactory__uget_abeClientInformation((this)), (l_gameInfo), BasicHighScoresFactory__uget_TOP((this)), BasicHighScoresFactory__uget_PERSONAL_HIGH_SCORES((this)), BasicHighScoresFactory__uget_SCORES((this)), ScoreComparator__new_1(1)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setHighScoresArray_1__hA((l_highScoresResultsListener), BasicHighScoresFactory__uget_highScoresArray((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(BasicHighScoresFactory__uget_logUtil((this)), jgetf_EXCEPTION(BasicHighScoresFactory__uget_commonStrings((this))), (this), BasicHighScoresFactory__uget_FETCH((this)), (l_e))
+            IF (jexc <> 0) THEN
+                BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_setHighScoresArray_1__hA((l_highScoresResultsListener), BasicHighScoresFactory__uget_highScoresArray((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(BasicHighScoresFactory__uget_logUtil((this)), jgetf_EXCEPTION(BasicHighScoresFactory__uget_commonStrings((this))), (this), BasicHighScoresFactory__uget_FETCH((this)), (l_e))
         IF (jexc <> 0) THEN
             BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = 0
-        EXIT FUNCTION
-    END IF
     BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicHighScoresFactory__m_createHighScoresHelper_0&& (this AS _INTEGER64)
-    BasicHighScoresFactory__m_createHighScoresHelper_0 = HighScoresHelper2__new_0
-    EXIT FUNCTION
+        BasicHighScoresFactory__m_createHighScoresHelper_0 = HighScoresHelper2__new_0
+        EXIT FUNCTION
     BasicHighScoresFactory__m_createHighScoresHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -137,12 +137,12 @@ FUNCTION BasicHighScoresFactory__s_loaded_1__pI&& (p_index2 AS _INTEGER64)
     DIM l_index2 AS _INTEGER64
     jdis = BasicHighScoresFactory__clinit
     l_index2 = p_index2
-    IF (l_index2 >= 0) THEN
-        BasicHighScoresFactory__s_loaded_1__pI = 1
+        IF (l_index2 >= 0) THEN
+            BasicHighScoresFactory__s_loaded_1__pI = 1
+            EXIT FUNCTION
+        END IF
+        BasicHighScoresFactory__s_loaded_1__pI = 0
         EXIT FUNCTION
-    END IF
-    BasicHighScoresFactory__s_loaded_1__pI = 0
-    EXIT FUNCTION
     BasicHighScoresFactory__s_loaded_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

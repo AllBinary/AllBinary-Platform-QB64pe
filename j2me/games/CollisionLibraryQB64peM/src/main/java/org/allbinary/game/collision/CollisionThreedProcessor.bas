@@ -42,13 +42,13 @@ FUNCTION CollisionThreedProcessor__m_isCollision_2__pOO&& (this AS _INTEGER64, p
     DIM l_myLayer2 AS _INTEGER64
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
-    IF ((((((jm_getXP_0((l_myLayer2)) >= jm_getX2_0((l_myLayer))) _ORELSE (jm_getYP_0((l_myLayer2)) >= jm_getY2_0((l_myLayer)))) _ORELSE (jm_getX2_0((l_myLayer2)) <= jm_getXP_0((l_myLayer)))) _ORELSE (jm_getY2_0((l_myLayer2)) <= jm_getYP_0((l_myLayer)))) _ORELSE (jm_getZP_0((l_myLayer2)) < jm_getZ2_0((l_myLayer)))) _ORELSE (jm_getZ2_0((l_myLayer2)) > jm_getZP_0((l_myLayer)))) THEN
-        CollisionThreedProcessor__m_isCollision_2__pOO = 0
-        EXIT FUNCTION
-    ELSE
-        CollisionThreedProcessor__m_isCollision_2__pOO = 1
-        EXIT FUNCTION
-    END IF
+        IF ((((((jm_getXP_0((l_myLayer2)) >= jm_getX2_0((l_myLayer))) _ORELSE (jm_getYP_0((l_myLayer2)) >= jm_getY2_0((l_myLayer)))) _ORELSE (jm_getX2_0((l_myLayer2)) <= jm_getXP_0((l_myLayer)))) _ORELSE (jm_getY2_0((l_myLayer2)) <= jm_getYP_0((l_myLayer)))) _ORELSE (jm_getZP_0((l_myLayer2)) < jm_getZ2_0((l_myLayer)))) _ORELSE (jm_getZ2_0((l_myLayer2)) > jm_getZP_0((l_myLayer)))) THEN
+            CollisionThreedProcessor__m_isCollision_2__pOO = 0
+            EXIT FUNCTION
+        ELSE
+            CollisionThreedProcessor__m_isCollision_2__pOO = 1
+            EXIT FUNCTION
+        END IF
     CollisionThreedProcessor__m_isCollision_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

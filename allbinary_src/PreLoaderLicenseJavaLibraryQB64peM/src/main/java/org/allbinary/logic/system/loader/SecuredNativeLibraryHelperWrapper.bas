@@ -34,13 +34,13 @@ END FUNCTION
 FUNCTION SecuredNativeLibraryHelperWrapper__init_1&& (this AS _INTEGER64, p_securedNativeLibraryInterface AS _INTEGER64)
     DIM l_securedNativeLibraryInterface AS _INTEGER64
     l_securedNativeLibraryInterface = p_securedNativeLibraryInterface
-    jdis = NativeLibraryHelperWrapper__init_1((this), jm_getLibraryName_0((l_securedNativeLibraryInterface)))
-    IF (jexc <> 0) THEN
-        SecuredNativeLibraryHelperWrapper__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SecuredNativeLibraryHelperWrapper__initFields((this))
-    jdis = SecuredNativeLibraryHelperWrapper__uset_securedNativeLibraryInterface((this), (l_securedNativeLibraryInterface))
+        jdis = NativeLibraryHelperWrapper__init_1((this), jm_getLibraryName_0((l_securedNativeLibraryInterface)))
+        IF (jexc <> 0) THEN
+            SecuredNativeLibraryHelperWrapper__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SecuredNativeLibraryHelperWrapper__initFields((this))
+        jdis = SecuredNativeLibraryHelperWrapper__uset_securedNativeLibraryInterface((this), (l_securedNativeLibraryInterface))
     SecuredNativeLibraryHelperWrapper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,8 +59,8 @@ END FUNCTION
 FUNCTION SecuredNativeLibraryHelperWrapper__m_unlock_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-    SecuredNativeLibraryHelperWrapper__m_unlock_1__pO = jm_unlock_1__hS(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface((this)), jm_getKey_2__hOS(AbKeys__s_getInstance_0, (l_abeClientInformation), jm_getName_0(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface((this)))))
-    EXIT FUNCTION
+        SecuredNativeLibraryHelperWrapper__m_unlock_1__pO = jm_unlock_1__hS(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface((this)), jm_getKey_2__hOS(AbKeys__s_getInstance_0, (l_abeClientInformation), jm_getName_0(SecuredNativeLibraryHelperWrapper__uget_securedNativeLibraryInterface((this)))))
+        EXIT FUNCTION
     SecuredNativeLibraryHelperWrapper__m_unlock_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

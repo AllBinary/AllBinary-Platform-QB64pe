@@ -47,24 +47,24 @@ END FUNCTION
 FUNCTION Life__s_createLife_0&&
     DIM l_e AS _INTEGER64
     jdis = Life__clinit
-    DO
-        Life__s_createLife_0 = Life__new_2(jr_i16(0), jr_i16(0))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow(RuntimeException__new_0)
+        DO
+            Life__s_createLife_0 = Life__new_2(jr_i16(0), jr_i16(0))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow(RuntimeException__new_0)
+            IF (jexc <> 0) THEN
+                Life__s_createLife_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
         IF (jexc <> 0) THEN
             Life__s_createLife_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        Life__s_createLife_0 = 0
-        EXIT FUNCTION
-    END IF
     Life__s_createLife_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,16 +79,16 @@ FUNCTION Life__init_2&& (this AS _INTEGER64, p_lives AS _INTEGER64, p_maxlives A
         EXIT FUNCTION
     END IF
     jdis = Life__initFields((this))
-    jdis = Life__uset_maxlives((this), (l_maxlives))
-    IF (l_lives > Life__uget_maxlives((this))) THEN
-        jdis = jthrow(Exception__new_1(jr_str("To Many Lives")))
-        IF (jexc <> 0) THEN
-            Life__init_2 = 0
-            EXIT FUNCTION
+        jdis = Life__uset_maxlives((this), (l_maxlives))
+        IF (l_lives > Life__uget_maxlives((this))) THEN
+            jdis = jthrow(Exception__new_1(jr_str("To Many Lives")))
+            IF (jexc <> 0) THEN
+                Life__init_2 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    jdis = Life__uset_lives((this), (l_lives))
-    jdis = Life__uset_startLives((this), (l_lives))
+        jdis = Life__uset_lives((this), (l_lives))
+        jdis = Life__uset_startLives((this), (l_lives))
     Life__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,91 +105,91 @@ FUNCTION Life__new_2&& (p_lives AS _INTEGER64, p_maxlives AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_get_0&& (this AS _INTEGER64)
-    Life__m_get_0 = Life__uget_lives((this))
-    EXIT FUNCTION
+        Life__m_get_0 = Life__uget_lives((this))
+        EXIT FUNCTION
     Life__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_set_1__pI&& (this AS _INTEGER64, p_lives AS _INTEGER64)
     DIM l_lives AS _INTEGER64
     l_lives = p_lives
-    jdis = Life__uset_lives((this), (l_lives))
+        jdis = Life__uset_lives((this), (l_lives))
     Life__m_set_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_reset_0&& (this AS _INTEGER64)
-    jdis = Life__uset_lives((this), Life__uget_startLives((this)))
+        jdis = Life__uset_lives((this), Life__uget_startLives((this)))
     Life__m_reset_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_add_1__pI&& (this AS _INTEGER64, p_lives AS _INTEGER64)
     DIM l_lives AS _INTEGER64
     l_lives = p_lives
-    IF (jnot(jm_reachedLimit_0((this))) <> 0) THEN
-        IF (ji((Life__uget_lives((this)) + l_lives)) <= jm_getMaxlives_0((this))) THEN
-            jdis = Life__uset_lives((this), jr_i16((ji((Life__uget_lives((this)) + l_lives)))))
-        ELSE
-            jdis = Life__uset_lives((this), jm_getMaxlives_0((this)))
-            IF (jexc <> 0) THEN
-                Life__m_add_1__pI = 0
-                EXIT FUNCTION
+        IF (jnot(jm_reachedLimit_0((this))) <> 0) THEN
+            IF (ji((Life__uget_lives((this)) + l_lives)) <= jm_getMaxlives_0((this))) THEN
+                jdis = Life__uset_lives((this), jr_i16((ji((Life__uget_lives((this)) + l_lives)))))
+            ELSE
+                jdis = Life__uset_lives((this), jm_getMaxlives_0((this)))
+                IF (jexc <> 0) THEN
+                    Life__m_add_1__pI = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
     Life__m_add_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_isAlive_0&& (this AS _INTEGER64)
-    IF (Life__uget_lives((this)) <= 0) THEN
-        Life__m_isAlive_0 = 0
-        EXIT FUNCTION
-    ELSE
-        Life__m_isAlive_0 = 1
-        EXIT FUNCTION
-    END IF
+        IF (Life__uget_lives((this)) <= 0) THEN
+            Life__m_isAlive_0 = 0
+            EXIT FUNCTION
+        ELSE
+            Life__m_isAlive_0 = 1
+            EXIT FUNCTION
+        END IF
     Life__m_isAlive_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_getMaxlives_0&& (this AS _INTEGER64)
-    Life__m_getMaxlives_0 = Life__uget_maxlives((this))
-    EXIT FUNCTION
+        Life__m_getMaxlives_0 = Life__uget_maxlives((this))
+        EXIT FUNCTION
     Life__m_getMaxlives_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_reachedLimit_0&& (this AS _INTEGER64)
-    IF ((Life__uget_lives((this)) > Life__uget_maxlives((this))) _ORELSE (Life__uget_lives((this)) < 0)) THEN
-        Life__m_reachedLimit_0 = 1
-        EXIT FUNCTION
-    ELSE
-        Life__m_reachedLimit_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF ((Life__uget_lives((this)) > Life__uget_maxlives((this))) _ORELSE (Life__uget_lives((this)) < 0)) THEN
+            Life__m_reachedLimit_0 = 1
+            EXIT FUNCTION
+        ELSE
+            Life__m_reachedLimit_0 = 0
+            EXIT FUNCTION
+        END IF
     Life__m_reachedLimit_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_deaths_1__pI&& (this AS _INTEGER64, p_lives AS _INTEGER64)
     DIM l_lives AS _INTEGER64
     l_lives = p_lives
-    IF (jnot(jm_reachedLimit_0((this))) <> 0) THEN
-        IF (ji((Life__uget_lives((this)) - l_lives)) >= 0) THEN
-            jdis = Life__uset_lives((this), jr_i16((ji((Life__uget_lives((this)) - l_lives)))))
-        ELSE
-            jdis = Life__uset_lives((this), 0)
+        IF (jnot(jm_reachedLimit_0((this))) <> 0) THEN
+            IF (ji((Life__uget_lives((this)) - l_lives)) >= 0) THEN
+                jdis = Life__uset_lives((this), jr_i16((ji((Life__uget_lives((this)) - l_lives)))))
+            ELSE
+                jdis = Life__uset_lives((this), 0)
+            END IF
         END IF
-    END IF
     Life__m_deaths_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_getStartLives_0&& (this AS _INTEGER64)
-    Life__m_getStartLives_0 = Life__uget_startLives((this))
-    EXIT FUNCTION
+        Life__m_getStartLives_0 = Life__uget_startLives((this))
+        EXIT FUNCTION
     Life__m_getStartLives_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Life__m_setStartLives_1__pI&& (this AS _INTEGER64, p_startLives AS _INTEGER64)
     DIM l_startLives AS _INTEGER64
     l_startLives = p_startLives
-    jdis = Life__uset_startLives((this), (l_startLives))
+        jdis = Life__uset_startLives((this), (l_startLives))
     Life__m_setStartLives_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

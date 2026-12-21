@@ -52,8 +52,8 @@ FUNCTION KeyValueDrawCharArray__init_2&& (this AS _INTEGER64, p_label AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = KeyValueDrawCharArray__initFields((this))
-    jdis = KeyValueDrawCharArray__uset_LABEL((this), (l_label))
-    jdis = KeyValueDrawCharArray__uset_labelX((this), (l_x))
+        jdis = KeyValueDrawCharArray__uset_LABEL((this), (l_label))
+        jdis = KeyValueDrawCharArray__uset_labelX((this), (l_x))
     KeyValueDrawCharArray__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,17 +73,17 @@ FUNCTION KeyValueDrawCharArray__m_updateMeasurement_1__pO&& (this AS _INTEGER64,
     DIM l_graphics AS _INTEGER64
     DIM l_labelWidth AS _INTEGER64
     l_graphics = p_graphics
-    l_labelWidth = ji((jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), KeyValueDrawCharArray__uget_LABEL((this))) - jm_length_0(KeyValueDrawCharArray__uget_LABEL((this)))))
-    IF (jexc <> 0) THEN
-        KeyValueDrawCharArray__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = KeyValueDrawCharArray__uset_valueX((this), ji((l_labelWidth + KeyValueDrawCharArray__uget_labelX((this)))))
-    jdis = KeyValueDrawCharArray__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        KeyValueDrawCharArray__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_labelWidth = ji((jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), KeyValueDrawCharArray__uget_LABEL((this))) - jm_length_0(KeyValueDrawCharArray__uget_LABEL((this)))))
+        IF (jexc <> 0) THEN
+            KeyValueDrawCharArray__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = KeyValueDrawCharArray__uset_valueX((this), ji((l_labelWidth + KeyValueDrawCharArray__uget_labelX((this)))))
+        jdis = KeyValueDrawCharArray__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            KeyValueDrawCharArray__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     KeyValueDrawCharArray__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,21 +92,21 @@ FUNCTION KeyValueDrawCharArray__m_paint_2__pOI&& (this AS _INTEGER64, p_graphics
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_y = p_y
-    jdis = jm_process_1__hO(KeyValueDrawCharArray__uget_myFontProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        KeyValueDrawCharArray__m_paint_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawCharArray__uget_LABEL((this)), KeyValueDrawCharArray__uget_labelX((this)), (l_y), 0)
-    IF (jexc <> 0) THEN
-        KeyValueDrawCharArray__m_paint_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawChars_6__hAIIIII((l_graphics), KeyValueDrawCharArray__uget_value((this)), 0, KeyValueDrawCharArray__uget_len((this)), KeyValueDrawCharArray__uget_valueX((this)), (l_y), 0)
-    IF (jexc <> 0) THEN
-        KeyValueDrawCharArray__m_paint_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_1__hO(KeyValueDrawCharArray__uget_myFontProcessor((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            KeyValueDrawCharArray__m_paint_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawCharArray__uget_LABEL((this)), KeyValueDrawCharArray__uget_labelX((this)), (l_y), 0)
+        IF (jexc <> 0) THEN
+            KeyValueDrawCharArray__m_paint_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawChars_6__hAIIIII((l_graphics), KeyValueDrawCharArray__uget_value((this)), 0, KeyValueDrawCharArray__uget_len((this)), KeyValueDrawCharArray__uget_valueX((this)), (l_y), 0)
+        IF (jexc <> 0) THEN
+            KeyValueDrawCharArray__m_paint_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     KeyValueDrawCharArray__m_paint_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -115,8 +115,8 @@ FUNCTION KeyValueDrawCharArray__m_update_2__pAI&& (this AS _INTEGER64, p_value A
     DIM l_len AS _INTEGER64
     l_value = p_value
     l_len = p_len
-    jdis = KeyValueDrawCharArray__uset_value((this), (l_value))
-    jdis = KeyValueDrawCharArray__uset_len((this), (l_len))
+        jdis = KeyValueDrawCharArray__uset_value((this), (l_value))
+        jdis = KeyValueDrawCharArray__uset_len((this), (l_len))
     KeyValueDrawCharArray__m_update_2__pAI = 0
     EXIT FUNCTION
 END FUNCTION

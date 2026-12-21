@@ -66,8 +66,8 @@ FUNCTION AnimationBehavior__new_0&&
 END FUNCTION
 FUNCTION AnimationBehavior__s_getInstance_0&&
     jdis = AnimationBehavior__clinit
-    AnimationBehavior__s_getInstance_0 = AnimationBehavior__sget_instance
-    EXIT FUNCTION
+        AnimationBehavior__s_getInstance_0 = AnimationBehavior__sget_instance
+        EXIT FUNCTION
     AnimationBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

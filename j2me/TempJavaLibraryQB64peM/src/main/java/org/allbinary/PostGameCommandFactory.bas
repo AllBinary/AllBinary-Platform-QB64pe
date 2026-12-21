@@ -66,11 +66,11 @@ FUNCTION PostGameCommandFactory__new_0&&
 END FUNCTION
 FUNCTION PostGameCommandFactory__s_getInstance_0&&
     jdis = PostGameCommandFactory__clinit
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PostGameCommandFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PostGameCommandFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     PostGameCommandFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

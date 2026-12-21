@@ -43,12 +43,12 @@ FUNCTION BouncyCastleProvider__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BouncyCastleProvider__init_0&& (this AS _INTEGER64)
-    jdis = Provider__init_3((this), BouncyCastleProvider__sget_PROVIDER_NAME, jd(1.41#), BouncyCastleProvider__sget_info)
-    IF (jexc <> 0) THEN
-        BouncyCastleProvider__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BouncyCastleProvider__initFields((this))
+        jdis = Provider__init_3((this), BouncyCastleProvider__sget_PROVIDER_NAME, jd(1.41#), BouncyCastleProvider__sget_info)
+        IF (jexc <> 0) THEN
+            BouncyCastleProvider__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BouncyCastleProvider__initFields((this))
     BouncyCastleProvider__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

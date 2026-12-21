@@ -66,8 +66,8 @@ FUNCTION FormUtil__new_0&&
 END FUNCTION
 FUNCTION FormUtil__s_getInstance_0&&
     jdis = FormUtil__clinit
-    FormUtil__s_getInstance_0 = FormUtil__sget_instance
-    EXIT FUNCTION
+        FormUtil__s_getInstance_0 = FormUtil__sget_instance
+        EXIT FUNCTION
     FormUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,23 +75,23 @@ FUNCTION FormUtil__m_createFormRectangle_0&& (this AS _INTEGER64)
     DIM l_displayInfo AS _INTEGER64
     DIM l_pointFactory AS _INTEGER64
     DIM l_rectangle AS _INTEGER64
-    l_displayInfo = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FormUtil__m_createFormRectangle_0 = 0
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FormUtil__m_createFormRectangle_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_pointFactory = PointFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FormUtil__m_createFormRectangle_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_rectangle = Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), 30, 10), ji((jm_getLastWidth_0((l_displayInfo)) - 30)), ji((jm_getLastHeight_0((l_displayInfo)) - 35)))
+        IF (jexc <> 0) THEN
+            FormUtil__m_createFormRectangle_0 = 0
+            EXIT FUNCTION
+        END IF
+        FormUtil__m_createFormRectangle_0 = l_rectangle
         EXIT FUNCTION
-    END IF
-    l_pointFactory = PointFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FormUtil__m_createFormRectangle_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_rectangle = Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), 30, 10), ji((jm_getLastWidth_0((l_displayInfo)) - 30)), ji((jm_getLastHeight_0((l_displayInfo)) - 35)))
-    IF (jexc <> 0) THEN
-        FormUtil__m_createFormRectangle_0 = 0
-        EXIT FUNCTION
-    END IF
-    FormUtil__m_createFormRectangle_0 = l_rectangle
-    EXIT FUNCTION
     FormUtil__m_createFormRectangle_0 = 0
     EXIT FUNCTION
 END FUNCTION

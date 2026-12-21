@@ -51,8 +51,8 @@ FUNCTION LayerCaptionResources__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LayerCaptionResources__s_getInstance_0&&
     jdis = LayerCaptionResources__clinit
-    LayerCaptionResources__s_getInstance_0 = LayerCaptionResources__sget_instance
-    EXIT FUNCTION
+        LayerCaptionResources__s_getInstance_0 = LayerCaptionResources__sget_instance
+        EXIT FUNCTION
     LayerCaptionResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

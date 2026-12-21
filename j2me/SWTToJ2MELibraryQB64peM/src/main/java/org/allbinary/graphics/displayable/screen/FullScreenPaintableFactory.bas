@@ -72,8 +72,8 @@ FUNCTION FullScreenPaintableFactory__new_0&&
 END FUNCTION
 FUNCTION FullScreenPaintableFactory__s_getInstance_0&&
     jdis = FullScreenPaintableFactory__clinit
-    FullScreenPaintableFactory__s_getInstance_0 = FullScreenPaintableFactory__sget_instance
-    EXIT FUNCTION
+        FullScreenPaintableFactory__s_getInstance_0 = FullScreenPaintableFactory__sget_instance
+        EXIT FUNCTION
     FullScreenPaintableFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

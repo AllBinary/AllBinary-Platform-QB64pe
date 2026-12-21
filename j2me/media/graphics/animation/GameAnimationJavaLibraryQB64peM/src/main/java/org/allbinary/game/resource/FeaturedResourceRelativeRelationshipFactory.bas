@@ -73,8 +73,8 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__new_0&&
 END FUNCTION
 FUNCTION FeaturedResourceRelativeRelationshipFactory__s_getInstance_0&&
     jdis = FeaturedResourceRelativeRelationshipFactory__clinit
-    FeaturedResourceRelativeRelationshipFactory__s_getInstance_0 = FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE
-    EXIT FUNCTION
+        FeaturedResourceRelativeRelationshipFactory__s_getInstance_0 = FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE
+        EXIT FUNCTION
     FeaturedResourceRelativeRelationshipFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,55 +84,56 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipL
     DIM l_featureReleaseList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69844 AS _INTEGER64
+    DIM jfirst_N69859 AS _INTEGER64
     DIM l_featureInterface AS _INTEGER64
     DIM l_list AS _INTEGER64
     l_resource = p_resource
     l_layer = p_layer
-    l_featureReleaseList = jm_getList_0((this))
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(jm_getList_0((this)))
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N69844 = -1
-    DO
-        IF (NOT jfirst_N69844) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N69844 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_featureInterface = jr_aget(jgetf_objectArray((l_featureReleaseList)), (l_index))
+        l_featureReleaseList = jm_getList_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
-            l_list = jm_getResourceRelativeRelationshipList_1__hS((l_featureInterface), (l_resource))
+        l_size = jm_size_0(jm_getList_0((this)))
+        IF (jexc <> 0) THEN
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N69859 = -1
+            DO
+                IF (NOT jfirst_N69859) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69859 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_featureInterface = jr_aget(jgetf_objectArray((l_featureReleaseList)), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_list <> jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
-                FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = jm_duplicate_2__hOO((this), (l_list), (l_layer))
-                EXIT FUNCTION
+            IF (jm_isFeature_0((l_featureInterface)) <> 0) THEN
+                l_list = jm_getResourceRelativeRelationshipList_1__hS((l_featureInterface), (l_resource))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (l_list <> jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil((this)))) THEN
+                    FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = jm_duplicate_2__hOO((this), (l_list), (l_layer))
+                    EXIT FUNCTION
+                END IF
             END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Not available for current feature selection or Resource: ")), (l_resource)))))
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Not available for current feature selection or Resource: ")), (l_resource)))))
+        IF (jexc <> 0) THEN
+            FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
+            EXIT FUNCTION
+        END IF
     FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,50 +144,51 @@ FUNCTION FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO&& (this
     DIM l_newList AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70436 AS _INTEGER64
+    DIM jfirst_N70451 AS _INTEGER64
     DIM l_relativeRelationship AS _INTEGER64
     l_list = p_list
     l_layer = p_layer
-    l_pointFactory = PointFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_newList = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N70436 = -1
-    DO
-        IF (NOT jfirst_N70436) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70436 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_relativeRelationship = jr_aget(jgetf_objectArray((l_list)), (l_index))
+        l_pointFactory = PointFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_newList), RelativeLayerRelationship__new_3((l_layer), jm_createXY_2__hII((l_pointFactory), jm_getX_0((l_relativeRelationship)), jm_getY_0((l_relativeRelationship))), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)))
+        l_newList = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+        l_size = jm_size_0((l_list))
+        IF (jexc <> 0) THEN
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N70451 = -1
+            DO
+                IF (NOT jfirst_N70451) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70451 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_relativeRelationship = jr_aget(jgetf_objectArray((l_list)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO((l_newList), RelativeLayerRelationship__new_3((l_layer), jm_createXY_2__hII((l_pointFactory), jm_getX_0((l_relativeRelationship)), jm_getY_0((l_relativeRelationship))), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = l_newList
         EXIT FUNCTION
-    END IF
-    FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = l_newList
-    EXIT FUNCTION
     FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

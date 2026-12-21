@@ -40,7 +40,7 @@ FUNCTION SensorAction__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = SensorAction__initFields((this))
-    jdis = SensorAction__uset_name((this), (l_name))
+        jdis = SensorAction__uset_name((this), (l_name))
     SensorAction__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

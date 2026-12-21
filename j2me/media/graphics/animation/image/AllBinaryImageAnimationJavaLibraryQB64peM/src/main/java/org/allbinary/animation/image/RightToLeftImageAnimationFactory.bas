@@ -39,12 +39,12 @@ FUNCTION RightToLeftImageAnimationFactory__init_4&& (this AS _INTEGER64, p_image
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), (l_dx), (l_dy), (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        RightToLeftImageAnimationFactory__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RightToLeftImageAnimationFactory__initFields((this))
+        jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), (l_dx), (l_dy), (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            RightToLeftImageAnimationFactory__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RightToLeftImageAnimationFactory__initFields((this))
     RightToLeftImageAnimationFactory__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,23 +64,23 @@ FUNCTION RightToLeftImageAnimationFactory__m_getInstance_1__pI&& (this AS _INTEG
     DIM l_instanceId AS _INTEGER64
     DIM l_scaledImage AS _INTEGER64
     l_instanceId = p_instanceId
-    l_scaledImage = jm_createImage_5__hUIIII(RightToLeftImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), jm_getImage_0((this)), jgetf_width(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(RightToLeftImageAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(RightToLeftImageAnimationFactory__uget_scaleProperties((this))))
-    IF (jexc <> 0) THEN
-        RightToLeftImageAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jgetf_dx(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
-        jdis = jm_processAdjust_1__hO(RightToLeftImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
+        l_scaledImage = jm_createImage_5__hUIIII(RightToLeftImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), jm_getImage_0((this)), jgetf_width(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(RightToLeftImageAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(RightToLeftImageAnimationFactory__uget_scaleProperties((this))))
         IF (jexc <> 0) THEN
             RightToLeftImageAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        RightToLeftImageAnimationFactory__m_getInstance_1__pI = AdjustedRightToLeftImageAnimation__new_4((l_scaledImage), jgetf_dx(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(RightToLeftImageAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    ELSE
-        RightToLeftImageAnimationFactory__m_getInstance_1__pI = RightToLeftImageAnimation__new_2((l_scaledImage), jm_getOrCreateInstance_0(RightToLeftImageAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    END IF
+        IF ((jgetf_dx(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+            jdis = jm_processAdjust_1__hO(RightToLeftImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
+            IF (jexc <> 0) THEN
+                RightToLeftImageAnimationFactory__m_getInstance_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            RightToLeftImageAnimationFactory__m_getInstance_1__pI = AdjustedRightToLeftImageAnimation__new_4((l_scaledImage), jgetf_dx(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(RightToLeftImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(RightToLeftImageAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSE
+            RightToLeftImageAnimationFactory__m_getInstance_1__pI = RightToLeftImageAnimation__new_2((l_scaledImage), jm_getOrCreateInstance_0(RightToLeftImageAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        END IF
     RightToLeftImageAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

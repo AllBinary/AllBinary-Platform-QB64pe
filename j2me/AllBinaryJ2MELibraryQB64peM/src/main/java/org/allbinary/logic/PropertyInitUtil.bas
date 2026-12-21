@@ -70,23 +70,23 @@ FUNCTION PropertyInitUtil__s_getInstance_1__pI&& (p_value AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     jdis = PropertyInitUtil__clinit
     l_value = p_value
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PropertyInitUtil__s_getInstance_1__pI = 0
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PropertyInitUtil__s_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PropertyInitUtil__s_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("PropertyInitUtil: ")), (l_value))), (l_logUtil), jgetf_CONSTRUCTOR((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            PropertyInitUtil__s_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        PropertyInitUtil__s_getInstance_1__pI = PropertyInitUtil__sget_instance
         EXIT FUNCTION
-    END IF
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PropertyInitUtil__s_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("PropertyInitUtil: ")), (l_value))), (l_logUtil), jgetf_CONSTRUCTOR((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        PropertyInitUtil__s_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    PropertyInitUtil__s_getInstance_1__pI = PropertyInitUtil__sget_instance
-    EXIT FUNCTION
     PropertyInitUtil__s_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

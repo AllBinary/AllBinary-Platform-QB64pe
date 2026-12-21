@@ -53,7 +53,7 @@ FUNCTION Scoreable__init_1&& (this AS _INTEGER64, p_points AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Scoreable__initFields((this))
-    jdis = Scoreable__uset_points((this), (l_points))
+        jdis = Scoreable__uset_points((this), (l_points))
     Scoreable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,27 +72,27 @@ END FUNCTION
 FUNCTION Scoreable__m_addPoints_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Scoreable__uset_points((this), ji((Scoreable__uget_points((this)) + l_points)))
+        jdis = Scoreable__uset_points((this), ji((Scoreable__uget_points((this)) + l_points)))
     Scoreable__m_addPoints_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Scoreable__m_removePoints_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Scoreable__uset_points((this), ji((Scoreable__uget_points((this)) - l_points)))
+        jdis = Scoreable__uset_points((this), ji((Scoreable__uget_points((this)) - l_points)))
     Scoreable__m_removePoints_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Scoreable__m_setPoints_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Scoreable__uset_points((this), (l_points))
+        jdis = Scoreable__uset_points((this), (l_points))
     Scoreable__m_setPoints_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Scoreable__m_getPoints_0&& (this AS _INTEGER64)
-    Scoreable__m_getPoints_0 = Scoreable__uget_points((this))
-    EXIT FUNCTION
+        Scoreable__m_getPoints_0 = Scoreable__uget_points((this))
+        EXIT FUNCTION
     Scoreable__m_getPoints_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,7 +45,7 @@ FUNCTION RunnableCanvasSingleThreadStartRunnable__init_1&& (this AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = RunnableCanvasSingleThreadStartRunnable__initFields((this))
-    jdis = RunnableCanvasSingleThreadStartRunnable__uset_runnableCanvas((this), (l_demoCanvas))
+        jdis = RunnableCanvasSingleThreadStartRunnable__uset_runnableCanvas((this), (l_demoCanvas))
     RunnableCanvasSingleThreadStartRunnable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,40 +64,40 @@ END FUNCTION
 FUNCTION RunnableCanvasSingleThreadStartRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        jdis = jm_run_0(RunnableCanvasSingleThreadStartRunnable__uget_runnableCanvas((this)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_run_0(RunnableCanvasSingleThreadStartRunnable__uget_runnableCanvas((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                RunnableCanvasSingleThreadStartRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(RunnableCanvasSingleThreadStartRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                RunnableCanvasSingleThreadStartRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             RunnableCanvasSingleThreadStartRunnable__m_run_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(RunnableCanvasSingleThreadStartRunnable__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            RunnableCanvasSingleThreadStartRunnable__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        RunnableCanvasSingleThreadStartRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
     RunnableCanvasSingleThreadStartRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RunnableCanvasSingleThreadStartRunnable__m_processLoopSleep_0&& (this AS _INTEGER64)
-    jdis = jm_processLoopSleep_0(RunnableCanvasSingleThreadStartRunnable__uget_runnableCanvas((this)))
-    IF (jexc <> 0) THEN
-        RunnableCanvasSingleThreadStartRunnable__m_processLoopSleep_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processLoopSleep_0(RunnableCanvasSingleThreadStartRunnable__uget_runnableCanvas((this)))
+        IF (jexc <> 0) THEN
+            RunnableCanvasSingleThreadStartRunnable__m_processLoopSleep_0 = 0
+            EXIT FUNCTION
+        END IF
     RunnableCanvasSingleThreadStartRunnable__m_processLoopSleep_0 = 0
     EXIT FUNCTION
 END FUNCTION

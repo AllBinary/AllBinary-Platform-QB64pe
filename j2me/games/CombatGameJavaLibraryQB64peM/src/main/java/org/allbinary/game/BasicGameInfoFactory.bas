@@ -32,8 +32,8 @@ FUNCTION BasicGameInfoFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicGameInfoFactory__s_getInstance_0&&
     jdis = BasicGameInfoFactory__clinit
-    BasicGameInfoFactory__s_getInstance_0 = BasicGameInfoFactory__sget_SINGLETON
-    EXIT FUNCTION
+        BasicGameInfoFactory__s_getInstance_0 = BasicGameInfoFactory__sget_SINGLETON
+        EXIT FUNCTION
     BasicGameInfoFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,26 +62,26 @@ END FUNCTION
 FUNCTION BasicGameInfoFactory__m_init_1__pI&& (this AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_total AS _INTEGER64
     l_total = p_total
-    jdis = BasicGameInfoFactory__uset_currentReleaseIndex((this), 0)
-    jdis = BasicGameInfoFactory__uset_currentDestroyIndex((this), 0)
-    jdis = BasicGameInfoFactory__uset_total((this), (l_total))
+        jdis = BasicGameInfoFactory__uset_currentReleaseIndex((this), 0)
+        jdis = BasicGameInfoFactory__uset_currentDestroyIndex((this), 0)
+        jdis = BasicGameInfoFactory__uset_total((this), (l_total))
     BasicGameInfoFactory__m_init_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGameInfoFactory__m_isPeaked_0&& (this AS _INTEGER64)
-    IF (BasicGameInfoFactory__uget_currentDestroyIndex((this)) >= BasicGameInfoFactory__uget_total((this))) THEN
-        BasicGameInfoFactory__m_isPeaked_0 = 1
-        EXIT FUNCTION
-    ELSE
-        BasicGameInfoFactory__m_isPeaked_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (BasicGameInfoFactory__uget_currentDestroyIndex((this)) >= BasicGameInfoFactory__uget_total((this))) THEN
+            BasicGameInfoFactory__m_isPeaked_0 = 1
+            EXIT FUNCTION
+        ELSE
+            BasicGameInfoFactory__m_isPeaked_0 = 0
+            EXIT FUNCTION
+        END IF
     BasicGameInfoFactory__m_isPeaked_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGameInfoFactory__m_howManyLeft_0&& (this AS _INTEGER64)
-    BasicGameInfoFactory__m_howManyLeft_0 = ji((BasicGameInfoFactory__uget_total((this)) - BasicGameInfoFactory__uget_currentDestroyIndex((this))))
-    EXIT FUNCTION
+        BasicGameInfoFactory__m_howManyLeft_0 = ji((BasicGameInfoFactory__uget_total((this)) - BasicGameInfoFactory__uget_currentDestroyIndex((this))))
+        EXIT FUNCTION
     BasicGameInfoFactory__m_howManyLeft_0 = 0
     EXIT FUNCTION
 END FUNCTION

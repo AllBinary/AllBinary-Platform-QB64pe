@@ -44,9 +44,9 @@ FUNCTION AbstractInputAutomationFactory__init_3&& (this AS _INTEGER64, p_name AS
         EXIT FUNCTION
     END IF
     jdis = AbstractInputAutomationFactory__initFields((this))
-    jdis = AbstractInputAutomationFactory__uset_name((this), (l_name))
-    jdis = AbstractInputAutomationFactory__uset_jPanel((this), (l_jPanel))
-    jdis = AbstractInputAutomationFactory__uset_helpSet((this), (l_helpSet))
+        jdis = AbstractInputAutomationFactory__uset_name((this), (l_name))
+        jdis = AbstractInputAutomationFactory__uset_jPanel((this), (l_jPanel))
+        jdis = AbstractInputAutomationFactory__uset_helpSet((this), (l_helpSet))
     AbstractInputAutomationFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,18 +74,18 @@ FUNCTION AbstractInputAutomationFactory__init_2&& (this AS _INTEGER64, p_name AS
         EXIT FUNCTION
     END IF
     jdis = AbstractInputAutomationFactory__initFields((this))
-    jdis = AbstractInputAutomationFactory__uset_name((this), (l_name))
-    jdis = AbstractInputAutomationFactory__uset_jPanel((this), (l_jPanel))
-    l_url = jm_getResource_1__hS(jr_classNameOf((this)), jr_str("/help/Help.hs"))
-    IF (jexc <> 0) THEN
-        AbstractInputAutomationFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbstractInputAutomationFactory__uset_helpSet((this), jm_getHelpSet_1__hO(JavaHelpUtil__s_getInstance_0, (l_url)))
-    IF (jexc <> 0) THEN
-        AbstractInputAutomationFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AbstractInputAutomationFactory__uset_name((this), (l_name))
+        jdis = AbstractInputAutomationFactory__uset_jPanel((this), (l_jPanel))
+        l_url = jm_getResource_1__hS(jr_classNameOf((this)), jr_str("/help/Help.hs"))
+        IF (jexc <> 0) THEN
+            AbstractInputAutomationFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbstractInputAutomationFactory__uset_helpSet((this), jm_getHelpSet_1__hO(JavaHelpUtil__s_getInstance_0, (l_url)))
+        IF (jexc <> 0) THEN
+            AbstractInputAutomationFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
     AbstractInputAutomationFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,20 +102,20 @@ FUNCTION AbstractInputAutomationFactory__new_2&& (p_name AS _INTEGER64, p_jPanel
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationFactory__m_getName_0&& (this AS _INTEGER64)
-    AbstractInputAutomationFactory__m_getName_0 = AbstractInputAutomationFactory__uget_name((this))
-    EXIT FUNCTION
+        AbstractInputAutomationFactory__m_getName_0 = AbstractInputAutomationFactory__uget_name((this))
+        EXIT FUNCTION
     AbstractInputAutomationFactory__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationFactory__m_getConfigurationJPanel_0&& (this AS _INTEGER64)
-    AbstractInputAutomationFactory__m_getConfigurationJPanel_0 = AbstractInputAutomationFactory__uget_jPanel((this))
-    EXIT FUNCTION
+        AbstractInputAutomationFactory__m_getConfigurationJPanel_0 = AbstractInputAutomationFactory__uget_jPanel((this))
+        EXIT FUNCTION
     AbstractInputAutomationFactory__m_getConfigurationJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractInputAutomationFactory__m_getHelpSet_0&& (this AS _INTEGER64)
-    AbstractInputAutomationFactory__m_getHelpSet_0 = AbstractInputAutomationFactory__uget_helpSet((this))
-    EXIT FUNCTION
+        AbstractInputAutomationFactory__m_getHelpSet_0 = AbstractInputAutomationFactory__uget_helpSet((this))
+        EXIT FUNCTION
     AbstractInputAutomationFactory__m_getHelpSet_0 = 0
     EXIT FUNCTION
 END FUNCTION

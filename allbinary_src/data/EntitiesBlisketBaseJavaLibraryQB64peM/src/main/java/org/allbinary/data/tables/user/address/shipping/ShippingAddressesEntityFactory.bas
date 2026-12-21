@@ -51,8 +51,8 @@ FUNCTION ShippingAddressesEntityFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ShippingAddressesEntityFactory__s_getInstance_0&&
     jdis = ShippingAddressesEntityFactory__clinit
-    ShippingAddressesEntityFactory__s_getInstance_0 = ShippingAddressesEntityFactory__sget_instance
-    EXIT FUNCTION
+        ShippingAddressesEntityFactory__s_getInstance_0 = ShippingAddressesEntityFactory__sget_instance
+        EXIT FUNCTION
     ShippingAddressesEntityFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,33 +83,33 @@ FUNCTION ShippingAddressesEntityFactory__m_getInstance_1__pS&& (this AS _INTEGER
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_userName = p_userName
-    DO
-        ShippingAddressesEntityFactory__m_getInstance_1__pS = ShippingAddressesEntity__new_1((l_userName))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
+        DO
+            ShippingAddressesEntityFactory__m_getInstance_1__pS = ShippingAddressesEntity__new_1((l_userName))
             EXIT FUNCTION
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(ShippingAddressesEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getShippingAddressesEntityInstance()"), (l_e))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(ShippingAddressesEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getShippingAddressesEntityInstance()"), (l_e))
+                IF (jexc <> 0) THEN
+                    ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
+            EXIT FUNCTION
         END IF
-        ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
     ShippingAddressesEntityFactory__m_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

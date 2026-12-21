@@ -34,18 +34,18 @@ END FUNCTION
 FUNCTION ScoreableAddOnlyForHud__init_1&& (this AS _INTEGER64, p_scoreVectorGraphic AS _INTEGER64)
     DIM l_scoreVectorGraphic AS _INTEGER64
     l_scoreVectorGraphic = p_scoreVectorGraphic
-    jdis = Scoreable__init_1((this), 0)
-    IF (jexc <> 0) THEN
-        ScoreableAddOnlyForHud__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ScoreableAddOnlyForHud__initFields((this))
-    jdis = ScoreableAddOnlyForHud__uset_scoreHudWidget((this), (l_scoreVectorGraphic))
-    jdis = jm_set_1__hI(jm_getScoreHudWidget_0((this)), 0)
-    IF (jexc <> 0) THEN
-        ScoreableAddOnlyForHud__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Scoreable__init_1((this), 0)
+        IF (jexc <> 0) THEN
+            ScoreableAddOnlyForHud__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ScoreableAddOnlyForHud__initFields((this))
+        jdis = ScoreableAddOnlyForHud__uset_scoreHudWidget((this), (l_scoreVectorGraphic))
+        jdis = jm_set_1__hI(jm_getScoreHudWidget_0((this)), 0)
+        IF (jexc <> 0) THEN
+            ScoreableAddOnlyForHud__init_1 = 0
+            EXIT FUNCTION
+        END IF
     ScoreableAddOnlyForHud__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,22 +70,22 @@ END FUNCTION
 FUNCTION ScoreableAddOnlyForHud__m_addPoints_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Scoreable__m_addPoints_1__hI((this), (l_points))
-    IF (jexc <> 0) THEN
-        ScoreableAddOnlyForHud__m_addPoints_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hI(jm_getScoreHudWidget_0((this)), (l_points))
-    IF (jexc <> 0) THEN
-        ScoreableAddOnlyForHud__m_addPoints_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Scoreable__m_addPoints_1__hI((this), (l_points))
+        IF (jexc <> 0) THEN
+            ScoreableAddOnlyForHud__m_addPoints_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hI(jm_getScoreHudWidget_0((this)), (l_points))
+        IF (jexc <> 0) THEN
+            ScoreableAddOnlyForHud__m_addPoints_1__pI = 0
+            EXIT FUNCTION
+        END IF
     ScoreableAddOnlyForHud__m_addPoints_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScoreableAddOnlyForHud__m_getScoreHudWidget_0&& (this AS _INTEGER64)
-    ScoreableAddOnlyForHud__m_getScoreHudWidget_0 = ScoreableAddOnlyForHud__uget_scoreHudWidget((this))
-    EXIT FUNCTION
+        ScoreableAddOnlyForHud__m_getScoreHudWidget_0 = ScoreableAddOnlyForHud__uget_scoreHudWidget((this))
+        EXIT FUNCTION
     ScoreableAddOnlyForHud__m_getScoreHudWidget_0 = 0
     EXIT FUNCTION
 END FUNCTION

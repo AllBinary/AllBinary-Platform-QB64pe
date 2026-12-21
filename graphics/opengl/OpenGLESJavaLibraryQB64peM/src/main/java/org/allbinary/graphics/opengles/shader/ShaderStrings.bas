@@ -87,8 +87,8 @@ FUNCTION ShaderStrings__new_0&&
 END FUNCTION
 FUNCTION ShaderStrings__s_getInstance_0&&
     jdis = ShaderStrings__clinit
-    ShaderStrings__s_getInstance_0 = ShaderStrings__sget_instance
-    EXIT FUNCTION
+        ShaderStrings__s_getInstance_0 = ShaderStrings__sget_instance
+        EXIT FUNCTION
     ShaderStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

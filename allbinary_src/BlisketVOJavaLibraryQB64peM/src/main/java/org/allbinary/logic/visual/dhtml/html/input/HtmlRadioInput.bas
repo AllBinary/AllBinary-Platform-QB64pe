@@ -45,12 +45,12 @@ FUNCTION HtmlRadioInput__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64, p
     l_name = p_name
     l_value = p_value
     l_after = p_after
-    jdis = HtmlValueInput__init_5((this), (l_before), jgetf_RADIO(HtmlInputData__s_getInstance_0), (l_name), (l_value), (l_after))
-    IF (jexc <> 0) THEN
-        HtmlRadioInput__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlRadioInput__initFields((this))
+        jdis = HtmlValueInput__init_5((this), (l_before), jgetf_RADIO(HtmlInputData__s_getInstance_0), (l_name), (l_value), (l_after))
+        IF (jexc <> 0) THEN
+            HtmlRadioInput__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlRadioInput__initFields((this))
     HtmlRadioInput__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,11 +67,11 @@ FUNCTION HtmlRadioInput__new_4&& (p_before AS _INTEGER64, p_name AS _INTEGER64, 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlRadioInput__m_setSelected_0&& (this AS _INTEGER64)
-    jdis = HtmlValueInput__m_addAttribute_2__hSS((this), HtmlRadioInput__uget_CHECKED((this)), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        HtmlRadioInput__m_setSelected_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlValueInput__m_addAttribute_2__hSS((this), HtmlRadioInput__uget_CHECKED((this)), jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            HtmlRadioInput__m_setSelected_0 = 0
+            EXIT FUNCTION
+        END IF
     HtmlRadioInput__m_setSelected_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,58 +66,58 @@ FUNCTION SpecialMessageUtil__new_0&&
 END FUNCTION
 FUNCTION SpecialMessageUtil__s_getInstance_0&&
     jdis = SpecialMessageUtil__clinit
-    SpecialMessageUtil__s_getInstance_0 = SpecialMessageUtil__sget_SINGLETON
-    EXIT FUNCTION
+        SpecialMessageUtil__s_getInstance_0 = SpecialMessageUtil__sget_SINGLETON
+        EXIT FUNCTION
     SpecialMessageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SpecialMessageUtil__m_get_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        SpecialMessageUtil__m_get_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), Memory__s_getInfo_0)
-    IF (jexc <> 0) THEN
-        SpecialMessageUtil__m_get_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        SpecialMessageUtil__m_get_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(GameStatisticsFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        SpecialMessageUtil__m_get_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        SpecialMessageUtil__m_get_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Option: "))
-    IF (jexc <> 0) THEN
-        SpecialMessageUtil__m_get_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0)))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
             SpecialMessageUtil__m_get_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jgetf_OPENGL_MINIMUM(OpenGLFeatureFactory__s_getInstance_0)))
+        jdis = jm_append_1__hS((l_stringBuffer), Memory__s_getInfo_0)
         IF (jexc <> 0) THEN
             SpecialMessageUtil__m_get_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    SpecialMessageUtil__m_get_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            SpecialMessageUtil__m_get_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(GameStatisticsFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            SpecialMessageUtil__m_get_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            SpecialMessageUtil__m_get_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Option: "))
+        IF (jexc <> 0) THEN
+            SpecialMessageUtil__m_get_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isDefault_1__hU(Features__s_getInstance_0, jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jgetf_OPENGL_AUTO_SELECT(OpenGLFeatureFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                SpecialMessageUtil__m_get_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jgetf_OPENGL_MINIMUM(OpenGLFeatureFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                SpecialMessageUtil__m_get_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        SpecialMessageUtil__m_get_0 = jm_toString_0((l_stringBuffer))
+        EXIT FUNCTION
     SpecialMessageUtil__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -71,15 +71,15 @@ FUNCTION GameKeyEventFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameKeyEventFactory__s_getInstance_0&&
     jdis = GameKeyEventFactory__clinit
-    IF (GameKeyEventFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0)
-        IF (jexc <> 0) THEN
-            GameKeyEventFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (GameKeyEventFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = GameKeyEventFactory__sset_instance(GameKeyEventFactory__new_0)
+            IF (jexc <> 0) THEN
+                GameKeyEventFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    GameKeyEventFactory__s_getInstance_0 = GameKeyEventFactory__sget_instance
-    EXIT FUNCTION
+        GameKeyEventFactory__s_getInstance_0 = GameKeyEventFactory__sget_instance
+        EXIT FUNCTION
     GameKeyEventFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,43 +112,45 @@ FUNCTION GameKeyEventFactory__m_init_0&& (this AS _INTEGER64)
     DIM jfirst_N68434 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
     DIM jfirst_N68442 AS _INTEGER64
-    l_nullUtil = NullUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GameKeyEventFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jgetf_MAX(InputFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameKeyEventFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = GameKeyEventFactory__uget_MAX_SOURCES((this))
-    jfirst_N68434 = -1
-    DO
-        jfirst_N68434 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
+        l_nullUtil = NullUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GameKeyEventFactory__m_init_0 = 0
+            EXIT FUNCTION
         END IF
-        l_index2 = l_size
-        jfirst_N68442 = -1
-        DO
-            jfirst_N68442 = 0
-            IF (NOT (jr_predec(l_index2) >= 0)) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), (l_index)), (l_index2), GameKeyEvent__s_createEvent_3__hUII(jgetf_NULL_OBJECT((l_nullUtil)), (l_index), (l_index2)))
+        l_size = jgetf_MAX(InputFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameKeyEventFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = GameKeyEventFactory__uget_MAX_SOURCES((this))
+            jfirst_N68434 = -1
+            DO
+                jfirst_N68434 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            
+                l_index2 = l_size
+                jfirst_N68442 = -1
+                DO
+                    jfirst_N68442 = 0
+                    IF (NOT (jr_predec(l_index2) >= 0)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jr_aset(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), (l_index)), (l_index2), GameKeyEvent__s_createEvent_3__hUII(jgetf_NULL_OBJECT((l_nullUtil)), (l_index), (l_index2)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GameKeyEventFactory__m_init_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GameKeyEventFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
     GameKeyEventFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -158,13 +160,13 @@ FUNCTION GameKeyEventFactory__m_getInstanceForKey_2__pOI&& (this AS _INTEGER64, 
     DIM l_gameKeyEvent AS _INTEGER64
     l_anyType = p_anyType
     l_key = p_key
-    l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), jm_getSourceId_0((l_anyType))), (l_key))
-    IF (jexc <> 0) THEN
-        GameKeyEventFactory__m_getInstanceForKey_2__pOI = 0
+        l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), jm_getSourceId_0((l_anyType))), (l_key))
+        IF (jexc <> 0) THEN
+            GameKeyEventFactory__m_getInstanceForKey_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        GameKeyEventFactory__m_getInstanceForKey_2__pOI = l_gameKeyEvent
         EXIT FUNCTION
-    END IF
-    GameKeyEventFactory__m_getInstanceForKey_2__pOI = l_gameKeyEvent
-    EXIT FUNCTION
     GameKeyEventFactory__m_getInstanceForKey_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -174,13 +176,13 @@ FUNCTION GameKeyEventFactory__m_getInstanceForInput_2__pOO&& (this AS _INTEGER64
     DIM l_gameKeyEvent AS _INTEGER64
     l_anyType = p_anyType
     l_input = p_input
-    l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), jm_getSourceId_0((l_anyType))), jm_getId_0((l_input)))
-    IF (jexc <> 0) THEN
-        GameKeyEventFactory__m_getInstanceForInput_2__pOO = 0
+        l_gameKeyEvent = jr_aget(jr_aget(GameKeyEventFactory__uget_ARRAY((this)), jm_getSourceId_0((l_anyType))), jm_getId_0((l_input)))
+        IF (jexc <> 0) THEN
+            GameKeyEventFactory__m_getInstanceForInput_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        GameKeyEventFactory__m_getInstanceForInput_2__pOO = l_gameKeyEvent
         EXIT FUNCTION
-    END IF
-    GameKeyEventFactory__m_getInstanceForInput_2__pOO = l_gameKeyEvent
-    EXIT FUNCTION
     GameKeyEventFactory__m_getInstanceForInput_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

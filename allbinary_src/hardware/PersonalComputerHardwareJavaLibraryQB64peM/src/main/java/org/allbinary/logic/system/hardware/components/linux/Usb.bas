@@ -40,7 +40,7 @@ FUNCTION Usb__init_1&& (this AS _INTEGER64, p_data AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Usb__initFields((this))
-    jdis = Usb__uset_data((this), (l_data))
+        jdis = Usb__uset_data((this), (l_data))
     Usb__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ END FUNCTION
 FUNCTION Usb__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    Usb__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        Usb__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     Usb__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Usb__m_toString_0&& (this AS _INTEGER64)
-    Usb__m_toString_0 = Usb__uget_data((this))
-    EXIT FUNCTION
+        Usb__m_toString_0 = Usb__uget_data((this))
+        EXIT FUNCTION
     Usb__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

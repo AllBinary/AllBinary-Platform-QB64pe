@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION ImageArraySingletonAnimationInterfaceFactory__init_1&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     l_imageArray = p_imageArray
-    jdis = SingletonAnimationInterfaceFactory__init_1((this), ImageArrayAnimation__new_2((l_imageArray), AnimationBehavior__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        ImageArraySingletonAnimationInterfaceFactory__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageArraySingletonAnimationInterfaceFactory__initFields((this))
+        jdis = SingletonAnimationInterfaceFactory__init_1((this), ImageArrayAnimation__new_2((l_imageArray), AnimationBehavior__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            ImageArraySingletonAnimationInterfaceFactory__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageArraySingletonAnimationInterfaceFactory__initFields((this))
     ImageArraySingletonAnimationInterfaceFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

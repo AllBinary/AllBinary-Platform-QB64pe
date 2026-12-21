@@ -33,17 +33,17 @@ END FUNCTION
 FUNCTION HtmlPostForm__init_1&& (this AS _INTEGER64, p_action AS _INTEGER64)
     DIM l_action AS _INTEGER64
     l_action = p_action
-    jdis = HtmlForm__init_1((this), (l_action))
-    IF (jexc <> 0) THEN
-        HtmlPostForm__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlPostForm__initFields((this))
-    jdis = HtmlPostForm__u_setPost_0((this))
-    IF (jexc <> 0) THEN
-        HtmlPostForm__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlForm__init_1((this), (l_action))
+        IF (jexc <> 0) THEN
+            HtmlPostForm__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlPostForm__initFields((this))
+        jdis = HtmlPostForm__u_setPost_0((this))
+        IF (jexc <> 0) THEN
+            HtmlPostForm__init_1 = 0
+            EXIT FUNCTION
+        END IF
     HtmlPostForm__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

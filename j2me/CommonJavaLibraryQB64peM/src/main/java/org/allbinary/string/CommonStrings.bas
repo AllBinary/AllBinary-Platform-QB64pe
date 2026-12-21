@@ -327,8 +327,8 @@ FUNCTION CommonStrings__new_0&&
 END FUNCTION
 FUNCTION CommonStrings__s_getInstance_0&&
     jdis = CommonStrings__clinit
-    CommonStrings__s_getInstance_0 = CommonStrings__sget_instance
-    EXIT FUNCTION
+        CommonStrings__s_getInstance_0 = CommonStrings__sget_instance
+        EXIT FUNCTION
     CommonStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

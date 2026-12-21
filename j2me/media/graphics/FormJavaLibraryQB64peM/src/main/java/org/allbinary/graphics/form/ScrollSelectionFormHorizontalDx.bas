@@ -40,7 +40,7 @@ FUNCTION ScrollSelectionFormHorizontalDx__init_1&& (this AS _INTEGER64, p_scroll
         EXIT FUNCTION
     END IF
     jdis = ScrollSelectionFormHorizontalDx__initFields((this))
-    jdis = ScrollSelectionFormHorizontalDx__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
+        jdis = ScrollSelectionFormHorizontalDx__uset_scrollSelectionForm((this), (l_scrollSelectionForm))
     ScrollSelectionFormHorizontalDx__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ FUNCTION ScrollSelectionFormHorizontalDx__m_getDx_4__pIOII&& (this AS _INTEGER64
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    ScrollSelectionFormHorizontalDx__m_getDx_4__pIOII = jm_getSelectedIndexForPointHorizontalDx_4__hIOII(ScrollSelectionFormHorizontalDx__uget_scrollSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
-    EXIT FUNCTION
+        ScrollSelectionFormHorizontalDx__m_getDx_4__pIOII = jm_getSelectedIndexForPointHorizontalDx_4__hIOII(ScrollSelectionFormHorizontalDx__uget_scrollSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
+        EXIT FUNCTION
     ScrollSelectionFormHorizontalDx__m_getDx_4__pIOII = 0
     EXIT FUNCTION
 END FUNCTION

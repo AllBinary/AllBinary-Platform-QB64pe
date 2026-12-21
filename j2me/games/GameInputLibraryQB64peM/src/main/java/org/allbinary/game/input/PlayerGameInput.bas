@@ -43,13 +43,13 @@ FUNCTION PlayerGameInput__init_3&& (this AS _INTEGER64, p_gameKeyEventList AS _I
     l_gameKeyEventList = p_gameKeyEventList
     l_removalGameKeyEventList = p_removalGameKeyEventList
     l_playerInputId = p_playerInputId
-    jdis = GameInput__init_2((this), (l_gameKeyEventList), (l_removalGameKeyEventList))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PlayerGameInput__initFields((this))
-    jdis = PlayerGameInput__uset_playerInputId((this), (l_playerInputId))
+        jdis = GameInput__init_2((this), (l_gameKeyEventList), (l_removalGameKeyEventList))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PlayerGameInput__initFields((this))
+        jdis = PlayerGameInput__uset_playerInputId((this), (l_playerInputId))
     PlayerGameInput__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,65 +68,65 @@ END FUNCTION
 FUNCTION PlayerGameInput__m_onPressGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_add_1__hO((this), (l_gameKeyEvent))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onPressGameKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addForRemoval_1__hO((this), (l_gameKeyEvent))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onPressGameKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO((this), (l_gameKeyEvent))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onPressGameKeyEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addForRemoval_1__hO((this), (l_gameKeyEvent))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onPressGameKeyEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlayerGameInput__m_onPressGameKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameInput__m_onDownGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_add_1__hO((this), (l_gameKeyEvent))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onDownGameKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO((this), (l_gameKeyEvent))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onDownGameKeyEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlayerGameInput__m_onDownGameKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameInput__m_onDownKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_add_1__hO((this), (l_gameKeyEvent))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onDownKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addForRemoval_1__hO((this), (l_gameKeyEvent))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onDownKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO((this), (l_gameKeyEvent))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onDownKeyEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addForRemoval_1__hO((this), (l_gameKeyEvent))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onDownKeyEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlayerGameInput__m_onDownKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameInput__m_onDownKey_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_0((l_gameKeyEvent)))), (this), jgetf_ON_DOWN_GAME_KEY(PlayerGameInput__uget_gameInputStrings((this))))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onDownKey_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_toString_0((l_gameKeyEvent)))), (this), jgetf_ON_DOWN_GAME_KEY(PlayerGameInput__uget_gameInputStrings((this))))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onDownKey_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlayerGameInput__m_onDownKey_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameInput__m_onUpGameKeyEvent_1__pO&& (this AS _INTEGER64, p_gameKeyEvent AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_addForRemoval_1__hO((this), (l_gameKeyEvent))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onUpGameKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addForRemoval_1__hO((this), (l_gameKeyEvent))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onUpGameKeyEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlayerGameInput__m_onUpGameKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -139,17 +139,17 @@ END FUNCTION
 FUNCTION PlayerGameInput__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
-    IF (jexc <> 0) THEN
-        PlayerGameInput__m_onEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
+        IF (jexc <> 0) THEN
+            PlayerGameInput__m_onEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PlayerGameInput__m_onEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlayerGameInput__m_getPlayerInputId_0&& (this AS _INTEGER64)
-    PlayerGameInput__m_getPlayerInputId_0 = PlayerGameInput__uget_playerInputId((this))
-    EXIT FUNCTION
+        PlayerGameInput__m_getPlayerInputId_0 = PlayerGameInput__uget_playerInputId((this))
+        EXIT FUNCTION
     PlayerGameInput__m_getPlayerInputId_0 = 0
     EXIT FUNCTION
 END FUNCTION

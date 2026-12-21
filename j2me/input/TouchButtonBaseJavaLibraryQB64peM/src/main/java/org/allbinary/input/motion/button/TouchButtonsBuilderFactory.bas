@@ -65,8 +65,8 @@ FUNCTION TouchButtonsBuilderFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonsBuilderFactory__m_getInstance_0&& (this AS _INTEGER64)
-    TouchButtonsBuilderFactory__m_getInstance_0 = NoButtonsTouchInputFactory__s_getInstance_0
-    EXIT FUNCTION
+        TouchButtonsBuilderFactory__m_getInstance_0 = NoButtonsTouchInputFactory__s_getInstance_0
+        EXIT FUNCTION
     TouchButtonsBuilderFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

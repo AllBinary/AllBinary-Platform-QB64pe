@@ -70,16 +70,16 @@ FUNCTION CircularIndexUtil__init_2&& (this AS _INTEGER64, p_index AS _INTEGER64,
         EXIT FUNCTION
     END IF
     jdis = CircularIndexUtil__initFields((this))
-    jdis = jm_setSize_1__hI((this), (l_size))
-    IF (jexc <> 0) THEN
-        CircularIndexUtil__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setIndex_1__hI((this), (l_index))
-    IF (jexc <> 0) THEN
-        CircularIndexUtil__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setSize_1__hI((this), (l_size))
+        IF (jexc <> 0) THEN
+            CircularIndexUtil__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setIndex_1__hI((this), (l_index))
+        IF (jexc <> 0) THEN
+            CircularIndexUtil__init_2 = 0
+            EXIT FUNCTION
+        END IF
     CircularIndexUtil__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,41 +96,41 @@ FUNCTION CircularIndexUtil__new_2&& (p_index AS _INTEGER64, p_size AS _INTEGER64
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircularIndexUtil__m_next_0&& (this AS _INTEGER64)
-    IF (CircularIndexUtil__uget_index((this)) >= CircularIndexUtil__uget_lastIndex((this))) THEN
-        jdis = CircularIndexUtil__uset_index((this), 0)
-    ELSE
-        jdis = CircularIndexUtil__uset_index((this), ji((CircularIndexUtil__uget_index((this)) + 1)))
-    END IF
-    CircularIndexUtil__m_next_0 = CircularIndexUtil__uget_index((this))
-    EXIT FUNCTION
+        IF (CircularIndexUtil__uget_index((this)) >= CircularIndexUtil__uget_lastIndex((this))) THEN
+            jdis = CircularIndexUtil__uset_index((this), 0)
+        ELSE
+            jdis = CircularIndexUtil__uset_index((this), ji((CircularIndexUtil__uget_index((this)) + 1)))
+        END IF
+        CircularIndexUtil__m_next_0 = CircularIndexUtil__uget_index((this))
+        EXIT FUNCTION
     CircularIndexUtil__m_next_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircularIndexUtil__m_previous_0&& (this AS _INTEGER64)
-    IF (CircularIndexUtil__uget_index((this)) < 1) THEN
-        jdis = CircularIndexUtil__uset_index((this), CircularIndexUtil__uget_lastIndex((this)))
-    ELSE
-        jdis = CircularIndexUtil__uset_index((this), ji((CircularIndexUtil__uget_index((this)) - 1)))
-    END IF
-    CircularIndexUtil__m_previous_0 = CircularIndexUtil__uget_index((this))
-    EXIT FUNCTION
+        IF (CircularIndexUtil__uget_index((this)) < 1) THEN
+            jdis = CircularIndexUtil__uset_index((this), CircularIndexUtil__uget_lastIndex((this)))
+        ELSE
+            jdis = CircularIndexUtil__uset_index((this), ji((CircularIndexUtil__uget_index((this)) - 1)))
+        END IF
+        CircularIndexUtil__m_previous_0 = CircularIndexUtil__uget_index((this))
+        EXIT FUNCTION
     CircularIndexUtil__m_previous_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircularIndexUtil__m_setIndex_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    IF (l_index > CircularIndexUtil__uget_lastIndex((this))) THEN
-        CircularIndexUtil__m_setIndex_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CircularIndexUtil__uset_index((this), (l_index))
+        IF (l_index > CircularIndexUtil__uget_lastIndex((this))) THEN
+            CircularIndexUtil__m_setIndex_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CircularIndexUtil__uset_index((this), (l_index))
     CircularIndexUtil__m_setIndex_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircularIndexUtil__m_getIndex_0&& (this AS _INTEGER64)
-    CircularIndexUtil__m_getIndex_0 = CircularIndexUtil__uget_index((this))
-    EXIT FUNCTION
+        CircularIndexUtil__m_getIndex_0 = CircularIndexUtil__uget_index((this))
+        EXIT FUNCTION
     CircularIndexUtil__m_getIndex_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -138,8 +138,8 @@ FUNCTION CircularIndexUtil__s_createInstance_1__pI&& (p_max AS _INTEGER64)
     DIM l_max AS _INTEGER64
     jdis = CircularIndexUtil__clinit
     l_max = p_max
-    CircularIndexUtil__s_createInstance_1__pI = CircularIndexUtil__new_2(0, (l_max))
-    EXIT FUNCTION
+        CircularIndexUtil__s_createInstance_1__pI = CircularIndexUtil__new_2(0, (l_max))
+        EXIT FUNCTION
     CircularIndexUtil__s_createInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -149,29 +149,29 @@ FUNCTION CircularIndexUtil__s_createInstanceAt_2__pII&& (p_index AS _INTEGER64, 
     jdis = CircularIndexUtil__clinit
     l_index = p_index
     l_max = p_max
-    CircularIndexUtil__s_createInstanceAt_2__pII = CircularIndexUtil__new_2((l_index), (l_max))
-    EXIT FUNCTION
+        CircularIndexUtil__s_createInstanceAt_2__pII = CircularIndexUtil__new_2((l_index), (l_max))
+        EXIT FUNCTION
     CircularIndexUtil__s_createInstanceAt_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircularIndexUtil__m_setSize_1__pI&& (this AS _INTEGER64, p_size AS _INTEGER64)
     DIM l_size AS _INTEGER64
     l_size = p_size
-    jdis = CircularIndexUtil__uset_size((this), (l_size))
-    jdis = CircularIndexUtil__uset_lastIndex((this), ji((l_size - 1)))
-    jdis = CircularIndexUtil__uset_index((this), 0)
+        jdis = CircularIndexUtil__uset_size((this), (l_size))
+        jdis = CircularIndexUtil__uset_lastIndex((this), ji((l_size - 1)))
+        jdis = CircularIndexUtil__uset_index((this), 0)
     CircularIndexUtil__m_setSize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircularIndexUtil__m_getSize_0&& (this AS _INTEGER64)
-    CircularIndexUtil__m_getSize_0 = CircularIndexUtil__uget_size((this))
-    EXIT FUNCTION
+        CircularIndexUtil__m_getSize_0 = CircularIndexUtil__uget_size((this))
+        EXIT FUNCTION
     CircularIndexUtil__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CircularIndexUtil__m_toString_0&& (this AS _INTEGER64)
-    CircularIndexUtil__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0)), CircularIndexUtil__uget_index((this))), jr_str("lastIndex: ")), CircularIndexUtil__uget_lastIndex((this))), jr_str("size: ")), CircularIndexUtil__uget_size((this))))
-    EXIT FUNCTION
+        CircularIndexUtil__m_toString_0 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0)), CircularIndexUtil__uget_index((this))), jr_str("lastIndex: ")), CircularIndexUtil__uget_lastIndex((this))), jr_str("size: ")), CircularIndexUtil__uget_size((this))))
+        EXIT FUNCTION
     CircularIndexUtil__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -44,12 +44,12 @@ FUNCTION NoTimeDelayHelper__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoTimeDelayHelper__init_0&& (this AS _INTEGER64)
-    jdis = TimeDelayHelper__init_1((this), 0)
-    IF (jexc <> 0) THEN
-        NoTimeDelayHelper__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoTimeDelayHelper__initFields((this))
+        jdis = TimeDelayHelper__init_1((this), 0)
+        IF (jexc <> 0) THEN
+            NoTimeDelayHelper__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoTimeDelayHelper__initFields((this))
     NoTimeDelayHelper__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,24 +66,24 @@ FUNCTION NoTimeDelayHelper__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoTimeDelayHelper__m_isTimeTNT_0&& (this AS _INTEGER64)
-    NoTimeDelayHelper__m_isTimeTNT_0 = 1
-    EXIT FUNCTION
+        NoTimeDelayHelper__m_isTimeTNT_0 = 1
+        EXIT FUNCTION
     NoTimeDelayHelper__m_isTimeTNT_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoTimeDelayHelper__m_isTimeSinceTNT_1__pI&& (this AS _INTEGER64, p_delay AS _INTEGER64)
     DIM l_delay AS _INTEGER64
     l_delay = p_delay
-    NoTimeDelayHelper__m_isTimeSinceTNT_1__pI = 1
-    EXIT FUNCTION
+        NoTimeDelayHelper__m_isTimeSinceTNT_1__pI = 1
+        EXIT FUNCTION
     NoTimeDelayHelper__m_isTimeSinceTNT_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoTimeDelayHelper__m_isTime_1__pL&& (this AS _INTEGER64, p_currentTime AS _INTEGER64)
     DIM l_currentTime AS _INTEGER64
     l_currentTime = p_currentTime
-    NoTimeDelayHelper__m_isTime_1__pL = 1
-    EXIT FUNCTION
+        NoTimeDelayHelper__m_isTime_1__pL = 1
+        EXIT FUNCTION
     NoTimeDelayHelper__m_isTime_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,8 +92,8 @@ FUNCTION NoTimeDelayHelper__m_isTimeSince_2__pIL&& (this AS _INTEGER64, p_delay 
     DIM l_currentTime AS _INTEGER64
     l_delay = p_delay
     l_currentTime = p_currentTime
-    NoTimeDelayHelper__m_isTimeSince_2__pIL = 1
-    EXIT FUNCTION
+        NoTimeDelayHelper__m_isTimeSince_2__pIL = 1
+        EXIT FUNCTION
     NoTimeDelayHelper__m_isTimeSince_2__pIL = 0
     EXIT FUNCTION
 END FUNCTION

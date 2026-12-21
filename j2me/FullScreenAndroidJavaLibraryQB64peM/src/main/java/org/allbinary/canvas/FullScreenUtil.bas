@@ -66,8 +66,8 @@ FUNCTION FullScreenUtil__new_0&&
 END FUNCTION
 FUNCTION FullScreenUtil__s_getInstance_0&&
     jdis = FullScreenUtil__clinit
-    FullScreenUtil__s_getInstance_0 = FullScreenUtil__sget_instance
-    EXIT FUNCTION
+        FullScreenUtil__s_getInstance_0 = FullScreenUtil__sget_instance
+        EXIT FUNCTION
     FullScreenUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,16 +88,16 @@ END FUNCTION
 FUNCTION FullScreenUtil__m_isScreenChange_1__pZ&& (this AS _INTEGER64, p_isFullScreen AS _INTEGER64)
     DIM l_isFullScreen AS _INTEGER64
     l_isFullScreen = p_isFullScreen
-    FullScreenUtil__m_isScreenChange_1__pZ = 0
-    EXIT FUNCTION
+        FullScreenUtil__m_isScreenChange_1__pZ = 0
+        EXIT FUNCTION
     FullScreenUtil__m_isScreenChange_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FullScreenUtil__m_isScreenChangeCanvas_1__pO&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64)
     DIM l_fullScreenInterface AS _INTEGER64
     l_fullScreenInterface = p_fullScreenInterface
-    FullScreenUtil__m_isScreenChangeCanvas_1__pO = jm_isScreenChange_1__hZ((this), jm_isFullScreenMode_0((l_fullScreenInterface)))
-    EXIT FUNCTION
+        FullScreenUtil__m_isScreenChangeCanvas_1__pO = jm_isScreenChange_1__hZ((this), jm_isFullScreenMode_0((l_fullScreenInterface)))
+        EXIT FUNCTION
     FullScreenUtil__m_isScreenChangeCanvas_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

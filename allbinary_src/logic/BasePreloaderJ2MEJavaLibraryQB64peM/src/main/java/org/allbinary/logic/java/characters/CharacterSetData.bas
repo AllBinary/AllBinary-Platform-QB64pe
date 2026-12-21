@@ -76,8 +76,8 @@ FUNCTION CharacterSetData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CharacterSetData__s_getInstance_0&&
     jdis = CharacterSetData__clinit
-    CharacterSetData__s_getInstance_0 = CharacterSetData__sget_instance
-    EXIT FUNCTION
+        CharacterSetData__s_getInstance_0 = CharacterSetData__sget_instance
+        EXIT FUNCTION
     CharacterSetData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

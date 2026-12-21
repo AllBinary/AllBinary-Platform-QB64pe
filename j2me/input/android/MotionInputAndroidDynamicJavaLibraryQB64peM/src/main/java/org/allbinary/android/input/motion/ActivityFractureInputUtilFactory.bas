@@ -54,24 +54,24 @@ END FUNCTION
 FUNCTION ActivityFractureInputUtilFactory__s_getInstance_0&&
     DIM l_SDK_VERSION AS _INTEGER64
     jdis = ActivityFractureInputUtilFactory__clinit
-    l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        ActivityFractureInputUtilFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_SDK_VERSION <= 4) THEN
-        ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI1__s_getInstance_0
-        EXIT FUNCTION
-    ELSEIF (l_SDK_VERSION <= 15) THEN
-        ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI5__s_getInstance_0
-        EXIT FUNCTION
-    ELSEIF (l_SDK_VERSION <= 16) THEN
-        ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI16__s_getInstance_0
-        EXIT FUNCTION
-    ELSE
-        ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI19__s_getInstance_0
-        EXIT FUNCTION
-    END IF
+        l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            ActivityFractureInputUtilFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_SDK_VERSION <= 4) THEN
+            ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI1__s_getInstance_0
+            EXIT FUNCTION
+        ELSEIF (l_SDK_VERSION <= 15) THEN
+            ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI5__s_getInstance_0
+            EXIT FUNCTION
+        ELSEIF (l_SDK_VERSION <= 16) THEN
+            ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI16__s_getInstance_0
+            EXIT FUNCTION
+        ELSE
+            ActivityFractureInputUtilFactory__s_getInstance_0 = ActivityFractureUtilAPI19__s_getInstance_0
+            EXIT FUNCTION
+        END IF
     ActivityFractureInputUtilFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

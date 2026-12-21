@@ -42,8 +42,8 @@ FUNCTION HtmlMetaAttributeData__init_2&& (this AS _INTEGER64, p_id AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = HtmlMetaAttributeData__initFields((this))
-    jdis = HtmlMetaAttributeData__uset_name((this), (l_value))
-    jdis = HtmlMetaAttributeData__uset_id((this), (l_id))
+        jdis = HtmlMetaAttributeData__uset_name((this), (l_value))
+        jdis = HtmlMetaAttributeData__uset_id((this), (l_id))
     HtmlMetaAttributeData__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,19 +62,19 @@ END FUNCTION
 FUNCTION HtmlMetaAttributeData__m_equals_1__pO&& (this AS _INTEGER64, p_htmlMetaAttributeData AS _INTEGER64)
     DIM l_htmlMetaAttributeData AS _INTEGER64
     l_htmlMetaAttributeData = p_htmlMetaAttributeData
-    IF (jgetf_id((l_htmlMetaAttributeData)) = HtmlMetaAttributeData__uget_id((this))) THEN
-        HtmlMetaAttributeData__m_equals_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        HtmlMetaAttributeData__m_equals_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jgetf_id((l_htmlMetaAttributeData)) = HtmlMetaAttributeData__uget_id((this))) THEN
+            HtmlMetaAttributeData__m_equals_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            HtmlMetaAttributeData__m_equals_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HtmlMetaAttributeData__m_equals_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlMetaAttributeData__m_toString_0&& (this AS _INTEGER64)
-    HtmlMetaAttributeData__m_toString_0 = HtmlMetaAttributeData__uget_name((this))
-    EXIT FUNCTION
+        HtmlMetaAttributeData__m_toString_0 = HtmlMetaAttributeData__uget_name((this))
+        EXIT FUNCTION
     HtmlMetaAttributeData__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

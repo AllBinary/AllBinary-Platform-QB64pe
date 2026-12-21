@@ -83,8 +83,8 @@ FUNCTION ViewHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_proper
     DIM l_pageContext AS _INTEGER64
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    ViewHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(ViewHelperFactory__uget_FACTORYNAME((this)), ViewHelperFactory__uget_CLASSNAME((this)), (l_propertiesHashMap), (l_pageContext))
-    EXIT FUNCTION
+        ViewHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(ViewHelperFactory__uget_FACTORYNAME((this)), ViewHelperFactory__uget_CLASSNAME((this)), (l_propertiesHashMap), (l_pageContext))
+        EXIT FUNCTION
     ViewHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

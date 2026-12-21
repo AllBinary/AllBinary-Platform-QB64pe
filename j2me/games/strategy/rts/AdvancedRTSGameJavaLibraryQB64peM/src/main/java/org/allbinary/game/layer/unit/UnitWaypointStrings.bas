@@ -157,8 +157,8 @@ FUNCTION UnitWaypointStrings__new_0&&
 END FUNCTION
 FUNCTION UnitWaypointStrings__s_getInstance_0&&
     jdis = UnitWaypointStrings__clinit
-    UnitWaypointStrings__s_getInstance_0 = UnitWaypointStrings__sget_instance
-    EXIT FUNCTION
+        UnitWaypointStrings__s_getInstance_0 = UnitWaypointStrings__sget_instance
+        EXIT FUNCTION
     UnitWaypointStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

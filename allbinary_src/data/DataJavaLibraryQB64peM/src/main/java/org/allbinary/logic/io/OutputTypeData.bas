@@ -73,8 +73,8 @@ FUNCTION OutputTypeData__new_0&&
 END FUNCTION
 FUNCTION OutputTypeData__s_getInstance_0&&
     jdis = OutputTypeData__clinit
-    OutputTypeData__s_getInstance_0 = OutputTypeData__sget_instance
-    EXIT FUNCTION
+        OutputTypeData__s_getInstance_0 = OutputTypeData__sget_instance
+        EXIT FUNCTION
     OutputTypeData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

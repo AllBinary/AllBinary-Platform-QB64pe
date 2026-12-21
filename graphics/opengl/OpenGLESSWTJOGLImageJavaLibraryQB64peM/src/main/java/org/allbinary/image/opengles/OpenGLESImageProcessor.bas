@@ -66,8 +66,8 @@ FUNCTION OpenGLESImageProcessor__new_0&&
 END FUNCTION
 FUNCTION OpenGLESImageProcessor__s_getInstance_0&&
     jdis = OpenGLESImageProcessor__clinit
-    OpenGLESImageProcessor__s_getInstance_0 = OpenGLESImageProcessor__sget_instance
-    EXIT FUNCTION
+        OpenGLESImageProcessor__s_getInstance_0 = OpenGLESImageProcessor__sget_instance
+        EXIT FUNCTION
     OpenGLESImageProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,11 +78,11 @@ FUNCTION OpenGLESImageProcessor__m_translate_3__pODD&& (this AS _INTEGER64, p_gl
     l_gl = p_gl
     l_translateX = p_translateX
     l_translateY = p_translateY
-    jdis = jm_glTranslatef_3__hDDI((l_gl), (l_translateX), (l_translateY), 0)
-    IF (jexc <> 0) THEN
-        OpenGLESImageProcessor__m_translate_3__pODD = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glTranslatef_3__hDDI((l_gl), (l_translateX), (l_translateY), 0)
+        IF (jexc <> 0) THEN
+            OpenGLESImageProcessor__m_translate_3__pODD = 0
+            EXIT FUNCTION
+        END IF
     OpenGLESImageProcessor__m_translate_3__pODD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,11 +91,11 @@ FUNCTION OpenGLESImageProcessor__m_rotate_2__pOD&& (this AS _INTEGER64, p_gl AS 
     DIM l_angle AS _INTEGER64
     l_gl = p_gl
     l_angle = p_angle
-    jdis = jm_glRotatef_4__hDIII((l_gl), jd((0.0# - jf((l_angle)))), 0, 0, 1)
-    IF (jexc <> 0) THEN
-        OpenGLESImageProcessor__m_rotate_2__pOD = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glRotatef_4__hDIII((l_gl), jd((0.0# - jf((l_angle)))), 0, 0, 1)
+        IF (jexc <> 0) THEN
+            OpenGLESImageProcessor__m_rotate_2__pOD = 0
+            EXIT FUNCTION
+        END IF
     OpenGLESImageProcessor__m_rotate_2__pOD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,11 +106,11 @@ FUNCTION OpenGLESImageProcessor__m_scale_3__pODD&& (this AS _INTEGER64, p_gl AS 
     l_gl = p_gl
     l_scaleX = p_scaleX
     l_scaleY = p_scaleY
-    jdis = jm_glScalef_3__hDDI((l_gl), (l_scaleX), (l_scaleY), 1)
-    IF (jexc <> 0) THEN
-        OpenGLESImageProcessor__m_scale_3__pODD = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glScalef_3__hDDI((l_gl), (l_scaleX), (l_scaleY), 1)
+        IF (jexc <> 0) THEN
+            OpenGLESImageProcessor__m_scale_3__pODD = 0
+            EXIT FUNCTION
+        END IF
     OpenGLESImageProcessor__m_scale_3__pODD = 0
     EXIT FUNCTION
 END FUNCTION

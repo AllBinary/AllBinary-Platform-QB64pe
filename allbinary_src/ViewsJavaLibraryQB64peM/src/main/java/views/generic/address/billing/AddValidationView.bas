@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION AddValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = BillingAddressView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        AddValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AddValidationView__initFields((this))
+        jdis = BillingAddressView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            AddValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AddValidationView__initFields((this))
     AddValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,43 +55,43 @@ FUNCTION AddValidationView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddValidationView__m_isValid_0&& (this AS _INTEGER64)
-    jdis = AddValidationView__uset_streetAddress((this), StreetAddress__new_1(jm_getRequest_0((this))))
-    IF (jexc <> 0) THEN
-        AddValidationView__m_isValid_0 = 0
+        jdis = AddValidationView__uset_streetAddress((this), StreetAddress__new_1(jm_getRequest_0((this))))
+        IF (jexc <> 0) THEN
+            AddValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isValid_0(AddValidationView__uget_streetAddress((this))) = 0) THEN
+            AddValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
+        AddValidationView__m_isValid_0 = 1
         EXIT FUNCTION
-    END IF
-    IF (jm_isValid_0(AddValidationView__uget_streetAddress((this))) = 0) THEN
-        AddValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    AddValidationView__m_isValid_0 = 1
-    EXIT FUNCTION
     AddValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddValidationView__m_validationInfo_0&& (this AS _INTEGER64)
-    AddValidationView__m_validationInfo_0 = jm_validationInfo_0(AddValidationView__uget_streetAddress((this)))
-    EXIT FUNCTION
+        AddValidationView__m_validationInfo_0 = jm_validationInfo_0(AddValidationView__uget_streetAddress((this)))
+        EXIT FUNCTION
     AddValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    AddValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        AddValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     AddValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    AddValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        AddValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     AddValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AddValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    AddValidationView__m_getTransformInfoInterface_0 = BillingAddressView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        AddValidationView__m_getTransformInfoInterface_0 = BillingAddressView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     AddValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

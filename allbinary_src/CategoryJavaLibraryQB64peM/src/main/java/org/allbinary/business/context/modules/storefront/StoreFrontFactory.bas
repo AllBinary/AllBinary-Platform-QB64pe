@@ -60,42 +60,42 @@ FUNCTION StoreFrontFactory__s_getInstance_1__pS&& (p_storeName AS _INTEGER64)
     DIM l_commonStrings AS _INTEGER64
     jdis = StoreFrontFactory__clinit
     l_storeName = p_storeName
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        StoreFrontFactory__s_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        l_storeFronts = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        StoreFrontFactory__s_getInstance_1__pS = jm_getStoreFrontInterface_1__hS((l_storeFronts), (l_storeName))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             StoreFrontFactory__s_getInstance_1__pS = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("StoreFrontFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        DO
+            l_storeFronts = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            StoreFrontFactory__s_getInstance_1__pS = jm_getStoreFrontInterface_1__hS((l_storeFronts), (l_storeName))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 StoreFrontFactory__s_getInstance_1__pS = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("StoreFrontFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    StoreFrontFactory__s_getInstance_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            StoreFrontFactory__s_getInstance_1__pS = 0
+            EXIT FUNCTION
         END IF
-        StoreFrontFactory__s_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        StoreFrontFactory__s_getInstance_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            StoreFrontFactory__s_getInstance_1__pS = 0
+            EXIT FUNCTION
+        END IF
     StoreFrontFactory__s_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

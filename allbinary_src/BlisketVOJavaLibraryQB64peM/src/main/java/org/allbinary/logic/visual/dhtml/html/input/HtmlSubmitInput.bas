@@ -39,12 +39,12 @@ FUNCTION HtmlSubmitInput__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64, 
     l_name = p_name
     l_value = p_value
     l_after = p_after
-    jdis = HtmlValueInput__init_5((this), (l_before), jgetf_SUBMIT(HtmlInputData__s_getInstance_0), (l_name), (l_value), (l_after))
-    IF (jexc <> 0) THEN
-        HtmlSubmitInput__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HtmlSubmitInput__initFields((this))
+        jdis = HtmlValueInput__init_5((this), (l_before), jgetf_SUBMIT(HtmlInputData__s_getInstance_0), (l_name), (l_value), (l_after))
+        IF (jexc <> 0) THEN
+            HtmlSubmitInput__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HtmlSubmitInput__initFields((this))
     HtmlSubmitInput__init_4 = 0
     EXIT FUNCTION
 END FUNCTION

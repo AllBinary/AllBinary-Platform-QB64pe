@@ -67,24 +67,24 @@ FUNCTION NullSpecialAnimationFactory__new_0&&
 END FUNCTION
 FUNCTION NullSpecialAnimationFactory__s_getFactoryInstance_0&&
     jdis = NullSpecialAnimationFactory__clinit
-    NullSpecialAnimationFactory__s_getFactoryInstance_0 = NullSpecialAnimationFactory__sget_NULL_SPECIAL_ANIMATION_FACTORY
-    EXIT FUNCTION
+        NullSpecialAnimationFactory__s_getFactoryInstance_0 = NullSpecialAnimationFactory__sget_NULL_SPECIAL_ANIMATION_FACTORY
+        EXIT FUNCTION
     NullSpecialAnimationFactory__s_getFactoryInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullSpecialAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    NullSpecialAnimationFactory__m_getInstance_1__pI = SpecialAnimation__s_getInstance_0
-    EXIT FUNCTION
+        NullSpecialAnimationFactory__m_getInstance_1__pI = SpecialAnimation__s_getInstance_0
+        EXIT FUNCTION
     NullSpecialAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullSpecialAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-    NullSpecialAnimationFactory__m_getInstanceAnimation_1__pO = SpecialAnimation__s_getInstance_0
-    EXIT FUNCTION
+        NullSpecialAnimationFactory__m_getInstanceAnimation_1__pO = SpecialAnimation__s_getInstance_0
+        EXIT FUNCTION
     NullSpecialAnimationFactory__m_getInstanceAnimation_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

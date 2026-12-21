@@ -41,7 +41,7 @@ FUNCTION MyCommandsFactory__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyCommandsFactory__initFields&& (this AS _INTEGER64)
-    jdis = MyCommandsFactory__uset_NO_COMMAND((this), Command__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), ((-1)), ((-1))))
+    jdis = MyCommandsFactory__uset_NO_COMMAND((this), Command__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), (-1), (-1)))
     IF (jexc <> 0) THEN
         MyCommandsFactory__initFields = 0
         EXIT FUNCTION
@@ -71,8 +71,8 @@ FUNCTION MyCommandsFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION MyCommandsFactory__s_getInstance_0&&
     jdis = MyCommandsFactory__clinit
-    MyCommandsFactory__s_getInstance_0 = MyCommandsFactory__sget_instance
-    EXIT FUNCTION
+        MyCommandsFactory__s_getInstance_0 = MyCommandsFactory__sget_instance
+        EXIT FUNCTION
     MyCommandsFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -38,9 +38,9 @@ FUNCTION AdjustedImageArrayRotationAnimation__s_createAdjustedImageArrayRotation
     jdis = AdjustedImageArrayRotationAnimation__clinit
     l_anyType = p_anyType
     l_animationBehavior = p_animationBehavior
-    l_imageRotationAnimationInfo = l_anyType
-    AdjustedImageArrayRotationAnimation__s_createAdjustedImageArrayRotationAnimationInfo_2__pOO = AdjustedImageArrayRotationAnimation__new_6(jm_getImageArray_0((l_imageRotationAnimationInfo)), jm_getAngleInfoP_0((l_imageRotationAnimationInfo)), jm_getTotalAngle_0((l_imageRotationAnimationInfo)), jm_getDx_0((l_imageRotationAnimationInfo)), jm_getDy_0((l_imageRotationAnimationInfo)), (l_animationBehavior))
-    EXIT FUNCTION
+        l_imageRotationAnimationInfo = l_anyType
+        AdjustedImageArrayRotationAnimation__s_createAdjustedImageArrayRotationAnimationInfo_2__pOO = AdjustedImageArrayRotationAnimation__new_6(jm_getImageArray_0((l_imageRotationAnimationInfo)), jm_getAngleInfoP_0((l_imageRotationAnimationInfo)), jm_getTotalAngle_0((l_imageRotationAnimationInfo)), jm_getDx_0((l_imageRotationAnimationInfo)), jm_getDy_0((l_imageRotationAnimationInfo)), (l_animationBehavior))
+        EXIT FUNCTION
     AdjustedImageArrayRotationAnimation__s_createAdjustedImageArrayRotationAnimationInfo_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -54,8 +54,8 @@ FUNCTION AdjustedImageArrayRotationAnimation__s_createAnimation_4__pAOIO&& (p_im
     l_angleInfo = p_angleInfo
     l_totalAngle = p_totalAngle
     l_animationBehavior = p_animationBehavior
-    AdjustedImageArrayRotationAnimation__s_createAnimation_4__pAOIO = AdjustedImageArrayRotationAnimation__new_6((l_imageArray), (l_angleInfo), (l_totalAngle), ji((0 - (jishr(jm_getWidth_0(jr_aget((l_imageArray), 0)), 2)))), ji((0 - (jishr(jm_getHeight_0(jr_aget((l_imageArray), 0)), 2)))), (l_animationBehavior))
-    EXIT FUNCTION
+        AdjustedImageArrayRotationAnimation__s_createAnimation_4__pAOIO = AdjustedImageArrayRotationAnimation__new_6((l_imageArray), (l_angleInfo), (l_totalAngle), ji((0 - (jishr(jm_getWidth_0(jr_aget((l_imageArray), 0)), 2)))), ji((0 - (jishr(jm_getHeight_0(jr_aget((l_imageArray), 0)), 2)))), (l_animationBehavior))
+        EXIT FUNCTION
     AdjustedImageArrayRotationAnimation__s_createAnimation_4__pAOIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,17 +72,17 @@ FUNCTION AdjustedImageArrayRotationAnimation__init_6&& (this AS _INTEGER64, p_im
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = ImageArrayRotationAnimation__init_4((this), (l_imageArray), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AdjustedImageArrayRotationAnimation__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdjustedImageArrayRotationAnimation__initFields((this))
-    jdis = jm_init_2__hII((this), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AdjustedImageArrayRotationAnimation__init_6 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageArrayRotationAnimation__init_4((this), (l_imageArray), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AdjustedImageArrayRotationAnimation__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdjustedImageArrayRotationAnimation__initFields((this))
+        jdis = jm_init_2__hII((this), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AdjustedImageArrayRotationAnimation__init_6 = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageArrayRotationAnimation__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,16 +103,16 @@ FUNCTION AdjustedImageArrayRotationAnimation__m_init_2__pII&& (this AS _INTEGER6
     DIM l_dy AS _INTEGER64
     l_dx = p_dx
     l_dy = p_dy
-    jdis = jm_setDx_1__hI((this), (l_dx))
-    IF (jexc <> 0) THEN
-        AdjustedImageArrayRotationAnimation__m_init_2__pII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setDy_1__hI((this), (l_dy))
-    IF (jexc <> 0) THEN
-        AdjustedImageArrayRotationAnimation__m_init_2__pII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setDx_1__hI((this), (l_dx))
+        IF (jexc <> 0) THEN
+            AdjustedImageArrayRotationAnimation__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setDy_1__hI((this), (l_dy))
+        IF (jexc <> 0) THEN
+            AdjustedImageArrayRotationAnimation__m_init_2__pII = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageArrayRotationAnimation__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,37 +123,37 @@ FUNCTION AdjustedImageArrayRotationAnimation__m_paintXY_3__pOII&& (this AS _INTE
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = ImageArrayRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedImageArrayRotationAnimation__uget_dx((this)))), ji((l_y + AdjustedImageArrayRotationAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AdjustedImageArrayRotationAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageArrayRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedImageArrayRotationAnimation__uget_dx((this)))), ji((l_y + AdjustedImageArrayRotationAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AdjustedImageArrayRotationAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageArrayRotationAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageArrayRotationAnimation__m_setDx_1__pI&& (this AS _INTEGER64, p_dx AS _INTEGER64)
     DIM l_dx AS _INTEGER64
     l_dx = p_dx
-    jdis = AdjustedImageArrayRotationAnimation__uset_dx((this), (l_dx))
+        jdis = AdjustedImageArrayRotationAnimation__uset_dx((this), (l_dx))
     AdjustedImageArrayRotationAnimation__m_setDx_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageArrayRotationAnimation__m_getDx_0&& (this AS _INTEGER64)
-    AdjustedImageArrayRotationAnimation__m_getDx_0 = AdjustedImageArrayRotationAnimation__uget_dx((this))
-    EXIT FUNCTION
+        AdjustedImageArrayRotationAnimation__m_getDx_0 = AdjustedImageArrayRotationAnimation__uget_dx((this))
+        EXIT FUNCTION
     AdjustedImageArrayRotationAnimation__m_getDx_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageArrayRotationAnimation__m_setDy_1__pI&& (this AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_dy AS _INTEGER64
     l_dy = p_dy
-    jdis = AdjustedImageArrayRotationAnimation__uset_dy((this), (l_dy))
+        jdis = AdjustedImageArrayRotationAnimation__uset_dy((this), (l_dy))
     AdjustedImageArrayRotationAnimation__m_setDy_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdjustedImageArrayRotationAnimation__m_getDy_0&& (this AS _INTEGER64)
-    AdjustedImageArrayRotationAnimation__m_getDy_0 = AdjustedImageArrayRotationAnimation__uget_dy((this))
-    EXIT FUNCTION
+        AdjustedImageArrayRotationAnimation__m_getDy_0 = AdjustedImageArrayRotationAnimation__uget_dy((this))
+        EXIT FUNCTION
     AdjustedImageArrayRotationAnimation__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION

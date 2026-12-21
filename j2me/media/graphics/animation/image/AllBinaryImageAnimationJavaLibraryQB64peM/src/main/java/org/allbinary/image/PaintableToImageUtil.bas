@@ -74,23 +74,23 @@ FUNCTION PaintableToImageUtil__s_getImage_3__pOII&& (p_paintableInterface AS _IN
     l_paintableInterface = p_paintableInterface
     l_width = p_width
     l_height = p_height
-    l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf(PaintableToImageUtil__sget_instance), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        PaintableToImageUtil__s_getImage_3__pOII = 0
+        l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf(PaintableToImageUtil__sget_instance), (l_width), (l_height))
+        IF (jexc <> 0) THEN
+            PaintableToImageUtil__s_getImage_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        l_graphics = jm_getGraphics_0((l_image))
+        IF (jexc <> 0) THEN
+            PaintableToImageUtil__s_getImage_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paint_1__hO((l_paintableInterface), (l_graphics))
+        IF (jexc <> 0) THEN
+            PaintableToImageUtil__s_getImage_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        PaintableToImageUtil__s_getImage_3__pOII = l_image
         EXIT FUNCTION
-    END IF
-    l_graphics = jm_getGraphics_0((l_image))
-    IF (jexc <> 0) THEN
-        PaintableToImageUtil__s_getImage_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paint_1__hO((l_paintableInterface), (l_graphics))
-    IF (jexc <> 0) THEN
-        PaintableToImageUtil__s_getImage_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    PaintableToImageUtil__s_getImage_3__pOII = l_image
-    EXIT FUNCTION
     PaintableToImageUtil__s_getImage_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -46,11 +46,11 @@ FUNCTION TableSearchRequest__init_4&& (this AS _INTEGER64, p_keywords AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = TableSearchRequest__initFields((this))
-    jdis = TableSearchRequest__uset_keywords((this), (l_keywords))
-    jdis = TableSearchRequest__uset_searchParams((this), (l_searchParams))
-    jdis = TableSearchRequest__uset_xslFile((this), (l_xslFile))
-    jdis = TableSearchRequest__uset_pageName((this), TableSearchRequest__uget_pageName((this)))
-    jdis = TableSearchRequest__uset_contentType((this), (l_contentType))
+        jdis = TableSearchRequest__uset_keywords((this), (l_keywords))
+        jdis = TableSearchRequest__uset_searchParams((this), (l_searchParams))
+        jdis = TableSearchRequest__uset_xslFile((this), (l_xslFile))
+        jdis = TableSearchRequest__uset_pageName((this), TableSearchRequest__uget_pageName((this)))
+        jdis = TableSearchRequest__uset_contentType((this), (l_contentType))
     TableSearchRequest__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,79 +69,79 @@ END FUNCTION
 FUNCTION TableSearchRequest__m_setKeywords_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = TableSearchRequest__uset_keywords((this), (l_value))
+        jdis = TableSearchRequest__uset_keywords((this), (l_value))
     TableSearchRequest__m_setKeywords_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_setParams_1__pO&& (this AS _INTEGER64, p_searchParams AS _INTEGER64)
     DIM l_searchParams AS _INTEGER64
     l_searchParams = p_searchParams
-    jdis = TableSearchRequest__uset_searchParams((this), (l_searchParams))
+        jdis = TableSearchRequest__uset_searchParams((this), (l_searchParams))
     TableSearchRequest__m_setParams_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_setXslFile_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = TableSearchRequest__uset_xslFile((this), (l_value))
+        jdis = TableSearchRequest__uset_xslFile((this), (l_value))
     TableSearchRequest__m_setXslFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_setFileBaseName_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = TableSearchRequest__uset_pageName((this), (l_value))
+        jdis = TableSearchRequest__uset_pageName((this), (l_value))
     TableSearchRequest__m_setFileBaseName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_setContentType_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = TableSearchRequest__uset_contentType((this), (l_value))
+        jdis = TableSearchRequest__uset_contentType((this), (l_value))
     TableSearchRequest__m_setContentType_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_getKeywords_0&& (this AS _INTEGER64)
-    TableSearchRequest__m_getKeywords_0 = TableSearchRequest__uget_keywords((this))
-    EXIT FUNCTION
+        TableSearchRequest__m_getKeywords_0 = TableSearchRequest__uget_keywords((this))
+        EXIT FUNCTION
     TableSearchRequest__m_getKeywords_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_getParams_0&& (this AS _INTEGER64)
-    TableSearchRequest__m_getParams_0 = TableSearchRequest__uget_searchParams((this))
-    EXIT FUNCTION
+        TableSearchRequest__m_getParams_0 = TableSearchRequest__uget_searchParams((this))
+        EXIT FUNCTION
     TableSearchRequest__m_getParams_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_getXslFile_0&& (this AS _INTEGER64)
     DIM l_path AS _INTEGER64
-    l_path = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0)), TableSearchRequest__uget_xslFile((this)))
-    IF (jexc <> 0) THEN
-        TableSearchRequest__m_getXslFile_0 = 0
+        l_path = jr_concat(jr_concat(URLGLOBALS__s_getMainPath_0, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0)), TableSearchRequest__uget_xslFile((this)))
+        IF (jexc <> 0) THEN
+            TableSearchRequest__m_getXslFile_0 = 0
+            EXIT FUNCTION
+        END IF
+        TableSearchRequest__m_getXslFile_0 = l_path
         EXIT FUNCTION
-    END IF
-    TableSearchRequest__m_getXslFile_0 = l_path
-    EXIT FUNCTION
     TableSearchRequest__m_getXslFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_getFileBaseName_0&& (this AS _INTEGER64)
-    TableSearchRequest__m_getFileBaseName_0 = TableSearchRequest__uget_pageName((this))
-    EXIT FUNCTION
+        TableSearchRequest__m_getFileBaseName_0 = TableSearchRequest__uget_pageName((this))
+        EXIT FUNCTION
     TableSearchRequest__m_getFileBaseName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_getContentType_0&& (this AS _INTEGER64)
-    TableSearchRequest__m_getContentType_0 = TableSearchRequest__uget_contentType((this))
-    EXIT FUNCTION
+        TableSearchRequest__m_getContentType_0 = TableSearchRequest__uget_contentType((this))
+        EXIT FUNCTION
     TableSearchRequest__m_getContentType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TableSearchRequest__m_getFileBaseNameNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    TableSearchRequest__m_getFileBaseNameNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
-    EXIT FUNCTION
+        TableSearchRequest__m_getFileBaseNameNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
+        EXIT FUNCTION
     TableSearchRequest__m_getFileBaseNameNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -58,65 +58,65 @@ FUNCTION Table__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Table__m_drop_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Table__m_drop_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Table__m_drop_0 = 0
+            EXIT FUNCTION
+        END IF
     Table__m_drop_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Table__m_create_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Table__m_create_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Table__m_create_0 = 0
+            EXIT FUNCTION
+        END IF
     Table__m_create_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Table__m_restore_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Table__m_restore_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Table__m_restore_0 = 0
+            EXIT FUNCTION
+        END IF
     Table__m_restore_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Table__m_backup_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Table__m_backup_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Table__m_backup_0 = 0
+            EXIT FUNCTION
+        END IF
     Table__m_backup_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Table__m_insert_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Table__m_insert_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Table__m_insert_0 = 0
+            EXIT FUNCTION
+        END IF
     Table__m_insert_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Table__m_delete_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Table__m_delete_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Table__m_delete_0 = 0
+            EXIT FUNCTION
+        END IF
     Table__m_delete_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Table__m_update_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        Table__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            Table__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     Table__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION

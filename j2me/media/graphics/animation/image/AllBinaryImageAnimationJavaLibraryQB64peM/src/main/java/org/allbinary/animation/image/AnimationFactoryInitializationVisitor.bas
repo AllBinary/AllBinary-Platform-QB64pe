@@ -60,58 +60,58 @@ FUNCTION AnimationFactoryInitializationVisitor__m_toString_0&& (this AS _INTEGER
     DIM l_commonSeps AS _INTEGER64
     DIM l_commonLabels AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_commonLabels = CommonLabels__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendfloat_1__hD(jm_append_1__hS((l_stringBuffer), jgetf_DX_LABEL(PositionStrings__s_getInstance_0)), jd2f(jl2d(AnimationFactoryInitializationVisitor__uget_dx((this)))))
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendfloat_1__hD(jm_append_1__hS((l_stringBuffer), jgetf_DY_LABEL(PositionStrings__s_getInstance_0)), jd2f(jl2d(AnimationFactoryInitializationVisitor__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL((l_commonLabels)))
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), AnimationFactoryInitializationVisitor__uget_width((this)))
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), AnimationFactoryInitializationVisitor__uget_height((this)))
+        IF (jexc <> 0) THEN
+            AnimationFactoryInitializationVisitor__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        AnimationFactoryInitializationVisitor__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    l_commonLabels = CommonLabels__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendfloat_1__hD(jm_append_1__hS((l_stringBuffer), jgetf_DX_LABEL(PositionStrings__s_getInstance_0)), jd2f(jl2d(AnimationFactoryInitializationVisitor__uget_dx((this)))))
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendfloat_1__hD(jm_append_1__hS((l_stringBuffer), jgetf_DY_LABEL(PositionStrings__s_getInstance_0)), jd2f(jl2d(AnimationFactoryInitializationVisitor__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_WIDTH_LABEL((l_commonLabels)))
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), AnimationFactoryInitializationVisitor__uget_width((this)))
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_HEIGHT_LABEL((l_commonLabels)))
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), AnimationFactoryInitializationVisitor__uget_height((this)))
-    IF (jexc <> 0) THEN
-        AnimationFactoryInitializationVisitor__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    AnimationFactoryInitializationVisitor__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     AnimationFactoryInitializationVisitor__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

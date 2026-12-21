@@ -45,8 +45,8 @@ FUNCTION ImageCreationUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageCreationUtil__s_getInstance_0&&
     jdis = ImageCreationUtil__clinit
-    ImageCreationUtil__s_getInstance_0 = ImageCreationUtil__sget_instance
-    EXIT FUNCTION
+        ImageCreationUtil__s_getInstance_0 = ImageCreationUtil__sget_instance
+        EXIT FUNCTION
     ImageCreationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,13 +78,13 @@ FUNCTION ImageCreationUtil__m_createImageWH_2__pII&& (this AS _INTEGER64, p_widt
     DIM l_image AS _INTEGER64
     l_width = p_width
     l_height = p_height
-    l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf((this)), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        ImageCreationUtil__m_createImageWH_2__pII = 0
+        l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf((this)), (l_width), (l_height))
+        IF (jexc <> 0) THEN
+            ImageCreationUtil__m_createImageWH_2__pII = 0
+            EXIT FUNCTION
+        END IF
+        ImageCreationUtil__m_createImageWH_2__pII = l_image
         EXIT FUNCTION
-    END IF
-    ImageCreationUtil__m_createImageWH_2__pII = l_image
-    EXIT FUNCTION
     ImageCreationUtil__m_createImageWH_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,13 +98,13 @@ FUNCTION ImageCreationUtil__m_createImage_4__pIIDD&& (this AS _INTEGER64, p_widt
     l_height = p_height
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
-    l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf((this)), ji((jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_maxScaleX))))))) + 1)), ji((jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_maxScaleY))))))) + 1)))
-    IF (jexc <> 0) THEN
-        ImageCreationUtil__m_createImage_4__pIIDD = 0
+        l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf((this)), ji((jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_maxScaleX))))))) + 1)), ji((jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_maxScaleY))))))) + 1)))
+        IF (jexc <> 0) THEN
+            ImageCreationUtil__m_createImage_4__pIIDD = 0
+            EXIT FUNCTION
+        END IF
+        ImageCreationUtil__m_createImage_4__pIIDD = l_image
         EXIT FUNCTION
-    END IF
-    ImageCreationUtil__m_createImage_4__pIIDD = l_image
-    EXIT FUNCTION
     ImageCreationUtil__m_createImage_4__pIIDD = 0
     EXIT FUNCTION
 END FUNCTION

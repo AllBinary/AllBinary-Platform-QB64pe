@@ -27,12 +27,12 @@ FUNCTION ABTextItem__init_5&& (this AS _INTEGER64, p_label AS _INTEGER64, p_layo
     l_altText = p_altText
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = CustomCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        ABTextItem__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ABTextItem__initFields((this))
+        jdis = CustomCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            ABTextItem__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ABTextItem__initFields((this))
     ABTextItem__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,26 +65,26 @@ FUNCTION ABTextItem__m_paintUnselected_3__pOII&& (this AS _INTEGER64, p_graphics
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextItem__m_getLabelStringComponent_0&& (this AS _INTEGER64)
-    ABTextItem__m_getLabelStringComponent_0 = ABStringComponent__sget_NULL_STRING_COMPONENT
-    EXIT FUNCTION
+        ABTextItem__m_getLabelStringComponent_0 = ABStringComponent__sget_NULL_STRING_COMPONENT
+        EXIT FUNCTION
     ABTextItem__m_getLabelStringComponent_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextItem__m_getMinimumWidth_0&& (this AS _INTEGER64)
-    ABTextItem__m_getMinimumWidth_0 = CustomCustomItem__m_getMinimumWidth_0((this))
-    EXIT FUNCTION
+        ABTextItem__m_getMinimumWidth_0 = CustomCustomItem__m_getMinimumWidth_0((this))
+        EXIT FUNCTION
     ABTextItem__m_getMinimumWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextItem__m_getMinimumHeight_0&& (this AS _INTEGER64)
-    ABTextItem__m_getMinimumHeight_0 = CustomCustomItem__m_getMinimumHeight_0((this))
-    EXIT FUNCTION
+        ABTextItem__m_getMinimumHeight_0 = CustomCustomItem__m_getMinimumHeight_0((this))
+        EXIT FUNCTION
     ABTextItem__m_getMinimumHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextItem__m_getLabel_0&& (this AS _INTEGER64)
-    ABTextItem__m_getLabel_0 = CustomCustomItem__m_getLabel_0((this))
-    EXIT FUNCTION
+        ABTextItem__m_getLabel_0 = CustomCustomItem__m_getLabel_0((this))
+        EXIT FUNCTION
     ABTextItem__m_getLabel_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -95,11 +95,11 @@ FUNCTION ABTextItem__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphics AS _INT
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = CustomCustomItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        ABTextItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CustomCustomItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            ABTextItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     ABTextItem__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

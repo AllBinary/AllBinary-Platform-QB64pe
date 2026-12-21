@@ -77,8 +77,8 @@ FUNCTION ImageStrings__new_0&&
 END FUNCTION
 FUNCTION ImageStrings__s_getInstance_0&&
     jdis = ImageStrings__clinit
-    ImageStrings__s_getInstance_0 = ImageStrings__sget_instance
-    EXIT FUNCTION
+        ImageStrings__s_getInstance_0 = ImageStrings__sget_instance
+        EXIT FUNCTION
     ImageStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

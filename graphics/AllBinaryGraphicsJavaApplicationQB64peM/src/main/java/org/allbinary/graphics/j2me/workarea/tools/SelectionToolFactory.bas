@@ -54,8 +54,8 @@ END FUNCTION
 FUNCTION SelectionToolFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_canvasJPanel AS _INTEGER64)
     DIM l_canvasJPanel AS _INTEGER64
     l_canvasJPanel = p_canvasJPanel
-    SelectionToolFactory__m_getInstance_1__pO = SelectionTool__new_1((l_canvasJPanel))
-    EXIT FUNCTION
+        SelectionToolFactory__m_getInstance_1__pO = SelectionTool__new_1((l_canvasJPanel))
+        EXIT FUNCTION
     SelectionToolFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

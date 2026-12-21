@@ -208,8 +208,8 @@ FUNCTION SqlTypeStrings__new_0&&
 END FUNCTION
 FUNCTION SqlTypeStrings__s_getInstance_0&&
     jdis = SqlTypeStrings__clinit
-    SqlTypeStrings__s_getInstance_0 = SqlTypeStrings__sget_instance
-    EXIT FUNCTION
+        SqlTypeStrings__s_getInstance_0 = SqlTypeStrings__sget_instance
+        EXIT FUNCTION
     SqlTypeStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

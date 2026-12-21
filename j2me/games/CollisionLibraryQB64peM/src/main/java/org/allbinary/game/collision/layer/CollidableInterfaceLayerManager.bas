@@ -31,12 +31,12 @@ FUNCTION CollidableInterfaceLayerManager__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableInterfaceLayerManager__init_0&& (this AS _INTEGER64)
-    jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CollidableInterfaceLayerManager__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableInterfaceLayerManager__initFields((this))
+        jdis = LayerManager__init_1((this), LayerManagerNoDebug__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CollidableInterfaceLayerManager__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableInterfaceLayerManager__initFields((this))
     CollidableInterfaceLayerManager__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

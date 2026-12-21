@@ -55,8 +55,8 @@ END FUNCTION
 FUNCTION BufferedImageCacheableFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    BufferedImageCacheableFactory__m_getInstance_1__pO = BufferedImageCacheable__new_1((l_key))
-    EXIT FUNCTION
+        BufferedImageCacheableFactory__m_getInstance_1__pO = BufferedImageCacheable__new_1((l_key))
+        EXIT FUNCTION
     BufferedImageCacheableFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

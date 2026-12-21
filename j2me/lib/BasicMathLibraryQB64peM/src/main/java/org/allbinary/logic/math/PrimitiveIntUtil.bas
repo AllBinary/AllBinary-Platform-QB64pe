@@ -54,15 +54,15 @@ FUNCTION PrimitiveIntUtil__new_0&&
 END FUNCTION
 FUNCTION PrimitiveIntUtil__s_getArrayInstance_0&&
     jdis = PrimitiveIntUtil__clinit
-    PrimitiveIntUtil__s_getArrayInstance_0 = jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        PrimitiveIntUtil__s_getArrayInstance_0 = jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     PrimitiveIntUtil__s_getArrayInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PrimitiveIntUtil__s_getTwoDimensionalArrayInstance_0&&
     jdis = PrimitiveIntUtil__clinit
-    PrimitiveIntUtil__s_getTwoDimensionalArrayInstance_0 = jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        PrimitiveIntUtil__s_getTwoDimensionalArrayInstance_0 = jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     PrimitiveIntUtil__s_getTwoDimensionalArrayInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

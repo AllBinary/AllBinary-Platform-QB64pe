@@ -60,35 +60,36 @@ FUNCTION AllAnalogControllerVisitor__m_process_2__pOO&& (this AS _INTEGER64, p_a
     DIM jfirst_N68345 AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_analogLocationInputProcessor = p_analogLocationInputProcessor
-    l_analogLocationInputList = jm_getList_0(AnalogLocationInputFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        AllAnalogControllerVisitor__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_analogLocationInput = 0
-    l_index = ji((jm_size_0((l_analogLocationInputList)) - 1))
-    jfirst_N68345 = -1
-    DO
-        IF (NOT jfirst_N68345) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N68345 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_analogLocationInput = jm_get_1__hI((l_analogLocationInputList), (l_index))
+        l_analogLocationInputList = jm_getList_0(AnalogLocationInputFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllAnalogControllerVisitor__m_process_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_process_2__hOO((l_analogLocationInputProcessor), (l_allbinaryLayerManager), (l_analogLocationInput))
+        l_analogLocationInput = 0
+        
+            l_index = ji((jm_size_0((l_analogLocationInputList)) - 1))
+            jfirst_N68345 = -1
+            DO
+                IF (NOT jfirst_N68345) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N68345 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_analogLocationInput = jm_get_1__hI((l_analogLocationInputList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_process_2__hOO((l_analogLocationInputProcessor), (l_allbinaryLayerManager), (l_analogLocationInput))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllAnalogControllerVisitor__m_process_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllAnalogControllerVisitor__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     AllAnalogControllerVisitor__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

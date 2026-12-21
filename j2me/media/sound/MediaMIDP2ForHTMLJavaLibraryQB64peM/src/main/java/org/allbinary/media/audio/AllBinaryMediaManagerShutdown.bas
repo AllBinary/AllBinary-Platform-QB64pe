@@ -70,26 +70,26 @@ FUNCTION AllBinaryMediaManagerShutdown__s_shutdown_1__pO&& (p_soundsFactoryInter
     DIM l_commonStrings AS _INTEGER64
     jdis = AllBinaryMediaManagerShutdown__clinit
     l_soundsFactoryInterface = p_soundsFactoryInterface
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), AllBinaryMediaManagerShutdown__uget_instance(0), jr_str("shutdown"))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryMediaManager__s_shutdown_1__hO((l_soundsFactoryInterface))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), AllBinaryMediaManagerShutdown__uget_instance(0), jr_str("shutdown"))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryMediaManager__s_shutdown_1__hO((l_soundsFactoryInterface))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

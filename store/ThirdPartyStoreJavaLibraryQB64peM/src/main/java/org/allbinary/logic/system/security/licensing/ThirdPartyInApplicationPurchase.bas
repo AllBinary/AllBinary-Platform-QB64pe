@@ -54,8 +54,8 @@ END FUNCTION
 FUNCTION ThirdPartyInApplicationPurchase__m_isPurchased_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-    ThirdPartyInApplicationPurchase__m_isPurchased_1__pO = 0
-    EXIT FUNCTION
+        ThirdPartyInApplicationPurchase__m_isPurchased_1__pO = 0
+        EXIT FUNCTION
     ThirdPartyInApplicationPurchase__m_isPurchased_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,14 +112,14 @@ FUNCTION ThirdPartyInApplicationPurchase__m_add_1__pO&& (this AS _INTEGER64, p_l
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyInApplicationPurchase__m_getUserName_0&& (this AS _INTEGER64)
-    ThirdPartyInApplicationPurchase__m_getUserName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ThirdPartyInApplicationPurchase__m_getUserName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     ThirdPartyInApplicationPurchase__m_getUserName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThirdPartyInApplicationPurchase__m_isEnabled_0&& (this AS _INTEGER64)
-    ThirdPartyInApplicationPurchase__m_isEnabled_0 = 0
-    EXIT FUNCTION
+        ThirdPartyInApplicationPurchase__m_isEnabled_0 = 0
+        EXIT FUNCTION
     ThirdPartyInApplicationPurchase__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION

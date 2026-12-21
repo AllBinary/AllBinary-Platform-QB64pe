@@ -53,13 +53,13 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__init_5&& (this AS
         EXIT FUNCTION
     END IF
     jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__initFields((this))
-    jdis = jm_setImage_1__hO((this), (l_image))
-    IF (jexc <> 0) THEN
-        AllBinaryFlickerAndroidImageRotationAnimationFactory__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__uset_angleIncrement((this), (l_angleIncrement))
-    jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
+        jdis = jm_setImage_1__hO((this), (l_image))
+        IF (jexc <> 0) THEN
+            AllBinaryFlickerAndroidImageRotationAnimationFactory__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__uset_angleIncrement((this), (l_angleIncrement))
+        jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
     AllBinaryFlickerAndroidImageRotationAnimationFactory__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,32 +79,32 @@ FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getInstance_1__
     DIM l_instanceId AS _INTEGER64
     DIM l_image AS _INTEGER64
     l_instanceId = p_instanceId
-    l_image = jm_createImage_1__hO(ImageCopyUtil__s_getInstance_0, jm_getImage_0((this)))
-    IF (jexc <> 0) THEN
-        AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
+        l_image = jm_createImage_1__hO(ImageCopyUtil__s_getInstance_0, jm_getImage_0((this)))
+        IF (jexc <> 0) THEN
+            AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryFlickerAndroidImageRotationAnimation__new_5(jm_getImage_0((this)), (l_image), AngleInfo__s_getInstance_1__hI(AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_angleIncrement((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
         EXIT FUNCTION
-    END IF
-    AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getInstance_1__pI = AllBinaryFlickerAndroidImageRotationAnimation__new_5(jm_getImage_0((this)), (l_image), AngleInfo__s_getInstance_1__hI(AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_angleIncrement((this))), jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0), jm_getOrCreateInstance_0(AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_animationBehaviorFactory((this))))
-    EXIT FUNCTION
     AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getAngleIncrement_0&& (this AS _INTEGER64)
-    AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getAngleIncrement_0 = AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_angleIncrement((this))
-    EXIT FUNCTION
+        AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getAngleIncrement_0 = AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_angleIncrement((this))
+        EXIT FUNCTION
     AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getAngleIncrement_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setImage_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-    jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__uset_image((this), (l_image))
+        jdis = AllBinaryFlickerAndroidImageRotationAnimationFactory__uset_image((this), (l_image))
     AllBinaryFlickerAndroidImageRotationAnimationFactory__m_setImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getImage_0&& (this AS _INTEGER64)
-    AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getImage_0 = AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_image((this))
-    EXIT FUNCTION
+        AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getImage_0 = AllBinaryFlickerAndroidImageRotationAnimationFactory__uget_image((this))
+        EXIT FUNCTION
     AllBinaryFlickerAndroidImageRotationAnimationFactory__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION

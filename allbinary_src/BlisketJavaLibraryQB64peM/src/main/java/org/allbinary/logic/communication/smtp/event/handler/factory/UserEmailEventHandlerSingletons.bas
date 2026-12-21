@@ -61,8 +61,8 @@ FUNCTION UserEmailEventHandlerSingletons__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION UserEmailEventHandlerSingletons__s_getInstance_0&&
     jdis = UserEmailEventHandlerSingletons__clinit
-    UserEmailEventHandlerSingletons__s_getInstance_0 = UserEmailEventHandlerSingletons__sget_instance
-    EXIT FUNCTION
+        UserEmailEventHandlerSingletons__s_getInstance_0 = UserEmailEventHandlerSingletons__sget_instance
+        EXIT FUNCTION
     UserEmailEventHandlerSingletons__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,13 +73,13 @@ FUNCTION UserEmailEventHandlerSingletons__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UserEmailEventHandlerSingletons__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            UserEmailEventHandlerSingletons__init_0 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                UserEmailEventHandlerSingletons__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     UserEmailEventHandlerSingletons__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,64 +105,64 @@ FUNCTION UserEmailEventHandlerSingletons__m_getInstance_3__pOOO&& (this AS _INTE
     l_abeClientInformation = p_abeClientInformation
     l_userEmailEventNameData = p_userEmailEventNameData
     l_userInterface = p_userInterface
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    l_userEmailEventHandler = jm_get_1__hO(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData))
-    IF (jexc <> 0) THEN
-        UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_userEmailEventHandler = 0) THEN
         IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Creating New Named UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
+            jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jgetf_START(UserEmailEventHandlerSingletons__uget_commonStrings((this))), (this), jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
             IF (jexc <> 0) THEN
                 UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        l_newUserEmailEventHandler = UserEmailEventHandler__new_0
+        l_userEmailEventHandler = jm_get_1__hO(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData))
         IF (jexc <> 0) THEN
             UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        l_vector = EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO((l_abeClientInformation), (l_userEmailEventNameData), (l_userInterface))
-        IF (jexc <> 0) THEN
-            UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_addListener_1__hO((l_newUserEmailEventHandler), (l_vector))
-        IF (jexc <> 0) THEN
-            UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_addListener_1__hO((l_newUserEmailEventHandler), LogUserEmailEventListenerModule__new_0)
-        IF (jexc <> 0) THEN
-            UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_put_2__hOO(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData), (l_newUserEmailEventHandler))
-        IF (jexc <> 0) THEN
-            UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
-            EXIT FUNCTION
-        END IF
-        UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = l_newUserEmailEventHandler
-        EXIT FUNCTION
-    ELSE
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Returning existing UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
+        IF (l_userEmailEventHandler = 0) THEN
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Creating New Named UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            l_newUserEmailEventHandler = UserEmailEventHandler__new_0
             IF (jexc <> 0) THEN
                 UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
                 EXIT FUNCTION
             END IF
+            l_vector = EmailEventHandlerUtil__s_getUserEmailEventListenerVector_3__hOOO((l_abeClientInformation), (l_userEmailEventNameData), (l_userInterface))
+            IF (jexc <> 0) THEN
+                UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addListener_1__hO((l_newUserEmailEventHandler), (l_vector))
+            IF (jexc <> 0) THEN
+                UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addListener_1__hO((l_newUserEmailEventHandler), LogUserEmailEventListenerModule__new_0)
+            IF (jexc <> 0) THEN
+                UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_2__hOO(UserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap((this)), (l_userEmailEventNameData), (l_newUserEmailEventHandler))
+            IF (jexc <> 0) THEN
+                UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+            UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = l_newUserEmailEventHandler
+            EXIT FUNCTION
+        ELSE
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(UserEmailEventHandlerSingletons__uget_logUtil((this)), jr_str("Returning existing UserEmailEventHandler"), (this), jgetf_GET_INSTANCE(UserEmailEventHandlerSingletons__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = l_userEmailEventHandler
+            EXIT FUNCTION
         END IF
-        UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = l_userEmailEventHandler
-        EXIT FUNCTION
-    END IF
     UserEmailEventHandlerSingletons__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

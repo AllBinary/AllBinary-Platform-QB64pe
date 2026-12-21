@@ -78,11 +78,11 @@ FUNCTION StoreFrontsHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = StoreFrontsHelper__initFields((this))
-    jdis = StoreFrontsHelper__uset_portion((this), Portion__new_1((l_hashMap)))
-    IF (jexc <> 0) THEN
-        StoreFrontsHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = StoreFrontsHelper__uset_portion((this), Portion__new_1((l_hashMap)))
+        IF (jexc <> 0) THEN
+            StoreFrontsHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
     StoreFrontsHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,39 +102,39 @@ FUNCTION StoreFrontsHelper__m_drop_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jm_dropTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(StoreFrontsHelper__uget_commonStrings((this))))
+        DO
+            l_success = jm_dropTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        StoreFrontsHelper__m_drop_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to drop storefronts table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jgetf_DROP(StoreFrontsHelper__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                StoreFrontsHelper__m_drop_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(StoreFrontsHelper__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            StoreFrontsHelper__m_drop_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to drop storefronts table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jgetf_DROP(StoreFrontsHelper__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    StoreFrontsHelper__m_drop_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            StoreFrontsHelper__m_drop_0 = l_error
+            EXIT FUNCTION
         END IF
-        StoreFrontsHelper__m_drop_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        StoreFrontsHelper__m_drop_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            StoreFrontsHelper__m_drop_0 = 0
+            EXIT FUNCTION
+        END IF
     StoreFrontsHelper__m_drop_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -142,39 +142,39 @@ FUNCTION StoreFrontsHelper__m_create_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jm_createTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
+        DO
+            l_success = jm_createTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        StoreFrontsHelper__m_create_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to create new storefronts table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
-            IF (jexc <> 0) THEN
-                StoreFrontsHelper__m_create_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            StoreFrontsHelper__m_create_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to create new storefronts table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
+                IF (jexc <> 0) THEN
+                    StoreFrontsHelper__m_create_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            StoreFrontsHelper__m_create_0 = l_error
+            EXIT FUNCTION
         END IF
-        StoreFrontsHelper__m_create_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        StoreFrontsHelper__m_create_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            StoreFrontsHelper__m_create_0 = 0
+            EXIT FUNCTION
+        END IF
     StoreFrontsHelper__m_create_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -183,40 +183,40 @@ FUNCTION StoreFrontsHelper__m_restore_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("Restore Successful")
-        l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0), StoreFrontsHelper__uget_portion((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
+        DO
+            l_success = jr_str("Restore Successful")
+            l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0), StoreFrontsHelper__uget_portion((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        StoreFrontsHelper__m_restore_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to restore backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
-            IF (jexc <> 0) THEN
-                StoreFrontsHelper__m_restore_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            StoreFrontsHelper__m_restore_0 = l_result
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to restore backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
+                IF (jexc <> 0) THEN
+                    StoreFrontsHelper__m_restore_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            StoreFrontsHelper__m_restore_0 = l_error
+            EXIT FUNCTION
         END IF
-        StoreFrontsHelper__m_restore_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        StoreFrontsHelper__m_restore_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            StoreFrontsHelper__m_restore_0 = 0
+            EXIT FUNCTION
+        END IF
     StoreFrontsHelper__m_restore_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -225,40 +225,40 @@ FUNCTION StoreFrontsHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("Restore Successful")
-        l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
+        DO
+            l_success = jr_str("Restore Successful")
+            l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        StoreFrontsHelper__m_backup_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to make backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
-            IF (jexc <> 0) THEN
-                StoreFrontsHelper__m_backup_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            StoreFrontsHelper__m_backup_0 = l_result
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to make backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
+                IF (jexc <> 0) THEN
+                    StoreFrontsHelper__m_backup_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            StoreFrontsHelper__m_backup_0 = l_error
+            EXIT FUNCTION
         END IF
-        StoreFrontsHelper__m_backup_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        StoreFrontsHelper__m_backup_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            StoreFrontsHelper__m_backup_0 = 0
+            EXIT FUNCTION
+        END IF
     StoreFrontsHelper__m_backup_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -272,78 +272,79 @@ FUNCTION StoreFrontsHelper__m_generateSelect_0&& (this AS _INTEGER64)
     DIM l_storeName AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jgetf_SPACE(CommonSeps__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_storeNamesVector = jm_getStoreFrontNames_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_storeSelect = HtmlSelect__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_ONE(StoreFrontsHelper__uget_commonPhoneStrings((this))), jgetf_SELECTSTORENAME(StoreFrontData__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addAttribute_2__hSS((l_storeSelect), StoreFrontsHelper__sget_CLASS, StoreFrontsHelper__sget_TEXT)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_size = jm_size_0((l_storeNamesVector))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_index = 0
-        jfirst_N73050 = -1
         DO
-            IF (NOT jfirst_N73050) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N73050 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_storeName = jm_get_1__hI((l_storeNamesVector), (l_index))
+            l_success = jgetf_SPACE(CommonSeps__s_getInstance_0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_addOption_1__hS((l_storeSelect), (l_storeName))
+            l_storeNamesVector = jm_getStoreFrontNames_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
+            l_storeSelect = HtmlSelect__new_4(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_ONE(StoreFrontsHelper__uget_commonPhoneStrings((this))), jgetf_SELECTSTORENAME(StoreFrontData__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addAttribute_2__hSS((l_storeSelect), StoreFrontsHelper__sget_CLASS, StoreFrontsHelper__sget_TEXT)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_size = jm_size_0((l_storeNamesVector))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            
+                l_index = 0
+                jfirst_N73050 = -1
+                DO
+                    IF (NOT jfirst_N73050) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N73050 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_storeName = jm_get_1__hI((l_storeNamesVector), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_addOption_1__hS((l_storeSelect), (l_storeName))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_success = jr_concat((l_success), jr_strOf((l_storeSelect)))
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("generateSelect()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            StoreFrontsHelper__m_generateSelect_0 = l_success
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_success = jr_concat((l_success), jr_strOf((l_storeSelect)))
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil((this)), (l_success), (this), jr_str("generateSelect()"))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to generate storefronts select")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("generateSelect()"), (l_e))
+                IF (jexc <> 0) THEN
+                    StoreFrontsHelper__m_generateSelect_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            StoreFrontsHelper__m_generateSelect_0 = l_error
+            EXIT FUNCTION
         END IF
-        StoreFrontsHelper__m_generateSelect_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to generate storefronts select")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(StoreFrontsHelper__uget_logUtil((this)), jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings((this))), (this), jr_str("generateSelect()"), (l_e))
-            IF (jexc <> 0) THEN
-                StoreFrontsHelper__m_generateSelect_0 = 0
-                EXIT FUNCTION
-            END IF
+        IF (jexc <> 0) THEN
+            StoreFrontsHelper__m_generateSelect_0 = 0
+            EXIT FUNCTION
         END IF
-        StoreFrontsHelper__m_generateSelect_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        StoreFrontsHelper__m_generateSelect_0 = 0
-        EXIT FUNCTION
-    END IF
     StoreFrontsHelper__m_generateSelect_0 = 0
     EXIT FUNCTION
 END FUNCTION

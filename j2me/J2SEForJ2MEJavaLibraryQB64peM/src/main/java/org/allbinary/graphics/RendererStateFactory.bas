@@ -77,34 +77,34 @@ FUNCTION RendererStateFactory__new_0&&
 END FUNCTION
 FUNCTION RendererStateFactory__s_getInstance_0&&
     jdis = RendererStateFactory__clinit
-    RendererStateFactory__s_getInstance_0 = RendererStateFactory__sget_instance
-    EXIT FUNCTION
+        RendererStateFactory__s_getInstance_0 = RendererStateFactory__sget_instance
+        EXIT FUNCTION
     RendererStateFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RendererStateFactory__m_setLoaded_1__pZ&& (this AS _INTEGER64, p_loaded AS _INTEGER64)
     DIM l_loaded AS _INTEGER64
     l_loaded = p_loaded
-    jdis = RendererStateFactory__uset_loaded((this), (l_loaded))
+        jdis = RendererStateFactory__uset_loaded((this), (l_loaded))
     RendererStateFactory__m_setLoaded_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RendererStateFactory__m_isLoaded_0&& (this AS _INTEGER64)
-    RendererStateFactory__m_isLoaded_0 = RendererStateFactory__uget_loaded((this))
-    EXIT FUNCTION
+        RendererStateFactory__m_isLoaded_0 = RendererStateFactory__uget_loaded((this))
+        EXIT FUNCTION
     RendererStateFactory__m_isLoaded_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RendererStateFactory__m_setSurfaceChanged_1__pZ&& (this AS _INTEGER64, p_initialized AS _INTEGER64)
     DIM l_initialized AS _INTEGER64
     l_initialized = p_initialized
-    jdis = RendererStateFactory__uset_surfaceChanged((this), (l_initialized))
+        jdis = RendererStateFactory__uset_surfaceChanged((this), (l_initialized))
     RendererStateFactory__m_setSurfaceChanged_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RendererStateFactory__m_isSurfaceChanged_0&& (this AS _INTEGER64)
-    RendererStateFactory__m_isSurfaceChanged_0 = RendererStateFactory__uget_surfaceChanged((this))
-    EXIT FUNCTION
+        RendererStateFactory__m_isSurfaceChanged_0 = RendererStateFactory__uget_surfaceChanged((this))
+        EXIT FUNCTION
     RendererStateFactory__m_isSurfaceChanged_0 = 0
     EXIT FUNCTION
 END FUNCTION

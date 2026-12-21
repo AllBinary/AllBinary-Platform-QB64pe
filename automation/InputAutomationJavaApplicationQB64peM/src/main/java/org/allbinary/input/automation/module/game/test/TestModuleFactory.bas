@@ -45,12 +45,12 @@ FUNCTION TestModuleFactory__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestModuleFactory__init_0&& (this AS _INTEGER64)
-    jdis = AbstractInputAutomationFactory__init_2((this), TestModuleFactory__uget_NAME((this)), BlankModuleConfigurationJPanel__new_0)
-    IF (jexc <> 0) THEN
-        TestModuleFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TestModuleFactory__initFields((this))
+        jdis = AbstractInputAutomationFactory__init_2((this), TestModuleFactory__uget_NAME((this)), BlankModuleConfigurationJPanel__new_0)
+        IF (jexc <> 0) THEN
+            TestModuleFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TestModuleFactory__initFields((this))
     TestModuleFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,20 +67,20 @@ FUNCTION TestModuleFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestModuleFactory__m_getName_0&& (this AS _INTEGER64)
-    TestModuleFactory__m_getName_0 = TestModuleFactory__sget_NAME
-    EXIT FUNCTION
+        TestModuleFactory__m_getName_0 = TestModuleFactory__sget_NAME
+        EXIT FUNCTION
     TestModuleFactory__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestModuleFactory__m_getConfigurationJPanel_0&& (this AS _INTEGER64)
-    TestModuleFactory__m_getConfigurationJPanel_0 = TestModuleFactory__uget_blankModuleConfigurationJPanel((this))
-    EXIT FUNCTION
+        TestModuleFactory__m_getConfigurationJPanel_0 = TestModuleFactory__uget_blankModuleConfigurationJPanel((this))
+        EXIT FUNCTION
     TestModuleFactory__m_getConfigurationJPanel_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestModuleFactory__m_getInstance_0&& (this AS _INTEGER64)
-    TestModuleFactory__m_getInstance_0 = 0
-    EXIT FUNCTION
+        TestModuleFactory__m_getInstance_0 = 0
+        EXIT FUNCTION
     TestModuleFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

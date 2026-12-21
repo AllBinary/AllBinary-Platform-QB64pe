@@ -43,16 +43,16 @@ FUNCTION QuoteRequestTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = QuoteRequestTag__initFields((this))
-    jdis = jm_setTagHelperFactory_1__hO((this), QuoteHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        QuoteRequestTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTagRequestHelperFactory_1__hO((this), QuoteRequestHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        QuoteRequestTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTagHelperFactory_1__hO((this), QuoteHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            QuoteRequestTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTagRequestHelperFactory_1__hO((this), QuoteRequestHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            QuoteRequestTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
     QuoteRequestTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,7 +71,7 @@ END FUNCTION
 FUNCTION QuoteRequestTag__m_setStoreName_1__pS&& (this AS _INTEGER64, p_storeName AS _INTEGER64)
     DIM l_storeName AS _INTEGER64
     l_storeName = p_storeName
-    jdis = QuoteRequestTag__uset_storeName((this), (l_storeName))
+        jdis = QuoteRequestTag__uset_storeName((this), (l_storeName))
     QuoteRequestTag__m_setStoreName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,105 +82,105 @@ FUNCTION QuoteRequestTag__m_email_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_anyType = jm_getInstance_2__hUU(QuoteHelperFactory__new_0, jm_getPropertiesHashMap_0((this)), QuoteRequestTag__uget_pageContext((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_helperClass = jr_classNameOf((l_anyType))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_method = jm_getMethod_2__hSN((l_helperClass), jr_str("email"), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_result = jm_invoke_2__hON((l_method), (l_anyType), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        QuoteRequestTag__m_email_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jthrow((l_e))
-        IF (jexc <> 0) THEN
-            QuoteRequestTag__m_email_0 = 0
+        DO
+            l_anyType = jm_getInstance_2__hUU(QuoteHelperFactory__new_0, jm_getPropertiesHashMap_0((this)), QuoteRequestTag__uget_pageContext((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_helperClass = jr_classNameOf((l_anyType))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_helperClass), jr_str("email"), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hON((l_method), (l_anyType), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            QuoteRequestTag__m_email_0 = l_result
             EXIT FUNCTION
-        END IF
-    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to send QuoteRequest emails")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(QuoteRequestTag__uget_logUtil((this)), jgetf_EXCEPTION(QuoteRequestTag__uget_commonStrings((this))), (this), jr_str("sendEmail()"), (l_e))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 QuoteRequestTag__m_email_0 = 0
                 EXIT FUNCTION
             END IF
+        ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to send QuoteRequest emails")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(QuoteRequestTag__uget_logUtil((this)), jgetf_EXCEPTION(QuoteRequestTag__uget_commonStrings((this))), (this), jr_str("sendEmail()"), (l_e))
+                IF (jexc <> 0) THEN
+                    QuoteRequestTag__m_email_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            QuoteRequestTag__m_email_0 = l_error
+            EXIT FUNCTION
         END IF
-        QuoteRequestTag__m_email_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        QuoteRequestTag__m_email_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            QuoteRequestTag__m_email_0 = 0
+            EXIT FUNCTION
+        END IF
     QuoteRequestTag__m_email_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION QuoteRequestTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        IF (jm_getCommand_0((this)) <> 0) THEN
-            jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(StoreFrontData__s_getInstance_0), QuoteRequestTag__uget_storeName((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (jm_compareTo_1__hS(jm_getCommand_0((this)), jr_str("EMAIL")) = 0) THEN
-                jdis = jm_email_0((this))
+        DO
+            IF (jm_getCommand_0((this)) <> 0) THEN
+                jdis = jm_put_2__hSS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(StoreFrontData__s_getInstance_0), QuoteRequestTag__uget_storeName((this)))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_EVAL_BODY_INCLUDE((this))
-                EXIT FUNCTION
-            ELSE
-                QuoteRequestTag__m_doStartTag_0 = TableTag__m_doStartTag_0((this))
+                IF (jm_compareTo_1__hS(jm_getCommand_0((this)), jr_str("EMAIL")) = 0) THEN
+                    jdis = jm_email_0((this))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_EVAL_BODY_INCLUDE((this))
+                    EXIT FUNCTION
+                ELSE
+                    QuoteRequestTag__m_doStartTag_0 = TableTag__m_doStartTag_0((this))
+                    EXIT FUNCTION
+                END IF
+            END IF
+            QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_SKIP_BODY((this))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(QuoteRequestTag__uget_pageContext((this)), (l_e))
+            IF (jexc <> 0) THEN
+                QuoteRequestTag__m_doStartTag_0 = 0
                 EXIT FUNCTION
             END IF
+            QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_SKIP_BODY((this))
+            EXIT FUNCTION
+        ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = AbResponseHandler__s_sendJspTagRedirect_2__hUU(QuoteRequestTag__uget_pageContext((this)), (l_e))
+            IF (jexc <> 0) THEN
+                QuoteRequestTag__m_doStartTag_0 = 0
+                EXIT FUNCTION
+            END IF
+            QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_SKIP_BODY((this))
+            EXIT FUNCTION
         END IF
-        QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_SKIP_BODY((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(QuoteRequestTag__uget_pageContext((this)), (l_e))
         IF (jexc <> 0) THEN
             QuoteRequestTag__m_doStartTag_0 = 0
             EXIT FUNCTION
         END IF
-        QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_SKIP_BODY((this))
-        EXIT FUNCTION
-    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = AbResponseHandler__s_sendJspTagRedirect_2__hUU(QuoteRequestTag__uget_pageContext((this)), (l_e))
-        IF (jexc <> 0) THEN
-            QuoteRequestTag__m_doStartTag_0 = 0
-            EXIT FUNCTION
-        END IF
-        QuoteRequestTag__m_doStartTag_0 = QuoteRequestTag__uget_SKIP_BODY((this))
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        QuoteRequestTag__m_doStartTag_0 = 0
-        EXIT FUNCTION
-    END IF
     QuoteRequestTag__m_doStartTag_0 = 0
     EXIT FUNCTION
 END FUNCTION

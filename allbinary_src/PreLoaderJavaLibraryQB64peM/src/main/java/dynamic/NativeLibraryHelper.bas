@@ -40,7 +40,7 @@ FUNCTION NativeLibraryHelper__init_1&& (this AS _INTEGER64, p_library AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = NativeLibraryHelper__initFields((this))
-    jdis = NativeLibraryHelper__uset_library((this), (l_library))
+        jdis = NativeLibraryHelper__uset_library((this), (l_library))
     NativeLibraryHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION NativeLibraryHelper__new_1&& (p_library AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NativeLibraryHelper__m_load_0&& (this AS _INTEGER64)
-    jdis = System__s_loadLibrary_1__hS(NativeLibraryHelper__uget_library((this)))
-    IF (jexc <> 0) THEN
-        NativeLibraryHelper__m_load_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = System__s_loadLibrary_1__hS(NativeLibraryHelper__uget_library((this)))
+        IF (jexc <> 0) THEN
+            NativeLibraryHelper__m_load_0 = 0
+            EXIT FUNCTION
+        END IF
     NativeLibraryHelper__m_load_0 = 0
     EXIT FUNCTION
 END FUNCTION

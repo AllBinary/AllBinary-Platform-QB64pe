@@ -70,40 +70,40 @@ FUNCTION LastKeyAIVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _IN
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_anyType = p_anyType
-    DO
-        l_basicAI = l_anyType
-        l_key = jm_getLastKey_0((l_basicAI))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_key <> ((-1))) THEN
-            jdis = jm_processKeyAI_1__hI((l_basicAI), (l_key))
+        DO
+            l_basicAI = l_anyType
+            l_key = jm_getLastKey_0((l_basicAI))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            IF (l_key <> (-1)) THEN
+                jdis = jm_processKeyAI_1__hI((l_basicAI), (l_key))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                LastKeyAIVisitor__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(LastKeyAIVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                LastKeyAIVisitor__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             LastKeyAIVisitor__m_visit_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(LastKeyAIVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            LastKeyAIVisitor__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        LastKeyAIVisitor__m_visit_1__pO = 0
+        LastKeyAIVisitor__m_visit_1__pO = LastKeyAIVisitor__uget_TRUE((this))
         EXIT FUNCTION
-    END IF
-    LastKeyAIVisitor__m_visit_1__pO = LastKeyAIVisitor__uget_TRUE((this))
-    EXIT FUNCTION
     LastKeyAIVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

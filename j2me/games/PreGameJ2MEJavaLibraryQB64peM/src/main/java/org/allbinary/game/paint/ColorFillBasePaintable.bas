@@ -45,11 +45,11 @@ FUNCTION ColorFillBasePaintable__init_1&& (this AS _INTEGER64, p_basicColor AS _
         EXIT FUNCTION
     END IF
     jdis = ColorFillBasePaintable__initFields((this))
-    jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
-    IF (jexc <> 0) THEN
-        ColorFillBasePaintable__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        IF (jexc <> 0) THEN
+            ColorFillBasePaintable__init_1 = 0
+            EXIT FUNCTION
+        END IF
     ColorFillBasePaintable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,31 +68,31 @@ END FUNCTION
 FUNCTION ColorFillBasePaintable__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-    jdis = ColorFillBasePaintable__uset_basicColor((this), (l_basicColor))
-    jdis = jm_setColor_1__hI((this), jm_intValue_0(jm_getBasicColorP_0((this))))
-    IF (jexc <> 0) THEN
-        ColorFillBasePaintable__m_setBasicColorP_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ColorFillBasePaintable__uset_basicColor((this), (l_basicColor))
+        jdis = jm_setColor_1__hI((this), jm_intValue_0(jm_getBasicColorP_0((this))))
+        IF (jexc <> 0) THEN
+            ColorFillBasePaintable__m_setBasicColorP_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ColorFillBasePaintable__m_setBasicColorP_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ColorFillBasePaintable__m_getBasicColorP_0&& (this AS _INTEGER64)
-    ColorFillBasePaintable__m_getBasicColorP_0 = ColorFillBasePaintable__uget_basicColor((this))
-    EXIT FUNCTION
+        ColorFillBasePaintable__m_getBasicColorP_0 = ColorFillBasePaintable__uget_basicColor((this))
+        EXIT FUNCTION
     ColorFillBasePaintable__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ColorFillBasePaintable__m_getColor_0&& (this AS _INTEGER64)
-    ColorFillBasePaintable__m_getColor_0 = ColorFillBasePaintable__uget_colorP((this))
-    EXIT FUNCTION
+        ColorFillBasePaintable__m_getColor_0 = ColorFillBasePaintable__uget_colorP((this))
+        EXIT FUNCTION
     ColorFillBasePaintable__m_getColor_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ColorFillBasePaintable__m_setColor_1__pI&& (this AS _INTEGER64, p_color AS _INTEGER64)
     DIM l_color AS _INTEGER64
     l_color = p_color
-    jdis = ColorFillBasePaintable__uset_colorP((this), (l_color))
+        jdis = ColorFillBasePaintable__uset_colorP((this), (l_color))
     ColorFillBasePaintable__m_setColor_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

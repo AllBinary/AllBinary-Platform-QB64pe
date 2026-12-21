@@ -40,7 +40,7 @@ FUNCTION LockableFormPaintableFactory__init_1&& (this AS _INTEGER64, p_lockedInd
         EXIT FUNCTION
     END IF
     jdis = LockableFormPaintableFactory__initFields((this))
-    jdis = LockableFormPaintableFactory__uset_lockedIndex((this), (l_lockedIndex))
+        jdis = LockableFormPaintableFactory__uset_lockedIndex((this), (l_lockedIndex))
     LockableFormPaintableFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,8 +59,8 @@ END FUNCTION
 FUNCTION LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO&& (this AS _INTEGER64, p_paintableForm AS _INTEGER64)
     DIM l_paintableForm AS _INTEGER64
     l_paintableForm = p_paintableForm
-    LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex((this)))
-    EXIT FUNCTION
+        LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = LockablePaintable__new_1(LockableFormPaintableFactory__uget_lockedIndex((this)))
+        EXIT FUNCTION
     LockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

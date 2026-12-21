@@ -55,8 +55,8 @@ FUNCTION CombatBaseBehavior__init_2&& (this AS _INTEGER64, p_damageableBaseBehav
         EXIT FUNCTION
     END IF
     jdis = CombatBaseBehavior__initFields((this))
-    jdis = CombatBaseBehavior__uset_damageableBaseBehavior((this), (l_damageableBaseBehavior))
-    jdis = CombatBaseBehavior__uset_destroyableBaseBehavior((this), (l_destroyableBaseBehavior))
+        jdis = CombatBaseBehavior__uset_damageableBaseBehavior((this), (l_damageableBaseBehavior))
+        jdis = CombatBaseBehavior__uset_destroyableBaseBehavior((this), (l_destroyableBaseBehavior))
     CombatBaseBehavior__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,27 +73,27 @@ FUNCTION CombatBaseBehavior__new_2&& (p_damageableBaseBehavior AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatBaseBehavior__m_getDamageableBaseBehavior_0&& (this AS _INTEGER64)
-    CombatBaseBehavior__m_getDamageableBaseBehavior_0 = CombatBaseBehavior__uget_damageableBaseBehavior((this))
-    EXIT FUNCTION
+        CombatBaseBehavior__m_getDamageableBaseBehavior_0 = CombatBaseBehavior__uget_damageableBaseBehavior((this))
+        EXIT FUNCTION
     CombatBaseBehavior__m_getDamageableBaseBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatBaseBehavior__m_getDestroyableBaseBehavior_0&& (this AS _INTEGER64)
-    CombatBaseBehavior__m_getDestroyableBaseBehavior_0 = CombatBaseBehavior__uget_destroyableBaseBehavior((this))
-    EXIT FUNCTION
+        CombatBaseBehavior__m_getDestroyableBaseBehavior_0 = CombatBaseBehavior__uget_destroyableBaseBehavior((this))
+        EXIT FUNCTION
     CombatBaseBehavior__m_getDestroyableBaseBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatBaseBehavior__m_isReadyForExplosion_0&& (this AS _INTEGER64)
-    CombatBaseBehavior__m_isReadyForExplosion_0 = CombatBaseBehavior__uget_readyForExplosion((this))
-    EXIT FUNCTION
+        CombatBaseBehavior__m_isReadyForExplosion_0 = CombatBaseBehavior__uget_readyForExplosion((this))
+        EXIT FUNCTION
     CombatBaseBehavior__m_isReadyForExplosion_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatBaseBehavior__m_setReadyForExplosion_1__pZ&& (this AS _INTEGER64, p_readyForExplosion AS _INTEGER64)
     DIM l_readyForExplosion AS _INTEGER64
     l_readyForExplosion = p_readyForExplosion
-    jdis = CombatBaseBehavior__uset_readyForExplosion((this), (l_readyForExplosion))
+        jdis = CombatBaseBehavior__uset_readyForExplosion((this), (l_readyForExplosion))
     CombatBaseBehavior__m_setReadyForExplosion_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION

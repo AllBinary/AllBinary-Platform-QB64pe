@@ -150,41 +150,41 @@ FUNCTION MyFrame__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = MyFrame__initFields((this))
-    jdis = jm_initComponents_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSize_1__hO((this), Dimension__new_2(550, 400))
-    IF (jexc <> 0) THEN
-        MyFrame__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSize_1__hO(MyFrame__uget_mainJPanel((this)), Dimension__new_2(550, 400))
-    IF (jexc <> 0) THEN
-        MyFrame__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSize_1__hO(MyFrame__uget_jTabbedPane((this)), Dimension__new_2(550, 400))
-    IF (jexc <> 0) THEN
-        MyFrame__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_fileJDialog((this), FileJDialog__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addFinishedListener_1__hO(MyFrame__uget_fileJDialog((this)), (this))
-    IF (jexc <> 0) THEN
-        MyFrame__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_rotateJDialog((this), RotateJDialog__new_2((this), 0))
-    IF (jexc <> 0) THEN
-        MyFrame__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_initComponents_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setSize_1__hO((this), Dimension__new_2(550, 400))
+        IF (jexc <> 0) THEN
+            MyFrame__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setSize_1__hO(MyFrame__uget_mainJPanel((this)), Dimension__new_2(550, 400))
+        IF (jexc <> 0) THEN
+            MyFrame__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setSize_1__hO(MyFrame__uget_jTabbedPane((this)), Dimension__new_2(550, 400))
+        IF (jexc <> 0) THEN
+            MyFrame__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_fileJDialog((this), FileJDialog__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addFinishedListener_1__hO(MyFrame__uget_fileJDialog((this)), (this))
+        IF (jexc <> 0) THEN
+            MyFrame__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_rotateJDialog((this), RotateJDialog__new_2((this), 0))
+        IF (jexc <> 0) THEN
+            MyFrame__init_0 = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -201,816 +201,816 @@ FUNCTION MyFrame__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_initComponents_0&& (this AS _INTEGER64)
-    jdis = MyFrame__uset_jToolBar1((this), JToolBar__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jButton2((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_saveJButton((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jButton1((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_openJButton((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jButton3((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jButton4((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jButton41((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jButton5((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_animateJButton((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_playJButton((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_stopJjButton((this), JButton__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jPanel1((this), JPanel__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_mainJPanel((this), JPanel__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jTabbedPane((this), JTabbedPane__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_statusJPanel((this), JPanel__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__sset_statusJLabel(JLabel__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_menuJMenuBar((this), JMenuBar__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_fileJMenu((this), JMenu__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_newJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_openJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_saveJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_saveAsJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_exportJMenuItem1((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_exitJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_viewJMenu((this), JMenu__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_zoomInJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_zoomOutJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_objectJMenu((this), JMenu__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_explodeAllJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_frameJMenu((this), JMenu__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_previousFrameJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_nextFrameJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_removeJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_copyJMenuItem1((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_insertAfterJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_insertBeforeJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_generateJMenu((this), JMenu__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_centerJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_autoDamageJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_autoExplodeJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_autoGrowJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jMenuItem1((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_autoRotateGenerationJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_autoSheildMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_autoShrinkJMenuItem((this), JMenuItem__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__uset_jMenu1((this), JMenu__new_0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__u_addWindowListener_1__hO((this), MyFrame_1__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jButton2((this)), jr_str("New"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_jButton2((this)), MyFrame_2__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton2((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_saveJButton((this)), jr_str("Save"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_saveJButton((this)), MyFrame_3__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_saveJButton((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jButton1((this)), jr_str("Export"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_jButton1((this)), MyFrame_4__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_openJButton((this)), jr_str("Open"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_openJButton((this)), MyFrame_5__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_openJButton((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jButton3((this)), jr_str("Copy"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton3((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jButton4((this)), jr_str("Insert Before"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton4((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jButton41((this)), jr_str("Insert After"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton41((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jButton5((this)), jr_str("Delete"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton5((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_animateJButton((this)), jr_str("AnimateEdit"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_animateJButton((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_playJButton((this)), jr_str("Play"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_playJButton((this)), MyFrame_6__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_playJButton((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_stopJjButton((this)), jr_str("Stop"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_stopJjButton((this)), MyFrame_7__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_stopJjButton((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_2__hOU(MyFrame__u_getContentPane_0((this)), MyFrame__uget_jToolBar1((this)), BorderLayout__sget_NORTH)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setLayout_1__hO(MyFrame__uget_jPanel1((this)), GridLayout__new_2(1, 0))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setLayout_1__hO(MyFrame__uget_mainJPanel((this)), GridLayout__new_2(1, 0))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMinimumSize_1__hO(MyFrame__uget_jTabbedPane((this)), Dimension__new_2(550, 400))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addChangeListener_1__hO(MyFrame__uget_jTabbedPane((this)), MyFrame_8__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_mainJPanel((this)), MyFrame__uget_jTabbedPane((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_jPanel1((this)), MyFrame__uget_mainJPanel((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_2__hOU(MyFrame__u_getContentPane_0((this)), MyFrame__uget_jPanel1((this)), BorderLayout__sget_CENTER)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setLayout_1__hO(MyFrame__uget_statusJPanel((this)), GridLayout__new_2(1, 0))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__sget_statusJLabel, jr_str("Status Bar"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_statusJPanel((this)), MyFrame__sget_statusJLabel)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_2__hOU(MyFrame__u_getContentPane_0((this)), MyFrame__uget_statusJPanel((this)), BorderLayout__sget_SOUTH)
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_fileJMenu((this)), jr_str("File"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame_9__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_newJMenuItem((this)), jr_str("New"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_newJMenuItem((this)), MyFrame_10__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_newJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_openJMenuItem((this)), jr_str("Open"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_openJMenuItem((this)), MyFrame_11__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_openJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_saveJMenuItem((this)), jr_str("Save"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_saveJMenuItem((this)), MyFrame_12__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_saveJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_saveAsJMenuItem((this)), jr_str("SaveAs"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_saveAsJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_exportJMenuItem1((this)), jr_str("Export"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_exportJMenuItem1((this)), MyFrame_13__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_exportJMenuItem1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_exitJMenuItem((this)), jr_str("Exit"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_exitJMenuItem((this)), MyFrame_14__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_exitJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_fileJMenu((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_viewJMenu((this)), jr_str("View"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_zoomInJMenuItem((this)), jr_str("Zoom In"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_zoomInJMenuItem((this)), MyFrame_15__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_viewJMenu((this)), MyFrame__uget_zoomInJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_zoomOutJMenuItem((this)), jr_str("Zoom Out"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_zoomOutJMenuItem((this)), MyFrame_16__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_viewJMenu((this)), MyFrame__uget_zoomOutJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_viewJMenu((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_objectJMenu((this)), jr_str("Objects"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_explodeAllJMenuItem((this)), jr_str("Explode All"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_explodeAllJMenuItem((this)), MyFrame_17__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_objectJMenu((this)), MyFrame__uget_explodeAllJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_objectJMenu((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_frameJMenu((this)), jr_str("Frame"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame_18__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_previousFrameJMenuItem((this)), jr_str("Previous"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_previousFrameJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_nextFrameJMenuItem((this)), jgetf_NEXT(CommonLabels__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_nextFrameJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_removeJMenuItem((this)), jr_str("Remove"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_removeJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_copyJMenuItem1((this)), jr_str("Copy"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_copyJMenuItem1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_insertAfterJMenuItem((this)), jr_str("Ins After"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_insertAfterJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_insertBeforeJMenuItem((this)), jr_str("Ins Before"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_insertBeforeJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_frameJMenu((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_generateJMenu((this)), jr_str("Generate"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_centerJMenuItem((this)), jr_str("Center"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_centerJMenuItem((this)), MyFrame_19__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_centerJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_autoDamageJMenuItem((this)), jr_str("Damage"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoDamageJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_autoExplodeJMenuItem((this)), jr_str("Explode"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_autoExplodeJMenuItem((this)), MyFrame_20__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoExplodeJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_autoGrowJMenuItem((this)), jr_str("Grow"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoGrowJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jMenuItem1((this)), jr_str("Mirror"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO(MyFrame__uget_jMenuItem1((this)), MyFrame_21__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_jMenuItem1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_autoRotateGenerationJMenuItem((this)), jr_str("Rotate"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addMouseListener_1__hO(MyFrame__uget_autoRotateGenerationJMenuItem((this)), MyFrame_22__new_1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoRotateGenerationJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_autoSheildMenuItem((this)), jr_str("Shield"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoSheildMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_autoShrinkJMenuItem((this)), jr_str("Shrink"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoShrinkJMenuItem((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_generateJMenu((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setText_1__hS(MyFrame__uget_jMenu1((this)), jr_str("Help"))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_jMenu1((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__u_setJMenuBar_1__hO((this), MyFrame__uget_menuJMenuBar((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MyFrame__u_pack_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_initComponents_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = MyFrame__uset_jToolBar1((this), JToolBar__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jButton2((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_saveJButton((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jButton1((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_openJButton((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jButton3((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jButton4((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jButton41((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jButton5((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_animateJButton((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_playJButton((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_stopJjButton((this), JButton__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jPanel1((this), JPanel__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_mainJPanel((this), JPanel__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jTabbedPane((this), JTabbedPane__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_statusJPanel((this), JPanel__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__sset_statusJLabel(JLabel__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_menuJMenuBar((this), JMenuBar__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_fileJMenu((this), JMenu__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_newJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_openJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_saveJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_saveAsJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_exportJMenuItem1((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_exitJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_viewJMenu((this), JMenu__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_zoomInJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_zoomOutJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_objectJMenu((this), JMenu__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_explodeAllJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_frameJMenu((this), JMenu__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_previousFrameJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_nextFrameJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_removeJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_copyJMenuItem1((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_insertAfterJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_insertBeforeJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_generateJMenu((this), JMenu__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_centerJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_autoDamageJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_autoExplodeJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_autoGrowJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jMenuItem1((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_autoRotateGenerationJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_autoSheildMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_autoShrinkJMenuItem((this), JMenuItem__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__uset_jMenu1((this), JMenu__new_0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__u_addWindowListener_1__hO((this), MyFrame_1__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jButton2((this)), jr_str("New"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_jButton2((this)), MyFrame_2__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton2((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_saveJButton((this)), jr_str("Save"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_saveJButton((this)), MyFrame_3__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_saveJButton((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jButton1((this)), jr_str("Export"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_jButton1((this)), MyFrame_4__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_openJButton((this)), jr_str("Open"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_openJButton((this)), MyFrame_5__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_openJButton((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jButton3((this)), jr_str("Copy"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton3((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jButton4((this)), jr_str("Insert Before"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton4((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jButton41((this)), jr_str("Insert After"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton41((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jButton5((this)), jr_str("Delete"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_jButton5((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_animateJButton((this)), jr_str("AnimateEdit"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_animateJButton((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_playJButton((this)), jr_str("Play"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_playJButton((this)), MyFrame_6__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_playJButton((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_stopJjButton((this)), jr_str("Stop"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_stopJjButton((this)), MyFrame_7__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jToolBar1((this)), MyFrame__uget_stopJjButton((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_2__hOU(MyFrame__u_getContentPane_0((this)), MyFrame__uget_jToolBar1((this)), BorderLayout__sget_NORTH)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLayout_1__hO(MyFrame__uget_jPanel1((this)), GridLayout__new_2(1, 0))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLayout_1__hO(MyFrame__uget_mainJPanel((this)), GridLayout__new_2(1, 0))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMinimumSize_1__hO(MyFrame__uget_jTabbedPane((this)), Dimension__new_2(550, 400))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addChangeListener_1__hO(MyFrame__uget_jTabbedPane((this)), MyFrame_8__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_mainJPanel((this)), MyFrame__uget_jTabbedPane((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_jPanel1((this)), MyFrame__uget_mainJPanel((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_2__hOU(MyFrame__u_getContentPane_0((this)), MyFrame__uget_jPanel1((this)), BorderLayout__sget_CENTER)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setLayout_1__hO(MyFrame__uget_statusJPanel((this)), GridLayout__new_2(1, 0))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__sget_statusJLabel, jr_str("Status Bar"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_statusJPanel((this)), MyFrame__sget_statusJLabel)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_2__hOU(MyFrame__u_getContentPane_0((this)), MyFrame__uget_statusJPanel((this)), BorderLayout__sget_SOUTH)
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_fileJMenu((this)), jr_str("File"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame_9__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_newJMenuItem((this)), jr_str("New"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_newJMenuItem((this)), MyFrame_10__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_newJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_openJMenuItem((this)), jr_str("Open"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_openJMenuItem((this)), MyFrame_11__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_openJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_saveJMenuItem((this)), jr_str("Save"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_saveJMenuItem((this)), MyFrame_12__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_saveJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_saveAsJMenuItem((this)), jr_str("SaveAs"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_saveAsJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_exportJMenuItem1((this)), jr_str("Export"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_exportJMenuItem1((this)), MyFrame_13__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_exportJMenuItem1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_exitJMenuItem((this)), jr_str("Exit"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_exitJMenuItem((this)), MyFrame_14__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_fileJMenu((this)), MyFrame__uget_exitJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_fileJMenu((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_viewJMenu((this)), jr_str("View"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_zoomInJMenuItem((this)), jr_str("Zoom In"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_zoomInJMenuItem((this)), MyFrame_15__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_viewJMenu((this)), MyFrame__uget_zoomInJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_zoomOutJMenuItem((this)), jr_str("Zoom Out"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_zoomOutJMenuItem((this)), MyFrame_16__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_viewJMenu((this)), MyFrame__uget_zoomOutJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_viewJMenu((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_objectJMenu((this)), jr_str("Objects"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_explodeAllJMenuItem((this)), jr_str("Explode All"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_explodeAllJMenuItem((this)), MyFrame_17__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_objectJMenu((this)), MyFrame__uget_explodeAllJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_objectJMenu((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_frameJMenu((this)), jr_str("Frame"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame_18__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_previousFrameJMenuItem((this)), jr_str("Previous"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_previousFrameJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_nextFrameJMenuItem((this)), jgetf_NEXT(CommonLabels__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_nextFrameJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_removeJMenuItem((this)), jr_str("Remove"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_removeJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_copyJMenuItem1((this)), jr_str("Copy"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_copyJMenuItem1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_insertAfterJMenuItem((this)), jr_str("Ins After"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_insertAfterJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_insertBeforeJMenuItem((this)), jr_str("Ins Before"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_frameJMenu((this)), MyFrame__uget_insertBeforeJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_frameJMenu((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_generateJMenu((this)), jr_str("Generate"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_centerJMenuItem((this)), jr_str("Center"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_centerJMenuItem((this)), MyFrame_19__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_centerJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_autoDamageJMenuItem((this)), jr_str("Damage"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoDamageJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_autoExplodeJMenuItem((this)), jr_str("Explode"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_autoExplodeJMenuItem((this)), MyFrame_20__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoExplodeJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_autoGrowJMenuItem((this)), jr_str("Grow"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoGrowJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jMenuItem1((this)), jr_str("Mirror"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO(MyFrame__uget_jMenuItem1((this)), MyFrame_21__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_jMenuItem1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_autoRotateGenerationJMenuItem((this)), jr_str("Rotate"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addMouseListener_1__hO(MyFrame__uget_autoRotateGenerationJMenuItem((this)), MyFrame_22__new_1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoRotateGenerationJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_autoSheildMenuItem((this)), jr_str("Shield"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoSheildMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_autoShrinkJMenuItem((this)), jr_str("Shrink"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_generateJMenu((this)), MyFrame__uget_autoShrinkJMenuItem((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_generateJMenu((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setText_1__hS(MyFrame__uget_jMenu1((this)), jr_str("Help"))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(MyFrame__uget_menuJMenuBar((this)), MyFrame__uget_jMenu1((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__u_setJMenuBar_1__hO((this), MyFrame__uget_menuJMenuBar((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MyFrame__u_pack_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_initComponents_0 = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_initComponents_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1018,26 +1018,26 @@ FUNCTION MyFrame__m_explodeAllJMenuItemMousePressed_1__pO&& (this AS _INTEGER64,
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
-    DO
-        jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_EXPLODE, 0)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_EXPLODE, 0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("explodeAllJMenuItemMousePressed"), (l_e))
+            IF (jexc <> 0) THEN
+                MyFrame__m_explodeAllJMenuItemMousePressed_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("explodeAllJMenuItemMousePressed"), (l_e))
         IF (jexc <> 0) THEN
             MyFrame__m_explodeAllJMenuItemMousePressed_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_explodeAllJMenuItemMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
     MyFrame__m_explodeAllJMenuItemMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1045,125 +1045,125 @@ FUNCTION MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO&& (this AS _INTEGER64
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
-    DO
-        jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_AUTOEXPLODE, 0)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_AUTOEXPLODE, 0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("autoExplodeJMenuItemMousePressed"), (l_e))
+            IF (jexc <> 0) THEN
+                MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("autoExplodeJMenuItemMousePressed"), (l_e))
         IF (jexc <> 0) THEN
             MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
     MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_stopJjButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_stop_0(jm_getSelectedWorkArea_0((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_stopJjButtonMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_stop_0(jm_getSelectedWorkArea_0((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_stopJjButtonMousePressed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_stopJjButtonMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_playJButtonMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_play_0(jm_getSelectedWorkArea_0((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_playJButtonMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_play_0(jm_getSelectedWorkArea_0((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_playJButtonMousePressed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_playJButtonMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_setVisible_1__hZ(MyFrame__uget_rotateJDialog((this)), 1)
-    IF (jexc <> 0) THEN
-        MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setVisible_1__hZ(MyFrame__uget_rotateJDialog((this)), 1)
+        IF (jexc <> 0) THEN
+            MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_zoomOutJMenuItemMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_changeZoom_1__hI(jm_getSelectedWorkArea_0((this)), ((-1)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_zoomOutJMenuItemMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_changeZoom_1__hI(jm_getSelectedWorkArea_0((this)), (-1))
+        IF (jexc <> 0) THEN
+            MyFrame__m_zoomOutJMenuItemMousePressed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_zoomOutJMenuItemMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_zoomInJMenuItemMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_changeZoom_1__hI(jm_getSelectedWorkArea_0((this)), 1)
-    IF (jexc <> 0) THEN
-        MyFrame__m_zoomInJMenuItemMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_changeZoom_1__hI(jm_getSelectedWorkArea_0((this)), 1)
+        IF (jexc <> 0) THEN
+            MyFrame__m_zoomInJMenuItemMousePressed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_zoomInJMenuItemMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_openJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_openGraphics_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_openJMenuItemActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_openGraphics_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_openJMenuItemActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_openJMenuItemActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_exportJMenuItem1ActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_export_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_exportJMenuItem1ActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_export_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_exportJMenuItem1ActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_exportJMenuItem1ActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_saveJMenuItemMousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_save_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_saveJMenuItemMousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_save_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_saveJMenuItemMousePressed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_saveJMenuItemMousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_jTabbedPaneStateChanged_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_updateSelectedWorkArea_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_jTabbedPaneStateChanged_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_updateSelectedWorkArea_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_jTabbedPaneStateChanged_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_jTabbedPaneStateChanged_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1176,22 +1176,22 @@ END FUNCTION
 FUNCTION MyFrame__m_exitJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = System__s_exit_1__hI(0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_exitJMenuItemActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = System__s_exit_1__hI(0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_exitJMenuItemActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_exitJMenuItemActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_newJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_newGraphics_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_newJMenuItemActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_newGraphics_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_newJMenuItemActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_newJMenuItemActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1204,33 +1204,33 @@ END FUNCTION
 FUNCTION MyFrame__m_exitForm_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = System__s_exit_1__hI(0)
-    IF (jexc <> 0) THEN
-        MyFrame__m_exitForm_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = System__s_exit_1__hI(0)
+        IF (jexc <> 0) THEN
+            MyFrame__m_exitForm_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_exitForm_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_openJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_openGraphics_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_openJButtonActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_openGraphics_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_openJButtonActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_openJButtonActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_jButton2ActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_newGraphics_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_jButton2ActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_newGraphics_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_jButton2ActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_jButton2ActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1238,48 +1238,48 @@ FUNCTION MyFrame__m_centerJMenuItemActionPerformed_1__pO&& (this AS _INTEGER64, 
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
-    DO
-        jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_CENTER, 0)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_CENTER, 0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("centerJMenuItemActionPerformed"), (l_e))
+            IF (jexc <> 0) THEN
+                MyFrame__m_centerJMenuItemActionPerformed_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("centerJMenuItemActionPerformed"), (l_e))
         IF (jexc <> 0) THEN
             MyFrame__m_centerJMenuItemActionPerformed_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_centerJMenuItemActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
     MyFrame__m_centerJMenuItemActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_saveJButtonActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_save_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_saveJButtonActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_save_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_saveJButtonActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_saveJButtonActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_jButton1ActionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = jm_export_0((this))
-    IF (jexc <> 0) THEN
-        MyFrame__m_jButton1ActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_export_0((this))
+        IF (jexc <> 0) THEN
+            MyFrame__m_jButton1ActionPerformed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_jButton1ActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1287,91 +1287,92 @@ FUNCTION MyFrame__m_jMenuItem1ActionPerformed_1__pO&& (this AS _INTEGER64, p_evt
     DIM l_evt AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_evt = p_evt
-    DO
-        jdis = jm_autoMirror_0(jm_getSelectedWorkArea_0((this)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_autoMirror_0(jm_getSelectedWorkArea_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("centerJMenuItemActionPerformed"), (l_e))
+            IF (jexc <> 0) THEN
+                MyFrame__m_jMenuItem1ActionPerformed_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("centerJMenuItemActionPerformed"), (l_e))
         IF (jexc <> 0) THEN
             MyFrame__m_jMenuItem1ActionPerformed_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_jMenuItem1ActionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
     MyFrame__m_jMenuItem1ActionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_onFiles_1__pA&& (this AS _INTEGER64, p_files AS _INTEGER64)
     DIM l_files AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N92153 AS _INTEGER64
+    DIM jfirst_N92386 AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_workAreaJPanel AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_files = p_files
-    DO
-        jdis = jm_putF_3__hSOS(MyFrame__uget_logUtil((this)), jr_concat(jr_str("Reading: "), jr_strOf((l_files))), (this), jr_str("onFiles"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_index = 0
-        jfirst_N92153 = -1
         DO
-            IF (NOT jfirst_N92153) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N92153 = 0
-            IF (NOT (l_index < jr_alen((l_files)))) THEN
-                EXIT DO
-            END IF
-            l_document = jm_createDocument_1__hO(DomHelper__s_getInstance_0, jr_aget((l_files), (l_index)))
+            jdis = jm_putF_3__hSOS(MyFrame__uget_logUtil((this)), jr_concat(jr_str("Reading: "), jr_strOf((l_files))), (this), jr_str("onFiles"))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_workAreaJPanel = WorkAreaJPanel__new_2(WorkAreaDom__new_1((l_document)), jm_getSize_0((this)))
+            
+                l_index = 0
+                jfirst_N92386 = -1
+                DO
+                    IF (NOT jfirst_N92386) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N92386 = 0
+                    IF (NOT (l_index < jr_alen((l_files)))) THEN
+                        EXIT DO
+                    END IF
+                l_document = jm_createDocument_1__hO(DomHelper__s_getInstance_0, jr_aget((l_files), (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_workAreaJPanel = WorkAreaJPanel__new_2(WorkAreaDom__new_1((l_document)), jm_getSize_0((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setLayout_1__hO((l_workAreaJPanel), GridLayout__new_2(1, 1))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_1__hO((this), (l_workAreaJPanel))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_setLayout_1__hO((l_workAreaJPanel), GridLayout__new_2(1, 1))
+            jdis = jm_setVisible_1__hZ(MyFrame__uget_fileJDialog((this)), 0)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_add_1__hO((this), (l_workAreaJPanel))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
+            EXIT DO
         LOOP
-        IF (jexc <> 0) THEN
-            EXIT DO
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("onFiles"), (l_e))
+            IF (jexc <> 0) THEN
+                MyFrame__m_onFiles_1__pA = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_setVisible_1__hZ(MyFrame__uget_fileJDialog((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(MyFrame__uget_logUtil((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("onFiles"), (l_e))
         IF (jexc <> 0) THEN
             MyFrame__m_onFiles_1__pA = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_onFiles_1__pA = 0
-        EXIT FUNCTION
-    END IF
     MyFrame__m_onFiles_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1380,64 +1381,64 @@ FUNCTION MyFrame__m_newGraphics_0&& (this AS _INTEGER64)
     DIM l_dim AS _INTEGER64
     DIM l_newDialog AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_newName = jr_concat(jr_str("graphic"), jr_strOfLong(MyFrame__sget_numberOfWorkAreas))
-        l_dim = jm_getSize_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_newDialog = NewWorkAreaJDialog__new_4((this), 0, (l_dim), (l_newName))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
-            jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("newJMenuItemActionPerformed"), (l_e))
+        DO
+            l_newName = jr_concat(jr_str("graphic"), jr_strOfLong(MyFrame__sget_numberOfWorkAreas))
+            l_dim = jm_getSize_0((this))
             IF (jexc <> 0) THEN
-                MyFrame__m_newGraphics_0 = 0
-                EXIT FUNCTION
+                EXIT DO
+            END IF
+            l_newDialog = NewWorkAreaJDialog__new_4((this), 0, (l_dim), (l_newName))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+                jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("newJMenuItemActionPerformed"), (l_e))
+                IF (jexc <> 0) THEN
+                    MyFrame__m_newGraphics_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_newGraphics_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            MyFrame__m_newGraphics_0 = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_newGraphics_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_openGraphics_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_putF_3__hSOS(MyFrame__uget_logUtil((this)), jr_str("Starting"), (this), jr_str("openImageJMenuItemActionPerformed"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setVisible_1__hZ(MyFrame__uget_fileJDialog((this)), 1)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
-            jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("open"), (l_e))
+        DO
+            jdis = jm_putF_3__hSOS(MyFrame__uget_logUtil((this)), jr_str("Starting"), (this), jr_str("openImageJMenuItemActionPerformed"))
             IF (jexc <> 0) THEN
-                MyFrame__m_openGraphics_0 = 0
-                EXIT FUNCTION
+                EXIT DO
+            END IF
+            jdis = jm_setVisible_1__hZ(MyFrame__uget_fileJDialog((this)), 1)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+                jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("open"), (l_e))
+                IF (jexc <> 0) THEN
+                    MyFrame__m_openGraphics_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_openGraphics_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            MyFrame__m_openGraphics_0 = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_openGraphics_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1446,76 +1447,76 @@ FUNCTION MyFrame__m_export_0&& (this AS _INTEGER64)
     DIM l_file AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_workAreaJPanel = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_file = File__new_1(jr_concat(jr_concat(jr_concat(MyFrame__uget_SAVE_PATH((this)), jr_str("/")), jm_getName_0((l_workAreaJPanel))), MyFrame__uget_JAVAEXTENSION((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_document = jm_toDocument_0((l_workAreaJPanel))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSOS(MyFrame__uget_logUtil((this)), jr_concat(jr_str("Export: "), jm_toString_1__hO(DomHelper__s_getInstance_0, (l_document))), (this), jr_str("exportJMenuItem1ActionPerformed"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_export_3__hOSO(MyFrame__uget_xslHelper((this)), (l_file), jr_concat(jr_concat(MyFrame__sget_TEMPLATE_EXPORT_PATH, jr_str("/")), MyFrame__uget_JAVA_TEMPLATE((this))), (l_document))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
-            jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("export"), (l_e))
+        DO
+            l_workAreaJPanel = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
             IF (jexc <> 0) THEN
-                MyFrame__m_export_0 = 0
-                EXIT FUNCTION
+                EXIT DO
+            END IF
+            l_file = File__new_1(jr_concat(jr_concat(jr_concat(MyFrame__uget_SAVE_PATH((this)), jr_str("/")), jm_getName_0((l_workAreaJPanel))), MyFrame__uget_JAVAEXTENSION((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_document = jm_toDocument_0((l_workAreaJPanel))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSOS(MyFrame__uget_logUtil((this)), jr_concat(jr_str("Export: "), jm_toString_1__hO(DomHelper__s_getInstance_0, (l_document))), (this), jr_str("exportJMenuItem1ActionPerformed"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_export_3__hOSO(MyFrame__uget_xslHelper((this)), (l_file), jr_concat(jr_concat(MyFrame__sget_TEMPLATE_EXPORT_PATH, jr_str("/")), MyFrame__uget_JAVA_TEMPLATE((this))), (l_document))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+                jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("export"), (l_e))
+                IF (jexc <> 0) THEN
+                    MyFrame__m_export_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_export_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            MyFrame__m_export_0 = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_export_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_save_0&& (this AS _INTEGER64)
     DIM l_workAreaJPanel AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_workAreaJPanel = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_save_2__hOU(DomHelper__s_getInstance_0, File__new_1(jr_concat(jr_concat(jr_concat(MyFrame__uget_SAVE_PATH((this)), jr_str("/")), jm_getName_0((l_workAreaJPanel))), MyFrame__uget_SAVEEXTENSION((this)))), jm_toDocument_0((l_workAreaJPanel)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
-            jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jgetf_SAVE(MyFrame__uget_commonStrings((this))), (l_e))
+        DO
+            l_workAreaJPanel = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
             IF (jexc <> 0) THEN
-                MyFrame__m_save_0 = 0
-                EXIT FUNCTION
+                EXIT DO
+            END IF
+            jdis = jm_save_2__hOU(DomHelper__s_getInstance_0, File__new_1(jr_concat(jr_concat(jr_concat(MyFrame__uget_SAVE_PATH((this)), jr_str("/")), jm_getName_0((l_workAreaJPanel))), MyFrame__uget_SAVEEXTENSION((this)))), jm_toDocument_0((l_workAreaJPanel)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT) <> 0) THEN
+                jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jgetf_SAVE(MyFrame__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    MyFrame__m_save_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_save_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            MyFrame__m_save_0 = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_save_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1524,75 +1525,76 @@ FUNCTION MyFrame__m_onHashMap_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER
     DIM l_angleIncrementInteger AS _INTEGER64
     DIM l_totalRotationInteger AS _INTEGER64
     l_hashMap = p_hashMap
-    l_angleIncrementInteger = jm_get_1__hU((l_hashMap), Integer__s_valueOf_1__hI(0))
-    IF (jexc <> 0) THEN
-        MyFrame__m_onHashMap_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_totalRotationInteger = jm_get_1__hU((l_hashMap), Integer__s_valueOf_1__hI(1))
-    IF (jexc <> 0) THEN
-        MyFrame__m_onHashMap_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_autoRotate_2__hII(jm_getSelectedWorkArea_0((this)), jm_intValue_0((l_angleIncrementInteger)), jm_intValue_0((l_totalRotationInteger)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_onHashMap_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_angleIncrementInteger = jm_get_1__hU((l_hashMap), Integer__s_valueOf_1__hI(0))
+        IF (jexc <> 0) THEN
+            MyFrame__m_onHashMap_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_totalRotationInteger = jm_get_1__hU((l_hashMap), Integer__s_valueOf_1__hI(1))
+        IF (jexc <> 0) THEN
+            MyFrame__m_onHashMap_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_autoRotate_2__hII(jm_getSelectedWorkArea_0((this)), jm_intValue_0((l_angleIncrementInteger)), jm_intValue_0((l_totalRotationInteger)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_onHashMap_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_onHashMap_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_getSelectedWorkArea_0&& (this AS _INTEGER64)
-    MyFrame__m_getSelectedWorkArea_0 = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
-    EXIT FUNCTION
+        MyFrame__m_getSelectedWorkArea_0 = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
+        EXIT FUNCTION
     MyFrame__m_getSelectedWorkArea_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_updateSelectedWorkArea_0&& (this AS _INTEGER64)
     DIM l_numberOfTabs AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N94496 AS _INTEGER64
+    DIM jfirst_N94729 AS _INTEGER64
     DIM l_workAreaJPanel AS _INTEGER64
-    l_numberOfTabs = jm_getTabCount_0(MyFrame__uget_jTabbedPane((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_updateSelectedWorkArea_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N94496 = -1
-    DO
-        IF (NOT jfirst_N94496) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N94496 = 0
-        IF (NOT (l_index < l_numberOfTabs)) THEN
-            EXIT DO
-        END IF
-        l_workAreaJPanel = jm_getComponentAt_1__hI(MyFrame__uget_jTabbedPane((this)), (l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_deselect_0((l_workAreaJPanel))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        MyFrame__m_updateSelectedWorkArea_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_workAreaJPanel = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
-    IF (jexc <> 0) THEN
-        MyFrame__m_updateSelectedWorkArea_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_workAreaJPanel <> 0) THEN
-        jdis = jm_select_0((l_workAreaJPanel))
+        l_numberOfTabs = jm_getTabCount_0(MyFrame__uget_jTabbedPane((this)))
         IF (jexc <> 0) THEN
             MyFrame__m_updateSelectedWorkArea_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        
+            l_index = 0
+            jfirst_N94729 = -1
+            DO
+                IF (NOT jfirst_N94729) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N94729 = 0
+                IF (NOT (l_index < l_numberOfTabs)) THEN
+                    EXIT DO
+                END IF
+            l_workAreaJPanel = jm_getComponentAt_1__hI(MyFrame__uget_jTabbedPane((this)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_deselect_0((l_workAreaJPanel))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            MyFrame__m_updateSelectedWorkArea_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_workAreaJPanel = jm_getSelectedComponent_0(MyFrame__uget_jTabbedPane((this)))
+        IF (jexc <> 0) THEN
+            MyFrame__m_updateSelectedWorkArea_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_workAreaJPanel <> 0) THEN
+            jdis = jm_select_0((l_workAreaJPanel))
+            IF (jexc <> 0) THEN
+                MyFrame__m_updateSelectedWorkArea_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     MyFrame__m_updateSelectedWorkArea_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1601,62 +1603,62 @@ FUNCTION MyFrame__m_add_1__pO&& (this AS _INTEGER64, p_newCanvasInterface AS _IN
     DIM l_animationThread AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_newCanvasInterface = p_newCanvasInterface
-    DO
-        jdis = MyFrame__uset_numberOfWorkAreas((this), ji((MyFrame__uget_numberOfWorkAreas((this)) + 1)))
-        IF (MyFrame__uget_numberOfWorkAreas((this)) = MyFrame__sget_MAXWORKAREAS) THEN
-            jdis = jthrow(Exception__new_0)
+        DO
+            jdis = MyFrame__uset_numberOfWorkAreas((this), ji((MyFrame__uget_numberOfWorkAreas((this)) + 1)))
+            IF (MyFrame__uget_numberOfWorkAreas((this)) = MyFrame__sget_MAXWORKAREAS) THEN
+                jdis = jthrow(Exception__new_0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            jdis = jm_addTab_2__hSO(MyFrame__uget_jTabbedPane((this)), jm_getName_0((l_newCanvasInterface)), (l_newCanvasInterface))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        jdis = jm_addTab_2__hSO(MyFrame__uget_jTabbedPane((this)), jm_getName_0((l_newCanvasInterface)), (l_newCanvasInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setSelectedComponent_1__hO(MyFrame__uget_jTabbedPane((this)), (l_newCanvasInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_animationThread = Thread__new_1((l_newCanvasInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_start_0((l_animationThread))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_updateSelectedWorkArea_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION) <> 0) THEN
-            jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("addNewCanvas"), (l_e))
+            jdis = jm_setSelectedComponent_1__hO(MyFrame__uget_jTabbedPane((this)), (l_newCanvasInterface))
             IF (jexc <> 0) THEN
-                MyFrame__m_add_1__pO = 0
-                EXIT FUNCTION
+                EXIT DO
+            END IF
+            l_animationThread = Thread__new_1((l_newCanvasInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_start_0((l_animationThread))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_updateSelectedWorkArea_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (LOGGING__s_contains_1__hU(LOGGING__sget_GRAPHICSCREATION) <> 0) THEN
+                jdis = jm_put_4__hSOSU(MyFrame__uget_guiLog((this)), jgetf_EXCEPTION(MyFrame__uget_commonStrings((this))), (this), jr_str("addNewCanvas"), (l_e))
+                IF (jexc <> 0) THEN
+                    MyFrame__m_add_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            MyFrame__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyFrame__m_keyPressed_1__pO&& (this AS _INTEGER64, p_keyEvent AS _INTEGER64)
     DIM l_keyEvent AS _INTEGER64
     l_keyEvent = p_keyEvent
-    jdis = jm_keyPressed_1__hO(jm_getSelectedWorkArea_0((this)), (l_keyEvent))
-    IF (jexc <> 0) THEN
-        MyFrame__m_keyPressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_keyPressed_1__hO(jm_getSelectedWorkArea_0((this)), (l_keyEvent))
+        IF (jexc <> 0) THEN
+            MyFrame__m_keyPressed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MyFrame__m_keyPressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1678,39 +1680,39 @@ FUNCTION MyFrame__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     jdis = MyFrame__clinit
     l_args = p_args
-    DO
-        jdis = AngleFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
+        DO
+            jdis = AngleFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_init_0(SmallIntegerSingletonFactory__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_show_0(MyFrame__new_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_logUtil = LogUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                MyFrame__s_main_1__pA = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSNSU((l_logUtil), jgetf_EXCEPTION(CommonStrings__s_getInstance_0), 0, jr_str("main"), (l_e))
+            IF (jexc <> 0) THEN
+                MyFrame__s_main_1__pA = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_init_0(SmallIntegerSingletonFactory__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_show_0(MyFrame__new_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             MyFrame__s_main_1__pA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSNSU((l_logUtil), jgetf_EXCEPTION(CommonStrings__s_getInstance_0), 0, jr_str("main"), (l_e))
-        IF (jexc <> 0) THEN
-            MyFrame__s_main_1__pA = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        MyFrame__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
     MyFrame__s_main_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1745,11 +1747,11 @@ END FUNCTION
 FUNCTION MyFrame_1__m_windowClosing_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_1__u_exitForm_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_1__m_windowClosing_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_1__u_exitForm_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_1__m_windowClosing_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_1__m_windowClosing_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1784,11 +1786,11 @@ END FUNCTION
 FUNCTION MyFrame_2__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_2__u_jButton2ActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_2__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_2__u_jButton2ActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_2__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_2__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1823,11 +1825,11 @@ END FUNCTION
 FUNCTION MyFrame_3__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_3__u_saveJButtonActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_3__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_3__u_saveJButtonActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_3__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_3__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1862,11 +1864,11 @@ END FUNCTION
 FUNCTION MyFrame_4__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_4__u_jButton1ActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_4__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_4__u_jButton1ActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_4__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_4__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1901,11 +1903,11 @@ END FUNCTION
 FUNCTION MyFrame_5__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_5__u_openJButtonActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_5__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_5__u_openJButtonActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_5__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_5__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1940,11 +1942,11 @@ END FUNCTION
 FUNCTION MyFrame_6__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_6__u_playJButtonMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_6__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_6__u_playJButtonMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_6__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_6__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -1979,11 +1981,11 @@ END FUNCTION
 FUNCTION MyFrame_7__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_7__u_stopJjButtonMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_7__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_7__u_stopJjButtonMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_7__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_7__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2018,11 +2020,11 @@ END FUNCTION
 FUNCTION MyFrame_8__m_stateChanged_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_8__u_jTabbedPaneStateChanged_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_8__m_stateChanged_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_8__u_jTabbedPaneStateChanged_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_8__m_stateChanged_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_8__m_stateChanged_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2057,11 +2059,11 @@ END FUNCTION
 FUNCTION MyFrame_9__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_9__u_fileJMenuActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_9__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_9__u_fileJMenuActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_9__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_9__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2096,11 +2098,11 @@ END FUNCTION
 FUNCTION MyFrame_10__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_10__u_newJMenuItemActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_10__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_10__u_newJMenuItemActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_10__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_10__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2135,11 +2137,11 @@ END FUNCTION
 FUNCTION MyFrame_11__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_11__u_openJMenuItemActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_11__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_11__u_openJMenuItemActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_11__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_11__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2174,11 +2176,11 @@ END FUNCTION
 FUNCTION MyFrame_12__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_12__u_saveJMenuItemMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_12__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_12__u_saveJMenuItemMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_12__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_12__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2213,11 +2215,11 @@ END FUNCTION
 FUNCTION MyFrame_13__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_13__u_exportJMenuItem1ActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_13__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_13__u_exportJMenuItem1ActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_13__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_13__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2252,11 +2254,11 @@ END FUNCTION
 FUNCTION MyFrame_14__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_14__u_exitJMenuItemActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_14__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_14__u_exitJMenuItemActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_14__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_14__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2291,11 +2293,11 @@ END FUNCTION
 FUNCTION MyFrame_15__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_15__u_zoomInJMenuItemMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_15__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_15__u_zoomInJMenuItemMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_15__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_15__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2330,11 +2332,11 @@ END FUNCTION
 FUNCTION MyFrame_16__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_16__u_zoomOutJMenuItemMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_16__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_16__u_zoomOutJMenuItemMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_16__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_16__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2369,11 +2371,11 @@ END FUNCTION
 FUNCTION MyFrame_17__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_17__u_explodeAllJMenuItemMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_17__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_17__u_explodeAllJMenuItemMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_17__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_17__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2408,11 +2410,11 @@ END FUNCTION
 FUNCTION MyFrame_18__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_18__u_frameJMenuActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_18__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_18__u_frameJMenuActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_18__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_18__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2447,11 +2449,11 @@ END FUNCTION
 FUNCTION MyFrame_19__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_19__u_centerJMenuItemActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_19__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_19__u_centerJMenuItemActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_19__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_19__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2486,11 +2488,11 @@ END FUNCTION
 FUNCTION MyFrame_20__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_20__u_autoExplodeJMenuItemMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_20__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_20__u_autoExplodeJMenuItemMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_20__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_20__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2525,11 +2527,11 @@ END FUNCTION
 FUNCTION MyFrame_21__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_21__u_jMenuItem1ActionPerformed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_21__m_actionPerformed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_21__u_jMenuItem1ActionPerformed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_21__m_actionPerformed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_21__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -2564,11 +2566,11 @@ END FUNCTION
 FUNCTION MyFrame_22__m_mousePressed_1__pO&& (this AS _INTEGER64, p_evt AS _INTEGER64)
     DIM l_evt AS _INTEGER64
     l_evt = p_evt
-    jdis = MyFrame_22__u_autoRotateGenerationJMenuItemMousePressed_1__hU((this), (l_evt))
-    IF (jexc <> 0) THEN
-        MyFrame_22__m_mousePressed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+                jdis = MyFrame_22__u_autoRotateGenerationJMenuItemMousePressed_1__hU((this), (l_evt))
+                IF (jexc <> 0) THEN
+                    MyFrame_22__m_mousePressed_1__pO = 0
+                    EXIT FUNCTION
+                END IF
     MyFrame_22__m_mousePressed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

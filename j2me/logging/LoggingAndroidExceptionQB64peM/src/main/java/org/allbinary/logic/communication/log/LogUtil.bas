@@ -61,8 +61,8 @@ FUNCTION LogUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogUtil__s_getInstance_0&&
     jdis = LogUtil__clinit
-    LogUtil__s_getInstance_0 = LogUtil__sget_instance
-    EXIT FUNCTION
+        LogUtil__s_getInstance_0 = LogUtil__sget_instance
+        EXIT FUNCTION
     LogUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -95,33 +95,33 @@ FUNCTION LogUtil__m_putL_1__pO&& (this AS _INTEGER64, p_log AS _INTEGER64)
     DIM l_functionName AS _INTEGER64
     DIM l_exception AS _INTEGER64
     l_log = p_log
-    l_specialMessage = jm_getSpecialMessage_0((l_log))
-    IF (jexc <> 0) THEN
-        LogUtil__m_putL_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_anyType = jm_getObject_0((l_log))
-    IF (jexc <> 0) THEN
-        LogUtil__m_putL_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_functionName = jm_getFunctionName_0((l_log))
-    IF (jexc <> 0) THEN
-        LogUtil__m_putL_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_exception = jm_getThrowable_0((l_log))
-    IF (jexc <> 0) THEN
-        LogUtil__m_putL_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_log <> 0) THEN
-        jdis = jm_put_4__hSOSO((this), (l_specialMessage), (l_anyType), (l_functionName), (l_exception))
+        l_specialMessage = jm_getSpecialMessage_0((l_log))
         IF (jexc <> 0) THEN
             LogUtil__m_putL_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_anyType = jm_getObject_0((l_log))
+        IF (jexc <> 0) THEN
+            LogUtil__m_putL_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_functionName = jm_getFunctionName_0((l_log))
+        IF (jexc <> 0) THEN
+            LogUtil__m_putL_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_exception = jm_getThrowable_0((l_log))
+        IF (jexc <> 0) THEN
+            LogUtil__m_putL_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_log <> 0) THEN
+            jdis = jm_put_4__hSOSO((this), (l_specialMessage), (l_anyType), (l_functionName), (l_exception))
+            IF (jexc <> 0) THEN
+                LogUtil__m_putL_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     LogUtil__m_putL_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -156,22 +156,22 @@ FUNCTION LogUtil__m_put_4__pSOSO&& (this AS _INTEGER64, p_specialMessage AS _INT
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-    l_className = LogUtil__uget_LABEL((this))
-    l_className = jr_classNameOf((l_anyType))
-    IF (jexc <> 0) THEN
-        LogUtil__m_put_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
-    l_message = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil((this)), (l_className), (l_functionName), (l_specialMessage), (l_exception))
-    IF (jexc <> 0) THEN
-        LogUtil__m_put_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_i_2__hSS(jgetf_Log(android__sget_util), LogUtil__uget_LABEL((this)), jr_concat(LogUtil__uget_LOG_SUCCESS((this)), (l_message)))
-    IF (jexc <> 0) THEN
-        LogUtil__m_put_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
+        l_className = LogUtil__uget_LABEL((this))
+        l_className = jr_classNameOf((l_anyType))
+        IF (jexc <> 0) THEN
+            LogUtil__m_put_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
+        l_message = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil((this)), (l_className), (l_functionName), (l_specialMessage), (l_exception))
+        IF (jexc <> 0) THEN
+            LogUtil__m_put_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_i_2__hSS(jgetf_Log(android__sget_util), LogUtil__uget_LABEL((this)), jr_concat(LogUtil__uget_LOG_SUCCESS((this)), (l_message)))
+        IF (jexc <> 0) THEN
+            LogUtil__m_put_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
     LogUtil__m_put_4__pSOSO = 0
     EXIT FUNCTION
 END FUNCTION

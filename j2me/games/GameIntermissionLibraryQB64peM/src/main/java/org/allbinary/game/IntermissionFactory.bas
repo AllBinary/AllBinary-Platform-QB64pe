@@ -87,8 +87,8 @@ FUNCTION IntermissionFactory__new_0&&
 END FUNCTION
 FUNCTION IntermissionFactory__s_getInstance_0&&
     jdis = IntermissionFactory__clinit
-    IntermissionFactory__s_getInstance_0 = IntermissionFactory__sget_instance
-    EXIT FUNCTION
+        IntermissionFactory__s_getInstance_0 = IntermissionFactory__sget_instance
+        EXIT FUNCTION
     IntermissionFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

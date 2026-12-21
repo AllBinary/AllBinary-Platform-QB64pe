@@ -35,12 +35,12 @@ FUNCTION BasicProfileActionScriptOutput__init_2&& (this AS _INTEGER64, p_label A
     DIM l_node AS _INTEGER64
     l_label = p_label
     l_node = p_node
-    jdis = BasicProfileActionScriptProcessor__init_2((this), (l_label), (l_node))
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptOutput__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicProfileActionScriptOutput__initFields((this))
+        jdis = BasicProfileActionScriptProcessor__init_2((this), (l_label), (l_node))
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptOutput__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicProfileActionScriptOutput__initFields((this))
     BasicProfileActionScriptOutput__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,12 +59,12 @@ END FUNCTION
 FUNCTION BasicProfileActionScriptOutput__init_1&& (this AS _INTEGER64, p_label AS _INTEGER64)
     DIM l_label AS _INTEGER64
     l_label = p_label
-    jdis = BasicProfileActionScriptProcessor__init_1((this), (l_label))
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptOutput__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicProfileActionScriptOutput__initFields((this))
+        jdis = BasicProfileActionScriptProcessor__init_1((this), (l_label))
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptOutput__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicProfileActionScriptOutput__initFields((this))
     BasicProfileActionScriptOutput__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,13 +84,13 @@ FUNCTION BasicProfileActionScriptOutput__m_toXmlNode_1__pO&& (this AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_document = p_document
-    l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptOutputData__sget_NAME)
-    IF (jexc <> 0) THEN
-        BasicProfileActionScriptOutput__m_toXmlNode_1__pO = 0
+        l_node = jm_createElement_1__hS((l_document), GenericProfileActionScriptOutputData__sget_NAME)
+        IF (jexc <> 0) THEN
+            BasicProfileActionScriptOutput__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        BasicProfileActionScriptOutput__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    BasicProfileActionScriptOutput__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     BasicProfileActionScriptOutput__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

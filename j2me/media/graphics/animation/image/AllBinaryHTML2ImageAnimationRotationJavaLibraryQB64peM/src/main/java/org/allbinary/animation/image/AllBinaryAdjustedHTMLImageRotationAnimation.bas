@@ -46,17 +46,17 @@ FUNCTION AllBinaryAdjustedHTMLImageRotationAnimation__init_7&& (this AS _INTEGER
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = AllBinaryHTMLImageRotationAnimation__init_5((this), (l_originalImage), (l_image), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AllBinaryAdjustedHTMLImageRotationAnimation__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryAdjustedHTMLImageRotationAnimation__initFields((this))
-    jdis = jm_init_2__hII((this), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AllBinaryAdjustedHTMLImageRotationAnimation__init_7 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryHTMLImageRotationAnimation__init_5((this), (l_originalImage), (l_image), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AllBinaryAdjustedHTMLImageRotationAnimation__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryAdjustedHTMLImageRotationAnimation__initFields((this))
+        jdis = jm_init_2__hII((this), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AllBinaryAdjustedHTMLImageRotationAnimation__init_7 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryAdjustedHTMLImageRotationAnimation__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,34 +77,34 @@ FUNCTION AllBinaryAdjustedHTMLImageRotationAnimation__m_init_2__pII&& (this AS _
     DIM l_dy AS _INTEGER64
     l_dx = p_dx
     l_dy = p_dy
-    jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dx((this), (l_dx))
-    jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dy((this), (l_dy))
+        jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dx((this), (l_dx))
+        jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dy((this), (l_dy))
     AllBinaryAdjustedHTMLImageRotationAnimation__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedHTMLImageRotationAnimation__m_setDx_1__pI&& (this AS _INTEGER64, p_dx AS _INTEGER64)
     DIM l_dx AS _INTEGER64
     l_dx = p_dx
-    jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dx((this), (l_dx))
+        jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dx((this), (l_dx))
     AllBinaryAdjustedHTMLImageRotationAnimation__m_setDx_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedHTMLImageRotationAnimation__m_getDx_0&& (this AS _INTEGER64)
-    AllBinaryAdjustedHTMLImageRotationAnimation__m_getDx_0 = AllBinaryAdjustedHTMLImageRotationAnimation__uget_dx((this))
-    EXIT FUNCTION
+        AllBinaryAdjustedHTMLImageRotationAnimation__m_getDx_0 = AllBinaryAdjustedHTMLImageRotationAnimation__uget_dx((this))
+        EXIT FUNCTION
     AllBinaryAdjustedHTMLImageRotationAnimation__m_getDx_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedHTMLImageRotationAnimation__m_setDy_1__pI&& (this AS _INTEGER64, p_dy AS _INTEGER64)
     DIM l_dy AS _INTEGER64
     l_dy = p_dy
-    jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dy((this), (l_dy))
+        jdis = AllBinaryAdjustedHTMLImageRotationAnimation__uset_dy((this), (l_dy))
     AllBinaryAdjustedHTMLImageRotationAnimation__m_setDy_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryAdjustedHTMLImageRotationAnimation__m_getDy_0&& (this AS _INTEGER64)
-    AllBinaryAdjustedHTMLImageRotationAnimation__m_getDy_0 = AllBinaryAdjustedHTMLImageRotationAnimation__uget_dy((this))
-    EXIT FUNCTION
+        AllBinaryAdjustedHTMLImageRotationAnimation__m_getDy_0 = AllBinaryAdjustedHTMLImageRotationAnimation__uget_dy((this))
+        EXIT FUNCTION
     AllBinaryAdjustedHTMLImageRotationAnimation__m_getDy_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -115,11 +115,11 @@ FUNCTION AllBinaryAdjustedHTMLImageRotationAnimation__m_paintXY_3__pOII&& (this 
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = AllBinaryHTMLImageRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AllBinaryAdjustedHTMLImageRotationAnimation__uget_dx((this)))), ji((l_y + AllBinaryAdjustedHTMLImageRotationAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AllBinaryAdjustedHTMLImageRotationAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryHTMLImageRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AllBinaryAdjustedHTMLImageRotationAnimation__uget_dx((this)))), ji((l_y + AllBinaryAdjustedHTMLImageRotationAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AllBinaryAdjustedHTMLImageRotationAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryAdjustedHTMLImageRotationAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

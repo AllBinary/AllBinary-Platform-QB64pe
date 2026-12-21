@@ -40,7 +40,7 @@ FUNCTION Unknown__init_1&& (this AS _INTEGER64, p_data AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Unknown__initFields((this))
-    jdis = Unknown__uset_data((this), (l_data))
+        jdis = Unknown__uset_data((this), (l_data))
     Unknown__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ END FUNCTION
 FUNCTION Unknown__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    Unknown__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        Unknown__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     Unknown__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Unknown__m_toString_0&& (this AS _INTEGER64)
-    Unknown__m_toString_0 = Unknown__uget_data((this))
-    EXIT FUNCTION
+        Unknown__m_toString_0 = Unknown__uget_data((this))
+        EXIT FUNCTION
     Unknown__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

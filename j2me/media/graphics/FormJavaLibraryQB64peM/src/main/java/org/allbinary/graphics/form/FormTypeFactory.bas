@@ -92,27 +92,27 @@ FUNCTION FormTypeFactory__new_0&&
 END FUNCTION
 FUNCTION FormTypeFactory__s_getInstance_0&&
     jdis = FormTypeFactory__clinit
-    FormTypeFactory__s_getInstance_0 = FormTypeFactory__sget_instance
-    EXIT FUNCTION
+        FormTypeFactory__s_getInstance_0 = FormTypeFactory__sget_instance
+        EXIT FUNCTION
     FormTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FormTypeFactory__m_getFormType_0&& (this AS _INTEGER64)
     DIM l_displayInfo AS _INTEGER64
     DIM l_formType AS _INTEGER64
-    l_displayInfo = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FormTypeFactory__m_getFormType_0 = 0
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FormTypeFactory__m_getFormType_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_formType = 0
+        IF (jm_isPortrait_0((l_displayInfo)) <> 0) THEN
+            l_formType = FormTypeFactory__uget_VERTICAL_CENTER_FORM((this))
+        ELSE
+            l_formType = FormTypeFactory__uget_HORIZONTAL_FORM((this))
+        END IF
+        FormTypeFactory__m_getFormType_0 = l_formType
         EXIT FUNCTION
-    END IF
-    l_formType = 0
-    IF (jm_isPortrait_0((l_displayInfo)) <> 0) THEN
-        l_formType = FormTypeFactory__uget_VERTICAL_CENTER_FORM((this))
-    ELSE
-        l_formType = FormTypeFactory__uget_HORIZONTAL_FORM((this))
-    END IF
-    FormTypeFactory__m_getFormType_0 = l_formType
-    EXIT FUNCTION
     FormTypeFactory__m_getFormType_0 = 0
     EXIT FUNCTION
 END FUNCTION

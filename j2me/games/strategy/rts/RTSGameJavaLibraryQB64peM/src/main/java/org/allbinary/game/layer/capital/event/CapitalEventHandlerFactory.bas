@@ -30,7 +30,7 @@ FUNCTION CapitalEventHandlerFactory__sset_capitalEventHandlerArray&& (v AS _INTE
 END FUNCTION
 FUNCTION CapitalEventHandlerFactory__clinit&&
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67645 AS _INTEGER64
+    DIM jfirst_N68855 AS _INTEGER64
     IF (CapitalEventHandlerFactory__sinit <> 0) THEN
         CapitalEventHandlerFactory__clinit = 0
         EXIT FUNCTION
@@ -38,25 +38,26 @@ FUNCTION CapitalEventHandlerFactory__clinit&&
     CapitalEventHandlerFactory__sinit = 1
     jdis = Object__clinit
     CapitalEventHandlerFactory__sv_capitalEventHandlerArray = jr_newArray(10)
-    l_index = ji((jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray) - 1))
-    jfirst_N67645 = -1
-    DO
-        IF (NOT jfirst_N67645) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67645 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_index), CapitalEventHandler__new_0)
+        
+            l_index = ji((jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray) - 1))
+            jfirst_N68855 = -1
+            DO
+                IF (NOT jfirst_N68855) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N68855 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_index), CapitalEventHandler__new_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CapitalEventHandlerFactory__clinit = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CapitalEventHandlerFactory__clinit = 0
-        EXIT FUNCTION
-    END IF
     CapitalEventHandlerFactory__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,39 +91,40 @@ FUNCTION CapitalEventHandlerFactory__s_getInstance_1__pO&& (p_groupInterface AS 
     DIM l_groupId AS _INTEGER64
     jdis = CapitalEventHandlerFactory__clinit
     l_groupInterface = p_groupInterface
-    l_groupId = jm_getGroupId_0((l_groupInterface))
-    IF (jexc <> 0) THEN
-        CapitalEventHandlerFactory__s_getInstance_1__pO = 0
+        l_groupId = jm_getGroupId_0((l_groupInterface))
+        IF (jexc <> 0) THEN
+            CapitalEventHandlerFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        CapitalEventHandlerFactory__s_getInstance_1__pO = jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_groupId))
         EXIT FUNCTION
-    END IF
-    CapitalEventHandlerFactory__s_getInstance_1__pO = jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_groupId))
-    EXIT FUNCTION
     CapitalEventHandlerFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CapitalEventHandlerFactory__s_removeAll_0&&
     DIM l_index AS _INTEGER64
-    DIM jfirst_N67944 AS _INTEGER64
+    DIM jfirst_N69154 AS _INTEGER64
     jdis = CapitalEventHandlerFactory__clinit
-    l_index = ji((jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray) - 1))
-    jfirst_N67944 = -1
-    DO
-        IF (NOT jfirst_N67944) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67944 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_removeAllListeners_0(jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_index)))
+        
+            l_index = ji((jr_alen(CapitalEventHandlerFactory__sget_capitalEventHandlerArray) - 1))
+            jfirst_N69154 = -1
+            DO
+                IF (NOT jfirst_N69154) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N69154 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_removeAllListeners_0(jr_aget(CapitalEventHandlerFactory__sget_capitalEventHandlerArray, (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CapitalEventHandlerFactory__s_removeAll_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CapitalEventHandlerFactory__s_removeAll_0 = 0
-        EXIT FUNCTION
-    END IF
     CapitalEventHandlerFactory__s_removeAll_0 = 0
     EXIT FUNCTION
 END FUNCTION

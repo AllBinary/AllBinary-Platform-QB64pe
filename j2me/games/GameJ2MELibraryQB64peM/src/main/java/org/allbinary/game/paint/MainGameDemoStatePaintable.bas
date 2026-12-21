@@ -42,8 +42,8 @@ FUNCTION MainGameDemoStatePaintable__init_2&& (this AS _INTEGER64, p_ownershipPa
         EXIT FUNCTION
     END IF
     jdis = MainGameDemoStatePaintable__initFields((this))
-    jdis = MainGameDemoStatePaintable__uset_ownershipPaintableInterface((this), (l_ownershipPaintableInterface))
-    jdis = MainGameDemoStatePaintable__uset_menuPaintableInterface((this), (l_menuPaintableInterface))
+        jdis = MainGameDemoStatePaintable__uset_ownershipPaintableInterface((this), (l_ownershipPaintableInterface))
+        jdis = MainGameDemoStatePaintable__uset_menuPaintableInterface((this), (l_menuPaintableInterface))
     MainGameDemoStatePaintable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,28 +62,28 @@ END FUNCTION
 FUNCTION MainGameDemoStatePaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paint_1__hO(MainGameDemoStatePaintable__uget_menuPaintableInterface((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        MainGameDemoStatePaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paint_1__hO(MainGameDemoStatePaintable__uget_ownershipPaintableInterface((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        MainGameDemoStatePaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paint_1__hO(MainGameDemoStatePaintable__uget_menuPaintableInterface((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            MainGameDemoStatePaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paint_1__hO(MainGameDemoStatePaintable__uget_ownershipPaintableInterface((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            MainGameDemoStatePaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MainGameDemoStatePaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MainGameDemoStatePaintable__m_getOwnershipPaintableInterface_0&& (this AS _INTEGER64)
-    MainGameDemoStatePaintable__m_getOwnershipPaintableInterface_0 = MainGameDemoStatePaintable__uget_ownershipPaintableInterface((this))
-    EXIT FUNCTION
+        MainGameDemoStatePaintable__m_getOwnershipPaintableInterface_0 = MainGameDemoStatePaintable__uget_ownershipPaintableInterface((this))
+        EXIT FUNCTION
     MainGameDemoStatePaintable__m_getOwnershipPaintableInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MainGameDemoStatePaintable__m_getMenuPaintableInterface_0&& (this AS _INTEGER64)
-    MainGameDemoStatePaintable__m_getMenuPaintableInterface_0 = MainGameDemoStatePaintable__uget_menuPaintableInterface((this))
-    EXIT FUNCTION
+        MainGameDemoStatePaintable__m_getMenuPaintableInterface_0 = MainGameDemoStatePaintable__uget_menuPaintableInterface((this))
+        EXIT FUNCTION
     MainGameDemoStatePaintable__m_getMenuPaintableInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

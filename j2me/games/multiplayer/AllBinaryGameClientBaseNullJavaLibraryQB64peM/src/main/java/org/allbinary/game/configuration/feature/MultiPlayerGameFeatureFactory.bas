@@ -31,8 +31,8 @@ FUNCTION MultiPlayerGameFeatureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION MultiPlayerGameFeatureFactory__s_getInstance_0&&
     jdis = MultiPlayerGameFeatureFactory__clinit
-    MultiPlayerGameFeatureFactory__s_getInstance_0 = MultiPlayerGameFeatureFactory__sget_instance
-    EXIT FUNCTION
+        MultiPlayerGameFeatureFactory__s_getInstance_0 = MultiPlayerGameFeatureFactory__sget_instance
+        EXIT FUNCTION
     MultiPlayerGameFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,17 +63,17 @@ FUNCTION MultiPlayerGameFeatureFactory__m_addCommands_1__pO&& (this AS _INTEGER6
     DIM l_gameCommandsFactory AS _INTEGER64
     DIM l_canvas AS _INTEGER64
     l_anyType = p_anyType
-    l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_canvas = l_anyType
-    jdis = jm_addCommand_1__hU((l_canvas), jgetf_QUIT_COMMAND((l_gameCommandsFactory)))
-    IF (jexc <> 0) THEN
-        MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_gameCommandsFactory = GameCommandsFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_canvas = l_anyType
+        jdis = jm_addCommand_1__hU((l_canvas), jgetf_QUIT_COMMAND((l_gameCommandsFactory)))
+        IF (jexc <> 0) THEN
+            MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MultiPlayerGameFeatureFactory__m_addCommands_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

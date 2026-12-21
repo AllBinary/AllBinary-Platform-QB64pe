@@ -39,17 +39,17 @@ END FUNCTION
 FUNCTION AdvertisementAreaView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        AdvertisementAreaView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdvertisementAreaView__initFields((this))
-    jdis = AdvertisementAreaView__uset_advertisementAreaName((this), jm_get_1__hS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(AdvertisementAreaData__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        AdvertisementAreaView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            AdvertisementAreaView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdvertisementAreaView__initFields((this))
+        jdis = AdvertisementAreaView__uset_advertisementAreaName((this), jm_get_1__hS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(AdvertisementAreaData__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            AdvertisementAreaView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     AdvertisementAreaView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,82 +71,82 @@ FUNCTION AdvertisementAreaView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_docum
     DIM l_advertisementAreaInterface AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_document = p_document
-    DO
-        l_advertisementAreasEntityInterface = AdvertisementAreasEntityFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
+        DO
+            l_advertisementAreasEntityInterface = AdvertisementAreasEntityFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_advertisementAreaInterface = jm_get_2__hSS((l_advertisementAreasEntityInterface), jm_getStoreName_0(jm_getTransformInfoInterface_0((this))), AdvertisementAreaView__uget_advertisementAreaName((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            AdvertisementAreaView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_advertisementAreaInterface = jm_get_2__hSS((l_advertisementAreasEntityInterface), jm_getStoreName_0(jm_getTransformInfoInterface_0((this))), AdvertisementAreaView__uget_advertisementAreaName((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        AdvertisementAreaView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(AdvertisementAreaView__uget_logUtil((this)), jgetf_FAILURE(AdvertisementAreaView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(AdvertisementAreaView__uget_logUtil((this)), jgetf_FAILURE(AdvertisementAreaView__uget_commonStrings((this))), (this), jr_str("toXmlNode"), (l_e))
+                IF (jexc <> 0) THEN
+                    AdvertisementAreaView__m_toXmlNode_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 AdvertisementAreaView__m_toXmlNode_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             AdvertisementAreaView__m_toXmlNode_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AdvertisementAreaView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
     AdvertisementAreaView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementAreaView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-    jdis = jm_addDomNodeInterface_1__hO((this), (this))
-    IF (jexc <> 0) THEN
-        AdvertisementAreaView__m_addDomNodeInterfaces_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        IF (jexc <> 0) THEN
+            AdvertisementAreaView__m_addDomNodeInterfaces_0 = 0
+            EXIT FUNCTION
+        END IF
     AdvertisementAreaView__m_addDomNodeInterfaces_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementAreaView__m_view_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_addDomNodeInterfaces_0((this))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_addDomNodeInterfaces_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            AdvertisementAreaView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        AdvertisementAreaView__m_view_0 = HttpStoreComponentView__m_view_0((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(AdvertisementAreaView__uget_logUtil((this)), jgetf_EXCEPTION(AdvertisementAreaView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(AdvertisementAreaView__uget_logUtil((this)), jgetf_EXCEPTION(AdvertisementAreaView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    AdvertisementAreaView__m_view_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 AdvertisementAreaView__m_view_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             AdvertisementAreaView__m_view_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AdvertisementAreaView__m_view_0 = 0
-        EXIT FUNCTION
-    END IF
     AdvertisementAreaView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION

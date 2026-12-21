@@ -44,17 +44,17 @@ FUNCTION SearchRequest__init_6&& (this AS _INTEGER64, p_storeFront AS _INTEGER64
     l_contentType = p_contentType
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    jdis = AbContext__init_2((this), (l_propertiesHashMap), (l_pageContext))
-    IF (jexc <> 0) THEN
-        SearchRequest__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SearchRequest__initFields((this))
-    jdis = SearchRequest__uset_storeFront((this), (l_storeFront))
-    jdis = SearchRequest__uset_searchParams((this), (l_searchParams))
-    jdis = SearchRequest__uset_xslFile((this), (l_xslFile))
-    jdis = SearchRequest__uset_pageName((this), SearchRequest__uget_pageName((this)))
-    jdis = SearchRequest__uset_contentType((this), (l_contentType))
+        jdis = AbContext__init_2((this), (l_propertiesHashMap), (l_pageContext))
+        IF (jexc <> 0) THEN
+            SearchRequest__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SearchRequest__initFields((this))
+        jdis = SearchRequest__uset_storeFront((this), (l_storeFront))
+        jdis = SearchRequest__uset_searchParams((this), (l_searchParams))
+        jdis = SearchRequest__uset_xslFile((this), (l_xslFile))
+        jdis = SearchRequest__uset_pageName((this), SearchRequest__uget_pageName((this)))
+        jdis = SearchRequest__uset_contentType((this), (l_contentType))
     SearchRequest__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,73 +73,73 @@ END FUNCTION
 FUNCTION SearchRequest__m_setStoreFront_1__pO&& (this AS _INTEGER64, p_storeFront AS _INTEGER64)
     DIM l_storeFront AS _INTEGER64
     l_storeFront = p_storeFront
-    jdis = SearchRequest__uset_storeFront((this), (l_storeFront))
+        jdis = SearchRequest__uset_storeFront((this), (l_storeFront))
     SearchRequest__m_setStoreFront_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_setParams_1__pO&& (this AS _INTEGER64, p_searchParams AS _INTEGER64)
     DIM l_searchParams AS _INTEGER64
     l_searchParams = p_searchParams
-    jdis = SearchRequest__uset_searchParams((this), (l_searchParams))
+        jdis = SearchRequest__uset_searchParams((this), (l_searchParams))
     SearchRequest__m_setParams_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_setXslFile_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = SearchRequest__uset_xslFile((this), (l_value))
+        jdis = SearchRequest__uset_xslFile((this), (l_value))
     SearchRequest__m_setXslFile_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_setFileBaseName_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = SearchRequest__uset_pageName((this), (l_value))
+        jdis = SearchRequest__uset_pageName((this), (l_value))
     SearchRequest__m_setFileBaseName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_setContentType_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = SearchRequest__uset_contentType((this), (l_value))
+        jdis = SearchRequest__uset_contentType((this), (l_value))
     SearchRequest__m_setContentType_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_getStoreFront_0&& (this AS _INTEGER64)
-    SearchRequest__m_getStoreFront_0 = SearchRequest__uget_storeFront((this))
-    EXIT FUNCTION
+        SearchRequest__m_getStoreFront_0 = SearchRequest__uget_storeFront((this))
+        EXIT FUNCTION
     SearchRequest__m_getStoreFront_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_getParams_0&& (this AS _INTEGER64)
-    SearchRequest__m_getParams_0 = SearchRequest__uget_searchParams((this))
-    EXIT FUNCTION
+        SearchRequest__m_getParams_0 = SearchRequest__uget_searchParams((this))
+        EXIT FUNCTION
     SearchRequest__m_getParams_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_getXslFile_0&& (this AS _INTEGER64)
-    SearchRequest__m_getXslFile_0 = SearchRequest__uget_xslFile((this))
-    EXIT FUNCTION
+        SearchRequest__m_getXslFile_0 = SearchRequest__uget_xslFile((this))
+        EXIT FUNCTION
     SearchRequest__m_getXslFile_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_getFileBaseName_0&& (this AS _INTEGER64)
-    SearchRequest__m_getFileBaseName_0 = SearchRequest__uget_pageName((this))
-    EXIT FUNCTION
+        SearchRequest__m_getFileBaseName_0 = SearchRequest__uget_pageName((this))
+        EXIT FUNCTION
     SearchRequest__m_getFileBaseName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_getContentType_0&& (this AS _INTEGER64)
-    SearchRequest__m_getContentType_0 = SearchRequest__uget_contentType((this))
-    EXIT FUNCTION
+        SearchRequest__m_getContentType_0 = SearchRequest__uget_contentType((this))
+        EXIT FUNCTION
     SearchRequest__m_getContentType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SearchRequest__m_getFileBaseNameNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    SearchRequest__m_getFileBaseNameNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
-    EXIT FUNCTION
+        SearchRequest__m_getFileBaseNameNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), SearchData__sget_FILENAME, jm_getFileBaseName_0((this)))
+        EXIT FUNCTION
     SearchRequest__m_getFileBaseNameNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

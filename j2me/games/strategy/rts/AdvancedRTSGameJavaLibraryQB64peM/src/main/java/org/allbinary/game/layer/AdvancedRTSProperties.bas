@@ -33,15 +33,15 @@ FUNCTION AdvancedRTSProperties__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AdvancedRTSProperties__s_createPropertiesSimulated_0&&
     jdis = AdvancedRTSProperties__clinit
-    AdvancedRTSProperties__s_createPropertiesSimulated_0 = AdvancedRTSProperties__new_4(NoShakeAnimationListener__sget_NO_SHAKE_ANIMATION_LISTENER, AllBinaryNoVibration__sget_NO_VIBRATION, 0, WaypointBehaviorBase__new_0)
-    EXIT FUNCTION
+        AdvancedRTSProperties__s_createPropertiesSimulated_0 = AdvancedRTSProperties__new_4(NoShakeAnimationListener__sget_NO_SHAKE_ANIMATION_LISTENER, AllBinaryNoVibration__sget_NO_VIBRATION, 0, WaypointBehaviorBase__new_0)
+        EXIT FUNCTION
     AdvancedRTSProperties__s_createPropertiesSimulated_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvancedRTSProperties__s_createProperties_0&&
     jdis = AdvancedRTSProperties__clinit
-    AdvancedRTSProperties__s_createProperties_0 = AdvancedRTSProperties__new_4(ShakeAnimationListenerFactory__s_getInstance_0, AllBinaryVibration__s_getInstance_0, ji((jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0))) * 100)), WaypointBehaviorBase__new_0)
-    EXIT FUNCTION
+        AdvancedRTSProperties__s_createProperties_0 = AdvancedRTSProperties__new_4(ShakeAnimationListenerFactory__s_getInstance_0, AllBinaryVibration__s_getInstance_0, ji((jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0))) * 100)), WaypointBehaviorBase__new_0)
+        EXIT FUNCTION
     AdvancedRTSProperties__s_createProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,10 +60,10 @@ FUNCTION AdvancedRTSProperties__init_4&& (this AS _INTEGER64, p_shakeListener AS
         EXIT FUNCTION
     END IF
     jdis = AdvancedRTSProperties__initFields((this))
-    jdis = AdvancedRTSProperties__uset_shakeListener((this), (l_shakeListener))
-    jdis = AdvancedRTSProperties__uset_vibration((this), (l_vibration))
-    jdis = AdvancedRTSProperties__uset_duration((this), (l_duration))
-    jdis = AdvancedRTSProperties__uset_waypointBehaviorBase((this), (l_waypointBehaviorBase))
+        jdis = AdvancedRTSProperties__uset_shakeListener((this), (l_shakeListener))
+        jdis = AdvancedRTSProperties__uset_vibration((this), (l_vibration))
+        jdis = AdvancedRTSProperties__uset_duration((this), (l_duration))
+        jdis = AdvancedRTSProperties__uset_waypointBehaviorBase((this), (l_waypointBehaviorBase))
     AdvancedRTSProperties__init_4 = 0
     EXIT FUNCTION
 END FUNCTION

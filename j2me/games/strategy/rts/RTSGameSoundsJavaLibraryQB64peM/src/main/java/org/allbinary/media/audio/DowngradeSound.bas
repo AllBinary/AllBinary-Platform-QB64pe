@@ -43,12 +43,12 @@ FUNCTION DowngradeSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DowngradeSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/downgrade.wav"))
-    IF (jexc <> 0) THEN
-        DowngradeSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DowngradeSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/downgrade.wav"))
+        IF (jexc <> 0) THEN
+            DowngradeSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DowngradeSound__initFields((this))
     DowngradeSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION DowngradeSound__new_0&&
 END FUNCTION
 FUNCTION DowngradeSound__s_getInstance_0&&
     jdis = DowngradeSound__clinit
-    DowngradeSound__s_getInstance_0 = DowngradeSound__sget_soundInterface
-    EXIT FUNCTION
+        DowngradeSound__s_getInstance_0 = DowngradeSound__sget_soundInterface
+        EXIT FUNCTION
     DowngradeSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

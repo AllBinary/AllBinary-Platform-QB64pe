@@ -31,12 +31,12 @@ FUNCTION HealLayer__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealLayer__init_0&& (this AS _INTEGER64)
-    jdis = AllBinaryLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), ViewPosition__s_getInstanceD_0)
-    IF (jexc <> 0) THEN
-        HealLayer__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HealLayer__initFields((this))
+        jdis = AllBinaryLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), ViewPosition__s_getInstanceD_0)
+        IF (jexc <> 0) THEN
+            HealLayer__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HealLayer__initFields((this))
     HealLayer__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,19 +61,19 @@ END FUNCTION
 FUNCTION HealLayer__m_visit_1__pO&& (this AS _INTEGER64, p_healthInterface AS _INTEGER64)
     DIM l_healthInterface AS _INTEGER64
     l_healthInterface = p_healthInterface
-    IF (jm_isAlive_0((l_healthInterface)) <> 0) THEN
-        jdis = jm_healMax_0((l_healthInterface))
-        IF (jexc <> 0) THEN
-            HealLayer__m_visit_1__pO = 0
-            EXIT FUNCTION
+        IF (jm_isAlive_0((l_healthInterface)) <> 0) THEN
+            jdis = jm_healMax_0((l_healthInterface))
+            IF (jexc <> 0) THEN
+                HealLayer__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_putF_3__hSOS(HealLayer__uget_logUtil((this)), jr_str("Heal attempt on dead: Does not currently occur"), (this), jr_str("visit"))
+            IF (jexc <> 0) THEN
+                HealLayer__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jm_putF_3__hSOS(HealLayer__uget_logUtil((this)), jr_str("Heal attempt on dead: Does not currently occur"), (this), jr_str("visit"))
-        IF (jexc <> 0) THEN
-            HealLayer__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     HealLayer__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

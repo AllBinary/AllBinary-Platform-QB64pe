@@ -66,8 +66,8 @@ FUNCTION VectorUtil__new_0&&
 END FUNCTION
 FUNCTION VectorUtil__s_getInstance_0&&
     jdis = VectorUtil__clinit
-    VectorUtil__s_getInstance_0 = VectorUtil__sget_instance
-    EXIT FUNCTION
+        VectorUtil__s_getInstance_0 = VectorUtil__sget_instance
+        EXIT FUNCTION
     VectorUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,9 +75,9 @@ FUNCTION VectorUtil__m_getSize_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGE
     DIM l_anyType AS _INTEGER64
     DIM l_vector AS _INTEGER64
     l_anyType = p_anyType
-    l_vector = l_anyType
-    VectorUtil__m_getSize_1__pO = jm_size_0((l_vector))
-    EXIT FUNCTION
+        l_vector = l_anyType
+        VectorUtil__m_getSize_1__pO = jm_size_0((l_vector))
+        EXIT FUNCTION
     VectorUtil__m_getSize_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,9 +87,9 @@ FUNCTION VectorUtil__m_elementAt_2__pOI&& (this AS _INTEGER64, p_anyType AS _INT
     DIM l_vector AS _INTEGER64
     l_anyType = p_anyType
     l_index = p_index
-    l_vector = l_anyType
-    VectorUtil__m_elementAt_2__pOI = jm_elementAt_1__hI((l_vector), (l_index))
-    EXIT FUNCTION
+        l_vector = l_anyType
+        VectorUtil__m_elementAt_2__pOI = jm_elementAt_1__hI((l_vector), (l_index))
+        EXIT FUNCTION
     VectorUtil__m_elementAt_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION

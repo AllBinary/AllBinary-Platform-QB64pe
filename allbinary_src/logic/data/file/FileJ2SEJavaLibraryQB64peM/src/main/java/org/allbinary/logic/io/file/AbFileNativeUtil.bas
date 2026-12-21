@@ -55,8 +55,8 @@ FUNCTION AbFileNativeUtil__s_get_1__pO&& (p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     jdis = AbFileNativeUtil__clinit
     l_file = p_file
-    AbFileNativeUtil__s_get_1__pO = jm_getFile_0((l_file))
-    EXIT FUNCTION
+        AbFileNativeUtil__s_get_1__pO = jm_getFile_0((l_file))
+        EXIT FUNCTION
     AbFileNativeUtil__s_get_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

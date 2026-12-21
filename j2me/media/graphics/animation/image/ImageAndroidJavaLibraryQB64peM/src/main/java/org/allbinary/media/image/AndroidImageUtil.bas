@@ -66,8 +66,8 @@ FUNCTION AndroidImageUtil__new_0&&
 END FUNCTION
 FUNCTION AndroidImageUtil__s_getInstance_0&&
     jdis = AndroidImageUtil__clinit
-    AndroidImageUtil__s_getInstance_0 = AndroidImageUtil__sget_instance
-    EXIT FUNCTION
+        AndroidImageUtil__s_getInstance_0 = AndroidImageUtil__sget_instance
+        EXIT FUNCTION
     AndroidImageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,26 +79,26 @@ FUNCTION AndroidImageUtil__m_paintBitmap_3__pOOO&& (this AS _INTEGER64, p_bitmap
     l_bitmap = p_bitmap
     l_originalBitmap = p_originalBitmap
     l_paint = p_paint
-    jdis = jm_eraseColor_1__hU((l_bitmap), Color__sget_TRANSPARENT)
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_paintBitmap_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_canvas = Canvas__new_0
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_paintBitmap_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setBitmap_1__hO((l_canvas), (l_bitmap))
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_paintBitmap_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawBitmap_4__hODDO((l_canvas), (l_originalBitmap), jd(0.0#), jd(0.0#), (l_paint))
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_paintBitmap_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_eraseColor_1__hU((l_bitmap), Color__sget_TRANSPARENT)
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_paintBitmap_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_canvas = Canvas__new_0
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_paintBitmap_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setBitmap_1__hO((l_canvas), (l_bitmap))
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_paintBitmap_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawBitmap_4__hODDO((l_canvas), (l_originalBitmap), jd(0.0#), jd(0.0#), (l_paint))
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_paintBitmap_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     AndroidImageUtil__m_paintBitmap_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,23 +112,23 @@ FUNCTION AndroidImageUtil__m_paint_3__pOOO&& (this AS _INTEGER64, p_image AS _IN
     l_image = p_image
     l_originalImage = p_originalImage
     l_paint = p_paint
-    l_androidImage = l_image
-    jdis = jm_eraseColor_1__hU(jm_getBitmap_0((l_androidImage)), Color__sget_TRANSPARENT)
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_paint_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_canvas = jm_getCanvas_0((l_androidImage))
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_paint_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_originalAndroidImage = l_originalImage
-    jdis = jm_drawBitmap_4__hUDDO((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_paint_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        l_androidImage = l_image
+        jdis = jm_eraseColor_1__hU(jm_getBitmap_0((l_androidImage)), Color__sget_TRANSPARENT)
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_paint_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_canvas = jm_getCanvas_0((l_androidImage))
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_paint_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_originalAndroidImage = l_originalImage
+        jdis = jm_drawBitmap_4__hUDDO((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_paint_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     AndroidImageUtil__m_paint_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -144,28 +144,28 @@ FUNCTION AndroidImageUtil__m_rotate_4__pOOOO&& (this AS _INTEGER64, p_image AS _
     l_originalImage = p_originalImage
     l_matrix = p_matrix
     l_paint = p_paint
-    l_androidImage = l_image
-    jdis = jm_eraseColor_1__hU(jm_getBitmap_0((l_androidImage)), Color__sget_TRANSPARENT)
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_rotate_4__pOOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_canvas = jm_getCanvas_0((l_androidImage))
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_rotate_4__pOOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_concat_1__hO((l_canvas), (l_matrix))
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_rotate_4__pOOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_originalAndroidImage = l_originalImage
-    jdis = jm_drawBitmap_4__hUDDO((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
-    IF (jexc <> 0) THEN
-        AndroidImageUtil__m_rotate_4__pOOOO = 0
-        EXIT FUNCTION
-    END IF
+        l_androidImage = l_image
+        jdis = jm_eraseColor_1__hU(jm_getBitmap_0((l_androidImage)), Color__sget_TRANSPARENT)
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_rotate_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_canvas = jm_getCanvas_0((l_androidImage))
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_rotate_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_concat_1__hO((l_canvas), (l_matrix))
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_rotate_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_originalAndroidImage = l_originalImage
+        jdis = jm_drawBitmap_4__hUDDO((l_canvas), jm_getBitmap_0((l_originalAndroidImage)), jd(0.0#), jd(0.0#), (l_paint))
+        IF (jexc <> 0) THEN
+            AndroidImageUtil__m_rotate_4__pOOOO = 0
+            EXIT FUNCTION
+        END IF
     AndroidImageUtil__m_rotate_4__pOOOO = 0
     EXIT FUNCTION
 END FUNCTION

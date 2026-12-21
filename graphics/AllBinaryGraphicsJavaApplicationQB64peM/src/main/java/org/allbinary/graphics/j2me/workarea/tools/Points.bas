@@ -38,11 +38,11 @@ FUNCTION Points__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Points__initFields((this))
-    jdis = Points__uset_pointVector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        Points__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Points__uset_pointVector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            Points__init_0 = 0
+            EXIT FUNCTION
+        END IF
     Points__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,45 +59,45 @@ FUNCTION Points__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(Points__uget_pointVector((this)))
-    IF (jexc <> 0) THEN
-        Points__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(Points__uget_pointVector((this)))
+        IF (jexc <> 0) THEN
+            Points__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     Points__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points__m_getPoints_0&& (this AS _INTEGER64)
-    Points__m_getPoints_0 = Points__uget_pointVector((this))
-    EXIT FUNCTION
+        Points__m_getPoints_0 = Points__uget_pointVector((this))
+        EXIT FUNCTION
     Points__m_getPoints_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points__m_addPoints_1__pO&& (this AS _INTEGER64, p_vector AS _INTEGER64)
     DIM l_vector AS _INTEGER64
     l_vector = p_vector
-    jdis = jm_addAll2_1__hO(Points__uget_pointVector((this)), (l_vector))
-    IF (jexc <> 0) THEN
-        Points__m_addPoints_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addAll2_1__hO(Points__uget_pointVector((this)), (l_vector))
+        IF (jexc <> 0) THEN
+            Points__m_addPoints_1__pO = 0
+            EXIT FUNCTION
+        END IF
     Points__m_addPoints_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points__m_isValid_0&& (this AS _INTEGER64)
-    IF (jm_size_0(Points__uget_pointVector((this))) > 1) THEN
-        Points__m_isValid_0 = 1
-        EXIT FUNCTION
-    ELSE
-        Points__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_size_0(Points__uget_pointVector((this))) > 1) THEN
+            Points__m_isValid_0 = 1
+            EXIT FUNCTION
+        ELSE
+            Points__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
     Points__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Points__m_getSize_0&& (this AS _INTEGER64)
-    Points__m_getSize_0 = jm_size_0(Points__uget_pointVector((this)))
-    EXIT FUNCTION
+        Points__m_getSize_0 = jm_size_0(Points__uget_pointVector((this)))
+        EXIT FUNCTION
     Points__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION

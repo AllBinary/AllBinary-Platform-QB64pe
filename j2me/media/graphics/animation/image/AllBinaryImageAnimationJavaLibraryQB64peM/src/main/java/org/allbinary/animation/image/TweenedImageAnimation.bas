@@ -47,21 +47,21 @@ FUNCTION TweenedImageAnimation__init_5&& (this AS _INTEGER64, p_image AS _INTEGE
     l_dy = p_dy
     l_totalFrames = p_totalFrames
     l_animationBehavior = p_animationBehavior
-    jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TweenedImageAnimation__initFields((this))
-    jdis = TweenedImageAnimation__uset_image((this), (l_image))
-    jdis = TweenedImageAnimation__uset_dx((this), (l_dx))
-    jdis = TweenedImageAnimation__uset_dy((this), (l_dy))
-    jdis = TweenedImageAnimation__uset_totalFrames((this), (l_totalFrames))
-    jdis = TweenedImageAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(TweenedImageAnimation__uget_totalFrames((this))))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__init_5 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TweenedImageAnimation__initFields((this))
+        jdis = TweenedImageAnimation__uset_image((this), (l_image))
+        jdis = TweenedImageAnimation__uset_dx((this), (l_dx))
+        jdis = TweenedImageAnimation__uset_dy((this), (l_dy))
+        jdis = TweenedImageAnimation__uset_totalFrames((this), (l_totalFrames))
+        jdis = TweenedImageAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(TweenedImageAnimation__uget_totalFrames((this))))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__init_5 = 0
+            EXIT FUNCTION
+        END IF
     TweenedImageAnimation__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,49 +78,49 @@ FUNCTION TweenedImageAnimation__new_5&& (p_image AS _INTEGER64, p_dx AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_getAnimationSize_0&& (this AS _INTEGER64)
-    TweenedImageAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
-    EXIT FUNCTION
+        TweenedImageAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
+        EXIT FUNCTION
     TweenedImageAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-    jdis = jm_next_0(TweenedImageAnimation__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__m_nextFrame_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_next_0(TweenedImageAnimation__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     TweenedImageAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_previousFrame_0&& (this AS _INTEGER64)
-    jdis = jm_previous_0(TweenedImageAnimation__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__m_previousFrame_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_previous_0(TweenedImageAnimation__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__m_previousFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     TweenedImageAnimation__m_previousFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jm_setIndex_1__hI(TweenedImageAnimation__uget_circularIndexUtil((this)), (l_index))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setIndex_1__hI(TweenedImageAnimation__uget_circularIndexUtil((this)), (l_index))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
     TweenedImageAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_getFrame_0&& (this AS _INTEGER64)
-    TweenedImageAnimation__m_getFrame_0 = jm_getIndex_0(TweenedImageAnimation__uget_circularIndexUtil((this)))
-    EXIT FUNCTION
+        TweenedImageAnimation__m_getFrame_0 = jm_getIndex_0(TweenedImageAnimation__uget_circularIndexUtil((this)))
+        EXIT FUNCTION
     TweenedImageAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_getSize_0&& (this AS _INTEGER64)
-    TweenedImageAnimation__m_getSize_0 = TweenedImageAnimation__uget_totalFrames((this))
-    EXIT FUNCTION
+        TweenedImageAnimation__m_getSize_0 = TweenedImageAnimation__uget_totalFrames((this))
+        EXIT FUNCTION
     TweenedImageAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,8 +131,8 @@ FUNCTION TweenedImageAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_seq
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_getSequence_0&& (this AS _INTEGER64)
-    TweenedImageAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
-    EXIT FUNCTION
+        TweenedImageAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
+        EXIT FUNCTION
     TweenedImageAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -146,36 +146,36 @@ FUNCTION TweenedImageAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graph
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    l_frame = jm_getFrame_0((this))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    l_currentX = ji((TweenedImageAnimation__uget_dx((this)) * l_frame))
-    l_currentY = ji((TweenedImageAnimation__uget_dy((this)) * l_frame))
-    jdis = jm_drawImage_4__hOIII((l_graphics), TweenedImageAnimation__uget_image((this)), ji((l_x + l_currentX)), ji((l_y + l_currentY)), TweenedImageAnimation__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        l_frame = jm_getFrame_0((this))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        l_currentX = ji((TweenedImageAnimation__uget_dx((this)) * l_frame))
+        l_currentY = ji((TweenedImageAnimation__uget_dy((this)) * l_frame))
+        jdis = jm_drawImage_4__hOIII((l_graphics), TweenedImageAnimation__uget_image((this)), ji((l_x + l_currentX)), ji((l_y + l_currentY)), TweenedImageAnimation__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     TweenedImageAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_close_0&& (this AS _INTEGER64)
-    jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, TweenedImageAnimation__uget_image((this)))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__m_close_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, TweenedImageAnimation__uget_image((this)))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__m_close_0 = 0
+            EXIT FUNCTION
+        END IF
     TweenedImageAnimation__m_close_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TweenedImageAnimation__m_finalize_0&& (this AS _INTEGER64)
-    jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, TweenedImageAnimation__uget_image((this)))
-    IF (jexc <> 0) THEN
-        TweenedImageAnimation__m_finalize_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_disposeImage_1__hO(DisposalUtil__s_getInstance_0, TweenedImageAnimation__uget_image((this)))
+        IF (jexc <> 0) THEN
+            TweenedImageAnimation__m_finalize_0 = 0
+            EXIT FUNCTION
+        END IF
     TweenedImageAnimation__m_finalize_0 = 0
     EXIT FUNCTION
 END FUNCTION

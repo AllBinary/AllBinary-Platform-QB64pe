@@ -48,18 +48,18 @@ FUNCTION UserEmailConfiguration__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UserEmailConfiguration__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(UserEmailConfiguration__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(UserEmailConfiguration__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                UserEmailConfiguration__init_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_setUserEmailEventsConfigurationInterface_1__hO((this), UserEmailEventsConfiguration__new_0)
         IF (jexc <> 0) THEN
             UserEmailConfiguration__init_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_setUserEmailEventsConfigurationInterface_1__hO((this), UserEmailEventsConfiguration__new_0)
-    IF (jexc <> 0) THEN
-        UserEmailConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
     UserEmailConfiguration__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,18 +84,18 @@ FUNCTION UserEmailConfiguration__init_1&& (this AS _INTEGER64, p_hashMap AS _INT
         EXIT FUNCTION
     END IF
     jdis = UserEmailConfiguration__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(UserEmailConfiguration__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(UserEmailConfiguration__uget_logUtil((this)), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(UserEmailConfiguration__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                UserEmailConfiguration__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_setUserEmailEventsConfigurationInterface_1__hO((this), UserEmailEventsConfiguration__new_1((l_hashMap)))
         IF (jexc <> 0) THEN
             UserEmailConfiguration__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_setUserEmailEventsConfigurationInterface_1__hO((this), UserEmailEventsConfiguration__new_1((l_hashMap)))
-    IF (jexc <> 0) THEN
-        UserEmailConfiguration__init_1 = 0
-        EXIT FUNCTION
-    END IF
     UserEmailConfiguration__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,15 +112,15 @@ FUNCTION UserEmailConfiguration__new_1&& (p_hashMap AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailConfiguration__m_getUserEmailEventsConfigurationInterface_0&& (this AS _INTEGER64)
-    UserEmailConfiguration__m_getUserEmailEventsConfigurationInterface_0 = UserEmailConfiguration__uget_userEmailEventsConfigurationInterface((this))
-    EXIT FUNCTION
+        UserEmailConfiguration__m_getUserEmailEventsConfigurationInterface_0 = UserEmailConfiguration__uget_userEmailEventsConfigurationInterface((this))
+        EXIT FUNCTION
     UserEmailConfiguration__m_getUserEmailEventsConfigurationInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailConfiguration__m_setUserEmailEventsConfigurationInterface_1__pO&& (this AS _INTEGER64, p_userEmailEventsConfigurationInterface AS _INTEGER64)
     DIM l_userEmailEventsConfigurationInterface AS _INTEGER64
     l_userEmailEventsConfigurationInterface = p_userEmailEventsConfigurationInterface
-    jdis = UserEmailConfiguration__uset_userEmailEventsConfigurationInterface((this), (l_userEmailEventsConfigurationInterface))
+        jdis = UserEmailConfiguration__uset_userEmailEventsConfigurationInterface((this), (l_userEmailEventsConfigurationInterface))
     UserEmailConfiguration__m_setUserEmailEventsConfigurationInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

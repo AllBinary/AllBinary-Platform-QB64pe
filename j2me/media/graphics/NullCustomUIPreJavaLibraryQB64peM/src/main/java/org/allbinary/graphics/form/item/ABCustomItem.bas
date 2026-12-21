@@ -31,15 +31,15 @@ FUNCTION ABCustomItem__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ABCustomItem__s_getNullInstance_0&&
     jdis = ABCustomItem__clinit
-    IF (ABCustomItem__sget_NULL_CUSTOM_ITEM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0)))
-        IF (jexc <> 0) THEN
-            ABCustomItem__s_getNullInstance_0 = 0
-            EXIT FUNCTION
+        IF (ABCustomItem__sget_NULL_CUSTOM_ITEM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = ABCustomItem__sset_NULL_CUSTOM_ITEM(ABCustomItem__new_3(jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_BLACK(BasicColorFactory__s_getInstance_0), jgetf_WHITE(BasicColorFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                ABCustomItem__s_getNullInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    ABCustomItem__s_getNullInstance_0 = ABCustomItem__sget_NULL_CUSTOM_ITEM
-    EXIT FUNCTION
+        ABCustomItem__s_getNullInstance_0 = ABCustomItem__sget_NULL_CUSTOM_ITEM
+        EXIT FUNCTION
     ABCustomItem__s_getNullInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,14 +98,14 @@ FUNCTION ABCustomItem__m_paintUnselected_3__pOII&& (this AS _INTEGER64, p_graphi
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomItem__m_isFocusable_0&& (this AS _INTEGER64)
-    ABCustomItem__m_isFocusable_0 = 0
-    EXIT FUNCTION
+        ABCustomItem__m_isFocusable_0 = 0
+        EXIT FUNCTION
     ABCustomItem__m_isFocusable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomItem__m_getLabel_0&& (this AS _INTEGER64)
-    ABCustomItem__m_getLabel_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ABCustomItem__m_getLabel_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     ABCustomItem__m_getLabel_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -116,8 +116,8 @@ FUNCTION ABCustomItem__m_setLabel_1__pS&& (this AS _INTEGER64, p_label AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomItem__m_getHeight_0&& (this AS _INTEGER64)
-    ABCustomItem__m_getHeight_0 = 0
-    EXIT FUNCTION
+        ABCustomItem__m_getHeight_0 = 0
+        EXIT FUNCTION
     ABCustomItem__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -128,8 +128,8 @@ FUNCTION ABCustomItem__m_setHeight_1__pI&& (this AS _INTEGER64, p_height AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomItem__m_getValue_0&& (this AS _INTEGER64)
-    ABCustomItem__m_getValue_0 = jd(0.0#)
-    EXIT FUNCTION
+        ABCustomItem__m_getValue_0 = jd(0.0#)
+        EXIT FUNCTION
     ABCustomItem__m_getValue_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -140,14 +140,14 @@ FUNCTION ABCustomItem__m_setValue_1__pD&& (this AS _INTEGER64, p_value AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomItem__m_getMinimumWidth_0&& (this AS _INTEGER64)
-    ABCustomItem__m_getMinimumWidth_0 = 0
-    EXIT FUNCTION
+        ABCustomItem__m_getMinimumWidth_0 = 0
+        EXIT FUNCTION
     ABCustomItem__m_getMinimumWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABCustomItem__m_getMinimumHeight_0&& (this AS _INTEGER64)
-    ABCustomItem__m_getMinimumHeight_0 = 0
-    EXIT FUNCTION
+        ABCustomItem__m_getMinimumHeight_0 = 0
+        EXIT FUNCTION
     ABCustomItem__m_getMinimumHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION

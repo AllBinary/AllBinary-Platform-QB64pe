@@ -77,16 +77,16 @@ FUNCTION GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO&& (th
     DIM l_geographicMap AS _INTEGER64
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMap = p_geographicMap
-    l_geographicMapCellPosition = GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this))
-    IF (l_geographicMapCellPosition <> GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition((this))) THEN
-        jdis = GeographicMapCellPositionTracking__uset_currentCellType((this), jm_getCellTypeAt_1__hO((l_geographicMap), (l_geographicMapCellPosition)))
-        IF (jexc <> 0) THEN
-            GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO = 0
-            EXIT FUNCTION
+        l_geographicMapCellPosition = GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this))
+        IF (l_geographicMapCellPosition <> GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition((this))) THEN
+            jdis = GeographicMapCellPositionTracking__uset_currentCellType((this), jm_getCellTypeAt_1__hO((l_geographicMap), (l_geographicMapCellPosition)))
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO = GeographicMapCellPositionTracking__uget_currentCellType((this))
-    EXIT FUNCTION
+        GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO = GeographicMapCellPositionTracking__uget_currentCellType((this))
+        EXIT FUNCTION
     GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,53 +97,53 @@ FUNCTION GeographicMapCellPositionTracking__m_updateStart_2__pOO&& (this AS _INT
     DIM l_geographicMapInterface AS _INTEGER64
     l_gameCanvasInterface = p_gameCanvasInterface
     l_layer = p_layer
-    IF (l_gameCanvasInterface <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) THEN
-        l_geographicMapCompositeInterface = jm_getLayerManager_0((l_gameCanvasInterface))
-        IF (jexc <> 0) THEN
-            GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
-            EXIT FUNCTION
+        IF (l_gameCanvasInterface <> SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION) THEN
+            l_geographicMapCompositeInterface = jm_getLayerManager_0((l_gameCanvasInterface))
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = GeographicMapCellPositionTracking__uset_newGeographicMapCellPosition((this), jm_getCellPositionAtXY_2__hII((l_geographicMapInterface), ji((jm_getXP_0((l_layer)) + jm_getHalfWidth_0((l_layer)))), ji((jm_getYP_0((l_layer)) + jm_getHalfHeight_0((l_layer))))))
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+            IF (GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition((this)) <> GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this))) THEN
+                jdis = GeographicMapCellPositionTracking__uset_currentGeographicMapCellPosition((this), GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition((this)))
+                GeographicMapCellPositionTracking__m_updateStart_2__pOO = 1
+                EXIT FUNCTION
+            END IF
         END IF
-        l_geographicMapInterface = jr_aget(jm_getGeographicMapInterface_0((l_geographicMapCompositeInterface)), 0)
-        IF (jexc <> 0) THEN
-            GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = GeographicMapCellPositionTracking__uset_newGeographicMapCellPosition((this), jm_getCellPositionAtXY_2__hII((l_geographicMapInterface), ji((jm_getXP_0((l_layer)) + jm_getHalfWidth_0((l_layer)))), ji((jm_getYP_0((l_layer)) + jm_getHalfHeight_0((l_layer))))))
-        IF (jexc <> 0) THEN
-            GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-        IF (GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition((this)) <> GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this))) THEN
-            jdis = GeographicMapCellPositionTracking__uset_currentGeographicMapCellPosition((this), GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition((this)))
-            GeographicMapCellPositionTracking__m_updateStart_2__pOO = 1
-            EXIT FUNCTION
-        END IF
-    END IF
-    GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
-    EXIT FUNCTION
+        GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
+        EXIT FUNCTION
     GeographicMapCellPositionTracking__m_updateStart_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionTracking__m_updateEnd_0&& (this AS _INTEGER64)
-    IF (GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this)) <> GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition((this))) THEN
-        jdis = GeographicMapCellPositionTracking__uset_previousGeographicMapCellPosition((this), GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this)))
-        GeographicMapCellPositionTracking__m_updateEnd_0 = 1
+        IF (GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this)) <> GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition((this))) THEN
+            jdis = GeographicMapCellPositionTracking__uset_previousGeographicMapCellPosition((this), GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this)))
+            GeographicMapCellPositionTracking__m_updateEnd_0 = 1
+            EXIT FUNCTION
+        END IF
+        GeographicMapCellPositionTracking__m_updateEnd_0 = 0
         EXIT FUNCTION
-    END IF
-    GeographicMapCellPositionTracking__m_updateEnd_0 = 0
-    EXIT FUNCTION
     GeographicMapCellPositionTracking__m_updateEnd_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionTracking__m_getPreviousGeographicMapCellPosition_0&& (this AS _INTEGER64)
-    GeographicMapCellPositionTracking__m_getPreviousGeographicMapCellPosition_0 = GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition((this))
-    EXIT FUNCTION
+        GeographicMapCellPositionTracking__m_getPreviousGeographicMapCellPosition_0 = GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition((this))
+        EXIT FUNCTION
     GeographicMapCellPositionTracking__m_getPreviousGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionTracking__m_getCurrentGeographicMapCellPosition_0&& (this AS _INTEGER64)
-    GeographicMapCellPositionTracking__m_getCurrentGeographicMapCellPosition_0 = GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this))
-    EXIT FUNCTION
+        GeographicMapCellPositionTracking__m_getCurrentGeographicMapCellPosition_0 = GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition((this))
+        EXIT FUNCTION
     GeographicMapCellPositionTracking__m_getCurrentGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION

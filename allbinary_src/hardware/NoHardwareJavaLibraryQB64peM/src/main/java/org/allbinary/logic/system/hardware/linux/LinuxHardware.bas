@@ -55,162 +55,162 @@ END FUNCTION
 FUNCTION LinuxHardware__m_getMultimedia_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getMultimedia_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getMultimedia_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getMultimedia_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getBridge_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getBridge_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getBridge_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getBridge_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getCpu_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getCpu_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getCpu_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getCpu_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getEthernet_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getEthernet_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getEthernet_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getEthernet_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getFireWire_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getFireWire_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getFireWire_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getFireWire_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getHardDriveController_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getHardDriveController_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getHardDriveController_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getHardDriveController_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getHardDrive_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getHardDrive_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getHardDrive_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getHardDrive_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getMachineAccessControlAddress_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getMachineAccessControlAddress_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getMachineAccessControlAddress_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getMachineAccessControlAddress_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getMonitor_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getMonitor_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getMonitor_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getMonitor_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getUsb_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getUsb_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getUsb_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getUsb_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getVideo_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getVideo_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getVideo_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getVideo_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_getComponent_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LinuxHardware__m_getComponent_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LinuxHardware__m_getComponent_1__pI = 0
+            EXIT FUNCTION
+        END IF
     LinuxHardware__m_getComponent_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_toString_0&& (this AS _INTEGER64)
-    LinuxHardware__m_toString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        LinuxHardware__m_toString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     LinuxHardware__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_compareTo_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-    LinuxHardware__m_compareTo_1__pO = 1
-    EXIT FUNCTION
+        LinuxHardware__m_compareTo_1__pO = 1
+        EXIT FUNCTION
     LinuxHardware__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_difference_1__pO&& (this AS _INTEGER64, p_hardwareInterface AS _INTEGER64)
     DIM l_hardwareInterface AS _INTEGER64
     l_hardwareInterface = p_hardwareInterface
-    LinuxHardware__m_difference_1__pO = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
-    EXIT FUNCTION
+        LinuxHardware__m_difference_1__pO = jgetf_NULL_TABLE(StdUtil__s_getInstance_0)
+        EXIT FUNCTION
     LinuxHardware__m_difference_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LinuxHardware__m_isNextHardware_1__pS&& (this AS _INTEGER64, p_nextLine AS _INTEGER64)
     DIM l_nextLine AS _INTEGER64
     l_nextLine = p_nextLine
-    LinuxHardware__m_isNextHardware_1__pS = 0
-    EXIT FUNCTION
+        LinuxHardware__m_isNextHardware_1__pS = 0
+        EXIT FUNCTION
     LinuxHardware__m_isNextHardware_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

@@ -78,13 +78,13 @@ FUNCTION PressStartMenuPaintable__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = PressStartMenuPaintable__initFields((this))
-    IF (jm_isTouch_0(TouchScreenFactory__s_getInstance_0) <> 0) THEN
-        jdis = PressStartMenuPaintable__uset_startString((this), PressStartMenuPaintable__uget_PRESS_START((this)))
-    ELSEIF (AppletUtil__s_isAppletLoader_1__hO((this)) <> 0) THEN
-        jdis = PressStartMenuPaintable__uset_startString((this), PressStartMenuPaintable__uget_KEY_START((this)))
-    ELSE
-        jdis = PressStartMenuPaintable__uset_startString((this), PressStartMenuPaintable__uget_MENU_START((this)))
-    END IF
+        IF (jm_isTouch_0(TouchScreenFactory__s_getInstance_0) <> 0) THEN
+            jdis = PressStartMenuPaintable__uset_startString((this), PressStartMenuPaintable__uget_PRESS_START((this)))
+        ELSEIF (AppletUtil__s_isAppletLoader_1__hO((this)) <> 0) THEN
+            jdis = PressStartMenuPaintable__uset_startString((this), PressStartMenuPaintable__uget_KEY_START((this)))
+        ELSE
+            jdis = PressStartMenuPaintable__uset_startString((this), PressStartMenuPaintable__uget_MENU_START((this)))
+        END IF
     PressStartMenuPaintable__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -104,72 +104,72 @@ FUNCTION PressStartMenuPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER6
     DIM l_graphics AS _INTEGER64
     DIM l_font AS _INTEGER64
     l_graphics = p_graphics
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PressStartMenuPaintable__uset_beginWidth((this), (jishr(jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), PressStartMenuPaintable__uget_startString((this))), 1)))
-    IF (jexc <> 0) THEN
-        PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PressStartMenuPaintable__uset_line((this), ji(((ji((4 * MyFontProcessor__s_defaultCharWidth_1__hO((l_font))))) + (jishr(jm_getHeight_0((l_font)), 1)))))
-    IF (jexc <> 0) THEN
-        PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PressStartMenuPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_font = jm_getFont_0((l_graphics))
+        IF (jexc <> 0) THEN
+            PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PressStartMenuPaintable__uset_beginWidth((this), (jishr(jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), PressStartMenuPaintable__uget_startString((this))), 1)))
+        IF (jexc <> 0) THEN
+            PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PressStartMenuPaintable__uset_line((this), ji(((ji((4 * MyFontProcessor__s_defaultCharWidth_1__hO((l_font))))) + (jishr(jm_getHeight_0((l_font)), 1)))))
+        IF (jexc <> 0) THEN
+            PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PressStartMenuPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PressStartMenuPaintable__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PressStartMenuPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    IF (jm_isTimeTNT_0(PressStartMenuPaintable__uget_timeDelayHelper((this))) <> 0) THEN
+        IF (jm_isTimeTNT_0(PressStartMenuPaintable__uget_timeDelayHelper((this))) <> 0) THEN
+            IF (jm_isFlash_0((this)) <> 0) THEN
+                jdis = jm_setFlash_1__hZ((this), 0)
+                IF (jexc <> 0) THEN
+                    PressStartMenuPaintable__m_paint_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            ELSE
+                jdis = jm_setFlash_1__hZ((this), 1)
+                IF (jexc <> 0) THEN
+                    PressStartMenuPaintable__m_paint_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+        END IF
         IF (jm_isFlash_0((this)) <> 0) THEN
-            jdis = jm_setFlash_1__hZ((this), 0)
+            jdis = jm_process_1__hO(PressStartMenuPaintable__uget_myFontProcessor((this)), (l_graphics))
             IF (jexc <> 0) THEN
                 PressStartMenuPaintable__m_paint_1__pO = 0
                 EXIT FUNCTION
             END IF
-        ELSE
-            jdis = jm_setFlash_1__hZ((this), 1)
+            jdis = jm_drawString_4__hSIII((l_graphics), PressStartMenuPaintable__uget_startString((this)), ji((jm_getLastHalfWidth_0(PressStartMenuPaintable__uget_displayInfo((this))) - PressStartMenuPaintable__uget_beginWidth((this)))), ji((jm_getLastHeight_0(PressStartMenuPaintable__uget_displayInfo((this))) - PressStartMenuPaintable__uget_line((this)))), PressStartMenuPaintable__uget_anchor((this)))
             IF (jexc <> 0) THEN
                 PressStartMenuPaintable__m_paint_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-    END IF
-    IF (jm_isFlash_0((this)) <> 0) THEN
-        jdis = jm_process_1__hO(PressStartMenuPaintable__uget_myFontProcessor((this)), (l_graphics))
-        IF (jexc <> 0) THEN
-            PressStartMenuPaintable__m_paint_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_drawString_4__hSIII((l_graphics), PressStartMenuPaintable__uget_startString((this)), ji((jm_getLastHalfWidth_0(PressStartMenuPaintable__uget_displayInfo((this))) - PressStartMenuPaintable__uget_beginWidth((this)))), ji((jm_getLastHeight_0(PressStartMenuPaintable__uget_displayInfo((this))) - PressStartMenuPaintable__uget_line((this)))), PressStartMenuPaintable__uget_anchor((this)))
-        IF (jexc <> 0) THEN
-            PressStartMenuPaintable__m_paint_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     PressStartMenuPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PressStartMenuPaintable__m_setFlash_1__pZ&& (this AS _INTEGER64, p_flash AS _INTEGER64)
     DIM l_flash AS _INTEGER64
     l_flash = p_flash
-    jdis = PressStartMenuPaintable__uset_flash((this), (l_flash))
+        jdis = PressStartMenuPaintable__uset_flash((this), (l_flash))
     PressStartMenuPaintable__m_setFlash_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PressStartMenuPaintable__m_isFlash_0&& (this AS _INTEGER64)
-    PressStartMenuPaintable__m_isFlash_0 = PressStartMenuPaintable__uget_flash((this))
-    EXIT FUNCTION
+        PressStartMenuPaintable__m_isFlash_0 = PressStartMenuPaintable__uget_flash((this))
+        EXIT FUNCTION
     PressStartMenuPaintable__m_isFlash_0 = 0
     EXIT FUNCTION
 END FUNCTION

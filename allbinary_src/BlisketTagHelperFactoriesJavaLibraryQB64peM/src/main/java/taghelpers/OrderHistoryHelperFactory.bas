@@ -65,33 +65,33 @@ FUNCTION OrderHistoryHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, 
     DIM l_commonStrings AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    DO
-        OrderHistoryHelperFactory__m_getInstance_2__pOO = OrderHistoryHelper__new_2((l_hashMap), (l_pageContext))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
+        DO
+            OrderHistoryHelperFactory__m_getInstance_2__pOO = OrderHistoryHelper__new_2((l_hashMap), (l_pageContext))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(OrderHistoryHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            jdis = jm_put_4__hSOSU(OrderHistoryHelperFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-            IF (jexc <> 0) THEN
-                OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
+            OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     OrderHistoryHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

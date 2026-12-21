@@ -66,8 +66,8 @@ FUNCTION BaseImageLoadingProcessor__new_0&&
 END FUNCTION
 FUNCTION BaseImageLoadingProcessor__s_getInstance_0&&
     jdis = BaseImageLoadingProcessor__clinit
-    BaseImageLoadingProcessor__s_getInstance_0 = BaseImageLoadingProcessor__sget_instance
-    EXIT FUNCTION
+        BaseImageLoadingProcessor__s_getInstance_0 = BaseImageLoadingProcessor__sget_instance
+        EXIT FUNCTION
     BaseImageLoadingProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

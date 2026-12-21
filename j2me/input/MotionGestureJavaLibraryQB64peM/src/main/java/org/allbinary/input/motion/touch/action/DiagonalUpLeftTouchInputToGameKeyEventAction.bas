@@ -45,25 +45,25 @@ FUNCTION DiagonalUpLeftTouchInputToGameKeyEventAction__initFields&& (this AS _IN
 END FUNCTION
 FUNCTION DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DiagonalUpLeftTouchInputToGameKeyEventAction__clinit
-    IF (DiagonalUpLeftTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = DiagonalUpLeftTouchInputToGameKeyEventAction__sset_instance(DiagonalUpLeftTouchInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (DiagonalUpLeftTouchInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = DiagonalUpLeftTouchInputToGameKeyEventAction__sset_instance(DiagonalUpLeftTouchInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0 = DiagonalUpLeftTouchInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0 = DiagonalUpLeftTouchInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DiagonalUpLeftTouchInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Diagonal Up Left Action"), jgetf_DIAGONAL_UP_LEFT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        DiagonalUpLeftTouchInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DiagonalUpLeftTouchInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Diagonal Up Left Action"), jgetf_DIAGONAL_UP_LEFT(TouchMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            DiagonalUpLeftTouchInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DiagonalUpLeftTouchInputToGameKeyEventAction__initFields((this))
     DiagonalUpLeftTouchInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

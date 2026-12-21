@@ -71,10 +71,10 @@ FUNCTION HtmlInput__init_4&& (this AS _INTEGER64, p_before AS _INTEGER64, p_type
         EXIT FUNCTION
     END IF
     jdis = HtmlInput__initFields((this))
-    jdis = HtmlInput__uset_before((this), (l_before))
-    jdis = HtmlInput__uset_type((this), (l_type))
-    jdis = HtmlInput__uset_name((this), (l_name))
-    jdis = HtmlInput__uset_after((this), (l_after))
+        jdis = HtmlInput__uset_before((this), (l_before))
+        jdis = HtmlInput__uset_type((this), (l_type))
+        jdis = HtmlInput__uset_name((this), (l_name))
+        jdis = HtmlInput__uset_after((this), (l_after))
     HtmlInput__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,60 +99,61 @@ FUNCTION HtmlInput__m_toString_0&& (this AS _INTEGER64)
     DIM jfirst_N67178 AS _INTEGER64
     DIM l_key AS _INTEGER64
     DIM l_value AS _INTEGER64
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HtmlInput__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_result = jgetf_EMPTY_STRING((l_stringUtil))
-    l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlInput__uget_otherAttributes((this))))
-    IF (jexc <> 0) THEN
-        HtmlInput__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_attributeSize = jr_alen((l_attributeKeys))
-    l_result = HtmlInput__uget_before((this))
-    l_result = jr_concat((l_result), HtmlInput__uget_STARTINPUT((this)))
-    l_result = jr_concat((l_result), HtmlInput__uget_TYPE((this)))
-    l_result = jr_concat((l_result), HtmlInput__uget_type((this)))
-    l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
-    l_result = jr_concat((l_result), HtmlInput__uget_NAME((this)))
-    l_result = jr_concat((l_result), HtmlInput__uget_name((this)))
-    l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
-    l_i = 0
-    jfirst_N67178 = -1
-    DO
-        IF (NOT jfirst_N67178) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N67178 = 0
-        IF (NOT (l_i < l_attributeSize)) THEN
-            EXIT DO
-        END IF
-        l_key = jr_aget((l_attributeKeys), (l_i))
+        l_stringUtil = StringUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            HtmlInput__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        l_value = jm_get_1__hS(HtmlInput__uget_otherAttributes((this)), (l_key))
+        l_result = jgetf_EMPTY_STRING((l_stringUtil))
+        l_attributeKeys = jm_toArray_0(jm_keySet_0(HtmlInput__uget_otherAttributes((this))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            HtmlInput__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-        IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
-            l_result = jr_concat((l_result), (l_key))
-            l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
-            l_result = jr_concat((l_result), (l_value))
-            l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+        l_attributeSize = jr_alen((l_attributeKeys))
+        l_result = HtmlInput__uget_before((this))
+        l_result = jr_concat((l_result), HtmlInput__uget_STARTINPUT((this)))
+        l_result = jr_concat((l_result), HtmlInput__uget_TYPE((this)))
+        l_result = jr_concat((l_result), HtmlInput__uget_type((this)))
+        l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+        l_result = jr_concat((l_result), HtmlInput__uget_NAME((this)))
+        l_result = jr_concat((l_result), HtmlInput__uget_name((this)))
+        l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+        
+            l_i = 0
+            jfirst_N67178 = -1
+            DO
+                IF (NOT jfirst_N67178) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N67178 = 0
+                IF (NOT (l_i < l_attributeSize)) THEN
+                    EXIT DO
+                END IF
+            l_key = jr_aget((l_attributeKeys), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_value = jm_get_1__hS(HtmlInput__uget_otherAttributes((this)), (l_key))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((l_value <> 0) _ANDALSO (jm_compareTo_1__hS((l_value), jgetf_EMPTY_STRING((l_stringUtil))) <> 0)) THEN
+                l_result = jr_concat((l_result), (l_key))
+                l_result = jr_concat((l_result), jr_str("=" + CHR$(34)))
+                l_result = jr_concat((l_result), (l_value))
+                l_result = jr_concat((l_result), jr_str(CHR$(34) + " "))
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            HtmlInput__m_toString_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        HtmlInput__m_toString_0 = 0
+        l_result = jr_concat((l_result), HtmlInput__uget_END((this)))
+        l_result = jr_concat((l_result), HtmlInput__uget_ENDINPUT((this)))
+        l_result = jr_concat((l_result), HtmlInput__uget_after((this)))
+        HtmlInput__m_toString_0 = l_result
         EXIT FUNCTION
-    END IF
-    l_result = jr_concat((l_result), HtmlInput__uget_END((this)))
-    l_result = jr_concat((l_result), HtmlInput__uget_ENDINPUT((this)))
-    l_result = jr_concat((l_result), HtmlInput__uget_after((this)))
-    HtmlInput__m_toString_0 = l_result
-    EXIT FUNCTION
     HtmlInput__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

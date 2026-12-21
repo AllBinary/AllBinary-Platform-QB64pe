@@ -77,8 +77,8 @@ FUNCTION ABToGBUtil__new_0&&
 END FUNCTION
 FUNCTION ABToGBUtil__s_getInstance_0&&
     jdis = ABToGBUtil__clinit
-    ABToGBUtil__s_getInstance_0 = ABToGBUtil__sget_instance
-    EXIT FUNCTION
+        ABToGBUtil__s_getInstance_0 = ABToGBUtil__sget_instance
+        EXIT FUNCTION
     ABToGBUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

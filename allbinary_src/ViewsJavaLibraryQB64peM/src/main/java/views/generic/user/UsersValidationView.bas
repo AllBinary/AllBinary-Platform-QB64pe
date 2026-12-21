@@ -39,17 +39,17 @@ END FUNCTION
 FUNCTION UsersValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = UsersView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        UsersValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UsersValidationView__initFields((this))
-    jdis = UsersValidationView__uset_userVector((this), jm_getCustomers_0(UserEntityFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        UsersValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = UsersView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            UsersValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UsersValidationView__initFields((this))
+        jdis = UsersValidationView__uset_userVector((this), jm_getCustomers_0(UserEntityFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            UsersValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     UsersValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,80 +67,80 @@ FUNCTION UsersValidationView__new_1&& (p_transformInfoInterface AS _INTEGER64)
 END FUNCTION
 FUNCTION UsersValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        IF (jm_size_0(UsersValidationView__uget_userVector((this))) > 0) THEN
-            UsersValidationView__m_isValid_0 = 1
-            EXIT FUNCTION
-        ELSE
-            UsersValidationView__m_isValid_0 = 0
-            EXIT FUNCTION
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(UsersValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(UsersValidationView__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
+        DO
+            IF (jm_size_0(UsersValidationView__uget_userVector((this))) > 0) THEN
+                UsersValidationView__m_isValid_0 = 1
+                EXIT FUNCTION
+            ELSE
                 UsersValidationView__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(UsersValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(UsersValidationView__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    UsersValidationView__m_isValid_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            UsersValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        UsersValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        UsersValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            UsersValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
     UsersValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UsersValidationView__m_validationInfo_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        UsersValidationView__m_validationInfo_0 = jr_str("No Users")
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(UsersValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
-            IF (jexc <> 0) THEN
-                UsersValidationView__m_validationInfo_0 = 0
-                EXIT FUNCTION
+        DO
+            UsersValidationView__m_validationInfo_0 = jr_str("No Users")
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(UsersValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
+                IF (jexc <> 0) THEN
+                    UsersValidationView__m_validationInfo_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            UsersValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
+            EXIT FUNCTION
         END IF
-        UsersValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        UsersValidationView__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            UsersValidationView__m_validationInfo_0 = 0
+            EXIT FUNCTION
+        END IF
     UsersValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UsersValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    UsersValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        UsersValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     UsersValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UsersValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    UsersValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        UsersValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     UsersValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UsersValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    UsersValidationView__m_getTransformInfoInterface_0 = UsersView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        UsersValidationView__m_getTransformInfoInterface_0 = UsersView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     UsersValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

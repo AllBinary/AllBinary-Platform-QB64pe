@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION GraphicsPipeline__init_1&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = BasicGraphicsPipeline__init_1((this), (l_points))
-    IF (jexc <> 0) THEN
-        GraphicsPipeline__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GraphicsPipeline__initFields((this))
+        jdis = BasicGraphicsPipeline__init_1((this), (l_points))
+        IF (jexc <> 0) THEN
+            GraphicsPipeline__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GraphicsPipeline__initFields((this))
     GraphicsPipeline__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,52 +65,53 @@ FUNCTION GraphicsPipeline__m_rotateTheta_1__pD&& (this AS _INTEGER64, p_aTheta A
     DIM l_secondY AS _INTEGER64
     DIM l_point AS _INTEGER64
     l_aTheta = p_aTheta
-    l_newVector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        GraphicsPipeline__m_rotateTheta_1__pD = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(GraphicsPipeline__uget_pointBasicArrayList((this)))
-    IF (jexc <> 0) THEN
-        GraphicsPipeline__m_rotateTheta_1__pD = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N67010 = -1
-    DO
-        IF (NOT jfirst_N67010) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67010 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_secondPoint = jm_get_1__hI(GraphicsPipeline__uget_pointBasicArrayList((this)), (l_index))
+        l_newVector = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            GraphicsPipeline__m_rotateTheta_1__pD = 0
+            EXIT FUNCTION
         END IF
-        l_secondX = jd((jf((jd((jf(jl2d(jm_getX_0((l_secondPoint)))) * jf(Math__s_cos_1((l_aTheta))))))) - jf((jd((jf(jl2d(jm_getY_0((l_secondPoint)))) * jf(Math__s_sin_1((l_aTheta)))))))))
+        l_size = jm_size_0(GraphicsPipeline__uget_pointBasicArrayList((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GraphicsPipeline__m_rotateTheta_1__pD = 0
+            EXIT FUNCTION
         END IF
-        l_secondY = jd((jf((jd((jf(jl2d(jm_getX_0((l_secondPoint)))) * jf(Math__s_sin_1((l_aTheta))))))) + jf((jd((jf(jl2d(jm_getY_0((l_secondPoint)))) * jf(Math__s_cos_1((l_aTheta)))))))))
+        
+            l_index = 0
+            jfirst_N67010 = -1
+            DO
+                IF (NOT jfirst_N67010) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67010 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_secondPoint = jm_get_1__hI(GraphicsPipeline__uget_pointBasicArrayList((this)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_secondX = jd((jf((jd((jf(jl2d(jm_getX_0((l_secondPoint)))) * jf(Math__s_cos_1((l_aTheta))))))) - jf((jd((jf(jl2d(jm_getY_0((l_secondPoint)))) * jf(Math__s_sin_1((l_aTheta)))))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_secondY = jd((jf((jd((jf(jl2d(jm_getX_0((l_secondPoint)))) * jf(Math__s_sin_1((l_aTheta))))))) + jf((jd((jf(jl2d(jm_getY_0((l_secondPoint)))) * jf(Math__s_cos_1((l_aTheta)))))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0, (jr_d2i((l_secondX))), (jr_d2i((l_secondY))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO((l_newVector), (l_point))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GraphicsPipeline__m_rotateTheta_1__pD = 0
+            EXIT FUNCTION
         END IF
-        l_point = jm_createXY_2__hII(PointFactory__s_getInstance_0, (jr_d2i((l_secondX))), (jr_d2i((l_secondY))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO((l_newVector), (l_point))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GraphicsPipeline__m_rotateTheta_1__pD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GraphicsPipeline__uset_pointBasicArrayList((this), (l_newVector))
+        jdis = GraphicsPipeline__uset_pointBasicArrayList((this), (l_newVector))
     GraphicsPipeline__m_rotateTheta_1__pD = 0
     EXIT FUNCTION
 END FUNCTION

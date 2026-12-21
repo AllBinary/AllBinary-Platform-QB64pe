@@ -117,8 +117,8 @@ FUNCTION PickedUpLayerTypeFactory__new_0&&
 END FUNCTION
 FUNCTION PickedUpLayerTypeFactory__s_getInstance_0&&
     jdis = PickedUpLayerTypeFactory__clinit
-    PickedUpLayerTypeFactory__s_getInstance_0 = PickedUpLayerTypeFactory__sget_instance
-    EXIT FUNCTION
+        PickedUpLayerTypeFactory__s_getInstance_0 = PickedUpLayerTypeFactory__sget_instance
+        EXIT FUNCTION
     PickedUpLayerTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

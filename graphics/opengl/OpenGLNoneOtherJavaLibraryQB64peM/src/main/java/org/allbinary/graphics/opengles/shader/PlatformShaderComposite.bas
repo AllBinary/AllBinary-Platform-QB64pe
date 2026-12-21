@@ -45,12 +45,12 @@ FUNCTION PlatformShaderComposite__init_7&& (this AS _INTEGER64, p_requiresOpenGL
     l_modelViewProjection = p_modelViewProjection
     l_colorOpenGLProcessor = p_colorOpenGLProcessor
     l_vertexOpenGLProcessor = p_vertexOpenGLProcessor
-    jdis = ShaderComposite__init_8((this), (l_requiresOpenGLVersion), (l_shaderArray), (l_compositeShaderUpdater), (l_shaderInitializer), (l_modelViewProjection), (l_colorOpenGLProcessor), (l_vertexOpenGLProcessor), NullOpenGLProcessorFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PlatformShaderComposite__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PlatformShaderComposite__initFields((this))
+        jdis = ShaderComposite__init_8((this), (l_requiresOpenGLVersion), (l_shaderArray), (l_compositeShaderUpdater), (l_shaderInitializer), (l_modelViewProjection), (l_colorOpenGLProcessor), (l_vertexOpenGLProcessor), NullOpenGLProcessorFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            PlatformShaderComposite__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PlatformShaderComposite__initFields((this))
     PlatformShaderComposite__init_7 = 0
     EXIT FUNCTION
 END FUNCTION

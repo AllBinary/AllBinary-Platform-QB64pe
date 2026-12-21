@@ -54,8 +54,8 @@ END FUNCTION
 FUNCTION LicenseCheckRunnableFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_specialDemoGameMidlet AS _INTEGER64)
     DIM l_specialDemoGameMidlet AS _INTEGER64
     l_specialDemoGameMidlet = p_specialDemoGameMidlet
-    LicenseCheckRunnableFactory__m_getInstance_1__pO = NullABRunnable__s_getInstance_0
-    EXIT FUNCTION
+        LicenseCheckRunnableFactory__m_getInstance_1__pO = NullABRunnable__s_getInstance_0
+        EXIT FUNCTION
     LicenseCheckRunnableFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

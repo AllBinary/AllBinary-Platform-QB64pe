@@ -67,8 +67,8 @@ FUNCTION DemoGameMidletEventHandler__new_0&&
 END FUNCTION
 FUNCTION DemoGameMidletEventHandler__s_getInstance_0&&
     jdis = DemoGameMidletEventHandler__clinit
-    DemoGameMidletEventHandler__s_getInstance_0 = DemoGameMidletEventHandler__sget_gameKeyEventHandler
-    EXIT FUNCTION
+        DemoGameMidletEventHandler__s_getInstance_0 = DemoGameMidletEventHandler__sget_gameKeyEventHandler
+        EXIT FUNCTION
     DemoGameMidletEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION DemoGameMidletEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_e
     DIM l_demoGameMidletEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_demoGameMidletEventListener = l_eventListenerInterface
-    jdis = jm_onDemoGameMidletEvent_1__hO((l_demoGameMidletEventListener), (l_eventObject))
-    IF (jexc <> 0) THEN
-        DemoGameMidletEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_demoGameMidletEventListener = l_eventListenerInterface
+        jdis = jm_onDemoGameMidletEvent_1__hO((l_demoGameMidletEventListener), (l_eventObject))
+        IF (jexc <> 0) THEN
+            DemoGameMidletEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     DemoGameMidletEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

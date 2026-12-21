@@ -67,8 +67,8 @@ FUNCTION ProcessingFrameIndexFactory__new_0&&
 END FUNCTION
 FUNCTION ProcessingFrameIndexFactory__s_next_0&&
     jdis = ProcessingFrameIndexFactory__clinit
-    ProcessingFrameIndexFactory__s_next_0 = jlsub(ProcessingFrameIndexFactory__sset_currentFrame(jladd(ProcessingFrameIndexFactory__sget_currentFrame, 1)), 1)
-    EXIT FUNCTION
+        ProcessingFrameIndexFactory__s_next_0 = jlsub(ProcessingFrameIndexFactory__sset_currentFrame(jladd(ProcessingFrameIndexFactory__sget_currentFrame, 1)), 1)
+        EXIT FUNCTION
     ProcessingFrameIndexFactory__s_next_0 = 0
     EXIT FUNCTION
 END FUNCTION

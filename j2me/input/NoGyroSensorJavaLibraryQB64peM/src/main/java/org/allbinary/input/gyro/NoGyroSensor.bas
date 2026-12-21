@@ -37,11 +37,11 @@ FUNCTION NoGyroSensor__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = NoGyroSensor__initFields((this))
-    jdis = jm_putF_3__hSOS(NoGyroSensor__uget_logUtil((this)), jgetf_START(NoGyroSensor__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(NoGyroSensor__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        NoGyroSensor__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(NoGyroSensor__uget_logUtil((this)), jgetf_START(NoGyroSensor__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(NoGyroSensor__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            NoGyroSensor__init_0 = 0
+            EXIT FUNCTION
+        END IF
     NoGyroSensor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,8 +58,8 @@ FUNCTION NoGyroSensor__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoGyroSensor__m_getOrientation_0&& (this AS _INTEGER64)
-    NoGyroSensor__m_getOrientation_0 = Orientation__sget_NONE
-    EXIT FUNCTION
+        NoGyroSensor__m_getOrientation_0 = Orientation__sget_NONE
+        EXIT FUNCTION
     NoGyroSensor__m_getOrientation_0 = 0
     EXIT FUNCTION
 END FUNCTION

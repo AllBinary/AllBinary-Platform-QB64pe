@@ -49,19 +49,19 @@ END FUNCTION
 FUNCTION CategoryModifierTree__init_1&& (this AS _INTEGER64, p_categoryFactoryInterface AS _INTEGER64)
     DIM l_categoryFactoryInterface AS _INTEGER64
     l_categoryFactoryInterface = p_categoryFactoryInterface
-    jdis = CategoryPrivateTree__init_1((this), (l_categoryFactoryInterface))
-    IF (jexc <> 0) THEN
-        CategoryModifierTree__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CategoryModifierTree__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(CategoryModifierTree__uget_logUtil((this)), jgetf_START(CategoryModifierTree__uget_commonStrings((this))), (this), jr_str("CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))
+        jdis = CategoryPrivateTree__init_1((this), (l_categoryFactoryInterface))
         IF (jexc <> 0) THEN
             CategoryModifierTree__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = CategoryModifierTree__initFields((this))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(CategoryModifierTree__uget_logUtil((this)), jgetf_START(CategoryModifierTree__uget_commonStrings((this))), (this), jr_str("CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"))
+            IF (jexc <> 0) THEN
+                CategoryModifierTree__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     CategoryModifierTree__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,63 +84,63 @@ FUNCTION CategoryModifierTree__m_insert_2__pOO&& (this AS _INTEGER64, p_parentCa
     DIM l_e AS _INTEGER64
     l_parentCategoryInterface = p_parentCategoryInterface
     l_newChildCategoryInterface = p_newChildCategoryInterface
-    DO
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(CategoryModifierTree__uget_logUtil((this)), jr_str("Inserting"), (this), jr_str("insert()"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-        IF (jm_booleanValue_0(jm_isValid_0((l_parentCategoryInterface))) <> 0) THEN
-            jdis = jm_addChild_1__hO((l_parentCategoryInterface), (l_newChildCategoryInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_directoryToBeCreatedAbPath = AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0((l_newChildCategoryInterface))), jm_toString_0(jm_getPath_0((l_newChildCategoryInterface)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_create_1__hO(CategoryModifierTree__uget_directory((this)), (l_directoryToBeCreatedAbPath))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
+        DO
             IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOS(CategoryModifierTree__uget_logUtil((this)), jr_str("Saving"), (this), jr_str("insert()"))
+                jdis = jm_putF_3__hSOS(CategoryModifierTree__uget_logUtil((this)), jr_str("Inserting"), (this), jr_str("insert()"))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
             END IF
-            jdis = jm_save_1__hO((this), (l_parentCategoryInterface))
+            IF (jm_booleanValue_0(jm_isValid_0((l_parentCategoryInterface))) <> 0) THEN
+                jdis = jm_addChild_1__hO((l_parentCategoryInterface), (l_newChildCategoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_directoryToBeCreatedAbPath = AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0((l_newChildCategoryInterface))), jm_toString_0(jm_getPath_0((l_newChildCategoryInterface)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_create_1__hO(CategoryModifierTree__uget_directory((this)), (l_directoryToBeCreatedAbPath))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                    jdis = jm_putF_3__hSOS(CategoryModifierTree__uget_logUtil((this)), jr_str("Saving"), (this), jr_str("insert()"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                jdis = jm_save_1__hO((this), (l_parentCategoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_save_1__hO((this), (l_newChildCategoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jthrow(Exception__new_1(jr_str("Will Not Add Null Category")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_save_1__hO((this), (l_newChildCategoryInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
             END IF
-        ELSE
-            jdis = jthrow(Exception__new_1(jr_str("Will Not Add Null Category")))
-            IF (jexc <> 0) THEN
-                EXIT DO
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(CategoryModifierTree__uget_logUtil((this)), jgetf_FAILURE(CategoryModifierTree__uget_commonStrings((this))), (this), jr_str("insert"), (l_e))
+                IF (jexc <> 0) THEN
+                    CategoryModifierTree__m_insert_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(CategoryModifierTree__uget_logUtil((this)), jgetf_FAILURE(CategoryModifierTree__uget_commonStrings((this))), (this), jr_str("insert"), (l_e))
-            IF (jexc <> 0) THEN
-                CategoryModifierTree__m_insert_2__pOO = 0
-                EXIT FUNCTION
-            END IF
+        IF (jexc <> 0) THEN
+            CategoryModifierTree__m_insert_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        CategoryModifierTree__m_insert_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     CategoryModifierTree__m_insert_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -151,55 +151,55 @@ FUNCTION CategoryModifierTree__m_delete_2__pOO&& (this AS _INTEGER64, p_parentCa
     DIM l_e AS _INTEGER64
     l_parentCategoryInterface = p_parentCategoryInterface
     l_existingChildCategoryInterface = p_existingChildCategoryInterface
-    DO
-        IF (jm_booleanValue_0(jm_isValid_0((l_parentCategoryInterface))) <> 0) THEN
-            jdis = jm_addChild_1__hO((l_parentCategoryInterface), (l_existingChildCategoryInterface))
+        DO
+            IF (jm_booleanValue_0(jm_isValid_0((l_parentCategoryInterface))) <> 0) THEN
+                jdis = jm_addChild_1__hO((l_parentCategoryInterface), (l_existingChildCategoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_directoryToBeDeletedAbPath = AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0((l_existingChildCategoryInterface))), jm_toString_0(jm_getPath_0((l_existingChildCategoryInterface)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_delete_1__hO((this), (l_existingChildCategoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_removeChild_1__hO((l_parentCategoryInterface), (l_existingChildCategoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_save_1__hO((this), (l_parentCategoryInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_remove_1__hO(CategoryModifierTree__uget_directory((this)), (l_directoryToBeDeletedAbPath))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jthrow(Exception__new_1(jr_str("Will Not Add Null Category")))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_directoryToBeDeletedAbPath = AbPath__new_2(jr_concat(jm_toString_0(jm_getRootFilePath_0((l_existingChildCategoryInterface))), jm_toString_0(jm_getPath_0((l_existingChildCategoryInterface)))), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-            IF (jexc <> 0) THEN
-                EXIT DO
             END IF
-            jdis = jm_delete_1__hO((this), (l_existingChildCategoryInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_removeChild_1__hO((l_parentCategoryInterface), (l_existingChildCategoryInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_save_1__hO((this), (l_parentCategoryInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_remove_1__hO(CategoryModifierTree__uget_directory((this)), (l_directoryToBeDeletedAbPath))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        ELSE
-            jdis = jthrow(Exception__new_1(jr_str("Will Not Add Null Category")))
-            IF (jexc <> 0) THEN
-                EXIT DO
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(CategoryModifierTree__uget_logUtil((this)), jgetf_FAILURE(CategoryModifierTree__uget_commonStrings((this))), (this), jgetf_delete(CategoryModifierTree__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    CategoryModifierTree__m_delete_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(CategoryModifierTree__uget_logUtil((this)), jgetf_FAILURE(CategoryModifierTree__uget_commonStrings((this))), (this), jgetf_delete(CategoryModifierTree__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                CategoryModifierTree__m_delete_2__pOO = 0
-                EXIT FUNCTION
-            END IF
+        IF (jexc <> 0) THEN
+            CategoryModifierTree__m_delete_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        CategoryModifierTree__m_delete_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     CategoryModifierTree__m_delete_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

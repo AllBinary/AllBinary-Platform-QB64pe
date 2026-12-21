@@ -42,8 +42,8 @@ FUNCTION SimpleTransform__init_2&& (this AS _INTEGER64, p_xsltFilePath AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = SimpleTransform__initFields((this))
-    jdis = SimpleTransform__uset_xsltFilePath((this), (l_xsltFilePath))
-    jdis = SimpleTransform__uset_dataFilePath((this), (l_dataFilePath))
+        jdis = SimpleTransform__uset_xsltFilePath((this), (l_xsltFilePath))
+        jdis = SimpleTransform__uset_dataFilePath((this), (l_dataFilePath))
     SimpleTransform__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,23 +63,23 @@ FUNCTION SimpleTransform__m_transform_0&& (this AS _INTEGER64)
     DIM l_inputStream AS _INTEGER64
     DIM l_document AS _INTEGER64
     DIM l_result AS _INTEGER64
-    l_inputStream = AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_xsltFilePath((this))))
-    IF (jexc <> 0) THEN
-        SimpleTransform__m_transform_0 = 0
+        l_inputStream = AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_xsltFilePath((this))))
+        IF (jexc <> 0) THEN
+            SimpleTransform__m_transform_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_document = DomDocumentHelper__s_create_1__hO(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_dataFilePath((this)))))
+        IF (jexc <> 0) THEN
+            SimpleTransform__m_transform_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_result = jm_translate_2__hOO(XslHelper__s_getInstance_0, StreamSource__new_1((l_inputStream)), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO((l_document)))))
+        IF (jexc <> 0) THEN
+            SimpleTransform__m_transform_0 = 0
+            EXIT FUNCTION
+        END IF
+        SimpleTransform__m_transform_0 = l_result
         EXIT FUNCTION
-    END IF
-    l_document = DomDocumentHelper__s_create_1__hO(AbFileLocalInputStream__new_1(AbFile__s_createAbFileFromAbPath_1__hO(SimpleTransform__uget_dataFilePath((this)))))
-    IF (jexc <> 0) THEN
-        SimpleTransform__m_transform_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_result = jm_translate_2__hOO(XslHelper__s_getInstance_0, StreamSource__new_1((l_inputStream)), StreamSource__new_1(StringBufferInputStream__new_1(XmlDocumentHelper__s_toString_1__hO((l_document)))))
-    IF (jexc <> 0) THEN
-        SimpleTransform__m_transform_0 = 0
-        EXIT FUNCTION
-    END IF
-    SimpleTransform__m_transform_0 = l_result
-    EXIT FUNCTION
     SimpleTransform__m_transform_0 = 0
     EXIT FUNCTION
 END FUNCTION

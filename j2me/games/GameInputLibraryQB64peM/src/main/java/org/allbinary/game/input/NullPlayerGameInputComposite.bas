@@ -65,8 +65,8 @@ FUNCTION NullPlayerGameInputComposite__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPlayerGameInputComposite__m_getName_0&& (this AS _INTEGER64)
-    NullPlayerGameInputComposite__m_getName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NullPlayerGameInputComposite__m_getName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     NullPlayerGameInputComposite__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,8 +81,8 @@ FUNCTION NullPlayerGameInputComposite__m_initInputProcessors_0&& (this AS _INTEG
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPlayerGameInputComposite__m_getPlayerGameInput_0&& (this AS _INTEGER64)
-    NullPlayerGameInputComposite__m_getPlayerGameInput_0 = NoPlayerGameInput__s_getInstance_0
-    EXIT FUNCTION
+        NullPlayerGameInputComposite__m_getPlayerGameInput_0 = NoPlayerGameInput__s_getInstance_0
+        EXIT FUNCTION
     NullPlayerGameInputComposite__m_getPlayerGameInput_0 = 0
     EXIT FUNCTION
 END FUNCTION

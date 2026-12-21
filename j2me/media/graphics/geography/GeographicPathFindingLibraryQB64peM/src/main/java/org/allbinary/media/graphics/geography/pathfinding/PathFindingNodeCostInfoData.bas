@@ -56,8 +56,8 @@ FUNCTION PathFindingNodeCostInfoData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PathFindingNodeCostInfoData__s_getInstance_0&&
     jdis = PathFindingNodeCostInfoData__clinit
-    PathFindingNodeCostInfoData__s_getInstance_0 = PathFindingNodeCostInfoData__sget_instance
-    EXIT FUNCTION
+        PathFindingNodeCostInfoData__s_getInstance_0 = PathFindingNodeCostInfoData__sget_instance
+        EXIT FUNCTION
     PathFindingNodeCostInfoData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

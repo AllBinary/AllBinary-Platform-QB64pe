@@ -72,14 +72,14 @@ FUNCTION LockableFeatureFactory__new_0&&
 END FUNCTION
 FUNCTION LockableFeatureFactory__s_getInstance_0&&
     jdis = LockableFeatureFactory__clinit
-    LockableFeatureFactory__s_getInstance_0 = LockableFeatureFactory__sget_instance
-    EXIT FUNCTION
+        LockableFeatureFactory__s_getInstance_0 = LockableFeatureFactory__sget_instance
+        EXIT FUNCTION
     LockableFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LockableFeatureFactory__m_getList_0&& (this AS _INTEGER64)
-    LockableFeatureFactory__m_getList_0 = LockableFeatureFactory__uget_list((this))
-    EXIT FUNCTION
+        LockableFeatureFactory__m_getList_0 = LockableFeatureFactory__uget_list((this))
+        EXIT FUNCTION
     LockableFeatureFactory__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION

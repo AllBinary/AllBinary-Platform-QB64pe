@@ -59,41 +59,41 @@ FUNCTION RTSLayerInfoPaintable__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayerInfoPaintable__m_update_0&& (this AS _INTEGER64)
-    jdis = jm_update_0(RTSLayerInfoPaintable__uget_initUpdatePaintable((this)))
-    IF (jexc <> 0) THEN
-        RTSLayerInfoPaintable__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_update_0(RTSLayerInfoPaintable__uget_initUpdatePaintable((this)))
+        IF (jexc <> 0) THEN
+            RTSLayerInfoPaintable__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     RTSLayerInfoPaintable__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayerInfoPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paint_1__hO(RTSLayerInfoPaintable__uget_initUpdatePaintable((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        RTSLayerInfoPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paint_1__hO(RTSLayerInfoPaintable__uget_initUpdatePaintable((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            RTSLayerInfoPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RTSLayerInfoPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayerInfoPaintable__m_updateRTSLayerInfoInit_1__pO&& (this AS _INTEGER64, p_hudPaintable AS _INTEGER64)
     DIM l_hudPaintable AS _INTEGER64
     l_hudPaintable = p_hudPaintable
-    jdis = RTSLayerInfoPaintable__uset_initUpdatePaintable((this), (l_hudPaintable))
+        jdis = RTSLayerInfoPaintable__uset_initUpdatePaintable((this), (l_hudPaintable))
     RTSLayerInfoPaintable__m_updateRTSLayerInfoInit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RTSLayerInfoPaintable__m_updateRTSLayerInfoSelection_1__pO&& (this AS _INTEGER64, p_hudPaintable AS _INTEGER64)
     DIM l_hudPaintable AS _INTEGER64
     l_hudPaintable = p_hudPaintable
-    jdis = jm_updateSelectionInfo_0((l_hudPaintable))
-    IF (jexc <> 0) THEN
-        RTSLayerInfoPaintable__m_updateRTSLayerInfoSelection_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RTSLayerInfoPaintable__uset_initUpdatePaintable((this), (l_hudPaintable))
+        jdis = jm_updateSelectionInfo_0((l_hudPaintable))
+        IF (jexc <> 0) THEN
+            RTSLayerInfoPaintable__m_updateRTSLayerInfoSelection_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RTSLayerInfoPaintable__uset_initUpdatePaintable((this), (l_hudPaintable))
     RTSLayerInfoPaintable__m_updateRTSLayerInfoSelection_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

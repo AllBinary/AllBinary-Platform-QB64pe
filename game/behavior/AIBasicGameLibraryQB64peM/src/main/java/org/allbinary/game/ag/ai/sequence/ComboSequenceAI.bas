@@ -37,12 +37,12 @@ FUNCTION ComboSequenceAI__init_3&& (this AS _INTEGER64, p_artificialIntelligence
     l_artificialIntelligenceInterface = p_artificialIntelligenceInterface
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = SequenceAI__init_3((this), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        ComboSequenceAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ComboSequenceAI__initFields((this))
+        jdis = SequenceAI__init_3((this), (l_artificialIntelligenceInterface), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            ComboSequenceAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ComboSequenceAI__initFields((this))
     ComboSequenceAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,37 +63,38 @@ FUNCTION ComboSequenceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLa
     DIM l_artificialIntelligenceInterfaceArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70244 AS _INTEGER64
+    DIM jfirst_N70259 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_artificialIntelligenceInterfaceArray = jm_getArtificialIntelligenceInterface_0((this))
-    IF (jexc <> 0) THEN
-        ComboSequenceAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_artificialIntelligenceInterfaceArray))
-    l_index = 0
-    jfirst_N70244 = -1
-    DO
-        IF (NOT jfirst_N70244) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70244 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setIndex_1__hI((this), (l_index))
+        l_artificialIntelligenceInterfaceArray = jm_getArtificialIntelligenceInterface_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ComboSequenceAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = SequenceAI__m_processAI_1__hO((this), (l_allBinaryLayerManager))
+        l_size = jr_alen((l_artificialIntelligenceInterfaceArray))
+        
+            l_index = 0
+            jfirst_N70259 = -1
+            DO
+                IF (NOT jfirst_N70259) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70259 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_setIndex_1__hI((this), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = SequenceAI__m_processAI_1__hO((this), (l_allBinaryLayerManager))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ComboSequenceAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ComboSequenceAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ComboSequenceAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

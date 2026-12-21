@@ -41,11 +41,11 @@ FUNCTION HealLayerCircularStaticPool__init_2&& (this AS _INTEGER64, p_allbinaryL
         EXIT FUNCTION
     END IF
     jdis = HealLayerCircularStaticPool__initFields((this))
-    jdis = AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI((this), (l_allbinaryLayerFactoryInterface), (l_total))
-    IF (jexc <> 0) THEN
-        HealLayerCircularStaticPool__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__hOI((this), (l_allbinaryLayerFactoryInterface), (l_total))
+        IF (jexc <> 0) THEN
+            HealLayerCircularStaticPool__init_2 = 0
+            EXIT FUNCTION
+        END IF
     HealLayerCircularStaticPool__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,22 +67,22 @@ FUNCTION HealLayerCircularStaticPool__m_visit_1__pO&& (this AS _INTEGER64, p_sou
     DIM l_healthInterfaceCompositeInterface AS _INTEGER64
     DIM l_healthInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
-    l_healLayer = jm_getNextInstance_0((this))
-    IF (jexc <> 0) THEN
-        HealLayerCircularStaticPool__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_healthInterfaceCompositeInterface = l_sourceLayerInterface
-    l_healthInterface = jm_getHealthInterface_0((l_healthInterfaceCompositeInterface))
-    IF (jexc <> 0) THEN
-        HealLayerCircularStaticPool__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_visit_1__hO((l_healLayer), (l_healthInterface))
-    IF (jexc <> 0) THEN
-        HealLayerCircularStaticPool__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_healLayer = jm_getNextInstance_0((this))
+        IF (jexc <> 0) THEN
+            HealLayerCircularStaticPool__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_healthInterfaceCompositeInterface = l_sourceLayerInterface
+        l_healthInterface = jm_getHealthInterface_0((l_healthInterfaceCompositeInterface))
+        IF (jexc <> 0) THEN
+            HealLayerCircularStaticPool__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_visit_1__hO((l_healLayer), (l_healthInterface))
+        IF (jexc <> 0) THEN
+            HealLayerCircularStaticPool__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HealLayerCircularStaticPool__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

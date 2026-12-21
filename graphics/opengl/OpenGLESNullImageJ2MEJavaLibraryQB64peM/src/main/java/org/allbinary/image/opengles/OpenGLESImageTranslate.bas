@@ -66,8 +66,8 @@ FUNCTION OpenGLESImageTranslate__new_0&&
 END FUNCTION
 FUNCTION OpenGLESImageTranslate__s_getInstance_0&&
     jdis = OpenGLESImageTranslate__clinit
-    OpenGLESImageTranslate__s_getInstance_0 = OpenGLESImageTranslate__sget_instance
-    EXIT FUNCTION
+        OpenGLESImageTranslate__s_getInstance_0 = OpenGLESImageTranslate__sget_instance
+        EXIT FUNCTION
     OpenGLESImageTranslate__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

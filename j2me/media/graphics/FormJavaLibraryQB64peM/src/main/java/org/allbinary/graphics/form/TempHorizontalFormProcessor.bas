@@ -40,7 +40,7 @@ FUNCTION TempHorizontalFormProcessor__init_1&& (this AS _INTEGER64, p_scrollCurr
         EXIT FUNCTION
     END IF
     jdis = TempHorizontalFormProcessor__initFields((this))
-    jdis = TempHorizontalFormProcessor__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
+        jdis = TempHorizontalFormProcessor__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
     TempHorizontalFormProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,16 +57,16 @@ FUNCTION TempHorizontalFormProcessor__new_1&& (p_scrollCurrentSelectionForm AS _
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TempHorizontalFormProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_processTempHorizontalForm_0(TempHorizontalFormProcessor__uget_scrollCurrentSelectionForm((this)))
-    IF (jexc <> 0) THEN
-        TempHorizontalFormProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jsetf_processor(TempHorizontalFormProcessor__uget_scrollCurrentSelectionForm((this)), Processor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        TempHorizontalFormProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processTempHorizontalForm_0(TempHorizontalFormProcessor__uget_scrollCurrentSelectionForm((this)))
+        IF (jexc <> 0) THEN
+            TempHorizontalFormProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jsetf_processor(TempHorizontalFormProcessor__uget_scrollCurrentSelectionForm((this)), Processor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            TempHorizontalFormProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     TempHorizontalFormProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

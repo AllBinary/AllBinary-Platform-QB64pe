@@ -40,7 +40,7 @@ FUNCTION FormType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = FormType__initFields((this))
-    jdis = FormType__uset_name((this), (l_name))
+        jdis = FormType__uset_name((this), (l_name))
     FormType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION FormType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FormType__m_toString_0&& (this AS _INTEGER64)
-    FormType__m_toString_0 = FormType__uget_name((this))
-    EXIT FUNCTION
+        FormType__m_toString_0 = FormType__uget_name((this))
+        EXIT FUNCTION
     FormType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

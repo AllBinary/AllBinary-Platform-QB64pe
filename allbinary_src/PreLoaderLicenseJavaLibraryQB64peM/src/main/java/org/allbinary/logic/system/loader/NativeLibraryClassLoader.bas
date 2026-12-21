@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION NativeLibraryClassLoader__init_1&& (this AS _INTEGER64, p_parent AS _INTEGER64)
     DIM l_parent AS _INTEGER64
     l_parent = p_parent
-    jdis = ClassLoader__init_1((this), (l_parent))
-    IF (jexc <> 0) THEN
-        NativeLibraryClassLoader__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NativeLibraryClassLoader__initFields((this))
+        jdis = ClassLoader__init_1((this), (l_parent))
+        IF (jexc <> 0) THEN
+            NativeLibraryClassLoader__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NativeLibraryClassLoader__initFields((this))
     NativeLibraryClassLoader__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

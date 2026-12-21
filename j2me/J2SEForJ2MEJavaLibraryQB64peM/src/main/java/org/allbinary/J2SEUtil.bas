@@ -66,8 +66,8 @@ FUNCTION J2SEUtil__new_0&&
 END FUNCTION
 FUNCTION J2SEUtil__s_getInstance_0&&
     jdis = J2SEUtil__clinit
-    J2SEUtil__s_getInstance_0 = J2SEUtil__sget_instance
-    EXIT FUNCTION
+        J2SEUtil__s_getInstance_0 = J2SEUtil__sget_instance
+        EXIT FUNCTION
     J2SEUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,13 +75,13 @@ FUNCTION J2SEUtil__m_getHashMapAsArray_1__pO&& (this AS _INTEGER64, p_hashMap AS
     DIM l_hashMap AS _INTEGER64
     DIM l_objectArray AS _INTEGER64
     l_hashMap = p_hashMap
-    l_objectArray = jm_toArray_0(jm_keySet_0((l_hashMap)))
-    IF (jexc <> 0) THEN
-        J2SEUtil__m_getHashMapAsArray_1__pO = 0
+        l_objectArray = jm_toArray_0(jm_keySet_0((l_hashMap)))
+        IF (jexc <> 0) THEN
+            J2SEUtil__m_getHashMapAsArray_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        J2SEUtil__m_getHashMapAsArray_1__pO = l_objectArray
         EXIT FUNCTION
-    END IF
-    J2SEUtil__m_getHashMapAsArray_1__pO = l_objectArray
-    EXIT FUNCTION
     J2SEUtil__m_getHashMapAsArray_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,13 +89,13 @@ FUNCTION J2SEUtil__m_getMapAsArray_1__pO&& (this AS _INTEGER64, p_map AS _INTEGE
     DIM l_map AS _INTEGER64
     DIM l_objectArray AS _INTEGER64
     l_map = p_map
-    l_objectArray = jm_toArray_0(jm_keySet_0((l_map)))
-    IF (jexc <> 0) THEN
-        J2SEUtil__m_getMapAsArray_1__pO = 0
+        l_objectArray = jm_toArray_0(jm_keySet_0((l_map)))
+        IF (jexc <> 0) THEN
+            J2SEUtil__m_getMapAsArray_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        J2SEUtil__m_getMapAsArray_1__pO = l_objectArray
         EXIT FUNCTION
-    END IF
-    J2SEUtil__m_getMapAsArray_1__pO = l_objectArray
-    EXIT FUNCTION
     J2SEUtil__m_getMapAsArray_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,13 +103,13 @@ FUNCTION J2SEUtil__m_getSetAsArray_1__pO&& (this AS _INTEGER64, p_set AS _INTEGE
     DIM l_set AS _INTEGER64
     DIM l_objectArray AS _INTEGER64
     l_set = p_set
-    l_objectArray = jm_toArray_0((l_set))
-    IF (jexc <> 0) THEN
-        J2SEUtil__m_getSetAsArray_1__pO = 0
+        l_objectArray = jm_toArray_0((l_set))
+        IF (jexc <> 0) THEN
+            J2SEUtil__m_getSetAsArray_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        J2SEUtil__m_getSetAsArray_1__pO = l_objectArray
         EXIT FUNCTION
-    END IF
-    J2SEUtil__m_getSetAsArray_1__pO = l_objectArray
-    EXIT FUNCTION
     J2SEUtil__m_getSetAsArray_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION SpecialGameInputInterfaceProcessor__init_1&& (this AS _INTEGER64, p_col
         EXIT FUNCTION
     END IF
     jdis = SpecialGameInputInterfaceProcessor__initFields((this))
-    jdis = SpecialGameInputInterfaceProcessor__uset_specialGameInputInterface((this), (l_collidableDestroyableDamageableLayer))
+        jdis = SpecialGameInputInterfaceProcessor__uset_specialGameInputInterface((this), (l_collidableDestroyableDamageableLayer))
     SpecialGameInputInterfaceProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

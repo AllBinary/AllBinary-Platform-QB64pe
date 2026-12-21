@@ -53,16 +53,16 @@ FUNCTION CustomerStoreAdminUserFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomerStoreAdminUserFactory__m_getInstance_0&& (this AS _INTEGER64)
-    CustomerStoreAdminUserFactory__m_getInstance_0 = CustomerStoreAdminUser__new_0
-    EXIT FUNCTION
+        CustomerStoreAdminUserFactory__m_getInstance_0 = CustomerStoreAdminUser__new_0
+        EXIT FUNCTION
     CustomerStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomerStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    CustomerStoreAdminUserFactory__m_getInstance_1__pO = CustomerStoreAdminUser__new_1((l_hashMap))
-    EXIT FUNCTION
+        CustomerStoreAdminUserFactory__m_getInstance_1__pO = CustomerStoreAdminUser__new_1((l_hashMap))
+        EXIT FUNCTION
     CustomerStoreAdminUserFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

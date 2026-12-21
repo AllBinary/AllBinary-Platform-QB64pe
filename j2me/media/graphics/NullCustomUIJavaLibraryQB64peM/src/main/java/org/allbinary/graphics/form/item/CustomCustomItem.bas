@@ -34,12 +34,12 @@ FUNCTION CustomCustomItem__init_3&& (this AS _INTEGER64, p_label AS _INTEGER64, 
     l_label = p_label
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = ABCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        CustomCustomItem__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CustomCustomItem__initFields((this))
+        jdis = ABCustomItem__init_3((this), (l_label), (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            CustomCustomItem__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CustomCustomItem__initFields((this))
     CustomCustomItem__init_3 = 0
     EXIT FUNCTION
 END FUNCTION

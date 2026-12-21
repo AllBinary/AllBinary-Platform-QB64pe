@@ -77,8 +77,8 @@ FUNCTION BasicHighScoresGameInfoFactory__new_0&&
 END FUNCTION
 FUNCTION BasicHighScoresGameInfoFactory__s_getInstance_0&&
     jdis = BasicHighScoresGameInfoFactory__clinit
-    BasicHighScoresGameInfoFactory__s_getInstance_0 = BasicHighScoresGameInfoFactory__sget_SINGLETON
-    EXIT FUNCTION
+        BasicHighScoresGameInfoFactory__s_getInstance_0 = BasicHighScoresGameInfoFactory__sget_SINGLETON
+        EXIT FUNCTION
     BasicHighScoresGameInfoFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

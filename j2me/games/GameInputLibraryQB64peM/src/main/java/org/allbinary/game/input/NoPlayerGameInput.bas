@@ -45,18 +45,18 @@ FUNCTION NoPlayerGameInput__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NoPlayerGameInput__s_getInstance_0&&
     jdis = NoPlayerGameInput__clinit
-    NoPlayerGameInput__s_getInstance_0 = NoPlayerGameInput__sget_SINGLETON
-    EXIT FUNCTION
+        NoPlayerGameInput__s_getInstance_0 = NoPlayerGameInput__sget_SINGLETON
+        EXIT FUNCTION
     NoPlayerGameInput__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoPlayerGameInput__init_0&& (this AS _INTEGER64)
-    jdis = PlayerGameInput__init_3((this), BasicArrayListD__new_0, BasicArrayListD__new_0, ((-1)))
-    IF (jexc <> 0) THEN
-        NoPlayerGameInput__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoPlayerGameInput__initFields((this))
+        jdis = PlayerGameInput__init_3((this), BasicArrayListD__new_0, BasicArrayListD__new_0, (-1))
+        IF (jexc <> 0) THEN
+            NoPlayerGameInput__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoPlayerGameInput__initFields((this))
     NoPlayerGameInput__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

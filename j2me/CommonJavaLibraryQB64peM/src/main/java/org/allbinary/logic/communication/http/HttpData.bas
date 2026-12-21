@@ -51,8 +51,8 @@ FUNCTION HttpData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HttpData__s_getInstance_0&&
     jdis = HttpData__clinit
-    HttpData__s_getInstance_0 = HttpData__sget_instance
-    EXIT FUNCTION
+        HttpData__s_getInstance_0 = HttpData__sget_instance
+        EXIT FUNCTION
     HttpData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,14 +64,14 @@ FUNCTION HttpData__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = HttpData__initFields((this))
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HttpData__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HttpData__uset_EQUALS((this), jgetf_EQUALS((l_commonSeps)))
-    jdis = HttpData__uset_PARAM_SEP((this), jgetf_AMPERSAND((l_commonSeps)))
-    jdis = HttpData__uset_URL_PARAM_SEP((this), jgetf_QUESTION((l_commonSeps)))
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HttpData__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = HttpData__uset_EQUALS((this), jgetf_EQUALS((l_commonSeps)))
+        jdis = HttpData__uset_PARAM_SEP((this), jgetf_AMPERSAND((l_commonSeps)))
+        jdis = HttpData__uset_URL_PARAM_SEP((this), jgetf_QUESTION((l_commonSeps)))
     HttpData__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

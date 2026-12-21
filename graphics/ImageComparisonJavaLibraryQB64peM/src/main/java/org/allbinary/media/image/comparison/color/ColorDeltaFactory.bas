@@ -42,46 +42,46 @@ FUNCTION ColorDeltaFactory__clinit&&
     ColorDeltaFactory__sinit = 1
     jdis = Object__clinit
     ColorDeltaFactory__sv_cacheInterface = 0
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ColorDeltaFactory__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ColorDeltaFactory__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_STATIC_BLOCK = jr_str("Static Block")
-    l_instance = jr_str("ColorDeltaFactory")
-    DO
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = ColorDeltaFactory__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_CACHE(CacheTypeFactory__s_getInstance_0), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             ColorDeltaFactory__clinit = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ColorDeltaFactory__clinit = 0
-        EXIT FUNCTION
-    END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ColorDeltaFactory__clinit = 0
+            EXIT FUNCTION
+        END IF
+        l_STATIC_BLOCK = jr_str("Static Block")
+        l_instance = jr_str("ColorDeltaFactory")
+        DO
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = ColorDeltaFactory__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_CACHE(CacheTypeFactory__s_getInstance_0), jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+            IF (jexc <> 0) THEN
+                ColorDeltaFactory__clinit = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            ColorDeltaFactory__clinit = 0
+            EXIT FUNCTION
+        END IF
     ColorDeltaFactory__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,20 +123,20 @@ FUNCTION ColorDeltaFactory__s_getInstance_2__pII&& (p_rgb1 AS _INTEGER64, p_rgb2
     jdis = ColorDeltaFactory__clinit
     l_rgb1 = p_rgb1
     l_rgb2 = p_rgb2
-    l_colorDelta = jm_get_1__hU(ColorDeltaFactory__sget_cacheInterface, ColorDelta__s_getKey_2__hII((l_rgb1), (l_rgb2)))
-    IF (jexc <> 0) THEN
-        ColorDeltaFactory__s_getInstance_2__pII = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_colorDelta = 0) THEN
-        l_colorDelta = ColorDelta__new_2((l_rgb1), (l_rgb2))
+        l_colorDelta = jm_get_1__hU(ColorDeltaFactory__sget_cacheInterface, ColorDelta__s_getKey_2__hII((l_rgb1), (l_rgb2)))
         IF (jexc <> 0) THEN
             ColorDeltaFactory__s_getInstance_2__pII = 0
             EXIT FUNCTION
         END IF
-    END IF
-    ColorDeltaFactory__s_getInstance_2__pII = l_colorDelta
-    EXIT FUNCTION
+        IF (l_colorDelta = 0) THEN
+            l_colorDelta = ColorDelta__new_2((l_rgb1), (l_rgb2))
+            IF (jexc <> 0) THEN
+                ColorDeltaFactory__s_getInstance_2__pII = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        ColorDeltaFactory__s_getInstance_2__pII = l_colorDelta
+        EXIT FUNCTION
     ColorDeltaFactory__s_getInstance_2__pII = 0
     EXIT FUNCTION
 END FUNCTION

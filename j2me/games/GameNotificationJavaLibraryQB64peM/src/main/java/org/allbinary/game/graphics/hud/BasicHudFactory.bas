@@ -96,8 +96,8 @@ FUNCTION BasicHudFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicHudFactory__s_getInstance_0&&
     jdis = BasicHudFactory__clinit
-    BasicHudFactory__s_getInstance_0 = BasicHudFactory__sget_instance
-    EXIT FUNCTION
+        BasicHudFactory__s_getInstance_0 = BasicHudFactory__sget_instance
+        EXIT FUNCTION
     BasicHudFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

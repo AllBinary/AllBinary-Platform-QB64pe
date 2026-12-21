@@ -55,12 +55,12 @@ END FUNCTION
 FUNCTION InitException__init_1&& (this AS _INTEGER64, p_msg AS _INTEGER64)
     DIM l_msg AS _INTEGER64
     l_msg = p_msg
-    jdis = Exception__init_1((this), (l_msg))
-    IF (jexc <> 0) THEN
-        InitException__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = InitException__initFields((this))
+        jdis = Exception__init_1((this), (l_msg))
+        IF (jexc <> 0) THEN
+            InitException__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = InitException__initFields((this))
     InitException__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

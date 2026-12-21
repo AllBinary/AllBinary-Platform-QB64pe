@@ -40,7 +40,7 @@ FUNCTION CanvasTreeLabel__init_1&& (this AS _INTEGER64, p_str AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CanvasTreeLabel__initFields((this))
-    jdis = CanvasTreeLabel__uset_label((this), (l_str))
+        jdis = CanvasTreeLabel__uset_label((this), (l_str))
     CanvasTreeLabel__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION CanvasTreeLabel__new_1&& (p_str AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CanvasTreeLabel__m_toString_0&& (this AS _INTEGER64)
-    CanvasTreeLabel__m_toString_0 = CanvasTreeLabel__uget_label((this))
-    EXIT FUNCTION
+        CanvasTreeLabel__m_toString_0 = CanvasTreeLabel__uget_label((this))
+        EXIT FUNCTION
     CanvasTreeLabel__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

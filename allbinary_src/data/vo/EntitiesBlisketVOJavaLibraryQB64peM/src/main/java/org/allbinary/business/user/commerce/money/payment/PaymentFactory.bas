@@ -59,38 +59,38 @@ FUNCTION PaymentFactory__s_getInstance_1__pO&& (p_request AS _INTEGER64)
     DIM l_commonStrings AS _INTEGER64
     jdis = PaymentFactory__clinit
     l_request = p_request
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PaymentFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        PaymentFactory__s_getInstance_1__pO = Payment__new_1((l_request))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             PaymentFactory__s_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("PaymentFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        DO
+            PaymentFactory__s_getInstance_1__pO = Payment__new_1((l_request))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 PaymentFactory__s_getInstance_1__pO = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("PaymentFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    PaymentFactory__s_getInstance_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            PaymentFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
-        PaymentFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        PaymentFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            PaymentFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PaymentFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

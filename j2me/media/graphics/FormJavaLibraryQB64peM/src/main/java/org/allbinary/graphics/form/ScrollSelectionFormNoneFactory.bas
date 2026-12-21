@@ -53,8 +53,8 @@ FUNCTION ScrollSelectionFormNoneFactory__new_0&&
 END FUNCTION
 FUNCTION ScrollSelectionFormNoneFactory__s_getInstance_0&&
     jdis = ScrollSelectionFormNoneFactory__clinit
-    ScrollSelectionFormNoneFactory__s_getInstance_0 = ScrollSelectionForm__s_getNullScrollSelectionFormHorizontal_0
-    EXIT FUNCTION
+        ScrollSelectionFormNoneFactory__s_getInstance_0 = ScrollSelectionForm__s_getNullScrollSelectionFormHorizontal_0
+        EXIT FUNCTION
     ScrollSelectionFormNoneFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

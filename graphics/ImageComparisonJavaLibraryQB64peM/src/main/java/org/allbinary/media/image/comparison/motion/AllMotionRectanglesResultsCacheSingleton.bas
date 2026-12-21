@@ -42,46 +42,46 @@ FUNCTION AllMotionRectanglesResultsCacheSingleton__clinit&&
     AllMotionRectanglesResultsCacheSingleton__sinit = 1
     jdis = Object__clinit
     AllMotionRectanglesResultsCacheSingleton__sv_cacheInterface = 0
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllMotionRectanglesResultsCacheSingleton__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllMotionRectanglesResultsCacheSingleton__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_STATIC_BLOCK = jr_str("Static Block")
-    l_instance = jr_str("MotionRectanglesResultsCacheSingleton")
-    DO
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = AllMotionRectanglesResultsCacheSingleton__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_CACHE(CacheTypeFactory__s_getInstance_0), jgetf_ONE_MINUTE_FIVE_MAX(CachePolicyFactory__s_getInstance_0)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             AllMotionRectanglesResultsCacheSingleton__clinit = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        AllMotionRectanglesResultsCacheSingleton__clinit = 0
-        EXIT FUNCTION
-    END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllMotionRectanglesResultsCacheSingleton__clinit = 0
+            EXIT FUNCTION
+        END IF
+        l_STATIC_BLOCK = jr_str("Static Block")
+        l_instance = jr_str("MotionRectanglesResultsCacheSingleton")
+        DO
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = AllMotionRectanglesResultsCacheSingleton__sset_cacheInterface(CacheInterfaceFactory__s_getInstance_2__hUU(jgetf_CACHE(CacheTypeFactory__s_getInstance_0), jgetf_ONE_MINUTE_FIVE_MAX(CachePolicyFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+            IF (jexc <> 0) THEN
+                AllMotionRectanglesResultsCacheSingleton__clinit = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            AllMotionRectanglesResultsCacheSingleton__clinit = 0
+            EXIT FUNCTION
+        END IF
     AllMotionRectanglesResultsCacheSingleton__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -118,8 +118,8 @@ FUNCTION AllMotionRectanglesResultsCacheSingleton__new_0&&
 END FUNCTION
 FUNCTION AllMotionRectanglesResultsCacheSingleton__s_getInstance_0&&
     jdis = AllMotionRectanglesResultsCacheSingleton__clinit
-    AllMotionRectanglesResultsCacheSingleton__s_getInstance_0 = AllMotionRectanglesResultsCacheSingleton__sget_cacheInterface
-    EXIT FUNCTION
+        AllMotionRectanglesResultsCacheSingleton__s_getInstance_0 = AllMotionRectanglesResultsCacheSingleton__sget_cacheInterface
+        EXIT FUNCTION
     AllMotionRectanglesResultsCacheSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

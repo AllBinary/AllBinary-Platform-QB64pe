@@ -87,8 +87,8 @@ FUNCTION ShakeEventFactory__new_0&&
 END FUNCTION
 FUNCTION ShakeEventFactory__s_getInstance_0&&
     jdis = ShakeEventFactory__clinit
-    ShakeEventFactory__s_getInstance_0 = ShakeEventFactory__sget_instance
-    EXIT FUNCTION
+        ShakeEventFactory__s_getInstance_0 = ShakeEventFactory__sget_instance
+        EXIT FUNCTION
     ShakeEventFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

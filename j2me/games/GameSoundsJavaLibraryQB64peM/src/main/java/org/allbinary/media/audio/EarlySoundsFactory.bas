@@ -67,31 +67,31 @@ END FUNCTION
 FUNCTION EarlySoundsFactory__m_getSoundInterfaceArray_0&& (this AS _INTEGER64)
     DIM l_soundInterfaceArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    l_soundInterfaceArray = jr_newArray(2)
-    IF (jexc <> 0) THEN
-        EarlySoundsFactory__m_getSoundInterfaceArray_0 = 0
+        l_soundInterfaceArray = jr_newArray(2)
+        IF (jexc <> 0) THEN
+            EarlySoundsFactory__m_getSoundInterfaceArray_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_index = 0
+        jdis = jr_aset((l_soundInterfaceArray), jr_postinc(l_index), SelectSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            EarlySoundsFactory__m_getSoundInterfaceArray_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_soundInterfaceArray), jr_postinc(l_index), ErrorSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            EarlySoundsFactory__m_getSoundInterfaceArray_0 = 0
+            EXIT FUNCTION
+        END IF
+        EarlySoundsFactory__m_getSoundInterfaceArray_0 = l_soundInterfaceArray
         EXIT FUNCTION
-    END IF
-    l_index = 0
-    jdis = jr_aset((l_soundInterfaceArray), jr_postinc(l_index), SelectSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        EarlySoundsFactory__m_getSoundInterfaceArray_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_soundInterfaceArray), jr_postinc(l_index), ErrorSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        EarlySoundsFactory__m_getSoundInterfaceArray_0 = 0
-        EXIT FUNCTION
-    END IF
-    EarlySoundsFactory__m_getSoundInterfaceArray_0 = l_soundInterfaceArray
-    EXIT FUNCTION
     EarlySoundsFactory__m_getSoundInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION EarlySoundsFactory__s_getInstance_0&&
     jdis = EarlySoundsFactory__clinit
-    EarlySoundsFactory__s_getInstance_0 = EarlySoundsFactory__sget_instance
-    EXIT FUNCTION
+        EarlySoundsFactory__s_getInstance_0 = EarlySoundsFactory__sget_instance
+        EXIT FUNCTION
     EarlySoundsFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -57,8 +57,8 @@ FUNCTION GenericInputAutomationAction__m_test_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericInputAutomationAction__m_getInputRobotInterfaceArray_0&& (this AS _INTEGER64)
-    GenericInputAutomationAction__m_getInputRobotInterfaceArray_0 = 0
-    EXIT FUNCTION
+        GenericInputAutomationAction__m_getInputRobotInterfaceArray_0 = 0
+        EXIT FUNCTION
     GenericInputAutomationAction__m_getInputRobotInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION TransformInfoHttpStoreFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TransformInfoHttpStoreFactory__s_getInstance_0&&
     jdis = TransformInfoHttpStoreFactory__clinit
-    TransformInfoHttpStoreFactory__s_getInstance_0 = TransformInfoHttpStoreFactory__sget_instance
-    EXIT FUNCTION
+        TransformInfoHttpStoreFactory__s_getInstance_0 = TransformInfoHttpStoreFactory__sget_instance
+        EXIT FUNCTION
     TransformInfoHttpStoreFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,8 +79,8 @@ FUNCTION TransformInfoHttpStoreFactory__m_getInstance_3__pOOO&& (this AS _INTEGE
     l_databaseHashMap = p_databaseHashMap
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    TransformInfoHttpStoreFactory__m_getInstance_3__pOOO = TransformInfoHttpStore__new_3((l_databaseHashMap), (l_propertiesHashMap), (l_pageContext))
-    EXIT FUNCTION
+        TransformInfoHttpStoreFactory__m_getInstance_3__pOOO = TransformInfoHttpStore__new_3((l_databaseHashMap), (l_propertiesHashMap), (l_pageContext))
+        EXIT FUNCTION
     TransformInfoHttpStoreFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

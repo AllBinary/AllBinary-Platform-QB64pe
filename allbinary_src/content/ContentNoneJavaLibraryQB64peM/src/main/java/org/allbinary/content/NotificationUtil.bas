@@ -66,8 +66,8 @@ FUNCTION NotificationUtil__new_0&&
 END FUNCTION
 FUNCTION NotificationUtil__s_getInstance_0&&
     jdis = NotificationUtil__clinit
-    NotificationUtil__s_getInstance_0 = NotificationUtil__sget_SINGLETON
-    EXIT FUNCTION
+        NotificationUtil__s_getInstance_0 = NotificationUtil__sget_SINGLETON
+        EXIT FUNCTION
     NotificationUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

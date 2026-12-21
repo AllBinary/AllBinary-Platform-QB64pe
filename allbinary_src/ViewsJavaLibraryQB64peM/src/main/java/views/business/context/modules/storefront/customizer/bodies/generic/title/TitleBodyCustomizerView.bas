@@ -52,12 +52,12 @@ END FUNCTION
 FUNCTION TitleBodyCustomizerView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        TitleBodyCustomizerView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TitleBodyCustomizerView__initFields((this))
+        jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            TitleBodyCustomizerView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TitleBodyCustomizerView__initFields((this))
     TitleBodyCustomizerView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,16 +74,16 @@ FUNCTION TitleBodyCustomizerView__new_1&& (p_transformInfoInterface AS _INTEGER6
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TitleBodyCustomizerView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-    jdis = jm_addDomNodeInterface_1__hO((this), TitleBodyCustomizerView__uget_titleBody((this)))
-    IF (jexc <> 0) THEN
-        TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addDomNodeInterface_1__hO((this), (this))
-    IF (jexc <> 0) THEN
-        TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addDomNodeInterface_1__hO((this), TitleBodyCustomizerView__uget_titleBody((this)))
+        IF (jexc <> 0) THEN
+            TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addDomNodeInterface_1__hO((this), (this))
+        IF (jexc <> 0) THEN
+            TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
+            EXIT FUNCTION
+        END IF
     TitleBodyCustomizerView__m_addDomNodeInterfaces_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,16 +91,16 @@ FUNCTION TitleBodyCustomizerView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_doc
     DIM l_document AS _INTEGER64
     DIM l_pageName AS _INTEGER64
     l_document = p_document
-    l_pageName = jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0, jm_getName_0(jm_getTransformInfoInterface_0((this))), jm_getStoreName_0(jm_getWeblisketSession_0((this))))
-    IF (jexc <> 0) THEN
-        TitleBodyCustomizerView__m_toXmlNode_1__pO = 0
+        l_pageName = jm_getPageNameHack_2__hSS(TransformTemplateCustomizerUtil__s_getInstance_0, jm_getName_0(jm_getTransformInfoInterface_0((this))), jm_getStoreName_0(jm_getWeblisketSession_0((this))))
+        IF (jexc <> 0) THEN
+            TitleBodyCustomizerView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_pageName)) <> 0) THEN
+            l_pageName = TitleBodyCustomizerView__sget_NAME
+        END IF
+        TitleBodyCustomizerView__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(PageData__s_getInstance_0), (l_pageName))
         EXIT FUNCTION
-    END IF
-    IF (jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_pageName)) <> 0) THEN
-        l_pageName = TitleBodyCustomizerView__sget_NAME
-    END IF
-    TitleBodyCustomizerView__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSS((l_document), jgetf_NAME(PageData__s_getInstance_0), (l_pageName))
-    EXIT FUNCTION
     TitleBodyCustomizerView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,39 +108,39 @@ FUNCTION TitleBodyCustomizerView__m_view_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_success = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_translate_1__hS(StoreTransformer__new_2(TitleBodyCustomizerView__uget_abeClientInformation((this)), jm_getTransformInfoInterface_0((this))), (l_success))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            TitleBodyCustomizerView__m_view_0 = StringEscapeUtils__s_unescapeHtml3_1__hS((l_result))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_result = jm_translate_1__hS(StoreTransformer__new_2(TitleBodyCustomizerView__uget_abeClientInformation((this)), jm_getTransformInfoInterface_0((this))), (l_success))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        TitleBodyCustomizerView__m_view_0 = StringEscapeUtils__s_unescapeHtml3_1__hS((l_result))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(TitleBodyCustomizerView__uget_logUtil((this)), jgetf_EXCEPTION(TitleBodyCustomizerView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(TitleBodyCustomizerView__uget_logUtil((this)), jgetf_EXCEPTION(TitleBodyCustomizerView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    TitleBodyCustomizerView__m_view_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 TitleBodyCustomizerView__m_view_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             TitleBodyCustomizerView__m_view_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TitleBodyCustomizerView__m_view_0 = 0
-        EXIT FUNCTION
-    END IF
     TitleBodyCustomizerView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION

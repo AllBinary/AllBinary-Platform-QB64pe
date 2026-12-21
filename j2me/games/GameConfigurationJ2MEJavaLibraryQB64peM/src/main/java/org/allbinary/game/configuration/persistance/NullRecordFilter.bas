@@ -67,8 +67,8 @@ END FUNCTION
 FUNCTION NullRecordFilter__m_matches_1__pA&& (this AS _INTEGER64, p_candidate AS _INTEGER64)
     DIM l_candidate AS _INTEGER64
     l_candidate = p_candidate
-    NullRecordFilter__m_matches_1__pA = 1
-    EXIT FUNCTION
+        NullRecordFilter__m_matches_1__pA = 1
+        EXIT FUNCTION
     NullRecordFilter__m_matches_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

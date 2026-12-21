@@ -40,7 +40,7 @@ FUNCTION AnimationInterfaceFactoryInterfaceComposite__init_1&& (this AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = AnimationInterfaceFactoryInterfaceComposite__initFields((this))
-    jdis = AnimationInterfaceFactoryInterfaceComposite__uset_animationInterfaceFactoryInterfaceArray((this), (l_basicAnimationInterfaceFactoryInterfaceArray))
+        jdis = AnimationInterfaceFactoryInterfaceComposite__uset_animationInterfaceFactoryInterfaceArray((this), (l_basicAnimationInterfaceFactoryInterfaceArray))
     AnimationInterfaceFactoryInterfaceComposite__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,14 +59,14 @@ END FUNCTION
 FUNCTION AnimationInterfaceFactoryInterfaceComposite__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    AnimationInterfaceFactoryInterfaceComposite__m_getInstance_1__pI = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0)
-    EXIT FUNCTION
+        AnimationInterfaceFactoryInterfaceComposite__m_getInstance_1__pI = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0, 0)
+        EXIT FUNCTION
     AnimationInterfaceFactoryInterfaceComposite__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AnimationInterfaceFactoryInterfaceComposite__m_getAnimationInterfaceFactoryInterfaceArray_0&& (this AS _INTEGER64)
-    AnimationInterfaceFactoryInterfaceComposite__m_getAnimationInterfaceFactoryInterfaceArray_0 = AnimationInterfaceFactoryInterfaceComposite__uget_animationInterfaceFactoryInterfaceArray((this))
-    EXIT FUNCTION
+        AnimationInterfaceFactoryInterfaceComposite__m_getAnimationInterfaceFactoryInterfaceArray_0 = AnimationInterfaceFactoryInterfaceComposite__uget_animationInterfaceFactoryInterfaceArray((this))
+        EXIT FUNCTION
     AnimationInterfaceFactoryInterfaceComposite__m_getAnimationInterfaceFactoryInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -49,13 +49,13 @@ FUNCTION VectorAnimationInterfaceFactory__init_3&& (this AS _INTEGER64, p_curren
         EXIT FUNCTION
     END IF
     jdis = VectorAnimationInterfaceFactory__initFields((this))
-    jdis = VectorAnimationInterfaceFactory__uset_currentPoints((this), (l_currentPoints))
-    jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
-    IF (jexc <> 0) THEN
-        VectorAnimationInterfaceFactory__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = VectorAnimationInterfaceFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
+        jdis = VectorAnimationInterfaceFactory__uset_currentPoints((this), (l_currentPoints))
+        jdis = jm_setBasicColorP_1__hO((this), (l_basicColor))
+        IF (jexc <> 0) THEN
+            VectorAnimationInterfaceFactory__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = VectorAnimationInterfaceFactory__uset_animationBehaviorFactory((this), (l_animationBehaviorFactory))
     VectorAnimationInterfaceFactory__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,21 +74,21 @@ END FUNCTION
 FUNCTION VectorAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    VectorAnimationInterfaceFactory__m_getInstance_1__pI = VectorAnimation__new_3(VectorAnimationInterfaceFactory__uget_currentPoints((this)), jm_getBasicColorP_0((this)), jm_getOrCreateInstance_0(VectorAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
-    EXIT FUNCTION
+        VectorAnimationInterfaceFactory__m_getInstance_1__pI = VectorAnimation__new_3(VectorAnimationInterfaceFactory__uget_currentPoints((this)), jm_getBasicColorP_0((this)), jm_getOrCreateInstance_0(VectorAnimationInterfaceFactory__uget_animationBehaviorFactory((this))))
+        EXIT FUNCTION
     VectorAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO&& (this AS _INTEGER64, p_basicColor AS _INTEGER64)
     DIM l_basicColor AS _INTEGER64
     l_basicColor = p_basicColor
-    jdis = VectorAnimationInterfaceFactory__uset_basicColor((this), (l_basicColor))
+        jdis = VectorAnimationInterfaceFactory__uset_basicColor((this), (l_basicColor))
     VectorAnimationInterfaceFactory__m_setBasicColorP_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorAnimationInterfaceFactory__m_getBasicColorP_0&& (this AS _INTEGER64)
-    VectorAnimationInterfaceFactory__m_getBasicColorP_0 = VectorAnimationInterfaceFactory__uget_basicColor((this))
-    EXIT FUNCTION
+        VectorAnimationInterfaceFactory__m_getBasicColorP_0 = VectorAnimationInterfaceFactory__uget_basicColor((this))
+        EXIT FUNCTION
     VectorAnimationInterfaceFactory__m_getBasicColorP_0 = 0
     EXIT FUNCTION
 END FUNCTION

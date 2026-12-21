@@ -45,25 +45,25 @@ FUNCTION DownOrientationInputToGameKeyEventAction__initFields&& (this AS _INTEGE
 END FUNCTION
 FUNCTION DownOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = DownOrientationInputToGameKeyEventAction__clinit
-    IF (DownOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = DownOrientationInputToGameKeyEventAction__sset_instance(DownOrientationInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            DownOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (DownOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = DownOrientationInputToGameKeyEventAction__sset_instance(DownOrientationInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                DownOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    DownOrientationInputToGameKeyEventAction__s_getInstance_0 = DownOrientationInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        DownOrientationInputToGameKeyEventAction__s_getInstance_0 = DownOrientationInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     DownOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DownOrientationInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Down Action"), jgetf_DOWN(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        DownOrientationInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = DownOrientationInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Down Action"), jgetf_DOWN(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            DownOrientationInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = DownOrientationInputToGameKeyEventAction__initFields((this))
     DownOrientationInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

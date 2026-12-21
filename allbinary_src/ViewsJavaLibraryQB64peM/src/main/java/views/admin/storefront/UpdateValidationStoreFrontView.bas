@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION UpdateValidationStoreFrontView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = StoreFrontComponent__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        UpdateValidationStoreFrontView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UpdateValidationStoreFrontView__initFields((this))
+        jdis = StoreFrontComponent__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            UpdateValidationStoreFrontView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UpdateValidationStoreFrontView__initFields((this))
     UpdateValidationStoreFrontView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,99 +63,99 @@ END FUNCTION
 FUNCTION UpdateValidationStoreFrontView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_valid AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_valid = 1
-        IF (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
-            l_valid = 0
-        END IF
-        IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) THEN
-            l_valid = 0
-        END IF
-        UpdateValidationStoreFrontView__m_isValid_0 = l_valid
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(UpdateValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(UpdateValidationStoreFrontView__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                UpdateValidationStoreFrontView__m_isValid_0 = 0
-                EXIT FUNCTION
+        DO
+            l_valid = 1
+            IF (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
+                l_valid = 0
             END IF
+            IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) THEN
+                l_valid = 0
+            END IF
+            UpdateValidationStoreFrontView__m_isValid_0 = l_valid
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(UpdateValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to validate form"), (this), jgetf_IS_VALID(UpdateValidationStoreFrontView__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    UpdateValidationStoreFrontView__m_isValid_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            UpdateValidationStoreFrontView__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        UpdateValidationStoreFrontView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        UpdateValidationStoreFrontView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            UpdateValidationStoreFrontView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
     UpdateValidationStoreFrontView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpdateValidationStoreFrontView__m_validationInfo_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
+        DO
+            l_stringBuffer = StringMaker__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
+                jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) THEN
+                jdis = jm_append_1__hS((l_stringBuffer), jr_str("Store does not exist<br>"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            UpdateValidationStoreFrontView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        IF (jm_isValid_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this))) = 0) THEN
-            jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(UpdateValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
+                IF (jexc <> 0) THEN
+                    UpdateValidationStoreFrontView__m_validationInfo_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            UpdateValidationStoreFrontView__m_validationInfo_0 = jr_str("Error Validating Form")
+            EXIT FUNCTION
         END IF
-        IF (StoreFrontFactory__s_getInstance_1__hS(jm_getName_0(UpdateValidationStoreFrontView__uget_newStoreFrontInterface((this)))) = 0) THEN
-            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Store does not exist<br>"))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
+        IF (jexc <> 0) THEN
+            UpdateValidationStoreFrontView__m_validationInfo_0 = 0
+            EXIT FUNCTION
         END IF
-        UpdateValidationStoreFrontView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(UpdateValidationStoreFrontView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
-            IF (jexc <> 0) THEN
-                UpdateValidationStoreFrontView__m_validationInfo_0 = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        UpdateValidationStoreFrontView__m_validationInfo_0 = jr_str("Error Validating Form")
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        UpdateValidationStoreFrontView__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
     UpdateValidationStoreFrontView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpdateValidationStoreFrontView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    UpdateValidationStoreFrontView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        UpdateValidationStoreFrontView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     UpdateValidationStoreFrontView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpdateValidationStoreFrontView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    UpdateValidationStoreFrontView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        UpdateValidationStoreFrontView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     UpdateValidationStoreFrontView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpdateValidationStoreFrontView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    UpdateValidationStoreFrontView__m_getTransformInfoInterface_0 = StoreFrontComponent__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        UpdateValidationStoreFrontView__m_getTransformInfoInterface_0 = StoreFrontComponent__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     UpdateValidationStoreFrontView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

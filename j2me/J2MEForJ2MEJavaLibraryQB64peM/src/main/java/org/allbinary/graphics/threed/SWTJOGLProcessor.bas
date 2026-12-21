@@ -66,8 +66,8 @@ FUNCTION SWTJOGLProcessor__new_0&&
 END FUNCTION
 FUNCTION SWTJOGLProcessor__s_getInstance_0&&
     jdis = SWTJOGLProcessor__clinit
-    SWTJOGLProcessor__s_getInstance_0 = SWTJOGLProcessor__sget_instance
-    EXIT FUNCTION
+        SWTJOGLProcessor__s_getInstance_0 = SWTJOGLProcessor__sget_instance
+        EXIT FUNCTION
     SWTJOGLProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,8 +80,8 @@ FUNCTION SWTJOGLProcessor__m_init_2__pOO&& (this AS _INTEGER64, p_display AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SWTJOGLProcessor__m_isHolderCreated_0&& (this AS _INTEGER64)
-    SWTJOGLProcessor__m_isHolderCreated_0 = 1
-    EXIT FUNCTION
+        SWTJOGLProcessor__m_isHolderCreated_0 = 1
+        EXIT FUNCTION
     SWTJOGLProcessor__m_isHolderCreated_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,8 +92,8 @@ FUNCTION SWTJOGLProcessor__m_setRenderer_1__pO&& (this AS _INTEGER64, p_renderer
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SWTJOGLProcessor__m_isJOGL_0&& (this AS _INTEGER64)
-    SWTJOGLProcessor__m_isJOGL_0 = 0
-    EXIT FUNCTION
+        SWTJOGLProcessor__m_isJOGL_0 = 0
+        EXIT FUNCTION
     SWTJOGLProcessor__m_isJOGL_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -158,8 +158,8 @@ FUNCTION SWTJOGLProcessor__m_setRatioProcessor_1__pO&& (this AS _INTEGER64, p_ra
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SWTJOGLProcessor__m_isPortraitRatioProcessor_0&& (this AS _INTEGER64)
-    SWTJOGLProcessor__m_isPortraitRatioProcessor_0 = 1
-    EXIT FUNCTION
+        SWTJOGLProcessor__m_isPortraitRatioProcessor_0 = 1
+        EXIT FUNCTION
     SWTJOGLProcessor__m_isPortraitRatioProcessor_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -168,11 +168,11 @@ FUNCTION SWTJOGLProcessor__m_charWidth_2__pOC&& (this AS _INTEGER64, p_font AS _
     DIM l_ch AS _INTEGER64
     l_font = p_font
     l_ch = p_ch
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        SWTJOGLProcessor__m_charWidth_2__pOC = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            SWTJOGLProcessor__m_charWidth_2__pOC = 0
+            EXIT FUNCTION
+        END IF
     SWTJOGLProcessor__m_charWidth_2__pOC = 0
     EXIT FUNCTION
 END FUNCTION
@@ -185,11 +185,11 @@ FUNCTION SWTJOGLProcessor__m_charsWidth_4__pOAII&& (this AS _INTEGER64, p_font A
     l_ch = p_ch
     l_offset = p_offset
     l_length = p_length
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        SWTJOGLProcessor__m_charsWidth_4__pOAII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            SWTJOGLProcessor__m_charsWidth_4__pOAII = 0
+            EXIT FUNCTION
+        END IF
     SWTJOGLProcessor__m_charsWidth_4__pOAII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -198,11 +198,11 @@ FUNCTION SWTJOGLProcessor__m_stringWidth_2__pOS&& (this AS _INTEGER64, p_font AS
     DIM l_str AS _INTEGER64
     l_font = p_font
     l_str = p_str
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        SWTJOGLProcessor__m_stringWidth_2__pOS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            SWTJOGLProcessor__m_stringWidth_2__pOS = 0
+            EXIT FUNCTION
+        END IF
     SWTJOGLProcessor__m_stringWidth_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -215,11 +215,11 @@ FUNCTION SWTJOGLProcessor__m_substringWidth_4__pOSII&& (this AS _INTEGER64, p_fo
     l_str = p_str
     l_offset = p_offset
     l_len = p_len
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        SWTJOGLProcessor__m_substringWidth_4__pOSII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            SWTJOGLProcessor__m_substringWidth_4__pOSII = 0
+            EXIT FUNCTION
+        END IF
     SWTJOGLProcessor__m_substringWidth_4__pOSII = 0
     EXIT FUNCTION
 END FUNCTION

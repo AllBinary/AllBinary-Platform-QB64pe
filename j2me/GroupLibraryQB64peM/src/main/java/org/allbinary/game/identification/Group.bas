@@ -52,12 +52,12 @@ FUNCTION Group__init_2&& (this AS _INTEGER64, p_teamName AS _INTEGER64, p_teamId
         EXIT FUNCTION
     END IF
     jdis = Group__initFields((this))
-    jdis = Group__uset_teamId((this), (l_teamId))
-    jdis = jm_setName_1__hS((this), (l_teamName))
-    IF (jexc <> 0) THEN
-        Group__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Group__uset_teamId((this), (l_teamId))
+        jdis = jm_setName_1__hS((this), (l_teamName))
+        IF (jexc <> 0) THEN
+            Group__init_2 = 0
+            EXIT FUNCTION
+        END IF
     Group__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,8 +74,8 @@ FUNCTION Group__new_2&& (p_teamName AS _INTEGER64, p_teamId AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Group__m_getGroupName_0&& (this AS _INTEGER64)
-    Group__m_getGroupName_0 = Group__uget_name((this))
-    EXIT FUNCTION
+        Group__m_getGroupName_0 = Group__uget_name((this))
+        EXIT FUNCTION
     Group__m_getGroupName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,54 +84,54 @@ FUNCTION Group__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_groupCommonFactory AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     l_name = p_name
-    jdis = Group__uset_name((this), (l_name))
-    l_groupCommonFactory = GroupCommonFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        Group__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        Group__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_GROUP_NAME_LABEL((l_groupCommonFactory)))
-    IF (jexc <> 0) THEN
-        Group__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), Group__uget_name((this)))
-    IF (jexc <> 0) THEN
-        Group__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_ID_LABEL((l_groupCommonFactory)))
-    IF (jexc <> 0) THEN
-        Group__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendshort_1__hI((l_stringBuffer), Group__uget_teamId((this)))
-    IF (jexc <> 0) THEN
-        Group__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Group__uset_string((this), jm_toString_0((l_stringBuffer)))
-    IF (jexc <> 0) THEN
-        Group__m_setName_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Group__uset_name((this), (l_name))
+        l_groupCommonFactory = GroupCommonFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            Group__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            Group__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_GROUP_NAME_LABEL((l_groupCommonFactory)))
+        IF (jexc <> 0) THEN
+            Group__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), Group__uget_name((this)))
+        IF (jexc <> 0) THEN
+            Group__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_ID_LABEL((l_groupCommonFactory)))
+        IF (jexc <> 0) THEN
+            Group__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendshort_1__hI((l_stringBuffer), Group__uget_teamId((this)))
+        IF (jexc <> 0) THEN
+            Group__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Group__uset_string((this), jm_toString_0((l_stringBuffer)))
+        IF (jexc <> 0) THEN
+            Group__m_setName_1__pS = 0
+            EXIT FUNCTION
+        END IF
     Group__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Group__m_getGroupId_0&& (this AS _INTEGER64)
-    Group__m_getGroupId_0 = Group__uget_teamId((this))
-    EXIT FUNCTION
+        Group__m_getGroupId_0 = Group__uget_teamId((this))
+        EXIT FUNCTION
     Group__m_getGroupId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Group__m_toString_0&& (this AS _INTEGER64)
-    Group__m_toString_0 = Group__uget_string((this))
-    EXIT FUNCTION
+        Group__m_toString_0 = Group__uget_string((this))
+        EXIT FUNCTION
     Group__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

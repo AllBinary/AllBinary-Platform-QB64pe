@@ -66,8 +66,8 @@ FUNCTION ModifierBaseProcessor__new_0&&
 END FUNCTION
 FUNCTION ModifierBaseProcessor__s_getInstance_0&&
     jdis = ModifierBaseProcessor__clinit
-    ModifierBaseProcessor__s_getInstance_0 = ModifierBaseProcessor__sget_instance
-    EXIT FUNCTION
+        ModifierBaseProcessor__s_getInstance_0 = ModifierBaseProcessor__sget_instance
+        EXIT FUNCTION
     ModifierBaseProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

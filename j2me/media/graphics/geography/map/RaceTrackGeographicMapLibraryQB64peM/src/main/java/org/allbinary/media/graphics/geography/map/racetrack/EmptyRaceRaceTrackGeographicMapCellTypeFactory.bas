@@ -45,8 +45,8 @@ FUNCTION EmptyRaceRaceTrackGeographicMapCellTypeFactory__initFields&& (this AS _
 END FUNCTION
 FUNCTION EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0&&
     jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__clinit
-    EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = EmptyRaceRaceTrackGeographicMapCellTypeFactory__sget_instanceC
-    EXIT FUNCTION
+        EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = EmptyRaceRaceTrackGeographicMapCellTypeFactory__sget_instanceC
+        EXIT FUNCTION
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,22 +58,22 @@ FUNCTION EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0&& (this AS _INTE
         EXIT FUNCTION
     END IF
     jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__initFields((this))
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jgetf_EMPTY((l_commonStrings)), 0, jgetf_MAX_NODE_COST(PathFindingNodeCostInfoData__s_getInstance_0), 1))
-    IF (jexc <> 0) THEN
-        EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Easy"), 19, 1, 0))
-    IF (jexc <> 0) THEN
-        EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE((this), EmptyRaceRaceTrackGeographicMapCellTypeFactory__uget_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((this)))
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jgetf_EMPTY((l_commonStrings)), 0, jgetf_MAX_NODE_COST(PathFindingNodeCostInfoData__s_getInstance_0), 1))
+        IF (jexc <> 0) THEN
+            EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Easy"), 19, 1, 0))
+        IF (jexc <> 0) THEN
+            EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = EmptyRaceRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE((this), EmptyRaceRaceTrackGeographicMapCellTypeFactory__uget_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((this)))
     EmptyRaceRaceTrackGeographicMapCellTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

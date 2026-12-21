@@ -64,12 +64,12 @@ FUNCTION GestureOnlyMotionRecognizer__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GestureOnlyMotionRecognizer__initFields((this))
-    jdis = GestureOnlyMotionRecognizer__uset_id((this), ji((GestureOnlyMotionRecognizer__sset_index(ji((GestureOnlyMotionRecognizer__sget_index + 1))) - 1)))
-    jdis = GestureOnlyMotionRecognizer__uset_motionGestureRecognizer((this), MotionGestureRecognizer__new_1(GestureOnlyMotionRecognizer__uget_id((this))))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GestureOnlyMotionRecognizer__uset_id((this), ji((GestureOnlyMotionRecognizer__sset_index(ji((GestureOnlyMotionRecognizer__sget_index + 1))) - 1)))
+        jdis = GestureOnlyMotionRecognizer__uset_motionGestureRecognizer((this), MotionGestureRecognizer__new_1(GestureOnlyMotionRecognizer__uget_id((this))))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__init_0 = 0
+            EXIT FUNCTION
+        END IF
     GestureOnlyMotionRecognizer__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -95,26 +95,26 @@ FUNCTION GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII&& (this
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    l_point = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool)
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setX_1__hI((l_point), (l_x))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setY_1__hI((l_point), (l_y))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_processPressedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        l_point = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool)
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setX_1__hI((l_point), (l_x))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setY_1__hI((l_point), (l_y))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_processPressedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     GestureOnlyMotionRecognizer__m_processStartMotionEvent_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -128,26 +128,26 @@ FUNCTION GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII&& (this A
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    l_point = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool)
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setX_1__hI((l_point), (l_x))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setY_1__hI((l_point), (l_y))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_processReleasedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        l_point = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool)
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setX_1__hI((l_point), (l_x))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setY_1__hI((l_point), (l_y))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_processReleasedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     GestureOnlyMotionRecognizer__m_processEndMotionEvent_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -161,26 +161,26 @@ FUNCTION GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII&& (th
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    l_point = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool)
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setX_1__hI((l_point), (l_x))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setY_1__hI((l_point), (l_y))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_processDraggedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
-    IF (jexc <> 0) THEN
-        GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        l_point = jm_getNextInstance_0(GestureOnlyMotionRecognizer__sget_pointCircularPool)
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setX_1__hI((l_point), (l_x))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setY_1__hI((l_point), (l_y))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_processDraggedMotionEvent_3__hOII(GestureOnlyMotionRecognizer__uget_motionGestureRecognizer((this)), (l_point), (l_deviceId), (l_modifiers))
+        IF (jexc <> 0) THEN
+            GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     GestureOnlyMotionRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION

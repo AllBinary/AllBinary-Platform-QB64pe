@@ -86,24 +86,24 @@ FUNCTION HorizontalScreenPatrolAI__init_3&& (this AS _INTEGER64, p_hashtable AS 
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        HorizontalScreenPatrolAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = HorizontalScreenPatrolAI__initFields((this))
-    jdis = HorizontalScreenPatrolAI__uset_sound((this), jm_get_1__hO((l_hashtable), HorizontalScreenPatrolAI__sget_SOUND))
-    IF (jexc <> 0) THEN
-        HorizontalScreenPatrolAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    IF (HorizontalScreenPatrolAI__uget_sound((this)) = 0) THEN
-        jdis = jthrow(Exception__new_1(jr_str("No Sound Provided!!")))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
         IF (jexc <> 0) THEN
             HorizontalScreenPatrolAI__init_3 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        jdis = HorizontalScreenPatrolAI__initFields((this))
+        jdis = HorizontalScreenPatrolAI__uset_sound((this), jm_get_1__hO((l_hashtable), HorizontalScreenPatrolAI__sget_SOUND))
+        IF (jexc <> 0) THEN
+            HorizontalScreenPatrolAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        IF (HorizontalScreenPatrolAI__uget_sound((this)) = 0) THEN
+            jdis = jthrow(Exception__new_1(jr_str("No Sound Provided!!")))
+            IF (jexc <> 0) THEN
+                HorizontalScreenPatrolAI__init_3 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     HorizontalScreenPatrolAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -127,67 +127,67 @@ FUNCTION HorizontalScreenPatrolAI__m_processAI_1__pO&& (this AS _INTEGER64, p_al
     DIM l_gameLayerManager AS _INTEGER64
     DIM l_FIRE AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    jdis = BasicAI__m_processKeyAI_1__hI((this), HorizontalScreenPatrolAI__uget_keyDirection((this)))
-    IF (jexc <> 0) THEN
-        HorizontalScreenPatrolAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper((this))) <> 0) THEN
-        l_layerInterface = jm_getOwnerLayerInterface_0((this))
+        jdis = BasicAI__m_processKeyAI_1__hI((this), HorizontalScreenPatrolAI__uget_keyDirection((this)))
         IF (jexc <> 0) THEN
             HorizontalScreenPatrolAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_currentOwnerLayerX = jm_getXP_0((l_layerInterface))
-        IF (jexc <> 0) THEN
-            HorizontalScreenPatrolAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (l_currentOwnerLayerX < ji((0 - jm_getWidth_0((l_layerInterface))))) THEN
-            l_y = jm_getAbsoluteNextIntAllowZero_1__hI(MyRandomFactory__s_getInstance_0, 50)
+        IF (jm_isTimeTNT_0(HorizontalScreenPatrolAI__uget_timeDelayHelper((this))) <> 0) THEN
+            l_layerInterface = jm_getOwnerLayerInterface_0((this))
             IF (jexc <> 0) THEN
                 HorizontalScreenPatrolAI__m_processAI_1__pO = 0
                 EXIT FUNCTION
             END IF
-            jdis = jm_setPosition_3__hIII((l_layerInterface), ji((ji((jm_getLastWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton((this))) + jm_getWidth_0((l_layerInterface)))) + 50)), (l_y), jm_getZP_0((l_layerInterface)))
+            l_currentOwnerLayerX = jm_getXP_0((l_layerInterface))
             IF (jexc <> 0) THEN
                 HorizontalScreenPatrolAI__m_processAI_1__pO = 0
                 EXIT FUNCTION
             END IF
-            jdis = HorizontalScreenPatrolAI__uset_firedIndex((this), 0)
-            jdis = HorizontalScreenPatrolAI__uset_firingX((this), ji((jm_getLastHalfWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton((this))) + jm_getNextInt_1__hI(MyRandomFactory__s_getInstance_0, jm_getLastHalfWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton((this)))))))
-            IF (jexc <> 0) THEN
-                HorizontalScreenPatrolAI__m_processAI_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_add_1__hO(HorizontalScreenPatrolAI__uget_secondaryPlayerQueue((this)), HorizontalScreenPatrolAI__uget_sound((this)))
-            IF (jexc <> 0) THEN
-                HorizontalScreenPatrolAI__m_processAI_1__pO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        IF ((l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX((this))) _ANDALSO (l_currentOwnerLayerX > ji((0 - jm_getWidth_0((l_layerInterface)))))) THEN
-            jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
-            IF (jexc <> 0) THEN
-                HorizontalScreenPatrolAI__m_processAI_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            l_gameLayerManager = l_allBinaryLayerManager
-            l_FIRE = jishr((ji((jm_getCurrentLevel_0(jm_getGameInfo_0((l_gameLayerManager))) + 12))), 2)
-            IF (jexc <> 0) THEN
-                HorizontalScreenPatrolAI__m_processAI_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            IF (l_FIRE > HorizontalScreenPatrolAI__uget_MAX_FIRE((this))) THEN
-                l_FIRE = HorizontalScreenPatrolAI__uget_MAX_FIRE((this))
-            END IF
-            IF (HorizontalScreenPatrolAI__uget_firedIndex((this)) > l_FIRE) THEN
+            IF (l_currentOwnerLayerX < ji((0 - jm_getWidth_0((l_layerInterface))))) THEN
+                l_y = jm_getAbsoluteNextIntAllowZero_1__hI(MyRandomFactory__s_getInstance_0, 50)
+                IF (jexc <> 0) THEN
+                    HorizontalScreenPatrolAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_setPosition_3__hIII((l_layerInterface), ji((ji((jm_getLastWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton((this))) + jm_getWidth_0((l_layerInterface)))) + 50)), (l_y), jm_getZP_0((l_layerInterface)))
+                IF (jexc <> 0) THEN
+                    HorizontalScreenPatrolAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
+                END IF
                 jdis = HorizontalScreenPatrolAI__uset_firedIndex((this), 0)
-                jdis = HorizontalScreenPatrolAI__uset_firingX((this), Integer__sget_MIN_VALUE)
+                jdis = HorizontalScreenPatrolAI__uset_firingX((this), ji((jm_getLastHalfWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton((this))) + jm_getNextInt_1__hI(MyRandomFactory__s_getInstance_0, jm_getLastHalfWidth_0(HorizontalScreenPatrolAI__uget_displayInfoSingleton((this)))))))
+                IF (jexc <> 0) THEN
+                    HorizontalScreenPatrolAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_add_1__hO(HorizontalScreenPatrolAI__uget_secondaryPlayerQueue((this)), HorizontalScreenPatrolAI__uget_sound((this)))
+                IF (jexc <> 0) THEN
+                    HorizontalScreenPatrolAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
-            jdis = HorizontalScreenPatrolAI__uset_firedIndex((this), ji((HorizontalScreenPatrolAI__uget_firedIndex((this)) + 1)))
+            IF ((l_currentOwnerLayerX < HorizontalScreenPatrolAI__uget_firingX((this))) _ANDALSO (l_currentOwnerLayerX > ji((0 - jm_getWidth_0((l_layerInterface)))))) THEN
+                jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
+                IF (jexc <> 0) THEN
+                    HorizontalScreenPatrolAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                l_gameLayerManager = l_allBinaryLayerManager
+                l_FIRE = jishr((ji((jm_getCurrentLevel_0(jm_getGameInfo_0((l_gameLayerManager))) + 12))), 2)
+                IF (jexc <> 0) THEN
+                    HorizontalScreenPatrolAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                IF (l_FIRE > HorizontalScreenPatrolAI__uget_MAX_FIRE((this))) THEN
+                    l_FIRE = HorizontalScreenPatrolAI__uget_MAX_FIRE((this))
+                END IF
+                IF (HorizontalScreenPatrolAI__uget_firedIndex((this)) > l_FIRE) THEN
+                    jdis = HorizontalScreenPatrolAI__uset_firedIndex((this), 0)
+                    jdis = HorizontalScreenPatrolAI__uset_firingX((this), Integer__sget_MIN_VALUE)
+                END IF
+                jdis = HorizontalScreenPatrolAI__uset_firedIndex((this), ji((HorizontalScreenPatrolAI__uget_firedIndex((this)) + 1)))
+            END IF
         END IF
-    END IF
     HorizontalScreenPatrolAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

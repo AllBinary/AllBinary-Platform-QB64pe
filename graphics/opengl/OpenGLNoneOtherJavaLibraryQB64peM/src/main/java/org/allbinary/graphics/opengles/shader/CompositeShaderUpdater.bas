@@ -51,8 +51,8 @@ FUNCTION CompositeShaderUpdater__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CompositeShaderUpdater__s_getInstance_0&&
     jdis = CompositeShaderUpdater__clinit
-    CompositeShaderUpdater__s_getInstance_0 = CompositeShaderUpdater__sget_instanceC
-    EXIT FUNCTION
+        CompositeShaderUpdater__s_getInstance_0 = CompositeShaderUpdater__sget_instanceC
+        EXIT FUNCTION
     CompositeShaderUpdater__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

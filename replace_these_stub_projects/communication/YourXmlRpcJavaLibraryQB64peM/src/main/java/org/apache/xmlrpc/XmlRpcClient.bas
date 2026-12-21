@@ -26,11 +26,11 @@ FUNCTION XmlRpcClient__init_1&& (this AS _INTEGER64, p_url AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = XmlRpcClient__initFields((this))
-    jdis = XmlRpcClient__uset_url((this), URL__new_1((l_url)))
-    IF (jexc <> 0) THEN
-        XmlRpcClient__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = XmlRpcClient__uset_url((this), URL__new_1((l_url)))
+        IF (jexc <> 0) THEN
+            XmlRpcClient__init_1 = 0
+            EXIT FUNCTION
+        END IF
     XmlRpcClient__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -47,8 +47,8 @@ FUNCTION XmlRpcClient__new_1&& (p_url AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION XmlRpcClient__m_getURL_0&& (this AS _INTEGER64)
-    XmlRpcClient__m_getURL_0 = XmlRpcClient__uget_url((this))
-    EXIT FUNCTION
+        XmlRpcClient__m_getURL_0 = XmlRpcClient__uget_url((this))
+        EXIT FUNCTION
     XmlRpcClient__m_getURL_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ FUNCTION XmlRpcClient__m_execute_2__pSO&& (this AS _INTEGER64, p_method AS _INTE
     DIM l_params AS _INTEGER64
     l_method = p_method
     l_params = p_params
-    XmlRpcClient__m_execute_2__pSO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        XmlRpcClient__m_execute_2__pSO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     XmlRpcClient__m_execute_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,8 +77,8 @@ FUNCTION XmlRpcClient__m_executeWithCrypt_3__pSOO&& (this AS _INTEGER64, p_metho
     l_method = p_method
     l_params = p_params
     l_cryptInterface = p_cryptInterface
-    XmlRpcClient__m_executeWithCrypt_3__pSOO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        XmlRpcClient__m_executeWithCrypt_3__pSOO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     XmlRpcClient__m_executeWithCrypt_3__pSOO = 0
     EXIT FUNCTION
 END FUNCTION

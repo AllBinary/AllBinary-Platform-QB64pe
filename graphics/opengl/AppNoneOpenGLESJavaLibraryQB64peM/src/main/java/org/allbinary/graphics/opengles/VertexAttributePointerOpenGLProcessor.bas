@@ -45,8 +45,8 @@ FUNCTION VertexAttributePointerOpenGLProcessor__initFields&& (this AS _INTEGER64
 END FUNCTION
 FUNCTION VertexAttributePointerOpenGLProcessor__s_getInstance_0&&
     jdis = VertexAttributePointerOpenGLProcessor__clinit
-    VertexAttributePointerOpenGLProcessor__s_getInstance_0 = VertexAttributePointerOpenGLProcessor__sget_instance
-    EXIT FUNCTION
+        VertexAttributePointerOpenGLProcessor__s_getInstance_0 = VertexAttributePointerOpenGLProcessor__sget_instance
+        EXIT FUNCTION
     VertexAttributePointerOpenGLProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,11 +77,11 @@ FUNCTION VertexAttributePointerOpenGLProcessor__m_process_2__pOO&& (this AS _INT
     DIM l_anyType AS _INTEGER64
     l_gl = p_gl
     l_anyType = p_anyType
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        VertexAttributePointerOpenGLProcessor__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            VertexAttributePointerOpenGLProcessor__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     VertexAttributePointerOpenGLProcessor__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

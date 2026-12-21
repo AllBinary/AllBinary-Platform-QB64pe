@@ -66,26 +66,26 @@ FUNCTION NoHardwareComponent__new_0&&
 END FUNCTION
 FUNCTION NoHardwareComponent__s_getInstance_0&&
     jdis = NoHardwareComponent__clinit
-    NoHardwareComponent__s_getInstance_0 = NoHardwareComponent__sget_instance
-    EXIT FUNCTION
+        NoHardwareComponent__s_getInstance_0 = NoHardwareComponent__sget_instance
+        EXIT FUNCTION
     NoHardwareComponent__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoHardwareComponent__m_compareTo_1__pO&& (this AS _INTEGER64, p_componentInterface AS _INTEGER64)
     DIM l_componentInterface AS _INTEGER64
     l_componentInterface = p_componentInterface
-    IF (this = l_componentInterface) THEN
-        NoHardwareComponent__m_compareTo_1__pO = 1
+        IF (this = l_componentInterface) THEN
+            NoHardwareComponent__m_compareTo_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        NoHardwareComponent__m_compareTo_1__pO = 0
         EXIT FUNCTION
-    END IF
-    NoHardwareComponent__m_compareTo_1__pO = 0
-    EXIT FUNCTION
     NoHardwareComponent__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoHardwareComponent__m_toString_0&& (this AS _INTEGER64)
-    NoHardwareComponent__m_toString_0 = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NoHardwareComponent__m_toString_0 = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     NoHardwareComponent__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

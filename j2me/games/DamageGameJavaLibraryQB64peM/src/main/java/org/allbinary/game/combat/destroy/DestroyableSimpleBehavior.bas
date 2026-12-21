@@ -45,7 +45,7 @@ FUNCTION DestroyableSimpleBehavior__init_1&& (this AS _INTEGER64, p_ownerLayer A
         EXIT FUNCTION
     END IF
     jdis = DestroyableSimpleBehavior__initFields((this))
-    jdis = DestroyableSimpleBehavior__uset_ownerLayer((this), (l_ownerLayer))
+        jdis = DestroyableSimpleBehavior__uset_ownerLayer((this), (l_ownerLayer))
     DestroyableSimpleBehavior__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,22 +62,22 @@ FUNCTION DestroyableSimpleBehavior__new_1&& (p_ownerLayer AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DestroyableSimpleBehavior__m_isDestroyed_0&& (this AS _INTEGER64)
-    DestroyableSimpleBehavior__m_isDestroyed_0 = DestroyableSimpleBehavior__uget_destroyed((this))
-    EXIT FUNCTION
+        DestroyableSimpleBehavior__m_isDestroyed_0 = DestroyableSimpleBehavior__uget_destroyed((this))
+        EXIT FUNCTION
     DestroyableSimpleBehavior__m_isDestroyed_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DestroyableSimpleBehavior__m_setDestroyed_1__pZ&& (this AS _INTEGER64, p_destroyed AS _INTEGER64)
     DIM l_destroyed AS _INTEGER64
     l_destroyed = p_destroyed
-    jdis = DestroyableSimpleBehavior__uset_destroyed((this), (l_destroyed))
-    IF (jm_isDestroyed_0((this)) <> 0) THEN
-        jdis = jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0, DestroyableSimpleBehavior__uget_ownerLayer((this)))
-        IF (jexc <> 0) THEN
-            DestroyableSimpleBehavior__m_setDestroyed_1__pZ = 0
-            EXIT FUNCTION
+        jdis = DestroyableSimpleBehavior__uset_destroyed((this), (l_destroyed))
+        IF (jm_isDestroyed_0((this)) <> 0) THEN
+            jdis = jm_add_1__hO(DestroyedLayerProcessor__s_getInstance_0, DestroyableSimpleBehavior__uget_ownerLayer((this)))
+            IF (jexc <> 0) THEN
+                DestroyableSimpleBehavior__m_setDestroyed_1__pZ = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     DestroyableSimpleBehavior__m_setDestroyed_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION

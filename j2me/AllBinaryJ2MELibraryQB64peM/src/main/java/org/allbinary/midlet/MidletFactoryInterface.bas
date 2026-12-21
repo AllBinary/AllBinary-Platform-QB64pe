@@ -52,8 +52,8 @@ FUNCTION MidletFactoryInterface__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MidletFactoryInterface__m_getInstance_0&& (this AS _INTEGER64)
-    MidletFactoryInterface__m_getInstance_0 = AllBinaryMidlet__s_getNullInstance_0
-    EXIT FUNCTION
+        MidletFactoryInterface__m_getInstance_0 = AllBinaryMidlet__s_getNullInstance_0
+        EXIT FUNCTION
     MidletFactoryInterface__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -84,8 +84,8 @@ FUNCTION KeySpecFactory__s_getInstance_2__pSA&& (p_algorithm AS _INTEGER64, p_ke
     jdis = KeySpecFactory__clinit
     l_algorithm = p_algorithm
     l_keyData = p_keyData
-    KeySpecFactory__s_getInstance_2__pSA = 0
-    EXIT FUNCTION
+        KeySpecFactory__s_getInstance_2__pSA = 0
+        EXIT FUNCTION
     KeySpecFactory__s_getInstance_2__pSA = 0
     EXIT FUNCTION
 END FUNCTION

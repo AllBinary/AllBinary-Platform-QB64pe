@@ -152,8 +152,8 @@ FUNCTION CommonPhoneStrings__new_0&&
 END FUNCTION
 FUNCTION CommonPhoneStrings__s_getInstance_0&&
     jdis = CommonPhoneStrings__clinit
-    CommonPhoneStrings__s_getInstance_0 = CommonPhoneStrings__sget_instance
-    EXIT FUNCTION
+        CommonPhoneStrings__s_getInstance_0 = CommonPhoneStrings__sget_instance
+        EXIT FUNCTION
     CommonPhoneStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

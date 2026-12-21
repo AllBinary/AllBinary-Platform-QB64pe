@@ -54,31 +54,31 @@ END FUNCTION
 FUNCTION BaseServiceReference__m_getProperty_1__pS&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        BaseServiceReference__m_getProperty_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            BaseServiceReference__m_getProperty_1__pS = 0
+            EXIT FUNCTION
+        END IF
     BaseServiceReference__m_getProperty_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseServiceReference__m_getPropertyKeys_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        BaseServiceReference__m_getPropertyKeys_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            BaseServiceReference__m_getPropertyKeys_0 = 0
+            EXIT FUNCTION
+        END IF
     BaseServiceReference__m_getPropertyKeys_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseServiceReference__m_compareTo_1__pO&& (this AS _INTEGER64, p_o AS _INTEGER64)
     DIM l_o AS _INTEGER64
     l_o = p_o
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        BaseServiceReference__m_compareTo_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            BaseServiceReference__m_compareTo_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BaseServiceReference__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

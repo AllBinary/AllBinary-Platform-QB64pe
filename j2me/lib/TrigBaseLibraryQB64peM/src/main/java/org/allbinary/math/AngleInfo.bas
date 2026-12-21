@@ -58,8 +58,8 @@ FUNCTION AngleInfo__s_getInstance_1__pI&& (p_angleIncrement AS _INTEGER64)
     DIM l_angleIncrement AS _INTEGER64
     jdis = AngleInfo__clinit
     l_angleIncrement = p_angleIncrement
-    AngleInfo__s_getInstance_1__pI = AngleInfo__new_1(jm_getAt_1__hI(AngleIncrementInfoFactory__s_getInstance_0, (l_angleIncrement)))
-    EXIT FUNCTION
+        AngleInfo__s_getInstance_1__pI = AngleInfo__new_1(jm_getAt_1__hI(AngleIncrementInfoFactory__s_getInstance_0, (l_angleIncrement)))
+        EXIT FUNCTION
     AngleInfo__s_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,7 +72,7 @@ FUNCTION AngleInfo__init_1&& (this AS _INTEGER64, p_angleIncrementInfo AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = AngleInfo__initFields((this))
-    jdis = AngleInfo__uset_angleIncrementInfo((this), (l_angleIncrementInfo))
+        jdis = AngleInfo__uset_angleIncrementInfo((this), (l_angleIncrementInfo))
     AngleInfo__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,67 +92,67 @@ FUNCTION AngleInfo__m_adjustAngle_1__pI&& (this AS _INTEGER64, p_frame AS _INTEG
     DIM l_frame AS _INTEGER64
     DIM l_newAngle AS _INTEGER64
     l_frame = p_frame
-    l_newAngle = ji((ji((jm_getAngleIncrement_0(AngleInfo__uget_angleIncrementInfo((this))) * l_frame)) - 90))
-    IF (jexc <> 0) THEN
-        AngleInfo__m_adjustAngle_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setAngle_1__hI((this), jr_i16(jm_adjustAngleToFrameAngle_1__hI(AngleInfo__uget_frameUtil((this)), (l_newAngle))))
-    IF (jexc <> 0) THEN
-        AngleInfo__m_adjustAngle_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        l_newAngle = ji((ji((jm_getAngleIncrement_0(AngleInfo__uget_angleIncrementInfo((this))) * l_frame)) - 90))
+        IF (jexc <> 0) THEN
+            AngleInfo__m_adjustAngle_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setAngle_1__hI((this), jr_i16(jm_adjustAngleToFrameAngle_1__hI(AngleInfo__uget_frameUtil((this)), (l_newAngle))))
+        IF (jexc <> 0) THEN
+            AngleInfo__m_adjustAngle_1__pI = 0
+            EXIT FUNCTION
+        END IF
     AngleInfo__m_adjustAngle_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AngleInfo__m_getAngle_0&& (this AS _INTEGER64)
-    AngleInfo__m_getAngle_0 = AngleInfo__uget_angle((this))
-    EXIT FUNCTION
+        AngleInfo__m_getAngle_0 = AngleInfo__uget_angle((this))
+        EXIT FUNCTION
     AngleInfo__m_getAngle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AngleInfo__m_setAngle_1__pI&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-    jdis = AngleInfo__uset_angle((this), (l_angle))
+        jdis = AngleInfo__uset_angle((this), (l_angle))
     AngleInfo__m_setAngle_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AngleInfo__m_getAngleIncrementInfo_0&& (this AS _INTEGER64)
-    AngleInfo__m_getAngleIncrementInfo_0 = AngleInfo__uget_angleIncrementInfo((this))
-    EXIT FUNCTION
+        AngleInfo__m_getAngleIncrementInfo_0 = AngleInfo__uget_angleIncrementInfo((this))
+        EXIT FUNCTION
     AngleInfo__m_getAngleIncrementInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AngleInfo__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        AngleInfo__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            AngleInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), AngleInfo__sget_ANGLE)
+        IF (jexc <> 0) THEN
+            AngleInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendshort_1__hI((l_stringBuffer), AngleInfo__uget_angle((this)))
+        IF (jexc <> 0) THEN
+            AngleInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            AngleInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, jm_getAngleIncrementInfo_0((this))))
+        IF (jexc <> 0) THEN
+            AngleInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        AngleInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), AngleInfo__sget_ANGLE)
-    IF (jexc <> 0) THEN
-        AngleInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendshort_1__hI((l_stringBuffer), AngleInfo__uget_angle((this)))
-    IF (jexc <> 0) THEN
-        AngleInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        AngleInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, jm_getAngleIncrementInfo_0((this))))
-    IF (jexc <> 0) THEN
-        AngleInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    AngleInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     AngleInfo__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

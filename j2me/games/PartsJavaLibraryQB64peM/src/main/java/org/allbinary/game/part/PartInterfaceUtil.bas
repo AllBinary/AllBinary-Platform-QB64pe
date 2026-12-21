@@ -66,8 +66,8 @@ FUNCTION PartInterfaceUtil__new_0&&
 END FUNCTION
 FUNCTION PartInterfaceUtil__s_getZeroArray_0&&
     jdis = PartInterfaceUtil__clinit
-    PartInterfaceUtil__s_getZeroArray_0 = PartInterfaceUtil__sget_SINGLETON
-    EXIT FUNCTION
+        PartInterfaceUtil__s_getZeroArray_0 = PartInterfaceUtil__sget_SINGLETON
+        EXIT FUNCTION
     PartInterfaceUtil__s_getZeroArray_0 = 0
     EXIT FUNCTION
 END FUNCTION

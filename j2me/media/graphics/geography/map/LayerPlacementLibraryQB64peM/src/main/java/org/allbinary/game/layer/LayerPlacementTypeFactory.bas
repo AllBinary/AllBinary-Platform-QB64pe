@@ -92,8 +92,8 @@ FUNCTION LayerPlacementTypeFactory__new_0&&
 END FUNCTION
 FUNCTION LayerPlacementTypeFactory__s_getInstance_0&&
     jdis = LayerPlacementTypeFactory__clinit
-    LayerPlacementTypeFactory__s_getInstance_0 = LayerPlacementTypeFactory__sget_instance
-    EXIT FUNCTION
+        LayerPlacementTypeFactory__s_getInstance_0 = LayerPlacementTypeFactory__sget_instance
+        EXIT FUNCTION
     LayerPlacementTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

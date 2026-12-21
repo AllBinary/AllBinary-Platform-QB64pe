@@ -72,21 +72,21 @@ FUNCTION InitEmulatorFactory__new_0&&
 END FUNCTION
 FUNCTION InitEmulatorFactory__s_getInstance_0&&
     jdis = InitEmulatorFactory__clinit
-    InitEmulatorFactory__s_getInstance_0 = InitEmulatorFactory__sget_instance
-    EXIT FUNCTION
+        InitEmulatorFactory__s_getInstance_0 = InitEmulatorFactory__sget_instance
+        EXIT FUNCTION
     InitEmulatorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitEmulatorFactory__m_setInitEmulator_1__pZ&& (this AS _INTEGER64, p_initEmulator AS _INTEGER64)
     DIM l_initEmulator AS _INTEGER64
     l_initEmulator = p_initEmulator
-    jdis = InitEmulatorFactory__uset_initEmulator((this), (l_initEmulator))
+        jdis = InitEmulatorFactory__uset_initEmulator((this), (l_initEmulator))
     InitEmulatorFactory__m_setInitEmulator_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InitEmulatorFactory__m_isInitEmulator_0&& (this AS _INTEGER64)
-    InitEmulatorFactory__m_isInitEmulator_0 = InitEmulatorFactory__uget_initEmulator((this))
-    EXIT FUNCTION
+        InitEmulatorFactory__m_isInitEmulator_0 = InitEmulatorFactory__uget_initEmulator((this))
+        EXIT FUNCTION
     InitEmulatorFactory__m_isInitEmulator_0 = 0
     EXIT FUNCTION
 END FUNCTION

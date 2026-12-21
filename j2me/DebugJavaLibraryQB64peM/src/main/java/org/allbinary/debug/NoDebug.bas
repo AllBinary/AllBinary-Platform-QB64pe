@@ -66,8 +66,8 @@ FUNCTION NoDebug__new_0&&
 END FUNCTION
 FUNCTION NoDebug__s_getInstance_0&&
     jdis = NoDebug__clinit
-    NoDebug__s_getInstance_0 = NoDebug__sget_SINGLETON
-    EXIT FUNCTION
+        NoDebug__s_getInstance_0 = NoDebug__sget_SINGLETON
+        EXIT FUNCTION
     NoDebug__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,20 +80,20 @@ FUNCTION NoDebug__m_stop_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoDebug__m_getMaxTime_0&& (this AS _INTEGER64)
-    NoDebug__m_getMaxTime_0 = 10000&&
-    EXIT FUNCTION
+        NoDebug__m_getMaxTime_0 = 10000&&
+        EXIT FUNCTION
     NoDebug__m_getMaxTime_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoDebug__m_getStartTime_0&& (this AS _INTEGER64)
-    NoDebug__m_getStartTime_0 = 0
-    EXIT FUNCTION
+        NoDebug__m_getStartTime_0 = 0
+        EXIT FUNCTION
     NoDebug__m_getStartTime_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoDebug__m_isRunning_0&& (this AS _INTEGER64)
-    NoDebug__m_isRunning_0 = 0
-    EXIT FUNCTION
+        NoDebug__m_isRunning_0 = 0
+        EXIT FUNCTION
     NoDebug__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION

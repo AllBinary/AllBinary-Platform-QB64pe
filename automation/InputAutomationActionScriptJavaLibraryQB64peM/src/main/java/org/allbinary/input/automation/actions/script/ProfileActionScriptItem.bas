@@ -202,22 +202,22 @@ FUNCTION ProfileActionScriptItem__init_2&& (this AS _INTEGER64, p_label AS _INTE
     DIM l_node AS _INTEGER64
     l_label = p_label
     l_node = p_node
-    jdis = DefaultMutableTreeNode__init_1((this), (l_label))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ProfileActionScriptItem__initFields((this))
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(ProfileActionScriptItem__uget_logUtil((this)), jr_concat(jr_str("Label: "), (l_label)), (this), jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = DefaultMutableTreeNode__init_1((this), (l_label))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ProfileActionScriptItem__initFields((this))
+        jdis = jm_init_0((this))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(ProfileActionScriptItem__uget_logUtil((this)), jr_concat(jr_str("Label: "), (l_label)), (this), jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__init_2 = 0
+            EXIT FUNCTION
+        END IF
     ProfileActionScriptItem__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -236,22 +236,22 @@ END FUNCTION
 FUNCTION ProfileActionScriptItem__init_1&& (this AS _INTEGER64, p_label AS _INTEGER64)
     DIM l_label AS _INTEGER64
     l_label = p_label
-    jdis = DefaultMutableTreeNode__init_1((this), (l_label))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ProfileActionScriptItem__initFields((this))
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(ProfileActionScriptItem__uget_logUtil((this)), jr_concat(jr_str("Label: "), (l_label)), (this), jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = DefaultMutableTreeNode__init_1((this), (l_label))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ProfileActionScriptItem__initFields((this))
+        jdis = jm_init_0((this))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(ProfileActionScriptItem__uget_logUtil((this)), jr_concat(jr_str("Label: "), (l_label)), (this), jgetf_CONSTRUCTOR(ProfileActionScriptItem__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__init_1 = 0
+            EXIT FUNCTION
+        END IF
     ProfileActionScriptItem__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -270,87 +270,87 @@ END FUNCTION
 FUNCTION ProfileActionScriptItem__m_init_0&& (this AS _INTEGER64)
     DIM l_jMenuItemEdit AS _INTEGER64
     DIM l_jMenuItemDelete AS _INTEGER64
-    jdis = jm_setJPopupMenu_1__hO((this), JPopupMenu__new_0)
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_jMenuItemEdit = JMenuItem__new_1(ProfileActionScriptItem__uget_EDIT((this)))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_jMenuItemDelete = JMenuItem__new_1(ProfileActionScriptItem__uget_DELETE((this)))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO((l_jMenuItemEdit), (this))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addActionListener_1__hO((l_jMenuItemDelete), (this))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(jm_getJPopupMenu_0((this)), (l_jMenuItemEdit))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(jm_getJPopupMenu_0((this)), (l_jMenuItemDelete))
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setJPopupMenu_1__hO((this), JPopupMenu__new_0)
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_jMenuItemEdit = JMenuItem__new_1(ProfileActionScriptItem__uget_EDIT((this)))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_jMenuItemDelete = JMenuItem__new_1(ProfileActionScriptItem__uget_DELETE((this)))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO((l_jMenuItemEdit), (this))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addActionListener_1__hO((l_jMenuItemDelete), (this))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(jm_getJPopupMenu_0((this)), (l_jMenuItemEdit))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(jm_getJPopupMenu_0((this)), (l_jMenuItemDelete))
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     ProfileActionScriptItem__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProfileActionScriptItem__m_process_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ProfileActionScriptItem__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProfileActionScriptItem__m_getJPopupMenu_0&& (this AS _INTEGER64)
-    ProfileActionScriptItem__m_getJPopupMenu_0 = ProfileActionScriptItem__uget_jPopupMenu((this))
-    EXIT FUNCTION
+        ProfileActionScriptItem__m_getJPopupMenu_0 = ProfileActionScriptItem__uget_jPopupMenu((this))
+        EXIT FUNCTION
     ProfileActionScriptItem__m_getJPopupMenu_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProfileActionScriptItem__m_showDialog_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ProfileActionScriptItem__m_showDialog_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ProfileActionScriptItem__m_showDialog_0 = 0
+            EXIT FUNCTION
+        END IF
     ProfileActionScriptItem__m_showDialog_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProfileActionScriptItem__m_actionPerformed_1__pO&& (this AS _INTEGER64, p_actionEvent AS _INTEGER64)
     DIM l_actionEvent AS _INTEGER64
     l_actionEvent = p_actionEvent
-    IF (jm_compareTo_1__hS(jm_getActionCommand_0((l_actionEvent)), ProfileActionScriptItem__sget_EDIT) = 0) THEN
-        jdis = jm_showDialog_0((this))
-        IF (jexc <> 0) THEN
-            ProfileActionScriptItem__m_actionPerformed_1__pO = 0
-            EXIT FUNCTION
+        IF (jm_compareTo_1__hS(jm_getActionCommand_0((l_actionEvent)), ProfileActionScriptItem__sget_EDIT) = 0) THEN
+            jdis = jm_showDialog_0((this))
+            IF (jexc <> 0) THEN
+                ProfileActionScriptItem__m_actionPerformed_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     ProfileActionScriptItem__m_actionPerformed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ProfileActionScriptItem__m_setJPopupMenu_1__pO&& (this AS _INTEGER64, p_jPopupMenu AS _INTEGER64)
     DIM l_jPopupMenu AS _INTEGER64
     l_jPopupMenu = p_jPopupMenu
-    jdis = ProfileActionScriptItem__uset_jPopupMenu((this), (l_jPopupMenu))
+        jdis = ProfileActionScriptItem__uset_jPopupMenu((this), (l_jPopupMenu))
     ProfileActionScriptItem__m_setJPopupMenu_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

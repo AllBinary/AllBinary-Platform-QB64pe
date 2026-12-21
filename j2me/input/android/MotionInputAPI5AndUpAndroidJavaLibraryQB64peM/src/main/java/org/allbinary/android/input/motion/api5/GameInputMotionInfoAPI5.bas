@@ -45,18 +45,18 @@ FUNCTION GameInputMotionInfoAPI5__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameInputMotionInfoAPI5__s_getInstance_0&&
     jdis = GameInputMotionInfoAPI5__clinit
-    GameInputMotionInfoAPI5__s_getInstance_0 = GameInputMotionInfoAPI5__sget_instance
-    EXIT FUNCTION
+        GameInputMotionInfoAPI5__s_getInstance_0 = GameInputMotionInfoAPI5__sget_instance
+        EXIT FUNCTION
     GameInputMotionInfoAPI5__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputMotionInfoAPI5__init_0&& (this AS _INTEGER64)
-    jdis = GameInputMotionInfo__init_2((this), Integer__sget_MAX_VALUE, 10)
-    IF (jexc <> 0) THEN
-        GameInputMotionInfoAPI5__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameInputMotionInfoAPI5__initFields((this))
+        jdis = GameInputMotionInfo__init_2((this), Integer__sget_MAX_VALUE, 10)
+        IF (jexc <> 0) THEN
+            GameInputMotionInfoAPI5__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameInputMotionInfoAPI5__initFields((this))
     GameInputMotionInfoAPI5__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

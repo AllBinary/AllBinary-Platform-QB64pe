@@ -61,15 +61,15 @@ FUNCTION AllBinarySensorManager__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AllBinarySensorManager__s_getInstance_0&&
     jdis = AllBinarySensorManager__clinit
-    IF (AllBinarySensorManager__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0)
-        IF (jexc <> 0) THEN
-            AllBinarySensorManager__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (AllBinarySensorManager__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0)
+            IF (jexc <> 0) THEN
+                AllBinarySensorManager__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    AllBinarySensorManager__s_getInstance_0 = AllBinarySensorManager__sget_instance
-    EXIT FUNCTION
+        AllBinarySensorManager__s_getInstance_0 = AllBinarySensorManager__sget_instance
+        EXIT FUNCTION
     AllBinarySensorManager__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -100,8 +100,8 @@ FUNCTION AllBinarySensorManager__m_init_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySensorManager__m_getSensorNamesList_0&& (this AS _INTEGER64)
-    AllBinarySensorManager__m_getSensorNamesList_0 = AllBinarySensorManager__uget_list((this))
-    EXIT FUNCTION
+        AllBinarySensorManager__m_getSensorNamesList_0 = AllBinarySensorManager__uget_list((this))
+        EXIT FUNCTION
     AllBinarySensorManager__m_getSensorNamesList_0 = 0
     EXIT FUNCTION
 END FUNCTION

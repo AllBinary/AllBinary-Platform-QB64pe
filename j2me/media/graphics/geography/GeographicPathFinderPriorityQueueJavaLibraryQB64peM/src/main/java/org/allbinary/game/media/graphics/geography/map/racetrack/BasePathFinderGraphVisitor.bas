@@ -46,10 +46,10 @@ FUNCTION BasePathFinderGraphVisitor__init_4&& (this AS _INTEGER64, p_geographicM
         EXIT FUNCTION
     END IF
     jdis = BasePathFinderGraphVisitor__initFields((this))
-    jdis = BasePathFinderGraphVisitor__uset_geographicMapInterface((this), (l_geographicMapInterface))
-    jdis = BasePathFinderGraphVisitor__uset_edgeMinimum((this), (l_edgeMinimum))
-    jdis = BasePathFinderGraphVisitor__uset_minPathWeight((this), (l_minPathWeight))
-    jdis = BasePathFinderGraphVisitor__uset_maxPathWeight((this), (l_maxPathWeight))
+        jdis = BasePathFinderGraphVisitor__uset_geographicMapInterface((this), (l_geographicMapInterface))
+        jdis = BasePathFinderGraphVisitor__uset_edgeMinimum((this), (l_edgeMinimum))
+        jdis = BasePathFinderGraphVisitor__uset_minPathWeight((this), (l_minPathWeight))
+        jdis = BasePathFinderGraphVisitor__uset_maxPathWeight((this), (l_maxPathWeight))
     BasePathFinderGraphVisitor__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,50 +85,51 @@ FUNCTION BasePathFinderGraphVisitor__m_fixPath_3__pOOO&& (this AS _INTEGER64, p_
     l_startPathFindingNodeList = p_startPathFindingNodeList
     l_endPathFindingNodeList = p_endPathFindingNodeList
     l_pathList = p_pathList
-    l_startPathFindingNode = 0
-    l_index = ji((jm_size_0((l_startPathFindingNodeList)) - 1))
-    jfirst_N68980 = -1
-    DO
-        IF (NOT jfirst_N68980) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N68980 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_startPathFindingNode = jm_get_1__hI((l_startPathFindingNodeList), (l_index))
+        l_startPathFindingNode = 0
+        
+            l_index = ji((jm_size_0((l_startPathFindingNodeList)) - 1))
+            jfirst_N68980 = -1
+            DO
+                IF (NOT jfirst_N68980) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N68980 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_startPathFindingNode = jm_get_1__hI((l_startPathFindingNodeList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_remove_1__hU((l_pathList), jgetf_geographicMapCellPosition((l_startPathFindingNode)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addAt_2__hIU((l_pathList), 0, jgetf_geographicMapCellPosition((l_startPathFindingNode)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasePathFinderGraphVisitor__m_fixPath_3__pOOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_remove_1__hU((l_pathList), jgetf_geographicMapCellPosition((l_startPathFindingNode)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addAt_2__hIU((l_pathList), 0, jgetf_geographicMapCellPosition((l_startPathFindingNode)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasePathFinderGraphVisitor__m_fixPath_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
     BasePathFinderGraphVisitor__m_fixPath_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasePathFinderGraphVisitor__m_isValid_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
-    BasePathFinderGraphVisitor__m_isValid_1__pO = 0
-    EXIT FUNCTION
+        BasePathFinderGraphVisitor__m_isValid_1__pO = 0
+        EXIT FUNCTION
     BasePathFinderGraphVisitor__m_isValid_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasePathFinderGraphVisitor__m_getInvalidReason_1__pO&& (this AS _INTEGER64, p_graphPath AS _INTEGER64)
     DIM l_graphPath AS _INTEGER64
     l_graphPath = p_graphPath
-    BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     BasePathFinderGraphVisitor__m_getInvalidReason_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

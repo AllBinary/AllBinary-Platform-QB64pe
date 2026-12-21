@@ -60,11 +60,11 @@ FUNCTION PoolInterfaceFactory__s_getInstance_3__pOOO&& (p_cacheableInterfaceFact
     l_cacheableInterfaceFactoryInterface = p_cacheableInterfaceFactoryInterface
     l_poolType = p_poolType
     l_cachePolicy = p_cachePolicy
-    jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such PoolType: "), jm_toString_0((l_poolType)))))
-    IF (jexc <> 0) THEN
-        PoolInterfaceFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_concat(jr_str("No Such PoolType: "), jm_toString_0((l_poolType)))))
+        IF (jexc <> 0) THEN
+            PoolInterfaceFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     PoolInterfaceFactory__s_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

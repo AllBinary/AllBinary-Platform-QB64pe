@@ -39,12 +39,12 @@ END FUNCTION
 FUNCTION ThemeCustomizerView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        ThemeCustomizerView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ThemeCustomizerView__initFields((this))
+        jdis = HttpStoreComponentView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            ThemeCustomizerView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ThemeCustomizerView__initFields((this))
     ThemeCustomizerView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,45 +61,45 @@ FUNCTION ThemeCustomizerView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemeCustomizerView__m_addDomNodeInterfaces_0&& (this AS _INTEGER64)
-    jdis = jm_addDomNodeInterface_1__hO((this), ThemeCustomizerView__uget_validationInterface((this)))
-    IF (jexc <> 0) THEN
-        ThemeCustomizerView__m_addDomNodeInterfaces_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addDomNodeInterface_1__hO((this), ThemeCustomizerView__uget_validationInterface((this)))
+        IF (jexc <> 0) THEN
+            ThemeCustomizerView__m_addDomNodeInterfaces_0 = 0
+            EXIT FUNCTION
+        END IF
     ThemeCustomizerView__m_addDomNodeInterfaces_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThemeCustomizerView__m_view_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_addDomNodeInterfaces_0((this))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_addDomNodeInterfaces_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            ThemeCustomizerView__m_view_0 = HttpStoreComponentView__m_view_0((this))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        ThemeCustomizerView__m_view_0 = HttpStoreComponentView__m_view_0((this))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(ThemeCustomizerView__uget_logUtil((this)), jgetf_EXCEPTION(ThemeCustomizerView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(ThemeCustomizerView__uget_logUtil((this)), jgetf_EXCEPTION(ThemeCustomizerView__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    ThemeCustomizerView__m_view_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 ThemeCustomizerView__m_view_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             ThemeCustomizerView__m_view_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ThemeCustomizerView__m_view_0 = 0
-        EXIT FUNCTION
-    END IF
     ThemeCustomizerView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION

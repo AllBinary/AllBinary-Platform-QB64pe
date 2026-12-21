@@ -46,15 +46,15 @@ FUNCTION FileStreamFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FileStreamFactory__s_getInstance_0&&
     jdis = FileStreamFactory__clinit
-    IF (FileStreamFactory__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0)))
-        IF (jexc <> 0) THEN
-            FileStreamFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (FileStreamFactory__sget_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = FileStreamFactory__sset_SINGLETON(FileStreamFactory__new_1(jm_getContext_0(ResourceUtil__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                FileStreamFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    FileStreamFactory__s_getInstance_0 = FileStreamFactory__sget_SINGLETON
-    EXIT FUNCTION
+        FileStreamFactory__s_getInstance_0 = FileStreamFactory__sget_SINGLETON
+        EXIT FUNCTION
     FileStreamFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,7 +67,7 @@ FUNCTION FileStreamFactory__init_1&& (this AS _INTEGER64, p_context AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = FileStreamFactory__initFields((this))
-    jdis = FileStreamFactory__uset_context((this), (l_context))
+        jdis = FileStreamFactory__uset_context((this), (l_context))
     FileStreamFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,8 +88,8 @@ FUNCTION FileStreamFactory__m_getFileInputStreamInstance_2__pSS&& (this AS _INTE
     DIM l_fileName AS _INTEGER64
     l_path = p_path
     l_fileName = p_fileName
-    FileStreamFactory__m_getFileInputStreamInstance_2__pSS = AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0((this)), (l_fileName)))
-    EXIT FUNCTION
+        FileStreamFactory__m_getFileInputStreamInstance_2__pSS = AbFileInputStream__new_1(jm_openFileInput_1__hS(jm_getContext_0((this)), (l_fileName)))
+        EXIT FUNCTION
     FileStreamFactory__m_getFileInputStreamInstance_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,18 +99,18 @@ FUNCTION FileStreamFactory__m_getFileOutputStreamInstance_2__pSS&& (this AS _INT
     DIM l_context AS _INTEGER64
     l_path = p_path
     l_fileName = p_fileName
-    l_context = jm_getContext_0((this))
-    IF (jexc <> 0) THEN
-        FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
+        l_context = jm_getContext_0((this))
+        IF (jexc <> 0) THEN
+            FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_deleteFile_1__hS((l_context), (l_fileName))
+        IF (jexc <> 0) THEN
+            FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = AbFileOutputStream__new_1(jm_openFileOutput_2__hSI((l_context), (l_fileName), 0))
         EXIT FUNCTION
-    END IF
-    jdis = jm_deleteFile_1__hS((l_context), (l_fileName))
-    IF (jexc <> 0) THEN
-        FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = AbFileOutputStream__new_1(jm_openFileOutput_2__hSI((l_context), (l_fileName), 0))
-    EXIT FUNCTION
     FileStreamFactory__m_getFileOutputStreamInstance_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -119,17 +119,17 @@ FUNCTION FileStreamFactory__m_delete_2__pSS&& (this AS _INTEGER64, p_path AS _IN
     DIM l_fileName AS _INTEGER64
     l_path = p_path
     l_fileName = p_fileName
-    jdis = jm_deleteFile_1__hS(jm_getContext_0((this)), (l_fileName))
-    IF (jexc <> 0) THEN
-        FileStreamFactory__m_delete_2__pSS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_deleteFile_1__hS(jm_getContext_0((this)), (l_fileName))
+        IF (jexc <> 0) THEN
+            FileStreamFactory__m_delete_2__pSS = 0
+            EXIT FUNCTION
+        END IF
     FileStreamFactory__m_delete_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FileStreamFactory__m_getContext_0&& (this AS _INTEGER64)
-    FileStreamFactory__m_getContext_0 = FileStreamFactory__uget_context((this))
-    EXIT FUNCTION
+        FileStreamFactory__m_getContext_0 = FileStreamFactory__uget_context((this))
+        EXIT FUNCTION
     FileStreamFactory__m_getContext_0 = 0
     EXIT FUNCTION
 END FUNCTION

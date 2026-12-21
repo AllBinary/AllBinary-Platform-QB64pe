@@ -44,12 +44,12 @@ FUNCTION FireworksSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FireworksSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/fireworks.wav"))
-    IF (jexc <> 0) THEN
-        FireworksSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FireworksSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/fireworks.wav"))
+        IF (jexc <> 0) THEN
+            FireworksSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FireworksSound__initFields((this))
     FireworksSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION FireworksSound__new_0&&
 END FUNCTION
 FUNCTION FireworksSound__s_getInstance_0&&
     jdis = FireworksSound__clinit
-    FireworksSound__s_getInstance_0 = FireworksSound__sget_soundInterface
-    EXIT FUNCTION
+        FireworksSound__s_getInstance_0 = FireworksSound__sget_soundInterface
+        EXIT FUNCTION
     FireworksSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

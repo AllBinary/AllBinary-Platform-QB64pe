@@ -126,8 +126,8 @@ FUNCTION GameFeatureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameFeatureFactory__s_getInstance_0&&
     jdis = GameFeatureFactory__clinit
-    GameFeatureFactory__s_getInstance_0 = GameFeatureFactory__sget_instance
-    EXIT FUNCTION
+        GameFeatureFactory__s_getInstance_0 = GameFeatureFactory__sget_instance
+        EXIT FUNCTION
     GameFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

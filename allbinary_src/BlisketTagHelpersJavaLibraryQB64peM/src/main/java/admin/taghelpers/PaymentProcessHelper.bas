@@ -43,16 +43,16 @@ FUNCTION PaymentProcessHelper__init_2&& (this AS _INTEGER64, p_propertiesHashMap
         EXIT FUNCTION
     END IF
     jdis = PaymentProcessHelper__initFields((this))
-    l_transformInfoInterface = TransformInfoHttpFactory__s_getInstance_2__hOO((l_propertiesHashMap), (l_pageContext))
-    IF (jexc <> 0) THEN
-        PaymentProcessHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PaymentProcessHelper__uset_paymentProcessorComponent((this), PaymentProcessorComponent__new_1((l_transformInfoInterface)))
-    IF (jexc <> 0) THEN
-        PaymentProcessHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        l_transformInfoInterface = TransformInfoHttpFactory__s_getInstance_2__hOO((l_propertiesHashMap), (l_pageContext))
+        IF (jexc <> 0) THEN
+            PaymentProcessHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PaymentProcessHelper__uset_paymentProcessorComponent((this), PaymentProcessorComponent__new_1((l_transformInfoInterface)))
+        IF (jexc <> 0) THEN
+            PaymentProcessHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
     PaymentProcessHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,8 +69,8 @@ FUNCTION PaymentProcessHelper__new_2&& (p_propertiesHashMap AS _INTEGER64, p_pag
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentProcessHelper__m_process_0&& (this AS _INTEGER64)
-    PaymentProcessHelper__m_process_0 = jm_view_0(PaymentProcessHelper__uget_paymentProcessorComponent((this)))
-    EXIT FUNCTION
+        PaymentProcessHelper__m_process_0 = jm_view_0(PaymentProcessHelper__uget_paymentProcessorComponent((this)))
+        EXIT FUNCTION
     PaymentProcessHelper__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

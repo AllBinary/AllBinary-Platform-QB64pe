@@ -40,7 +40,7 @@ FUNCTION SetAndRemoveProcessor__init_1&& (this AS _INTEGER64, p_updateMeasuremen
         EXIT FUNCTION
     END IF
     jdis = SetAndRemoveProcessor__initFields((this))
-    jdis = SetAndRemoveProcessor__uset_updateMeasurementProcessor((this), (l_updateMeasurementProcessor))
+        jdis = SetAndRemoveProcessor__uset_updateMeasurementProcessor((this), (l_updateMeasurementProcessor))
     SetAndRemoveProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION SetAndRemoveProcessor__new_1&& (p_updateMeasurementProcessor AS _INTEGE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SetAndRemoveProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_setAndRemoveProcess_0(SetAndRemoveProcessor__uget_updateMeasurementProcessor((this)))
-    IF (jexc <> 0) THEN
-        SetAndRemoveProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setAndRemoveProcess_0(SetAndRemoveProcessor__uget_updateMeasurementProcessor((this)))
+        IF (jexc <> 0) THEN
+            SetAndRemoveProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     SetAndRemoveProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

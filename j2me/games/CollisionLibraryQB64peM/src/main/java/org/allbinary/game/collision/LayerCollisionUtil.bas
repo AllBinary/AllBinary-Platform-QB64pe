@@ -46,8 +46,8 @@ FUNCTION LayerCollisionUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LayerCollisionUtil__s_getInstance_0&&
     jdis = LayerCollisionUtil__clinit
-    LayerCollisionUtil__s_getInstance_0 = LayerCollisionUtil__sget_instance
-    EXIT FUNCTION
+        LayerCollisionUtil__s_getInstance_0 = LayerCollisionUtil__sget_instance
+        EXIT FUNCTION
     LayerCollisionUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,29 +60,29 @@ FUNCTION LayerCollisionUtil__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LayerCollisionUtil__initFields((this))
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LayerCollisionUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LayerCollisionUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) _ANDALSO (jnot(jm_isFeature_1__hU((l_features), jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL((l_gameFeatureFactory)))) <> 0)) THEN
-        jdis = LayerCollisionUtil__uset_collisionProcessor((this), CollisionThreedProcessor__new_0)
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             LayerCollisionUtil__init_0 = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = LayerCollisionUtil__uset_collisionProcessor((this), Collision2DProcessor__new_0)
+        l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             LayerCollisionUtil__init_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF ((jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) _ANDALSO (jnot(jm_isFeature_1__hU((l_features), jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL((l_gameFeatureFactory)))) <> 0)) THEN
+            jdis = LayerCollisionUtil__uset_collisionProcessor((this), CollisionThreedProcessor__new_0)
+            IF (jexc <> 0) THEN
+                LayerCollisionUtil__init_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = LayerCollisionUtil__uset_collisionProcessor((this), Collision2DProcessor__new_0)
+            IF (jexc <> 0) THEN
+                LayerCollisionUtil__init_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     LayerCollisionUtil__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,8 +103,8 @@ FUNCTION LayerCollisionUtil__m_isCollision_2__pOO&& (this AS _INTEGER64, p_myLay
     DIM l_myLayer2 AS _INTEGER64
     l_myLayer = p_myLayer
     l_myLayer2 = p_myLayer2
-    LayerCollisionUtil__m_isCollision_2__pOO = jm_isCollision_2__hOO(LayerCollisionUtil__uget_collisionProcessor((this)), (l_myLayer), (l_myLayer2))
-    EXIT FUNCTION
+        LayerCollisionUtil__m_isCollision_2__pOO = jm_isCollision_2__hOO(LayerCollisionUtil__uget_collisionProcessor((this)), (l_myLayer), (l_myLayer2))
+        EXIT FUNCTION
     LayerCollisionUtil__m_isCollision_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

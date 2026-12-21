@@ -72,17 +72,17 @@ FUNCTION TerrainEventCircularStaticPool__new_0&&
 END FUNCTION
 FUNCTION TerrainEventCircularStaticPool__s_getInstance_0&&
     jdis = TerrainEventCircularStaticPool__clinit
-    TerrainEventCircularStaticPool__s_getInstance_0 = TerrainEventCircularStaticPool__sget_instance
-    EXIT FUNCTION
+        TerrainEventCircularStaticPool__s_getInstance_0 = TerrainEventCircularStaticPool__sget_instance
+        EXIT FUNCTION
     TerrainEventCircularStaticPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TerrainEventCircularStaticPool__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_initAllBinaryEventCircularPool_1__hO(TerrainEventCircularStaticPool__uget_EVENT_POOL((this)), TerrainEventFactory__new_0)
-    IF (jexc <> 0) THEN
-        TerrainEventCircularStaticPool__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_initAllBinaryEventCircularPool_1__hO(TerrainEventCircularStaticPool__uget_EVENT_POOL((this)), TerrainEventFactory__new_0)
+        IF (jexc <> 0) THEN
+            TerrainEventCircularStaticPool__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     TerrainEventCircularStaticPool__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,18 +90,18 @@ FUNCTION TerrainEventCircularStaticPool__m_getNext_1__pO&& (this AS _INTEGER64, 
     DIM l_basicTerrainInfo AS _INTEGER64
     DIM l_trackingEvent AS _INTEGER64
     l_basicTerrainInfo = p_basicTerrainInfo
-    l_trackingEvent = jm_getNextInstance_0(TerrainEventCircularStaticPool__uget_EVENT_POOL((this)))
-    IF (jexc <> 0) THEN
-        TerrainEventCircularStaticPool__m_getNext_1__pO = 0
+        l_trackingEvent = jm_getNextInstance_0(TerrainEventCircularStaticPool__uget_EVENT_POOL((this)))
+        IF (jexc <> 0) THEN
+            TerrainEventCircularStaticPool__m_getNext_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setBasicTerrainInfoForCircularStaticPool_1__hO((l_trackingEvent), (l_basicTerrainInfo))
+        IF (jexc <> 0) THEN
+            TerrainEventCircularStaticPool__m_getNext_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        TerrainEventCircularStaticPool__m_getNext_1__pO = l_trackingEvent
         EXIT FUNCTION
-    END IF
-    jdis = jm_setBasicTerrainInfoForCircularStaticPool_1__hO((l_trackingEvent), (l_basicTerrainInfo))
-    IF (jexc <> 0) THEN
-        TerrainEventCircularStaticPool__m_getNext_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    TerrainEventCircularStaticPool__m_getNext_1__pO = l_trackingEvent
-    EXIT FUNCTION
     TerrainEventCircularStaticPool__m_getNext_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

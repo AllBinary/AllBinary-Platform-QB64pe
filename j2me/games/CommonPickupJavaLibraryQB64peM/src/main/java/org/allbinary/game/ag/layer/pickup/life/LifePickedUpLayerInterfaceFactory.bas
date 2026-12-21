@@ -51,21 +51,21 @@ FUNCTION LifePickedUpLayerInterfaceFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LifePickedUpLayerInterfaceFactory__s_init_0&&
     jdis = LifePickedUpLayerInterfaceFactory__clinit
-    jdis = LifePickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(LifePickedUpLayerInterfaceFactory__new_0)
-    IF (jexc <> 0) THEN
-        LifePickedUpLayerInterfaceFactory__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = LifePickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(LifePickedUpLayerInterfaceFactory__new_0)
+        IF (jexc <> 0) THEN
+            LifePickedUpLayerInterfaceFactory__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
     LifePickedUpLayerInterfaceFactory__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LifePickedUpLayerInterfaceFactory__init_0&& (this AS _INTEGER64)
-    jdis = PickedUpLayerInterfaceFactory__init_3((this), jgetf_LIFE(PickedUpLayerTypeFactory__s_getInstance_0), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(LifeResources__s_getInstance_0)), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(LifeResources__s_getInstance_0)), 0))
-    IF (jexc <> 0) THEN
-        LifePickedUpLayerInterfaceFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LifePickedUpLayerInterfaceFactory__initFields((this))
+        jdis = PickedUpLayerInterfaceFactory__init_3((this), jgetf_LIFE(PickedUpLayerTypeFactory__s_getInstance_0), IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(LifeResources__s_getInstance_0)), 0), 10, 10), jm_getInstance_1__hI(jm_get_1__hS(FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0, jgetf_RESOURCE(LifeResources__s_getInstance_0)), 0))
+        IF (jexc <> 0) THEN
+            LifePickedUpLayerInterfaceFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LifePickedUpLayerInterfaceFactory__initFields((this))
     LifePickedUpLayerInterfaceFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,26 +82,26 @@ FUNCTION LifePickedUpLayerInterfaceFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LifePickedUpLayerInterfaceFactory__m_getTotal_0&& (this AS _INTEGER64)
-    LifePickedUpLayerInterfaceFactory__m_getTotal_0 = 1
-    EXIT FUNCTION
+        LifePickedUpLayerInterfaceFactory__m_getTotal_0 = 1
+        EXIT FUNCTION
     LifePickedUpLayerInterfaceFactory__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LifePickedUpLayerInterfaceFactory__s_getInstance_0&&
     jdis = LifePickedUpLayerInterfaceFactory__clinit
-    LifePickedUpLayerInterfaceFactory__s_getInstance_0 = LifePickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface
-    EXIT FUNCTION
+        LifePickedUpLayerInterfaceFactory__s_getInstance_0 = LifePickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface
+        EXIT FUNCTION
     LifePickedUpLayerInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LifePickedUpLayerInterfaceFactory__m_process_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
-    jdis = jm_visit_1__hO(LifePickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
-    IF (jexc <> 0) THEN
-        LifePickedUpLayerInterfaceFactory__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_visit_1__hO(LifePickedUpLayerInterfaceFactory__uget_pool((this)), (l_sourceLayerInterface))
+        IF (jexc <> 0) THEN
+            LifePickedUpLayerInterfaceFactory__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LifePickedUpLayerInterfaceFactory__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

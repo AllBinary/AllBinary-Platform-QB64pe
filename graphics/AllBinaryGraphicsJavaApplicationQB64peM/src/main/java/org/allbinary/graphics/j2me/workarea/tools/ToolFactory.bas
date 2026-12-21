@@ -92,8 +92,8 @@ FUNCTION ToolFactory__new_0&&
 END FUNCTION
 FUNCTION ToolFactory__s_getInstance_0&&
     jdis = ToolFactory__clinit
-    ToolFactory__s_getInstance_0 = ToolFactory__sget_instance
-    EXIT FUNCTION
+        ToolFactory__s_getInstance_0 = ToolFactory__sget_instance
+        EXIT FUNCTION
     ToolFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -101,53 +101,53 @@ FUNCTION ToolFactory__m_setSelectedTool_1__pS&& (this AS _INTEGER64, p_tool AS _
     DIM l_tool AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_tool = p_tool
-    DO
-        jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_concat(ToolFactory__uget_SELECTED_LABEL((this)), (l_tool)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_concat(ToolFactory__uget_SELECTED_LABEL((this)), (l_tool)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = ToolFactory__uset_tool((this), (l_tool))
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(ToolFactory__uget_logUtil((this)), jgetf_EXCEPTION(ToolFactory__uget_commonStrings((this))), (this), jr_str("setSelectionTool"), (l_e))
+            IF (jexc <> 0) THEN
+                ToolFactory__m_setSelectedTool_1__pS = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = ToolFactory__uset_tool((this), (l_tool))
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(ToolFactory__uget_logUtil((this)), jgetf_EXCEPTION(ToolFactory__uget_commonStrings((this))), (this), jr_str("setSelectionTool"), (l_e))
         IF (jexc <> 0) THEN
             ToolFactory__m_setSelectedTool_1__pS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ToolFactory__m_setSelectedTool_1__pS = 0
-        EXIT FUNCTION
-    END IF
     ToolFactory__m_setSelectedTool_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ToolFactory__m_getSelectedToolFactory_0&& (this AS _INTEGER64)
-    jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_concat(jr_str("Tool In Use: "), ToolFactory__uget_tool((this))))
-    IF (jexc <> 0) THEN
-        ToolFactory__m_getSelectedToolFactory_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (ToolFactory__uget_tool((this)) <> 0) THEN
-        jdis = ToolFactory__uset_selectedTool((this), jm_getInstance_1__hS(GraphicItemFactory__s_getInstance_0, ToolFactory__uget_tool((this))))
+        jdis = jm_setStatus_1__hS(StatusFactory__s_getInstance_0, jr_concat(jr_str("Tool In Use: "), ToolFactory__uget_tool((this))))
         IF (jexc <> 0) THEN
             ToolFactory__m_getSelectedToolFactory_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(ToolFactory__uget_logUtil((this)), jr_concat(jr_str("New Tool: "), jr_strOf(ToolFactory__uget_selectedTool((this)))), (this), jr_str("getSelectedToolFactory"))
-        IF (jexc <> 0) THEN
+        IF (ToolFactory__uget_tool((this)) <> 0) THEN
+            jdis = ToolFactory__uset_selectedTool((this), jm_getInstance_1__hS(GraphicItemFactory__s_getInstance_0, ToolFactory__uget_tool((this))))
+            IF (jexc <> 0) THEN
+                ToolFactory__m_getSelectedToolFactory_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(ToolFactory__uget_logUtil((this)), jr_concat(jr_str("New Tool: "), jr_strOf(ToolFactory__uget_selectedTool((this)))), (this), jr_str("getSelectedToolFactory"))
+            IF (jexc <> 0) THEN
+                ToolFactory__m_getSelectedToolFactory_0 = 0
+                EXIT FUNCTION
+            END IF
+            ToolFactory__m_getSelectedToolFactory_0 = ToolFactory__uget_selectedTool((this))
+            EXIT FUNCTION
+        ELSE
             ToolFactory__m_getSelectedToolFactory_0 = 0
             EXIT FUNCTION
         END IF
-        ToolFactory__m_getSelectedToolFactory_0 = ToolFactory__uget_selectedTool((this))
-        EXIT FUNCTION
-    ELSE
-        ToolFactory__m_getSelectedToolFactory_0 = 0
-        EXIT FUNCTION
-    END IF
     ToolFactory__m_getSelectedToolFactory_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION NullIntermissionEnableListener__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NullIntermissionEnableListener__s_getInstance_0&&
     jdis = NullIntermissionEnableListener__clinit
-    NullIntermissionEnableListener__s_getInstance_0 = NullIntermissionEnableListener__sget_SINGLETON
-    EXIT FUNCTION
+        NullIntermissionEnableListener__s_getInstance_0 = NullIntermissionEnableListener__sget_SINGLETON
+        EXIT FUNCTION
     NullIntermissionEnableListener__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

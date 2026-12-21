@@ -67,8 +67,8 @@ FUNCTION ColorChangeEventHandler__new_0&&
 END FUNCTION
 FUNCTION ColorChangeEventHandler__s_getInstance_0&&
     jdis = ColorChangeEventHandler__clinit
-    ColorChangeEventHandler__s_getInstance_0 = ColorChangeEventHandler__sget_eventHandler
-    EXIT FUNCTION
+        ColorChangeEventHandler__s_getInstance_0 = ColorChangeEventHandler__sget_eventHandler
+        EXIT FUNCTION
     ColorChangeEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

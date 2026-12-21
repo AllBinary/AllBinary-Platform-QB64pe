@@ -66,8 +66,8 @@ FUNCTION ChoiceGroupImageUtil__new_0&&
 END FUNCTION
 FUNCTION ChoiceGroupImageUtil__s_getInstance_0&&
     jdis = ChoiceGroupImageUtil__clinit
-    ChoiceGroupImageUtil__s_getInstance_0 = ChoiceGroupImageUtil__sget_instance
-    EXIT FUNCTION
+        ChoiceGroupImageUtil__s_getInstance_0 = ChoiceGroupImageUtil__sget_instance
+        EXIT FUNCTION
     ChoiceGroupImageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,54 +78,55 @@ FUNCTION ChoiceGroupImageUtil__m_init_0&& (this AS _INTEGER64)
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71876 AS _INTEGER64
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_choiceGroupFactory = ChoiceGroupImageFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_imageArray = jm_getImageArray_0((l_choiceGroupFactory))
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-        l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
+    DIM jfirst_N71903 AS _INTEGER64
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             ChoiceGroupImageUtil__m_init_0 = 0
             EXIT FUNCTION
         END IF
-        l_size = jr_alen((l_imageArray))
-        l_index = 0
-        jfirst_N71876 = -1
-        DO
-            IF (NOT jfirst_N71876) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N71876 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset((l_imageArray), (l_index), jm_encapsulate_1__hO((l_preResourceImageUtil), jr_aget((l_imageArray), (l_index))))
+        l_choiceGroupFactory = ChoiceGroupImageFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ChoiceGroupImageUtil__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_imageArray = jm_getImageArray_0((l_choiceGroupFactory))
+        IF (jexc <> 0) THEN
+            ChoiceGroupImageUtil__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+            l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                ChoiceGroupImageUtil__m_init_0 = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            ChoiceGroupImageUtil__m_init_0 = 0
-            EXIT FUNCTION
+            l_size = jr_alen((l_imageArray))
+            
+                l_index = 0
+                jfirst_N71903 = -1
+                DO
+                    IF (NOT jfirst_N71903) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N71903 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jr_aset((l_imageArray), (l_index), jm_encapsulate_1__hO((l_preResourceImageUtil), jr_aget((l_imageArray), (l_index))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                ChoiceGroupImageUtil__m_init_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_init_1__hA((l_choiceGroupFactory), (l_imageArray))
+            IF (jexc <> 0) THEN
+                ChoiceGroupImageUtil__m_init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_init_1__hA((l_choiceGroupFactory), (l_imageArray))
-        IF (jexc <> 0) THEN
-            ChoiceGroupImageUtil__m_init_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     ChoiceGroupImageUtil__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -137,55 +138,56 @@ FUNCTION ChoiceGroupImageUtil__m_update_1__pO&& (this AS _INTEGER64, p_gl AS _IN
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72379 AS _INTEGER64
+    DIM jfirst_N72406 AS _INTEGER64
     l_gl = p_gl
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_choiceGroupFactory = ChoiceGroupImageFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_imageArray = jm_getImageArray_0((l_choiceGroupFactory))
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-        l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             ChoiceGroupImageUtil__m_update_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_size = jr_alen((l_imageArray))
-        l_index = 0
-        jfirst_N72379 = -1
-        DO
-            IF (NOT jfirst_N72379) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N72379 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_updateGL_2__hOO((l_preResourceImageUtil), (l_gl), jr_aget((l_imageArray), (l_index)))
+        l_choiceGroupFactory = ChoiceGroupImageFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ChoiceGroupImageUtil__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_imageArray = jm_getImageArray_0((l_choiceGroupFactory))
+        IF (jexc <> 0) THEN
+            ChoiceGroupImageUtil__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+            l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                ChoiceGroupImageUtil__m_update_1__pO = 0
+                EXIT FUNCTION
             END IF
-        LOOP
+            l_size = jr_alen((l_imageArray))
+            
+                l_index = 0
+                jfirst_N72406 = -1
+                DO
+                    IF (NOT jfirst_N72406) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N72406 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_updateGL_2__hOO((l_preResourceImageUtil), (l_gl), jr_aget((l_imageArray), (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                ChoiceGroupImageUtil__m_update_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_init_1__hA((l_choiceGroupFactory), (l_imageArray))
         IF (jexc <> 0) THEN
             ChoiceGroupImageUtil__m_update_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_init_1__hA((l_choiceGroupFactory), (l_imageArray))
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ChoiceGroupImageUtil__m_update_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -197,55 +199,56 @@ FUNCTION ChoiceGroupImageUtil__m_update_1__pO&& (this AS _INTEGER64, p_graphics 
     DIM l_preResourceImageUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72885 AS _INTEGER64
+    DIM jfirst_N72912 AS _INTEGER64
     l_graphics = p_graphics
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_choiceGroupFactory = ChoiceGroupImageFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_imageArray = jm_getImageArray_0((l_choiceGroupFactory))
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
-        l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             ChoiceGroupImageUtil__m_update_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_size = jr_alen((l_imageArray))
-        l_index = 0
-        jfirst_N72885 = -1
-        DO
-            IF (NOT jfirst_N72885) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N72885 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_update_2__hOO((l_preResourceImageUtil), (l_graphics), jr_aget((l_imageArray), (l_index)))
+        l_choiceGroupFactory = ChoiceGroupImageFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ChoiceGroupImageUtil__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_imageArray = jm_getImageArray_0((l_choiceGroupFactory))
+        IF (jexc <> 0) THEN
+            ChoiceGroupImageUtil__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isDefault_1__hU((l_features), jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0)) <> 0) THEN
+            l_preResourceImageUtil = PreResourceImageUtil__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                ChoiceGroupImageUtil__m_update_1__pO = 0
+                EXIT FUNCTION
             END IF
-        LOOP
+            l_size = jr_alen((l_imageArray))
+            
+                l_index = 0
+                jfirst_N72912 = -1
+                DO
+                    IF (NOT jfirst_N72912) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N72912 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_update_2__hOO((l_preResourceImageUtil), (l_graphics), jr_aget((l_imageArray), (l_index)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                ChoiceGroupImageUtil__m_update_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_init_1__hA((l_choiceGroupFactory), (l_imageArray))
         IF (jexc <> 0) THEN
             ChoiceGroupImageUtil__m_update_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_init_1__hA((l_choiceGroupFactory), (l_imageArray))
-    IF (jexc <> 0) THEN
-        ChoiceGroupImageUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ChoiceGroupImageUtil__m_update_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

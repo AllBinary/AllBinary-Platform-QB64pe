@@ -45,8 +45,8 @@ FUNCTION FrameUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FrameUtil__s_getInstance_0&&
     jdis = FrameUtil__clinit
-    FrameUtil__s_getInstance_0 = FrameUtil__sget_instance
-    EXIT FUNCTION
+        FrameUtil__s_getInstance_0 = FrameUtil__sget_instance
+        EXIT FUNCTION
     FrameUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,8 +77,8 @@ FUNCTION FrameUtil__m_getFrameForAngle_2__pII&& (this AS _INTEGER64, p_angle AS 
     DIM l_angleIncrement AS _INTEGER64
     l_angle = p_angle
     l_angleIncrement = p_angleIncrement
-    FrameUtil__m_getFrameForAngle_2__pII = jidiv(jm_adjustAngleToFrameAngle_1__hI((this), (l_angle)), (l_angleIncrement))
-    EXIT FUNCTION
+        FrameUtil__m_getFrameForAngle_2__pII = jidiv(jm_adjustAngleToFrameAngle_1__hI((this), (l_angle)), (l_angleIncrement))
+        EXIT FUNCTION
     FrameUtil__m_getFrameForAngle_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,9 +88,9 @@ FUNCTION FrameUtil__m_getFrameAngle_2__pII&& (this AS _INTEGER64, p_frame AS _IN
     DIM l_frameAngle AS _INTEGER64
     l_frame = p_frame
     l_angleIncrement = p_angleIncrement
-    l_frameAngle = ji((ji((l_angleIncrement * l_frame)) - 90))
-    FrameUtil__m_getFrameAngle_2__pII = jm_adjustAngleToFrameAngle_1__hI((this), (l_frameAngle))
-    EXIT FUNCTION
+        l_frameAngle = ji((ji((l_angleIncrement * l_frame)) - 90))
+        FrameUtil__m_getFrameAngle_2__pII = jm_adjustAngleToFrameAngle_1__hI((this), (l_frameAngle))
+        EXIT FUNCTION
     FrameUtil__m_getFrameAngle_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,25 +98,25 @@ FUNCTION FrameUtil__m_adjustAngleToFrameAngle_1__pI&& (this AS _INTEGER64, p_cur
     DIM l_currentAngle AS _INTEGER64
     DIM l_angleFactory AS _INTEGER64
     l_currentAngle = p_currentAngle
-    l_angleFactory = AngleFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FrameUtil__m_adjustAngleToFrameAngle_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_currentAngle > 359) THEN
-        l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE((l_angleFactory)))))
-        DO WHILE (l_currentAngle > 359)
+        l_angleFactory = AngleFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FrameUtil__m_adjustAngleToFrameAngle_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_currentAngle > 359) THEN
             l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE((l_angleFactory)))))
-        LOOP
-    END IF
-    IF (l_currentAngle < 0) THEN
-        l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE((l_angleFactory)))))
-        DO WHILE (l_currentAngle < 0)
+            DO WHILE (l_currentAngle > 359)
+                l_currentAngle = (ji((l_currentAngle - jgetf_TOTAL_ANGLE((l_angleFactory)))))
+            LOOP
+        END IF
+        IF (l_currentAngle < 0) THEN
             l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE((l_angleFactory)))))
-        LOOP
-    END IF
-    FrameUtil__m_adjustAngleToFrameAngle_1__pI = l_currentAngle
-    EXIT FUNCTION
+            DO WHILE (l_currentAngle < 0)
+                l_currentAngle = (ji((l_currentAngle + jgetf_TOTAL_ANGLE((l_angleFactory)))))
+            LOOP
+        END IF
+        FrameUtil__m_adjustAngleToFrameAngle_1__pI = l_currentAngle
+        EXIT FUNCTION
     FrameUtil__m_adjustAngleToFrameAngle_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

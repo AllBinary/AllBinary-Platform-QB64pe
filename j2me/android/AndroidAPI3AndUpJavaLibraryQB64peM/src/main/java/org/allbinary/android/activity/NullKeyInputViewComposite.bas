@@ -71,20 +71,20 @@ FUNCTION NullKeyInputViewComposite__m_setKeyInputView_1__pO&& (this AS _INTEGER6
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullKeyInputViewComposite__m_getRootView_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullKeyInputViewComposite__m_getRootView_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullKeyInputViewComposite__m_getRootView_0 = 0
+            EXIT FUNCTION
+        END IF
     NullKeyInputViewComposite__m_getRootView_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullKeyInputViewComposite__m_getView_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullKeyInputViewComposite__m_getView_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullKeyInputViewComposite__m_getView_0 = 0
+            EXIT FUNCTION
+        END IF
     NullKeyInputViewComposite__m_getView_0 = 0
     EXIT FUNCTION
 END FUNCTION

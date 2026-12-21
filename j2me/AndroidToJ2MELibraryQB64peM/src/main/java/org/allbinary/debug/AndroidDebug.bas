@@ -68,68 +68,68 @@ FUNCTION AndroidDebug__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidDebug__m_start_0&& (this AS _INTEGER64)
-    jdis = jm_setStartTime_1__hL((this), System__s_currentTimeMillis_0)
-    IF (jexc <> 0) THEN
-        AndroidDebug__m_start_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = Debug__s_startMethodTracing_2__hSI(jr_str("trace"), AndroidDebug__uget_bufferSize((this)))
-    IF (jexc <> 0) THEN
-        AndroidDebug__m_start_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setRunning_1__hZ((this), 1)
-    IF (jexc <> 0) THEN
-        AndroidDebug__m_start_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setStartTime_1__hL((this), System__s_currentTimeMillis_0)
+        IF (jexc <> 0) THEN
+            AndroidDebug__m_start_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = Debug__s_startMethodTracing_2__hSI(jr_str("trace"), AndroidDebug__uget_bufferSize((this)))
+        IF (jexc <> 0) THEN
+            AndroidDebug__m_start_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setRunning_1__hZ((this), 1)
+        IF (jexc <> 0) THEN
+            AndroidDebug__m_start_0 = 0
+            EXIT FUNCTION
+        END IF
     AndroidDebug__m_start_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidDebug__m_stop_0&& (this AS _INTEGER64)
-    jdis = AndroidDebug__uset_startTime((this), Long__sget_MAX_VALUE)
-    jdis = Debug__s_stopMethodTracing_0
-    IF (jexc <> 0) THEN
-        AndroidDebug__m_stop_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setRunning_1__hZ((this), 0)
-    IF (jexc <> 0) THEN
-        AndroidDebug__m_stop_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AndroidDebug__uset_startTime((this), Long__sget_MAX_VALUE)
+        jdis = Debug__s_stopMethodTracing_0
+        IF (jexc <> 0) THEN
+            AndroidDebug__m_stop_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setRunning_1__hZ((this), 0)
+        IF (jexc <> 0) THEN
+            AndroidDebug__m_stop_0 = 0
+            EXIT FUNCTION
+        END IF
     AndroidDebug__m_stop_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidDebug__m_getMaxTime_0&& (this AS _INTEGER64)
-    AndroidDebug__m_getMaxTime_0 = 120000&&
-    EXIT FUNCTION
+        AndroidDebug__m_getMaxTime_0 = 120000&&
+        EXIT FUNCTION
     AndroidDebug__m_getMaxTime_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidDebug__m_setStartTime_1__pL&& (this AS _INTEGER64, p_startTime AS _INTEGER64)
     DIM l_startTime AS _INTEGER64
     l_startTime = p_startTime
-    jdis = AndroidDebug__uset_startTime((this), (l_startTime))
+        jdis = AndroidDebug__uset_startTime((this), (l_startTime))
     AndroidDebug__m_setStartTime_1__pL = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidDebug__m_getStartTime_0&& (this AS _INTEGER64)
-    AndroidDebug__m_getStartTime_0 = AndroidDebug__uget_startTime((this))
-    EXIT FUNCTION
+        AndroidDebug__m_getStartTime_0 = AndroidDebug__uget_startTime((this))
+        EXIT FUNCTION
     AndroidDebug__m_getStartTime_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidDebug__m_setRunning_1__pZ&& (this AS _INTEGER64, p_running AS _INTEGER64)
     DIM l_running AS _INTEGER64
     l_running = p_running
-    jdis = AndroidDebug__uset_running((this), (l_running))
+        jdis = AndroidDebug__uset_running((this), (l_running))
     AndroidDebug__m_setRunning_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AndroidDebug__m_isRunning_0&& (this AS _INTEGER64)
-    AndroidDebug__m_isRunning_0 = AndroidDebug__uget_running((this))
-    EXIT FUNCTION
+        AndroidDebug__m_isRunning_0 = AndroidDebug__uget_running((this))
+        EXIT FUNCTION
     AndroidDebug__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION

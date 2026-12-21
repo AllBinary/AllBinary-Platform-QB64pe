@@ -77,41 +77,41 @@ FUNCTION RaceTrackAdjacentDropLayerFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackAdjacentDropLayerFactory__m_clear_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(RaceTrackAdjacentDropLayerFactory__uget_list((this)))
-    IF (jexc <> 0) THEN
-        RaceTrackAdjacentDropLayerFactory__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(RaceTrackAdjacentDropLayerFactory__uget_list((this)))
+        IF (jexc <> 0) THEN
+            RaceTrackAdjacentDropLayerFactory__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     RaceTrackAdjacentDropLayerFactory__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackAdjacentDropLayerFactory__s_getInstance_0&&
     jdis = RaceTrackAdjacentDropLayerFactory__clinit
-    RaceTrackAdjacentDropLayerFactory__s_getInstance_0 = RaceTrackAdjacentDropLayerFactory__sget_DROP_LAYER_FACTORY
-    EXIT FUNCTION
+        RaceTrackAdjacentDropLayerFactory__s_getInstance_0 = RaceTrackAdjacentDropLayerFactory__sget_DROP_LAYER_FACTORY
+        EXIT FUNCTION
     RaceTrackAdjacentDropLayerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackAdjacentDropLayerFactory__m_getSize_0&& (this AS _INTEGER64)
-    RaceTrackAdjacentDropLayerFactory__m_getSize_0 = jm_size_0(RaceTrackAdjacentDropLayerFactory__uget_list((this)))
-    EXIT FUNCTION
+        RaceTrackAdjacentDropLayerFactory__m_getSize_0 = jm_size_0(RaceTrackAdjacentDropLayerFactory__uget_list((this)))
+        EXIT FUNCTION
     RaceTrackAdjacentDropLayerFactory__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackAdjacentDropLayerFactory__m_getRandomInstance_0&& (this AS _INTEGER64)
-    RaceTrackAdjacentDropLayerFactory__m_getRandomInstance_0 = jm_getRandom_1__hO(RaceTrackAdjacentDropLayerFactory__uget_basicArrayListUtil((this)), RaceTrackAdjacentDropLayerFactory__uget_list((this)))
-    EXIT FUNCTION
+        RaceTrackAdjacentDropLayerFactory__m_getRandomInstance_0 = jm_getRandom_1__hO(RaceTrackAdjacentDropLayerFactory__uget_basicArrayListUtil((this)), RaceTrackAdjacentDropLayerFactory__uget_list((this)))
+        EXIT FUNCTION
     RaceTrackAdjacentDropLayerFactory__m_getRandomInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackAdjacentDropLayerFactory__m_add_1__pO&& (this AS _INTEGER64, p_layerInterfaceFactoryInterface AS _INTEGER64)
     DIM l_layerInterfaceFactoryInterface AS _INTEGER64
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-    jdis = jm_add_1__hO(RaceTrackAdjacentDropLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
-    IF (jexc <> 0) THEN
-        RaceTrackAdjacentDropLayerFactory__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(RaceTrackAdjacentDropLayerFactory__uget_list((this)), (l_layerInterfaceFactoryInterface))
+        IF (jexc <> 0) THEN
+            RaceTrackAdjacentDropLayerFactory__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     RaceTrackAdjacentDropLayerFactory__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

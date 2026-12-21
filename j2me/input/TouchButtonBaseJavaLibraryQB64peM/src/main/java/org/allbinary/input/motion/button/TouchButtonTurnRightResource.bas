@@ -45,18 +45,18 @@ FUNCTION TouchButtonTurnRightResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonTurnRightResource__s_getInstance_0&&
     jdis = TouchButtonTurnRightResource__clinit
-    TouchButtonTurnRightResource__s_getInstance_0 = TouchButtonTurnRightResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonTurnRightResource__s_getInstance_0 = TouchButtonTurnRightResource__sget_instance
+        EXIT FUNCTION
     TouchButtonTurnRightResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonTurnRightResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_turn_right_arrow_64_by_64.png"), jr_str("/touch_button_turn_right_arrow_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonTurnRightResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonTurnRightResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_turn_right_arrow_64_by_64.png"), jr_str("/touch_button_turn_right_arrow_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonTurnRightResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonTurnRightResource__initFields((this))
     TouchButtonTurnRightResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

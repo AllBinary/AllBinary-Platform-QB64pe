@@ -45,25 +45,25 @@ FUNCTION UpOrientationInputToGameKeyEventAction__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION UpOrientationInputToGameKeyEventAction__s_getInstance_0&&
     jdis = UpOrientationInputToGameKeyEventAction__clinit
-    IF (UpOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = UpOrientationInputToGameKeyEventAction__sset_instance(UpOrientationInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            UpOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (UpOrientationInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = UpOrientationInputToGameKeyEventAction__sset_instance(UpOrientationInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                UpOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    UpOrientationInputToGameKeyEventAction__s_getInstance_0 = UpOrientationInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        UpOrientationInputToGameKeyEventAction__s_getInstance_0 = UpOrientationInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     UpOrientationInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpOrientationInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Up Action"), jgetf_UP(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        UpOrientationInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UpOrientationInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Up Action"), jgetf_UP(OrientationMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            UpOrientationInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UpOrientationInputToGameKeyEventAction__initFields((this))
     UpOrientationInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

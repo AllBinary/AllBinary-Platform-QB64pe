@@ -62,23 +62,23 @@ FUNCTION HealthBarFactory__m_getInstance_4__pOOII&& (this AS _INTEGER64, p_layer
     l_healthInterface = p_healthInterface
     l_location = p_location
     l_direction = p_direction
-    IF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
-        l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            HealthBarFactory__m_getInstance_4__pOOII = 0
+        IF (jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0) <> 0) THEN
+            l_featuredAnimationInterfaceFactoryInterfaceFactory = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                HealthBarFactory__m_getInstance_4__pOOII = 0
+                EXIT FUNCTION
+            END IF
+            l_healthBarAnimationInterfaceFactory = jm_get_1__hS((l_featuredAnimationInterfaceFactoryInterfaceFactory), Health__sget_NAME)
+            IF (jexc <> 0) THEN
+                HealthBarFactory__m_getInstance_4__pOOII = 0
+                EXIT FUNCTION
+            END IF
+            HealthBarFactory__m_getInstance_4__pOOII = HealthBar__new_4((l_layerInterface), (l_healthInterface), jm_getInstanceByLocation_2__hOI((l_healthBarAnimationInterfaceFactory), (l_layerInterface), (l_location)), (l_direction))
+            EXIT FUNCTION
+        ELSE
+            HealthBarFactory__m_getInstance_4__pOOII = HealthBar__new_4((l_layerInterface), (l_healthInterface), HealthBarTwodAnimation__new_2((l_layerInterface), (l_location)), (l_direction))
             EXIT FUNCTION
         END IF
-        l_healthBarAnimationInterfaceFactory = jm_get_1__hS((l_featuredAnimationInterfaceFactoryInterfaceFactory), Health__sget_NAME)
-        IF (jexc <> 0) THEN
-            HealthBarFactory__m_getInstance_4__pOOII = 0
-            EXIT FUNCTION
-        END IF
-        HealthBarFactory__m_getInstance_4__pOOII = HealthBar__new_4((l_layerInterface), (l_healthInterface), jm_getInstanceByLocation_2__hOI((l_healthBarAnimationInterfaceFactory), (l_layerInterface), (l_location)), (l_direction))
-        EXIT FUNCTION
-    ELSE
-        HealthBarFactory__m_getInstance_4__pOOII = HealthBar__new_4((l_layerInterface), (l_healthInterface), HealthBarTwodAnimation__new_2((l_layerInterface), (l_location)), (l_direction))
-        EXIT FUNCTION
-    END IF
     HealthBarFactory__m_getInstance_4__pOOII = 0
     EXIT FUNCTION
 END FUNCTION

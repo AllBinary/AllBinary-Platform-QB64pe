@@ -45,8 +45,8 @@ FUNCTION RTSGameLayerPositionFinder__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION RTSGameLayerPositionFinder__s_getInstance_0&&
     jdis = RTSGameLayerPositionFinder__clinit
-    RTSGameLayerPositionFinder__s_getInstance_0 = RTSGameLayerPositionFinder__sget_instance
-    EXIT FUNCTION
+        RTSGameLayerPositionFinder__s_getInstance_0 = RTSGameLayerPositionFinder__sget_instance
+        EXIT FUNCTION
     RTSGameLayerPositionFinder__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,8 +75,8 @@ END FUNCTION
 FUNCTION RTSGameLayerPositionFinder__m_getLayerInterface_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    RTSGameLayerPositionFinder__m_getLayerInterface_1__pO = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
-    EXIT FUNCTION
+        RTSGameLayerPositionFinder__m_getLayerInterface_1__pO = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0, (l_geographicMapCellPosition))
+        EXIT FUNCTION
     RTSGameLayerPositionFinder__m_getLayerInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

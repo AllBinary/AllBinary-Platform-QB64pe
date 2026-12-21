@@ -69,8 +69,8 @@ FUNCTION NullXmlRpcHandler__m_execute_2__pSO&& (this AS _INTEGER64, p_method AS 
     DIM l_params AS _INTEGER64
     l_method = p_method
     l_params = p_params
-    NullXmlRpcHandler__m_execute_2__pSO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NullXmlRpcHandler__m_execute_2__pSO = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     NullXmlRpcHandler__m_execute_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION

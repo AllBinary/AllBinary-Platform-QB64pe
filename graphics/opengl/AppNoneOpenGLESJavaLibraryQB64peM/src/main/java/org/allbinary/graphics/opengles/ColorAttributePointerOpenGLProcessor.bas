@@ -45,8 +45,8 @@ FUNCTION ColorAttributePointerOpenGLProcessor__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ColorAttributePointerOpenGLProcessor__s_getInstance_0&&
     jdis = ColorAttributePointerOpenGLProcessor__clinit
-    ColorAttributePointerOpenGLProcessor__s_getInstance_0 = ColorAttributePointerOpenGLProcessor__sget_instance
-    EXIT FUNCTION
+        ColorAttributePointerOpenGLProcessor__s_getInstance_0 = ColorAttributePointerOpenGLProcessor__sget_instance
+        EXIT FUNCTION
     ColorAttributePointerOpenGLProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,11 +77,11 @@ FUNCTION ColorAttributePointerOpenGLProcessor__m_process_2__pOO&& (this AS _INTE
     DIM l_anyType AS _INTEGER64
     l_gl = p_gl
     l_anyType = p_anyType
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ColorAttributePointerOpenGLProcessor__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ColorAttributePointerOpenGLProcessor__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     ColorAttributePointerOpenGLProcessor__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION ModifierOpenGLESImageProcessor__new_0&&
 END FUNCTION
 FUNCTION ModifierOpenGLESImageProcessor__s_getInstance_0&&
     jdis = ModifierOpenGLESImageProcessor__clinit
-    ModifierOpenGLESImageProcessor__s_getInstance_0 = ModifierOpenGLESImageProcessor__sget_instanceC
-    EXIT FUNCTION
+        ModifierOpenGLESImageProcessor__s_getInstance_0 = ModifierOpenGLESImageProcessor__sget_instanceC
+        EXIT FUNCTION
     ModifierOpenGLESImageProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,11 +82,11 @@ FUNCTION ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD&& (this AS _INTEG
     l_green = p_green
     l_blue = p_blue
     l_alpha = p_alpha
-    jdis = jm_glColor4f_4__hDDDD((l_gl), (l_red), (l_green), (l_blue), (l_alpha))
-    IF (jexc <> 0) THEN
-        ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_glColor4f_4__hDDDD((l_gl), (l_red), (l_green), (l_blue), (l_alpha))
+        IF (jexc <> 0) THEN
+            ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD = 0
+            EXIT FUNCTION
+        END IF
     ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD = 0
     EXIT FUNCTION
 END FUNCTION

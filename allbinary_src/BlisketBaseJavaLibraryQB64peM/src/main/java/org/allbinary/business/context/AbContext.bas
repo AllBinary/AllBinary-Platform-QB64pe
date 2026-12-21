@@ -52,15 +52,15 @@ FUNCTION AbContext__init_2&& (this AS _INTEGER64, p_propertiesHashMap AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = AbContext__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(AbContext__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jgetf_CONSTRUCTOR(AbContext__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            AbContext__init_2 = 0
-            EXIT FUNCTION
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(AbContext__uget_logUtil((this)), jr_concat(jr_str("Properties HashMap: "), jm_toString_0((l_propertiesHashMap))), (this), jgetf_CONSTRUCTOR(AbContext__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                AbContext__init_2 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    jdis = AbContext__uset_propertiesHashMap((this), (l_propertiesHashMap))
-    jdis = AbContext__uset_pageContext((this), (l_pageContext))
+        jdis = AbContext__uset_propertiesHashMap((this), (l_propertiesHashMap))
+        jdis = AbContext__uset_pageContext((this), (l_pageContext))
     AbContext__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,20 +77,20 @@ FUNCTION AbContext__new_2&& (p_propertiesHashMap AS _INTEGER64, p_pageContext AS
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbContext__m_getWeblisketSession_0&& (this AS _INTEGER64)
-    AbContext__m_getWeblisketSession_0 = WeblisketSession__new_2(AbContext__uget_propertiesHashMap((this)), AbContext__uget_pageContext((this)))
-    EXIT FUNCTION
+        AbContext__m_getWeblisketSession_0 = WeblisketSession__new_2(AbContext__uget_propertiesHashMap((this)), AbContext__uget_pageContext((this)))
+        EXIT FUNCTION
     AbContext__m_getWeblisketSession_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbContext__m_getPageContext_0&& (this AS _INTEGER64)
-    AbContext__m_getPageContext_0 = AbContext__uget_pageContext((this))
-    EXIT FUNCTION
+        AbContext__m_getPageContext_0 = AbContext__uget_pageContext((this))
+        EXIT FUNCTION
     AbContext__m_getPageContext_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbContext__m_getPropertiesHashMap_0&& (this AS _INTEGER64)
-    AbContext__m_getPropertiesHashMap_0 = AbContext__uget_propertiesHashMap((this))
-    EXIT FUNCTION
+        AbContext__m_getPropertiesHashMap_0 = AbContext__uget_propertiesHashMap((this))
+        EXIT FUNCTION
     AbContext__m_getPropertiesHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION

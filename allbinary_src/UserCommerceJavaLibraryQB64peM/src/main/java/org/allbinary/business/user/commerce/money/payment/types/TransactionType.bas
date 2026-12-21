@@ -40,7 +40,7 @@ FUNCTION TransactionType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TransactionType__initFields((this))
-    jdis = TransactionType__uset_name((this), (l_name))
+        jdis = TransactionType__uset_name((this), (l_name))
     TransactionType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,19 +59,19 @@ END FUNCTION
 FUNCTION TransactionType__m_isEqual_1__pO&& (this AS _INTEGER64, p_transactionType AS _INTEGER64)
     DIM l_transactionType AS _INTEGER64
     l_transactionType = p_transactionType
-    IF (jm_compareTo_1__hS(jm_toString_0((this)), jm_toString_0((l_transactionType))) = 0) THEN
-        TransactionType__m_isEqual_1__pO = 1
+        IF (jm_compareTo_1__hS(jm_toString_0((this)), jm_toString_0((l_transactionType))) = 0) THEN
+            TransactionType__m_isEqual_1__pO = 1
         EXIT FUNCTION
-    ELSE
-        TransactionType__m_isEqual_1__pO = 0
+        ELSE
+            TransactionType__m_isEqual_1__pO = 0
         EXIT FUNCTION
-    END IF
+        END IF
     TransactionType__m_isEqual_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TransactionType__m_toString_0&& (this AS _INTEGER64)
-    TransactionType__m_toString_0 = TransactionType__uget_name((this))
-    EXIT FUNCTION
+        TransactionType__m_toString_0 = TransactionType__uget_name((this))
+        EXIT FUNCTION
     TransactionType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

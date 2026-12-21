@@ -55,7 +55,7 @@ FUNCTION StartIntermissionProcessor__init_1&& (this AS _INTEGER64, p_gameCanvas 
         EXIT FUNCTION
     END IF
     jdis = StartIntermissionProcessor__initFields((this))
-    jdis = StartIntermissionProcessor__uset_gameCanvas((this), (l_gameCanvas))
+        jdis = StartIntermissionProcessor__uset_gameCanvas((this), (l_gameCanvas))
     StartIntermissionProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,18 +72,18 @@ FUNCTION StartIntermissionProcessor__new_1&& (p_gameCanvas AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StartIntermissionProcessor__m_process_0&& (this AS _INTEGER64)
-    IF (jm_isElapsedTNT_1__hL(jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas((this)))), StartIntermissionProcessor__uget_WAIT((this))) <> 0) THEN
-        jdis = jm_putF_3__hSOS(StartIntermissionProcessor__uget_logUtil((this)), jr_str("Intermission End"), (this), jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            StartIntermissionProcessor__m_process_0 = 0
-            EXIT FUNCTION
+        IF (jm_isElapsedTNT_1__hL(jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas((this)))), StartIntermissionProcessor__uget_WAIT((this))) <> 0) THEN
+            jdis = jm_putF_3__hSOS(StartIntermissionProcessor__uget_logUtil((this)), jr_str("Intermission End"), (this), jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                StartIntermissionProcessor__m_process_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setEnabled_1__hZ(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas((this))), 0)
+            IF (jexc <> 0) THEN
+                StartIntermissionProcessor__m_process_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_setEnabled_1__hZ(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas((this))), 0)
-        IF (jexc <> 0) THEN
-            StartIntermissionProcessor__m_process_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     StartIntermissionProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -79,30 +79,30 @@ END FUNCTION
 FUNCTION BasicLayerProcessor__m_add_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    IF (jnot(jm_contains_1__hO(BasicLayerProcessor__uget_list((this)), (l_layerInterface))) <> 0) THEN
-        jdis = jm_add_1__hO(BasicLayerProcessor__uget_list((this)), (l_layerInterface))
-        IF (jexc <> 0) THEN
-            BasicLayerProcessor__m_add_1__pO = 0
-            EXIT FUNCTION
+        IF (jnot(jm_contains_1__hO(BasicLayerProcessor__uget_list((this)), (l_layerInterface))) <> 0) THEN
+            jdis = jm_add_1__hO(BasicLayerProcessor__uget_list((this)), (l_layerInterface))
+            IF (jexc <> 0) THEN
+                BasicLayerProcessor__m_add_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     BasicLayerProcessor__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicLayerProcessor__m_process_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        BasicLayerProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            BasicLayerProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicLayerProcessor__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicLayerProcessor__m_getList_0&& (this AS _INTEGER64)
-    BasicLayerProcessor__m_getList_0 = BasicLayerProcessor__uget_list((this))
-    EXIT FUNCTION
+        BasicLayerProcessor__m_getList_0 = BasicLayerProcessor__uget_list((this))
+        EXIT FUNCTION
     BasicLayerProcessor__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION

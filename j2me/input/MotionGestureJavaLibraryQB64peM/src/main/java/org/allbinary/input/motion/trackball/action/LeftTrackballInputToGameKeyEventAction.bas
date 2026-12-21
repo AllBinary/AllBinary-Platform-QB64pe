@@ -45,25 +45,25 @@ FUNCTION LeftTrackballInputToGameKeyEventAction__initFields&& (this AS _INTEGER6
 END FUNCTION
 FUNCTION LeftTrackballInputToGameKeyEventAction__s_getInstance_0&&
     jdis = LeftTrackballInputToGameKeyEventAction__clinit
-    IF (LeftTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = LeftTrackballInputToGameKeyEventAction__sset_instance(LeftTrackballInputToGameKeyEventAction__new_0)
-        IF (jexc <> 0) THEN
-            LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (LeftTrackballInputToGameKeyEventAction__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = LeftTrackballInputToGameKeyEventAction__sset_instance(LeftTrackballInputToGameKeyEventAction__new_0)
+            IF (jexc <> 0) THEN
+                LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = LeftTrackballInputToGameKeyEventAction__sget_instance
-    EXIT FUNCTION
+        LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = LeftTrackballInputToGameKeyEventAction__sget_instance
+        EXIT FUNCTION
     LeftTrackballInputToGameKeyEventAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LeftTrackballInputToGameKeyEventAction__init_0&& (this AS _INTEGER64)
-    jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Left Action"), jgetf_LEFT(TrackballMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        LeftTrackballInputToGameKeyEventAction__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LeftTrackballInputToGameKeyEventAction__initFields((this))
+        jdis = GameKeyCompleteMotionGestureInputEvent__init_3((this), jr_str("Left Action"), jgetf_LEFT(TrackballMotionGestureFactory__s_getInstance_0), jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            LeftTrackballInputToGameKeyEventAction__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LeftTrackballInputToGameKeyEventAction__initFields((this))
     LeftTrackballInputToGameKeyEventAction__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

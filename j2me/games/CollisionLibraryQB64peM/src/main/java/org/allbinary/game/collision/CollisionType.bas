@@ -40,7 +40,7 @@ FUNCTION CollisionType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CollisionType__initFields((this))
-    jdis = CollisionType__uset_name((this), (l_name))
+        jdis = CollisionType__uset_name((this), (l_name))
     CollisionType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION CollisionType__new_1&& (p_name AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollisionType__m_toString_0&& (this AS _INTEGER64)
-    CollisionType__m_toString_0 = CollisionType__uget_name((this))
-    EXIT FUNCTION
+        CollisionType__m_toString_0 = CollisionType__uget_name((this))
+        EXIT FUNCTION
     CollisionType__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

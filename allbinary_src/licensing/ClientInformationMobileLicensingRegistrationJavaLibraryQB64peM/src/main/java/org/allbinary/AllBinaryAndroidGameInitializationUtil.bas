@@ -56,36 +56,36 @@ FUNCTION AllBinaryAndroidGameInitializationUtil__s_init_0&&
     DIM l_androidResources AS _INTEGER64
     DIM l_licenseInitInfoUtil AS _INTEGER64
     jdis = AllBinaryAndroidGameInitializationUtil__clinit
-    l_resourceUtil = ResourceUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_androidResources = AndroidResources__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_licenseInitInfoUtil = LicenseInitInfoUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_INITFILENAME((l_licenseInitInfoUtil)), Integer__s_valueOf_1__hI(jgetf_licenseinitdata(jgetf_raw((l_androidResources)))))
-    IF (jexc <> 0) THEN
-        AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_FILE_NAME(PartnerIdentifierFileUtil__s_getInstance_0), Integer__s_valueOf_1__hI(jgetf_partner(jgetf_raw((l_androidResources)))))
-    IF (jexc <> 0) THEN
-        AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_ABOUT((l_licenseInitInfoUtil)), Integer__s_valueOf_1__hI(jgetf_about(jgetf_raw((l_androidResources)))))
-    IF (jexc <> 0) THEN
-        AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_resourceUtil = ResourceUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_androidResources = AndroidResources__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_licenseInitInfoUtil = LicenseInitInfoUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_INITFILENAME((l_licenseInitInfoUtil)), Integer__s_valueOf_1__hI(jgetf_licenseinitdata(jgetf_raw((l_androidResources)))))
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_FILE_NAME(PartnerIdentifierFileUtil__s_getInstance_0), Integer__s_valueOf_1__hI(jgetf_partner(jgetf_raw((l_androidResources)))))
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addResource_2__hSU((l_resourceUtil), jgetf_ABOUT((l_licenseInitInfoUtil)), Integer__s_valueOf_1__hI(jgetf_about(jgetf_raw((l_androidResources)))))
+        IF (jexc <> 0) THEN
+            AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryAndroidGameInitializationUtil__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

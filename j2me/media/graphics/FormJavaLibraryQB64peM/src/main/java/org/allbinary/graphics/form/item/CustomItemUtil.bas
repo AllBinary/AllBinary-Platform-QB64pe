@@ -72,8 +72,8 @@ FUNCTION CustomItemUtil__new_0&&
 END FUNCTION
 FUNCTION CustomItemUtil__s_getInstance_0&&
     jdis = CustomItemUtil__clinit
-    CustomItemUtil__s_getInstance_0 = CustomItemUtil__sget_instance
-    EXIT FUNCTION
+        CustomItemUtil__s_getInstance_0 = CustomItemUtil__sget_instance
+        EXIT FUNCTION
     CustomItemUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

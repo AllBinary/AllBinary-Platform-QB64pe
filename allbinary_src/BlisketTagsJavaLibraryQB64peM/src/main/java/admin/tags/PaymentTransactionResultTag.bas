@@ -37,16 +37,16 @@ FUNCTION PaymentTransactionResultTag__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = PaymentTransactionResultTag__initFields((this))
-    jdis = jm_setTagHelperFactory_1__hO((this), PaymentTransactionResultHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        PaymentTransactionResultTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTagRequestHelperFactory_1__hO((this), PaymentTransactionResultHelperFactory__new_0)
-    IF (jexc <> 0) THEN
-        PaymentTransactionResultTag__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTagHelperFactory_1__hO((this), PaymentTransactionResultHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            PaymentTransactionResultTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTagRequestHelperFactory_1__hO((this), PaymentTransactionResultHelperFactory__new_0)
+        IF (jexc <> 0) THEN
+            PaymentTransactionResultTag__init_0 = 0
+            EXIT FUNCTION
+        END IF
     PaymentTransactionResultTag__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

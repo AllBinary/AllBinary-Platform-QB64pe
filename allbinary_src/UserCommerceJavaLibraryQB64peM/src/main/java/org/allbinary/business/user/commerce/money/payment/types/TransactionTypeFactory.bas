@@ -97,8 +97,8 @@ FUNCTION TransactionTypeFactory__new_0&&
 END FUNCTION
 FUNCTION TransactionTypeFactory__s_getInstance_0&&
     jdis = TransactionTypeFactory__clinit
-    TransactionTypeFactory__s_getInstance_0 = TransactionTypeFactory__sget_instance
-    EXIT FUNCTION
+        TransactionTypeFactory__s_getInstance_0 = TransactionTypeFactory__sget_instance
+        EXIT FUNCTION
     TransactionTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

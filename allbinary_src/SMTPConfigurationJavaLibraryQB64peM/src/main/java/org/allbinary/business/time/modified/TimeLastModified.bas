@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION TimeLastModified__init_1&& (this AS _INTEGER64, p_time AS _INTEGER64)
     DIM l_time AS _INTEGER64
     l_time = p_time
-    jdis = Time__init_1((this), Long__s_parseLong_1__hS((l_time)))
-    IF (jexc <> 0) THEN
-        TimeLastModified__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimeLastModified__initFields((this))
+        jdis = Time__init_1((this), Long__s_parseLong_1__hS((l_time)))
+        IF (jexc <> 0) THEN
+            TimeLastModified__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimeLastModified__initFields((this))
     TimeLastModified__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,12 +57,12 @@ END FUNCTION
 FUNCTION TimeLastModified__init_b_1&& (this AS _INTEGER64, p_time AS _INTEGER64)
     DIM l_time AS _INTEGER64
     l_time = p_time
-    jdis = Time__init_1((this), (l_time))
-    IF (jexc <> 0) THEN
-        TimeLastModified__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimeLastModified__initFields((this))
+        jdis = Time__init_1((this), (l_time))
+        IF (jexc <> 0) THEN
+            TimeLastModified__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimeLastModified__initFields((this))
     TimeLastModified__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION

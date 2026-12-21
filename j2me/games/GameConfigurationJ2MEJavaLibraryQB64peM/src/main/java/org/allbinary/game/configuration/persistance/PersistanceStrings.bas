@@ -122,8 +122,8 @@ FUNCTION PersistanceStrings__new_0&&
 END FUNCTION
 FUNCTION PersistanceStrings__s_getInstance_0&&
     jdis = PersistanceStrings__clinit
-    PersistanceStrings__s_getInstance_0 = PersistanceStrings__sget_instance
-    EXIT FUNCTION
+        PersistanceStrings__s_getInstance_0 = PersistanceStrings__sget_instance
+        EXIT FUNCTION
     PersistanceStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -67,8 +67,8 @@ FUNCTION GameFeatureEventHandler__new_0&&
 END FUNCTION
 FUNCTION GameFeatureEventHandler__s_getInstance_0&&
     jdis = GameFeatureEventHandler__clinit
-    GameFeatureEventHandler__s_getInstance_0 = GameFeatureEventHandler__sget_gameKeyEventHandler
-    EXIT FUNCTION
+        GameFeatureEventHandler__s_getInstance_0 = GameFeatureEventHandler__sget_gameKeyEventHandler
+        EXIT FUNCTION
     GameFeatureEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION GameFeatureEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_even
     DIM l_gameFeatureListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_gameFeatureListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onGameFeatureChange_1__hO((l_gameFeatureListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        GameFeatureEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_gameFeatureListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onGameFeatureChange_1__hO((l_gameFeatureListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            GameFeatureEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     GameFeatureEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

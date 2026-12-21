@@ -40,7 +40,7 @@ FUNCTION RTSPlayerGameInputProcessor__init_1&& (this AS _INTEGER64, p_rtsPlayerG
         EXIT FUNCTION
     END IF
     jdis = RTSPlayerGameInputProcessor__initFields((this))
-    jdis = RTSPlayerGameInputProcessor__uset_rtsPlayerGameInput((this), (l_rtsPlayerGameInput))
+        jdis = RTSPlayerGameInputProcessor__uset_rtsPlayerGameInput((this), (l_rtsPlayerGameInput))
     RTSPlayerGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

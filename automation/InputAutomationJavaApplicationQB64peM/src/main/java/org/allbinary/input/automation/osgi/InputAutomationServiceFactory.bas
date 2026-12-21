@@ -78,8 +78,8 @@ FUNCTION InputAutomationServiceFactory__new_0&&
 END FUNCTION
 FUNCTION InputAutomationServiceFactory__s_getInstance_0&&
     jdis = InputAutomationServiceFactory__clinit
-    InputAutomationServiceFactory__s_getInstance_0 = InputAutomationServiceFactory__sget_inputAutomationServiceFactory
-    EXIT FUNCTION
+        InputAutomationServiceFactory__s_getInstance_0 = InputAutomationServiceFactory__sget_inputAutomationServiceFactory
+        EXIT FUNCTION
     InputAutomationServiceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,13 +88,13 @@ FUNCTION InputAutomationServiceFactory__m_getService_2__pOO&& (this AS _INTEGER6
     DIM l_registration AS _INTEGER64
     l_bundle = p_bundle
     l_registration = p_registration
-    jdis = jm_putF_3__hSOS(InputAutomationServiceFactory__uget_logUtil((this)), jgetf_START(InputAutomationServiceFactory__uget_commonStrings((this))), (this), jr_str("getService"))
-    IF (jexc <> 0) THEN
-        InputAutomationServiceFactory__m_getService_2__pOO = 0
+        jdis = jm_putF_3__hSOS(InputAutomationServiceFactory__uget_logUtil((this)), jgetf_START(InputAutomationServiceFactory__uget_commonStrings((this))), (this), jr_str("getService"))
+        IF (jexc <> 0) THEN
+            InputAutomationServiceFactory__m_getService_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        InputAutomationServiceFactory__m_getService_2__pOO = InputAutomationJFrame__s_getInstance_0
         EXIT FUNCTION
-    END IF
-    InputAutomationServiceFactory__m_getService_2__pOO = InputAutomationJFrame__s_getInstance_0
-    EXIT FUNCTION
     InputAutomationServiceFactory__m_getService_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

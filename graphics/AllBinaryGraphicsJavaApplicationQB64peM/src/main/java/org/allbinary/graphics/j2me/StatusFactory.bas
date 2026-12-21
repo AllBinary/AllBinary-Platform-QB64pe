@@ -82,35 +82,35 @@ FUNCTION StatusFactory__new_0&&
 END FUNCTION
 FUNCTION StatusFactory__s_getInstance_0&&
     jdis = StatusFactory__clinit
-    StatusFactory__s_getInstance_0 = StatusFactory__sget_instance
-    EXIT FUNCTION
+        StatusFactory__s_getInstance_0 = StatusFactory__sget_instance
+        EXIT FUNCTION
     StatusFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StatusFactory__m_setStatusNoLog_1__pS&& (this AS _INTEGER64, p_status AS _INTEGER64)
     DIM l_status AS _INTEGER64
     l_status = p_status
-    jdis = jm_setText_1__hS(MyFrame__sget_statusJLabel, (l_status))
-    IF (jexc <> 0) THEN
-        StatusFactory__m_setStatusNoLog_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setText_1__hS(MyFrame__sget_statusJLabel, (l_status))
+        IF (jexc <> 0) THEN
+            StatusFactory__m_setStatusNoLog_1__pS = 0
+            EXIT FUNCTION
+        END IF
     StatusFactory__m_setStatusNoLog_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StatusFactory__m_setStatus_1__pS&& (this AS _INTEGER64, p_status AS _INTEGER64)
     DIM l_status AS _INTEGER64
     l_status = p_status
-    jdis = jm_setStatusNoLog_1__hS((this), (l_status))
-    IF (jexc <> 0) THEN
-        StatusFactory__m_setStatus_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(StatusFactory__uget_logUtil((this)), jr_concat(StatusFactory__uget_STATUS_LABEL((this)), (l_status)), (this), StatusFactory__uget_SETSTATUS((this)))
-    IF (jexc <> 0) THEN
-        StatusFactory__m_setStatus_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setStatusNoLog_1__hS((this), (l_status))
+        IF (jexc <> 0) THEN
+            StatusFactory__m_setStatus_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(StatusFactory__uget_logUtil((this)), jr_concat(StatusFactory__uget_STATUS_LABEL((this)), (l_status)), (this), StatusFactory__uget_SETSTATUS((this)))
+        IF (jexc <> 0) THEN
+            StatusFactory__m_setStatus_1__pS = 0
+            EXIT FUNCTION
+        END IF
     StatusFactory__m_setStatus_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

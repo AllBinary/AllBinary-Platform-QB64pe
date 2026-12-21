@@ -61,8 +61,8 @@ FUNCTION StoreFrontInventoryStatisticsData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION StoreFrontInventoryStatisticsData__s_getInstance_0&&
     jdis = StoreFrontInventoryStatisticsData__clinit
-    StoreFrontInventoryStatisticsData__s_getInstance_0 = StoreFrontInventoryStatisticsData__sget_instance
-    EXIT FUNCTION
+        StoreFrontInventoryStatisticsData__s_getInstance_0 = StoreFrontInventoryStatisticsData__sget_instance
+        EXIT FUNCTION
     StoreFrontInventoryStatisticsData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

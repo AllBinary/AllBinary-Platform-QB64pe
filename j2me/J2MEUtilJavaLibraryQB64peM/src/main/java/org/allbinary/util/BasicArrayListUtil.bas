@@ -82,8 +82,8 @@ FUNCTION BasicArrayListUtil__new_0&&
 END FUNCTION
 FUNCTION BasicArrayListUtil__s_getInstance_0&&
     jdis = BasicArrayListUtil__clinit
-    BasicArrayListUtil__s_getInstance_0 = BasicArrayListUtil__sget_instance
-    EXIT FUNCTION
+        BasicArrayListUtil__s_getInstance_0 = BasicArrayListUtil__sget_instance
+        EXIT FUNCTION
     BasicArrayListUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,21 +91,21 @@ FUNCTION BasicArrayListUtil__m_getRandom_1__pO&& (this AS _INTEGER64, p_list AS 
     DIM l_list AS _INTEGER64
     DIM l_i_random AS _INTEGER64
     l_list = p_list
-    l_i_random = jm_getRandomIndex_1__hO((this), (l_list))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_getRandom_1__pO = 0
+        l_i_random = jm_getRandomIndex_1__hO((this), (l_list))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__m_getRandom_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        BasicArrayListUtil__m_getRandom_1__pO = jr_aget(jgetf_objectArray((l_list)), (l_i_random))
         EXIT FUNCTION
-    END IF
-    BasicArrayListUtil__m_getRandom_1__pO = jr_aget(jgetf_objectArray((l_list)), (l_i_random))
-    EXIT FUNCTION
     BasicArrayListUtil__m_getRandom_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayListUtil__m_getRandomIndex_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     l_list = p_list
-    BasicArrayListUtil__m_getRandomIndex_1__pO = jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory((this)), jm_size_0((l_list)))
-    EXIT FUNCTION
+        BasicArrayListUtil__m_getRandomIndex_1__pO = jm_getAbsoluteNextInt_1__hI(BasicArrayListUtil__uget_myRandomFactory((this)), jm_size_0((l_list)))
+        EXIT FUNCTION
     BasicArrayListUtil__m_getRandomIndex_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -116,44 +116,45 @@ FUNCTION BasicArrayListUtil__m_reverse_1__pO&& (this AS _INTEGER64, p_list AS _I
     DIM l_size AS _INTEGER64
     DIM l_secondSwapIndex AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68128 AS _INTEGER64
+    DIM jfirst_N68114 AS _INTEGER64
     l_list = p_list
-    l_lastMinusOneIndex = ji((jm_size_0((l_list)) - 2))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_reverse_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_temp = 0
-    l_size = jidiv((l_lastMinusOneIndex), 2)
-    l_secondSwapIndex = 0
-    l_index = 0
-    jfirst_N68128 = -1
-    DO
-        IF (NOT jfirst_N68128) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68128 = 0
-        IF (NOT (l_index <= l_size)) THEN
-            EXIT DO
-        END IF
-        l_secondSwapIndex = ji((l_lastMinusOneIndex - l_index))
-        l_temp = jm_removeAt_1__hI((l_list), (l_index))
+        l_lastMinusOneIndex = ji((jm_size_0((l_list)) - 2))
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicArrayListUtil__m_reverse_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_addAt_2__hIU((l_list), (l_index), jm_removeAt_1__hI((l_list), (l_secondSwapIndex)))
+        l_temp = 0
+        l_size = jidiv((l_lastMinusOneIndex), 2)
+        l_secondSwapIndex = 0
+        
+            l_index = 0
+            jfirst_N68114 = -1
+            DO
+                IF (NOT jfirst_N68114) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68114 = 0
+                IF (NOT (l_index <= l_size)) THEN
+                    EXIT DO
+                END IF
+            l_secondSwapIndex = ji((l_lastMinusOneIndex - l_index))
+            l_temp = jm_removeAt_1__hI((l_list), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addAt_2__hIU((l_list), (l_index), jm_removeAt_1__hI((l_list), (l_secondSwapIndex)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addAt_2__hIO((l_list), ji((l_secondSwapIndex + 1)), (l_temp))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicArrayListUtil__m_reverse_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_addAt_2__hIO((l_list), ji((l_secondSwapIndex + 1)), (l_temp))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_reverse_1__pO = 0
-        EXIT FUNCTION
-    END IF
     BasicArrayListUtil__m_reverse_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -163,65 +164,66 @@ FUNCTION BasicArrayListUtil__m_log_1__pO&& (this AS _INTEGER64, p_list AS _INTEG
     DIM l_size AS _INTEGER64
     DIM l_stringBuffer AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68654 AS _INTEGER64
+    DIM jfirst_N68640 AS _INTEGER64
     DIM l_usedList AS _INTEGER64
     l_list = p_list
-    l_S_LABEL = jr_str(" s: ")
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((l_size - 1))
-    jfirst_N68654 = -1
-    DO
-        IF (NOT jfirst_N68654) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N68654 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_usedList = jr_aget(jgetf_objectArray((l_list)), (l_index))
+        l_S_LABEL = jr_str(" s: ")
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicArrayListUtil__m_log_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_S_LABEL))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicArrayListUtil__m_log_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_usedList)))
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0))
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicArrayListUtil__m_log_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__m_log_1__pO = 0
+        jdis = jm_appendint_1__hI((l_stringBuffer), (l_size))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__m_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = ji((l_size - 1))
+            jfirst_N68640 = -1
+            DO
+                IF (NOT jfirst_N68640) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N68640 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_usedList = jr_aget(jgetf_objectArray((l_list)), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_S_LABEL))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), jm_size_0((l_usedList)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__m_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        BasicArrayListUtil__m_log_1__pO = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    BasicArrayListUtil__m_log_1__pO = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     BasicArrayListUtil__m_log_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayListUtil__m_getImmutableInstance_0&& (this AS _INTEGER64)
-    BasicArrayListUtil__m_getImmutableInstance_0 = BasicArrayListUtil__uget_immutableInstance((this))
-    EXIT FUNCTION
+        BasicArrayListUtil__m_getImmutableInstance_0 = BasicArrayListUtil__uget_immutableInstance((this))
+        EXIT FUNCTION
     BasicArrayListUtil__m_getImmutableInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -231,71 +233,71 @@ FUNCTION BasicArrayListUtil__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_list AS _INTEGER64
     jdis = BasicArrayListUtil__clinit
     l_args = p_args
-    l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    l_list = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_ONE((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_TWO((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_THREE((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_FOUR((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_FIVE((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_SIX((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_SEVEN((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_EIGHT((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_list), jgetf_NINE((l_commonPhoneStrings)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_reverse_1__hO(BasicArrayListUtil__s_getInstance_0, (l_list))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_println(jm_toString_0((l_list)))
-    IF (jexc <> 0) THEN
-        BasicArrayListUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        l_commonPhoneStrings = CommonPhoneStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        l_list = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_ONE((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_TWO((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_THREE((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_FOUR((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_FIVE((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_SIX((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_SEVEN((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_EIGHT((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_list), jgetf_NINE((l_commonPhoneStrings)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_reverse_1__hO(BasicArrayListUtil__s_getInstance_0, (l_list))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_println(jm_toString_0((l_list)))
+        IF (jexc <> 0) THEN
+            BasicArrayListUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
     BasicArrayListUtil__s_main_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

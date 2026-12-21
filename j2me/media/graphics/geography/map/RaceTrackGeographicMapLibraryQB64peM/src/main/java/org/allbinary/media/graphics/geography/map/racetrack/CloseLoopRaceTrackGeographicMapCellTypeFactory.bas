@@ -45,8 +45,8 @@ FUNCTION CloseLoopRaceTrackGeographicMapCellTypeFactory__initFields&& (this AS _
 END FUNCTION
 FUNCTION CloseLoopRaceTrackGeographicMapCellTypeFactory__s_getInstance_0&&
     jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__clinit
-    CloseLoopRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = CloseLoopRaceTrackGeographicMapCellTypeFactory__sget_instanceC
-    EXIT FUNCTION
+        CloseLoopRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = CloseLoopRaceTrackGeographicMapCellTypeFactory__sget_instanceC
+        EXIT FUNCTION
     CloseLoopRaceTrackGeographicMapCellTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,13 +57,13 @@ FUNCTION CloseLoopRaceTrackGeographicMapCellTypeFactory__init_0&& (this AS _INTE
         EXIT FUNCTION
     END IF
     jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__initFields((this))
-    jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE((this), jgetf_EMPTY_CELL_TYPE(EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        CloseLoopRaceTrackGeographicMapCellTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE((this), CloseLoopRaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE((this)))
-    jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE((this), CloseLoopRaceTrackGeographicMapCellTypeFactory__uget_START_LINE_ROAD_CELL_TYPE((this)))
+        jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE((this), jgetf_EMPTY_CELL_TYPE(EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            CloseLoopRaceTrackGeographicMapCellTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE((this), CloseLoopRaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE((this)))
+        jdis = CloseLoopRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE((this), CloseLoopRaceTrackGeographicMapCellTypeFactory__uget_START_LINE_ROAD_CELL_TYPE((this)))
     CloseLoopRaceTrackGeographicMapCellTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

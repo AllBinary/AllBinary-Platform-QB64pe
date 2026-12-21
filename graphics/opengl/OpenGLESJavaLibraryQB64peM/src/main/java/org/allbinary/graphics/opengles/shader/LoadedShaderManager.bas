@@ -35,7 +35,7 @@ FUNCTION LoadedShaderManager__clinit&&
     END IF
     LoadedShaderManager__sinit = 1
     jdis = Object__clinit
-    LoadedShaderManager__sv_instance = ShaderManager__new_2(((-1)), ((-1)))
+    LoadedShaderManager__sv_instance = ShaderManager__new_2((-1), (-1))
     LoadedShaderManager__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION LoadedShaderManager__new_0&&
 END FUNCTION
 FUNCTION LoadedShaderManager__s_getInstance_0&&
     jdis = LoadedShaderManager__clinit
-    LoadedShaderManager__s_getInstance_0 = LoadedShaderManager__sget_instance
-    EXIT FUNCTION
+        LoadedShaderManager__s_getInstance_0 = LoadedShaderManager__sget_instance
+        EXIT FUNCTION
     LoadedShaderManager__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

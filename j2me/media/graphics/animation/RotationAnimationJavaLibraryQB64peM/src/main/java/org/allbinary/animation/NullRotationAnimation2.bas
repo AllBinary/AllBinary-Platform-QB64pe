@@ -31,12 +31,12 @@ FUNCTION NullRotationAnimation2__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullRotationAnimation2__init_0&& (this AS _INTEGER64)
-    jdis = NullRotationAnimation__init_3((this), AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0)), CircularIndexUtil__s_createInstance_1__hI(4), IndexedAnimationBehavior__new_2(1, 250))
-    IF (jexc <> 0) THEN
-        NullRotationAnimation2__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NullRotationAnimation2__initFields((this))
+        jdis = NullRotationAnimation__init_3((this), AngleInfo__s_getInstance_1__hI(jgetf_QUARTER_TOTAL_ANGLE(AngleFactory__s_getInstance_0)), CircularIndexUtil__s_createInstance_1__hI(4), IndexedAnimationBehavior__new_2(1, 250))
+        IF (jexc <> 0) THEN
+            NullRotationAnimation2__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NullRotationAnimation2__initFields((this))
     NullRotationAnimation2__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

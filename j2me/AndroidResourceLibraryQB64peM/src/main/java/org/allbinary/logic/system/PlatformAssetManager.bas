@@ -66,8 +66,8 @@ FUNCTION PlatformAssetManager__new_0&&
 END FUNCTION
 FUNCTION PlatformAssetManager__s_getInstance_0&&
     jdis = PlatformAssetManager__clinit
-    PlatformAssetManager__s_getInstance_0 = PlatformAssetManager__sget_instance
-    EXIT FUNCTION
+        PlatformAssetManager__s_getInstance_0 = PlatformAssetManager__sget_instance
+        EXIT FUNCTION
     PlatformAssetManager__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,18 +76,18 @@ FUNCTION PlatformAssetManager__m_getResourceAsStream_1__pS&& (this AS _INTEGER64
     DIM l_resourceUtil AS _INTEGER64
     DIM l_inputStream AS _INTEGER64
     l_resource = p_resource
-    l_resourceUtil = ResourceUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PlatformAssetManager__m_getResourceAsStream_1__pS = 0
+        l_resourceUtil = ResourceUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            PlatformAssetManager__m_getResourceAsStream_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_inputStream = jm_getResourceAsStream_1__hS((l_resourceUtil), (l_resource))
+        IF (jexc <> 0) THEN
+            PlatformAssetManager__m_getResourceAsStream_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        PlatformAssetManager__m_getResourceAsStream_1__pS = l_inputStream
         EXIT FUNCTION
-    END IF
-    l_inputStream = jm_getResourceAsStream_1__hS((l_resourceUtil), (l_resource))
-    IF (jexc <> 0) THEN
-        PlatformAssetManager__m_getResourceAsStream_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    PlatformAssetManager__m_getResourceAsStream_1__pS = l_inputStream
-    EXIT FUNCTION
     PlatformAssetManager__m_getResourceAsStream_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

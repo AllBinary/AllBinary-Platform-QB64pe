@@ -56,11 +56,11 @@ FUNCTION UniqueIdGenerator__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = UniqueIdGenerator__initFields((this))
-    jdis = UniqueIdGenerator__uset_idGeneratorEntity((this), IdGeneratorEntityFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        UniqueIdGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = UniqueIdGenerator__uset_idGeneratorEntity((this), IdGeneratorEntityFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            UniqueIdGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
     UniqueIdGenerator__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,45 +82,45 @@ FUNCTION UniqueIdGenerator__m_initialize_1__pI&& (this AS _INTEGER64, p_value AS
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_value = p_value
-    DO
-        l_vector = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hS((l_vector), UniqueIdGenerator__uget_name((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hS((l_vector), jm_toString_0(Long__s_valueOf_1__hI((l_value))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_insert_1__hO(UniqueIdGenerator__uget_idGeneratorEntity((this)), (l_vector))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
+        DO
+            l_vector = BasicArrayListD__new_0
             IF (jexc <> 0) THEN
-                UniqueIdGenerator__m_initialize_1__pI = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
-            jdis = jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("initialize"), (l_e))
+            jdis = jm_add_1__hS((l_vector), UniqueIdGenerator__uget_name((this)))
             IF (jexc <> 0) THEN
-                UniqueIdGenerator__m_initialize_1__pI = 0
-                EXIT FUNCTION
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hS((l_vector), jm_toString_0(Long__s_valueOf_1__hI((l_value))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_insert_1__hO(UniqueIdGenerator__uget_idGeneratorEntity((this)), (l_vector))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    UniqueIdGenerator__m_initialize_1__pI = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("initialize"), (l_e))
+                IF (jexc <> 0) THEN
+                    UniqueIdGenerator__m_initialize_1__pI = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        UniqueIdGenerator__m_initialize_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            UniqueIdGenerator__m_initialize_1__pI = 0
+            EXIT FUNCTION
+        END IF
     UniqueIdGenerator__m_initialize_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -129,7 +129,7 @@ FUNCTION UniqueIdGenerator__m_setFile_2__pSS&& (this AS _INTEGER64, p_filePathNa
     DIM l_name AS _INTEGER64
     l_filePathName = p_filePathName
     l_name = p_name
-    jdis = UniqueIdGenerator__uset_name((this), (l_name))
+        jdis = UniqueIdGenerator__uset_name((this), (l_name))
     UniqueIdGenerator__m_setFile_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -138,45 +138,45 @@ FUNCTION UniqueIdGenerator__m_getNext_0&& (this AS _INTEGER64)
     DIM l_newValue AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        l_idLong = jm_get_1__hS(UniqueIdGenerator__uget_idGeneratorEntity((this)), UniqueIdGenerator__uget_name((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_newValue = Long__s_valueOf_1__hL(jladd(jm_longValue_0((l_idLong)), 1))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_update_2__hSO(UniqueIdGenerator__uget_idGeneratorEntity((this)), UniqueIdGenerator__uget_name((this)), (l_newValue))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        UniqueIdGenerator__m_getNext_0 = jm_toString_0((l_idLong))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
+        DO
+            l_idLong = jm_get_1__hS(UniqueIdGenerator__uget_idGeneratorEntity((this)), UniqueIdGenerator__uget_name((this)))
             IF (jexc <> 0) THEN
-                UniqueIdGenerator__m_getNext_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
-            jdis = jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getNext"), (l_e))
+            l_newValue = Long__s_valueOf_1__hL(jladd(jm_longValue_0((l_idLong)), 1))
             IF (jexc <> 0) THEN
-                UniqueIdGenerator__m_getNext_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
+            jdis = jm_update_2__hSO(UniqueIdGenerator__uget_idGeneratorEntity((this)), UniqueIdGenerator__uget_name((this)), (l_newValue))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            UniqueIdGenerator__m_getNext_0 = jm_toString_0((l_idLong))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    UniqueIdGenerator__m_getNext_0 = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(UniqueIdGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getNext"), (l_e))
+                IF (jexc <> 0) THEN
+                    UniqueIdGenerator__m_getNext_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            UniqueIdGenerator__m_getNext_0 = jr_str("Error")
+            EXIT FUNCTION
         END IF
-        UniqueIdGenerator__m_getNext_0 = jr_str("Error")
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        UniqueIdGenerator__m_getNext_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            UniqueIdGenerator__m_getNext_0 = 0
+            EXIT FUNCTION
+        END IF
     UniqueIdGenerator__m_getNext_0 = 0
     EXIT FUNCTION
 END FUNCTION

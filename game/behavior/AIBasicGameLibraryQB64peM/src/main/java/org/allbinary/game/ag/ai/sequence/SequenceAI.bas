@@ -51,12 +51,12 @@ FUNCTION SequenceAI__init_3&& (this AS _INTEGER64, p_artificialIntelligenceInter
     l_artificialIntelligenceInterfaceArray = p_artificialIntelligenceInterfaceArray
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = ArrayAI__init_3((this), (l_artificialIntelligenceInterfaceArray), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        SequenceAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SequenceAI__initFields((this))
+        jdis = ArrayAI__init_3((this), (l_artificialIntelligenceInterfaceArray), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            SequenceAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SequenceAI__initFields((this))
     SequenceAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,83 +75,83 @@ END FUNCTION
 FUNCTION SequenceAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    jdis = jm_processAI_1__hO(jr_aget(jm_getArtificialIntelligenceInterface_0((this)), SequenceAI__uget_index((this))), (l_allBinaryLayerManager))
-    IF (jexc <> 0) THEN
-        SequenceAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_processAI_1__hO(jr_aget(jm_getArtificialIntelligenceInterface_0((this)), SequenceAI__uget_index((this))), (l_allBinaryLayerManager))
+        IF (jexc <> 0) THEN
+            SequenceAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
     SequenceAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SequenceAI__m_next_0&& (this AS _INTEGER64)
     DIM l_artificialIntelligenceInterface AS _INTEGER64
     DIM l_artificialIntelligenceTransitionInterface AS _INTEGER64
-    jdis = SequenceAI__uset_index((this), ji((SequenceAI__uget_index((this)) + 1)))
-    l_artificialIntelligenceInterface = jm_getSelectedArtificialIntelligenceInterface_0((this))
-    IF (jexc <> 0) THEN
-        SequenceAI__m_next_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_getId_0((l_artificialIntelligenceInterface)) = ArtificialIntelligence__sget_AI_ID) THEN
-        l_artificialIntelligenceTransitionInterface = l_artificialIntelligenceInterface
-        jdis = jm_transition_0((l_artificialIntelligenceTransitionInterface))
+        jdis = SequenceAI__uset_index((this), ji((SequenceAI__uget_index((this)) + 1)))
+        l_artificialIntelligenceInterface = jm_getSelectedArtificialIntelligenceInterface_0((this))
         IF (jexc <> 0) THEN
             SequenceAI__m_next_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (jm_getId_0((l_artificialIntelligenceInterface)) = ArtificialIntelligence__sget_AI_ID) THEN
+            l_artificialIntelligenceTransitionInterface = l_artificialIntelligenceInterface
+            jdis = jm_transition_0((l_artificialIntelligenceTransitionInterface))
+            IF (jexc <> 0) THEN
+                SequenceAI__m_next_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     SequenceAI__m_next_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SequenceAI__m_getIndex_0&& (this AS _INTEGER64)
-    SequenceAI__m_getIndex_0 = SequenceAI__uget_index((this))
-    EXIT FUNCTION
+        SequenceAI__m_getIndex_0 = SequenceAI__uget_index((this))
+        EXIT FUNCTION
     SequenceAI__m_getIndex_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SequenceAI__m_setIndex_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = SequenceAI__uset_index((this), (l_index))
+        jdis = SequenceAI__uset_index((this), (l_index))
     SequenceAI__m_setIndex_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SequenceAI__m_getSelectedArtificialIntelligenceInterface_0&& (this AS _INTEGER64)
-    SequenceAI__m_getSelectedArtificialIntelligenceInterface_0 = jr_aget(jm_getArtificialIntelligenceInterface_0((this)), SequenceAI__uget_index((this)))
-    EXIT FUNCTION
+        SequenceAI__m_getSelectedArtificialIntelligenceInterface_0 = jr_aget(jm_getArtificialIntelligenceInterface_0((this)), SequenceAI__uget_index((this)))
+        EXIT FUNCTION
     SequenceAI__m_getSelectedArtificialIntelligenceInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SequenceAI__m_getName_0&& (this AS _INTEGER64)
-    SequenceAI__m_getName_0 = SequenceAI__sget_SEQUENCE_AI
-    EXIT FUNCTION
+        SequenceAI__m_getName_0 = SequenceAI__sget_SEQUENCE_AI
+        EXIT FUNCTION
     SequenceAI__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SequenceAI__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        SequenceAI__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            SequenceAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), ArrayAI__m_toString_0((this)))
+        IF (jexc <> 0) THEN
+            SequenceAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Selected AI: "))
+        IF (jexc <> 0) THEN
+            SequenceAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, jm_getSelectedArtificialIntelligenceInterface_0((this))))
+        IF (jexc <> 0) THEN
+            SequenceAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        SequenceAI__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), ArrayAI__m_toString_0((this)))
-    IF (jexc <> 0) THEN
-        SequenceAI__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Selected AI: "))
-    IF (jexc <> 0) THEN
-        SequenceAI__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO(StringUtil__s_getInstance_0, jm_getSelectedArtificialIntelligenceInterface_0((this))))
-    IF (jexc <> 0) THEN
-        SequenceAI__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    SequenceAI__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     SequenceAI__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

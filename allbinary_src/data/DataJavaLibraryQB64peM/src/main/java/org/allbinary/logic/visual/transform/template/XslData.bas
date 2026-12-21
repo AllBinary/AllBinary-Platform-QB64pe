@@ -56,8 +56,8 @@ FUNCTION XslData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION XslData__s_getInstance_0&&
     jdis = XslData__clinit
-    XslData__s_getInstance_0 = XslData__sget_instance
-    EXIT FUNCTION
+        XslData__s_getInstance_0 = XslData__sget_instance
+        EXIT FUNCTION
     XslData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

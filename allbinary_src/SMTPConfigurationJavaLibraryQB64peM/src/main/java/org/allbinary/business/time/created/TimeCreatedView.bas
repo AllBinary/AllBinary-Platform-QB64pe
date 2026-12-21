@@ -40,11 +40,11 @@ FUNCTION TimeCreatedView__init_1&& (this AS _INTEGER64, p_timeCreated AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = TimeCreatedView__initFields((this))
-    jdis = jm_setTimeCreated_1__hO((this), (l_timeCreated))
-    IF (jexc <> 0) THEN
-        TimeCreatedView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTimeCreated_1__hO((this), (l_timeCreated))
+        IF (jexc <> 0) THEN
+            TimeCreatedView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     TimeCreatedView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,11 +69,11 @@ FUNCTION TimeCreatedView__init_b_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TimeCreatedView__initFields((this))
-    jdis = jm_setTimeCreated_1__hO((this), TimeCreated__new_1(DomNodeHelper__s_getTextNodeValue_1__hO((l_node))))
-    IF (jexc <> 0) THEN
-        TimeCreatedView__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTimeCreated_1__hO((this), TimeCreated__new_1(DomNodeHelper__s_getTextNodeValue_1__hO((l_node))))
+        IF (jexc <> 0) THEN
+            TimeCreatedView__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
     TimeCreatedView__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,21 +92,21 @@ END FUNCTION
 FUNCTION TimeCreatedView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    TimeCreatedView__m_toXmlNode_1__pO = ModDomHelper__s_createTextNode_3__hOSS((l_document), jgetf_TIMECREATED(EntryData__s_getInstance_0), jm_toString_0(jm_getTimeCreated_0((this))))
-    EXIT FUNCTION
+        TimeCreatedView__m_toXmlNode_1__pO = ModDomHelper__s_createTextNode_3__hOSS((l_document), jgetf_TIMECREATED(EntryData__s_getInstance_0), jm_toString_0(jm_getTimeCreated_0((this))))
+        EXIT FUNCTION
     TimeCreatedView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeCreatedView__m_getTimeCreated_0&& (this AS _INTEGER64)
-    TimeCreatedView__m_getTimeCreated_0 = TimeCreatedView__uget_timeCreated((this))
-    EXIT FUNCTION
+        TimeCreatedView__m_getTimeCreated_0 = TimeCreatedView__uget_timeCreated((this))
+        EXIT FUNCTION
     TimeCreatedView__m_getTimeCreated_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeCreatedView__m_setTimeCreated_1__pO&& (this AS _INTEGER64, p_timeCreated AS _INTEGER64)
     DIM l_timeCreated AS _INTEGER64
     l_timeCreated = p_timeCreated
-    jdis = TimeCreatedView__uset_timeCreated((this), (l_timeCreated))
+        jdis = TimeCreatedView__uset_timeCreated((this), (l_timeCreated))
     TimeCreatedView__m_setTimeCreated_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

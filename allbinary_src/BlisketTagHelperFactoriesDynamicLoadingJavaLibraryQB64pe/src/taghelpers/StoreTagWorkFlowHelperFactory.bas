@@ -83,8 +83,8 @@ FUNCTION StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER
     DIM l_pageContext AS _INTEGER64
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME((this)), StoreTagWorkFlowHelperFactory__uget_CLASSNAME((this)), (l_propertiesHashMap), (l_pageContext))
-    EXIT FUNCTION
+        StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(StoreTagWorkFlowHelperFactory__uget_FACTORYNAME((this)), StoreTagWorkFlowHelperFactory__uget_CLASSNAME((this)), (l_propertiesHashMap), (l_pageContext))
+        EXIT FUNCTION
     StoreTagWorkFlowHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

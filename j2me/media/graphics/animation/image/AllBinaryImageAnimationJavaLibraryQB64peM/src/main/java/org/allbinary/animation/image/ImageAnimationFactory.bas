@@ -34,8 +34,8 @@ FUNCTION ImageAnimationFactory__s_createFactory_1__pO&& (p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     jdis = ImageAnimationFactory__clinit
     l_image = p_image
-    ImageAnimationFactory__s_createFactory_1__pO = ImageAnimationFactory__new_6((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), 0, 0, AnimationBehaviorFactory__s_getInstance_0)
-    EXIT FUNCTION
+        ImageAnimationFactory__s_createFactory_1__pO = ImageAnimationFactory__new_6((l_image), jm_getWidth_0((l_image)), jm_getHeight_0((l_image)), 0, 0, AnimationBehaviorFactory__s_getInstance_0)
+        EXIT FUNCTION
     ImageAnimationFactory__s_createFactory_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -52,12 +52,12 @@ FUNCTION ImageAnimationFactory__init_6&& (this AS _INTEGER64, p_image AS _INTEGE
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehaviorFactory = p_animationBehaviorFactory
-    jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), (l_dx), (l_dy), (l_animationBehaviorFactory))
-    IF (jexc <> 0) THEN
-        ImageAnimationFactory__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageAnimationFactory__initFields((this))
+        jdis = BaseImageAnimationFactory__init_7((this), (l_image), PrimitiveIntUtil__s_getArrayInstance_0, (l_width), (l_height), (l_dx), (l_dy), (l_animationBehaviorFactory))
+        IF (jexc <> 0) THEN
+            ImageAnimationFactory__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageAnimationFactory__initFields((this))
     ImageAnimationFactory__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,33 +78,33 @@ FUNCTION ImageAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_ins
     DIM l_scaledImage AS _INTEGER64
     DIM l_openGLUtil AS _INTEGER64
     l_instanceId = p_instanceId
-    l_scaledImage = jm_createImage_5__hUIIII(ImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), jm_getImage_0((this)), jgetf_width(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(ImageAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(ImageAnimationFactory__uget_scaleProperties((this))))
-    IF (jexc <> 0) THEN
-        ImageAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_openGLUtil = OpenGLUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_scaledImage = jm_addImage_1__hO((l_openGLUtil), (l_scaledImage))
-    IF (jexc <> 0) THEN
-        ImageAnimationFactory__m_getInstance_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
-        jdis = jm_processAdjust_1__hO(ImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
+        l_scaledImage = jm_createImage_5__hUIIII(ImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), jm_getImage_0((this)), jgetf_width(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_height(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_scaleWidth(ImageAnimationFactory__uget_scaleProperties((this))), jgetf_scaleHeight(ImageAnimationFactory__uget_scaleProperties((this))))
         IF (jexc <> 0) THEN
             ImageAnimationFactory__m_getInstance_1__pI = 0
             EXIT FUNCTION
         END IF
-        ImageAnimationFactory__m_getInstance_1__pI = AdjustedImageAnimation__new_4((l_scaledImage), jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    ELSE
-        ImageAnimationFactory__m_getInstance_1__pI = ImageAnimation__new_2((l_scaledImage), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory((this))))
-        EXIT FUNCTION
-    END IF
+        l_openGLUtil = OpenGLUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ImageAnimationFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        l_scaledImage = jm_addImage_1__hO((l_openGLUtil), (l_scaledImage))
+        IF (jexc <> 0) THEN
+            ImageAnimationFactory__m_getInstance_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        IF ((jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0) _ORELSE (jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))) <> 0)) THEN
+            jdis = jm_processAdjust_1__hO(ImageAnimationFactory__uget_animationFactoryImageScaleUtil((this)), (this))
+            IF (jexc <> 0) THEN
+                ImageAnimationFactory__m_getInstance_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            ImageAnimationFactory__m_getInstance_1__pI = AdjustedImageAnimation__new_4((l_scaledImage), jgetf_dx(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jgetf_dy(ImageAnimationFactory__uget_animationFactoryInitializationVisitor((this))), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        ELSE
+            ImageAnimationFactory__m_getInstance_1__pI = ImageAnimation__new_2((l_scaledImage), jm_getOrCreateInstance_0(ImageAnimationFactory__uget_animationBehaviorFactory((this))))
+            EXIT FUNCTION
+        END IF
     ImageAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

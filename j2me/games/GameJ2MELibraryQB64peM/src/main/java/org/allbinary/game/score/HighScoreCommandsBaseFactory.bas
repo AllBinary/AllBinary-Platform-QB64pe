@@ -45,7 +45,7 @@ FUNCTION HighScoreCommandsBaseFactory__init_1&& (this AS _INTEGER64, p_HIGH_SCOR
         EXIT FUNCTION
     END IF
     jdis = HighScoreCommandsBaseFactory__initFields((this))
-    jdis = HighScoreCommandsBaseFactory__uset_HIGH_SCORE_COMMANDS((this), (l_HIGH_SCORE_COMMANDS))
+        jdis = HighScoreCommandsBaseFactory__uset_HIGH_SCORE_COMMANDS((this), (l_HIGH_SCORE_COMMANDS))
     HighScoreCommandsBaseFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,61 +64,63 @@ END FUNCTION
 FUNCTION HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69092 AS _INTEGER64
+    DIM jfirst_N69178 AS _INTEGER64
     l_command = p_command
-    l_index = ji((jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this))) - 1))
-    jfirst_N69092 = -1
-    DO
-        IF (NOT jfirst_N69092) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N69092 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
-            HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 1
+        
+            l_index = ji((jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this))) - 1))
+            jfirst_N69178 = -1
+            DO
+                IF (NOT jfirst_N69178) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N69178 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
+                HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 1
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
         HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 0
         EXIT FUNCTION
-    END IF
-    HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 0
-    EXIT FUNCTION
     HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HighScoreCommandsBaseFactory__m_getIndex_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69295 AS _INTEGER64
+    DIM jfirst_N69381 AS _INTEGER64
     l_command = p_command
-    l_index = ji((jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this))) - 1))
-    jfirst_N69295 = -1
-    DO
-        IF (NOT jfirst_N69295) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N69295 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
-            HighScoreCommandsBaseFactory__m_getIndex_1__pO = l_index
+        
+            l_index = ji((jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this))) - 1))
+            jfirst_N69381 = -1
+            DO
+                IF (NOT jfirst_N69381) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N69381 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            IF (l_command = jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS((this)), (l_index))) THEN
+                HighScoreCommandsBaseFactory__m_getIndex_1__pO = l_index
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jthrow(Exception__new_1(jr_str("No Such Command")))
-    IF (jexc <> 0) THEN
-        HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jr_str("No Such Command")))
+        IF (jexc <> 0) THEN
+            HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HighScoreCommandsBaseFactory__m_getIndex_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

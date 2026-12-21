@@ -35,12 +35,12 @@ FUNCTION ColorLessVectorAnimation__init_2&& (this AS _INTEGER64, p_currentPoints
     DIM l_animationBehavior AS _INTEGER64
     l_currentPoints = p_currentPoints
     l_animationBehavior = p_animationBehavior
-    jdis = VectorAnimation__init_3((this), (l_currentPoints), jgetf_WHITE(BasicColorFactory__s_getInstance_0), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        ColorLessVectorAnimation__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ColorLessVectorAnimation__initFields((this))
+        jdis = VectorAnimation__init_3((this), (l_currentPoints), jgetf_WHITE(BasicColorFactory__s_getInstance_0), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            ColorLessVectorAnimation__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ColorLessVectorAnimation__initFields((this))
     ColorLessVectorAnimation__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,11 +63,11 @@ FUNCTION ColorLessVectorAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_gr
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_paintVectors_3__hOII((this), (l_graphics), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        ColorLessVectorAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paintVectors_3__hOII((this), (l_graphics), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            ColorLessVectorAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     ColorLessVectorAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

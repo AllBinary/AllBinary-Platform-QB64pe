@@ -40,7 +40,7 @@ FUNCTION HudCapital__init_1&& (this AS _INTEGER64, p_moneyGraphic AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = HudCapital__initFields((this))
-    jdis = HudCapital__uset_capitalGraphic((this), (l_moneyGraphic))
+        jdis = HudCapital__uset_capitalGraphic((this), (l_moneyGraphic))
     HudCapital__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,38 +59,38 @@ END FUNCTION
 FUNCTION HudCapital__m_removeMoney_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Capital__m_removeMoney_1__hI((this), (l_points))
-    IF (jexc <> 0) THEN
-        HudCapital__m_removeMoney_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_reduce_1__hI(HudCapital__uget_capitalGraphic((this)), (l_points))
-    IF (jexc <> 0) THEN
-        HudCapital__m_removeMoney_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Capital__m_removeMoney_1__hI((this), (l_points))
+        IF (jexc <> 0) THEN
+            HudCapital__m_removeMoney_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_reduce_1__hI(HudCapital__uget_capitalGraphic((this)), (l_points))
+        IF (jexc <> 0) THEN
+            HudCapital__m_removeMoney_1__pI = 0
+            EXIT FUNCTION
+        END IF
     HudCapital__m_removeMoney_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HudCapital__m_getTotalMoney_0&& (this AS _INTEGER64)
-    HudCapital__m_getTotalMoney_0 = jm_get_0(HudCapital__uget_capitalGraphic((this)))
-    EXIT FUNCTION
+        HudCapital__m_getTotalMoney_0 = jm_get_0(HudCapital__uget_capitalGraphic((this)))
+        EXIT FUNCTION
     HudCapital__m_getTotalMoney_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HudCapital__m_addMoney_1__pI&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = Capital__m_addMoney_1__hI((this), (l_points))
-    IF (jexc <> 0) THEN
-        HudCapital__m_addMoney_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hI(HudCapital__uget_capitalGraphic((this)), (l_points))
-    IF (jexc <> 0) THEN
-        HudCapital__m_addMoney_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Capital__m_addMoney_1__hI((this), (l_points))
+        IF (jexc <> 0) THEN
+            HudCapital__m_addMoney_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hI(HudCapital__uget_capitalGraphic((this)), (l_points))
+        IF (jexc <> 0) THEN
+            HudCapital__m_addMoney_1__pI = 0
+            EXIT FUNCTION
+        END IF
     HudCapital__m_addMoney_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

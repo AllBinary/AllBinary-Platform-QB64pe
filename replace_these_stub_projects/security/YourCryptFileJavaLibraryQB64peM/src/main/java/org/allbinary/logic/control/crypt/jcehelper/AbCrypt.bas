@@ -59,24 +59,24 @@ END FUNCTION
 FUNCTION AbCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-    AbCrypt__m_encrypt_1__pA = 0
-    EXIT FUNCTION
+        AbCrypt__m_encrypt_1__pA = 0
+        EXIT FUNCTION
     AbCrypt__m_encrypt_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbCrypt__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-    AbCrypt__m_decrypt_1__pA = 0
-    EXIT FUNCTION
+        AbCrypt__m_decrypt_1__pA = 0
+        EXIT FUNCTION
     AbCrypt__m_decrypt_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbCrypt__m_mutilate_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-    AbCrypt__m_mutilate_1__pA = 0
-    EXIT FUNCTION
+        AbCrypt__m_mutilate_1__pA = 0
+        EXIT FUNCTION
     AbCrypt__m_mutilate_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

@@ -55,14 +55,14 @@ FUNCTION BasicRandomAI__init_4&& (this AS _INTEGER64, p_ownerLayerInterface AS _
     l_gameInput = p_gameInput
     l_inputProbability = p_inputProbability
     l_visitor = p_visitor
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        BasicRandomAI__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicRandomAI__initFields((this))
-    jdis = BasicRandomAI__uset_inputProbability((this), (l_inputProbability))
-    jdis = BasicRandomAI__uset_visitor((this), (l_visitor))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            BasicRandomAI__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicRandomAI__initFields((this))
+        jdis = BasicRandomAI__uset_inputProbability((this), (l_inputProbability))
+        jdis = BasicRandomAI__uset_visitor((this), (l_visitor))
     BasicRandomAI__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,76 +86,77 @@ FUNCTION BasicRandomAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLaye
     DIM l_size AS _INTEGER64
     DIM l_likelyhoodIntegerKeyArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78216 AS _INTEGER64
+    DIM jfirst_N78309 AS _INTEGER64
     DIM l_key AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    IF (jm_isTime_1__hL(jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability((this))), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
-        jdis = BasicRandomAI__uset_i_random((this), jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory((this)), jm_getMax_0(BasicRandomAI__uget_inputProbability((this)))))
-        IF (jexc <> 0) THEN
-            BasicRandomAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_repeat = 0
-        l_repeatLikelyhoodIntegerArray = jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability((this)))
-        IF (jexc <> 0) THEN
-            BasicRandomAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF ((jm_getLastKey_0((this)) <> ((-1))) _ANDALSO (jm_intValue_0(jr_aget((l_repeatLikelyhoodIntegerArray), jm_getLastKey_0((this)))) >= BasicRandomAI__uget_i_random((this)))) THEN
-            l_repeat = 1
-        END IF
-        IF (jnot((l_repeat)) <> 0) THEN
-            l_likelyhoodIntegerArray = jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability((this)))
-            IF (jexc <> 0) THEN
-                BasicRandomAI__m_processAI_1__pO = 0
-                EXIT FUNCTION
-            END IF
+        IF (jm_isTime_1__hL(jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability((this))), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) THEN
             jdis = BasicRandomAI__uset_i_random((this), jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory((this)), jm_getMax_0(BasicRandomAI__uget_inputProbability((this)))))
             IF (jexc <> 0) THEN
                 BasicRandomAI__m_processAI_1__pO = 0
                 EXIT FUNCTION
             END IF
-            l_size = jr_alen(BasicRandomAI__uget_keyArray((this)))
-            l_likelyhoodIntegerKeyArray = 0
-            l_index = 0
-            jfirst_N78216 = -1
-            DO
-                IF (NOT jfirst_N78216) THEN
-                    l_index = ji((l_index + 1))
-                END IF
-                jfirst_N78216 = 0
-                IF (NOT (l_index < l_size)) THEN
-                    EXIT DO
-                END IF
-                l_key = jr_aget(BasicRandomAI__uget_keyArray((this)), (l_index))
+            l_repeat = 0
+            l_repeatLikelyhoodIntegerArray = jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability((this)))
+            IF (jexc <> 0) THEN
+                BasicRandomAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF ((jm_getLastKey_0((this)) <> (-1)) _ANDALSO (jm_intValue_0(jr_aget((l_repeatLikelyhoodIntegerArray), jm_getLastKey_0((this)))) >= BasicRandomAI__uget_i_random((this)))) THEN
+                l_repeat = 1
+            END IF
+            IF (jnot((l_repeat)) <> 0) THEN
+                l_likelyhoodIntegerArray = jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability((this)))
                 IF (jexc <> 0) THEN
-                    EXIT DO
+                    BasicRandomAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
                 END IF
-                l_likelyhoodIntegerKeyArray = jr_aget((l_likelyhoodIntegerArray), (l_key))
+                jdis = BasicRandomAI__uset_i_random((this), jm_getAbsoluteNextInt_1__hI(BasicRandomAI__uget_myRandomFactory((this)), jm_getMax_0(BasicRandomAI__uget_inputProbability((this)))))
                 IF (jexc <> 0) THEN
-                    EXIT DO
+                    BasicRandomAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
                 END IF
-                IF ((jr_alen((l_likelyhoodIntegerArray)) >= l_key) _ANDALSO (jr_aget((l_likelyhoodIntegerKeyArray), 0) <> 0)) THEN
-                    IF ((BasicRandomAI__uget_i_random((this)) >= jm_intValue_0(jr_aget((l_likelyhoodIntegerKeyArray), 0))) _ANDALSO (BasicRandomAI__uget_i_random((this)) < jm_intValue_0(jr_aget((l_likelyhoodIntegerKeyArray), 1)))) THEN
-                        jdis = jm_setLastKey_1__hI((this), (l_key))
-                        IF (jexc <> 0) THEN
+                l_size = jr_alen(BasicRandomAI__uget_keyArray((this)))
+                l_likelyhoodIntegerKeyArray = 0
+                
+                    l_index = 0
+                    jfirst_N78309 = -1
+                    DO
+                        IF (NOT jfirst_N78309) THEN
+                            l_index = ji((l_index + 1))
+                        END IF
+                        jfirst_N78309 = 0
+                        IF (NOT (l_index < l_size)) THEN
                             EXIT DO
                         END IF
+                    l_key = jr_aget(BasicRandomAI__uget_keyArray((this)), (l_index))
+                    IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
+                    l_likelyhoodIntegerKeyArray = jr_aget((l_likelyhoodIntegerArray), (l_key))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    IF ((jr_alen((l_likelyhoodIntegerArray)) >= l_key) _ANDALSO (jr_aget((l_likelyhoodIntegerKeyArray), 0) <> 0)) THEN
+                        IF ((BasicRandomAI__uget_i_random((this)) >= jm_intValue_0(jr_aget((l_likelyhoodIntegerKeyArray), 0))) _ANDALSO (BasicRandomAI__uget_i_random((this)) < jm_intValue_0(jr_aget((l_likelyhoodIntegerKeyArray), 1)))) THEN
+                            jdis = jm_setLastKey_1__hI((this), (l_key))
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                            EXIT DO
+                        END IF
+                    END IF
+                    LOOP
+                IF (jexc <> 0) THEN
+                    BasicRandomAI__m_processAI_1__pO = 0
+                    EXIT FUNCTION
                 END IF
-            LOOP
+            END IF
+            jdis = jm_visit_1__hO(BasicRandomAI__uget_visitor((this)), (this))
             IF (jexc <> 0) THEN
                 BasicRandomAI__m_processAI_1__pO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jm_visit_1__hO(BasicRandomAI__uget_visitor((this)), (this))
-        IF (jexc <> 0) THEN
-            BasicRandomAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     BasicRandomAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

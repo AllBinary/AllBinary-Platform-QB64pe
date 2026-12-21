@@ -47,17 +47,17 @@ FUNCTION CustomTextBox2__init_8&& (this AS _INTEGER64, p_cmdListener AS _INTEGER
     l_font = p_font
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = CustomTextBox__init_8((this), (l_cmdListener), (l_label), (l_text), (l_maxSize), (l_constraints), (l_font), (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        CustomTextBox2__init_8 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CustomTextBox2__initFields((this))
-    jdis = jm_setFocus_1__hZ(jm_getTextFieldItem_0((this)), 1)
-    IF (jexc <> 0) THEN
-        CustomTextBox2__init_8 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CustomTextBox__init_8((this), (l_cmdListener), (l_label), (l_text), (l_maxSize), (l_constraints), (l_font), (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            CustomTextBox2__init_8 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CustomTextBox2__initFields((this))
+        jdis = jm_setFocus_1__hZ(jm_getTextFieldItem_0((this)), 1)
+        IF (jexc <> 0) THEN
+            CustomTextBox2__init_8 = 0
+            EXIT FUNCTION
+        END IF
     CustomTextBox2__init_8 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -167,8 +167,8 @@ FUNCTION MediaDataFactory__new_0&&
 END FUNCTION
 FUNCTION MediaDataFactory__s_getInstance_0&&
     jdis = MediaDataFactory__clinit
-    MediaDataFactory__s_getInstance_0 = MediaDataFactory__sget_instance
-    EXIT FUNCTION
+        MediaDataFactory__s_getInstance_0 = MediaDataFactory__sget_instance
+        EXIT FUNCTION
     MediaDataFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

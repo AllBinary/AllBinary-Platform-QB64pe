@@ -67,8 +67,8 @@ FUNCTION AllBinaryCollisionManager__new_0&&
 END FUNCTION
 FUNCTION AllBinaryCollisionManager__s_getInstance_0&&
     jdis = AllBinaryCollisionManager__clinit
-    AllBinaryCollisionManager__s_getInstance_0 = AllBinaryCollisionManager__sget_allBinaryCollisionManager
-    EXIT FUNCTION
+        AllBinaryCollisionManager__s_getInstance_0 = AllBinaryCollisionManager__sget_allBinaryCollisionManager
+        EXIT FUNCTION
     AllBinaryCollisionManager__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,39 +78,40 @@ FUNCTION AllBinaryCollisionManager__m_process_3__pOOI&& (this AS _INTEGER64, p_l
     DIM l_startIndex AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69963 AS _INTEGER64
+    DIM jfirst_N69978 AS _INTEGER64
     DIM l_collidableInterfaceCompositeInterface2 AS _INTEGER64
     l_layerManager = p_layerManager
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
     l_startIndex = p_startIndex
-    l_size = jm_getSize_0((l_layerManager))
-    IF (jexc <> 0) THEN
-        AllBinaryCollisionManager__m_process_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((l_startIndex + 1))
-    jfirst_N69963 = -1
-    DO
-        IF (NOT jfirst_N69963) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N69963 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_collidableInterfaceCompositeInterface2 = jm_getLayerAt_1__hI((l_layerManager), (l_index))
+        l_size = jm_getSize_0((l_layerManager))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllBinaryCollisionManager__m_process_3__pOOI = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_collide_3__hOOO((this), (l_layerManager), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
+        
+            l_index = ji((l_startIndex + 1))
+            jfirst_N69978 = -1
+            DO
+                IF (NOT jfirst_N69978) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69978 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_collidableInterfaceCompositeInterface2 = jm_getLayerAt_1__hI((l_layerManager), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_collide_3__hOOO((this), (l_layerManager), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllBinaryCollisionManager__m_process_3__pOOI = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllBinaryCollisionManager__m_process_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
     AllBinaryCollisionManager__m_process_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,30 +124,30 @@ FUNCTION AllBinaryCollisionManager__m_collide_3__pOOO&& (this AS _INTEGER64, p_l
     l_layerManager = p_layerManager
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
     l_collidableInterfaceCompositeInterface2 = p_collidableInterfaceCompositeInterface2
-    l_collidableBase2 = jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface2))
-    IF (jexc <> 0) THEN
-        AllBinaryCollisionManager__m_collide_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_collidableBase = jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface))
-    IF (jexc <> 0) THEN
-        AllBinaryCollisionManager__m_collide_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isCollidable_1__hO((l_collidableBase2), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
-        IF (jm_isCollisionInterface_2__hOO((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2)) <> 0) THEN
-            jdis = jm_collideInterface_2__hOO((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
-            IF (jexc <> 0) THEN
-                AllBinaryCollisionManager__m_collide_3__pOOO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_collideInterface_2__hOO((l_collidableBase2), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface))
-            IF (jexc <> 0) THEN
-                AllBinaryCollisionManager__m_collide_3__pOOO = 0
-                EXIT FUNCTION
+        l_collidableBase2 = jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface2))
+        IF (jexc <> 0) THEN
+            AllBinaryCollisionManager__m_collide_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_collidableBase = jm_getCollidableInferface_0((l_collidableInterfaceCompositeInterface))
+        IF (jexc <> 0) THEN
+            AllBinaryCollisionManager__m_collide_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isCollidable_1__hO((l_collidableBase2), (l_collidableInterfaceCompositeInterface)) <> 0) THEN
+            IF (jm_isCollisionInterface_2__hOO((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2)) <> 0) THEN
+                jdis = jm_collideInterface_2__hOO((l_collidableBase), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface2))
+                IF (jexc <> 0) THEN
+                    AllBinaryCollisionManager__m_collide_3__pOOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_collideInterface_2__hOO((l_collidableBase2), (l_collidableInterfaceCompositeInterface), (l_collidableInterfaceCompositeInterface))
+                IF (jexc <> 0) THEN
+                    AllBinaryCollisionManager__m_collide_3__pOOO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
     AllBinaryCollisionManager__m_collide_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

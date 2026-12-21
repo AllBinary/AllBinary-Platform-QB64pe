@@ -59,41 +59,42 @@ FUNCTION KeyNameDefaultComboBoxModelFactory__s_getInstance_0&&
     DIM jfirst_N66702 AS _INTEGER64
     DIM l_keyAsString AS _INTEGER64
     jdis = KeyNameDefaultComboBoxModelFactory__clinit
-    l_defaultComboBoxModel = DefaultComboBoxModel__new_0
-    IF (jexc <> 0) THEN
-        KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_keyArray = KeySingletonFactory__s_getArray_0
-    IF (jexc <> 0) THEN
-        KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66702 = -1
-    DO
-        IF (NOT jfirst_N66702) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66702 = 0
-        IF (NOT (l_index < jr_alen((l_keyArray)))) THEN
-            EXIT DO
-        END IF
-        l_keyAsString = AwtKeyEvent__s_getKeyText_1__hO(jr_aget((l_keyArray), (l_index)))
+        l_defaultComboBoxModel = DefaultComboBoxModel__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_addElement_1__hS((l_defaultComboBoxModel), (l_keyAsString))
+        l_keyArray = KeySingletonFactory__s_getArray_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = 0
+        
+            l_index = 0
+            jfirst_N66702 = -1
+            DO
+                IF (NOT jfirst_N66702) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66702 = 0
+                IF (NOT (l_index < jr_alen((l_keyArray)))) THEN
+                    EXIT DO
+                END IF
+            l_keyAsString = AwtKeyEvent__s_getKeyText_1__hO(jr_aget((l_keyArray), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addElement_1__hS((l_defaultComboBoxModel), (l_keyAsString))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = l_defaultComboBoxModel
         EXIT FUNCTION
-    END IF
-    KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = l_defaultComboBoxModel
-    EXIT FUNCTION
     KeyNameDefaultComboBoxModelFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

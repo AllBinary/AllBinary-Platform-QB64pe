@@ -66,8 +66,8 @@ FUNCTION ABSystemWrapper__new_0&&
 END FUNCTION
 FUNCTION ABSystemWrapper__s_getInstance_0&&
     jdis = ABSystemWrapper__clinit
-    ABSystemWrapper__s_getInstance_0 = ABSystemWrapper__sget_instance
-    EXIT FUNCTION
+        ABSystemWrapper__s_getInstance_0 = ABSystemWrapper__sget_instance
+        EXIT FUNCTION
     ABSystemWrapper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,17 +82,17 @@ FUNCTION ABSystemWrapper__m_arraycopy_5__pOIOII&& (this AS _INTEGER64, p_src AS 
     l_dest = p_dest
     l_destPos = p_destPos
     l_length = p_length
-    jdis = jr_arraycopy((l_src), (l_srcPos), (l_dest), (l_destPos), (l_length))
-    IF (jexc <> 0) THEN
-        ABSystemWrapper__m_arraycopy_5__pOIOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jr_arraycopy((l_src), (l_srcPos), (l_dest), (l_destPos), (l_length))
+        IF (jexc <> 0) THEN
+            ABSystemWrapper__m_arraycopy_5__pOIOII = 0
+            EXIT FUNCTION
+        END IF
     ABSystemWrapper__m_arraycopy_5__pOIOII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABSystemWrapper__m_currentTimeMillis_0&& (this AS _INTEGER64)
-    ABSystemWrapper__m_currentTimeMillis_0 = System__s_currentTimeMillis_0
-    EXIT FUNCTION
+        ABSystemWrapper__m_currentTimeMillis_0 = System__s_currentTimeMillis_0
+        EXIT FUNCTION
     ABSystemWrapper__m_currentTimeMillis_0 = 0
     EXIT FUNCTION
 END FUNCTION

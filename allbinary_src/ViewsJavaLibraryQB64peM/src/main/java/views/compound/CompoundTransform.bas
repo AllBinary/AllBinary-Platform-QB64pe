@@ -46,39 +46,39 @@ FUNCTION CompoundTransform__init_1&& (this AS _INTEGER64, p_transformInfoInterfa
     DIM l_objectConfig AS _INTEGER64
     DIM l_templateInputStream AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = AbTransformer__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        CompoundTransform__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CompoundTransform__initFields((this))
-    jdis = jm_setURIResolver_1__hO((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
-    IF (jexc <> 0) THEN
-        CompoundTransform__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_objectConfig = CompoundContextTransformInfoObjectConfig__new_3(CompoundTransform__uget_abeClientInformation((this)), jm_getTransformInfoInterface_0((this)), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0((this)))))
-    IF (jexc <> 0) THEN
-        CompoundTransform__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(CompoundTransform__uget_logUtil((this)), jr_concat(jr_str(CHR$(10) + "ObjectConfig: " + CHR$(10)), jm_toString_0((l_objectConfig))), (this), jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings((this))))
+        jdis = AbTransformer__init_1((this), (l_transformInfoInterface))
         IF (jexc <> 0) THEN
             CompoundTransform__init_1 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_templateInputStream = jm_createInputStream_0((l_objectConfig))
-    IF (jexc <> 0) THEN
-        CompoundTransform__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setInputStream_1__hO((this), (l_templateInputStream))
-    IF (jexc <> 0) THEN
-        CompoundTransform__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CompoundTransform__initFields((this))
+        jdis = jm_setURIResolver_1__hO((this), StoreUriResolver__new_2(jm_getTransformInfoInterface_0((this)), jm_getURIResolver_0((this))))
+        IF (jexc <> 0) THEN
+            CompoundTransform__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_objectConfig = CompoundContextTransformInfoObjectConfig__new_3(CompoundTransform__uget_abeClientInformation((this)), jm_getTransformInfoInterface_0((this)), jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0((this)))))
+        IF (jexc <> 0) THEN
+            CompoundTransform__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(CompoundTransform__uget_logUtil((this)), jr_concat(jr_str(CHR$(10) + "ObjectConfig: " + CHR$(10)), jm_toString_0((l_objectConfig))), (this), jgetf_CONSTRUCTOR(CompoundTransform__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                CompoundTransform__init_1 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_templateInputStream = jm_createInputStream_0((l_objectConfig))
+        IF (jexc <> 0) THEN
+            CompoundTransform__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setInputStream_1__hO((this), (l_templateInputStream))
+        IF (jexc <> 0) THEN
+            CompoundTransform__init_1 = 0
+            EXIT FUNCTION
+        END IF
     CompoundTransform__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

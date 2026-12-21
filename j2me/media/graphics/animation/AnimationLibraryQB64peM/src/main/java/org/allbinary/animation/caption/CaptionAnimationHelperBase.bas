@@ -65,8 +65,8 @@ FUNCTION CaptionAnimationHelperBase__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CaptionAnimationHelperBase__m_isShowing_0&& (this AS _INTEGER64)
-    CaptionAnimationHelperBase__m_isShowing_0 = 0
-    EXIT FUNCTION
+        CaptionAnimationHelperBase__m_isShowing_0 = 0
+        EXIT FUNCTION
     CaptionAnimationHelperBase__m_isShowing_0 = 0
     EXIT FUNCTION
 END FUNCTION

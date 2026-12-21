@@ -84,8 +84,8 @@ FUNCTION InventoryHelperFactory__s_getInstance_2__pOO&& (p_hashMap AS _INTEGER64
     jdis = InventoryHelperFactory__clinit
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    InventoryHelperFactory__s_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(InventoryHelperFactory__uget_FACTORYNAME(0), InventoryHelperFactory__uget_CLASSNAME(0), (l_hashMap), (l_pageContext))
-    EXIT FUNCTION
+        InventoryHelperFactory__s_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(InventoryHelperFactory__uget_FACTORYNAME(0), InventoryHelperFactory__uget_CLASSNAME(0), (l_hashMap), (l_pageContext))
+        EXIT FUNCTION
     InventoryHelperFactory__s_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

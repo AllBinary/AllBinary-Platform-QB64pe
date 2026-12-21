@@ -66,8 +66,8 @@ FUNCTION Processor__new_0&&
 END FUNCTION
 FUNCTION Processor__s_getInstance_0&&
     jdis = Processor__clinit
-    Processor__s_getInstance_0 = Processor__sget_SINGLETON
-    EXIT FUNCTION
+        Processor__s_getInstance_0 = Processor__sget_SINGLETON
+        EXIT FUNCTION
     Processor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

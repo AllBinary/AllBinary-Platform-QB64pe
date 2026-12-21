@@ -72,8 +72,8 @@ FUNCTION AbPathUtil__new_0&&
 END FUNCTION
 FUNCTION AbPathUtil__s_getInstance_0&&
     jdis = AbPathUtil__clinit
-    AbPathUtil__s_getInstance_0 = AbPathUtil__sget_instance
-    EXIT FUNCTION
+        AbPathUtil__s_getInstance_0 = AbPathUtil__sget_instance
+        EXIT FUNCTION
     AbPathUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

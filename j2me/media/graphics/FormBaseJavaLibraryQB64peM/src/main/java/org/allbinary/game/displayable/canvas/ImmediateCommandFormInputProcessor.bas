@@ -45,13 +45,13 @@ FUNCTION ImmediateCommandFormInputProcessor__init_4&& (this AS _INTEGER64, p_gam
     l_playerInputId = p_playerInputId
     l_gameCommandCanvas = p_gameCommandCanvas
     l_form = p_form
-    jdis = CommandFormInputProcessor__init_4((this), (l_gameKeyEventList), (l_playerInputId), (l_gameCommandCanvas), (l_form))
-    IF (jexc <> 0) THEN
-        ImmediateCommandFormInputProcessor__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImmediateCommandFormInputProcessor__initFields((this))
-    jdis = ImmediateCommandFormInputProcessor__uset_gameCommandCanvas((this), (l_gameCommandCanvas))
+        jdis = CommandFormInputProcessor__init_4((this), (l_gameKeyEventList), (l_playerInputId), (l_gameCommandCanvas), (l_form))
+        IF (jexc <> 0) THEN
+            ImmediateCommandFormInputProcessor__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImmediateCommandFormInputProcessor__initFields((this))
+        jdis = ImmediateCommandFormInputProcessor__uset_gameCommandCanvas((this), (l_gameCommandCanvas))
     ImmediateCommandFormInputProcessor__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,36 +71,36 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO&& (this
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    DO
-        jdis = CommandFormInputProcessor__m_onPressGameKeyEvent_1__hO((this), (l_gameKeyEvent))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = CommandFormInputProcessor__m_onPressGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+                jdis = jm_processInputList_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             EXIT DO
-        END IF
-        IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
-            jdis = jm_processInputList_0((this))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_PRESS_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
+                ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_PRESS_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,36 +108,36 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO&& (this 
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    DO
-        jdis = CommandFormInputProcessor__m_onDownGameKeyEvent_1__hO((this), (l_gameKeyEvent))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = CommandFormInputProcessor__m_onDownGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+                jdis = jm_processInputList_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             EXIT DO
-        END IF
-        IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
-            jdis = jm_processInputList_0((this))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_DOWN_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
+                ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_DOWN_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -145,36 +145,36 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO&& (this AS
     DIM l_gameKeyEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_gameKeyEvent = p_gameKeyEvent
-    DO
-        jdis = CommandFormInputProcessor__m_onUpGameKeyEvent_1__hO((this), (l_gameKeyEvent))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = CommandFormInputProcessor__m_onUpGameKeyEvent_1__hO((this), (l_gameKeyEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+                jdis = jm_processInputList_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             EXIT DO
-        END IF
-        IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
-            jdis = jm_processInputList_0((this))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_UP_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
+                ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jgetf_ON_UP_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -182,36 +182,36 @@ FUNCTION ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO&& (thi
     DIM l_motionGestureEvent AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_motionGestureEvent = p_motionGestureEvent
-    DO
-        jdis = CommandFormInputProcessor__m_onMotionGestureEvent_1__hO((this), (l_motionGestureEvent))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = CommandFormInputProcessor__m_onMotionGestureEvent_1__hO((this), (l_motionGestureEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
+                jdis = jm_processInputList_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             EXIT DO
-        END IF
-        IF (jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper((this))) <> 0) THEN
-            jdis = jm_processInputList_0((this))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jr_str("onMotionGestureEvent"), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_onChangeRepaint_1__hU(jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas((this))), jm_getCanvas_0((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
+                ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(ImmediateCommandFormInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings((this))), (this), jr_str("onMotionGestureEvent"), (l_e))
         IF (jexc <> 0) THEN
             ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

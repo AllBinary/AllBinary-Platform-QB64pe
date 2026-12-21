@@ -56,54 +56,54 @@ FUNCTION DisplayInBrowserContraints__new_1&& (p_node AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_isMountable_0&& (this AS _INTEGER64)
-    DisplayInBrowserContraints__m_isMountable_0 = DisplayInBrowserContraints__uget_mountable((this))
-    EXIT FUNCTION
+        DisplayInBrowserContraints__m_isMountable_0 = DisplayInBrowserContraints__uget_mountable((this))
+        EXIT FUNCTION
     DisplayInBrowserContraints__m_isMountable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_setMountable_1__pZ&& (this AS _INTEGER64, p_mountable AS _INTEGER64)
     DIM l_mountable AS _INTEGER64
     l_mountable = p_mountable
-    jdis = DisplayInBrowserContraints__uset_mountable((this), (l_mountable))
+        jdis = DisplayInBrowserContraints__uset_mountable((this), (l_mountable))
     DisplayInBrowserContraints__m_setMountable_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_isFrameable_0&& (this AS _INTEGER64)
-    DisplayInBrowserContraints__m_isFrameable_0 = DisplayInBrowserContraints__uget_frameable((this))
-    EXIT FUNCTION
+        DisplayInBrowserContraints__m_isFrameable_0 = DisplayInBrowserContraints__uget_frameable((this))
+        EXIT FUNCTION
     DisplayInBrowserContraints__m_isFrameable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_setFrameable_1__pZ&& (this AS _INTEGER64, p_frameable AS _INTEGER64)
     DIM l_frameable AS _INTEGER64
     l_frameable = p_frameable
-    jdis = DisplayInBrowserContraints__uset_frameable((this), (l_frameable))
+        jdis = DisplayInBrowserContraints__uset_frameable((this), (l_frameable))
     DisplayInBrowserContraints__m_setFrameable_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_isQuickFrameable_0&& (this AS _INTEGER64)
-    DisplayInBrowserContraints__m_isQuickFrameable_0 = DisplayInBrowserContraints__uget_quickFrameable((this))
-    EXIT FUNCTION
+        DisplayInBrowserContraints__m_isQuickFrameable_0 = DisplayInBrowserContraints__uget_quickFrameable((this))
+        EXIT FUNCTION
     DisplayInBrowserContraints__m_isQuickFrameable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_setQuickFrameable_1__pZ&& (this AS _INTEGER64, p_quickFrameable AS _INTEGER64)
     DIM l_quickFrameable AS _INTEGER64
     l_quickFrameable = p_quickFrameable
-    jdis = DisplayInBrowserContraints__uset_quickFrameable((this), (l_quickFrameable))
+        jdis = DisplayInBrowserContraints__uset_quickFrameable((this), (l_quickFrameable))
     DisplayInBrowserContraints__m_setQuickFrameable_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_getMountedLink_0&& (this AS _INTEGER64)
-    DisplayInBrowserContraints__m_getMountedLink_0 = DisplayInBrowserContraints__uget_mountedLink((this))
-    EXIT FUNCTION
+        DisplayInBrowserContraints__m_getMountedLink_0 = DisplayInBrowserContraints__uget_mountedLink((this))
+        EXIT FUNCTION
     DisplayInBrowserContraints__m_getMountedLink_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayInBrowserContraints__m_setMountedLink_1__pS&& (this AS _INTEGER64, p_mountedLink AS _INTEGER64)
     DIM l_mountedLink AS _INTEGER64
     l_mountedLink = p_mountedLink
-    jdis = DisplayInBrowserContraints__uset_mountedLink((this), (l_mountedLink))
+        jdis = DisplayInBrowserContraints__uset_mountedLink((this), (l_mountedLink))
     DisplayInBrowserContraints__m_setMountedLink_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

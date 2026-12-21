@@ -61,8 +61,8 @@ FUNCTION TaxFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TaxFactory__s_getInstance_0&&
     jdis = TaxFactory__clinit
-    TaxFactory__s_getInstance_0 = TaxFactory__sget_instance
-    EXIT FUNCTION
+        TaxFactory__s_getInstance_0 = TaxFactory__sget_instance
+        EXIT FUNCTION
     TaxFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,136 +98,137 @@ FUNCTION TaxFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, p_abeClientInfo
     DIM l_document AS _INTEGER64
     DIM l_taxNameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73078 AS _INTEGER64
+    DIM jfirst_N74206 AS _INTEGER64
     DIM l_node AS _INTEGER64
     DIM l_nodeList AS _INTEGER64
     DIM l_classNameNode AS _INTEGER64
     DIM l_className AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_storeFrontInterface = p_storeFrontInterface
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getMainPath_0)
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_storeFrontInterface)))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("generic"))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("taxes"))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_abPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), TaxFactory__uget_TAXATIONFILENAME((this)))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_transformInfoObjectConfigData = TransformInfoObjectConfigData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_transformInfoObjectConfigData)), jgetf_ENCRYPTED_EXTENSION((l_transformInfoObjectConfigData))), (l_abPath))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_document = DomDocumentHelper__s_create_1__hS((l_data))
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_taxNameNodeList = jm_getElementsByTagName_1__hS((l_document), TaxData__sget_NAME)
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N73078 = -1
-    DO
-        IF (NOT jfirst_N73078) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N73078 = 0
-        IF (NOT (l_index < jm_getLength_0((l_taxNameNodeList)))) THEN
-            EXIT DO
-        END IF
-        l_node = jm_item_1__hI((l_taxNameNodeList), (l_index))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        l_nodeList = jm_getChildNodes_0((l_node))
+        jdis = jm_append_1__hS((l_stringBuffer), URLGLOBALS__s_getMainPath_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        IF (l_nodeList <> 0) THEN
-            l_classNameNode = DomSearchHelper__s_getNode_2__hSO(DynamicObjectData__sget_NAME, (l_nodeList))
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_storeFrontInterface)))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("generic"))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("taxes"))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SEPARATOR(AbPathData__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_abPath = AbPath__new_2(jm_toString_0((l_stringBuffer)), TaxFactory__uget_TAXATIONFILENAME((this)))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_transformInfoObjectConfigData = TransformInfoObjectConfigData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_data = jm_get_1__hO(CryptFileReader__new_2(jgetf_UNCRYPTED_EXTENSION((l_transformInfoObjectConfigData)), jgetf_ENCRYPTED_EXTENSION((l_transformInfoObjectConfigData))), (l_abPath))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_document = DomDocumentHelper__s_create_1__hS((l_data))
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        l_taxNameNodeList = jm_getElementsByTagName_1__hS((l_document), TaxData__sget_NAME)
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N74206 = -1
+            DO
+                IF (NOT jfirst_N74206) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N74206 = 0
+                IF (NOT (l_index < jm_getLength_0((l_taxNameNodeList)))) THEN
+                    EXIT DO
+                END IF
+            l_node = jm_item_1__hI((l_taxNameNodeList), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (l_classNameNode <> 0) THEN
-                l_className = DomNodeHelper__s_getTextNodeValue_1__hO((l_classNameNode))
+            l_nodeList = jm_getChildNodes_0((l_node))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_nodeList <> 0) THEN
+                l_classNameNode = DomSearchHelper__s_getNode_2__hSO(DynamicObjectData__sget_NAME, (l_nodeList))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                TaxFactory__m_getInstance_2__pOO = jm_getInstance_2__hOS(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className))
-                EXIT FUNCTION
+                IF (l_classNameNode <> 0) THEN
+                    l_className = DomNodeHelper__s_getTextNodeValue_1__hO((l_classNameNode))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    TaxFactory__m_getInstance_2__pOO = jm_getInstance_2__hOS(AbeFactory__s_getInstance_0, (l_abeClientInformation), (l_className))
+                    EXIT FUNCTION
+                ELSE
+                    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                        jdis = jm_putF_3__hSOS(TaxFactory__uget_logUtil((this)), jr_str("Class Node Null"), (this), jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings((this))))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                    END IF
+                END IF
             ELSE
                 IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                    jdis = jm_putF_3__hSOS(TaxFactory__uget_logUtil((this)), jr_str("Class Node Null"), (this), jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings((this))))
+                    jdis = jm_putF_3__hSOS(TaxFactory__uget_logUtil((this)), jr_str("Tax Name Node Node Children"), (this), jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings((this))))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
                 END IF
             END IF
-        ELSE
-            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAX(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-                jdis = jm_putF_3__hSOS(TaxFactory__uget_logUtil((this)), jr_str("Tax Name Node Node Children"), (this), jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings((this))))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            TaxFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        TaxFactory__m_getInstance_2__pOO = 0
+        TaxFactory__m_getInstance_2__pOO = SimpleStateTaxModule__new_0
         EXIT FUNCTION
-    END IF
-    TaxFactory__m_getInstance_2__pOO = SimpleStateTaxModule__new_0
-    EXIT FUNCTION
     TaxFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

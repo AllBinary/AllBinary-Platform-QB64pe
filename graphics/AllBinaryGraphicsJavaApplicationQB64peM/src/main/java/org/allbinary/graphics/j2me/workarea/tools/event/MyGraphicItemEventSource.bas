@@ -47,8 +47,8 @@ FUNCTION MyGraphicItemEventSource__init_2&& (this AS _INTEGER64, p_command AS _I
         EXIT FUNCTION
     END IF
     jdis = MyGraphicItemEventSource__initFields((this))
-    jdis = MyGraphicItemEventSource__uset_command((this), (l_command))
-    jdis = MyGraphicItemEventSource__uset_treeNode((this), (l_treeNode))
+        jdis = MyGraphicItemEventSource__uset_command((this), (l_command))
+        jdis = MyGraphicItemEventSource__uset_treeNode((this), (l_treeNode))
     MyGraphicItemEventSource__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,13 +77,13 @@ FUNCTION MyGraphicItemEventSource__init_3&& (this AS _INTEGER64, p_command AS _I
         EXIT FUNCTION
     END IF
     jdis = MyGraphicItemEventSource__initFields((this))
-    jdis = MyGraphicItemEventSource__uset_command((this), (l_command))
-    jdis = MyGraphicItemEventSource__uset_treeNode((this), (l_treeNode))
-    jdis = jm_setAngle_1__hD((this), (l_angle))
-    IF (jexc <> 0) THEN
-        MyGraphicItemEventSource__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = MyGraphicItemEventSource__uset_command((this), (l_command))
+        jdis = MyGraphicItemEventSource__uset_treeNode((this), (l_treeNode))
+        jdis = jm_setAngle_1__hD((this), (l_angle))
+        IF (jexc <> 0) THEN
+            MyGraphicItemEventSource__init_3 = 0
+            EXIT FUNCTION
+        END IF
     MyGraphicItemEventSource__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -100,27 +100,27 @@ FUNCTION MyGraphicItemEventSource__new_3&& (p_command AS _INTEGER64, p_angle AS 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyGraphicItemEventSource__m_getCommand_0&& (this AS _INTEGER64)
-    MyGraphicItemEventSource__m_getCommand_0 = MyGraphicItemEventSource__uget_command((this))
-    EXIT FUNCTION
+        MyGraphicItemEventSource__m_getCommand_0 = MyGraphicItemEventSource__uget_command((this))
+        EXIT FUNCTION
     MyGraphicItemEventSource__m_getCommand_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyGraphicItemEventSource__m_getTreeNode_0&& (this AS _INTEGER64)
-    MyGraphicItemEventSource__m_getTreeNode_0 = MyGraphicItemEventSource__uget_treeNode((this))
-    EXIT FUNCTION
+        MyGraphicItemEventSource__m_getTreeNode_0 = MyGraphicItemEventSource__uget_treeNode((this))
+        EXIT FUNCTION
     MyGraphicItemEventSource__m_getTreeNode_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyGraphicItemEventSource__m_getAngle_0&& (this AS _INTEGER64)
-    MyGraphicItemEventSource__m_getAngle_0 = MyGraphicItemEventSource__uget_angle((this))
-    EXIT FUNCTION
+        MyGraphicItemEventSource__m_getAngle_0 = MyGraphicItemEventSource__uget_angle((this))
+        EXIT FUNCTION
     MyGraphicItemEventSource__m_getAngle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MyGraphicItemEventSource__m_setAngle_1__pD&& (this AS _INTEGER64, p_angle AS _INTEGER64)
     DIM l_angle AS _INTEGER64
     l_angle = p_angle
-    jdis = MyGraphicItemEventSource__uset_angle((this), (l_angle))
+        jdis = MyGraphicItemEventSource__uset_angle((this), (l_angle))
     MyGraphicItemEventSource__m_setAngle_1__pD = 0
     EXIT FUNCTION
 END FUNCTION

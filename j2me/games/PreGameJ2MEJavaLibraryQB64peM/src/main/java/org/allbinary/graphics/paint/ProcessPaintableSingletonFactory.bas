@@ -67,8 +67,8 @@ FUNCTION ProcessPaintableSingletonFactory__new_0&&
 END FUNCTION
 FUNCTION ProcessPaintableSingletonFactory__s_getInstance_0&&
     jdis = ProcessPaintableSingletonFactory__clinit
-    ProcessPaintableSingletonFactory__s_getInstance_0 = ProcessPaintableSingletonFactory__sget_SINGLETON
-    EXIT FUNCTION
+        ProcessPaintableSingletonFactory__s_getInstance_0 = ProcessPaintableSingletonFactory__sget_SINGLETON
+        EXIT FUNCTION
     ProcessPaintableSingletonFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

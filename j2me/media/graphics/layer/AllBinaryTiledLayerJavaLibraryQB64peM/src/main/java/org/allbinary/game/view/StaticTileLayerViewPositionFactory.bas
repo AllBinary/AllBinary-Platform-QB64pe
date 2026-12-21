@@ -52,8 +52,8 @@ FUNCTION StaticTileLayerViewPositionFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StaticTileLayerViewPositionFactory__m_getInstance_0&& (this AS _INTEGER64)
-    StaticTileLayerViewPositionFactory__m_getInstance_0 = StaticTileLayerIntoPositionViewPosition__new_0
-    EXIT FUNCTION
+        StaticTileLayerViewPositionFactory__m_getInstance_0 = StaticTileLayerIntoPositionViewPosition__new_0
+        EXIT FUNCTION
     StaticTileLayerViewPositionFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION PostLoadPlatformImage__new_0&&
 END FUNCTION
 FUNCTION PostLoadPlatformImage__s_getInstance_0&&
     jdis = PostLoadPlatformImage__clinit
-    PostLoadPlatformImage__s_getInstance_0 = PostLoadPlatformImage__sget_instance
-    EXIT FUNCTION
+        PostLoadPlatformImage__s_getInstance_0 = PostLoadPlatformImage__sget_instance
+        EXIT FUNCTION
     PostLoadPlatformImage__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION LogoData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION LogoData__s_getInstance_0&&
     jdis = LogoData__clinit
-    LogoData__s_getInstance_0 = LogoData__sget_instance
-    EXIT FUNCTION
+        LogoData__s_getInstance_0 = LogoData__sget_instance
+        EXIT FUNCTION
     LogoData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

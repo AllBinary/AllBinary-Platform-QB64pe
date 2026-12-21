@@ -103,12 +103,12 @@ FUNCTION OpenGLESImage__init_3&& (this AS _INTEGER64, p_image AS _INTEGER64, p_b
         EXIT FUNCTION
     END IF
     jdis = OpenGLESImage__initFields((this))
-    jdis = OpenGLESImage__uset_openGLBitmap((this), jm_createBitmap_1__hO((l_bitmapFactory), (l_image)))
-    IF (jexc <> 0) THEN
-        OpenGLESImage__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OpenGLESImage__uset_textureFactory((this), (l_textureFactory))
+        jdis = OpenGLESImage__uset_openGLBitmap((this), jm_createBitmap_1__hO((l_bitmapFactory), (l_image)))
+        IF (jexc <> 0) THEN
+            OpenGLESImage__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OpenGLESImage__uset_textureFactory((this), (l_textureFactory))
     OpenGLESImage__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -127,19 +127,19 @@ END FUNCTION
 FUNCTION OpenGLESImage__m_set_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        OpenGLESImage__m_set_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(OpenGLESImage__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            OpenGLESImage__m_set_1__pO = 0
+            EXIT FUNCTION
+        END IF
     OpenGLESImage__m_set_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESImage__m_initTexture_1__pO&& (this AS _INTEGER64, p_gl AS _INTEGER64)
     DIM l_gl AS _INTEGER64
     l_gl = p_gl
-    OpenGLESImage__m_initTexture_1__pO = 0
-    EXIT FUNCTION
+        OpenGLESImage__m_initTexture_1__pO = 0
+        EXIT FUNCTION
     OpenGLESImage__m_initTexture_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -178,8 +178,8 @@ FUNCTION OpenGLESImage__m_draw_4__pOIII&& (this AS _INTEGER64, p_gl AS _INTEGER6
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESImage__m_getType_0&& (this AS _INTEGER64)
-    OpenGLESImage__m_getType_0 = OpenGLESImage__sget_TYPE
-    EXIT FUNCTION
+        OpenGLESImage__m_getType_0 = OpenGLESImage__sget_TYPE
+        EXIT FUNCTION
     OpenGLESImage__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION

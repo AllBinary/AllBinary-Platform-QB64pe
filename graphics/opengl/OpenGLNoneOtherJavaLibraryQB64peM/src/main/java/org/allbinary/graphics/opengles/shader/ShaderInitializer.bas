@@ -72,8 +72,8 @@ FUNCTION ShaderInitializer__new_0&&
 END FUNCTION
 FUNCTION ShaderInitializer__s_getInstance_0&&
     jdis = ShaderInitializer__clinit
-    ShaderInitializer__s_getInstance_0 = ShaderInitializer__sget_instance
-    EXIT FUNCTION
+        ShaderInitializer__s_getInstance_0 = ShaderInitializer__sget_instance
+        EXIT FUNCTION
     ShaderInitializer__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -84,8 +84,8 @@ FUNCTION ShaderInitializer__m_init_3__pOAA&& (this AS _INTEGER64, p_gl AS _INTEG
     l_gl = p_gl
     l_shader = p_shader
     l_attributeArray = p_attributeArray
-    ShaderInitializer__m_init_3__pOAA = ((-1))
-    EXIT FUNCTION
+        ShaderInitializer__m_init_3__pOAA = (-1)
+        EXIT FUNCTION
     ShaderInitializer__m_init_3__pOAA = 0
     EXIT FUNCTION
 END FUNCTION

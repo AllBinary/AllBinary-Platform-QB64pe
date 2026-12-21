@@ -35,12 +35,12 @@ FUNCTION ScrollOverXImmediateYStopAI__init_2&& (this AS _INTEGER64, p_ownerLayer
     DIM l_gameInput AS _INTEGER64
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ScrollOverXImmediateYStopAI__initFields((this))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            ScrollOverXImmediateYStopAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ScrollOverXImmediateYStopAI__initFields((this))
     ScrollOverXImmediateYStopAI__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,74 +67,74 @@ FUNCTION ScrollOverXImmediateYStopAI__m_processAI_1__pO&& (this AS _INTEGER64, p
     DIM l_height AS _INTEGER64
     DIM l_displayInfo AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_x = jm_getXP_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_y = jm_getYP_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_x2 = jm_getX2_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_y2 = jm_getY2_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_width = jm_getWidth_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_height = jm_getHeight_0((l_ownerLayerInterface))
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_displayInfo = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_x2 > jm_getLastWidth_0((l_displayInfo))) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), 0, (l_y), jm_getZP_0((l_ownerLayerInterface)))
+        l_ownerLayerInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
             ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (l_y2 > jm_getLastHeight_0((l_displayInfo))) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((jm_getLastHeight_0((l_displayInfo)) - l_height)), jm_getZP_0((l_ownerLayerInterface)))
+        l_x = jm_getXP_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
             ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (l_x < 0) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((jm_getLastWidth_0((l_displayInfo)) - l_width)), (l_y), jm_getZP_0((l_ownerLayerInterface)))
+        l_y = jm_getYP_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
             ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (l_y < 0) THEN
-        jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), 0, jm_getZP_0((l_ownerLayerInterface)))
+        l_x2 = jm_getX2_0((l_ownerLayerInterface))
         IF (jexc <> 0) THEN
             ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_y2 = jm_getY2_0((l_ownerLayerInterface))
+        IF (jexc <> 0) THEN
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_width = jm_getWidth_0((l_ownerLayerInterface))
+        IF (jexc <> 0) THEN
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_height = jm_getHeight_0((l_ownerLayerInterface))
+        IF (jexc <> 0) THEN
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_displayInfo = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_x2 > jm_getLastWidth_0((l_displayInfo))) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), 0, (l_y), jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (l_y2 > jm_getLastHeight_0((l_displayInfo))) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), ji((jm_getLastHeight_0((l_displayInfo)) - l_height)), jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (l_x < 0) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), ji((jm_getLastWidth_0((l_displayInfo)) - l_width)), (l_y), jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (l_y < 0) THEN
+            jdis = jm_setPosition_3__hIII((l_ownerLayerInterface), (l_x), 0, jm_getZP_0((l_ownerLayerInterface)))
+            IF (jexc <> 0) THEN
+                ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     ScrollOverXImmediateYStopAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

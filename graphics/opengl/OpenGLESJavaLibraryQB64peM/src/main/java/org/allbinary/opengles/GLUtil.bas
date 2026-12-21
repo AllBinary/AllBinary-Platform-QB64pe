@@ -77,8 +77,8 @@ FUNCTION GLUtil__new_0&&
 END FUNCTION
 FUNCTION GLUtil__s_getInstance_0&&
     jdis = GLUtil__clinit
-    GLUtil__s_getInstance_0 = GLUtil__sget_instance
-    EXIT FUNCTION
+        GLUtil__s_getInstance_0 = GLUtil__sget_instance
+        EXIT FUNCTION
     GLUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,43 +91,43 @@ FUNCTION GLUtil__m_makeFloatBuffer3_3__pDDD&& (this AS _INTEGER64, p_p_a AS _INT
     l_p_a = p_p_a
     l_p_b = p_p_b
     l_p_c = p_p_c
-    l_b = ByteBuffer__s_allocateDirect_1__hI(ji((3 * GLUtil__uget_BYTES_PER_FLOAT((this)))))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+        l_b = ByteBuffer__s_allocateDirect_1__hI(ji((3 * GLUtil__uget_BYTES_PER_FLOAT((this)))))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_order_1__hU((l_b), ByteOrder__s_nativeOrder_0)
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+            EXIT FUNCTION
+        END IF
+        l_buffer = jm_asFloatBuffer_0((l_b))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_1__hD((l_buffer), (l_p_a))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_1__hD((l_buffer), (l_p_b))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_1__hD((l_buffer), (l_p_c))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_position_2__hOI((this), (l_buffer), 0)
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer3_3__pDDD = 0
+            EXIT FUNCTION
+        END IF
+        GLUtil__m_makeFloatBuffer3_3__pDDD = l_buffer
         EXIT FUNCTION
-    END IF
-    jdis = jm_order_1__hU((l_b), ByteOrder__s_nativeOrder_0)
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer3_3__pDDD = 0
-        EXIT FUNCTION
-    END IF
-    l_buffer = jm_asFloatBuffer_0((l_b))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer3_3__pDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_1__hD((l_buffer), (l_p_a))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer3_3__pDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_1__hD((l_buffer), (l_p_b))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer3_3__pDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_1__hD((l_buffer), (l_p_c))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer3_3__pDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_position_2__hOI((this), (l_buffer), 0)
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer3_3__pDDD = 0
-        EXIT FUNCTION
-    END IF
-    GLUtil__m_makeFloatBuffer3_3__pDDD = l_buffer
-    EXIT FUNCTION
     GLUtil__m_makeFloatBuffer3_3__pDDD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -142,48 +142,48 @@ FUNCTION GLUtil__m_makeFloatBuffer4_4__pDDDD&& (this AS _INTEGER64, p_p_a AS _IN
     l_p_b = p_p_b
     l_p_c = p_p_c
     l_p_d = p_p_d
-    l_b = ByteBuffer__s_allocateDirect_1__hI(ji((4 * GLUtil__uget_BYTES_PER_FLOAT((this)))))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+        l_b = ByteBuffer__s_allocateDirect_1__hI(ji((4 * GLUtil__uget_BYTES_PER_FLOAT((this)))))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_order_1__hU((l_b), ByteOrder__s_nativeOrder_0)
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        l_buffer = jm_asFloatBuffer_0((l_b))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_1__hD((l_buffer), (l_p_a))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_1__hD((l_buffer), (l_p_b))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_1__hD((l_buffer), (l_p_c))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_1__hD((l_buffer), (l_p_d))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_position_2__hOI((this), (l_buffer), 0)
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
+            EXIT FUNCTION
+        END IF
+        GLUtil__m_makeFloatBuffer4_4__pDDDD = l_buffer
         EXIT FUNCTION
-    END IF
-    jdis = jm_order_1__hU((l_b), ByteOrder__s_nativeOrder_0)
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
-        EXIT FUNCTION
-    END IF
-    l_buffer = jm_asFloatBuffer_0((l_b))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_1__hD((l_buffer), (l_p_a))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_1__hD((l_buffer), (l_p_b))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_1__hD((l_buffer), (l_p_c))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_1__hD((l_buffer), (l_p_d))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_position_2__hOI((this), (l_buffer), 0)
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
-        EXIT FUNCTION
-    END IF
-    GLUtil__m_makeFloatBuffer4_4__pDDDD = l_buffer
-    EXIT FUNCTION
     GLUtil__m_makeFloatBuffer4_4__pDDDD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -194,45 +194,45 @@ FUNCTION GLUtil__m_makeFloatBuffer_1__pO&& (this AS _INTEGER64, p_byteBuffer AS 
     DIM l_unsigned AS _INTEGER64
     DIM l_v AS _INTEGER64
     l_byteBuffer = p_byteBuffer
-    l_b = ByteBuffer__s_allocateDirect_1__hU(ji((jm_limit_0((l_byteBuffer)) * GLUtil__uget_BYTES_PER_FLOAT((this)))))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_order_1__hU((l_b), ByteOrder__s_nativeOrder_0)
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_buffer = jm_asFloatBuffer_0((l_b))
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_unsigned = 0
-    l_v = 0
-    DO WHILE (jm_hasRemaining_0((l_byteBuffer)) <> 0)
-        l_unsigned = (((ji(jm_get_0((l_byteBuffer)))) AND &HFF&&))
+        l_b = ByteBuffer__s_allocateDirect_1__hU(ji((jm_limit_0((l_byteBuffer)) * GLUtil__uget_BYTES_PER_FLOAT((this)))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GLUtil__m_makeFloatBuffer_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_v = jd2f(jd((jf((jd2f(jl2d((l_unsigned))))) / jf(jd(255.0#)))))
-        jdis = jm_put_1__hD((l_buffer), (l_v))
+        jdis = jm_order_1__hU((l_b), ByteOrder__s_nativeOrder_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            GLUtil__m_makeFloatBuffer_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer_1__pO = 0
+        l_buffer = jm_asFloatBuffer_0((l_b))
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_unsigned = 0
+        l_v = 0
+        DO WHILE (jm_hasRemaining_0((l_byteBuffer)) <> 0)
+            l_unsigned = ((ji(jm_get_0((l_byteBuffer)))) AND &HFF&&)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_v = jd2f(jd((jf((jd2f(jl2d((l_unsigned))))) / jf(jd(255.0#)))))
+            jdis = jm_put_1__hD((l_buffer), (l_v))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+        LOOP
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_position_2__hOI((this), (l_buffer), 0)
+        IF (jexc <> 0) THEN
+            GLUtil__m_makeFloatBuffer_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        GLUtil__m_makeFloatBuffer_1__pO = l_buffer
         EXIT FUNCTION
-    END IF
-    jdis = jm_position_2__hOI((this), (l_buffer), 0)
-    IF (jexc <> 0) THEN
-        GLUtil__m_makeFloatBuffer_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    GLUtil__m_makeFloatBuffer_1__pO = l_buffer
-    EXIT FUNCTION
     GLUtil__m_makeFloatBuffer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -241,8 +241,8 @@ FUNCTION GLUtil__m_position_2__pOI&& (this AS _INTEGER64, p_buffer AS _INTEGER64
     DIM l_newPosition AS _INTEGER64
     l_buffer = p_buffer
     l_newPosition = p_newPosition
-    GLUtil__m_position_2__pOI = jm_position_1__hI((l_buffer), (l_newPosition))
-    EXIT FUNCTION
+        GLUtil__m_position_2__pOI = jm_position_1__hI((l_buffer), (l_newPosition))
+        EXIT FUNCTION
     GLUtil__m_position_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -266,56 +266,57 @@ FUNCTION GLUtil__m_rotateUVs_4__pADDD&& (this AS _INTEGER64, p_uvs AS _INTEGER64
     l_angleDegrees = p_angleDegrees
     l_pivotU = p_pivotU
     l_pivotV = p_pivotV
-    l_angleRad = Math__s_toRadians_1((l_angleDegrees))
-    IF (jexc <> 0) THEN
-        GLUtil__m_rotateUVs_4__pADDD = 0
-        EXIT FUNCTION
-    END IF
-    l_cosA = Math__s_cos_1((l_angleRad))
-    IF (jexc <> 0) THEN
-        GLUtil__m_rotateUVs_4__pADDD = 0
-        EXIT FUNCTION
-    END IF
-    l_sinA = Math__s_sin_1((l_angleRad))
-    IF (jexc <> 0) THEN
-        GLUtil__m_rotateUVs_4__pADDD = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N67646 = -1
-    DO
-        IF (NOT jfirst_N67646) THEN
-            l_i = ji((l_i + 2))
-        END IF
-        jfirst_N67646 = 0
-        IF (NOT (l_i < jr_alen((l_uvs)))) THEN
-            EXIT DO
-        END IF
-        l_u = jr_aget((l_uvs), (l_i))
+        l_angleRad = Math__s_toRadians_1((l_angleDegrees))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GLUtil__m_rotateUVs_4__pADDD = 0
+            EXIT FUNCTION
         END IF
-        l_v = jr_aget((l_uvs), ji((l_i + 1)))
+        l_cosA = Math__s_cos_1((l_angleRad))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GLUtil__m_rotateUVs_4__pADDD = 0
+            EXIT FUNCTION
         END IF
-        l_du = jd2f(jd((jf((l_u)) - jf((l_pivotU)))))
-        l_dv = jd2f(jd((jf((l_v)) - jf((l_pivotV)))))
-        l_ru = jd2f(jd((jf(jd2f((jd((jf(jd((jf((l_du)) * jf((l_cosA))))) - jf(jd((jf((l_dv)) * jf((l_sinA)))))))))) + jf((l_pivotU)))))
-        l_rv = jd2f(jd((jf(jd2f((jd((jf(jd((jf((l_du)) * jf((l_sinA))))) + jf(jd((jf((l_dv)) * jf((l_cosA)))))))))) + jf((l_pivotV)))))
-        jdis = jr_aset((l_uvs), (l_i), (l_ru))
+        l_sinA = Math__s_sin_1((l_angleRad))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GLUtil__m_rotateUVs_4__pADDD = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset((l_uvs), ji((l_i + 1)), (l_rv))
+        
+            l_i = 0
+            jfirst_N67646 = -1
+            DO
+                IF (NOT jfirst_N67646) THEN
+                    l_i = ji((l_i + 2))
+                END IF
+                jfirst_N67646 = 0
+                IF (NOT (l_i < jr_alen((l_uvs)))) THEN
+                    EXIT DO
+                END IF
+            l_u = jr_aget((l_uvs), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_v = jr_aget((l_uvs), ji((l_i + 1)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_du = jd2f(jd((jf((l_u)) - jf((l_pivotU)))))
+            l_dv = jd2f(jd((jf((l_v)) - jf((l_pivotV)))))
+            l_ru = jd2f(jd((jf(jd2f((jd((jf(jd((jf((l_du)) * jf((l_cosA))))) - jf(jd((jf((l_dv)) * jf((l_sinA)))))))))) + jf((l_pivotU)))))
+            l_rv = jd2f(jd((jf(jd2f((jd((jf(jd((jf((l_du)) * jf((l_sinA))))) + jf(jd((jf((l_dv)) * jf((l_cosA)))))))))) + jf((l_pivotV)))))
+            jdis = jr_aset((l_uvs), (l_i), (l_ru))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_uvs), ji((l_i + 1)), (l_rv))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GLUtil__m_rotateUVs_4__pADDD = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GLUtil__m_rotateUVs_4__pADDD = 0
-        EXIT FUNCTION
-    END IF
     GLUtil__m_rotateUVs_4__pADDD = 0
     EXIT FUNCTION
 END FUNCTION

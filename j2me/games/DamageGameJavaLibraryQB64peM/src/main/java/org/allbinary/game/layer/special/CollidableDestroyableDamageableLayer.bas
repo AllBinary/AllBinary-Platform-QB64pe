@@ -84,15 +84,15 @@ FUNCTION CollidableDestroyableDamageableLayer__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__s_getNullInstance_0&&
     jdis = CollidableDestroyableDamageableLayer__clinit
-    IF (CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = CollidableDestroyableDamageableLayer__sset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer__new_4(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), RectangleFactory__sget_SINGLETON, ViewPositionBase__sget_NULL_VIEW_POSITION))
-        IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__s_getNullInstance_0 = 0
-            EXIT FUNCTION
+        IF (CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = CollidableDestroyableDamageableLayer__sset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER(CollidableDestroyableDamageableLayer__new_4(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), RectangleFactory__sget_SINGLETON, ViewPositionBase__sget_NULL_VIEW_POSITION))
+            IF (jexc <> 0) THEN
+                CollidableDestroyableDamageableLayer__s_getNullInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    CollidableDestroyableDamageableLayer__s_getNullInstance_0 = CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__s_getNullInstance_0 = CollidableDestroyableDamageableLayer__sget_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__s_getNullInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,28 +105,28 @@ FUNCTION CollidableDestroyableDamageableLayer__init_4&& (this AS _INTEGER64, p_g
     l_name = p_name
     l_layerInfo = p_layerInfo
     l_viewPosition = p_viewPosition
-    jdis = CollidableCompositeLayer__init_4((this), (l_name), (l_layerInfo), (l_viewPosition), CollidableNeverCollideBehaviorFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableDestroyableDamageableLayer__initFields((this))
-    jdis = CollidableDestroyableDamageableLayer__uset_initWidth((this), jm_getWidth_0((l_layerInfo)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableDestroyableDamageableLayer__uset_initHeight((this), jm_getHeight_0((l_layerInfo)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableDestroyableDamageableLayer__uset_groupInterface((this), (l_groupInterface))
-    jdis = CollidableDestroyableDamageableLayer__uset_pickupBehavior((this), PickupBehavior__s_getNullInstance_0)
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CollidableCompositeLayer__init_4((this), (l_name), (l_layerInfo), (l_viewPosition), CollidableNeverCollideBehaviorFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableDestroyableDamageableLayer__initFields((this))
+        jdis = CollidableDestroyableDamageableLayer__uset_initWidth((this), jm_getWidth_0((l_layerInfo)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableDestroyableDamageableLayer__uset_initHeight((this), jm_getHeight_0((l_layerInfo)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableDestroyableDamageableLayer__uset_groupInterface((this), (l_groupInterface))
+        jdis = CollidableDestroyableDamageableLayer__uset_pickupBehavior((this), PickupBehavior__s_getNullInstance_0)
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__init_4 = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableLayer__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -143,11 +143,11 @@ FUNCTION CollidableDestroyableDamageableLayer__new_4&& (p_groupInterface AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_initPosition_0&& (this AS _INTEGER64)
-    jdis = jm_setPosition_3__hIII((this), CollidableDestroyableDamageableLayer__uget_initX((this)), CollidableDestroyableDamageableLayer__uget_initY((this)), CollidableDestroyableDamageableLayer__uget_initZ((this)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_initPosition_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setPosition_3__hIII((this), CollidableDestroyableDamageableLayer__uget_initX((this)), CollidableDestroyableDamageableLayer__uget_initY((this)), CollidableDestroyableDamageableLayer__uget_initZ((this)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_initPosition_0 = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableLayer__m_initPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -158,20 +158,20 @@ FUNCTION CollidableDestroyableDamageableLayer__m_initPositionXYZ_3__pIII&& (this
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    jdis = CollidableDestroyableDamageableLayer__uset_initX((this), (l_x))
-    jdis = CollidableDestroyableDamageableLayer__uset_initY((this), (l_y))
-    jdis = CollidableDestroyableDamageableLayer__uset_initZ((this), (l_z))
+        jdis = CollidableDestroyableDamageableLayer__uset_initX((this), (l_x))
+        jdis = CollidableDestroyableDamageableLayer__uset_initY((this), (l_y))
+        jdis = CollidableDestroyableDamageableLayer__uset_initZ((this), (l_z))
     CollidableDestroyableDamageableLayer__m_initPositionXYZ_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = CollidableCompositeLayer__m_paint_1__hO((this), (l_graphics))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CollidableCompositeLayer__m_paint_1__hO((this), (l_graphics))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableLayer__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -180,95 +180,95 @@ FUNCTION CollidableDestroyableDamageableLayer__m_damage_2__pII&& (this AS _INTEG
     DIM l_damageType AS _INTEGER64
     l_damage = p_damage
     l_damageType = p_damageType
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_damage_2__pII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_damage_2__pII = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableLayer__m_damage_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getDamage_1__pI&& (this AS _INTEGER64, p_damageType AS _INTEGER64)
     DIM l_damageType AS _INTEGER64
     l_damageType = p_damageType
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_getDamage_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_getDamage_1__pI = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableLayer__m_getDamage_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_isDestroyed_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_isDestroyed_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CollidableDestroyableDamageableLayer__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_isDestroyed_0 = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableLayer__m_isDestroyed_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getGroupInterface_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_getGroupInterface_0 = CollidableDestroyableDamageableLayer__uget_groupInterface((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_getGroupInterface_0 = CollidableDestroyableDamageableLayer__uget_groupInterface((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_getGroupInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA&& (this AS _INTEGER64, p_teamInterface AS _INTEGER64)
     DIM l_teamInterface AS _INTEGER64
     l_teamInterface = p_teamInterface
-    jdis = CollidableDestroyableDamageableLayer__uset_groupInterface((this), (l_teamInterface))
+        jdis = CollidableDestroyableDamageableLayer__uset_groupInterface((this), (l_teamInterface))
     CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO&& (this AS _INTEGER64, p_allBinaryGameLayerManager AS _INTEGER64)
     DIM l_allBinaryGameLayerManager AS _INTEGER64
     l_allBinaryGameLayerManager = p_allBinaryGameLayerManager
-    jdis = CollidableDestroyableDamageableLayer__uset_allBinaryGameLayerManagerP((this), (l_allBinaryGameLayerManager))
-    IF (CollidableDestroyableDamageableLayer__uget_allBinaryGameLayerManagerP((this)) = 0) THEN
-        jdis = jthrow(RuntimeException__new_0)
-        IF (jexc <> 0) THEN
-            CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO = 0
-            EXIT FUNCTION
+        jdis = CollidableDestroyableDamageableLayer__uset_allBinaryGameLayerManagerP((this), (l_allBinaryGameLayerManager))
+        IF (CollidableDestroyableDamageableLayer__uget_allBinaryGameLayerManagerP((this)) = 0) THEN
+            jdis = jthrow(RuntimeException__new_0)
+            IF (jexc <> 0) THEN
+                CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_isReadyForExplosion_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_isReadyForExplosion_0 = CollidableDestroyableDamageableLayer__uget_readyForExplosion((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_isReadyForExplosion_0 = CollidableDestroyableDamageableLayer__uget_readyForExplosion((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_isReadyForExplosion_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_setReadyForExplosion_1__pZ&& (this AS _INTEGER64, p_isReadyForExplosion AS _INTEGER64)
     DIM l_isReadyForExplosion AS _INTEGER64
     l_isReadyForExplosion = p_isReadyForExplosion
-    jdis = CollidableDestroyableDamageableLayer__uset_readyForExplosion((this), (l_isReadyForExplosion))
+        jdis = CollidableDestroyableDamageableLayer__uset_readyForExplosion((this), (l_isReadyForExplosion))
     CollidableDestroyableDamageableLayer__m_setReadyForExplosion_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getInitWidth_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_getInitWidth_0 = CollidableDestroyableDamageableLayer__uget_initWidth((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_getInitWidth_0 = CollidableDestroyableDamageableLayer__uget_initWidth((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_getInitWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getInitHeight_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_getInitHeight_0 = CollidableDestroyableDamageableLayer__uget_initHeight((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_getInitHeight_0 = CollidableDestroyableDamageableLayer__uget_initHeight((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_getInitHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getInitX_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_getInitX_0 = CollidableDestroyableDamageableLayer__uget_initX((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_getInitX_0 = CollidableDestroyableDamageableLayer__uget_initX((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_getInitX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getInitY_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_getInitY_0 = CollidableDestroyableDamageableLayer__uget_initY((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_getInitY_0 = CollidableDestroyableDamageableLayer__uget_initY((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_getInitY_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -395,15 +395,15 @@ FUNCTION CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO&& (this AS _I
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getPickupBehavior_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_getPickupBehavior_0 = CollidableDestroyableDamageableLayer__uget_pickupBehavior((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_getPickupBehavior_0 = CollidableDestroyableDamageableLayer__uget_pickupBehavior((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_getPickupBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO&& (this AS _INTEGER64, p_pickupBehavior AS _INTEGER64)
     DIM l_pickupBehavior AS _INTEGER64
     l_pickupBehavior = p_pickupBehavior
-    jdis = CollidableDestroyableDamageableLayer__uset_pickupBehavior((this), (l_pickupBehavior))
+        jdis = CollidableDestroyableDamageableLayer__uset_pickupBehavior((this), (l_pickupBehavior))
     CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -416,13 +416,13 @@ END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA&& (this AS _INTEGER64, p_partInterfaceArray AS _INTEGER64)
     DIM l_partInterfaceArray AS _INTEGER64
     l_partInterfaceArray = p_partInterfaceArray
-    jdis = CollidableDestroyableDamageableLayer__uset_partInterfaceArrayP((this), (l_partInterfaceArray))
+        jdis = CollidableDestroyableDamageableLayer__uset_partInterfaceArrayP((this), (l_partInterfaceArray))
     CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0&& (this AS _INTEGER64)
-    CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0 = CollidableDestroyableDamageableLayer__uget_partInterfaceArrayP((this))
-    EXIT FUNCTION
+        CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0 = CollidableDestroyableDamageableLayer__uget_partInterfaceArrayP((this))
+        EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_getPartInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -433,152 +433,153 @@ FUNCTION CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO&& (this AS
     DIM l_groupInterfaceArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N81261 AS _INTEGER64
+    DIM jfirst_N82082 AS _INTEGER64
     DIM l_pickupBehavior AS _INTEGER64
     l_stringBuffer = p_stringBuffer
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_positionStrings = PositionStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableCompositeLayer__m_toStringAppend_1__hO((this), (l_stringBuffer))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_groupInterfaceArray = jm_getGroupInterface_0((this))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_groupInterfaceArray))
-    l_index = 0
-    jfirst_N81261 = -1
-    DO
-        IF (NOT jfirst_N81261) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N81261 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jr_aget((l_groupInterfaceArray), (l_index))))
+        l_commonSeps = CommonSeps__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA((l_commonSeps)))
+        l_positionStrings = PositionStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_pickupBehavior = jm_getPickupBehavior_0((this))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_pickupBehavior <> 0) THEN
+        jdis = CollidableCompositeLayer__m_toStringAppend_1__hO((this), (l_stringBuffer))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
         jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
         IF (jexc <> 0) THEN
             CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_pickupBehavior)))
+        l_groupInterfaceArray = jm_getGroupInterface_0((this))
         IF (jexc <> 0) THEN
             CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), CollidableDestroyableDamageableLayer__sget_READYFOREXPLOSION)
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendboolean_1__hZ((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_readyForExplosion((this)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_INIT(CollidableDestroyableDamageableLayer__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initX((this)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initX((this)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initZ((this)))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_size = jr_alen((l_groupInterfaceArray))
+        
+            l_index = 0
+            jfirst_N82082 = -1
+            DO
+                IF (NOT jfirst_N82082) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N82082 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(jr_aget((l_groupInterfaceArray), (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_COMMA((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_pickupBehavior = jm_getPickupBehavior_0((this))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_pickupBehavior <> 0) THEN
+            jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+            IF (jexc <> 0) THEN
+                CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0((l_pickupBehavior)))
+            IF (jexc <> 0) THEN
+                CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), CollidableDestroyableDamageableLayer__sget_READYFOREXPLOSION)
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendboolean_1__hZ((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_readyForExplosion((this)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_INIT(CollidableDestroyableDamageableLayer__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initX((this)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initX((this)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), CollidableDestroyableDamageableLayer__uget_initZ((this)))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
+            EXIT FUNCTION
+        END IF
     CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableDestroyableDamageableLayer__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_toStringAppend_1__hO((this), (l_stringBuffer))
+        IF (jexc <> 0) THEN
+            CollidableDestroyableDamageableLayer__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        CollidableDestroyableDamageableLayer__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_toStringAppend_1__hO((this), (l_stringBuffer))
-    IF (jexc <> 0) THEN
-        CollidableDestroyableDamageableLayer__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    CollidableDestroyableDamageableLayer__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     CollidableDestroyableDamageableLayer__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

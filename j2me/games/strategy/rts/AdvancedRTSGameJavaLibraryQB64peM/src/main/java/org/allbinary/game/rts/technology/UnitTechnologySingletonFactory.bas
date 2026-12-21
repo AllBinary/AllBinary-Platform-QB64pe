@@ -46,8 +46,8 @@ FUNCTION UnitTechnologySingletonFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__s_getInstance_0&&
     jdis = UnitTechnologySingletonFactory__clinit
-    UnitTechnologySingletonFactory__s_getInstance_0 = UnitTechnologySingletonFactory__sget_instance
-    EXIT FUNCTION
+        UnitTechnologySingletonFactory__s_getInstance_0 = UnitTechnologySingletonFactory__sget_instance
+        EXIT FUNCTION
     UnitTechnologySingletonFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,96 +74,96 @@ FUNCTION UnitTechnologySingletonFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_setDamage_1__hI((this), 0)
-    IF (jexc <> 0) THEN
-        UnitTechnologySingletonFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setHealth_1__hI((this), 0)
-    IF (jexc <> 0) THEN
-        UnitTechnologySingletonFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setReload_1__hI((this), 0)
-    IF (jexc <> 0) THEN
-        UnitTechnologySingletonFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setRepair_1__hI((this), 0)
-    IF (jexc <> 0) THEN
-        UnitTechnologySingletonFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSpeed_1__hI((this), 0)
-    IF (jexc <> 0) THEN
-        UnitTechnologySingletonFactory__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setDamage_1__hI((this), 0)
+        IF (jexc <> 0) THEN
+            UnitTechnologySingletonFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setHealth_1__hI((this), 0)
+        IF (jexc <> 0) THEN
+            UnitTechnologySingletonFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setReload_1__hI((this), 0)
+        IF (jexc <> 0) THEN
+            UnitTechnologySingletonFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setRepair_1__hI((this), 0)
+        IF (jexc <> 0) THEN
+            UnitTechnologySingletonFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setSpeed_1__hI((this), 0)
+        IF (jexc <> 0) THEN
+            UnitTechnologySingletonFactory__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     UnitTechnologySingletonFactory__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_getDamage_0&& (this AS _INTEGER64)
-    UnitTechnologySingletonFactory__m_getDamage_0 = UnitTechnologySingletonFactory__uget_damage((this))
-    EXIT FUNCTION
+        UnitTechnologySingletonFactory__m_getDamage_0 = UnitTechnologySingletonFactory__uget_damage((this))
+        EXIT FUNCTION
     UnitTechnologySingletonFactory__m_getDamage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_setDamage_1__pI&& (this AS _INTEGER64, p_damage AS _INTEGER64)
     DIM l_damage AS _INTEGER64
     l_damage = p_damage
-    jdis = UnitTechnologySingletonFactory__uset_damage((this), (l_damage))
+        jdis = UnitTechnologySingletonFactory__uset_damage((this), (l_damage))
     UnitTechnologySingletonFactory__m_setDamage_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_getHealth_0&& (this AS _INTEGER64)
-    UnitTechnologySingletonFactory__m_getHealth_0 = UnitTechnologySingletonFactory__uget_health((this))
-    EXIT FUNCTION
+        UnitTechnologySingletonFactory__m_getHealth_0 = UnitTechnologySingletonFactory__uget_health((this))
+        EXIT FUNCTION
     UnitTechnologySingletonFactory__m_getHealth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_setHealth_1__pI&& (this AS _INTEGER64, p_health AS _INTEGER64)
     DIM l_health AS _INTEGER64
     l_health = p_health
-    jdis = UnitTechnologySingletonFactory__uset_health((this), (l_health))
+        jdis = UnitTechnologySingletonFactory__uset_health((this), (l_health))
     UnitTechnologySingletonFactory__m_setHealth_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_getReload_0&& (this AS _INTEGER64)
-    UnitTechnologySingletonFactory__m_getReload_0 = UnitTechnologySingletonFactory__uget_reload((this))
-    EXIT FUNCTION
+        UnitTechnologySingletonFactory__m_getReload_0 = UnitTechnologySingletonFactory__uget_reload((this))
+        EXIT FUNCTION
     UnitTechnologySingletonFactory__m_getReload_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_setReload_1__pI&& (this AS _INTEGER64, p_reload AS _INTEGER64)
     DIM l_reload AS _INTEGER64
     l_reload = p_reload
-    jdis = UnitTechnologySingletonFactory__uset_reload((this), (l_reload))
+        jdis = UnitTechnologySingletonFactory__uset_reload((this), (l_reload))
     UnitTechnologySingletonFactory__m_setReload_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_getRepair_0&& (this AS _INTEGER64)
-    UnitTechnologySingletonFactory__m_getRepair_0 = UnitTechnologySingletonFactory__uget_repair((this))
-    EXIT FUNCTION
+        UnitTechnologySingletonFactory__m_getRepair_0 = UnitTechnologySingletonFactory__uget_repair((this))
+        EXIT FUNCTION
     UnitTechnologySingletonFactory__m_getRepair_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_setRepair_1__pI&& (this AS _INTEGER64, p_repair AS _INTEGER64)
     DIM l_repair AS _INTEGER64
     l_repair = p_repair
-    jdis = UnitTechnologySingletonFactory__uset_repair((this), (l_repair))
+        jdis = UnitTechnologySingletonFactory__uset_repair((this), (l_repair))
     UnitTechnologySingletonFactory__m_setRepair_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_getSpeed_0&& (this AS _INTEGER64)
-    UnitTechnologySingletonFactory__m_getSpeed_0 = UnitTechnologySingletonFactory__uget_speed((this))
-    EXIT FUNCTION
+        UnitTechnologySingletonFactory__m_getSpeed_0 = UnitTechnologySingletonFactory__uget_speed((this))
+        EXIT FUNCTION
     UnitTechnologySingletonFactory__m_getSpeed_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UnitTechnologySingletonFactory__m_setSpeed_1__pI&& (this AS _INTEGER64, p_speed AS _INTEGER64)
     DIM l_speed AS _INTEGER64
     l_speed = p_speed
-    jdis = UnitTechnologySingletonFactory__uset_speed((this), (l_speed))
+        jdis = UnitTechnologySingletonFactory__uset_speed((this), (l_speed))
     UnitTechnologySingletonFactory__m_setSpeed_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

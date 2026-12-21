@@ -37,8 +37,8 @@ FUNCTION BasicProjectileWeaponPart__s_createBasicProjectileWeaponPart_2__pOO&& (
     jdis = BasicProjectileWeaponPart__clinit
     l_animationInterface = p_animationInterface
     l_weaponLayerCircularStaticPool = p_weaponLayerCircularStaticPool
-    BasicProjectileWeaponPart__s_createBasicProjectileWeaponPart_2__pOO = BasicProjectileWeaponPart__new_6((l_animationInterface), AllBinaryLayer__sget_NULL_ALLBINARY_LAYER, (l_weaponLayerCircularStaticPool), WeaponProperties__sget_NULL_WEAPON_PROPERTIES, NoScoreable__s_getInstance_0, RelativeRelationship__sget_NULL_RELATIVE_RELATIONSHIP)
-    EXIT FUNCTION
+        BasicProjectileWeaponPart__s_createBasicProjectileWeaponPart_2__pOO = BasicProjectileWeaponPart__new_6((l_animationInterface), AllBinaryLayer__sget_NULL_ALLBINARY_LAYER, (l_weaponLayerCircularStaticPool), WeaponProperties__sget_NULL_WEAPON_PROPERTIES, NoScoreable__s_getInstance_0, RelativeRelationship__sget_NULL_RELATIVE_RELATIONSHIP)
+        EXIT FUNCTION
     BasicProjectileWeaponPart__s_createBasicProjectileWeaponPart_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,13 +55,13 @@ FUNCTION BasicProjectileWeaponPart__init_6&& (this AS _INTEGER64, p_animationInt
     l_weaponProperties = p_weaponProperties
     l_scoreableInterface = p_scoreableInterface
     l_relativeRelationship = p_relativeRelationship
-    jdis = BasicWeaponPart__init_5((this), (l_animationInterface), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
-    IF (jexc <> 0) THEN
-        BasicProjectileWeaponPart__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicProjectileWeaponPart__initFields((this))
-    jdis = BasicProjectileWeaponPart__uset_weaponLayerCircularStaticPool((this), (l_weaponLayerCircularStaticPool))
+        jdis = BasicWeaponPart__init_5((this), (l_animationInterface), (l_sourceLayerInterface), (l_weaponProperties), (l_scoreableInterface), (l_relativeRelationship))
+        IF (jexc <> 0) THEN
+            BasicProjectileWeaponPart__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicProjectileWeaponPart__initFields((this))
+        jdis = BasicProjectileWeaponPart__uset_weaponLayerCircularStaticPool((this), (l_weaponLayerCircularStaticPool))
     BasicProjectileWeaponPart__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,16 +89,16 @@ FUNCTION BasicProjectileWeaponPart__m_processScore_5__pOIIOO&& (this AS _INTEGER
     l_otherAngle = p_otherAngle
     l_weaponProperties = p_weaponProperties
     l_scoreableInterface = p_scoreableInterface
-    l_weaponLayer = jm_getInstanceWeaponLayer_8__hUIIIIIOO(BasicProjectileWeaponPart__uget_weaponLayerCircularStaticPool((this)), jm_getOwnerLayerInterface_0((this)), jm_getX_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), jm_getY_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), jm_getZ_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreableInterface))
-    IF (jexc <> 0) THEN
-        BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1((l_allbinaryLayerManager), jr_strOf((l_weaponLayer)))
-    IF (jexc <> 0) THEN
-        BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
-        EXIT FUNCTION
-    END IF
+        l_weaponLayer = jm_getInstanceWeaponLayer_8__hUIIIIIOO(BasicProjectileWeaponPart__uget_weaponLayerCircularStaticPool((this)), jm_getOwnerLayerInterface_0((this)), jm_getX_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), jm_getY_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), jm_getZ_0(BasicProjectileWeaponPart__uget_relativeRelationship((this))), (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreableInterface))
+        IF (jexc <> 0) THEN
+            BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1((l_allbinaryLayerManager), jr_strOf((l_weaponLayer)))
+        IF (jexc <> 0) THEN
+            BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
+            EXIT FUNCTION
+        END IF
     BasicProjectileWeaponPart__m_processScore_5__pOIIOO = 0
     EXIT FUNCTION
 END FUNCTION

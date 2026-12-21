@@ -38,30 +38,30 @@ FUNCTION ImageSegmentAnimation__init_3&& (this AS _INTEGER64, p_image AS _INTEGE
     l_image = p_image
     l_sequenceArray = p_sequenceArray
     l_animationBehavior = p_animationBehavior
-    jdis = ImageAnimation__init_2((this), (l_image), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        ImageSegmentAnimation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageSegmentAnimation__initFields((this))
-    jdis = ImageSegmentAnimation__uset_startX((this), 0)
-    jdis = ImageSegmentAnimation__uset_startY((this), 0)
-    jdis = ImageSegmentAnimation__uset_drawWidth((this), jm_getWidth_0(jm_getImage_0((this))))
-    IF (jexc <> 0) THEN
-        ImageSegmentAnimation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageSegmentAnimation__uset_drawHeight((this), jm_getHeight_0(jm_getImage_0((this))))
-    IF (jexc <> 0) THEN
-        ImageSegmentAnimation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageSegmentAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(ImageSegmentAnimation__uget_drawHeight((this))))
-    IF (jexc <> 0) THEN
-        ImageSegmentAnimation__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageSegmentAnimation__uset_sequenceArray((this), (l_sequenceArray))
+        jdis = ImageAnimation__init_2((this), (l_image), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            ImageSegmentAnimation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageSegmentAnimation__initFields((this))
+        jdis = ImageSegmentAnimation__uset_startX((this), 0)
+        jdis = ImageSegmentAnimation__uset_startY((this), 0)
+        jdis = ImageSegmentAnimation__uset_drawWidth((this), jm_getWidth_0(jm_getImage_0((this))))
+        IF (jexc <> 0) THEN
+            ImageSegmentAnimation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageSegmentAnimation__uset_drawHeight((this), jm_getHeight_0(jm_getImage_0((this))))
+        IF (jexc <> 0) THEN
+            ImageSegmentAnimation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageSegmentAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(ImageSegmentAnimation__uget_drawHeight((this))))
+        IF (jexc <> 0) THEN
+            ImageSegmentAnimation__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageSegmentAnimation__uset_sequenceArray((this), (l_sequenceArray))
     ImageSegmentAnimation__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,56 +78,56 @@ FUNCTION ImageSegmentAnimation__new_3&& (p_image AS _INTEGER64, p_sequenceArray 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-    jdis = jm_next_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        ImageSegmentAnimation__m_nextFrame_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_next_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            ImageSegmentAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageSegmentAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_previousFrame_0&& (this AS _INTEGER64)
-    jdis = jm_previous_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        ImageSegmentAnimation__m_previousFrame_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_previous_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            ImageSegmentAnimation__m_previousFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageSegmentAnimation__m_previousFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jm_setIndex_1__hI(ImageSegmentAnimation__uget_circularIndexUtil((this)), (l_index))
-    IF (jexc <> 0) THEN
-        ImageSegmentAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setIndex_1__hI(ImageSegmentAnimation__uget_circularIndexUtil((this)), (l_index))
+        IF (jexc <> 0) THEN
+            ImageSegmentAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
     ImageSegmentAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getFrame_0&& (this AS _INTEGER64)
-    ImageSegmentAnimation__m_getFrame_0 = jm_getIndex_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
-    EXIT FUNCTION
+        ImageSegmentAnimation__m_getFrame_0 = jm_getIndex_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
+        EXIT FUNCTION
     ImageSegmentAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getSize_0&& (this AS _INTEGER64)
-    ImageSegmentAnimation__m_getSize_0 = jm_getSize_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
-    EXIT FUNCTION
+        ImageSegmentAnimation__m_getSize_0 = jm_getSize_0(ImageSegmentAnimation__uget_circularIndexUtil((this)))
+        EXIT FUNCTION
     ImageSegmentAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_sequenceArray AS _INTEGER64)
     DIM l_sequenceArray AS _INTEGER64
     l_sequenceArray = p_sequenceArray
-    jdis = ImageSegmentAnimation__uset_sequenceArray((this), (l_sequenceArray))
+        jdis = ImageSegmentAnimation__uset_sequenceArray((this), (l_sequenceArray))
     ImageSegmentAnimation__m_setSequence_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getSequence_0&& (this AS _INTEGER64)
-    ImageSegmentAnimation__m_getSequence_0 = ImageSegmentAnimation__uget_sequenceArray((this))
-    EXIT FUNCTION
+        ImageSegmentAnimation__m_getSequence_0 = ImageSegmentAnimation__uget_sequenceArray((this))
+        EXIT FUNCTION
     ImageSegmentAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -142,54 +142,54 @@ FUNCTION ImageSegmentAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graph
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getStartX_0&& (this AS _INTEGER64)
-    ImageSegmentAnimation__m_getStartX_0 = ImageSegmentAnimation__uget_startX((this))
-    EXIT FUNCTION
+        ImageSegmentAnimation__m_getStartX_0 = ImageSegmentAnimation__uget_startX((this))
+        EXIT FUNCTION
     ImageSegmentAnimation__m_getStartX_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_setStartX_1__pI&& (this AS _INTEGER64, p_startX AS _INTEGER64)
     DIM l_startX AS _INTEGER64
     l_startX = p_startX
-    jdis = ImageSegmentAnimation__uset_startX((this), (l_startX))
+        jdis = ImageSegmentAnimation__uset_startX((this), (l_startX))
     ImageSegmentAnimation__m_setStartX_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getStartY_0&& (this AS _INTEGER64)
-    ImageSegmentAnimation__m_getStartY_0 = ImageSegmentAnimation__uget_startY((this))
-    EXIT FUNCTION
+        ImageSegmentAnimation__m_getStartY_0 = ImageSegmentAnimation__uget_startY((this))
+        EXIT FUNCTION
     ImageSegmentAnimation__m_getStartY_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_setStartY_1__pI&& (this AS _INTEGER64, p_startY AS _INTEGER64)
     DIM l_startY AS _INTEGER64
     l_startY = p_startY
-    jdis = ImageSegmentAnimation__uset_startY((this), (l_startY))
+        jdis = ImageSegmentAnimation__uset_startY((this), (l_startY))
     ImageSegmentAnimation__m_setStartY_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getDrawWidth_0&& (this AS _INTEGER64)
-    ImageSegmentAnimation__m_getDrawWidth_0 = ImageSegmentAnimation__uget_drawWidth((this))
-    EXIT FUNCTION
+        ImageSegmentAnimation__m_getDrawWidth_0 = ImageSegmentAnimation__uget_drawWidth((this))
+        EXIT FUNCTION
     ImageSegmentAnimation__m_getDrawWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_setDrawWidth_1__pI&& (this AS _INTEGER64, p_drawWidth AS _INTEGER64)
     DIM l_drawWidth AS _INTEGER64
     l_drawWidth = p_drawWidth
-    jdis = ImageSegmentAnimation__uset_drawWidth((this), (l_drawWidth))
+        jdis = ImageSegmentAnimation__uset_drawWidth((this), (l_drawWidth))
     ImageSegmentAnimation__m_setDrawWidth_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_getDrawHeight_0&& (this AS _INTEGER64)
-    ImageSegmentAnimation__m_getDrawHeight_0 = ImageSegmentAnimation__uget_drawHeight((this))
-    EXIT FUNCTION
+        ImageSegmentAnimation__m_getDrawHeight_0 = ImageSegmentAnimation__uget_drawHeight((this))
+        EXIT FUNCTION
     ImageSegmentAnimation__m_getDrawHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageSegmentAnimation__m_setDrawHeight_1__pI&& (this AS _INTEGER64, p_drawHeight AS _INTEGER64)
     DIM l_drawHeight AS _INTEGER64
     l_drawHeight = p_drawHeight
-    jdis = ImageSegmentAnimation__uset_drawHeight((this), (l_drawHeight))
+        jdis = ImageSegmentAnimation__uset_drawHeight((this), (l_drawHeight))
     ImageSegmentAnimation__m_setDrawHeight_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

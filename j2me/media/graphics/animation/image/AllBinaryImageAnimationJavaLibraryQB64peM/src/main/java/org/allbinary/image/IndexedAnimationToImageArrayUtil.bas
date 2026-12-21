@@ -58,46 +58,47 @@ FUNCTION IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO&& (p_width AS _
     DIM l_size AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71234 AS _INTEGER64
+    DIM jfirst_N71261 AS _INTEGER64
     jdis = IndexedAnimationToImageArrayUtil__clinit
     l_width = p_width
     l_height = p_height
     l_sequentialAnimationInterface = p_sequentialAnimationInterface
-    l_size = jm_getAnimationSize_0((l_sequentialAnimationInterface))
-    IF (jexc <> 0) THEN
-        IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    l_imageArray = jr_newArray((l_size))
-    IF (jexc <> 0) THEN
-        IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71234 = -1
-    DO
-        IF (NOT jfirst_N71234) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71234 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setFrame_1__hI((l_sequentialAnimationInterface), (l_index))
+        l_size = jm_getAnimationSize_0((l_sequentialAnimationInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jr_aset((l_imageArray), (l_index), jm_getInstanceWH_3__hIIO(AnimationFrameToImageUtil__s_getInstance_0, (l_width), (l_height), (l_sequentialAnimationInterface)))
+        l_imageArray = jr_newArray((l_size))
         IF (jexc <> 0) THEN
-            EXIT DO
+            IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = 0
+        
+            l_index = 0
+            jfirst_N71261 = -1
+            DO
+                IF (NOT jfirst_N71261) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71261 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_setFrame_1__hI((l_sequentialAnimationInterface), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_imageArray), (l_index), jm_getInstanceWH_3__hIIO(AnimationFrameToImageUtil__s_getInstance_0, (l_width), (l_height), (l_sequentialAnimationInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = l_imageArray
         EXIT FUNCTION
-    END IF
-    IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = l_imageArray
-    EXIT FUNCTION
     IndexedAnimationToImageArrayUtil__s_getInstance_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION

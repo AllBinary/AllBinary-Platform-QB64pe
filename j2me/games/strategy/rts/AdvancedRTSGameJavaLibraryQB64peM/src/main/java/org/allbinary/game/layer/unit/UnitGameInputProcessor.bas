@@ -40,7 +40,7 @@ FUNCTION UnitGameInputProcessor__init_1&& (this AS _INTEGER64, p_unitLayer AS _I
         EXIT FUNCTION
     END IF
     jdis = UnitGameInputProcessor__initFields((this))
-    jdis = UnitGameInputProcessor__uset_unitLayer((this), (l_unitLayer))
+        jdis = UnitGameInputProcessor__uset_unitLayer((this), (l_unitLayer))
     UnitGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

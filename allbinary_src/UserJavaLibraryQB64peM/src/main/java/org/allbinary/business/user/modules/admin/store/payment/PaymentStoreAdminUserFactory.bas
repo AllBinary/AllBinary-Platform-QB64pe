@@ -53,16 +53,16 @@ FUNCTION PaymentStoreAdminUserFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentStoreAdminUserFactory__m_getInstance_0&& (this AS _INTEGER64)
-    PaymentStoreAdminUserFactory__m_getInstance_0 = PaymentStoreAdminUser__new_0
-    EXIT FUNCTION
+        PaymentStoreAdminUserFactory__m_getInstance_0 = PaymentStoreAdminUser__new_0
+        EXIT FUNCTION
     PaymentStoreAdminUserFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PaymentStoreAdminUserFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    PaymentStoreAdminUserFactory__m_getInstance_1__pO = PaymentStoreAdminUser__new_1((l_hashMap))
-    EXIT FUNCTION
+        PaymentStoreAdminUserFactory__m_getInstance_1__pO = PaymentStoreAdminUser__new_1((l_hashMap))
+        EXIT FUNCTION
     PaymentStoreAdminUserFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

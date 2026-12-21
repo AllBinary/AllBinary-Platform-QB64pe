@@ -106,8 +106,8 @@ FUNCTION OpenGLCapabilities__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION OpenGLCapabilities__s_getInstance_0&&
     jdis = OpenGLCapabilities__clinit
-    OpenGLCapabilities__s_getInstance_0 = OpenGLCapabilities__sget_instance
-    EXIT FUNCTION
+        OpenGLCapabilities__s_getInstance_0 = OpenGLCapabilities__sget_instance
+        EXIT FUNCTION
     OpenGLCapabilities__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -134,8 +134,8 @@ FUNCTION OpenGLCapabilities__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLCapabilities__m_isInitialized_0&& (this AS _INTEGER64)
-    OpenGLCapabilities__m_isInitialized_0 = 1
-    EXIT FUNCTION
+        OpenGLCapabilities__m_isInitialized_0 = 1
+        EXIT FUNCTION
     OpenGLCapabilities__m_isInitialized_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -146,28 +146,28 @@ FUNCTION OpenGLCapabilities__m_initCapabilities_1__pO&& (this AS _INTEGER64, p_g
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLCapabilities__m_isGlExtensionDrawTexture_0&& (this AS _INTEGER64)
-    OpenGLCapabilities__m_isGlExtensionDrawTexture_0 = 0
-    EXIT FUNCTION
+        OpenGLCapabilities__m_isGlExtensionDrawTexture_0 = 0
+        EXIT FUNCTION
     OpenGLCapabilities__m_isGlExtensionDrawTexture_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLCapabilities__m_getGlVersion_0&& (this AS _INTEGER64)
-    OpenGLCapabilities__m_getGlVersion_0 = OpenGLCapabilities__uget_glVersion((this))
-    EXIT FUNCTION
+        OpenGLCapabilities__m_getGlVersion_0 = OpenGLCapabilities__uget_glVersion((this))
+        EXIT FUNCTION
     OpenGLCapabilities__m_getGlVersion_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLCapabilities__m_isVertexBufferObjectSupport_0&& (this AS _INTEGER64)
-    OpenGLCapabilities__m_isVertexBufferObjectSupport_0 = 0
-    EXIT FUNCTION
+        OpenGLCapabilities__m_isVertexBufferObjectSupport_0 = 0
+        EXIT FUNCTION
     OpenGLCapabilities__m_isVertexBufferObjectSupport_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLCapabilities__m_isTextureSizeValid_1__pI&& (this AS _INTEGER64, p_widthAndHeight AS _INTEGER64)
     DIM l_widthAndHeight AS _INTEGER64
     l_widthAndHeight = p_widthAndHeight
-    OpenGLCapabilities__m_isTextureSizeValid_1__pI = 1
-    EXIT FUNCTION
+        OpenGLCapabilities__m_isTextureSizeValid_1__pI = 1
+        EXIT FUNCTION
     OpenGLCapabilities__m_isTextureSizeValid_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

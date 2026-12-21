@@ -56,13 +56,13 @@ FUNCTION TimedFireAI__init_3&& (this AS _INTEGER64, p_delay AS _INTEGER64, p_own
     l_delay = p_delay
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        TimedFireAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TimedFireAI__initFields((this))
-    jdis = TimedFireAI__uset_delay((this), (l_delay))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            TimedFireAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TimedFireAI__initFields((this))
+        jdis = TimedFireAI__uset_delay((this), (l_delay))
     TimedFireAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,19 +82,19 @@ FUNCTION TimedFireAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerM
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_timeFiredInterface AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_timeFiredInterface = jm_getOwnerLayerInterface_0((this))
-    IF (jexc <> 0) THEN
-        TimedFireAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jm_isTime_1__hL(TimedFireAI__uget_maxFireDelayTimeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jladd(jm_getLastFireTime_0((l_timeFiredInterface)), jgetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)))) < jm_getStartTime_0(TimedFireAI__uget_maxFireDelayTimeHelper((this))))) THEN
-        jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
+        l_timeFiredInterface = jm_getOwnerLayerInterface_0((this))
         IF (jexc <> 0) THEN
             TimedFireAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jsetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)), TimedFireAI__uget_delay((this)))
-    END IF
+        IF ((jm_isTime_1__hL(TimedFireAI__uget_maxFireDelayTimeHelper((this)), jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0)) <> 0) _ANDALSO (jladd(jm_getLastFireTime_0((l_timeFiredInterface)), jgetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)))) < jm_getStartTime_0(TimedFireAI__uget_maxFireDelayTimeHelper((this))))) THEN
+            jdis = BasicAI__m_processKeyAI_1__hI((this), Canvas__sget_KEY_NUM1)
+            IF (jexc <> 0) THEN
+                TimedFireAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jsetf_delay(TimedFireAI__uget_maxFireDelayTimeHelper((this)), TimedFireAI__uget_delay((this)))
+        END IF
     TimedFireAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

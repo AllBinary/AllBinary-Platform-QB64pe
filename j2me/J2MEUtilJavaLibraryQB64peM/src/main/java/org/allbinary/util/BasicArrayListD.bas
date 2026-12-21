@@ -31,12 +31,12 @@ FUNCTION BasicArrayListD__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicArrayListD__init_0&& (this AS _INTEGER64)
-    jdis = BasicArrayListS__init_1((this), 7)
-    IF (jexc <> 0) THEN
-        BasicArrayListD__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicArrayListD__initFields((this))
+        jdis = BasicArrayListS__init_1((this), 7)
+        IF (jexc <> 0) THEN
+            BasicArrayListD__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicArrayListD__initFields((this))
     BasicArrayListD__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

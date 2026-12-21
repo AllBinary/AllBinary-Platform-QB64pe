@@ -46,14 +46,14 @@ FUNCTION LayerInterfaceFactoryImageItem__init_7&& (this AS _INTEGER64, p_label A
     l_basicColor = p_basicColor
     l_animationArray = p_animationArray
     l_layerInterfaceFactoryInterface = p_layerInterfaceFactoryInterface
-    jdis = ABCustomImageItem__init_6((this), (l_label), (l_img), (l_layout), (l_altText), (l_basicColor), 0)
-    IF (jexc <> 0) THEN
-        LayerInterfaceFactoryImageItem__init_7 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LayerInterfaceFactoryImageItem__initFields((this))
-    jdis = LayerInterfaceFactoryImageItem__uset_animationArray((this), (l_animationArray))
-    jdis = LayerInterfaceFactoryImageItem__uset_layerInterfaceFactoryInterface((this), (l_layerInterfaceFactoryInterface))
+        jdis = ABCustomImageItem__init_6((this), (l_label), (l_img), (l_layout), (l_altText), (l_basicColor), 0)
+        IF (jexc <> 0) THEN
+            LayerInterfaceFactoryImageItem__init_7 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LayerInterfaceFactoryImageItem__initFields((this))
+        jdis = LayerInterfaceFactoryImageItem__uset_animationArray((this), (l_animationArray))
+        jdis = LayerInterfaceFactoryImageItem__uset_layerInterfaceFactoryInterface((this), (l_layerInterfaceFactoryInterface))
     LayerInterfaceFactoryImageItem__init_7 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,8 +70,8 @@ FUNCTION LayerInterfaceFactoryImageItem__new_7&& (p_label AS _INTEGER64, p_img A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerInterfaceFactoryImageItem__m_getLayerInterfaceFactoryInterface_0&& (this AS _INTEGER64)
-    LayerInterfaceFactoryImageItem__m_getLayerInterfaceFactoryInterface_0 = LayerInterfaceFactoryImageItem__uget_layerInterfaceFactoryInterface((this))
-    EXIT FUNCTION
+        LayerInterfaceFactoryImageItem__m_getLayerInterfaceFactoryInterface_0 = LayerInterfaceFactoryImageItem__uget_layerInterfaceFactoryInterface((this))
+        EXIT FUNCTION
     LayerInterfaceFactoryImageItem__m_getLayerInterfaceFactoryInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,31 +80,32 @@ FUNCTION LayerInterfaceFactoryImageItem__m_paintXY_3__pOII&& (this AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75991 AS _INTEGER64
+    DIM jfirst_N76026 AS _INTEGER64
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = ABCustomImageItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    l_index = jr_alen(LayerInterfaceFactoryImageItem__uget_animationArray((this)))
-    jfirst_N75991 = -1
-    DO
-        jfirst_N75991 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_paintXY_3__hOII(jr_aget(LayerInterfaceFactoryImageItem__uget_animationArray((this)), (l_index)), (l_graphics), (l_x), (l_y))
+        jdis = ABCustomImageItem__m_paintXY_3__hOII((this), (l_graphics), (l_x), (l_y))
         IF (jexc <> 0) THEN
-            EXIT DO
+            LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_index = jr_alen(LayerInterfaceFactoryImageItem__uget_animationArray((this)))
+            jfirst_N76026 = -1
+            DO
+                jfirst_N76026 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_paintXY_3__hOII(jr_aget(LayerInterfaceFactoryImageItem__uget_animationArray((this)), (l_index)), (l_graphics), (l_x), (l_y))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     LayerInterfaceFactoryImageItem__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

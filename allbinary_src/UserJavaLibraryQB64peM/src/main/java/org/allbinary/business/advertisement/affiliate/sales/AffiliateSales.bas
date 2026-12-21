@@ -53,8 +53,8 @@ FUNCTION AffiliateSales__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AffiliateSales__m_isValid_0&& (this AS _INTEGER64)
-    AffiliateSales__m_isValid_0 = 1
-    EXIT FUNCTION
+        AffiliateSales__m_isValid_0 = 1
+        EXIT FUNCTION
     AffiliateSales__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION

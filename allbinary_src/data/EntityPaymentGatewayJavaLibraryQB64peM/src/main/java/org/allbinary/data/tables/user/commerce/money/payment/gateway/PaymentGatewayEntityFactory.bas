@@ -57,41 +57,41 @@ FUNCTION PaymentGatewayEntityFactory__s_getInstance_0&&
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     jdis = PaymentGatewayEntityFactory__clinit
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PaymentGatewayEntityFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        PaymentGatewayEntityFactory__s_getInstance_0 = PaymentGatewayEntity__new_0
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             PaymentGatewayEntityFactory__s_getInstance_0 = 0
             EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("PaymentGatewayEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        DO
+            PaymentGatewayEntityFactory__s_getInstance_0 = PaymentGatewayEntity__new_0
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                PaymentGatewayEntityFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("PaymentGatewayEntityFactory"), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    PaymentGatewayEntityFactory__s_getInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 PaymentGatewayEntityFactory__s_getInstance_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             PaymentGatewayEntityFactory__s_getInstance_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        PaymentGatewayEntityFactory__s_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
     PaymentGatewayEntityFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

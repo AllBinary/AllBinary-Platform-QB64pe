@@ -82,8 +82,8 @@ FUNCTION DropCellPositionHistory__new_0&&
 END FUNCTION
 FUNCTION DropCellPositionHistory__s_getInstance_0&&
     jdis = DropCellPositionHistory__clinit
-    DropCellPositionHistory__s_getInstance_0 = DropCellPositionHistory__sget_SINGLETON
-    EXIT FUNCTION
+        DropCellPositionHistory__s_getInstance_0 = DropCellPositionHistory__sget_SINGLETON
+        EXIT FUNCTION
     DropCellPositionHistory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,16 +92,16 @@ FUNCTION DropCellPositionHistory__m_add_2__pOO&& (this AS _INTEGER64, p_cellPosi
     DIM l_layerInterface AS _INTEGER64
     l_cellPosition = p_cellPosition
     l_layerInterface = p_layerInterface
-    jdis = jm_add_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_add_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(DropCellPositionHistory__uget_layerList((this)), (l_layerInterface))
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_add_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
+        IF (jexc <> 0) THEN
+            DropCellPositionHistory__m_add_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(DropCellPositionHistory__uget_layerList((this)), (l_layerInterface))
+        IF (jexc <> 0) THEN
+            DropCellPositionHistory__m_add_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     DropCellPositionHistory__m_add_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -109,28 +109,29 @@ FUNCTION DropCellPositionHistory__m_addAll_2__pOO&& (this AS _INTEGER64, p_list 
     DIM l_list AS _INTEGER64
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69148 AS _INTEGER64
+    DIM jfirst_N69163 AS _INTEGER64
     l_list = p_list
     l_layerInterface = p_layerInterface
-    l_index = ji((jm_size_0((l_list)) - 1))
-    jfirst_N69148 = -1
-    DO
-        IF (NOT jfirst_N69148) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N69148 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_2__hOO((this), jm_get_1__hI((l_list), (l_index)), (l_layerInterface))
+        
+            l_index = ji((jm_size_0((l_list)) - 1))
+            jfirst_N69163 = -1
+            DO
+                IF (NOT jfirst_N69163) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N69163 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_add_2__hOO((this), jm_get_1__hI((l_list), (l_index)), (l_layerInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            DropCellPositionHistory__m_addAll_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_addAll_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     DropCellPositionHistory__m_addAll_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -138,23 +139,23 @@ FUNCTION DropCellPositionHistory__m_remove_1__pO&& (this AS _INTEGER64, p_cellPo
     DIM l_cellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_cellPosition = p_cellPosition
-    l_index = jm_indexOf_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_index >= 0) THEN
-        jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList((this)), (l_index))
+        l_index = jm_indexOf_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
         IF (jexc <> 0) THEN
             DropCellPositionHistory__m_remove_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_layerList((this)), (l_index))
-        IF (jexc <> 0) THEN
-            DropCellPositionHistory__m_remove_1__pO = 0
-            EXIT FUNCTION
+        IF (l_index >= 0) THEN
+            jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList((this)), (l_index))
+            IF (jexc <> 0) THEN
+                DropCellPositionHistory__m_remove_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_layerList((this)), (l_index))
+            IF (jexc <> 0) THEN
+                DropCellPositionHistory__m_remove_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     DropCellPositionHistory__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -162,78 +163,79 @@ FUNCTION DropCellPositionHistory__m_removeAll_1__pO&& (this AS _INTEGER64, p_lay
     DIM l_layerInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_layerInterface = p_layerInterface
-    l_index = 0
-    DO WHILE (l_index <> ((-1)))
-        l_index = jm_indexOf_1__hO(DropCellPositionHistory__uget_layerList((this)), (l_layerInterface))
+        l_index = 0
+        DO WHILE (l_index <> (-1))
+            l_index = jm_indexOf_1__hO(DropCellPositionHistory__uget_layerList((this)), (l_layerInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_index >= 0) THEN
+                jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList((this)), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_layerList((this)), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+        LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            DropCellPositionHistory__m_removeAll_1__pO = 0
+            EXIT FUNCTION
         END IF
-        IF (l_index >= 0) THEN
-            jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList((this)), (l_index))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_removeAt_1__hI(DropCellPositionHistory__uget_layerList((this)), (l_index))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_removeAll_1__pO = 0
-        EXIT FUNCTION
-    END IF
     DropCellPositionHistory__m_removeAll_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DropCellPositionHistory__m_clear_0&& (this AS _INTEGER64)
-    jdis = jm_clear_0(DropCellPositionHistory__uget_positionList((this)))
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0(DropCellPositionHistory__uget_layerList((this)))
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0(DropCellPositionHistory__uget_positionList((this)))
+        IF (jexc <> 0) THEN
+            DropCellPositionHistory__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clear_0(DropCellPositionHistory__uget_layerList((this)))
+        IF (jexc <> 0) THEN
+            DropCellPositionHistory__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     DropCellPositionHistory__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DropCellPositionHistory__m_isCellPositionWithDrop_1__pO&& (this AS _INTEGER64, p_cellPosition AS _INTEGER64)
     DIM l_cellPosition AS _INTEGER64
     l_cellPosition = p_cellPosition
-    DropCellPositionHistory__m_isCellPositionWithDrop_1__pO = jm_contains_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
-    EXIT FUNCTION
+        DropCellPositionHistory__m_isCellPositionWithDrop_1__pO = jm_contains_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
+        EXIT FUNCTION
     DropCellPositionHistory__m_isCellPositionWithDrop_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N69994 AS _INTEGER64
+    DIM jfirst_N70009 AS _INTEGER64
     l_list = p_list
-    l_index = ji((jm_size_0((l_list)) - 1))
-    jfirst_N69994 = -1
-    DO
-        IF (NOT jfirst_N69994) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N69994 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        IF (jm_isCellPositionWithDrop_1__hO((this), jm_get_1__hI((l_list), (l_index))) <> 0) THEN
-            DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 1
+        
+            l_index = ji((jm_size_0((l_list)) - 1))
+            jfirst_N70009 = -1
+            DO
+                IF (NOT jfirst_N70009) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N70009 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            IF (jm_isCellPositionWithDrop_1__hO((this), jm_get_1__hI((l_list), (l_index))) <> 0) THEN
+                DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 1
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
         DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 0
         EXIT FUNCTION
-    END IF
-    DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 0
-    EXIT FUNCTION
     DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -241,34 +243,35 @@ FUNCTION DropCellPositionHistory__m_getCellPositionWithDrop_1__pO&& (this AS _IN
     DIM l_list AS _INTEGER64
     DIM l_cellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70245 AS _INTEGER64
+    DIM jfirst_N70260 AS _INTEGER64
     l_list = p_list
-    l_cellPosition = 0
-    l_index = ji((jm_size_0((l_list)) - 1))
-    jfirst_N70245 = -1
-    DO
-        IF (NOT jfirst_N70245) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N70245 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_cellPosition = jm_get_1__hI((l_list), (l_index))
+        l_cellPosition = 0
+        
+            l_index = ji((jm_size_0((l_list)) - 1))
+            jfirst_N70260 = -1
+            DO
+                IF (NOT jfirst_N70260) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N70260 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_cellPosition = jm_get_1__hI((l_list), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_isCellPositionWithDrop_1__hO((this), (l_cellPosition)) <> 0) THEN
+                DropCellPositionHistory__m_getCellPositionWithDrop_1__pO = l_cellPosition
+                EXIT FUNCTION
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_isCellPositionWithDrop_1__hO((this), (l_cellPosition)) <> 0) THEN
-            DropCellPositionHistory__m_getCellPositionWithDrop_1__pO = l_cellPosition
+            DropCellPositionHistory__m_getCellPositionWithDrop_1__pO = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_getCellPositionWithDrop_1__pO = 0
+        DropCellPositionHistory__m_getCellPositionWithDrop_1__pO = jgetf_NONE(DropCellPositionHistory__uget_cellPositionFactory((this)))
         EXIT FUNCTION
-    END IF
-    DropCellPositionHistory__m_getCellPositionWithDrop_1__pO = jgetf_NONE(DropCellPositionHistory__uget_cellPositionFactory((this)))
-    EXIT FUNCTION
     DropCellPositionHistory__m_getCellPositionWithDrop_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -276,18 +279,18 @@ FUNCTION DropCellPositionHistory__m_getLayerInterface_1__pO&& (this AS _INTEGER6
     DIM l_cellPosition AS _INTEGER64
     DIM l_index AS _INTEGER64
     l_cellPosition = p_cellPosition
-    l_index = jm_indexOf_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
-    IF (jexc <> 0) THEN
-        DropCellPositionHistory__m_getLayerInterface_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_index >= 0) THEN
-        DropCellPositionHistory__m_getLayerInterface_1__pO = jm_get_1__hI(DropCellPositionHistory__uget_layerList((this)), (l_index))
-        EXIT FUNCTION
-    ELSE
-        DropCellPositionHistory__m_getLayerInterface_1__pO = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER
-        EXIT FUNCTION
-    END IF
+        l_index = jm_indexOf_1__hO(DropCellPositionHistory__uget_positionList((this)), (l_cellPosition))
+        IF (jexc <> 0) THEN
+            DropCellPositionHistory__m_getLayerInterface_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_index >= 0) THEN
+            DropCellPositionHistory__m_getLayerInterface_1__pO = jm_get_1__hI(DropCellPositionHistory__uget_layerList((this)), (l_index))
+            EXIT FUNCTION
+        ELSE
+            DropCellPositionHistory__m_getLayerInterface_1__pO = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER
+            EXIT FUNCTION
+        END IF
     DropCellPositionHistory__m_getLayerInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

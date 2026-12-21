@@ -91,8 +91,8 @@ FUNCTION EntryData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION EntryData__s_getInstance_0&&
     jdis = EntryData__clinit
-    EntryData__s_getInstance_0 = EntryData__sget_instance
-    EXIT FUNCTION
+        EntryData__s_getInstance_0 = EntryData__sget_instance
+        EXIT FUNCTION
     EntryData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

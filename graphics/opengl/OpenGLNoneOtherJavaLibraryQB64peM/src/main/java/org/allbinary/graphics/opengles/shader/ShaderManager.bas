@@ -36,7 +36,7 @@ FUNCTION ShaderManager__clinit&&
     END IF
     ShaderManager__sinit = 1
     jdis = Object__clinit
-    ShaderManager__sv_instance = ShaderManager__new_2(((-1)), ((-1)))
+    ShaderManager__sv_instance = ShaderManager__new_2((-1), (-1))
     ShaderManager__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -56,8 +56,8 @@ FUNCTION ShaderManager__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ShaderManager__s_getInstance_0&&
     jdis = ShaderManager__clinit
-    ShaderManager__s_getInstance_0 = ShaderManager__sget_instance
-    EXIT FUNCTION
+        ShaderManager__s_getInstance_0 = ShaderManager__sget_instance
+        EXIT FUNCTION
     ShaderManager__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,8 +72,8 @@ FUNCTION ShaderManager__init_2&& (this AS _INTEGER64, p_GL_VERTEX_SHADER AS _INT
         EXIT FUNCTION
     END IF
     jdis = ShaderManager__initFields((this))
-    jdis = ShaderManager__uset_GL_VERTEX_SHADER((this), (l_GL_VERTEX_SHADER))
-    jdis = ShaderManager__uset_GL_FRAGMENT_SHADER((this), (l_GL_FRAGMENT_SHADER))
+        jdis = ShaderManager__uset_GL_VERTEX_SHADER((this), (l_GL_VERTEX_SHADER))
+        jdis = ShaderManager__uset_GL_FRAGMENT_SHADER((this), (l_GL_FRAGMENT_SHADER))
     ShaderManager__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,8 +98,8 @@ FUNCTION ShaderManager__m_load_4__pOSAI&& (this AS _INTEGER64, p_gl AS _INTEGER6
     l_resource = p_resource
     l_shaderAsStringArray = p_shaderAsStringArray
     l_shaderType = p_shaderType
-    ShaderManager__m_load_4__pOSAI = ((-1))
-    EXIT FUNCTION
+        ShaderManager__m_load_4__pOSAI = (-1)
+        EXIT FUNCTION
     ShaderManager__m_load_4__pOSAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,8 +112,8 @@ FUNCTION ShaderManager__m_loadShader_4__pOSOI&& (this AS _INTEGER64, p_gl AS _IN
     l_resource = p_resource
     l_stringList = p_stringList
     l_shaderType = p_shaderType
-    ShaderManager__m_loadShader_4__pOSOI = ((-1))
-    EXIT FUNCTION
+        ShaderManager__m_loadShader_4__pOSOI = (-1)
+        EXIT FUNCTION
     ShaderManager__m_loadShader_4__pOSOI = 0
     EXIT FUNCTION
 END FUNCTION

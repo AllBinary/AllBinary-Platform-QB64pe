@@ -51,8 +51,8 @@ FUNCTION PointFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PointFactory__s_getInstance_0&&
     jdis = PointFactory__clinit
-    PointFactory__s_getInstance_0 = PointFactory__sget_instance
-    EXIT FUNCTION
+        PointFactory__s_getInstance_0 = PointFactory__sget_instance
+        EXIT FUNCTION
     PointFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,8 +87,8 @@ FUNCTION PointFactory__m_createXY_2__pII&& (this AS _INTEGER64, p_x AS _INTEGER6
     DIM l_y AS _INTEGER64
     l_x = p_x
     l_y = p_y
-    PointFactory__m_createXY_2__pII = GPoint__new_3((l_x), (l_y), 0)
-    EXIT FUNCTION
+        PointFactory__m_createXY_2__pII = GPoint__new_3((l_x), (l_y), 0)
+        EXIT FUNCTION
     PointFactory__m_createXY_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,8 +99,8 @@ FUNCTION PointFactory__m_createXYZ_3__pIII&& (this AS _INTEGER64, p_x AS _INTEGE
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    PointFactory__m_createXYZ_3__pIII = GPoint__new_3((l_x), (l_y), (l_z))
-    EXIT FUNCTION
+        PointFactory__m_createXYZ_3__pIII = GPoint__new_3((l_x), (l_y), (l_z))
+        EXIT FUNCTION
     PointFactory__m_createXYZ_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION

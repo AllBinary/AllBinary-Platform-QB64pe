@@ -45,8 +45,8 @@ FUNCTION MotionEventCircularPool__s_createPool_1__pI&& (p_id AS _INTEGER64)
     DIM l_id AS _INTEGER64
     jdis = MotionEventCircularPool__clinit
     l_id = p_id
-    MotionEventCircularPool__s_createPool_1__pI = MotionEventCircularPool__new_1((l_id))
-    EXIT FUNCTION
+        MotionEventCircularPool__s_createPool_1__pI = MotionEventCircularPool__new_1((l_id))
+        EXIT FUNCTION
     MotionEventCircularPool__s_createPool_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ FUNCTION MotionEventCircularPool__init_1&& (this AS _INTEGER64, p_id AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = MotionEventCircularPool__initFields((this))
-    jdis = jm_initAllBinaryEventCircularPool_1__hO(MotionEventCircularPool__uget_eventPool((this)), MotionEventFactory__new_2(MotionEventCircularPool__uget_eventPool((this)), (l_id)))
-    IF (jexc <> 0) THEN
-        MotionEventCircularPool__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_initAllBinaryEventCircularPool_1__hO(MotionEventCircularPool__uget_eventPool((this)), MotionEventFactory__new_2(MotionEventCircularPool__uget_eventPool((this)), (l_id)))
+        IF (jexc <> 0) THEN
+            MotionEventCircularPool__init_1 = 0
+            EXIT FUNCTION
+        END IF
     MotionEventCircularPool__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,8 +82,8 @@ END FUNCTION
 FUNCTION MotionEventCircularPool__m_getInstance_1__pO&& (this AS _INTEGER64, p_motionGestureInput AS _INTEGER64)
     DIM l_motionGestureInput AS _INTEGER64
     l_motionGestureInput = p_motionGestureInput
-    MotionEventCircularPool__m_getInstance_1__pO = jm_getInstance_1__hI(MotionEventCircularPool__uget_eventPool((this)), ji((jm_getId_0((l_motionGestureInput)) - MotionEventCircularPool__uget_MIN((this)))))
-    EXIT FUNCTION
+        MotionEventCircularPool__m_getInstance_1__pO = jm_getInstance_1__hI(MotionEventCircularPool__uget_eventPool((this)), ji((jm_getId_0((l_motionGestureInput)) - MotionEventCircularPool__uget_MIN((this)))))
+        EXIT FUNCTION
     MotionEventCircularPool__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -172,8 +172,8 @@ FUNCTION BasicUserRoleFactory__new_0&&
 END FUNCTION
 FUNCTION BasicUserRoleFactory__s_getInstance_0&&
     jdis = BasicUserRoleFactory__clinit
-    BasicUserRoleFactory__s_getInstance_0 = BasicUserRoleFactory__sget_instance
-    EXIT FUNCTION
+        BasicUserRoleFactory__s_getInstance_0 = BasicUserRoleFactory__sget_instance
+        EXIT FUNCTION
     BasicUserRoleFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

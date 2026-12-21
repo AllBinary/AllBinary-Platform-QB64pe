@@ -156,8 +156,8 @@ FUNCTION OpenGLFeatureFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION OpenGLFeatureFactory__s_getInstance_0&&
     jdis = OpenGLFeatureFactory__clinit
-    OpenGLFeatureFactory__s_getInstance_0 = OpenGLFeatureFactory__sget_instance
-    EXIT FUNCTION
+        OpenGLFeatureFactory__s_getInstance_0 = OpenGLFeatureFactory__sget_instance
+        EXIT FUNCTION
     OpenGLFeatureFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -39,17 +39,17 @@ END FUNCTION
 FUNCTION NewGenericBodyValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = GenericBodyCustomizerView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        NewGenericBodyValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NewGenericBodyValidationView__initFields((this))
-    jdis = NewGenericBodyValidationView__uset_body((this), GenericBodyValidation__new_0)
-    IF (jexc <> 0) THEN
-        NewGenericBodyValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GenericBodyCustomizerView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            NewGenericBodyValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NewGenericBodyValidationView__initFields((this))
+        jdis = NewGenericBodyValidationView__uset_body((this), GenericBodyValidation__new_0)
+        IF (jexc <> 0) THEN
+            NewGenericBodyValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     NewGenericBodyValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,101 +66,102 @@ FUNCTION NewGenericBodyValidationView__new_1&& (p_transformInfoInterface AS _INT
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewGenericBodyValidationView__m_toXmlDoc_0&& (this AS _INTEGER64)
-    NewGenericBodyValidationView__m_toXmlDoc_0 = 0
-    EXIT FUNCTION
+        NewGenericBodyValidationView__m_toXmlDoc_0 = 0
+        EXIT FUNCTION
     NewGenericBodyValidationView__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewGenericBodyValidationView__m_isValid_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_insert_2(CustomizerUtil__s_getInstance_0, jm_getTransformInfoInterface_0((this)), jr_strOf(NewGenericBodyValidationView__uget_body((this))))
-        IF (jexc <> 0) THEN
+        DO
+            
+                jdis = jm_insert_2(CustomizerUtil__s_getInstance_0, jm_getTransformInfoInterface_0((this)), jr_strOf(NewGenericBodyValidationView__uget_body((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            NewGenericBodyValidationView__m_isValid_0 = 1
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        NewGenericBodyValidationView__m_isValid_0 = 1
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(NewGenericBodyValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(NewGenericBodyValidationView__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                NewGenericBodyValidationView__m_isValid_0 = 0
-                EXIT FUNCTION
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(NewGenericBodyValidationView__uget_logUtil((this)), jr_str("Failed to validate"), (this), jgetf_IS_VALID(NewGenericBodyValidationView__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    NewGenericBodyValidationView__m_isValid_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            NewGenericBodyValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
         END IF
-        NewGenericBodyValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        NewGenericBodyValidationView__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            NewGenericBodyValidationView__m_isValid_0 = 0
+            EXIT FUNCTION
+        END IF
     NewGenericBodyValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewGenericBodyValidationView__m_validationInfo_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(NewGenericBodyValidationView__uget_body((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        NewGenericBodyValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(NewGenericBodyValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
+        DO
+            l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                NewGenericBodyValidationView__m_validationInfo_0 = 0
-                EXIT FUNCTION
+                EXIT DO
             END IF
+            jdis = jm_append_1__hU((l_stringBuffer), jm_validationInfo_0(NewGenericBodyValidationView__uget_body((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            NewGenericBodyValidationView__m_validationInfo_0 = jm_toString_0((l_stringBuffer))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(NewGenericBodyValidationView__uget_logUtil((this)), jr_str("Failed to generate validation error info"), (this), jr_str("validationInfo()"), (l_e))
+                IF (jexc <> 0) THEN
+                    NewGenericBodyValidationView__m_validationInfo_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            NewGenericBodyValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
+            EXIT FUNCTION
         END IF
-        NewGenericBodyValidationView__m_validationInfo_0 = jr_str("Error Getting Validation Info")
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        NewGenericBodyValidationView__m_validationInfo_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            NewGenericBodyValidationView__m_validationInfo_0 = 0
+            EXIT FUNCTION
+        END IF
     NewGenericBodyValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewGenericBodyValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    NewGenericBodyValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        NewGenericBodyValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     NewGenericBodyValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewGenericBodyValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    NewGenericBodyValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        NewGenericBodyValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     NewGenericBodyValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewGenericBodyValidationView__m_view_0&& (this AS _INTEGER64)
-    NewGenericBodyValidationView__m_view_0 = jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0, (this))
-    EXIT FUNCTION
+        NewGenericBodyValidationView__m_view_0 = jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0, (this))
+        EXIT FUNCTION
     NewGenericBodyValidationView__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NewGenericBodyValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    NewGenericBodyValidationView__m_getTransformInfoInterface_0 = GenericBodyCustomizerView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        NewGenericBodyValidationView__m_getTransformInfoInterface_0 = GenericBodyCustomizerView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     NewGenericBodyValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

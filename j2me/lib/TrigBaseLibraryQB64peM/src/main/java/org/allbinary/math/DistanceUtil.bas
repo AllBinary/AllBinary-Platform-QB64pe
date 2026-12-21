@@ -72,8 +72,8 @@ FUNCTION DistanceUtil__new_0&&
 END FUNCTION
 FUNCTION DistanceUtil__s_getInstance_0&&
     jdis = DistanceUtil__clinit
-    DistanceUtil__s_getInstance_0 = DistanceUtil__sget_instance
-    EXIT FUNCTION
+        DistanceUtil__s_getInstance_0 = DistanceUtil__sget_instance
+        EXIT FUNCTION
     DistanceUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,10 +88,10 @@ FUNCTION DistanceUtil__m_getDistance_4__pIIII&& (this AS _INTEGER64, p_x1 AS _IN
     l_y1 = p_y1
     l_x2 = p_x2
     l_y2 = p_y2
-    l_dx = ji((l_x1 - l_x2))
-    l_dy = ji((l_y1 - l_y2))
-    DistanceUtil__m_getDistance_4__pIIII = jm_sqrt_1__hI(DistanceUtil__uget_mathUtil((this)), ji(((ji((l_dx * l_dx))) + (ji((l_dy * l_dy))))))
-    EXIT FUNCTION
+        l_dx = ji((l_x1 - l_x2))
+        l_dy = ji((l_y1 - l_y2))
+        DistanceUtil__m_getDistance_4__pIIII = jm_sqrt_1__hI(DistanceUtil__uget_mathUtil((this)), ji(((ji((l_dx * l_dx))) + (ji((l_dy * l_dy))))))
+        EXIT FUNCTION
     DistanceUtil__m_getDistance_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION

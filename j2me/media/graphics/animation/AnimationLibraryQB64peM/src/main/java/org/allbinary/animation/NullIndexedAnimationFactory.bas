@@ -86,24 +86,24 @@ FUNCTION NullIndexedAnimationFactory__new_0&&
 END FUNCTION
 FUNCTION NullIndexedAnimationFactory__s_getFactoryInstance_0&&
     jdis = NullIndexedAnimationFactory__clinit
-    NullIndexedAnimationFactory__s_getFactoryInstance_0 = NullIndexedAnimationFactory__sget_NULL_INDEXED_ANIMATION_FACTORY
-    EXIT FUNCTION
+        NullIndexedAnimationFactory__s_getFactoryInstance_0 = NullIndexedAnimationFactory__sget_NULL_INDEXED_ANIMATION_FACTORY
+        EXIT FUNCTION
     NullIndexedAnimationFactory__s_getFactoryInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullIndexedAnimationFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    NullIndexedAnimationFactory__m_getInstance_1__pI = NullIndexedAnimationFactory__uget_NULL_ANIMATION((this))
-    EXIT FUNCTION
+        NullIndexedAnimationFactory__m_getInstance_1__pI = NullIndexedAnimationFactory__uget_NULL_ANIMATION((this))
+        EXIT FUNCTION
     NullIndexedAnimationFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullIndexedAnimationFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-    NullIndexedAnimationFactory__m_getInstanceAnimation_1__pO = NullIndexedAnimationFactory__uget_NULL_ANIMATION((this))
-    EXIT FUNCTION
+        NullIndexedAnimationFactory__m_getInstanceAnimation_1__pO = NullIndexedAnimationFactory__uget_NULL_ANIMATION((this))
+        EXIT FUNCTION
     NullIndexedAnimationFactory__m_getInstanceAnimation_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

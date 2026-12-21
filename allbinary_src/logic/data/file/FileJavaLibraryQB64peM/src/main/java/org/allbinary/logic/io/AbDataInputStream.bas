@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION AbDataInputStream__init_1&& (this AS _INTEGER64, p_out AS _INTEGER64)
     DIM l_out AS _INTEGER64
     l_out = p_out
-    jdis = DataInputStream__init_1((this), (l_out))
-    IF (jexc <> 0) THEN
-        AbDataInputStream__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbDataInputStream__initFields((this))
+        jdis = DataInputStream__init_1((this), (l_out))
+        IF (jexc <> 0) THEN
+            AbDataInputStream__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbDataInputStream__initFields((this))
     AbDataInputStream__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

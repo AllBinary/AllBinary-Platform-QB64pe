@@ -45,8 +45,8 @@ FUNCTION RectangleCollisionUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION RectangleCollisionUtil__s_getInstance_0&&
     jdis = RectangleCollisionUtil__clinit
-    RectangleCollisionUtil__s_getInstance_0 = RectangleCollisionUtil__sget_instance
-    EXIT FUNCTION
+        RectangleCollisionUtil__s_getInstance_0 = RectangleCollisionUtil__sget_instance
+        EXIT FUNCTION
     RectangleCollisionUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,13 +89,13 @@ FUNCTION RectangleCollisionUtil__m_isCollision_8__pIIIIIIII&& (this AS _INTEGER6
     l_rect2Y1 = p_rect2Y1
     l_rect2X2 = p_rect2X2
     l_rect2Y2 = p_rect2Y2
-    IF ((((l_rect2X1 >= l_rectX2) _ORELSE (l_rect2Y1 >= l_rectY2)) _ORELSE (l_rect2X2 <= l_rectX1)) _ORELSE (l_rect2Y2 <= l_rectY1)) THEN
-        RectangleCollisionUtil__m_isCollision_8__pIIIIIIII = 0
-        EXIT FUNCTION
-    ELSE
-        RectangleCollisionUtil__m_isCollision_8__pIIIIIIII = 1
-        EXIT FUNCTION
-    END IF
+        IF ((((l_rect2X1 >= l_rectX2) _ORELSE (l_rect2Y1 >= l_rectY2)) _ORELSE (l_rect2X2 <= l_rectX1)) _ORELSE (l_rect2Y2 <= l_rectY1)) THEN
+            RectangleCollisionUtil__m_isCollision_8__pIIIIIIII = 0
+            EXIT FUNCTION
+        ELSE
+            RectangleCollisionUtil__m_isCollision_8__pIIIIIIII = 1
+            EXIT FUNCTION
+        END IF
     RectangleCollisionUtil__m_isCollision_8__pIIIIIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,13 +112,13 @@ FUNCTION RectangleCollisionUtil__m_isInside_6__pIIIIII&& (this AS _INTEGER64, p_
     l_rectY2 = p_rectY2
     l_x = p_x
     l_y = p_y
-    IF ((((l_x >= l_rectX2) _ORELSE (l_y >= l_rectY2)) _ORELSE (l_x <= l_rectX1)) _ORELSE (l_y <= l_rectY1)) THEN
-        RectangleCollisionUtil__m_isInside_6__pIIIIII = 0
-        EXIT FUNCTION
-    ELSE
-        RectangleCollisionUtil__m_isInside_6__pIIIIII = 1
-        EXIT FUNCTION
-    END IF
+        IF ((((l_x >= l_rectX2) _ORELSE (l_y >= l_rectY2)) _ORELSE (l_x <= l_rectX1)) _ORELSE (l_y <= l_rectY1)) THEN
+            RectangleCollisionUtil__m_isInside_6__pIIIIII = 0
+            EXIT FUNCTION
+        ELSE
+            RectangleCollisionUtil__m_isInside_6__pIIIIII = 1
+            EXIT FUNCTION
+        END IF
     RectangleCollisionUtil__m_isInside_6__pIIIIII = 0
     EXIT FUNCTION
 END FUNCTION

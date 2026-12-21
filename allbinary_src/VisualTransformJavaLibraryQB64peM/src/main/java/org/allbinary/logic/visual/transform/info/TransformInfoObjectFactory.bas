@@ -51,8 +51,8 @@ FUNCTION TransformInfoObjectFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TransformInfoObjectFactory__s_getInstance_0&&
     jdis = TransformInfoObjectFactory__clinit
-    TransformInfoObjectFactory__s_getInstance_0 = TransformInfoObjectFactory__sget_instance
-    EXIT FUNCTION
+        TransformInfoObjectFactory__s_getInstance_0 = TransformInfoObjectFactory__sget_instance
+        EXIT FUNCTION
     TransformInfoObjectFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,135 +90,135 @@ FUNCTION TransformInfoObjectFactory__m_getInstance_2__pOO&& (this AS _INTEGER64,
     DIM l_error AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    DO
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
+        DO
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_putF_3__hSOS(TransformInfoObjectFactory__uget_logUtil((this)), jr_concat(jr_str("Creating View: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            l_params = jr_newArray(1)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_putF_3__hSOS(TransformInfoObjectFactory__uget_logUtil((this)), jr_concat(jr_str("Creating View: "), jm_getName_0((l_transformInfoInterface))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+            l_classes = jr_newArray(1)
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        l_params = jr_newArray(1)
-        IF (jexc <> 0) THEN
+            jdis = jr_aset((l_classes), 0, jr_str("TransformInfoInterface"))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_params), 0, (l_transformInfoInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_anyType = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), jm_getObjectFile_0((l_transformInfoInterface)), (l_classes), (l_params))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_anyType = 0) THEN
+                IF (l_transformInfoInterface <> 0) THEN
+                    l_stringBuffer = StringMaker__new_0
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "No Such View Name: "))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_transformInfoInterface)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "No Such View Object: "))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_append_1__hS((l_stringBuffer), jm_getObjectFile_0((l_transformInfoInterface)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jthrow(Exception__new_1(jm_toString_0((l_stringBuffer))))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                ELSE
+                    jdis = jthrow(Exception__new_1(jr_str("No Such View Object since transformInfo is null")))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+            END IF
+            TransformInfoObjectFactory__m_getInstance_2__pOO = l_anyType
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_classes = jr_newArray(1)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_classes), 0, jr_str("TransformInfoInterface"))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_params), 0, (l_transformInfoInterface))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_anyType = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), jm_getObjectFile_0((l_transformInfoInterface)), (l_classes), (l_params))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_anyType = 0) THEN
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed To Get Instance: ")
             IF (l_transformInfoInterface <> 0) THEN
-                l_stringBuffer = StringMaker__new_0
+                l_error = jr_concat((l_error), jm_getName_0((l_transformInfoInterface)))
                 IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "No Such View Name: "))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_transformInfoInterface)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jr_str(CHR$(10) + "No Such View Object: "))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_append_1__hS((l_stringBuffer), jm_getObjectFile_0((l_transformInfoInterface)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jthrow(Exception__new_1(jm_toString_0((l_stringBuffer))))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            ELSE
-                jdis = jthrow(Exception__new_1(jr_str("No Such View Object since transformInfo is null")))
-                IF (jexc <> 0) THEN
-                    EXIT DO
+                    TransformInfoObjectFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
                 END IF
             END IF
-        END IF
-        TransformInfoObjectFactory__m_getInstance_2__pOO = l_anyType
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed To Get Instance: ")
-        IF (l_transformInfoInterface <> 0) THEN
-            l_error = jr_concat((l_error), jm_getName_0((l_transformInfoInterface)))
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    TransformInfoObjectFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil((this)), (l_error), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformInfoObjectFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
+            IF (jexc <> 0) THEN
+                TransformInfoObjectFactory__m_getInstance_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed To Get Instance: ")
+            IF (l_transformInfoInterface <> 0) THEN
+                l_error = jr_concat((l_error), jm_getName_0((l_transformInfoInterface)))
+                IF (jexc <> 0) THEN
+                    TransformInfoObjectFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    TransformInfoObjectFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+                jdis = jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil((this)), (l_error), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    TransformInfoObjectFactory__m_getInstance_2__pOO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 TransformInfoObjectFactory__m_getInstance_2__pOO = 0
                 EXIT FUNCTION
             END IF
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                TransformInfoObjectFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil((this)), (l_error), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-            IF (jexc <> 0) THEN
-                TransformInfoObjectFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             TransformInfoObjectFactory__m_getInstance_2__pOO = 0
             EXIT FUNCTION
         END IF
-    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed To Get Instance: ")
-        IF (l_transformInfoInterface <> 0) THEN
-            l_error = jr_concat((l_error), jm_getName_0((l_transformInfoInterface)))
-            IF (jexc <> 0) THEN
-                TransformInfoObjectFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            l_commonStrings = CommonStrings__s_getInstance_0
-            IF (jexc <> 0) THEN
-                TransformInfoObjectFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-            jdis = jm_put_4__hSOSU(TransformInfoObjectFactory__uget_logUtil((this)), (l_error), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
-            IF (jexc <> 0) THEN
-                TransformInfoObjectFactory__m_getInstance_2__pOO = 0
-                EXIT FUNCTION
-            END IF
-        END IF
-        jdis = jthrow((l_e))
-        IF (jexc <> 0) THEN
-            TransformInfoObjectFactory__m_getInstance_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TransformInfoObjectFactory__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     TransformInfoObjectFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

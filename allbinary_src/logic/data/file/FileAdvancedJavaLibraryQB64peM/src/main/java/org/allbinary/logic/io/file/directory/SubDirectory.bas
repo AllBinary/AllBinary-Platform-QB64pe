@@ -51,8 +51,8 @@ FUNCTION SubDirectory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SubDirectory__s_getInstance_0&&
     jdis = SubDirectory__clinit
-    SubDirectory__s_getInstance_0 = SubDirectory__sget_instance
-    EXIT FUNCTION
+        SubDirectory__s_getInstance_0 = SubDirectory__sget_instance
+        EXIT FUNCTION
     SubDirectory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,16 +83,16 @@ FUNCTION SubDirectory__m_search_2__pOO&& (this AS _INTEGER64, p_fileFilter AS _I
     DIM l_file AS _INTEGER64
     l_fileFilter = p_fileFilter
     l_file = p_file
-    SubDirectory__m_search_2__pOO = jm_search_3__hOOZ(SubDirectory__uget_directory((this)), (l_fileFilter), (l_file), 1)
-    EXIT FUNCTION
+        SubDirectory__m_search_2__pOO = jm_search_3__hOOZ(SubDirectory__uget_directory((this)), (l_fileFilter), (l_file), 1)
+        EXIT FUNCTION
     SubDirectory__m_search_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SubDirectory__m_search_1__pO&& (this AS _INTEGER64, p_file AS _INTEGER64)
     DIM l_file AS _INTEGER64
     l_file = p_file
-    SubDirectory__m_search_1__pO = jm_search_2__hOZ(SubDirectory__uget_directory((this)), (l_file), 1)
-    EXIT FUNCTION
+        SubDirectory__m_search_1__pO = jm_search_2__hOZ(SubDirectory__uget_directory((this)), (l_file), 1)
+        EXIT FUNCTION
     SubDirectory__m_search_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -101,8 +101,8 @@ FUNCTION SubDirectory__m_search_2__pSO&& (this AS _INTEGER64, p_searchValue AS _
     DIM l_file AS _INTEGER64
     l_searchValue = p_searchValue
     l_file = p_file
-    SubDirectory__m_search_2__pSO = jm_search_3__hSOZ(SubDirectory__uget_directory((this)), (l_searchValue), (l_file), 1)
-    EXIT FUNCTION
+        SubDirectory__m_search_2__pSO = jm_search_3__hSOZ(SubDirectory__uget_directory((this)), (l_searchValue), (l_file), 1)
+        EXIT FUNCTION
     SubDirectory__m_search_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -111,8 +111,8 @@ FUNCTION SubDirectory__m_search_2__pIO&& (this AS _INTEGER64, p_level AS _INTEGE
     DIM l_file AS _INTEGER64
     l_level = p_level
     l_file = p_file
-    SubDirectory__m_search_2__pIO = jm_search_3__hIOZ(SubDirectory__uget_directory((this)), (l_level), (l_file), 1)
-    EXIT FUNCTION
+        SubDirectory__m_search_2__pIO = jm_search_3__hIOZ(SubDirectory__uget_directory((this)), (l_level), (l_file), 1)
+        EXIT FUNCTION
     SubDirectory__m_search_2__pIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -126,50 +126,51 @@ FUNCTION SubDirectory__s_toString_1__pO&& (p_files AS _INTEGER64)
     DIM l_file AS _INTEGER64
     jdis = SubDirectory__clinit
     l_files = p_files
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        SubDirectory__s_toString_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_NEW_LINE = jgetf_NEW_LINE(CommonSeps__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        SubDirectory__s_toString_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_files))
-    IF (jexc <> 0) THEN
-        SubDirectory__s_toString_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N68567 = -1
-    DO
-        IF (NOT jfirst_N68567) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68567 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_file = jm_get_1__hI((l_files), (l_index))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            SubDirectory__s_toString_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((l_file)))
+        l_NEW_LINE = jgetf_NEW_LINE(CommonSeps__s_getInstance_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            SubDirectory__s_toString_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_NEW_LINE))
+        l_size = jm_size_0((l_files))
         IF (jexc <> 0) THEN
-            EXIT DO
+            SubDirectory__s_toString_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        SubDirectory__s_toString_1__pO = 0
+        
+            l_index = 0
+            jfirst_N68567 = -1
+            DO
+                IF (NOT jfirst_N68567) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N68567 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_file = jm_get_1__hI((l_files), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getPath_0((l_file)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_NEW_LINE))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            SubDirectory__s_toString_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        SubDirectory__s_toString_1__pO = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    SubDirectory__s_toString_1__pO = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     SubDirectory__s_toString_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

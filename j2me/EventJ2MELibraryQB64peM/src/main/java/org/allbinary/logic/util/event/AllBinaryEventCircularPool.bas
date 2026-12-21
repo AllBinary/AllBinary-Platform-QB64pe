@@ -39,16 +39,16 @@ FUNCTION AllBinaryEventCircularPool__init_1&& (this AS _INTEGER64, p_max AS _INT
         EXIT FUNCTION
     END IF
     jdis = AllBinaryEventCircularPool__initFields((this))
-    jdis = AllBinaryEventCircularPool__uset_OBJECT_ARRAY((this), jr_newArray((l_max)))
-    IF (jexc <> 0) THEN
-        AllBinaryEventCircularPool__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryEventCircularPool__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI((l_max)))
-    IF (jexc <> 0) THEN
-        AllBinaryEventCircularPool__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryEventCircularPool__uset_OBJECT_ARRAY((this), jr_newArray((l_max)))
+        IF (jexc <> 0) THEN
+            AllBinaryEventCircularPool__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryEventCircularPool__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI((l_max)))
+        IF (jexc <> 0) THEN
+            AllBinaryEventCircularPool__init_1 = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryEventCircularPool__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,35 +70,36 @@ FUNCTION AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO&& (t
     DIM l_index AS _INTEGER64
     DIM jfirst_N66453 AS _INTEGER64
     l_allBinaryEventObjectFactoryInterface = p_allBinaryEventObjectFactoryInterface
-    jdis = jm_setIndex_1__hI(AllBinaryEventCircularPool__uget_circularIndexUtil((this)), 0)
-    IF (jexc <> 0) THEN
-        AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_getSize_0(AllBinaryEventCircularPool__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66453 = -1
-    DO
-        IF (NOT jfirst_N66453) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66453 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(AllBinaryEventCircularPool__uget_OBJECT_ARRAY((this)), (l_index), jm_getInstance_0((l_allBinaryEventObjectFactoryInterface)))
+        jdis = jm_setIndex_1__hI(AllBinaryEventCircularPool__uget_circularIndexUtil((this)), 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_size = jm_getSize_0(AllBinaryEventCircularPool__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N66453 = -1
+            DO
+                IF (NOT jfirst_N66453) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66453 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(AllBinaryEventCircularPool__uget_OBJECT_ARRAY((this)), (l_index), jm_getInstance_0((l_allBinaryEventObjectFactoryInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryEventCircularPool__m_initAllBinaryEventCircularPool_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

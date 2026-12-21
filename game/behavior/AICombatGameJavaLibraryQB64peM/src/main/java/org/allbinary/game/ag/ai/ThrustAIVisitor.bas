@@ -69,34 +69,34 @@ FUNCTION ThrustAIVisitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INT
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_anyType = p_anyType
-    DO
-        l_basicAI = l_anyType
-        jdis = jm_processKeyAI_1__hU((l_basicAI), Canvas__sget_UP)
-        IF (jexc <> 0) THEN
+        DO
+            l_basicAI = l_anyType
+            jdis = jm_processKeyAI_1__hU((l_basicAI), Canvas__sget_UP)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                ThrustAIVisitor__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(ThrustAIVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                ThrustAIVisitor__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             ThrustAIVisitor__m_visit_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(ThrustAIVisitor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_VISIT((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            ThrustAIVisitor__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ThrustAIVisitor__m_visit_1__pO = 0
+        ThrustAIVisitor__m_visit_1__pO = ThrustAIVisitor__uget_TRUE((this))
         EXIT FUNCTION
-    END IF
-    ThrustAIVisitor__m_visit_1__pO = ThrustAIVisitor__uget_TRUE((this))
-    EXIT FUNCTION
     ThrustAIVisitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

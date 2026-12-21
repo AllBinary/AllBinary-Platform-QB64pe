@@ -45,23 +45,23 @@ FUNCTION NoSound__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NoSound__s_getInstance_0&&
     jdis = NoSound__clinit
-    NoSound__s_getInstance_0 = NoSound__sget_instance
-    EXIT FUNCTION
+        NoSound__s_getInstance_0 = NoSound__sget_instance
+        EXIT FUNCTION
     NoSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoSound__init_0&& (this AS _INTEGER64)
-    jdis = Sound__init_1((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        NoSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoSound__initFields((this))
-    jdis = jm_setPlayerP_1__hU((this), NoPlayer__sget_NO_PLAYER)
-    IF (jexc <> 0) THEN
-        NoSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Sound__init_1((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            NoSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoSound__initFields((this))
+        jdis = jm_setPlayerP_1__hU((this), NoPlayer__sget_NO_PLAYER)
+        IF (jexc <> 0) THEN
+            NoSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
     NoSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

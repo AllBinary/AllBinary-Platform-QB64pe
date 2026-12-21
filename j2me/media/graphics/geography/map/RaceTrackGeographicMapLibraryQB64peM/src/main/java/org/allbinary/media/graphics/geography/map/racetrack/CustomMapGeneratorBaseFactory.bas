@@ -45,8 +45,8 @@ FUNCTION CustomMapGeneratorBaseFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CustomMapGeneratorBaseFactory__s_getInstance_0&&
     jdis = CustomMapGeneratorBaseFactory__clinit
-    CustomMapGeneratorBaseFactory__s_getInstance_0 = CustomMapGeneratorBaseFactory__sget_instance
-    EXIT FUNCTION
+        CustomMapGeneratorBaseFactory__s_getInstance_0 = CustomMapGeneratorBaseFactory__sget_instance
+        EXIT FUNCTION
     CustomMapGeneratorBaseFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,8 +75,8 @@ END FUNCTION
 FUNCTION CustomMapGeneratorBaseFactory__m_create_1__pO&& (this AS _INTEGER64, p_raceTrackGeographicMap AS _INTEGER64)
     DIM l_raceTrackGeographicMap AS _INTEGER64
     l_raceTrackGeographicMap = p_raceTrackGeographicMap
-    CustomMapGeneratorBaseFactory__m_create_1__pO = CustomMapGeneratorBase__new_0
-    EXIT FUNCTION
+        CustomMapGeneratorBaseFactory__m_create_1__pO = CustomMapGeneratorBase__new_0
+        EXIT FUNCTION
     CustomMapGeneratorBaseFactory__m_create_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

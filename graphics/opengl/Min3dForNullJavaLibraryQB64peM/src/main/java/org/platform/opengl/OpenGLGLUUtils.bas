@@ -52,8 +52,8 @@ FUNCTION OpenGLGLUUtils__new_0&&
 END FUNCTION
 FUNCTION OpenGLGLUUtils__s_getInstance_0&&
     jdis = OpenGLGLUUtils__clinit
-    OpenGLGLUUtils__s_getInstance_0 = OpenGLGLUUtils__sget_instance
-    EXIT FUNCTION
+        OpenGLGLUUtils__s_getInstance_0 = OpenGLGLUUtils__sget_instance
+        EXIT FUNCTION
     OpenGLGLUUtils__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,11 +62,11 @@ FUNCTION OpenGLGLUUtils__m_makeByteBuffer_2__pOZ&& (this AS _INTEGER64, p_bmp AS
     DIM l_flip AS _INTEGER64
     l_bmp = p_bmp
     l_flip = p_flip
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLGLUUtils__m_makeByteBuffer_2__pOZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLGLUUtils__m_makeByteBuffer_2__pOZ = 0
+            EXIT FUNCTION
+        END IF
     OpenGLGLUUtils__m_makeByteBuffer_2__pOZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,11 +87,11 @@ FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ&& (this AS _INTEGER64, p_gl A
     l_openGLESImage = p_openGLESImage
     l_border = p_border
     l_flip = p_flip
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
+            EXIT FUNCTION
+        END IF
     OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,11 +112,11 @@ FUNCTION OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ&& (this AS _INTEGER64, p_gl A
     l_bitmap = p_bitmap
     l_border = p_border
     l_flip = p_flip
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
+            EXIT FUNCTION
+        END IF
     OpenGLGLUUtils__m_texImage2D_8__pOSIIZOIZ = 0
     EXIT FUNCTION
 END FUNCTION

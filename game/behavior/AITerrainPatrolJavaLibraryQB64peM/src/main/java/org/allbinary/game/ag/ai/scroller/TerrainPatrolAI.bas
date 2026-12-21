@@ -53,22 +53,22 @@ FUNCTION TerrainPatrolAI__init_3&& (this AS _INTEGER64, p_hashtable AS _INTEGER6
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = PacePatrolAI__init_3((this), (l_hashtable), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TerrainPatrolAI__initFields((this))
-    jdis = jm_addListener_1__hO(TerrainEventHandler__s_getInstance_1__hO((l_ownerLayerInterface)), TerrainPatrolAI__uget_terrainEventListener((this)))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_onTerrainEvent_1__hU(TerrainPatrolAI__uget_terrainEventListener((this)), jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0, TerrainPatrolAI__uget_CLIFF((this))))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PacePatrolAI__init_3((this), (l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            TerrainPatrolAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TerrainPatrolAI__initFields((this))
+        jdis = jm_addListener_1__hO(TerrainEventHandler__s_getInstance_1__hO((l_ownerLayerInterface)), TerrainPatrolAI__uget_terrainEventListener((this)))
+        IF (jexc <> 0) THEN
+            TerrainPatrolAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_onTerrainEvent_1__hU(TerrainPatrolAI__uget_terrainEventListener((this)), jm_getNext_1__hO(TerrainEventCircularStaticPool__s_getInstance_0, TerrainPatrolAI__uget_CLIFF((this))))
+        IF (jexc <> 0) THEN
+            TerrainPatrolAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
     TerrainPatrolAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,16 +85,16 @@ FUNCTION TerrainPatrolAI__new_3&& (p_hashtable AS _INTEGER64, p_ownerLayerInterf
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TerrainPatrolAI__m_update_0&& (this AS _INTEGER64)
-    jdis = PacePatrolAI__m_update_0((this))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_changeDirectionIfCliffReached_0((this))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PacePatrolAI__m_update_0((this))
+        IF (jexc <> 0) THEN
+            TerrainPatrolAI__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_changeDirectionIfCliffReached_0((this))
+        IF (jexc <> 0) THEN
+            TerrainPatrolAI__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     TerrainPatrolAI__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,60 +102,61 @@ FUNCTION TerrainPatrolAI__m_changeDirectionIfCliffReached_0&& (this AS _INTEGER6
     DIM l_list AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71593 AS _INTEGER64
+    DIM jfirst_N71651 AS _INTEGER64
     DIM l_terrainEvent AS _INTEGER64
     DIM l_basicTerrainInfo AS _INTEGER64
     DIM l_angle AS _INTEGER64
-    l_list = jm_getList_0(TerrainPatrolAI__uget_terrainEventListener((this)))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__m_changeDirectionIfCliffReached_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_list))
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__m_changeDirectionIfCliffReached_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71593 = -1
-    DO
-        IF (NOT jfirst_N71593) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71593 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_terrainEvent = jm_removeAt_1__hI((l_list), (l_index))
+        l_list = jm_getList_0(TerrainPatrolAI__uget_terrainEventListener((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            TerrainPatrolAI__m_changeDirectionIfCliffReached_0 = 0
+            EXIT FUNCTION
         END IF
-        l_basicTerrainInfo = jm_getBasicTerrainInfo_0((l_terrainEvent))
+        l_size = jm_size_0((l_list))
         IF (jexc <> 0) THEN
-            EXIT DO
+            TerrainPatrolAI__m_changeDirectionIfCliffReached_0 = 0
+            EXIT FUNCTION
         END IF
-        l_angle = jm_getAngle_0((l_basicTerrainInfo))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_angle = TerrainPatrolAI__uget_DOWN((this))) THEN
-            jdis = jm_nextDirection_0((this))
+        
+            l_index = 0
+            jfirst_N71651 = -1
+            DO
+                IF (NOT jfirst_N71651) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71651 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_terrainEvent = jm_removeAt_1__hI((l_list), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            IF (jnot(TerrainPatrolAI__uget_isFollowLimitedByTerrain((this))) <> 0) THEN
-                jdis = jm_putF_3__hSOS(TerrainPatrolAI__uget_logUtil((this)), jr_str("Following Limited"), (this), jr_str("onTerrainEvent"))
+            l_basicTerrainInfo = jm_getBasicTerrainInfo_0((l_terrainEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_angle = jm_getAngle_0((l_basicTerrainInfo))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_angle = TerrainPatrolAI__uget_DOWN((this))) THEN
+                jdis = jm_nextDirection_0((this))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                jdis = TerrainPatrolAI__uset_isFollowLimitedByTerrain((this), 1)
+                IF (jnot(TerrainPatrolAI__uget_isFollowLimitedByTerrain((this))) <> 0) THEN
+                    jdis = jm_putF_3__hSOS(TerrainPatrolAI__uget_logUtil((this)), jr_str("Following Limited"), (this), jr_str("onTerrainEvent"))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = TerrainPatrolAI__uset_isFollowLimitedByTerrain((this), 1)
+                END IF
             END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            TerrainPatrolAI__m_changeDirectionIfCliffReached_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        TerrainPatrolAI__m_changeDirectionIfCliffReached_0 = 0
-        EXIT FUNCTION
-    END IF
     TerrainPatrolAI__m_changeDirectionIfCliffReached_0 = 0
     EXIT FUNCTION
 END FUNCTION

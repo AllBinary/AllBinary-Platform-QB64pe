@@ -52,8 +52,8 @@ FUNCTION NormalJ2MEGameInputMapping__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NormalJ2MEGameInputMapping__m_getDefault_0&& (this AS _INTEGER64)
-    NormalJ2MEGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(NormalJ2MEDefaultGameInputMapping__new_0)
-    EXIT FUNCTION
+        NormalJ2MEGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(NormalJ2MEDefaultGameInputMapping__new_0)
+        EXIT FUNCTION
     NormalJ2MEGameInputMapping__m_getDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION

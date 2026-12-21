@@ -79,63 +79,63 @@ FUNCTION RemoteHighScoresProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_r
     l_remoteHighScores = p_remoteHighScores
     l_abeClientInformation = p_abeClientInformation
     l_gameInfo = p_gameInfo
-    jdis = jm_putF_3__hSOS(RemoteHighScoresProcessor__uget_logUtil((this)), jr_str("Begin Remote HighScores Retrieval"), (this), jgetf_PROCESS(RemoteHighScoresProcessor__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_gameInfoData = GameInfoData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_hashtable = jm_toHashtable_0((l_abeClientInformation))
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putAll_2__hUO(HashtableUtil__s_getInstance_0, jm_toHashtable_0((l_gameInfo)), (l_hashtable))
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashtable), jgetf_SOFTWARE_INFORMATION((l_gameInfoData)), jm_toString_0(jm_getSoftwareInformation_0((l_remoteHighScores))))
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashtable), jgetf_ASCENDING((l_remoteHighScores)), jm_toString_0(jm_getAscending_0((l_remoteHighScores))))
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hUS((l_hashtable), jgetf_ORIENTATION((l_displayInfoSingleton)), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0, jm_isPortrait_0((l_displayInfoSingleton))))
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashtable), jgetf_GAME_CONFIGURATION(RemoteHighScoresData__s_getInstance_0), jm_toString_0(GameConfigurationCentral__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        RemoteHighScoresProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (XmlRpcAbeClient__sget_isOnline <> 0) THEN
-        l_resultHashtable = jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3((l_abeClientInformation), jr_str("highscoresservicessl.php"), jr_str("HighScoresService.process")), (l_hashtable), RemoteHighScoresProcessor__uget_noCrypt((this)))
+        jdis = jm_putF_3__hSOS(RemoteHighScoresProcessor__uget_logUtil((this)), jr_str("Begin Remote HighScores Retrieval"), (this), jgetf_PROCESS(RemoteHighScoresProcessor__uget_commonStrings((this))))
         IF (jexc <> 0) THEN
             RemoteHighScoresProcessor__m_process_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_update_1__hO((l_remoteHighScores), (l_resultHashtable))
+        l_gameInfoData = GameInfoData__s_getInstance_0
         IF (jexc <> 0) THEN
             RemoteHighScoresProcessor__m_process_3__pOOO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_hashtable = jm_toHashtable_0((l_abeClientInformation))
+        IF (jexc <> 0) THEN
+            RemoteHighScoresProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putAll_2__hUO(HashtableUtil__s_getInstance_0, jm_toHashtable_0((l_gameInfo)), (l_hashtable))
+        IF (jexc <> 0) THEN
+            RemoteHighScoresProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashtable), jgetf_SOFTWARE_INFORMATION((l_gameInfoData)), jm_toString_0(jm_getSoftwareInformation_0((l_remoteHighScores))))
+        IF (jexc <> 0) THEN
+            RemoteHighScoresProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashtable), jgetf_ASCENDING((l_remoteHighScores)), jm_toString_0(jm_getAscending_0((l_remoteHighScores))))
+        IF (jexc <> 0) THEN
+            RemoteHighScoresProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_displayInfoSingleton = DisplayInfoSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            RemoteHighScoresProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hUS((l_hashtable), jgetf_ORIENTATION((l_displayInfoSingleton)), jm_toStringb_1__hZ(BooleanFactory__s_getInstance_0, jm_isPortrait_0((l_displayInfoSingleton))))
+        IF (jexc <> 0) THEN
+            RemoteHighScoresProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashtable), jgetf_GAME_CONFIGURATION(RemoteHighScoresData__s_getInstance_0), jm_toString_0(GameConfigurationCentral__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            RemoteHighScoresProcessor__m_process_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        IF (XmlRpcAbeClient__sget_isOnline <> 0) THEN
+            l_resultHashtable = jm_get_2__hOO(XmlRpcRemoteHighScoresClient__new_3((l_abeClientInformation), jr_str("highscoresservicessl.php"), jr_str("HighScoresService.process")), (l_hashtable), RemoteHighScoresProcessor__uget_noCrypt((this)))
+            IF (jexc <> 0) THEN
+                RemoteHighScoresProcessor__m_process_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_update_1__hO((l_remoteHighScores), (l_resultHashtable))
+            IF (jexc <> 0) THEN
+                RemoteHighScoresProcessor__m_process_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     RemoteHighScoresProcessor__m_process_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

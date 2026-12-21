@@ -45,8 +45,8 @@ FUNCTION BasicMotionGesturesHandler__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicMotionGesturesHandler__s_getInstance_0&&
     jdis = BasicMotionGesturesHandler__clinit
-    BasicMotionGesturesHandler__s_getInstance_0 = BasicMotionGesturesHandler__sget_SINGLETON
-    EXIT FUNCTION
+        BasicMotionGesturesHandler__s_getInstance_0 = BasicMotionGesturesHandler__sget_SINGLETON
+        EXIT FUNCTION
     BasicMotionGesturesHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION BasicMotionGesturesHandler__m_process_2__pOO&& (this AS _INTEGER64, p_e
     DIM l_baseMotionGestureEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_baseMotionGestureEventListener = l_eventListenerInterface
-    jdis = jm_onMotionGestureEvent_1__hO((l_baseMotionGestureEventListener), (l_eventObject))
-    IF (jexc <> 0) THEN
-        BasicMotionGesturesHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_baseMotionGestureEventListener = l_eventListenerInterface
+        jdis = jm_onMotionGestureEvent_1__hO((l_baseMotionGestureEventListener), (l_eventObject))
+        IF (jexc <> 0) THEN
+            BasicMotionGesturesHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     BasicMotionGesturesHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

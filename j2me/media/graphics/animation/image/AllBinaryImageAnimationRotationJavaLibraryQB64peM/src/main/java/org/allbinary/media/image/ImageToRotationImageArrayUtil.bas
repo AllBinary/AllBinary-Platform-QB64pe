@@ -45,8 +45,8 @@ FUNCTION ImageToRotationImageArrayUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageToRotationImageArrayUtil__s_getInstance_0&&
     jdis = ImageToRotationImageArrayUtil__clinit
-    ImageToRotationImageArrayUtil__s_getInstance_0 = ImageToRotationImageArrayUtil__sget_instance
-    EXIT FUNCTION
+        ImageToRotationImageArrayUtil__s_getInstance_0 = ImageToRotationImageArrayUtil__sget_instance
+        EXIT FUNCTION
     ImageToRotationImageArrayUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,47 +80,48 @@ FUNCTION ImageToRotationImageArrayUtil__m_generate_3__pOII&& (this AS _INTEGER64
     DIM l_totalFrames AS _INTEGER64
     DIM l_imageArray AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70815 AS _INTEGER64
+    DIM jfirst_N70842 AS _INTEGER64
     l_image = p_image
     l_angleIncrement = p_angleIncrement
     l_totalAngle = p_totalAngle
-    l_imageRotationUtil = ImageRotationUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    l_totalFrames = jidiv((l_totalAngle), (l_angleIncrement))
-    l_imageArray = jr_newArray((l_totalFrames))
-    IF (jexc <> 0) THEN
-        ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_imageArray), 0, (l_image))
-    IF (jexc <> 0) THEN
-        ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 1
-    jfirst_N70815 = -1
-    DO
-        IF (NOT jfirst_N70815) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70815 = 0
-        IF (NOT (l_index < l_totalFrames)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset((l_imageArray), (l_index), jm_createRotatedImage_2__hOI((l_imageRotationUtil), (l_image), ji((l_index * l_angleIncrement))))
+        l_imageRotationUtil = ImageRotationUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+        l_totalFrames = jidiv((l_totalAngle), (l_angleIncrement))
+        l_imageArray = jr_newArray((l_totalFrames))
+        IF (jexc <> 0) THEN
+            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_imageArray), 0, (l_image))
+        IF (jexc <> 0) THEN
+            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 1
+            jfirst_N70842 = -1
+            DO
+                IF (NOT jfirst_N70842) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70842 = 0
+                IF (NOT (l_index < l_totalFrames)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset((l_imageArray), (l_index), jm_createRotatedImage_2__hOI((l_imageRotationUtil), (l_image), ji((l_index * l_angleIncrement))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        ImageToRotationImageArrayUtil__m_generate_3__pOII = l_imageArray
         EXIT FUNCTION
-    END IF
-    ImageToRotationImageArrayUtil__m_generate_3__pOII = l_imageArray
-    EXIT FUNCTION
     ImageToRotationImageArrayUtil__m_generate_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

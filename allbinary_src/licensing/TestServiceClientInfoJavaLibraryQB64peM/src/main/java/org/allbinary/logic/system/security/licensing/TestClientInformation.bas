@@ -31,12 +31,12 @@ FUNCTION TestClientInformation__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TestClientInformation__init_0&& (this AS _INTEGER64)
-    jdis = AbeClientInformation__init_4((this), jr_str("Test App Name"), jr_str("0.0.1"), jr_str("Test App Name 0.0.1"), jr_str("TA"))
-    IF (jexc <> 0) THEN
-        TestClientInformation__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TestClientInformation__initFields((this))
+        jdis = AbeClientInformation__init_4((this), jr_str("Test App Name"), jr_str("0.0.1"), jr_str("Test App Name 0.0.1"), jr_str("TA"))
+        IF (jexc <> 0) THEN
+            TestClientInformation__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TestClientInformation__initFields((this))
     TestClientInformation__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,8 +72,8 @@ FUNCTION DisposalUtil__new_0&&
 END FUNCTION
 FUNCTION DisposalUtil__s_getInstance_0&&
     jdis = DisposalUtil__clinit
-    DisposalUtil__s_getInstance_0 = DisposalUtil__sget_instance
-    EXIT FUNCTION
+        DisposalUtil__s_getInstance_0 = DisposalUtil__sget_instance
+        EXIT FUNCTION
     DisposalUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,37 +81,37 @@ FUNCTION DisposalUtil__m_disposeImage_1__pO&& (this AS _INTEGER64, p_image AS _I
     DIM l_image AS _INTEGER64
     DIM l_mutableImage AS _INTEGER64
     l_image = p_image
-    IF (l_image = 0) THEN
-        DisposalUtil__m_disposeImage_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isMutable_0((l_image)) <> 0) THEN
-        l_mutableImage = l_image
-        jdis = jm_disposeResource_1__hO((this), jm_getImage_0((l_mutableImage)))
-        IF (jexc <> 0) THEN
+        IF (l_image = 0) THEN
             DisposalUtil__m_disposeImage_1__pO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-    END IF
+        IF (jm_isMutable_0((l_image)) <> 0) THEN
+            l_mutableImage = l_image
+            jdis = jm_disposeResource_1__hO((this), jm_getImage_0((l_mutableImage)))
+            IF (jexc <> 0) THEN
+                DisposalUtil__m_disposeImage_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+        END IF
     DisposalUtil__m_disposeImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisposalUtil__m_disposeResource_1__pO&& (this AS _INTEGER64, p_resource AS _INTEGER64)
     DIM l_resource AS _INTEGER64
     l_resource = p_resource
-    IF (jnot(jm_isDisposed_0((l_resource))) <> 0) THEN
-        jdis = jr_println(jgetf_CLOSE(DisposalUtil__uget_commonStrings((this))))
-        IF (jexc <> 0) THEN
-            DisposalUtil__m_disposeResource_1__pO = 0
-            EXIT FUNCTION
+        IF (jnot(jm_isDisposed_0((l_resource))) <> 0) THEN
+            jdis = jr_println(jgetf_CLOSE(DisposalUtil__uget_commonStrings((this))))
+            IF (jexc <> 0) THEN
+                DisposalUtil__m_disposeResource_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_dispose_0((l_resource))
+            IF (jexc <> 0) THEN
+                DisposalUtil__m_disposeResource_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_dispose_0((l_resource))
-        IF (jexc <> 0) THEN
-            DisposalUtil__m_disposeResource_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     DisposalUtil__m_disposeResource_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

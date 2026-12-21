@@ -56,22 +56,22 @@ FUNCTION InputImageIOInterfaceFactory__s_getInstance_1__pO&& (p_imageType AS _IN
     DIM l_imageType AS _INTEGER64
     jdis = InputImageIOInterfaceFactory__clinit
     l_imageType = p_imageType
-    IF (l_imageType = InputImageType__sget_CAPTURE) THEN
-        InputImageIOInterfaceFactory__s_getInstance_1__pO = CapturedImageInputOutput__new_0
-        EXIT FUNCTION
-    ELSEIF (l_imageType = InputImageType__sget_COMPARISON) THEN
-        InputImageIOInterfaceFactory__s_getInstance_1__pO = ComparisonImageInputOutput__new_0
-        EXIT FUNCTION
-    ELSEIF (l_imageType = InputImageType__sget_MOTION) THEN
-        InputImageIOInterfaceFactory__s_getInstance_1__pO = MotionRectanglesImageInputOutput__new_0
-        EXIT FUNCTION
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_concat(jr_str("No ImageIOInterface for: "), jm_toString_0((l_imageType)))))
-        IF (jexc <> 0) THEN
-            InputImageIOInterfaceFactory__s_getInstance_1__pO = 0
+        IF (l_imageType = InputImageType__sget_CAPTURE) THEN
+            InputImageIOInterfaceFactory__s_getInstance_1__pO = CapturedImageInputOutput__new_0
             EXIT FUNCTION
+        ELSEIF (l_imageType = InputImageType__sget_COMPARISON) THEN
+            InputImageIOInterfaceFactory__s_getInstance_1__pO = ComparisonImageInputOutput__new_0
+            EXIT FUNCTION
+        ELSEIF (l_imageType = InputImageType__sget_MOTION) THEN
+            InputImageIOInterfaceFactory__s_getInstance_1__pO = MotionRectanglesImageInputOutput__new_0
+            EXIT FUNCTION
+        ELSE
+            jdis = jthrow(Exception__new_1(jr_concat(jr_str("No ImageIOInterface for: "), jm_toString_0((l_imageType)))))
+            IF (jexc <> 0) THEN
+                InputImageIOInterfaceFactory__s_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     InputImageIOInterfaceFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

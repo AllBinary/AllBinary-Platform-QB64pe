@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION InputFeature__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = Feature__init_1((this), (l_name))
-    IF (jexc <> 0) THEN
-        InputFeature__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = InputFeature__initFields((this))
+        jdis = Feature__init_1((this), (l_name))
+        IF (jexc <> 0) THEN
+            InputFeature__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = InputFeature__initFields((this))
     InputFeature__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

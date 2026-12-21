@@ -54,8 +54,8 @@ FUNCTION TransformDocumentFactory__new_0&&
 END FUNCTION
 FUNCTION TransformDocumentFactory__s_getInstance_0&&
     jdis = TransformDocumentFactory__clinit
-    TransformDocumentFactory__s_getInstance_0 = TransformDocument__new_0
-    EXIT FUNCTION
+        TransformDocumentFactory__s_getInstance_0 = TransformDocument__new_0
+        EXIT FUNCTION
     TransformDocumentFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

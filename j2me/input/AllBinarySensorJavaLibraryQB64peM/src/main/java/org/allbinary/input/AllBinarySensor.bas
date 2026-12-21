@@ -101,38 +101,38 @@ FUNCTION AllBinarySensor__s_setMax_1__pI&& (p_max AS _INTEGER64)
     DIM l_max AS _INTEGER64
     jdis = AllBinarySensor__clinit
     l_max = p_max
-    jdis = AllBinarySensor__sset_max((l_max))
+        jdis = AllBinarySensor__sset_max((l_max))
     AllBinarySensor__s_setMax_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySensor__s_getMax_0&&
     jdis = AllBinarySensor__clinit
-    AllBinarySensor__s_getMax_0 = AllBinarySensor__sget_max
-    EXIT FUNCTION
+        AllBinarySensor__s_getMax_0 = AllBinarySensor__sget_max
+        EXIT FUNCTION
     AllBinarySensor__s_getMax_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySensor__m_getId_0&& (this AS _INTEGER64)
-    AllBinarySensor__m_getId_0 = AllBinarySensor__s_getMax_0
-    EXIT FUNCTION
+        AllBinarySensor__m_getId_0 = AllBinarySensor__s_getMax_0
+        EXIT FUNCTION
     AllBinarySensor__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySensor__m_shutdown_0&& (this AS _INTEGER64)
-    jdis = jm_putF_3__hSOS(AllBinarySensor__uget_logUtil((this)), jgetf_START(AllBinarySensor__uget_commonStrings((this))), (this), jr_str("shutdown"))
-    IF (jexc <> 0) THEN
-        AllBinarySensor__m_shutdown_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(AllBinarySensor__uget_logUtil((this)), jgetf_START(AllBinarySensor__uget_commonStrings((this))), (this), jr_str("shutdown"))
+        IF (jexc <> 0) THEN
+            AllBinarySensor__m_shutdown_0 = 0
+            EXIT FUNCTION
+        END IF
     AllBinarySensor__m_shutdown_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinarySensor__m_onSensorChange_0&& (this AS _INTEGER64)
-    jdis = ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(AllBinarySensor__uget_commonStrings((this))), (this))
-    IF (jexc <> 0) THEN
-        AllBinarySensor__m_onSensorChange_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(AllBinarySensor__uget_commonStrings((this))), (this))
+        IF (jexc <> 0) THEN
+            AllBinarySensor__m_onSensorChange_0 = 0
+            EXIT FUNCTION
+        END IF
     AllBinarySensor__m_onSensorChange_0 = 0
     EXIT FUNCTION
 END FUNCTION

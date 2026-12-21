@@ -52,26 +52,26 @@ FUNCTION TestRemoteLogUtil__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TestRemoteLogUtil__initFields((this))
-    jdis = jm_init_2__hUS(Globals__s_getInstance_0, jm_getClassLoader_0(jr_classNameOf((this))), TestRemoteLogUtil__sget_PATH)
-    IF (jexc <> 0) THEN
-        TestRemoteLogUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TestRemoteLogUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TestRemoteLogUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_4__hSSSO((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("Test"), jr_str("TestClass"), Exception__new_1(jr_str("Pretend Exception")))
-    IF (jexc <> 0) THEN
-        TestRemoteLogUtil__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_init_2__hUS(Globals__s_getInstance_0, jm_getClassLoader_0(jr_classNameOf((this))), TestRemoteLogUtil__sget_PATH)
+        IF (jexc <> 0) THEN
+            TestRemoteLogUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TestRemoteLogUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TestRemoteLogUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_4__hSSSO((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), jr_str("Test"), jr_str("TestClass"), Exception__new_1(jr_str("Pretend Exception")))
+        IF (jexc <> 0) THEN
+            TestRemoteLogUtil__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TestRemoteLogUtil__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,11 +91,11 @@ FUNCTION TestRemoteLogUtil__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_args AS _INTEGER64
     jdis = TestRemoteLogUtil__clinit
     l_args = p_args
-    jdis = TestRemoteLogUtil__new_0
-    IF (jexc <> 0) THEN
-        TestRemoteLogUtil__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TestRemoteLogUtil__new_0
+        IF (jexc <> 0) THEN
+            TestRemoteLogUtil__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
     TestRemoteLogUtil__s_main_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

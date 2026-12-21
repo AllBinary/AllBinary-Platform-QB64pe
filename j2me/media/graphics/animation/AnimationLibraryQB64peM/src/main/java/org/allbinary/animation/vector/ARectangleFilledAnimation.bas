@@ -18,12 +18,12 @@ FUNCTION ARectangleFilledAnimation__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ARectangleFilledAnimation__init_0&& (this AS _INTEGER64)
-    jdis = RectangleFilledAnimation__init_3((this), 0, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        ARectangleFilledAnimation__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ARectangleFilledAnimation__initFields((this))
+        jdis = RectangleFilledAnimation__init_3((this), 0, 0, jgetf_BLACK(BasicColorFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            ARectangleFilledAnimation__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ARectangleFilledAnimation__initFields((this))
     ARectangleFilledAnimation__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -50,11 +50,11 @@ FUNCTION ARectangleFilledAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_g
     l_graphics = p_graphics
     l_unusedX = p_unusedX
     l_unusedY = p_unusedY
-    jdis = RectangleFilledAnimation__m_paintXY_3__hOII((this), (l_graphics), ARectangleFilledAnimation__uget_x((this)), ARectangleFilledAnimation__uget_y((this)))
-    IF (jexc <> 0) THEN
-        ARectangleFilledAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RectangleFilledAnimation__m_paintXY_3__hOII((this), (l_graphics), ARectangleFilledAnimation__uget_x((this)), ARectangleFilledAnimation__uget_y((this)))
+        IF (jexc <> 0) THEN
+            ARectangleFilledAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     ARectangleFilledAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

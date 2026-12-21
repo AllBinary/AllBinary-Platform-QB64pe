@@ -72,21 +72,21 @@ FUNCTION GameDifficultyFactory__new_0&&
 END FUNCTION
 FUNCTION GameDifficultyFactory__s_getInstance_0&&
     jdis = GameDifficultyFactory__clinit
-    GameDifficultyFactory__s_getInstance_0 = GameDifficultyFactory__sget_instance
-    EXIT FUNCTION
+        GameDifficultyFactory__s_getInstance_0 = GameDifficultyFactory__sget_instance
+        EXIT FUNCTION
     GameDifficultyFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameDifficultyFactory__m_setLevel_1__pI&& (this AS _INTEGER64, p_level AS _INTEGER64)
     DIM l_level AS _INTEGER64
     l_level = p_level
-    jdis = GameDifficultyFactory__uset_level((this), (l_level))
+        jdis = GameDifficultyFactory__uset_level((this), (l_level))
     GameDifficultyFactory__m_setLevel_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameDifficultyFactory__m_getLevel_0&& (this AS _INTEGER64)
-    GameDifficultyFactory__m_getLevel_0 = GameDifficultyFactory__uget_level((this))
-    EXIT FUNCTION
+        GameDifficultyFactory__m_getLevel_0 = GameDifficultyFactory__uget_level((this))
+        EXIT FUNCTION
     GameDifficultyFactory__m_getLevel_0 = 0
     EXIT FUNCTION
 END FUNCTION

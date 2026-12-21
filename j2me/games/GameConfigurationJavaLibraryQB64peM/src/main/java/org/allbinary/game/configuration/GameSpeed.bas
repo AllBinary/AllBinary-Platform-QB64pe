@@ -66,32 +66,32 @@ FUNCTION GameSpeed__new_0&&
 END FUNCTION
 FUNCTION GameSpeed__m_getSpeed_0&& (this AS _INTEGER64)
     DIM l_speedGameConfiguration AS _INTEGER64
-    l_speedGameConfiguration = jgetf_SPEED(GameConfigurationCentral__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameSpeed__m_getSpeed_0 = 0
+        l_speedGameConfiguration = jgetf_SPEED(GameConfigurationCentral__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameSpeed__m_getSpeed_0 = 0
+            EXIT FUNCTION
+        END IF
+        GameSpeed__m_getSpeed_0 = (ji((ji((jm_intValue_0(jm_getMaxValue_0((l_speedGameConfiguration))) - jm_intValue_0(jm_getValue_0((l_speedGameConfiguration))))) + 1)))
         EXIT FUNCTION
-    END IF
-    GameSpeed__m_getSpeed_0 = (ji((ji((jm_intValue_0(jm_getMaxValue_0((l_speedGameConfiguration))) - jm_intValue_0(jm_getValue_0((l_speedGameConfiguration))))) + 1)))
-    EXIT FUNCTION
     GameSpeed__m_getSpeed_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameSpeed__m_getDelay_0&& (this AS _INTEGER64)
     DIM l_speedGameConfiguration AS _INTEGER64
-    l_speedGameConfiguration = jgetf_SPEED(GameConfigurationCentral__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameSpeed__m_getDelay_0 = 0
+        l_speedGameConfiguration = jgetf_SPEED(GameConfigurationCentral__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameSpeed__m_getDelay_0 = 0
+            EXIT FUNCTION
+        END IF
+        GameSpeed__m_getDelay_0 = ji((19 * (ji((jm_intValue_0(jm_getMaxValue_0((l_speedGameConfiguration))) - jm_intValue_0(jm_getValue_0((l_speedGameConfiguration))))))))
         EXIT FUNCTION
-    END IF
-    GameSpeed__m_getDelay_0 = ji((19 * (ji((jm_intValue_0(jm_getMaxValue_0((l_speedGameConfiguration))) - jm_intValue_0(jm_getValue_0((l_speedGameConfiguration))))))))
-    EXIT FUNCTION
     GameSpeed__m_getDelay_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameSpeed__s_getInstance_0&&
     jdis = GameSpeed__clinit
-    GameSpeed__s_getInstance_0 = GameSpeed__sget_instance
-    EXIT FUNCTION
+        GameSpeed__s_getInstance_0 = GameSpeed__sget_instance
+        EXIT FUNCTION
     GameSpeed__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -35,7 +35,7 @@ FUNCTION SimpleGeographicMapCellPositionFactory__clinit&&
     END IF
     SimpleGeographicMapCellPositionFactory__sinit = 1
     jdis = Object__clinit
-    SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition__new_6(((-1)), ((-1)), ((-1)), ((-1)), ((-1)), ((-1)))
+    SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION = GeographicMapCellPosition__new_6((-1), (-1), (-1), (-1), (-1), (-1))
     SimpleGeographicMapCellPositionFactory__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,8 +79,8 @@ FUNCTION SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII&& (th
     l_rows = p_rows
     l_width = p_width
     l_height = p_height
-    SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = GeographicMapCellPosition__new_6((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height))
-    EXIT FUNCTION
+        SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = GeographicMapCellPosition__new_6((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height))
+        EXIT FUNCTION
     SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
     EXIT FUNCTION
 END FUNCTION

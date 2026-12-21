@@ -61,38 +61,38 @@ FUNCTION RandomTranslation__s_getInstance_2__pOI&& (p_vector AS _INTEGER64, p_ho
     jdis = RandomTranslation__clinit
     l_vector = p_vector
     l_howMuch = p_howMuch
-    l_myRandomFactory = MyRandomFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        RandomTranslation__s_getInstance_2__pOI = 0
+        l_myRandomFactory = MyRandomFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            RandomTranslation__s_getInstance_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        l_x = ji((0 - jm_getNextInt_1__hI((l_myRandomFactory), (l_howMuch))))
+        IF (jexc <> 0) THEN
+            RandomTranslation__s_getInstance_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        l_y = jm_getNextInt_1__hI((l_myRandomFactory), (l_howMuch))
+        IF (jexc <> 0) THEN
+            RandomTranslation__s_getInstance_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        l_graphicsPipe = BasicGraphicsPipeline__new_1((l_vector))
+        IF (jexc <> 0) THEN
+            RandomTranslation__s_getInstance_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_createMatrix_0((l_graphicsPipe))
+        IF (jexc <> 0) THEN
+            RandomTranslation__s_getInstance_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_translate_2__hII((l_graphicsPipe), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            RandomTranslation__s_getInstance_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        RandomTranslation__s_getInstance_2__pOI = jm_getMatrix_0((l_graphicsPipe))
         EXIT FUNCTION
-    END IF
-    l_x = ji((0 - jm_getNextInt_1__hI((l_myRandomFactory), (l_howMuch))))
-    IF (jexc <> 0) THEN
-        RandomTranslation__s_getInstance_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    l_y = jm_getNextInt_1__hI((l_myRandomFactory), (l_howMuch))
-    IF (jexc <> 0) THEN
-        RandomTranslation__s_getInstance_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    l_graphicsPipe = BasicGraphicsPipeline__new_1((l_vector))
-    IF (jexc <> 0) THEN
-        RandomTranslation__s_getInstance_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_createMatrix_0((l_graphicsPipe))
-    IF (jexc <> 0) THEN
-        RandomTranslation__s_getInstance_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_translate_2__hII((l_graphicsPipe), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        RandomTranslation__s_getInstance_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    RandomTranslation__s_getInstance_2__pOI = jm_getMatrix_0((l_graphicsPipe))
-    EXIT FUNCTION
     RandomTranslation__s_getInstance_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION

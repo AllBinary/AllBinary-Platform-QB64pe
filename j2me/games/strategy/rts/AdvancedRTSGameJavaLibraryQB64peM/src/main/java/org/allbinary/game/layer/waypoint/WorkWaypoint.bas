@@ -46,12 +46,12 @@ END FUNCTION
 FUNCTION WorkWaypoint__init_1&& (this AS _INTEGER64, p_ownerLayer AS _INTEGER64)
     DIM l_ownerLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
-    jdis = Waypoint__init_2((this), (l_ownerLayer), WorkSound__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        WorkWaypoint__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = WorkWaypoint__initFields((this))
+        jdis = Waypoint__init_2((this), (l_ownerLayer), WorkSound__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            WorkWaypoint__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = WorkWaypoint__initFields((this))
     WorkWaypoint__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,114 +75,115 @@ FUNCTION WorkWaypoint__m_visit_1__pO&& (this AS _INTEGER64, p_unitLayer AS _INTE
     DIM l_geologicalGeographicMapCellPosition AS _INTEGER64
     DIM l_geologicalResource AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79331 AS _INTEGER64
+    DIM jfirst_N79346 AS _INTEGER64
     DIM l_maxResourceLoad AS _INTEGER64
     DIM l_waypointInfoHudPaintable AS _INTEGER64
     DIM l_unitWaypointBehavior AS _INTEGER64
     DIM l_rtsLayer AS _INTEGER64
     l_unitLayer = p_unitLayer
-    IF (jr_aget(jm_getGroupInterface_0((l_unitLayer)), 0) <> jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer((this))), 0)) THEN
-        WorkWaypoint__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0(jm_getConnectedWaypointList_0((this)))
-    IF (jexc <> 0) THEN
-        WorkWaypoint__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_size > 0) THEN
-        l_occupyList = jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer((this))))
+        IF (jr_aget(jm_getGroupInterface_0((l_unitLayer)), 0) <> jr_aget(jm_getGroupInterface_0(WorkWaypoint__uget_ownerLayer((this))), 0)) THEN
+            WorkWaypoint__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jm_size_0(jm_getConnectedWaypointList_0((this)))
         IF (jexc <> 0) THEN
             WorkWaypoint__m_visit_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_outOfResources = 1
-        l_geologicalGeographicMapCellPosition = 0
-        l_geologicalResource = 0
-        l_index = jm_size_0((l_occupyList))
-        jfirst_N79331 = -1
-        DO
-            jfirst_N79331 = 0
-            IF (NOT (jr_predec(l_index) >= 0)) THEN
-                EXIT DO
-            END IF
-            l_geologicalGeographicMapCellPosition = jm_get_1__hI((l_occupyList), (l_index))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_geologicalResource = jm_getGeologicalResource_0((l_geologicalGeographicMapCellPosition))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (jm_getTotal_0((l_geologicalResource)) >= 1) THEN
-                l_outOfResources = 0
-                l_maxResourceLoad = jm_getMaxResourceLoad_0((l_unitLayer))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_removeAt_1((l_geologicalResource), (l_maxResourceLoad))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_setLoad_1__hI((l_unitLayer), (l_maxResourceLoad))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            WorkWaypoint__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        l_waypointInfoHudPaintable = jm_getHudPaintable_0(WorkWaypoint__uget_ownerLayer((this)))
-        IF (jexc <> 0) THEN
-            WorkWaypoint__m_visit_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        IF (WorkWaypoint__uget_ownerLayer((this)) = jm_getRtsLayer_0((l_waypointInfoHudPaintable))) THEN
-            jdis = jm_updateSelectionInfo_0((l_waypointInfoHudPaintable))
+        IF (l_size > 0) THEN
+            l_occupyList = jm_getOccupyingGeographicMapCellPositionList_0(jm_getGeographicMapCellPositionArea_0(WorkWaypoint__uget_ownerLayer((this))))
             IF (jexc <> 0) THEN
                 WorkWaypoint__m_visit_1__pO = 0
                 EXIT FUNCTION
             END IF
-        END IF
-        IF (jnot((l_outOfResources)) <> 0) THEN
-            l_unitWaypointBehavior = jm_getWaypointBehavior_0((l_unitLayer))
-            IF (jexc <> 0) THEN
-                WorkWaypoint__m_visit_1__pO = 0
-                EXIT FUNCTION
-            END IF
-            l_rtsLayer = 0
-            DO WHILE (jm_size_0(jm_getConnectedWaypointList_0((this))) > 0)
-                l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0((this)), 0)
+            l_outOfResources = 1
+            l_geologicalGeographicMapCellPosition = 0
+            l_geologicalResource = 0
+            
+                l_index = jm_size_0((l_occupyList))
+                jfirst_N79346 = -1
+                DO
+                    jfirst_N79346 = 0
+                    IF (NOT (jr_predec(l_index) >= 0)) THEN
+                        EXIT DO
+                    END IF
+                l_geologicalGeographicMapCellPosition = jm_get_1__hI((l_occupyList), (l_index))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
-                IF (jm_isDestroyed_0((l_rtsLayer)) <> 0) THEN
-                    jdis = jm_remove_1__hO(jm_getConnectedWaypointList_0((this)), (l_rtsLayer))
+                l_geologicalResource = jm_getGeologicalResource_0((l_geologicalGeographicMapCellPosition))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (jm_getTotal_0((l_geologicalResource)) >= 1) THEN
+                    l_outOfResources = 0
+                    l_maxResourceLoad = jm_getMaxResourceLoad_0((l_unitLayer))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                ELSE
-                    jdis = jm_insertWaypoint_2__hIO((l_unitWaypointBehavior), 0, (l_rtsLayer))
+                    jdis = jm_removeAt_1((l_geologicalResource), (l_maxResourceLoad))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    EXIT DO
+                    jdis = jm_setLoad_1__hI((l_unitLayer), (l_maxResourceLoad))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
                 END IF
-            LOOP
+                LOOP
             IF (jexc <> 0) THEN
                 WorkWaypoint__m_visit_1__pO = 0
                 EXIT FUNCTION
             END IF
+            l_waypointInfoHudPaintable = jm_getHudPaintable_0(WorkWaypoint__uget_ownerLayer((this)))
+            IF (jexc <> 0) THEN
+                WorkWaypoint__m_visit_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            IF (WorkWaypoint__uget_ownerLayer((this)) = jm_getRtsLayer_0((l_waypointInfoHudPaintable))) THEN
+                jdis = jm_updateSelectionInfo_0((l_waypointInfoHudPaintable))
+                IF (jexc <> 0) THEN
+                    WorkWaypoint__m_visit_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            IF (jnot((l_outOfResources)) <> 0) THEN
+                l_unitWaypointBehavior = jm_getWaypointBehavior_0((l_unitLayer))
+                IF (jexc <> 0) THEN
+                    WorkWaypoint__m_visit_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+                l_rtsLayer = 0
+                DO WHILE (jm_size_0(jm_getConnectedWaypointList_0((this))) > 0)
+                    l_rtsLayer = jm_get_1__hI(jm_getConnectedWaypointList_0((this)), 0)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    IF (jm_isDestroyed_0((l_rtsLayer)) <> 0) THEN
+                        jdis = jm_remove_1__hO(jm_getConnectedWaypointList_0((this)), (l_rtsLayer))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                    ELSE
+                        jdis = jm_insertWaypoint_2__hIO((l_unitWaypointBehavior), 0, (l_rtsLayer))
+                        IF (jexc <> 0) THEN
+                            EXIT DO
+                        END IF
+                        EXIT DO
+                    END IF
+                LOOP
+                IF (jexc <> 0) THEN
+                    WorkWaypoint__m_visit_1__pO = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
         END IF
-    END IF
     WorkWaypoint__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkWaypoint__m_getType_0&& (this AS _INTEGER64)
-    WorkWaypoint__m_getType_0 = 2
-    EXIT FUNCTION
+        WorkWaypoint__m_getType_0 = 2
+        EXIT FUNCTION
     WorkWaypoint__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION

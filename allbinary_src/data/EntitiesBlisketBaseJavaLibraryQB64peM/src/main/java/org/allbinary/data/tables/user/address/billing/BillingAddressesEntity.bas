@@ -39,17 +39,17 @@ END FUNCTION
 FUNCTION BillingAddressesEntity__init_1&& (this AS _INTEGER64, p_userName AS _INTEGER64)
     DIM l_userName AS _INTEGER64
     l_userName = p_userName
-    jdis = StreetAddressesEntity__init_1((this), (l_userName))
-    IF (jexc <> 0) THEN
-        BillingAddressesEntity__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BillingAddressesEntity__initFields((this))
-    jdis = BillingAddressesEntity__u_setTableName_1__hS((this), BillingAddressesEntity__uget_TABLENAME((this)))
-    IF (jexc <> 0) THEN
-        BillingAddressesEntity__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = StreetAddressesEntity__init_1((this), (l_userName))
+        IF (jexc <> 0) THEN
+            BillingAddressesEntity__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BillingAddressesEntity__initFields((this))
+        jdis = BillingAddressesEntity__u_setTableName_1__hS((this), BillingAddressesEntity__uget_TABLENAME((this)))
+        IF (jexc <> 0) THEN
+            BillingAddressesEntity__init_1 = 0
+            EXIT FUNCTION
+        END IF
     BillingAddressesEntity__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

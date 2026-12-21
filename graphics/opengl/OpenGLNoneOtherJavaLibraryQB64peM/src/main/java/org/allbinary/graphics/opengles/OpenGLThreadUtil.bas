@@ -52,8 +52,8 @@ FUNCTION OpenGLThreadUtil__new_0&&
 END FUNCTION
 FUNCTION OpenGLThreadUtil__s_getInstance_0&&
     jdis = OpenGLThreadUtil__clinit
-    OpenGLThreadUtil__s_getInstance_0 = OpenGLThreadUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLThreadUtil__s_getInstance_0 = OpenGLThreadUtil__sget_instance
+        EXIT FUNCTION
     OpenGLThreadUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

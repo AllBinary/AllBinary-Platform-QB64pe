@@ -38,13 +38,13 @@ FUNCTION ArrayAI__init_3&& (this AS _INTEGER64, p_artificialIntelligenceInterfac
     l_artificialIntelligenceInterface = p_artificialIntelligenceInterface
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        ArrayAI__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ArrayAI__initFields((this))
-    jdis = ArrayAI__uset_artificialIntelligenceInterfaceArray((this), (l_artificialIntelligenceInterface))
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            ArrayAI__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ArrayAI__initFields((this))
+        jdis = ArrayAI__uset_artificialIntelligenceInterfaceArray((this), (l_artificialIntelligenceInterface))
     ArrayAI__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,34 +64,35 @@ FUNCTION ArrayAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManag
     DIM l_allBinaryLayerManager AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70194 AS _INTEGER64
+    DIM jfirst_N70209 AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_size = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)))
-    l_index = 0
-    jfirst_N70194 = -1
-    DO
-        IF (NOT jfirst_N70194) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70194 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_processAI_1__hO(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)), (l_index)), (l_allBinaryLayerManager))
+        l_size = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)))
+        
+            l_index = 0
+            jfirst_N70209 = -1
+            DO
+                IF (NOT jfirst_N70209) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70209 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_processAI_1__hO(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray((this)), (l_index)), (l_allBinaryLayerManager))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ArrayAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ArrayAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
     ArrayAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ArrayAI__m_getArtificialIntelligenceInterface_0&& (this AS _INTEGER64)
-    ArrayAI__m_getArtificialIntelligenceInterface_0 = ArrayAI__uget_artificialIntelligenceInterfaceArray((this))
-    EXIT FUNCTION
+        ArrayAI__m_getArtificialIntelligenceInterface_0 = ArrayAI__uget_artificialIntelligenceInterfaceArray((this))
+        EXIT FUNCTION
     ArrayAI__m_getArtificialIntelligenceInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

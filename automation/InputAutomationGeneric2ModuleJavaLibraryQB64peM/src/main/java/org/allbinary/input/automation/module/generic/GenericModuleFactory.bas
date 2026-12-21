@@ -44,12 +44,12 @@ FUNCTION GenericModuleFactory__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericModuleFactory__init_0&& (this AS _INTEGER64)
-    jdis = AbstractInputAutomationFactory__init_2((this), GenericModuleFactory__uget_NAME((this)), GenericModuleConfigurationJPanel__new_0)
-    IF (jexc <> 0) THEN
-        GenericModuleFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GenericModuleFactory__initFields((this))
+        jdis = AbstractInputAutomationFactory__init_2((this), GenericModuleFactory__uget_NAME((this)), GenericModuleConfigurationJPanel__new_0)
+        IF (jexc <> 0) THEN
+            GenericModuleFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GenericModuleFactory__initFields((this))
     GenericModuleFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,18 +68,18 @@ END FUNCTION
 FUNCTION GenericModuleFactory__m_getInstance_0&& (this AS _INTEGER64)
     DIM l_genericProfile AS _INTEGER64
     DIM l_inputAutomationActionInterface AS _INTEGER64
-    l_genericProfile = jm_getSelectedGenericProfile_0((jm_getConfigurationJPanel_0((this))))
-    IF (jexc <> 0) THEN
-        GenericModuleFactory__m_getInstance_0 = 0
+        l_genericProfile = jm_getSelectedGenericProfile_0((jm_getConfigurationJPanel_0((this))))
+        IF (jexc <> 0) THEN
+            GenericModuleFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_inputAutomationActionInterface = GenericInputAutomationAction__new_0
+        IF (jexc <> 0) THEN
+            GenericModuleFactory__m_getInstance_0 = 0
+            EXIT FUNCTION
+        END IF
+        GenericModuleFactory__m_getInstance_0 = GenericInputAutomationWorker__new_4((l_inputAutomationActionInterface), (l_genericProfile), NoMotionRectangleConstraints__new_0, NoImageComparatorConstraints__new_0)
         EXIT FUNCTION
-    END IF
-    l_inputAutomationActionInterface = GenericInputAutomationAction__new_0
-    IF (jexc <> 0) THEN
-        GenericModuleFactory__m_getInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    GenericModuleFactory__m_getInstance_0 = GenericInputAutomationWorker__new_4((l_inputAutomationActionInterface), (l_genericProfile), NoMotionRectangleConstraints__new_0, NoImageComparatorConstraints__new_0)
-    EXIT FUNCTION
     GenericModuleFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -51,8 +51,8 @@ FUNCTION BasicOptionItemsEntityFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicOptionItemsEntityFactory__s_getInstance_0&&
     jdis = BasicOptionItemsEntityFactory__clinit
-    BasicOptionItemsEntityFactory__s_getInstance_0 = BasicOptionItemsEntityFactory__sget_instance
-    EXIT FUNCTION
+        BasicOptionItemsEntityFactory__s_getInstance_0 = BasicOptionItemsEntityFactory__sget_instance
+        EXIT FUNCTION
     BasicOptionItemsEntityFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,33 +81,33 @@ END FUNCTION
 FUNCTION BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = BasicOptionItemsEntity__new_0
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
+        DO
+            BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = BasicOptionItemsEntity__new_0
             EXIT FUNCTION
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(BasicOptionItemsEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(BasicOptionItemsEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     BasicOptionItemsEntityFactory__m_getBasicOptionItemsEntityInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

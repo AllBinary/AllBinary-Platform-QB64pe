@@ -51,8 +51,8 @@ FUNCTION ExceptionUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ExceptionUtil__s_getInstance_0&&
     jdis = ExceptionUtil__clinit
-    ExceptionUtil__s_getInstance_0 = ExceptionUtil__sget_instance
-    EXIT FUNCTION
+        ExceptionUtil__s_getInstance_0 = ExceptionUtil__sget_instance
+        EXIT FUNCTION
     ExceptionUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,11 +81,11 @@ END FUNCTION
 FUNCTION ExceptionUtil__m_getStackTrace_1__pO&& (this AS _INTEGER64, p_e AS _INTEGER64)
     DIM l_e AS _INTEGER64
     l_e = p_e
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ExceptionUtil__m_getStackTrace_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ExceptionUtil__m_getStackTrace_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ExceptionUtil__m_getStackTrace_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

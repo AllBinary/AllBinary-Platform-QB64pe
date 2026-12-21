@@ -66,8 +66,8 @@ FUNCTION LicenseStupidTimerFactory__new_0&&
 END FUNCTION
 FUNCTION LicenseStupidTimerFactory__s_getInstance_0&&
     jdis = LicenseStupidTimerFactory__clinit
-    LicenseStupidTimerFactory__s_getInstance_0 = LicenseStupidTimerFactory__sget_instance
-    EXIT FUNCTION
+        LicenseStupidTimerFactory__s_getInstance_0 = LicenseStupidTimerFactory__sget_instance
+        EXIT FUNCTION
     LicenseStupidTimerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -41,46 +41,46 @@ FUNCTION BufferedImagePoolSingleton__clinit&&
     BufferedImagePoolSingleton__sinit = 1
     jdis = Object__clinit
     BufferedImagePoolSingleton__sv_poolInterface = 0
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BufferedImagePoolSingleton__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BufferedImagePoolSingleton__clinit = 0
-        EXIT FUNCTION
-    END IF
-    l_STATIC_BLOCK = jr_str("Static Block")
-    l_instance = jr_str("BufferedImagePoolSingleton")
-    DO
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = BufferedImagePoolSingleton__sset_poolInterface(PoolInterfaceFactory__s_getInstance_3__hOUU(BufferedImageCacheableFactory__new_0, jgetf_VECTOR_POOL(PoolTypeFactory__s_getInstance_0), jgetf_MAX_TIME_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             BufferedImagePoolSingleton__clinit = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        BufferedImagePoolSingleton__clinit = 0
-        EXIT FUNCTION
-    END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            BufferedImagePoolSingleton__clinit = 0
+            EXIT FUNCTION
+        END IF
+        l_STATIC_BLOCK = jr_str("Static Block")
+        l_instance = jr_str("BufferedImagePoolSingleton")
+        DO
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_START((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = BufferedImagePoolSingleton__sset_poolInterface(PoolInterfaceFactory__s_getInstance_3__hOUU(BufferedImageCacheableFactory__new_0, jgetf_VECTOR_POOL(PoolTypeFactory__s_getInstance_0), jgetf_MAX_TIME_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSSS((l_logUtil), jgetf_END((l_commonStrings)), (l_instance), (l_STATIC_BLOCK))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSSSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (l_instance), (l_STATIC_BLOCK), (l_e))
+            IF (jexc <> 0) THEN
+                BufferedImagePoolSingleton__clinit = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            BufferedImagePoolSingleton__clinit = 0
+            EXIT FUNCTION
+        END IF
     BufferedImagePoolSingleton__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -112,8 +112,8 @@ FUNCTION BufferedImagePoolSingleton__new_0&&
 END FUNCTION
 FUNCTION BufferedImagePoolSingleton__s_getInstance_0&&
     jdis = BufferedImagePoolSingleton__clinit
-    BufferedImagePoolSingleton__s_getInstance_0 = BufferedImagePoolSingleton__sget_poolInterface
-    EXIT FUNCTION
+        BufferedImagePoolSingleton__s_getInstance_0 = BufferedImagePoolSingleton__sget_poolInterface
+        EXIT FUNCTION
     BufferedImagePoolSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION AlphaBaseProcessor__new_0&&
 END FUNCTION
 FUNCTION AlphaBaseProcessor__s_getInstance_0&&
     jdis = AlphaBaseProcessor__clinit
-    AlphaBaseProcessor__s_getInstance_0 = AlphaBaseProcessor__sget_instance
-    EXIT FUNCTION
+        AlphaBaseProcessor__s_getInstance_0 = AlphaBaseProcessor__sget_instance
+        EXIT FUNCTION
     AlphaBaseProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

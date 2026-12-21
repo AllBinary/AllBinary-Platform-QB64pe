@@ -54,11 +54,11 @@ END FUNCTION
 FUNCTION MotionInputMappingEventListener__m_onEvent_1__pO&& (this AS _INTEGER64, p_eventObject AS _INTEGER64)
     DIM l_eventObject AS _INTEGER64
     l_eventObject = p_eventObject
-    jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
-    IF (jexc <> 0) THEN
-        MotionInputMappingEventListener__m_onEvent_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0), (this))
+        IF (jexc <> 0) THEN
+            MotionInputMappingEventListener__m_onEvent_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MotionInputMappingEventListener__m_onEvent_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION TouchButtonFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonFactory__s_getInstance_0&&
     jdis = TouchButtonFactory__clinit
-    TouchButtonFactory__s_getInstance_0 = TouchButtonFactory__sget_SINGLETON
-    EXIT FUNCTION
+        TouchButtonFactory__s_getInstance_0 = TouchButtonFactory__sget_SINGLETON
+        EXIT FUNCTION
     TouchButtonFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,12 +94,12 @@ FUNCTION TouchButtonFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonFactory__m_defaultList_0&& (this AS _INTEGER64)
-    jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_LIST((this)))
-    jdis = jm_toggle_2__hZO((this), 0, TouchButtonFactory__uget_LIST((this)))
-    IF (jexc <> 0) THEN
-        TouchButtonFactory__m_defaultList_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_LIST((this)))
+        jdis = jm_toggle_2__hZO((this), 0, TouchButtonFactory__uget_LIST((this)))
+        IF (jexc <> 0) THEN
+            TouchButtonFactory__m_defaultList_0 = 0
+            EXIT FUNCTION
+        END IF
     TouchButtonFactory__m_defaultList_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,44 +108,44 @@ FUNCTION TouchButtonFactory__m_toggle_2__pZO&& (this AS _INTEGER64, p_save AS _I
     DIM l_list AS _INTEGER64
     l_save = p_save
     l_list = p_list
-    IF (l_list <> jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)) THEN
-        jdis = TouchButtonFactory__uset_savedList((this), (l_list))
-        IF (jnot(TouchButtonFactory__uget_saved((this))) <> 0) THEN
-            jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_savedList((this)))
-        END IF
-    ELSE
-        IF (l_save <> 0) THEN
+        IF (l_list <> jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0)) THEN
+            jdis = TouchButtonFactory__uset_savedList((this), (l_list))
             IF (jnot(TouchButtonFactory__uget_saved((this))) <> 0) THEN
-                jdis = TouchButtonFactory__uset_saved((this), 1)
-                jdis = TouchButtonFactory__uset_savedList((this), TouchButtonFactory__uget_list((this)))
-                jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_LIST((this)))
-            ELSE
+                jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_savedList((this)))
             END IF
         ELSE
-            jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_savedList((this)))
-            jdis = TouchButtonFactory__uset_saved((this), 0)
+            IF (l_save <> 0) THEN
+                IF (jnot(TouchButtonFactory__uget_saved((this))) <> 0) THEN
+                    jdis = TouchButtonFactory__uset_saved((this), 1)
+                    jdis = TouchButtonFactory__uset_savedList((this), TouchButtonFactory__uget_list((this)))
+                    jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_LIST((this)))
+                ELSE
+                END IF
+            ELSE
+                jdis = TouchButtonFactory__uset_list((this), TouchButtonFactory__uget_savedList((this)))
+                jdis = TouchButtonFactory__uset_saved((this), 0)
+            END IF
         END IF
-    END IF
     TouchButtonFactory__m_toggle_2__pZO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonFactory__m_setList_1__pO&& (this AS _INTEGER64, p_list AS _INTEGER64)
     DIM l_list AS _INTEGER64
     l_list = p_list
-    IF (l_list = 0) THEN
-        jdis = jthrow(Exception__new_1(jr_str("Null List")))
-        IF (jexc <> 0) THEN
-            TouchButtonFactory__m_setList_1__pO = 0
-            EXIT FUNCTION
+        IF (l_list = 0) THEN
+            jdis = jthrow(Exception__new_1(jr_str("Null List")))
+            IF (jexc <> 0) THEN
+                TouchButtonFactory__m_setList_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    jdis = TouchButtonFactory__uset_list((this), (l_list))
+        jdis = TouchButtonFactory__uset_list((this), (l_list))
     TouchButtonFactory__m_setList_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonFactory__m_getList_0&& (this AS _INTEGER64)
-    TouchButtonFactory__m_getList_0 = TouchButtonFactory__uget_list((this))
-    EXIT FUNCTION
+        TouchButtonFactory__m_getList_0 = TouchButtonFactory__uget_list((this))
+        EXIT FUNCTION
     TouchButtonFactory__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION

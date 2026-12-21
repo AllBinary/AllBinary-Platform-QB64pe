@@ -54,16 +54,16 @@ FUNCTION TouchJ2ME__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TouchJ2ME__initFields((this))
-    l_motionGesturesHandler = jm_getMotionGesturesHandler_0(jm_getMotionGestureRecognizer_0(TouchJ2ME__uget_motionRecognizer((this))))
-    IF (jexc <> 0) THEN
-        TouchJ2ME__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addListenerInterface_1__hO((l_motionGesturesHandler), GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        TouchJ2ME__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_motionGesturesHandler = jm_getMotionGesturesHandler_0(jm_getMotionGestureRecognizer_0(TouchJ2ME__uget_motionRecognizer((this))))
+        IF (jexc <> 0) THEN
+            TouchJ2ME__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addListenerInterface_1__hO((l_motionGesturesHandler), GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            TouchJ2ME__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TouchJ2ME__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,31 +86,31 @@ FUNCTION TouchJ2ME__m_pointerDragged_2__pII&& (this AS _INTEGER64, p_x AS _INTEG
     DIM l_commonStrings AS _INTEGER64
     l_x = p_x
     l_y = p_y
-    DO
-        jdis = jm_processDraggedMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer((this)), (l_x), (l_y), TouchJ2ME__uget_DEVICE_ID((this)), 0)
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_processDraggedMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer((this)), (l_x), (l_y), TouchJ2ME__uget_DEVICE_ID((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                TouchJ2ME__m_pointerDragged_2__pII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(TouchJ2ME__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("pointerDragged"), (l_e))
+            IF (jexc <> 0) THEN
+                TouchJ2ME__m_pointerDragged_2__pII = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             TouchJ2ME__m_pointerDragged_2__pII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(TouchJ2ME__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("pointerDragged"), (l_e))
-        IF (jexc <> 0) THEN
-            TouchJ2ME__m_pointerDragged_2__pII = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TouchJ2ME__m_pointerDragged_2__pII = 0
-        EXIT FUNCTION
-    END IF
     TouchJ2ME__m_pointerDragged_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -121,31 +121,31 @@ FUNCTION TouchJ2ME__m_pointerPressed_2__pII&& (this AS _INTEGER64, p_x AS _INTEG
     DIM l_commonStrings AS _INTEGER64
     l_x = p_x
     l_y = p_y
-    DO
-        jdis = jm_processStartMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer((this)), (l_x), (l_y), TouchJ2ME__uget_DEVICE_ID((this)), 0)
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_processStartMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer((this)), (l_x), (l_y), TouchJ2ME__uget_DEVICE_ID((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                TouchJ2ME__m_pointerPressed_2__pII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(TouchJ2ME__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("pointerPressed"), (l_e))
+            IF (jexc <> 0) THEN
+                TouchJ2ME__m_pointerPressed_2__pII = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             TouchJ2ME__m_pointerPressed_2__pII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(TouchJ2ME__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("pointerPressed"), (l_e))
-        IF (jexc <> 0) THEN
-            TouchJ2ME__m_pointerPressed_2__pII = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TouchJ2ME__m_pointerPressed_2__pII = 0
-        EXIT FUNCTION
-    END IF
     TouchJ2ME__m_pointerPressed_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -156,31 +156,31 @@ FUNCTION TouchJ2ME__m_pointerReleased_2__pII&& (this AS _INTEGER64, p_x AS _INTE
     DIM l_commonStrings AS _INTEGER64
     l_x = p_x
     l_y = p_y
-    DO
-        jdis = jm_processEndMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer((this)), (l_x), (l_y), TouchJ2ME__uget_DEVICE_ID((this)), 0)
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jm_processEndMotionEvent_4__hIIII(TouchJ2ME__uget_motionRecognizer((this)), (l_x), (l_y), TouchJ2ME__uget_DEVICE_ID((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                TouchJ2ME__m_pointerReleased_2__pII = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(TouchJ2ME__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("pointerReleased"), (l_e))
+            IF (jexc <> 0) THEN
+                TouchJ2ME__m_pointerReleased_2__pII = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             TouchJ2ME__m_pointerReleased_2__pII = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(TouchJ2ME__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("pointerReleased"), (l_e))
-        IF (jexc <> 0) THEN
-            TouchJ2ME__m_pointerReleased_2__pII = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TouchJ2ME__m_pointerReleased_2__pII = 0
-        EXIT FUNCTION
-    END IF
     TouchJ2ME__m_pointerReleased_2__pII = 0
     EXIT FUNCTION
 END FUNCTION

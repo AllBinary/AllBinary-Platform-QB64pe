@@ -45,18 +45,18 @@ FUNCTION NoScoreable__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NoScoreable__s_getInstance_0&&
     jdis = NoScoreable__clinit
-    NoScoreable__s_getInstance_0 = NoScoreable__sget_SINGLETON
-    EXIT FUNCTION
+        NoScoreable__s_getInstance_0 = NoScoreable__sget_SINGLETON
+        EXIT FUNCTION
     NoScoreable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoScoreable__init_0&& (this AS _INTEGER64)
-    jdis = Scoreable__init_1((this), 0)
-    IF (jexc <> 0) THEN
-        NoScoreable__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoScoreable__initFields((this))
+        jdis = Scoreable__init_1((this), 0)
+        IF (jexc <> 0) THEN
+            NoScoreable__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoScoreable__initFields((this))
     NoScoreable__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

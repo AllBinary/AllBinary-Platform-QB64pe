@@ -60,13 +60,13 @@ END FUNCTION
 FUNCTION SensorGameUpdateProcessor__m_setInputSensor_1__pO&& (this AS _INTEGER64, p_inputSensor AS _INTEGER64)
     DIM l_inputSensor AS _INTEGER64
     l_inputSensor = p_inputSensor
-    jdis = SensorGameUpdateProcessor__uset_inputSensor((this), (l_inputSensor))
+        jdis = SensorGameUpdateProcessor__uset_inputSensor((this), (l_inputSensor))
     SensorGameUpdateProcessor__m_setInputSensor_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SensorGameUpdateProcessor__m_getInputSensor_0&& (this AS _INTEGER64)
-    SensorGameUpdateProcessor__m_getInputSensor_0 = SensorGameUpdateProcessor__uget_inputSensor((this))
-    EXIT FUNCTION
+        SensorGameUpdateProcessor__m_getInputSensor_0 = SensorGameUpdateProcessor__uget_inputSensor((this))
+        EXIT FUNCTION
     SensorGameUpdateProcessor__m_getInputSensor_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,22 +83,22 @@ FUNCTION SensorGameUpdateProcessor__m_sendNotifications_1__pO&& (this AS _INTEGE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SensorGameUpdateProcessor__m_isAnySensor_0&& (this AS _INTEGER64)
-    IF (SensorGameUpdateProcessor__uget_inputSensor((this)) = NoAllBinarySensor__s_getInstance_0) THEN
-        SensorGameUpdateProcessor__m_isAnySensor_0 = 0
-        EXIT FUNCTION
-    ELSE
-        SensorGameUpdateProcessor__m_isAnySensor_0 = 1
-        EXIT FUNCTION
-    END IF
+        IF (SensorGameUpdateProcessor__uget_inputSensor((this)) = NoAllBinarySensor__s_getInstance_0) THEN
+            SensorGameUpdateProcessor__m_isAnySensor_0 = 0
+            EXIT FUNCTION
+        ELSE
+            SensorGameUpdateProcessor__m_isAnySensor_0 = 1
+            EXIT FUNCTION
+        END IF
     SensorGameUpdateProcessor__m_isAnySensor_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SensorGameUpdateProcessor__m_setNoSensors_0&& (this AS _INTEGER64)
-    jdis = jm_setInputSensor_1__hU((this), NoAllBinarySensor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        SensorGameUpdateProcessor__m_setNoSensors_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setInputSensor_1__hU((this), NoAllBinarySensor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            SensorGameUpdateProcessor__m_setNoSensors_0 = 0
+            EXIT FUNCTION
+        END IF
     SensorGameUpdateProcessor__m_setNoSensors_0 = 0
     EXIT FUNCTION
 END FUNCTION

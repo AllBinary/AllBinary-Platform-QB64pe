@@ -68,18 +68,18 @@ FUNCTION LogFactory__s_getInstanceD_0&&
     DIM l_stringUtil AS _INTEGER64
     DIM l_nullUtil AS _INTEGER64
     jdis = LogFactory__clinit
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LogFactory__s_getInstanceD_0 = 0
+        l_stringUtil = StringUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LogFactory__s_getInstanceD_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_nullUtil = NullUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LogFactory__s_getInstanceD_0 = 0
+            EXIT FUNCTION
+        END IF
+        LogFactory__s_getInstanceD_0 = Log__new_4(jgetf_EMPTY_STRING((l_stringUtil)), jgetf_NULL_OBJECT((l_nullUtil)), jgetf_EMPTY_STRING((l_stringUtil)), jgetf_NULL_OBJECT((l_nullUtil)))
         EXIT FUNCTION
-    END IF
-    l_nullUtil = NullUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LogFactory__s_getInstanceD_0 = 0
-        EXIT FUNCTION
-    END IF
-    LogFactory__s_getInstanceD_0 = Log__new_4(jgetf_EMPTY_STRING((l_stringUtil)), jgetf_NULL_OBJECT((l_nullUtil)), jgetf_EMPTY_STRING((l_stringUtil)), jgetf_NULL_OBJECT((l_nullUtil)))
-    EXIT FUNCTION
     LogFactory__s_getInstanceD_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -93,8 +93,8 @@ FUNCTION LogFactory__s_getInstance_4__pSOSO&& (p_specialMessage AS _INTEGER64, p
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-    LogFactory__s_getInstance_4__pSOSO = LogFactory__sget_LOG
-    EXIT FUNCTION
+        LogFactory__s_getInstance_4__pSOSO = LogFactory__sget_LOG
+        EXIT FUNCTION
     LogFactory__s_getInstance_4__pSOSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,8 +106,8 @@ FUNCTION LogFactory__s_getInstanceF_3__pSOS&& (p_specialMessage AS _INTEGER64, p
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    LogFactory__s_getInstanceF_3__pSOS = LogFactory__sget_LOG
-    EXIT FUNCTION
+        LogFactory__s_getInstanceF_3__pSOS = LogFactory__sget_LOG
+        EXIT FUNCTION
     LogFactory__s_getInstanceF_3__pSOS = 0
     EXIT FUNCTION
 END FUNCTION

@@ -52,16 +52,16 @@ FUNCTION OnDemandResourcesFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OnDemandResourcesFactory__m_size_0&& (this AS _INTEGER64)
-    OnDemandResourcesFactory__m_size_0 = 0
-    EXIT FUNCTION
+        OnDemandResourcesFactory__m_size_0 = 0
+        EXIT FUNCTION
     OnDemandResourcesFactory__m_size_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OnDemandResourcesFactory__m_remove_1__pI&& (this AS _INTEGER64, p_layerId AS _INTEGER64)
     DIM l_layerId AS _INTEGER64
     l_layerId = p_layerId
-    OnDemandResourcesFactory__m_remove_1__pI = OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES
-    EXIT FUNCTION
+        OnDemandResourcesFactory__m_remove_1__pI = OnDemandResources__sget_NULL_ON_DEMAND_RESOURCES
+        EXIT FUNCTION
     OnDemandResourcesFactory__m_remove_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

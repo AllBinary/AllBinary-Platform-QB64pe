@@ -59,9 +59,9 @@ FUNCTION SpinnerAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashta
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    l_direction = jr_ain4(jr_newArray(1), 0, Canvas__sget_LEFT, 0, 0, 0)
-    SpinnerAIFactory__m_getInstance_3__pOOO = SpinnerAI__new_3((l_direction), (l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
+        l_direction = jr_ain4(jr_newArray(1), 0, Canvas__sget_LEFT, 0, 0, 0)
+        SpinnerAIFactory__m_getInstance_3__pOOO = SpinnerAI__new_3((l_direction), (l_ownerLayerInterface), (l_gameInput))
+        EXIT FUNCTION
     SpinnerAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

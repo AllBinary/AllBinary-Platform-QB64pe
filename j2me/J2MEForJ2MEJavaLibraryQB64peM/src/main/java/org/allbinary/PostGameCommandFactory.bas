@@ -66,19 +66,19 @@ FUNCTION PostGameCommandFactory__new_0&&
 END FUNCTION
 FUNCTION PostGameCommandFactory__s_getInstance_0&&
     jdis = PostGameCommandFactory__clinit
-    PostGameCommandFactory__s_getInstance_0 = PostGameCommandFactory__sget_instance
-    EXIT FUNCTION
+        PostGameCommandFactory__s_getInstance_0 = PostGameCommandFactory__sget_instance
+        EXIT FUNCTION
     PostGameCommandFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PostGameCommandFactory__m_addCommands_1__pO&& (this AS _INTEGER64, p_canvas AS _INTEGER64)
     DIM l_canvas AS _INTEGER64
     l_canvas = p_canvas
-    jdis = jm_addCommands_1__hO(MultiPlayerGameFeatureFactory__s_getInstance_0, (l_canvas))
-    IF (jexc <> 0) THEN
-        PostGameCommandFactory__m_addCommands_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_addCommands_1__hO(MultiPlayerGameFeatureFactory__s_getInstance_0, (l_canvas))
+        IF (jexc <> 0) THEN
+            PostGameCommandFactory__m_addCommands_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PostGameCommandFactory__m_addCommands_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,14 +72,14 @@ FUNCTION CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0&&
 END FUNCTION
 FUNCTION CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0&&
     jdis = CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit
-    CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0 = CollidableAlwaysPickupNeverCollideBehaviorFactory__sget_instanceC
-    EXIT FUNCTION
+        CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0 = CollidableAlwaysPickupNeverCollideBehaviorFactory__sget_instanceC
+        EXIT FUNCTION
     CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollidableAlwaysPickupNeverCollideBehaviorFactory__m_createBehavior_0&& (this AS _INTEGER64)
-    CollidableAlwaysPickupNeverCollideBehaviorFactory__m_createBehavior_0 = CollidableAlwaysPickupNeverCollideBehaviorFactory__uget_instance((this))
-    EXIT FUNCTION
+        CollidableAlwaysPickupNeverCollideBehaviorFactory__m_createBehavior_0 = CollidableAlwaysPickupNeverCollideBehaviorFactory__uget_instance((this))
+        EXIT FUNCTION
     CollidableAlwaysPickupNeverCollideBehaviorFactory__m_createBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION

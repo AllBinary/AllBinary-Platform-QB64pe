@@ -38,13 +38,13 @@ FUNCTION ABTextFieldItem__init_10&& (this AS _INTEGER64, p_canvas AS _INTEGER64,
     l_font = p_font
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = ABTextItem__init_5((this), (l_label), (l_layout), (l_altText), (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        ABTextFieldItem__init_10 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ABTextFieldItem__initFields((this))
-    jdis = ABTextFieldItem__uset_font((this), (l_font))
+        jdis = ABTextItem__init_5((this), (l_label), (l_layout), (l_altText), (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            ABTextFieldItem__init_10 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ABTextFieldItem__initFields((this))
+        jdis = ABTextFieldItem__uset_font((this), (l_font))
     ABTextFieldItem__init_10 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,8 +61,8 @@ FUNCTION ABTextFieldItem__new_10&& (p_canvas AS _INTEGER64, p_visitor AS _INTEGE
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextFieldItem__m_getLabel_0&& (this AS _INTEGER64)
-    ABTextFieldItem__m_getLabel_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ABTextFieldItem__m_getLabel_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     ABTextFieldItem__m_getLabel_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,8 +73,8 @@ FUNCTION ABTextFieldItem__m_setLabel_1__pS&& (this AS _INTEGER64, p_label AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextFieldItem__m_getString_0&& (this AS _INTEGER64)
-    ABTextFieldItem__m_getString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ABTextFieldItem__m_getString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     ABTextFieldItem__m_getString_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -91,8 +91,8 @@ FUNCTION ABTextFieldItem__m_setFocus_1__pZ&& (this AS _INTEGER64, p_state AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ABTextFieldItem__m_getFontHeight_0&& (this AS _INTEGER64)
-    ABTextFieldItem__m_getFontHeight_0 = jm_getHeight_0(ABTextFieldItem__uget_font((this)))
-    EXIT FUNCTION
+        ABTextFieldItem__m_getFontHeight_0 = jm_getHeight_0(ABTextFieldItem__uget_font((this)))
+        EXIT FUNCTION
     ABTextFieldItem__m_getFontHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION

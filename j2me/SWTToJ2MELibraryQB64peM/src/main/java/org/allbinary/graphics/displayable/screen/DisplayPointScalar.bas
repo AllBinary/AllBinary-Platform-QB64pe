@@ -45,8 +45,8 @@ FUNCTION DisplayPointScalar__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION DisplayPointScalar__s_getInstance_0&&
     jdis = DisplayPointScalar__clinit
-    DisplayPointScalar__s_getInstance_0 = DisplayPointScalar__sget_instance
-    EXIT FUNCTION
+        DisplayPointScalar__s_getInstance_0 = DisplayPointScalar__sget_instance
+        EXIT FUNCTION
     DisplayPointScalar__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,24 +75,24 @@ END FUNCTION
 FUNCTION DisplayPointScalar__m_processX_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    DisplayPointScalar__m_processX_1__pI = l_value
-    EXIT FUNCTION
+        DisplayPointScalar__m_processX_1__pI = l_value
+        EXIT FUNCTION
     DisplayPointScalar__m_processX_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayPointScalar__m_processY_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    DisplayPointScalar__m_processY_1__pI = l_value
-    EXIT FUNCTION
+        DisplayPointScalar__m_processY_1__pI = l_value
+        EXIT FUNCTION
     DisplayPointScalar__m_processY_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DisplayPointScalar__m_process_1__pO&& (this AS _INTEGER64, p_point AS _INTEGER64)
     DIM l_point AS _INTEGER64
     l_point = p_point
-    DisplayPointScalar__m_process_1__pO = l_point
-    EXIT FUNCTION
+        DisplayPointScalar__m_process_1__pO = l_point
+        EXIT FUNCTION
     DisplayPointScalar__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

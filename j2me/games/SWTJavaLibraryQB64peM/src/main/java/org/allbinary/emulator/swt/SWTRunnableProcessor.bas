@@ -45,8 +45,8 @@ FUNCTION SWTRunnableProcessor__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SWTRunnableProcessor__s_getInstance_0&&
     jdis = SWTRunnableProcessor__clinit
-    SWTRunnableProcessor__s_getInstance_0 = SWTRunnableProcessor__sget_instanceR
-    EXIT FUNCTION
+        SWTRunnableProcessor__s_getInstance_0 = SWTRunnableProcessor__sget_instanceR
+        EXIT FUNCTION
     SWTRunnableProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,11 +75,11 @@ END FUNCTION
 FUNCTION SWTRunnableProcessor__m_process_1__pO&& (this AS _INTEGER64, p_display AS _INTEGER64)
     DIM l_display AS _INTEGER64
     l_display = p_display
-    jdis = jm_run_0(SWTRunnableProcessor__uget_runnable((this)))
-    IF (jexc <> 0) THEN
-        SWTRunnableProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_run_0(SWTRunnableProcessor__uget_runnable((this)))
+        IF (jexc <> 0) THEN
+            SWTRunnableProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     SWTRunnableProcessor__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

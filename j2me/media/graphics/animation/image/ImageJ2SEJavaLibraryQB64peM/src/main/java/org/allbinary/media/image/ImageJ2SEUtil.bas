@@ -72,8 +72,8 @@ FUNCTION ImageJ2SEUtil__new_0&&
 END FUNCTION
 FUNCTION ImageJ2SEUtil__s_getInstance_0&&
     jdis = ImageJ2SEUtil__clinit
-    ImageJ2SEUtil__s_getInstance_0 = ImageJ2SEUtil__sget_instance
-    EXIT FUNCTION
+        ImageJ2SEUtil__s_getInstance_0 = ImageJ2SEUtil__sget_instance
+        EXIT FUNCTION
     ImageJ2SEUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

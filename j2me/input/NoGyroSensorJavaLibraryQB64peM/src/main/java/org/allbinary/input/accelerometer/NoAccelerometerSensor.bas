@@ -53,8 +53,8 @@ FUNCTION NoAccelerometerSensor__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoAccelerometerSensor__m_getOrientation_0&& (this AS _INTEGER64)
-    NoAccelerometerSensor__m_getOrientation_0 = Orientation__sget_NONE
-    EXIT FUNCTION
+        NoAccelerometerSensor__m_getOrientation_0 = Orientation__sget_NONE
+        EXIT FUNCTION
     NoAccelerometerSensor__m_getOrientation_0 = 0
     EXIT FUNCTION
 END FUNCTION

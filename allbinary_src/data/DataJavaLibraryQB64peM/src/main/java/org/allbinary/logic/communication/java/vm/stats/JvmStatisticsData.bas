@@ -187,12 +187,12 @@ FUNCTION JvmStatisticsData__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION JvmStatisticsData__init_0&& (this AS _INTEGER64)
-    jdis = Object__init_0((this))
-    IF (jexc <> 0) THEN
-        JvmStatisticsData__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = JvmStatisticsData__initFields((this))
+        jdis = Object__init_0((this))
+        IF (jexc <> 0) THEN
+            JvmStatisticsData__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = JvmStatisticsData__initFields((this))
     JvmStatisticsData__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

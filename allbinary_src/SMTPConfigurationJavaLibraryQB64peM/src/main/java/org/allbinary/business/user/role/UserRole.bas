@@ -42,8 +42,8 @@ FUNCTION UserRole__init_2&& (this AS _INTEGER64, p_aBasicUserRole AS _INTEGER64,
         EXIT FUNCTION
     END IF
     jdis = UserRole__initFields((this))
-    jdis = UserRole__uset_basicUserRole((this), (l_aBasicUserRole))
-    jdis = UserRole__uset_userFactoryInterface((this), (l_aUserFactoryInterface))
+        jdis = UserRole__uset_basicUserRole((this), (l_aBasicUserRole))
+        jdis = UserRole__uset_userFactoryInterface((this), (l_aUserFactoryInterface))
     UserRole__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,32 +60,32 @@ FUNCTION UserRole__new_2&& (p_aBasicUserRole AS _INTEGER64, p_aUserFactoryInterf
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserRole__m_toString_0&& (this AS _INTEGER64)
-    UserRole__m_toString_0 = jm_toString_0(UserRole__uget_basicUserRole((this)))
-    EXIT FUNCTION
+        UserRole__m_toString_0 = jm_toString_0(UserRole__uget_basicUserRole((this)))
+        EXIT FUNCTION
     UserRole__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserRole__m_getBasicUserRole_0&& (this AS _INTEGER64)
-    UserRole__m_getBasicUserRole_0 = UserRole__uget_basicUserRole((this))
-    EXIT FUNCTION
+        UserRole__m_getBasicUserRole_0 = UserRole__uget_basicUserRole((this))
+        EXIT FUNCTION
     UserRole__m_getBasicUserRole_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserRole__m_getUserFactory_0&& (this AS _INTEGER64)
-    UserRole__m_getUserFactory_0 = UserRole__uget_userFactoryInterface((this))
-    EXIT FUNCTION
+        UserRole__m_getUserFactory_0 = UserRole__uget_userFactoryInterface((this))
+        EXIT FUNCTION
     UserRole__m_getUserFactory_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserRole__m_getSessionTimeout_0&& (this AS _INTEGER64)
-    UserRole__m_getSessionTimeout_0 = jm_getSessionTimeout_0(UserRole__uget_basicUserRole((this)))
-    EXIT FUNCTION
+        UserRole__m_getSessionTimeout_0 = jm_getSessionTimeout_0(UserRole__uget_basicUserRole((this)))
+        EXIT FUNCTION
     UserRole__m_getSessionTimeout_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserRole__m_getSessionInactivityTimeout_0&& (this AS _INTEGER64)
-    UserRole__m_getSessionInactivityTimeout_0 = jm_getSessionInactivityTimeout_0(UserRole__uget_basicUserRole((this)))
-    EXIT FUNCTION
+        UserRole__m_getSessionInactivityTimeout_0 = jm_getSessionInactivityTimeout_0(UserRole__uget_basicUserRole((this)))
+        EXIT FUNCTION
     UserRole__m_getSessionInactivityTimeout_0 = 0
     EXIT FUNCTION
 END FUNCTION

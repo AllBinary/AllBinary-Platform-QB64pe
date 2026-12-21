@@ -53,8 +53,8 @@ FUNCTION AvianUtil__new_0&&
 END FUNCTION
 FUNCTION AvianUtil__s_isAvian_0&&
     jdis = AvianUtil__clinit
-    AvianUtil__s_isAvian_0 = 0
-    EXIT FUNCTION
+        AvianUtil__s_isAvian_0 = 0
+        EXIT FUNCTION
     AvianUtil__s_isAvian_0 = 0
     EXIT FUNCTION
 END FUNCTION

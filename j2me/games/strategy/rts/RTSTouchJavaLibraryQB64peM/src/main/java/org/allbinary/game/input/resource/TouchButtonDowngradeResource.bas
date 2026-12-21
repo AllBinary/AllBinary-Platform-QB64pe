@@ -45,18 +45,18 @@ FUNCTION TouchButtonDowngradeResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonDowngradeResource__s_getInstance_0&&
     jdis = TouchButtonDowngradeResource__clinit
-    TouchButtonDowngradeResource__s_getInstance_0 = TouchButtonDowngradeResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonDowngradeResource__s_getInstance_0 = TouchButtonDowngradeResource__sget_instance
+        EXIT FUNCTION
     TouchButtonDowngradeResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonDowngradeResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_downgrade_64_by_64.png"), jr_str("/touch_button_downgrade_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonDowngradeResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonDowngradeResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_downgrade_64_by_64.png"), jr_str("/touch_button_downgrade_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonDowngradeResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonDowngradeResource__initFields((this))
     TouchButtonDowngradeResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

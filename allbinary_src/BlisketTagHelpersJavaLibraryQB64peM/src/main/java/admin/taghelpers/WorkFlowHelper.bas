@@ -47,13 +47,13 @@ FUNCTION WorkFlowHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = WorkFlowHelper__initFields((this))
-    jdis = WorkFlowHelper__uset_hashMap((this), (l_hashMap))
-    jdis = WorkFlowHelper__uset_pageContext((this), (l_pageContext))
-    jdis = WorkFlowHelper__uset_portion((this), Portion__new_1((l_hashMap)))
-    IF (jexc <> 0) THEN
-        WorkFlowHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = WorkFlowHelper__uset_hashMap((this), (l_hashMap))
+        jdis = WorkFlowHelper__uset_pageContext((this), (l_pageContext))
+        jdis = WorkFlowHelper__uset_portion((this), Portion__new_1((l_hashMap)))
+        IF (jexc <> 0) THEN
+            WorkFlowHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
     WorkFlowHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,58 +72,58 @@ END FUNCTION
 FUNCTION WorkFlowHelper__m_drop_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        WorkFlowHelper__m_drop_0 = jm_dropTable_0(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to drop view info table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jgetf_DROP(WorkFlowHelper__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                WorkFlowHelper__m_drop_0 = 0
-                EXIT FUNCTION
+        DO
+            WorkFlowHelper__m_drop_0 = jm_dropTable_0(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to drop view info table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jgetf_DROP(WorkFlowHelper__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    WorkFlowHelper__m_drop_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            WorkFlowHelper__m_drop_0 = l_error
+            EXIT FUNCTION
         END IF
-        WorkFlowHelper__m_drop_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WorkFlowHelper__m_drop_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            WorkFlowHelper__m_drop_0 = 0
+            EXIT FUNCTION
+        END IF
     WorkFlowHelper__m_drop_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WorkFlowHelper__m_create_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        WorkFlowHelper__m_create_0 = jm_createTable_0(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to create workflow table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
-            IF (jexc <> 0) THEN
-                WorkFlowHelper__m_create_0 = 0
-                EXIT FUNCTION
+        DO
+            WorkFlowHelper__m_create_0 = jm_createTable_0(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to create workflow table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
+                IF (jexc <> 0) THEN
+                    WorkFlowHelper__m_create_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            WorkFlowHelper__m_create_0 = l_error
+            EXIT FUNCTION
         END IF
-        WorkFlowHelper__m_create_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WorkFlowHelper__m_create_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            WorkFlowHelper__m_create_0 = 0
+            EXIT FUNCTION
+        END IF
     WorkFlowHelper__m_create_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -132,40 +132,40 @@ FUNCTION WorkFlowHelper__m_restore_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("Restore Successful")
-        l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0, jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), WorkFlowHelper__uget_portion((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(WorkFlowHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
+        DO
+            l_success = jr_str("Restore Successful")
+            l_result = jm_restoreTable_2__hUO(AbSqlTableUtil__s_getInstance_0, jm_create2_0(WorkFlowEntityFactory__s_getInstance_0), WorkFlowHelper__uget_portion((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        WorkFlowHelper__m_restore_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to restore backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
-            IF (jexc <> 0) THEN
-                WorkFlowHelper__m_restore_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(WorkFlowHelper__uget_logUtil((this)), (l_success), (this), jr_str("restore()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            WorkFlowHelper__m_restore_0 = l_result
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to restore backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
+                IF (jexc <> 0) THEN
+                    WorkFlowHelper__m_restore_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            WorkFlowHelper__m_restore_0 = l_error
+            EXIT FUNCTION
         END IF
-        WorkFlowHelper__m_restore_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WorkFlowHelper__m_restore_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            WorkFlowHelper__m_restore_0 = 0
+            EXIT FUNCTION
+        END IF
     WorkFlowHelper__m_restore_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -174,40 +174,40 @@ FUNCTION WorkFlowHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("Restore Successful")
-        l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, jm_create2_0(WorkFlowEntityFactory__s_getInstance_0))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(WorkFlowHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
+        DO
+            l_success = jr_str("Restore Successful")
+            l_result = jm_backupTable_1__hU(AbSqlTableUtil__s_getInstance_0, jm_create2_0(WorkFlowEntityFactory__s_getInstance_0))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        WorkFlowHelper__m_backup_0 = l_result
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to make backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
-            IF (jexc <> 0) THEN
-                WorkFlowHelper__m_backup_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(WorkFlowHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            WorkFlowHelper__m_backup_0 = l_result
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to make backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(WorkFlowHelper__uget_logUtil((this)), jgetf_EXCEPTION(WorkFlowHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
+                IF (jexc <> 0) THEN
+                    WorkFlowHelper__m_backup_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            WorkFlowHelper__m_backup_0 = l_error
+            EXIT FUNCTION
         END IF
-        WorkFlowHelper__m_backup_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        WorkFlowHelper__m_backup_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            WorkFlowHelper__m_backup_0 = 0
+            EXIT FUNCTION
+        END IF
     WorkFlowHelper__m_backup_0 = 0
     EXIT FUNCTION
 END FUNCTION

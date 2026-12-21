@@ -54,11 +54,11 @@ END FUNCTION
 FUNCTION ArtificialIntelligenceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ArtificialIntelligenceFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ArtificialIntelligenceFactory__m_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ArtificialIntelligenceFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

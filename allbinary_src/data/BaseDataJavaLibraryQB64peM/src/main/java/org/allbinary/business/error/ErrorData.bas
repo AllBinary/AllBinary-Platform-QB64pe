@@ -56,8 +56,8 @@ FUNCTION ErrorData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ErrorData__s_getInstance_0&&
     jdis = ErrorData__clinit
-    ErrorData__s_getInstance_0 = ErrorData__sget_instance
-    EXIT FUNCTION
+        ErrorData__s_getInstance_0 = ErrorData__sget_instance
+        EXIT FUNCTION
     ErrorData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

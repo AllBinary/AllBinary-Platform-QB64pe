@@ -40,11 +40,11 @@ FUNCTION InputAutomationRobotChangeEvent__init_1&& (this AS _INTEGER64, p_inputA
         EXIT FUNCTION
     END IF
     jdis = InputAutomationRobotChangeEvent__initFields((this))
-    jdis = jm_setInputAutomationRobotInterfaceWrapper_1__hO((this), (l_inputAutomationRobotInterfaceWrapper))
-    IF (jexc <> 0) THEN
-        InputAutomationRobotChangeEvent__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setInputAutomationRobotInterfaceWrapper_1__hO((this), (l_inputAutomationRobotInterfaceWrapper))
+        IF (jexc <> 0) THEN
+            InputAutomationRobotChangeEvent__init_1 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationRobotChangeEvent__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,15 +61,15 @@ FUNCTION InputAutomationRobotChangeEvent__new_1&& (p_inputAutomationRobotInterfa
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationRobotChangeEvent__m_getInputAutomationRobotInterfaceWrapper_0&& (this AS _INTEGER64)
-    InputAutomationRobotChangeEvent__m_getInputAutomationRobotInterfaceWrapper_0 = InputAutomationRobotChangeEvent__uget_inputAutomationRobotInterfaceWrapper((this))
-    EXIT FUNCTION
+        InputAutomationRobotChangeEvent__m_getInputAutomationRobotInterfaceWrapper_0 = InputAutomationRobotChangeEvent__uget_inputAutomationRobotInterfaceWrapper((this))
+        EXIT FUNCTION
     InputAutomationRobotChangeEvent__m_getInputAutomationRobotInterfaceWrapper_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationRobotChangeEvent__m_setInputAutomationRobotInterfaceWrapper_1__pO&& (this AS _INTEGER64, p_inputAutomationRobotInterfaceWrapper AS _INTEGER64)
     DIM l_inputAutomationRobotInterfaceWrapper AS _INTEGER64
     l_inputAutomationRobotInterfaceWrapper = p_inputAutomationRobotInterfaceWrapper
-    jdis = InputAutomationRobotChangeEvent__uset_inputAutomationRobotInterfaceWrapper((this), (l_inputAutomationRobotInterfaceWrapper))
+        jdis = InputAutomationRobotChangeEvent__uset_inputAutomationRobotInterfaceWrapper((this), (l_inputAutomationRobotInterfaceWrapper))
     InputAutomationRobotChangeEvent__m_setInputAutomationRobotInterfaceWrapper_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

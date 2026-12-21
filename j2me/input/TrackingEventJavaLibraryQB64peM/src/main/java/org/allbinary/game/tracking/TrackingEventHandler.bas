@@ -45,8 +45,8 @@ FUNCTION TrackingEventHandler__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TrackingEventHandler__s_getInstance_0&&
     jdis = TrackingEventHandler__clinit
-    TrackingEventHandler__s_getInstance_0 = TrackingEventHandler__sget_instance
-    EXIT FUNCTION
+        TrackingEventHandler__s_getInstance_0 = TrackingEventHandler__sget_instance
+        EXIT FUNCTION
     TrackingEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION TrackingEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventOb
     DIM l_trackingEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_trackingEventListenerInterface = l_eventListenerInterface
-    jdis = jm_onMovement_1__hO((l_trackingEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        TrackingEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_trackingEventListenerInterface = l_eventListenerInterface
+        jdis = jm_onMovement_1__hO((l_trackingEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            TrackingEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     TrackingEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

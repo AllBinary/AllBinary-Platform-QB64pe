@@ -52,8 +52,8 @@ FUNCTION PlatformBitmapBase__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PlatformBitmapBase__m_getImage_0&& (this AS _INTEGER64)
-    PlatformBitmapBase__m_getImage_0 = NullImage__sget_NULL_IMAGE
-    EXIT FUNCTION
+        PlatformBitmapBase__m_getImage_0 = NullImage__sget_NULL_IMAGE
+        EXIT FUNCTION
     PlatformBitmapBase__m_getImage_0 = 0
     EXIT FUNCTION
 END FUNCTION

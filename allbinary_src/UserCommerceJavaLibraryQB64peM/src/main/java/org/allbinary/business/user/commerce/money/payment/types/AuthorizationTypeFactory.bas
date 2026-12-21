@@ -102,8 +102,8 @@ FUNCTION AuthorizationTypeFactory__new_0&&
 END FUNCTION
 FUNCTION AuthorizationTypeFactory__s_getInstance_0&&
     jdis = AuthorizationTypeFactory__clinit
-    AuthorizationTypeFactory__s_getInstance_0 = AuthorizationTypeFactory__sget_instance
-    EXIT FUNCTION
+        AuthorizationTypeFactory__s_getInstance_0 = AuthorizationTypeFactory__sget_instance
+        EXIT FUNCTION
     AuthorizationTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

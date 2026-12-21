@@ -73,8 +73,8 @@ FUNCTION LifeResources__new_0&&
 END FUNCTION
 FUNCTION LifeResources__s_getInstance_0&&
     jdis = LifeResources__clinit
-    LifeResources__s_getInstance_0 = LifeResources__sget_SINGLETON
-    EXIT FUNCTION
+        LifeResources__s_getInstance_0 = LifeResources__sget_SINGLETON
+        EXIT FUNCTION
     LifeResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

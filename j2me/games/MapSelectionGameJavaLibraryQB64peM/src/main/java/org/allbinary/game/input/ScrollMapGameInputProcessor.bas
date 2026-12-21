@@ -40,7 +40,7 @@ FUNCTION ScrollMapGameInputProcessor__init_1&& (this AS _INTEGER64, p_scrollMapP
         EXIT FUNCTION
     END IF
     jdis = ScrollMapGameInputProcessor__initFields((this))
-    jdis = ScrollMapGameInputProcessor__uset_scrollMapPlayerGameInput((this), (l_scrollMapPlayerGameInput))
+        jdis = ScrollMapGameInputProcessor__uset_scrollMapPlayerGameInput((this), (l_scrollMapPlayerGameInput))
     ScrollMapGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -61,8 +61,8 @@ FUNCTION AnalogControllerConfigurationFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AnalogControllerConfigurationFactory__s_getInstance_0&&
     jdis = AnalogControllerConfigurationFactory__clinit
-    AnalogControllerConfigurationFactory__s_getInstance_0 = AnalogControllerConfigurationFactory__sget_instance
-    EXIT FUNCTION
+        AnalogControllerConfigurationFactory__s_getInstance_0 = AnalogControllerConfigurationFactory__sget_instance
+        EXIT FUNCTION
     AnalogControllerConfigurationFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,20 +89,20 @@ FUNCTION AnalogControllerConfigurationFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AnalogControllerConfigurationFactory__m_isAvailable_0&& (this AS _INTEGER64)
-    AnalogControllerConfigurationFactory__m_isAvailable_0 = AnalogControllerConfigurationFactory__uget_available((this))
-    EXIT FUNCTION
+        AnalogControllerConfigurationFactory__m_isAvailable_0 = AnalogControllerConfigurationFactory__uget_available((this))
+        EXIT FUNCTION
     AnalogControllerConfigurationFactory__m_isAvailable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AnalogControllerConfigurationFactory__m_setAvailable_1__pZ&& (this AS _INTEGER64, p_available AS _INTEGER64)
     DIM l_available AS _INTEGER64
     l_available = p_available
-    jdis = AnalogControllerConfigurationFactory__uset_available((this), (l_available))
-    jdis = jm_fireEvent_1__hO(AnalogControllerConfigurationEventHandler__s_getInstance_0, AnalogControllerConfigurationFactory__uget_analogControllerConfigurationEvent((this)))
-    IF (jexc <> 0) THEN
-        AnalogControllerConfigurationFactory__m_setAvailable_1__pZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AnalogControllerConfigurationFactory__uset_available((this), (l_available))
+        jdis = jm_fireEvent_1__hO(AnalogControllerConfigurationEventHandler__s_getInstance_0, AnalogControllerConfigurationFactory__uget_analogControllerConfigurationEvent((this)))
+        IF (jexc <> 0) THEN
+            AnalogControllerConfigurationFactory__m_setAvailable_1__pZ = 0
+            EXIT FUNCTION
+        END IF
     AnalogControllerConfigurationFactory__m_setAvailable_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION

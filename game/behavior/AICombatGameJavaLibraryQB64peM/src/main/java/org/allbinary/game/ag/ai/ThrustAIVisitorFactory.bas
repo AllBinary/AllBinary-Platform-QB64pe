@@ -66,8 +66,8 @@ FUNCTION ThrustAIVisitorFactory__new_0&&
 END FUNCTION
 FUNCTION ThrustAIVisitorFactory__s_getInstance_0&&
     jdis = ThrustAIVisitorFactory__clinit
-    ThrustAIVisitorFactory__s_getInstance_0 = ThrustAIVisitorFactory__sget_instance
-    EXIT FUNCTION
+        ThrustAIVisitorFactory__s_getInstance_0 = ThrustAIVisitorFactory__sget_instance
+        EXIT FUNCTION
     ThrustAIVisitorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

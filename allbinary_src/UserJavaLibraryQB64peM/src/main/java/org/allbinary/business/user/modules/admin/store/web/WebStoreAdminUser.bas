@@ -31,12 +31,12 @@ FUNCTION WebStoreAdminUser__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WebStoreAdminUser__init_0&& (this AS _INTEGER64)
-    jdis = User__init_0((this))
-    IF (jexc <> 0) THEN
-        WebStoreAdminUser__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = WebStoreAdminUser__initFields((this))
+        jdis = User__init_0((this))
+        IF (jexc <> 0) THEN
+            WebStoreAdminUser__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = WebStoreAdminUser__initFields((this))
     WebStoreAdminUser__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,12 +55,12 @@ END FUNCTION
 FUNCTION WebStoreAdminUser__init_1&& (this AS _INTEGER64, p_userHashMap AS _INTEGER64)
     DIM l_userHashMap AS _INTEGER64
     l_userHashMap = p_userHashMap
-    jdis = User__init_1((this), (l_userHashMap))
-    IF (jexc <> 0) THEN
-        WebStoreAdminUser__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = WebStoreAdminUser__initFields((this))
+        jdis = User__init_1((this), (l_userHashMap))
+        IF (jexc <> 0) THEN
+            WebStoreAdminUser__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = WebStoreAdminUser__initFields((this))
     WebStoreAdminUser__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,27 +79,27 @@ END FUNCTION
 FUNCTION WebStoreAdminUser__m_validateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
-    jdis = User__m_validateSession_1__hO((this), (l_weblisketSession))
-    IF (jexc <> 0) THEN
-        WebStoreAdminUser__m_validateSession_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_updateSession_1__hO((this), (l_weblisketSession))
-    IF (jexc <> 0) THEN
-        WebStoreAdminUser__m_validateSession_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = User__m_validateSession_1__hO((this), (l_weblisketSession))
+        IF (jexc <> 0) THEN
+            WebStoreAdminUser__m_validateSession_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_updateSession_1__hO((this), (l_weblisketSession))
+        IF (jexc <> 0) THEN
+            WebStoreAdminUser__m_validateSession_1__pO = 0
+            EXIT FUNCTION
+        END IF
     WebStoreAdminUser__m_validateSession_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION WebStoreAdminUser__m_updateSession_1__pO&& (this AS _INTEGER64, p_weblisketSession AS _INTEGER64)
     DIM l_weblisketSession AS _INTEGER64
     l_weblisketSession = p_weblisketSession
-    jdis = jm_setStoreName_1__hU((l_weblisketSession), jm_getPermissions_0((this)))
-    IF (jexc <> 0) THEN
-        WebStoreAdminUser__m_updateSession_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setStoreName_1__hU((l_weblisketSession), jm_getPermissions_0((this)))
+        IF (jexc <> 0) THEN
+            WebStoreAdminUser__m_updateSession_1__pO = 0
+            EXIT FUNCTION
+        END IF
     WebStoreAdminUser__m_updateSession_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -32,8 +32,8 @@ FUNCTION BasicGeographicMapExtractedPathsCacheFactory__initFields&& (this AS _IN
 END FUNCTION
 FUNCTION BasicGeographicMapExtractedPathsCacheFactory__s_getInstance_0&&
     jdis = BasicGeographicMapExtractedPathsCacheFactory__clinit
-    BasicGeographicMapExtractedPathsCacheFactory__s_getInstance_0 = BasicGeographicMapExtractedPathsCacheFactory__sget_instance
-    EXIT FUNCTION
+        BasicGeographicMapExtractedPathsCacheFactory__s_getInstance_0 = BasicGeographicMapExtractedPathsCacheFactory__sget_instance
+        EXIT FUNCTION
     BasicGeographicMapExtractedPathsCacheFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,40 +66,41 @@ FUNCTION BasicGeographicMapExtractedPathsCacheFactory__m_init_2__pII&& (this AS 
     DIM jfirst_N66640 AS _INTEGER64
     l_maxConcurrentPaths = p_maxConcurrentPaths
     l_maxPaths = p_maxPaths
-    IF (l_maxConcurrentPaths <> BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths((this))) THEN
-        l_index = l_maxConcurrentPaths
-        jfirst_N66640 = -1
-        DO
-            IF (NOT jfirst_N66640) THEN
-                l_index = ji((l_index - 1))
-            END IF
-            jfirst_N66640 = 0
-            IF (NOT (l_index >= BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths((this)))) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_1__hO(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this)), BasicArrayListS__new_1((l_maxPaths)))
+        IF (l_maxConcurrentPaths <> BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths((this))) THEN
+            
+                l_index = l_maxConcurrentPaths
+                jfirst_N66640 = -1
+                DO
+                    IF (NOT jfirst_N66640) THEN
+                        l_index = ji((l_index - 1))
+                    END IF
+                    jfirst_N66640 = 0
+                    IF (NOT (l_index >= BasicGeographicMapExtractedPathsCacheFactory__uget_maxConcurrentPaths((this)))) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_add_1__hO(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this)), BasicArrayListS__new_1((l_maxPaths)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
-                EXIT DO
+                BasicGeographicMapExtractedPathsCacheFactory__m_init_2__pII = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            BasicGeographicMapExtractedPathsCacheFactory__m_init_2__pII = 0
-            EXIT FUNCTION
+            jdis = BasicGeographicMapExtractedPathsCacheFactory__uset_maxConcurrentPaths((this), (l_maxConcurrentPaths))
         END IF
-        jdis = BasicGeographicMapExtractedPathsCacheFactory__uset_maxConcurrentPaths((this), (l_maxConcurrentPaths))
-    END IF
-    jdis = BasicGeographicMapExtractedPathsCacheFactory__uset_maxPaths((this), (l_maxPaths))
+        jdis = BasicGeographicMapExtractedPathsCacheFactory__uset_maxPaths((this), (l_maxPaths))
     BasicGeographicMapExtractedPathsCacheFactory__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0&& (this AS _INTEGER64)
-    IF (jm_size_0(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this))) > 0) THEN
-        BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0 = jm_removeAt_1__hI(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this)), 0)
-        EXIT FUNCTION
-    ELSE
-        BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0 = BasicArrayListS__new_1(BasicGeographicMapExtractedPathsCacheFactory__uget_maxPaths((this)))
-        EXIT FUNCTION
-    END IF
+        IF (jm_size_0(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this))) > 0) THEN
+            BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0 = jm_removeAt_1__hI(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this)), 0)
+            EXIT FUNCTION
+        ELSE
+            BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0 = BasicArrayListS__new_1(BasicGeographicMapExtractedPathsCacheFactory__uget_maxPaths((this)))
+            EXIT FUNCTION
+        END IF
     BasicGeographicMapExtractedPathsCacheFactory__m_getPaths_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,35 +109,36 @@ FUNCTION BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO&& (this A
     DIM l_index AS _INTEGER64
     DIM jfirst_N67035 AS _INTEGER64
     l_list = p_list
-    l_index = ji((jm_size_0((l_list)) - 1))
-    jfirst_N67035 = -1
-    DO
-        IF (NOT jfirst_N67035) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67035 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_release_1__hO(BasicGeographicMapExtractedPathCacheFactory__s_getInstance_0, jm_get_1__hI((l_list), (l_index)))
+        
+            l_index = ji((jm_size_0((l_list)) - 1))
+            jfirst_N67035 = -1
+            DO
+                IF (NOT jfirst_N67035) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N67035 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_release_1__hO(BasicGeographicMapExtractedPathCacheFactory__s_getInstance_0, jm_get_1__hI((l_list), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0((l_list))
-    IF (jexc <> 0) THEN
-        BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this)), (l_list))
-    IF (jexc <> 0) THEN
-        BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_clear_0((l_list))
+        IF (jexc <> 0) THEN
+            BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(BasicGeographicMapExtractedPathsCacheFactory__uget_list((this)), (l_list))
+        IF (jexc <> 0) THEN
+            BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

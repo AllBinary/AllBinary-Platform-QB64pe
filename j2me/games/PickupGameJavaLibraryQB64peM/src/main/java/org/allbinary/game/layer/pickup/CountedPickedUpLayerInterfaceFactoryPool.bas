@@ -51,11 +51,11 @@ FUNCTION CountedPickedUpLayerInterfaceFactoryPool__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = CountedPickedUpLayerInterfaceFactoryPool__initFields((this))
-    jdis = CountedPickedUpLayerInterfaceFactoryPool__uset_list((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        CountedPickedUpLayerInterfaceFactoryPool__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CountedPickedUpLayerInterfaceFactoryPool__uset_list((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            CountedPickedUpLayerInterfaceFactoryPool__init_0 = 0
+            EXIT FUNCTION
+        END IF
     CountedPickedUpLayerInterfaceFactoryPool__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,25 +72,25 @@ FUNCTION CountedPickedUpLayerInterfaceFactoryPool__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CountedPickedUpLayerInterfaceFactoryPool__m_getList_0&& (this AS _INTEGER64)
-    CountedPickedUpLayerInterfaceFactoryPool__m_getList_0 = CountedPickedUpLayerInterfaceFactoryPool__uget_list((this))
-    EXIT FUNCTION
+        CountedPickedUpLayerInterfaceFactoryPool__m_getList_0 = CountedPickedUpLayerInterfaceFactoryPool__uget_list((this))
+        EXIT FUNCTION
     CountedPickedUpLayerInterfaceFactoryPool__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0&&
     jdis = CountedPickedUpLayerInterfaceFactoryPool__clinit
-    CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0 = CountedPickedUpLayerInterfaceFactoryPool__sget_SINGLETON
-    EXIT FUNCTION
+        CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0 = CountedPickedUpLayerInterfaceFactoryPool__sget_SINGLETON
+        EXIT FUNCTION
     CountedPickedUpLayerInterfaceFactoryPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CountedPickedUpLayerInterfaceFactoryPool__s_init_0&&
     jdis = CountedPickedUpLayerInterfaceFactoryPool__clinit
-    jdis = CountedPickedUpLayerInterfaceFactoryPool__sset_SINGLETON(CountedPickedUpLayerInterfaceFactoryPool__new_0)
-    IF (jexc <> 0) THEN
-        CountedPickedUpLayerInterfaceFactoryPool__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = CountedPickedUpLayerInterfaceFactoryPool__sset_SINGLETON(CountedPickedUpLayerInterfaceFactoryPool__new_0)
+        IF (jexc <> 0) THEN
+            CountedPickedUpLayerInterfaceFactoryPool__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
     CountedPickedUpLayerInterfaceFactoryPool__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

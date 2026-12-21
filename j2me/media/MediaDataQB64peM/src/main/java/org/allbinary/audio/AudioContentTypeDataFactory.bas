@@ -76,8 +76,8 @@ FUNCTION AudioContentTypeDataFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AudioContentTypeDataFactory__s_getInstance_0&&
     jdis = AudioContentTypeDataFactory__clinit
-    AudioContentTypeDataFactory__s_getInstance_0 = AudioContentTypeDataFactory__sget_instance
-    EXIT FUNCTION
+        AudioContentTypeDataFactory__s_getInstance_0 = AudioContentTypeDataFactory__sget_instance
+        EXIT FUNCTION
     AudioContentTypeDataFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

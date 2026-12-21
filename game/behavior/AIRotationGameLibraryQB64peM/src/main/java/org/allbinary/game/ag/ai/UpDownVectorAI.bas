@@ -42,27 +42,27 @@ FUNCTION UpDownVectorAI__init_2&& (this AS _INTEGER64, p_ownerLayerInterface AS 
     DIM l_velocityInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
-    IF (jexc <> 0) THEN
-        UpDownVectorAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UpDownVectorAI__initFields((this))
-    l_velocityInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
-    IF (jexc <> 0) THEN
-        UpDownVectorAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UpDownVectorAI__uset_velocityInterface((this), jm_getVelocityProperties_0((l_velocityInterfaceCompositeInterface)))
-    IF (jexc <> 0) THEN
-        UpDownVectorAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setint_1__hI(jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this))), 0)
-    IF (jexc <> 0) THEN
-        UpDownVectorAI__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicAI__init_2((this), (l_ownerLayerInterface), (l_gameInput))
+        IF (jexc <> 0) THEN
+            UpDownVectorAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UpDownVectorAI__initFields((this))
+        l_velocityInterfaceCompositeInterface = jm_getOwnerLayerInterface_0((this))
+        IF (jexc <> 0) THEN
+            UpDownVectorAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UpDownVectorAI__uset_velocityInterface((this), jm_getVelocityProperties_0((l_velocityInterfaceCompositeInterface)))
+        IF (jexc <> 0) THEN
+            UpDownVectorAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setint_1__hI(jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this))), 0)
+        IF (jexc <> 0) THEN
+            UpDownVectorAI__init_2 = 0
+            EXIT FUNCTION
+        END IF
     UpDownVectorAI__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,53 +83,53 @@ FUNCTION UpDownVectorAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLay
     DIM l_y AS _INTEGER64
     DIM l_basicDecimal AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    l_y = ji((jm_getHeight_0(jm_getOwnerLayerInterface_0((this))) * 270))
-    IF (jexc <> 0) THEN
-        UpDownVectorAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (UpDownVectorAI__uget_index((this)) < 5) THEN
-        l_basicDecimal = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this)))
+        l_y = ji((jm_getHeight_0(jm_getOwnerLayerInterface_0((this))) * 270))
         IF (jexc <> 0) THEN
             UpDownVectorAI__m_processAI_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_setint_1__hI((l_basicDecimal), 0)
-        IF (jexc <> 0) THEN
-            UpDownVectorAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
+        IF (UpDownVectorAI__uget_index((this)) < 5) THEN
+            l_basicDecimal = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this)))
+            IF (jexc <> 0) THEN
+                UpDownVectorAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setint_1__hI((l_basicDecimal), 0)
+            IF (jexc <> 0) THEN
+                UpDownVectorAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_addint_1__hI((l_basicDecimal), (l_y))
+            IF (jexc <> 0) THEN
+                UpDownVectorAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = UpDownVectorAI__uset_index((this), ji((UpDownVectorAI__uget_index((this)) + 1)))
+        ELSEIF (UpDownVectorAI__uget_index((this)) < 10) THEN
+            l_basicDecimal = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this)))
+            IF (jexc <> 0) THEN
+                UpDownVectorAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_setint_1__hI((l_basicDecimal), 0)
+            IF (jexc <> 0) THEN
+                UpDownVectorAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_subtractint_1__hI((l_basicDecimal), (l_y))
+            IF (jexc <> 0) THEN
+                UpDownVectorAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = UpDownVectorAI__uset_index((this), ji((UpDownVectorAI__uget_index((this)) + 1)))
+        ELSE
+            jdis = UpDownVectorAI__uset_index((this), 0)
+            jdis = jm_processAI_1__hO((this), (l_allBinaryLayerManager))
+            IF (jexc <> 0) THEN
+                UpDownVectorAI__m_processAI_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jm_addint_1__hI((l_basicDecimal), (l_y))
-        IF (jexc <> 0) THEN
-            UpDownVectorAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = UpDownVectorAI__uset_index((this), ji((UpDownVectorAI__uget_index((this)) + 1)))
-    ELSEIF (UpDownVectorAI__uget_index((this)) < 10) THEN
-        l_basicDecimal = jm_getVelocityYBasicDecimalP_0(UpDownVectorAI__uget_velocityInterface((this)))
-        IF (jexc <> 0) THEN
-            UpDownVectorAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_setint_1__hI((l_basicDecimal), 0)
-        IF (jexc <> 0) THEN
-            UpDownVectorAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_subtractint_1__hI((l_basicDecimal), (l_y))
-        IF (jexc <> 0) THEN
-            UpDownVectorAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-        jdis = UpDownVectorAI__uset_index((this), ji((UpDownVectorAI__uget_index((this)) + 1)))
-    ELSE
-        jdis = UpDownVectorAI__uset_index((this), 0)
-        jdis = jm_processAI_1__hO((this), (l_allBinaryLayerManager))
-        IF (jexc <> 0) THEN
-            UpDownVectorAI__m_processAI_1__pO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     UpDownVectorAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

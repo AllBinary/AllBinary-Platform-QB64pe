@@ -66,20 +66,20 @@ END FUNCTION
 FUNCTION FedExShippingModule__m_getCost_1__pO&& (this AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_order AS _INTEGER64
     l_order = p_order
-    FedExShippingModule__m_getCost_1__pO = Money__new_0
-    EXIT FUNCTION
+        FedExShippingModule__m_getCost_1__pO = Money__new_0
+        EXIT FUNCTION
     FedExShippingModule__m_getCost_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FedExShippingModule__m_getDescription_0&& (this AS _INTEGER64)
-    FedExShippingModule__m_getDescription_0 = FedExShippingModule__uget_description((this))
-    EXIT FUNCTION
+        FedExShippingModule__m_getDescription_0 = FedExShippingModule__uget_description((this))
+        EXIT FUNCTION
     FedExShippingModule__m_getDescription_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FedExShippingModule__m_getName_0&& (this AS _INTEGER64)
-    FedExShippingModule__m_getName_0 = FedExShippingModule__uget_name((this))
-    EXIT FUNCTION
+        FedExShippingModule__m_getName_0 = FedExShippingModule__uget_name((this))
+        EXIT FUNCTION
     FedExShippingModule__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

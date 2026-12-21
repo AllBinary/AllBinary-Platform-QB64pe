@@ -51,15 +51,15 @@ FUNCTION GameKeyMappingFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameKeyMappingFactory__s_getInstance_0&&
     jdis = GameKeyMappingFactory__clinit
-    IF (GameKeyMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
-        jdis = GameKeyMappingFactory__sset_instance(GameKeyMappingFactory__new_0)
-        IF (jexc <> 0) THEN
-            GameKeyMappingFactory__s_getInstance_0 = 0
-            EXIT FUNCTION
+        IF (GameKeyMappingFactory__sget_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)) THEN
+            jdis = GameKeyMappingFactory__sset_instance(GameKeyMappingFactory__new_0)
+            IF (jexc <> 0) THEN
+                GameKeyMappingFactory__s_getInstance_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
-    GameKeyMappingFactory__s_getInstance_0 = GameKeyMappingFactory__sget_instance
-    EXIT FUNCTION
+        GameKeyMappingFactory__s_getInstance_0 = GameKeyMappingFactory__sget_instance
+        EXIT FUNCTION
     GameKeyMappingFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -71,131 +71,131 @@ FUNCTION GameKeyMappingFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GameKeyMappingFactory__initFields((this))
-    l_gameKeyFactory = GameKeyFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_NONE((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_UP((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_DOWN((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_LEFT((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_RIGHT((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_POUND((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_STAR((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM0((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM1((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM2((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM3((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM4((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM5((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM6((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM7((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM8((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM9((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_GAME_A((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_GAME_B((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_GAME_C((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_GAME_D((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_FIRE((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_LEVEL_DOWN((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setGameKey_1__hU((this), jgetf_LEVEL_UP((l_gameKeyFactory)))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_gameKeyFactory = GameKeyFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_NONE((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_UP((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_DOWN((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_LEFT((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_RIGHT((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_POUND((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_STAR((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM0((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM1((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM2((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM3((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM4((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM5((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM6((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM7((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM8((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_KEY_NUM9((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_GAME_A((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_GAME_B((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_GAME_C((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_GAME_D((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_FIRE((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_LEVEL_DOWN((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setGameKey_1__hU((this), jgetf_LEVEL_UP((l_gameKeyFactory)))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     GameKeyMappingFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -214,19 +214,19 @@ END FUNCTION
 FUNCTION GameKeyMappingFactory__m_getGameKey_1__pI&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    GameKeyMappingFactory__m_getGameKey_1__pI = jr_aget(GameKeyMappingFactory__uget_intKeyToGameKey((this)), (l_key))
-    EXIT FUNCTION
+        GameKeyMappingFactory__m_getGameKey_1__pI = jr_aget(GameKeyMappingFactory__uget_intKeyToGameKey((this)), (l_key))
+        EXIT FUNCTION
     GameKeyMappingFactory__m_getGameKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyMappingFactory__m_setGameKey_1__pO&& (this AS _INTEGER64, p_gameKey AS _INTEGER64)
     DIM l_gameKey AS _INTEGER64
     l_gameKey = p_gameKey
-    jdis = jr_aset(GameKeyMappingFactory__uget_intKeyToGameKey((this)), jm_getId_0((l_gameKey)), (l_gameKey))
-    IF (jexc <> 0) THEN
-        GameKeyMappingFactory__m_setGameKey_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jr_aset(GameKeyMappingFactory__uget_intKeyToGameKey((this)), jm_getId_0((l_gameKey)), (l_gameKey))
+        IF (jexc <> 0) THEN
+            GameKeyMappingFactory__m_setGameKey_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameKeyMappingFactory__m_setGameKey_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

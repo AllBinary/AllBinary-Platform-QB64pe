@@ -52,8 +52,8 @@ FUNCTION MotionJ2MEGameInputMapping__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionJ2MEGameInputMapping__m_getDefault_0&& (this AS _INTEGER64)
-    MotionJ2MEGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(MotionJ2MEDefaultGameInputMapping__new_0)
-    EXIT FUNCTION
+        MotionJ2MEGameInputMapping__m_getDefault_0 = jm_getInputMapping_0(MotionJ2MEDefaultGameInputMapping__new_0)
+        EXIT FUNCTION
     MotionJ2MEGameInputMapping__m_getDefault_0 = 0
     EXIT FUNCTION
 END FUNCTION

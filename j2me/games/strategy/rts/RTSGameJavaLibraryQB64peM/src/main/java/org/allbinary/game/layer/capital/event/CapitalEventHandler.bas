@@ -57,12 +57,12 @@ FUNCTION CapitalEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventObj
     DIM l_capitalEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_capitalEventListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onCapitalChangeEvent_1__hO((l_capitalEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        CapitalEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_capitalEventListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onCapitalChangeEvent_1__hO((l_capitalEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            CapitalEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     CapitalEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

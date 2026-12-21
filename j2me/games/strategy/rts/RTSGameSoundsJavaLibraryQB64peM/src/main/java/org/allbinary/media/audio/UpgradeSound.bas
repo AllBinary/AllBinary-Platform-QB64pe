@@ -43,12 +43,12 @@ FUNCTION UpgradeSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UpgradeSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/upgrade.wav"))
-    IF (jexc <> 0) THEN
-        UpgradeSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UpgradeSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/upgrade.wav"))
+        IF (jexc <> 0) THEN
+            UpgradeSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UpgradeSound__initFields((this))
     UpgradeSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,8 +66,8 @@ FUNCTION UpgradeSound__new_0&&
 END FUNCTION
 FUNCTION UpgradeSound__s_getInstance_0&&
     jdis = UpgradeSound__clinit
-    UpgradeSound__s_getInstance_0 = UpgradeSound__sget_soundInterface
-    EXIT FUNCTION
+        UpgradeSound__s_getInstance_0 = UpgradeSound__sget_soundInterface
+        EXIT FUNCTION
     UpgradeSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -51,8 +51,8 @@ FUNCTION ColorData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ColorData__s_getInstance_0&&
     jdis = ColorData__clinit
-    ColorData__s_getInstance_0 = ColorData__sget_instance
-    EXIT FUNCTION
+        ColorData__s_getInstance_0 = ColorData__sget_instance
+        EXIT FUNCTION
     ColorData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

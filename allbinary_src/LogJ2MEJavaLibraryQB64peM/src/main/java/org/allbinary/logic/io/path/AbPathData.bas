@@ -61,8 +61,8 @@ FUNCTION AbPathData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AbPathData__s_getInstance_0&&
     jdis = AbPathData__clinit
-    AbPathData__s_getInstance_0 = AbPathData__sget_instance
-    EXIT FUNCTION
+        AbPathData__s_getInstance_0 = AbPathData__sget_instance
+        EXIT FUNCTION
     AbPathData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

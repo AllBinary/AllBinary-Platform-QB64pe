@@ -62,11 +62,11 @@ FUNCTION ViewHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _INTEGER64, p_pa
         EXIT FUNCTION
     END IF
     jdis = ViewHelper__initFields((this))
-    jdis = ViewHelper__uset_componentInterface((this), jm_getInstance_3__hOOO(TransformFactory__s_getInstance_0, ViewHelper__uget_abeClientInformation((this)), (l_hashMap), (l_pageContext)))
-    IF (jexc <> 0) THEN
-        ViewHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ViewHelper__uset_componentInterface((this), jm_getInstance_3__hOOO(TransformFactory__s_getInstance_0, ViewHelper__uget_abeClientInformation((this)), (l_hashMap), (l_pageContext)))
+        IF (jexc <> 0) THEN
+            ViewHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
     ViewHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,118 +83,118 @@ FUNCTION ViewHelper__new_2&& (p_hashMap AS _INTEGER64, p_pageContext AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewHelper__m_getTypeId_0&& (this AS _INTEGER64)
-    ViewHelper__m_getTypeId_0 = ViewHelper__uget_NO_TYPE((this))
-    EXIT FUNCTION
+        ViewHelper__m_getTypeId_0 = ViewHelper__uget_NO_TYPE((this))
+        EXIT FUNCTION
     ViewHelper__m_getTypeId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewHelper__m_view_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        ViewHelper__m_view_0 = jm_view_0(ViewHelper__uget_componentInterface((this)))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to View: ")
-        IF (ViewHelper__uget_componentInterface((this)) <> 0) THEN
-            l_error = jr_concat((l_error), jr_classNameOf(ViewHelper__uget_componentInterface((this))))
+        DO
+            ViewHelper__m_view_0 = jm_view_0(ViewHelper__uget_componentInterface((this)))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to View: ")
+            IF (ViewHelper__uget_componentInterface((this)) <> 0) THEN
+                l_error = jr_concat((l_error), jr_classNameOf(ViewHelper__uget_componentInterface((this))))
             IF (jexc <> 0) THEN
                 ViewHelper__m_view_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSE
-            l_error = jr_concat((l_error), jr_str("Unknown"))
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(ViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ViewHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+            ELSE
+                l_error = jr_concat((l_error), jr_str("Unknown"))
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(ViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ViewHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    ViewHelper__m_view_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 ViewHelper__m_view_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             ViewHelper__m_view_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ViewHelper__m_view_0 = 0
-        EXIT FUNCTION
-    END IF
     ViewHelper__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewHelper__m_toXmlDoc_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        jdis = jthrow(Exception__new_1(jr_concat(jr_str("Hmm: "), jr_strOf(jm_getDoc_0(jm_getTransformDocumentInterface_0(ViewHelper__uget_componentInterface((this))))))))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jthrow(Exception__new_1(jr_concat(jr_str("Hmm: "), jr_strOf(jm_getDoc_0(jm_getTransformDocumentInterface_0(ViewHelper__uget_componentInterface((this))))))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to View: ")
-        IF (ViewHelper__uget_componentInterface((this)) <> 0) THEN
-            l_error = jr_concat((l_error), jr_classNameOf(ViewHelper__uget_componentInterface((this))))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to View: ")
+            IF (ViewHelper__uget_componentInterface((this)) <> 0) THEN
+                l_error = jr_concat((l_error), jr_classNameOf(ViewHelper__uget_componentInterface((this))))
             IF (jexc <> 0) THEN
                 ViewHelper__m_toXmlDoc_0 = 0
                 EXIT FUNCTION
             END IF
-        ELSE
-            l_error = jr_concat((l_error), jr_str("Unknown"))
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(ViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ViewHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+            ELSE
+                l_error = jr_concat((l_error), jr_str("Unknown"))
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(ViewHelper__uget_logUtil((this)), jgetf_EXCEPTION(ViewHelper__uget_commonStrings((this))), (this), jr_str("view()"), (l_e))
+                IF (jexc <> 0) THEN
+                    ViewHelper__m_toXmlDoc_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 ViewHelper__m_toXmlDoc_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             ViewHelper__m_toXmlDoc_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ViewHelper__m_toXmlDoc_0 = 0
-        EXIT FUNCTION
-    END IF
     ViewHelper__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewHelper__m_getViewObject_0&& (this AS _INTEGER64)
-    ViewHelper__m_getViewObject_0 = ViewHelper__uget_componentInterface((this))
-    EXIT FUNCTION
+        ViewHelper__m_getViewObject_0 = ViewHelper__uget_componentInterface((this))
+        EXIT FUNCTION
     ViewHelper__m_getViewObject_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewHelper__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    ViewHelper__m_getTransformInfoInterface_0 = jm_getTransformInfoInterface_0(ViewHelper__uget_componentInterface((this)))
-    EXIT FUNCTION
+        ViewHelper__m_getTransformInfoInterface_0 = jm_getTransformInfoInterface_0(ViewHelper__uget_componentInterface((this)))
+        EXIT FUNCTION
     ViewHelper__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewHelper__m_getTransformDocumentInterface_0&& (this AS _INTEGER64)
-    ViewHelper__m_getTransformDocumentInterface_0 = 0
-    EXIT FUNCTION
+        ViewHelper__m_getTransformDocumentInterface_0 = 0
+        EXIT FUNCTION
     ViewHelper__m_getTransformDocumentInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewHelper__m_setTransformDocumentInterface_1__pO&& (this AS _INTEGER64, p_viewDocumentInterface AS _INTEGER64)
     DIM l_viewDocumentInterface AS _INTEGER64
     l_viewDocumentInterface = p_viewDocumentInterface
-    ViewHelper__m_setTransformDocumentInterface_1__pO = 0
-    EXIT FUNCTION
+        ViewHelper__m_setTransformDocumentInterface_1__pO = 0
+        EXIT FUNCTION
     ViewHelper__m_setTransformDocumentInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

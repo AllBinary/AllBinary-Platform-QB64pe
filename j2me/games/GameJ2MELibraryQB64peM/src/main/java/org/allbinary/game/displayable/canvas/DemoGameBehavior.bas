@@ -72,8 +72,8 @@ FUNCTION DemoGameBehavior__new_0&&
 END FUNCTION
 FUNCTION DemoGameBehavior__s_getInstance_0&&
     jdis = DemoGameBehavior__clinit
-    DemoGameBehavior__s_getInstance_0 = DemoGameBehavior__sget_instance
-    EXIT FUNCTION
+        DemoGameBehavior__s_getInstance_0 = DemoGameBehavior__sget_instance
+        EXIT FUNCTION
     DemoGameBehavior__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,11 +102,11 @@ END FUNCTION
 FUNCTION DemoGameBehavior__m_updateScreenButtonPaintable_1__pO&& (this AS _INTEGER64, p_allBinaryGameCanvas AS _INTEGER64)
     DIM l_allBinaryGameCanvas AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    jdis = jm_setTouchPaintableP_1__hU((l_allBinaryGameCanvas), NullPaintable__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        DemoGameBehavior__m_updateScreenButtonPaintable_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTouchPaintableP_1__hU((l_allBinaryGameCanvas), NullPaintable__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            DemoGameBehavior__m_updateScreenButtonPaintable_1__pO = 0
+            EXIT FUNCTION
+        END IF
     DemoGameBehavior__m_updateScreenButtonPaintable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -138,16 +138,16 @@ FUNCTION DemoGameBehavior__m_run_1__pO&& (this AS _INTEGER64, p_allBinaryGameCan
     DIM l_allBinaryGameCanvas AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_allBinaryGameCanvas = p_allBinaryGameCanvas
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        DemoGameBehavior__m_run_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(DemoGameBehavior__uget_logUtil((this)), jm_toString_0(jgetf_BOT(GameTypeFactory__s_getInstance_0)), (this), jgetf_RUN((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        DemoGameBehavior__m_run_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            DemoGameBehavior__m_run_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(DemoGameBehavior__uget_logUtil((this)), jm_toString_0(jgetf_BOT(GameTypeFactory__s_getInstance_0)), (this), jgetf_RUN((l_commonStrings)))
+        IF (jexc <> 0) THEN
+            DemoGameBehavior__m_run_1__pO = 0
+            EXIT FUNCTION
+        END IF
     DemoGameBehavior__m_run_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

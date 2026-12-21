@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION CollidableWaypointBehavior__init_1&& (this AS _INTEGER64, p_collidable AS _INTEGER64)
     DIM l_collidable AS _INTEGER64
     l_collidable = p_collidable
-    jdis = CollidableRTSBehavior__init_1((this), (l_collidable))
-    IF (jexc <> 0) THEN
-        CollidableWaypointBehavior__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableWaypointBehavior__initFields((this))
+        jdis = CollidableRTSBehavior__init_1((this), (l_collidable))
+        IF (jexc <> 0) THEN
+            CollidableWaypointBehavior__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableWaypointBehavior__initFields((this))
     CollidableWaypointBehavior__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,8 +59,8 @@ FUNCTION CollidableWaypointBehavior__m_isCollision_2__pOO&& (this AS _INTEGER64,
     DIM l_collisionLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collisionLayer = p_collisionLayer
-    CollidableWaypointBehavior__m_isCollision_2__pOO = 0
-    EXIT FUNCTION
+        CollidableWaypointBehavior__m_isCollision_2__pOO = 0
+        EXIT FUNCTION
     CollidableWaypointBehavior__m_isCollision_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,8 +77,8 @@ FUNCTION CollidableWaypointBehavior__m_isCollisionInterface_2__pOO&& (this AS _I
     DIM l_collidableInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterface = p_collidableInterface
-    CollidableWaypointBehavior__m_isCollisionInterface_2__pOO = 0
-    EXIT FUNCTION
+        CollidableWaypointBehavior__m_isCollisionInterface_2__pOO = 0
+        EXIT FUNCTION
     CollidableWaypointBehavior__m_isCollisionInterface_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

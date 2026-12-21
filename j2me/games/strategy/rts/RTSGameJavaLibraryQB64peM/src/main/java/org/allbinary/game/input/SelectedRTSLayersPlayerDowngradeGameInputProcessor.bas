@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SelectedRTSLayersPlayerDowngradeGameInputProcessor__init_1&& (this AS _INTEGER64, p_selectedRTSLayersPlayerGameInput AS _INTEGER64)
     DIM l_selectedRTSLayersPlayerGameInput AS _INTEGER64
     l_selectedRTSLayersPlayerGameInput = p_selectedRTSLayersPlayerGameInput
-    jdis = SelectedRTSLayersPlayerGameInputProcessor__init_1((this), (l_selectedRTSLayersPlayerGameInput))
-    IF (jexc <> 0) THEN
-        SelectedRTSLayersPlayerDowngradeGameInputProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SelectedRTSLayersPlayerDowngradeGameInputProcessor__initFields((this))
+        jdis = SelectedRTSLayersPlayerGameInputProcessor__init_1((this), (l_selectedRTSLayersPlayerGameInput))
+        IF (jexc <> 0) THEN
+            SelectedRTSLayersPlayerDowngradeGameInputProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SelectedRTSLayersPlayerDowngradeGameInputProcessor__initFields((this))
     SelectedRTSLayersPlayerDowngradeGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ FUNCTION SelectedRTSLayersPlayerDowngradeGameInputProcessor__m_processEvent_2__p
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_downgrade_0(SelectedRTSLayersPlayerDowngradeGameInputProcessor__uget_selectedRTSLayersPlayerGameInput((this)))
-    IF (jexc <> 0) THEN
-        SelectedRTSLayersPlayerDowngradeGameInputProcessor__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_downgrade_0(SelectedRTSLayersPlayerDowngradeGameInputProcessor__uget_selectedRTSLayersPlayerGameInput((this)))
+        IF (jexc <> 0) THEN
+            SelectedRTSLayersPlayerDowngradeGameInputProcessor__m_processEvent_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     SelectedRTSLayersPlayerDowngradeGameInputProcessor__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

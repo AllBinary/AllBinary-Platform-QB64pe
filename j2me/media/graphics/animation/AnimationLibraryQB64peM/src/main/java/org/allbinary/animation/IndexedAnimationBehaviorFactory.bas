@@ -42,8 +42,8 @@ FUNCTION IndexedAnimationBehaviorFactory__init_2&& (this AS _INTEGER64, p_loopTo
         EXIT FUNCTION
     END IF
     jdis = IndexedAnimationBehaviorFactory__initFields((this))
-    jdis = IndexedAnimationBehaviorFactory__uset_loopTotal((this), (l_loopTotal))
-    jdis = IndexedAnimationBehaviorFactory__uset_frameDelayTime((this), (l_frameDelayTime))
+        jdis = IndexedAnimationBehaviorFactory__uset_loopTotal((this), (l_loopTotal))
+        jdis = IndexedAnimationBehaviorFactory__uset_frameDelayTime((this), (l_frameDelayTime))
     IndexedAnimationBehaviorFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,8 +60,8 @@ FUNCTION IndexedAnimationBehaviorFactory__new_2&& (p_loopTotal AS _INTEGER64, p_
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IndexedAnimationBehaviorFactory__m_getOrCreateInstance_0&& (this AS _INTEGER64)
-    IndexedAnimationBehaviorFactory__m_getOrCreateInstance_0 = IndexedAnimationBehavior__new_2(IndexedAnimationBehaviorFactory__uget_loopTotal((this)), IndexedAnimationBehaviorFactory__uget_frameDelayTime((this)))
-    EXIT FUNCTION
+        IndexedAnimationBehaviorFactory__m_getOrCreateInstance_0 = IndexedAnimationBehavior__new_2(IndexedAnimationBehaviorFactory__uget_loopTotal((this)), IndexedAnimationBehaviorFactory__uget_frameDelayTime((this)))
+        EXIT FUNCTION
     IndexedAnimationBehaviorFactory__m_getOrCreateInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

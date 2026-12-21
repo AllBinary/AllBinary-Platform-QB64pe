@@ -62,28 +62,28 @@ FUNCTION UserEmailEventListenerFactory__s_getInstance_3__pOOO&& (p_abeClientInfo
     l_abeClientInformation = p_abeClientInformation
     l_userEmailEventConfigurationInterface = p_userEmailEventConfigurationInterface
     l_userInterface = p_userInterface
-    l_params = jr_newArray(1)
-    IF (jexc <> 0) THEN
-        UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
+        l_params = jr_newArray(1)
+        IF (jexc <> 0) THEN
+            UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        l_classes = jr_newArray(1)
+        IF (jexc <> 0) THEN
+            UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_classes), 0, jr_str("UserInterface"))
+        IF (jexc <> 0) THEN
+            UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset((l_params), 0, (l_userInterface))
+        IF (jexc <> 0) THEN
+            UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
+        UserEmailEventListenerFactory__s_getInstance_3__pOOO = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), jm_getEventListenerClassPath_0((l_userEmailEventConfigurationInterface)), (l_classes), (l_params))
         EXIT FUNCTION
-    END IF
-    l_classes = jr_newArray(1)
-    IF (jexc <> 0) THEN
-        UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_classes), 0, jr_str("UserInterface"))
-    IF (jexc <> 0) THEN
-        UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset((l_params), 0, (l_userInterface))
-    IF (jexc <> 0) THEN
-        UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    UserEmailEventListenerFactory__s_getInstance_3__pOOO = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0, (l_abeClientInformation), jm_getEventListenerClassPath_0((l_userEmailEventConfigurationInterface)), (l_classes), (l_params))
-    EXIT FUNCTION
     UserEmailEventListenerFactory__s_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

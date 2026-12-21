@@ -71,15 +71,15 @@ FUNCTION NullAIFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, p_hashtable
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    NullAIFactory__m_getInstance_3__pOOO = NullAIFactory__sget_NULL_AI
-    EXIT FUNCTION
+        NullAIFactory__m_getInstance_3__pOOO = NullAIFactory__sget_NULL_AI
+        EXIT FUNCTION
     NullAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullAIFactory__s_getInstance_0&&
     jdis = NullAIFactory__clinit
-    NullAIFactory__s_getInstance_0 = NullAIFactory__sget_NULL_AI
-    EXIT FUNCTION
+        NullAIFactory__s_getInstance_0 = NullAIFactory__sget_NULL_AI
+        EXIT FUNCTION
     NullAIFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

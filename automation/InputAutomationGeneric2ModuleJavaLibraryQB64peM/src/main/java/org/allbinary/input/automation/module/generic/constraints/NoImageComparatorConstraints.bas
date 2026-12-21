@@ -31,17 +31,17 @@ FUNCTION NoImageComparatorConstraints__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoImageComparatorConstraints__init_0&& (this AS _INTEGER64)
-    jdis = ImageComparatorConstraints__init_1((this), 1)
-    IF (jexc <> 0) THEN
-        NoImageComparatorConstraints__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoImageComparatorConstraints__initFields((this))
-    jdis = jm_setMaxNonMatchingPixelDeltas_1__hI((this), Integer__sget_MAX_VALUE)
-    IF (jexc <> 0) THEN
-        NoImageComparatorConstraints__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageComparatorConstraints__init_1((this), 1)
+        IF (jexc <> 0) THEN
+            NoImageComparatorConstraints__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoImageComparatorConstraints__initFields((this))
+        jdis = jm_setMaxNonMatchingPixelDeltas_1__hI((this), Integer__sget_MAX_VALUE)
+        IF (jexc <> 0) THEN
+            NoImageComparatorConstraints__init_0 = 0
+            EXIT FUNCTION
+        END IF
     NoImageComparatorConstraints__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,16 +64,16 @@ FUNCTION NoImageComparatorConstraints__m_isColorAllowed_3__pIOO&& (this AS _INTE
     l_frame = p_frame
     l_point = p_point
     l_color = p_color
-    NoImageComparatorConstraints__m_isColorAllowed_3__pIOO = 1
-    EXIT FUNCTION
+        NoImageComparatorConstraints__m_isColorAllowed_3__pIOO = 1
+        EXIT FUNCTION
     NoImageComparatorConstraints__m_isColorAllowed_3__pIOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoImageComparatorConstraints__m_isImageValid_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
-    NoImageComparatorConstraints__m_isImageValid_1__pO = 1
-    EXIT FUNCTION
+        NoImageComparatorConstraints__m_isImageValid_1__pO = 1
+        EXIT FUNCTION
     NoImageComparatorConstraints__m_isImageValid_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -71,20 +71,20 @@ END FUNCTION
 FUNCTION PickUpShippingModule__m_getCost_1__pO&& (this AS _INTEGER64, p_order AS _INTEGER64)
     DIM l_order AS _INTEGER64
     l_order = p_order
-    PickUpShippingModule__m_getCost_1__pO = Money__new_0
-    EXIT FUNCTION
+        PickUpShippingModule__m_getCost_1__pO = Money__new_0
+        EXIT FUNCTION
     PickUpShippingModule__m_getCost_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickUpShippingModule__m_getDescription_0&& (this AS _INTEGER64)
-    PickUpShippingModule__m_getDescription_0 = PickUpShippingModule__uget_description((this))
-    EXIT FUNCTION
+        PickUpShippingModule__m_getDescription_0 = PickUpShippingModule__uget_description((this))
+        EXIT FUNCTION
     PickUpShippingModule__m_getDescription_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PickUpShippingModule__m_getName_0&& (this AS _INTEGER64)
-    PickUpShippingModule__m_getName_0 = PickUpShippingModule__uget_name((this))
-    EXIT FUNCTION
+        PickUpShippingModule__m_getName_0 = PickUpShippingModule__uget_name((this))
+        EXIT FUNCTION
     PickUpShippingModule__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

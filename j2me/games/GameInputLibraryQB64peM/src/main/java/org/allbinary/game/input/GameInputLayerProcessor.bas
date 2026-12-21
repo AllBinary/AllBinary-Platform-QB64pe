@@ -31,12 +31,12 @@ FUNCTION GameInputLayerProcessor__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputLayerProcessor__init_0&& (this AS _INTEGER64)
-    jdis = LayerProcessor__init_1((this), GameInputLayerManager__new_0)
-    IF (jexc <> 0) THEN
-        GameInputLayerProcessor__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameInputLayerProcessor__initFields((this))
+        jdis = LayerProcessor__init_1((this), GameInputLayerManager__new_0)
+        IF (jexc <> 0) THEN
+            GameInputLayerProcessor__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameInputLayerProcessor__initFields((this))
     GameInputLayerProcessor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,25 +60,25 @@ FUNCTION GameInputLayerProcessor__m_processAt_3__pOOI&& (this AS _INTEGER64, p_a
     l_allBinaryLayerManager = p_allBinaryLayerManager
     l_layerInterface = p_layerInterface
     l_index = p_index
-    l_gameInputInterface = l_layerInterface
-    jdis = jm_processInput_1__hO((l_gameInputInterface), (l_allBinaryLayerManager))
-    IF (jexc <> 0) THEN
-        GameInputLayerProcessor__m_processAt_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
+        l_gameInputInterface = l_layerInterface
+        jdis = jm_processInput_1__hO((l_gameInputInterface), (l_allBinaryLayerManager))
+        IF (jexc <> 0) THEN
+            GameInputLayerProcessor__m_processAt_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
     GameInputLayerProcessor__m_processAt_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameInputLayerProcessor__m_isProcessorLayer_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    IF (jm_implmentsGameInputInterface_0((l_layerInterface)) <> 0) THEN
-        GameInputLayerProcessor__m_isProcessorLayer_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        GameInputLayerProcessor__m_isProcessorLayer_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jm_implmentsGameInputInterface_0((l_layerInterface)) <> 0) THEN
+            GameInputLayerProcessor__m_isProcessorLayer_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            GameInputLayerProcessor__m_isProcessorLayer_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameInputLayerProcessor__m_isProcessorLayer_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

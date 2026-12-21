@@ -60,36 +60,37 @@ FUNCTION StringValidationJSEUtil__s_isBlank_1__pS&& (p_string AS _INTEGER64)
     DIM l_c AS _INTEGER64
     jdis = StringValidationJSEUtil__clinit
     l_string = p_string
-    l_len = jm_length_0((l_string))
-    IF (jexc <> 0) THEN
-        StringValidationJSEUtil__s_isBlank_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_i = 0
-    jfirst_N66168 = -1
-    DO
-        IF (NOT jfirst_N66168) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N66168 = 0
-        IF (NOT (l_i < l_len)) THEN
-            EXIT DO
-        END IF
-        l_c = jm_charAt_1__hI((l_string), (l_i))
+        l_len = jm_length_0((l_string))
         IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (Character__s_isWhitespace_1__hC((l_c)) = 0) THEN
             StringValidationJSEUtil__s_isBlank_1__pS = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StringValidationJSEUtil__s_isBlank_1__pS = 0
+        
+            l_i = 0
+            jfirst_N66168 = -1
+            DO
+                IF (NOT jfirst_N66168) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N66168 = 0
+                IF (NOT (l_i < l_len)) THEN
+                    EXIT DO
+                END IF
+            l_c = jm_charAt_1__hI((l_string), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (Character__s_isWhitespace_1__hC((l_c)) = 0) THEN
+                StringValidationJSEUtil__s_isBlank_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            StringValidationJSEUtil__s_isBlank_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        StringValidationJSEUtil__s_isBlank_1__pS = 1
         EXIT FUNCTION
-    END IF
-    StringValidationJSEUtil__s_isBlank_1__pS = 1
-    EXIT FUNCTION
     StringValidationJSEUtil__s_isBlank_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

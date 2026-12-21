@@ -76,55 +76,55 @@ FUNCTION GeographicMapCellPositionFactory__m_getInstance_1__pO&& (this AS _INTEG
     DIM l_allBinaryTiledLayer AS _INTEGER64
     DIM l_geographicMapCellPositionFactoryCanBeNull AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_allBinaryTiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_geographicMapCellPositionFactoryCanBeNull = jm_get_1__hU(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_geographicMapCellPositionFactoryCanBeNull = 0) THEN
-        jdis = jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Creating GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0((l_allBinaryTiledLayer))))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-        l_geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory__new_1((l_geographicMapInterface))
+        l_allBinaryTiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
         IF (jexc <> 0) THEN
             GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hUO(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)), (l_geographicMapCellPositionFactoryCanBeNull))
+        l_geographicMapCellPositionFactoryCanBeNull = jm_get_1__hU(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)))
         IF (jexc <> 0) THEN
             GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-        GeographicMapCellPositionFactory__m_getInstance_1__pO = l_geographicMapCellPositionFactoryCanBeNull
-        EXIT FUNCTION
-    ELSE
-        jdis = jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Reusing GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0((l_allBinaryTiledLayer))))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
+        IF (l_geographicMapCellPositionFactoryCanBeNull = 0) THEN
+            jdis = jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Creating GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0((l_allBinaryTiledLayer))))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            l_geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory__new_1((l_geographicMapInterface))
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_2__hUO(GeographicMapCellPositionFactory__sget_hashtable, jm_getDataId_0((l_allBinaryTiledLayer)), (l_geographicMapCellPositionFactoryCanBeNull))
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            GeographicMapCellPositionFactory__m_getInstance_1__pO = l_geographicMapCellPositionFactoryCanBeNull
+            EXIT FUNCTION
+        ELSE
+            jdis = jm_putF_3__hSOS(GeographicMapCellPositionFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Reusing GeographicMapCellPositionFactory for TileLayer: ")), jm_intValue_0(jm_getDataId_0((l_allBinaryTiledLayer))))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+            GeographicMapCellPositionFactory__m_getInstance_1__pO = l_geographicMapCellPositionFactoryCanBeNull
             EXIT FUNCTION
         END IF
-        GeographicMapCellPositionFactory__m_getInstance_1__pO = l_geographicMapCellPositionFactoryCanBeNull
-        EXIT FUNCTION
-    END IF
     GeographicMapCellPositionFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionFactory__s_getHashtable_0&&
     jdis = GeographicMapCellPositionFactory__clinit
-    GeographicMapCellPositionFactory__s_getHashtable_0 = GeographicMapCellPositionFactory__sget_hashtable
-    EXIT FUNCTION
+        GeographicMapCellPositionFactory__s_getHashtable_0 = GeographicMapCellPositionFactory__sget_hashtable
+        EXIT FUNCTION
     GeographicMapCellPositionFactory__s_getHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION

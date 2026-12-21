@@ -72,14 +72,14 @@ FUNCTION CharArrayFactory__new_0&&
 END FUNCTION
 FUNCTION CharArrayFactory__s_getInstance_0&&
     jdis = CharArrayFactory__clinit
-    CharArrayFactory__s_getInstance_0 = CharArrayFactory__sget_instance
-    EXIT FUNCTION
+        CharArrayFactory__s_getInstance_0 = CharArrayFactory__sget_instance
+        EXIT FUNCTION
     CharArrayFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CharArrayFactory__m_getZeroCharArray_0&& (this AS _INTEGER64)
-    CharArrayFactory__m_getZeroCharArray_0 = CharArrayFactory__uget_zeroCharArray((this))
-    EXIT FUNCTION
+        CharArrayFactory__m_getZeroCharArray_0 = CharArrayFactory__uget_zeroCharArray((this))
+        EXIT FUNCTION
     CharArrayFactory__m_getZeroCharArray_0 = 0
     EXIT FUNCTION
 END FUNCTION

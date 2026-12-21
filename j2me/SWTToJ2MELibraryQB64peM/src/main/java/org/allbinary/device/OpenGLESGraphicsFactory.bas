@@ -52,8 +52,8 @@ FUNCTION OpenGLESGraphicsFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLESGraphicsFactory__m_getOpenGLESGraphicsInstance_0&& (this AS _INTEGER64)
-    OpenGLESGraphicsFactory__m_getOpenGLESGraphicsInstance_0 = 0
-    EXIT FUNCTION
+        OpenGLESGraphicsFactory__m_getOpenGLESGraphicsInstance_0 = 0
+        EXIT FUNCTION
     OpenGLESGraphicsFactory__m_getOpenGLESGraphicsInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

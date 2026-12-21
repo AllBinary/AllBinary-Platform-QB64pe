@@ -40,11 +40,11 @@ FUNCTION LicenseType__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LicenseType__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        LicenseType__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            LicenseType__init_1 = 0
+            EXIT FUNCTION
+        END IF
     LicenseType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,13 +63,13 @@ END FUNCTION
 FUNCTION LicenseType__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = LicenseType__uset_name((this), (l_name))
+        jdis = LicenseType__uset_name((this), (l_name))
     LicenseType__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseType__m_getName_0&& (this AS _INTEGER64)
-    LicenseType__m_getName_0 = LicenseType__uget_name((this))
-    EXIT FUNCTION
+        LicenseType__m_getName_0 = LicenseType__uget_name((this))
+        EXIT FUNCTION
     LicenseType__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

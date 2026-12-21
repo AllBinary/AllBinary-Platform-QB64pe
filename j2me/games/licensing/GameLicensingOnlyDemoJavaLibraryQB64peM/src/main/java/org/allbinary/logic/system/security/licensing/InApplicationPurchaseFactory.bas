@@ -37,8 +37,8 @@ FUNCTION InApplicationPurchaseFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION InApplicationPurchaseFactory__s_getInstance_0&&
     jdis = InApplicationPurchaseFactory__clinit
-    InApplicationPurchaseFactory__s_getInstance_0 = InApplicationPurchaseFactory__sget_instance
-    EXIT FUNCTION
+        InApplicationPurchaseFactory__s_getInstance_0 = InApplicationPurchaseFactory__sget_instance
+        EXIT FUNCTION
     InApplicationPurchaseFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -117,8 +117,8 @@ END FUNCTION
 FUNCTION InApplicationPurchaseFactory__m_isPurchased_1__pO&& (this AS _INTEGER64, p_lockableFeature AS _INTEGER64)
     DIM l_lockableFeature AS _INTEGER64
     l_lockableFeature = p_lockableFeature
-    InApplicationPurchaseFactory__m_isPurchased_1__pO = 0
-    EXIT FUNCTION
+        InApplicationPurchaseFactory__m_isPurchased_1__pO = 0
+        EXIT FUNCTION
     InApplicationPurchaseFactory__m_isPurchased_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -129,14 +129,14 @@ FUNCTION InApplicationPurchaseFactory__m_add_1__pO&& (this AS _INTEGER64, p_lock
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InApplicationPurchaseFactory__m_getUserName_0&& (this AS _INTEGER64)
-    InApplicationPurchaseFactory__m_getUserName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        InApplicationPurchaseFactory__m_getUserName_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     InApplicationPurchaseFactory__m_getUserName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InApplicationPurchaseFactory__m_isEnabled_0&& (this AS _INTEGER64)
-    InApplicationPurchaseFactory__m_isEnabled_0 = 0
-    EXIT FUNCTION
+        InApplicationPurchaseFactory__m_isEnabled_0 = 0
+        EXIT FUNCTION
     InApplicationPurchaseFactory__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION

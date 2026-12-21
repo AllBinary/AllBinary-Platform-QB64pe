@@ -73,11 +73,11 @@ FUNCTION PreLogUtil__s_put_3__pSOS&& (p_specialMessage AS _INTEGER64, p_anyType 
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    jdis = PreLogUtil__s_putOE_4__hSOSU((l_specialMessage), (l_anyType), (l_functionName), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_put_3__pSOS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PreLogUtil__s_putOE_4__hSOSU((l_specialMessage), (l_anyType), (l_functionName), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_put_3__pSOS = 0
+            EXIT FUNCTION
+        END IF
     PreLogUtil__s_put_3__pSOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -93,33 +93,33 @@ FUNCTION PreLogUtil__s_putOE_4__pSOSO&& (p_specialMessage AS _INTEGER64, p_anyTy
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-    l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putOE_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jr_classNameOf((l_anyType)) <> 0) THEN
-        l_className = jr_newString1(jr_classNameOf((l_anyType)))
+        l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0)
         IF (jexc <> 0) THEN
             PreLogUtil__s_putOE_4__pSOSO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putOE_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_print(PreLogUtil__sget_LOG_SUCCESS)
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putOE_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_println((l_message))
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putOE_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
+        IF (jr_classNameOf((l_anyType)) <> 0) THEN
+            l_className = jr_newString1(jr_classNameOf((l_anyType)))
+            IF (jexc <> 0) THEN
+                PreLogUtil__s_putOE_4__pSOSO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putOE_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_print(PreLogUtil__sget_LOG_SUCCESS)
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putOE_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_println((l_message))
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putOE_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
     PreLogUtil__s_putOE_4__pSOSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,11 +131,11 @@ FUNCTION PreLogUtil__s_putS_3__pSSS&& (p_specialMessage AS _INTEGER64, p_classNa
     l_specialMessage = p_specialMessage
     l_className = p_className
     l_functionName = p_functionName
-    jdis = PreLogUtil__s_putSE_4__hSSSU((l_specialMessage), (l_className), (l_functionName), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putS_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PreLogUtil__s_putSE_4__hSSSU((l_specialMessage), (l_className), (l_functionName), jgetf_NULL_OBJECT(NullUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putS_3__pSSS = 0
+            EXIT FUNCTION
+        END IF
     PreLogUtil__s_putS_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -150,21 +150,21 @@ FUNCTION PreLogUtil__s_putSE_4__pSSSO&& (p_specialMessage AS _INTEGER64, p_class
     l_className = p_className
     l_functionName = p_functionName
     l_exception = p_exception
-    l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putSE_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_print(PreLogUtil__sget_LOG_SUCCESS)
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putSE_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_println((l_message))
-    IF (jexc <> 0) THEN
-        PreLogUtil__s_putSE_4__pSSSO = 0
-        EXIT FUNCTION
-    END IF
+        l_message = jm_get_4__hSSSO(LogFormatUtil__s_getInstance_0, (l_className), (l_functionName), (l_specialMessage), (l_exception))
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putSE_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_print(PreLogUtil__sget_LOG_SUCCESS)
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putSE_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_println((l_message))
+        IF (jexc <> 0) THEN
+            PreLogUtil__s_putSE_4__pSSSO = 0
+            EXIT FUNCTION
+        END IF
     PreLogUtil__s_putSE_4__pSSSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -172,8 +172,8 @@ FUNCTION PreLogUtil__s_getClassName_1__pO&& (p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     jdis = PreLogUtil__clinit
     l_anyType = p_anyType
-    PreLogUtil__s_getClassName_1__pO = jr_classNameOf((l_anyType))
-    EXIT FUNCTION
+        PreLogUtil__s_getClassName_1__pO = jr_classNameOf((l_anyType))
+        EXIT FUNCTION
     PreLogUtil__s_getClassName_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

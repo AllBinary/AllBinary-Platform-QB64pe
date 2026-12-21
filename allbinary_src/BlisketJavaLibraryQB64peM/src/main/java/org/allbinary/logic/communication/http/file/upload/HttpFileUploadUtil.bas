@@ -51,8 +51,8 @@ FUNCTION HttpFileUploadUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HttpFileUploadUtil__s_getInstance_0&&
     jdis = HttpFileUploadUtil__clinit
-    HttpFileUploadUtil__s_getInstance_0 = HttpFileUploadUtil__sget_instance
-    EXIT FUNCTION
+        HttpFileUploadUtil__s_getInstance_0 = HttpFileUploadUtil__sget_instance
+        EXIT FUNCTION
     HttpFileUploadUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,20 +81,20 @@ END FUNCTION
 FUNCTION HttpFileUploadUtil__m_isValid_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    IF ((l_anyType <> 0) _ANDALSO (jnot(((-jisa(jclass((l_anyType)), (jcid_String))))) <> 0)) THEN
-        IF jisa(jclass((l_anyType)), (jcid_FileItem)) THEN
-            HttpFileUploadUtil__m_isValid_1__pO = 1
-            EXIT FUNCTION
-        ELSE
-            jdis = jthrow(Exception__new_1(jr_concat(jr_str("Object Not Instance Of FileItem but is: "), ClassUtil__s_viewAll_2__hOS((l_anyType), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))))
-            IF (jexc <> 0) THEN
-                HttpFileUploadUtil__m_isValid_1__pO = 0
+        IF ((l_anyType <> 0) _ANDALSO (jnot(((-jisa(jclass((l_anyType)), (jcid_String))))) <> 0)) THEN
+            IF jisa(jclass((l_anyType)), (jcid_FileItem)) THEN
+                HttpFileUploadUtil__m_isValid_1__pO = 1
                 EXIT FUNCTION
+            ELSE
+                jdis = jthrow(Exception__new_1(jr_concat(jr_str("Object Not Instance Of FileItem but is: "), ClassUtil__s_viewAll_2__hOS((l_anyType), jgetf_NEW_LINE(CommonSeps__s_getInstance_0)))))
+                IF (jexc <> 0) THEN
+                    HttpFileUploadUtil__m_isValid_1__pO = 0
+                    EXIT FUNCTION
+                END IF
             END IF
         END IF
-    END IF
-    HttpFileUploadUtil__m_isValid_1__pO = 0
-    EXIT FUNCTION
+        HttpFileUploadUtil__m_isValid_1__pO = 0
+        EXIT FUNCTION
     HttpFileUploadUtil__m_isValid_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -105,93 +105,93 @@ FUNCTION HttpFileUploadUtil__s_log_1__pO&& (p_fileItem AS _INTEGER64)
     DIM l_commonSeps AS _INTEGER64
     jdis = HttpFileUploadUtil__clinit
     l_fileItem = p_fileItem
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("FileItem Log:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Content Type:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hU((l_stringBuffer), jm_getContentType_0((l_fileItem)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Field Name:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hU((l_stringBuffer), jm_getFieldName_0((l_fileItem)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Name:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_fileItem)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Size:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Not Calculated Yet"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0((l_stringBuffer)), HttpFileUploadUtil__s_getInstance_0, jr_str("log()"))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             HttpFileUploadUtil__s_log_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("FileItem Log:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Content Type:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hU((l_stringBuffer), jm_getContentType_0((l_fileItem)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Field Name:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hU((l_stringBuffer), jm_getFieldName_0((l_fileItem)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Name:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_fileItem)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Size:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Not Calculated Yet"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTP(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0((l_stringBuffer)), HttpFileUploadUtil__s_getInstance_0, jr_str("log()"))
+            IF (jexc <> 0) THEN
+                HttpFileUploadUtil__s_log_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     HttpFileUploadUtil__s_log_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -202,93 +202,93 @@ FUNCTION HttpFileUploadUtil__s_log_1__pO&& (p_fileItem AS _INTEGER64)
     DIM l_commonSeps AS _INTEGER64
     jdis = HttpFileUploadUtil__clinit
     l_fileItem = p_fileItem
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_commonSeps = CommonSeps__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("FileItem Log:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Content Type:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hU((l_stringBuffer), jm_getContentType_0((l_fileItem)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Field Name:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hU((l_stringBuffer), jm_getFieldName_0((l_fileItem)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Name:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_fileItem)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Size:"))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hU((l_stringBuffer), jm_getSize_0((l_fileItem)))
-    IF (jexc <> 0) THEN
-        HttpFileUploadUtil__s_log_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0((l_stringBuffer)), HttpFileUploadUtil__s_getInstance_0, jr_str("log()"))
+        l_logUtil = LogUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             HttpFileUploadUtil__s_log_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_commonSeps = CommonSeps__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("FileItem Log:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Content Type:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hU((l_stringBuffer), jm_getContentType_0((l_fileItem)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Field Name:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hU((l_stringBuffer), jm_getFieldName_0((l_fileItem)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Name:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_fileItem)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE((l_commonSeps)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Size:"))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hU((l_stringBuffer), jm_getSize_0((l_fileItem)))
+        IF (jexc <> 0) THEN
+            HttpFileUploadUtil__s_log_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0((l_stringBuffer)), HttpFileUploadUtil__s_getInstance_0, jr_str("log()"))
+            IF (jexc <> 0) THEN
+                HttpFileUploadUtil__s_log_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     HttpFileUploadUtil__s_log_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

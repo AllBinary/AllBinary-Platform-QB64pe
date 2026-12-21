@@ -26,7 +26,7 @@ FUNCTION OpenGLBitmap__init_1&& (this AS _INTEGER64, p_bitmap AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OpenGLBitmap__initFields((this))
-    jdis = OpenGLBitmap__uset_bitmap((this), (l_bitmap))
+        jdis = OpenGLBitmap__uset_bitmap((this), (l_bitmap))
     OpenGLBitmap__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

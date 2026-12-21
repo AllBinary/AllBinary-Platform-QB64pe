@@ -54,20 +54,20 @@ FUNCTION AdvertisementImage__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementImage__m_getFileName_0&& (this AS _INTEGER64)
-    AdvertisementImage__m_getFileName_0 = AdvertisementImage__uget_imageFileName((this))
-    EXIT FUNCTION
+        AdvertisementImage__m_getFileName_0 = AdvertisementImage__uget_imageFileName((this))
+        EXIT FUNCTION
     AdvertisementImage__m_getFileName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementImage__m_getUrl_0&& (this AS _INTEGER64)
-    AdvertisementImage__m_getUrl_0 = AdvertisementImage__uget_imageUrl((this))
-    EXIT FUNCTION
+        AdvertisementImage__m_getUrl_0 = AdvertisementImage__uget_imageUrl((this))
+        EXIT FUNCTION
     AdvertisementImage__m_getUrl_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AdvertisementImage__m_getTwoDimensionalConstraint_0&& (this AS _INTEGER64)
-    AdvertisementImage__m_getTwoDimensionalConstraint_0 = AdvertisementImage__uget_constraint((this))
-    EXIT FUNCTION
+        AdvertisementImage__m_getTwoDimensionalConstraint_0 = AdvertisementImage__uget_constraint((this))
+        EXIT FUNCTION
     AdvertisementImage__m_getTwoDimensionalConstraint_0 = 0
     EXIT FUNCTION
 END FUNCTION

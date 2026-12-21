@@ -66,8 +66,8 @@ FUNCTION FullScreenUtil__new_0&&
 END FUNCTION
 FUNCTION FullScreenUtil__s_getInstance_0&&
     jdis = FullScreenUtil__clinit
-    FullScreenUtil__s_getInstance_0 = FullScreenUtil__sget_instance
-    EXIT FUNCTION
+        FullScreenUtil__s_getInstance_0 = FullScreenUtil__sget_instance
+        EXIT FUNCTION
     FullScreenUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,18 +76,18 @@ FUNCTION FullScreenUtil__m_initOnRun_2__pOO&& (this AS _INTEGER64, p_fullScreenI
     DIM l_commandListener AS _INTEGER64
     l_fullScreenInterface = p_fullScreenInterface
     l_commandListener = p_commandListener
-    jdis = jm_waitOnNotify_1__hI((l_fullScreenInterface), 0)
-    IF (jexc <> 0) THEN
-        FullScreenUtil__m_initOnRun_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_commandListener <> 0) THEN
-        jdis = jm_init_1__hO((this), (l_fullScreenInterface))
+        jdis = jm_waitOnNotify_1__hI((l_fullScreenInterface), 0)
         IF (jexc <> 0) THEN
             FullScreenUtil__m_initOnRun_2__pOO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (l_commandListener <> 0) THEN
+            jdis = jm_init_1__hO((this), (l_fullScreenInterface))
+            IF (jexc <> 0) THEN
+                FullScreenUtil__m_initOnRun_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     FullScreenUtil__m_initOnRun_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,29 +96,29 @@ FUNCTION FullScreenUtil__m_init_1__pO&& (this AS _INTEGER64, p_fullScreenInterfa
     DIM l_mainFeatureFactory AS _INTEGER64
     DIM l_features AS _INTEGER64
     l_fullScreenInterface = p_fullScreenInterface
-    l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FullScreenUtil__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FullScreenUtil__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> 0) THEN
-        jdis = jm_setFullScreenMode_1__hZ((l_fullScreenInterface), 1)
+        l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             FullScreenUtil__m_init_1__pO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = jm_setFullScreenMode_1__hZ((l_fullScreenInterface), 0)
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             FullScreenUtil__m_init_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> 0) THEN
+            jdis = jm_setFullScreenMode_1__hZ((l_fullScreenInterface), 1)
+            IF (jexc <> 0) THEN
+                FullScreenUtil__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_setFullScreenMode_1__hZ((l_fullScreenInterface), 0)
+            IF (jexc <> 0) THEN
+                FullScreenUtil__m_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     FullScreenUtil__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -127,30 +127,30 @@ FUNCTION FullScreenUtil__m_isScreenChange_1__pZ&& (this AS _INTEGER64, p_isFullS
     DIM l_mainFeatureFactory AS _INTEGER64
     DIM l_features AS _INTEGER64
     l_isFullScreen = p_isFullScreen
-    l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
+        l_mainFeatureFactory = MainFeatureFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FullScreenUtil__m_isScreenChange_1__pZ = 0
+            EXIT FUNCTION
+        END IF
+        l_features = Features__s_getInstance_0
+        IF (jexc <> 0) THEN
+            FullScreenUtil__m_isScreenChange_1__pZ = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> l_isFullScreen) THEN
+            FullScreenUtil__m_isScreenChange_1__pZ = 1
+            EXIT FUNCTION
+        END IF
         FullScreenUtil__m_isScreenChange_1__pZ = 0
         EXIT FUNCTION
-    END IF
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        FullScreenUtil__m_isScreenChange_1__pZ = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFeature_1__hU((l_features), jgetf_FULL_SCREEN((l_mainFeatureFactory))) <> l_isFullScreen) THEN
-        FullScreenUtil__m_isScreenChange_1__pZ = 1
-        EXIT FUNCTION
-    END IF
-    FullScreenUtil__m_isScreenChange_1__pZ = 0
-    EXIT FUNCTION
     FullScreenUtil__m_isScreenChange_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION FullScreenUtil__m_isScreenChangeCanvas_1__pO&& (this AS _INTEGER64, p_fullScreenInterface AS _INTEGER64)
     DIM l_fullScreenInterface AS _INTEGER64
     l_fullScreenInterface = p_fullScreenInterface
-    FullScreenUtil__m_isScreenChangeCanvas_1__pO = jm_isScreenChange_1__hZ((this), jm_isFullScreenMode_0((l_fullScreenInterface)))
-    EXIT FUNCTION
+        FullScreenUtil__m_isScreenChangeCanvas_1__pO = jm_isScreenChange_1__hZ((this), jm_isFullScreenMode_0((l_fullScreenInterface)))
+        EXIT FUNCTION
     FullScreenUtil__m_isScreenChangeCanvas_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

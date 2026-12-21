@@ -70,23 +70,23 @@ FUNCTION WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO&& (this 
     l_otherAngle = p_otherAngle
     l_weaponProperties = p_weaponProperties
     l_scoreable = p_scoreable
-    l_weaponLayer = AllBinaryLayerCircularPool__m_getNextInstance_0((this))
-    IF (jexc <> 0) THEN
-        WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+        l_weaponLayer = AllBinaryLayerCircularPool__m_getNextInstance_0((this))
+        IF (jexc <> 0) THEN
+            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initXYZ_3__hIII((l_weaponLayer), (l_x), (l_y), (l_z))
+        IF (jexc <> 0) THEN
+            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_5__hOIIOO((l_weaponLayer), (l_sourceLayerInterface), (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreable))
+        IF (jexc <> 0) THEN
+            WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
+            EXIT FUNCTION
+        END IF
+        WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = l_weaponLayer
         EXIT FUNCTION
-    END IF
-    jdis = jm_initXYZ_3__hIII((l_weaponLayer), (l_x), (l_y), (l_z))
-    IF (jexc <> 0) THEN
-        WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_5__hOIIOO((l_weaponLayer), (l_sourceLayerInterface), (l_angle), (l_otherAngle), (l_weaponProperties), (l_scoreable))
-    IF (jexc <> 0) THEN
-        WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
-        EXIT FUNCTION
-    END IF
-    WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = l_weaponLayer
-    EXIT FUNCTION
     WeaponLayerCircularPool__m_getInstanceWeaponLayer_8__pOIIIIIOO = 0
     EXIT FUNCTION
 END FUNCTION

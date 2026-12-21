@@ -31,12 +31,12 @@ FUNCTION NoBasicConstantVelocityMovement__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoBasicConstantVelocityMovement__init_0&& (this AS _INTEGER64)
-    jdis = BasicConstantVelocityMovement__init_2((this), BasicDecimal__sget_ZERO_BIGDECIMAL, BasicVelocityProperties__new_0)
-    IF (jexc <> 0) THEN
-        NoBasicConstantVelocityMovement__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoBasicConstantVelocityMovement__initFields((this))
+        jdis = BasicConstantVelocityMovement__init_2((this), BasicDecimal__sget_ZERO_BIGDECIMAL, BasicVelocityProperties__new_0)
+        IF (jexc <> 0) THEN
+            NoBasicConstantVelocityMovement__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoBasicConstantVelocityMovement__initFields((this))
     NoBasicConstantVelocityMovement__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

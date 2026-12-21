@@ -73,8 +73,8 @@ FUNCTION GameOptionsFormFactory__new_0&&
 END FUNCTION
 FUNCTION GameOptionsFormFactory__s_getInstance_0&&
     jdis = GameOptionsFormFactory__clinit
-    GameOptionsFormFactory__s_getInstance_0 = GameOptionsFormFactory__sget_instance
-    EXIT FUNCTION
+        GameOptionsFormFactory__s_getInstance_0 = GameOptionsFormFactory__sget_instance
+        EXIT FUNCTION
     GameOptionsFormFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -89,31 +89,31 @@ FUNCTION GameOptionsFormFactory__m_init_4__pOSOO&& (this AS _INTEGER64, p_comman
     l_title = p_title
     l_backgrounBasicColor = p_backgrounBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    DO
-        GameOptionsFormFactory__m_init_4__pOSOO = GameOptionsForm__new_4((l_commandListener), (l_title), (l_backgrounBasicColor), (l_foregroundBasicColor))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
+        DO
+            GameOptionsFormFactory__m_init_4__pOSOO = GameOptionsForm__new_4((l_commandListener), (l_title), (l_backgrounBasicColor), (l_foregroundBasicColor))
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                GameOptionsFormFactory__m_init_4__pOSOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(GameOptionsFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                GameOptionsFormFactory__m_init_4__pOSOO = 0
+                EXIT FUNCTION
+            END IF
+            GameOptionsFormFactory__m_init_4__pOSOO = CommandForm__s_getNullCommandForm_0
+            EXIT FUNCTION
+        END IF
         IF (jexc <> 0) THEN
             GameOptionsFormFactory__m_init_4__pOSOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(GameOptionsFormFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            GameOptionsFormFactory__m_init_4__pOSOO = 0
-            EXIT FUNCTION
-        END IF
-        GameOptionsFormFactory__m_init_4__pOSOO = CommandForm__s_getNullCommandForm_0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        GameOptionsFormFactory__m_init_4__pOSOO = 0
-        EXIT FUNCTION
-    END IF
     GameOptionsFormFactory__m_init_4__pOSOO = 0
     EXIT FUNCTION
 END FUNCTION

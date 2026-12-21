@@ -40,7 +40,7 @@ FUNCTION HighScoreRunnable__init_1&& (this AS _INTEGER64, p_highScoresCanvas AS 
         EXIT FUNCTION
     END IF
     jdis = HighScoreRunnable__initFields((this))
-    jdis = HighScoreRunnable__uset_highScoresCanvas((this), (l_highScoresCanvas))
+        jdis = HighScoreRunnable__uset_highScoresCanvas((this), (l_highScoresCanvas))
     HighScoreRunnable__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,78 +65,78 @@ FUNCTION HighScoreRunnable__m_run_0&& (this AS _INTEGER64)
     DIM l_systemWrapper AS _INTEGER64
     DIM l_currentTimeMillis AS _INTEGER64
     DIM l_e AS _INTEGER64
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HighScoreRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        HighScoreRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_highScoresCanvas = HighScoreRunnable__uget_highScoresCanvas((this))
-    DO
-        l_isHTML = J2MEUtil__s_isHTML_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jnot((l_isHTML)) <> 0) THEN
-            DO WHILE (jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0)
-            LOOP
-            jdis = jsetf_hasPainted((l_highScoresCanvas), 0)
-        END IF
-        l_stringMaker = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_systemWrapper = ABSystemWrapper__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_currentTimeMillis = jm_currentTimeMillis_0((l_systemWrapper))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS((l_stringMaker), jr_str("HighScoresCanvas - Request repaint to be sure: ")), (l_currentTimeMillis))), (this), jgetf_RUN((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_onChangeRepaint_1__hO(jgetf_repaintBehavior((l_highScoresCanvas)), (l_highScoresCanvas))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jnot((l_isHTML)) <> 0) THEN
-            DO WHILE (jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0)
-            LOOP
-        END IF
-        jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS((l_stringMaker), jr_str("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")), (l_currentTimeMillis))), (this), jgetf_RUN((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_executeUpdate_0((l_highScoresCanvas))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             HighScoreRunnable__m_run_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        HighScoreRunnable__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            HighScoreRunnable__m_run_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_highScoresCanvas = HighScoreRunnable__uget_highScoresCanvas((this))
+        DO
+            l_isHTML = J2MEUtil__s_isHTML_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jnot((l_isHTML)) <> 0) THEN
+                DO WHILE (jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0)
+                LOOP
+                jdis = jsetf_hasPainted((l_highScoresCanvas), 0)
+            END IF
+            l_stringMaker = StringMaker__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_systemWrapper = ABSystemWrapper__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_currentTimeMillis = jm_currentTimeMillis_0((l_systemWrapper))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS((l_stringMaker), jr_str("HighScoresCanvas - Request repaint to be sure: ")), (l_currentTimeMillis))), (this), jgetf_RUN((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_onChangeRepaint_1__hO(jgetf_repaintBehavior((l_highScoresCanvas)), (l_highScoresCanvas))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jnot((l_isHTML)) <> 0) THEN
+                DO WHILE (jnot(jgetf_hasPainted((l_highScoresCanvas))) <> 0)
+                LOOP
+            END IF
+            jdis = jm_delete_2__hII((l_stringMaker), 0, jm_length_0((l_stringMaker)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSOS((l_logUtil), jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS((l_stringMaker), jr_str("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")), (l_currentTimeMillis))), (this), jgetf_RUN((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_executeUpdate_0((l_highScoresCanvas))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                HighScoreRunnable__m_run_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            HighScoreRunnable__m_run_0 = 0
+            EXIT FUNCTION
+        END IF
     HighScoreRunnable__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION

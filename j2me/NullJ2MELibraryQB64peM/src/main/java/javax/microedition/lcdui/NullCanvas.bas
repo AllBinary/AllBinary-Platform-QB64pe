@@ -66,22 +66,22 @@ FUNCTION NullCanvas__m_sizeChanged_2__pII&& (this AS _INTEGER64, p_w AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullCanvas__m_getCommandStack_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullCanvas__m_getCommandStack_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullCanvas__m_getCommandStack_0 = 0
+            EXIT FUNCTION
+        END IF
     NullCanvas__m_getCommandStack_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullCanvas__m_isCommand_1__pO&& (this AS _INTEGER64, p_command AS _INTEGER64)
     DIM l_command AS _INTEGER64
     l_command = p_command
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullCanvas__m_isCommand_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullCanvas__m_isCommand_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullCanvas__m_isCommand_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,20 +108,20 @@ FUNCTION NullCanvas__m_setCommandListener_1__pO&& (this AS _INTEGER64, p_l AS _I
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullCanvas__m_getCustomCommandListener_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullCanvas__m_getCustomCommandListener_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullCanvas__m_getCustomCommandListener_0 = 0
+            EXIT FUNCTION
+        END IF
     NullCanvas__m_getCustomCommandListener_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullCanvas__m_isPaused_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullCanvas__m_isPaused_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullCanvas__m_isPaused_0 = 0
+            EXIT FUNCTION
+        END IF
     NullCanvas__m_isPaused_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -154,11 +154,11 @@ END FUNCTION
 FUNCTION NullCanvas__m_setPaused_1__pZ&& (this AS _INTEGER64, p_isPaused AS _INTEGER64)
     DIM l_isPaused AS _INTEGER64
     l_isPaused = p_isPaused
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullCanvas__m_setPaused_1__pZ = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullCanvas__m_setPaused_1__pZ = 0
+            EXIT FUNCTION
+        END IF
     NullCanvas__m_setPaused_1__pZ = 0
     EXIT FUNCTION
 END FUNCTION

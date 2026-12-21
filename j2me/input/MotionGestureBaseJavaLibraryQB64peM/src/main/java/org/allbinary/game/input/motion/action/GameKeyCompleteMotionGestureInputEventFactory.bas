@@ -77,19 +77,19 @@ FUNCTION GameKeyCompleteMotionGestureInputEventFactory__new_0&&
 END FUNCTION
 FUNCTION GameKeyCompleteMotionGestureInputEventFactory__s_getInstance_0&&
     jdis = GameKeyCompleteMotionGestureInputEventFactory__clinit
-    GameKeyCompleteMotionGestureInputEventFactory__s_getInstance_0 = GameKeyCompleteMotionGestureInputEventFactory__sget_SINGLETON
-    EXIT FUNCTION
+        GameKeyCompleteMotionGestureInputEventFactory__s_getInstance_0 = GameKeyCompleteMotionGestureInputEventFactory__sget_SINGLETON
+        EXIT FUNCTION
     GameKeyCompleteMotionGestureInputEventFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameKeyCompleteMotionGestureInputEventFactory__m_add_1__pO&& (this AS _INTEGER64, p_gameKeyCompleteMotionGestureInputEvent AS _INTEGER64)
     DIM l_gameKeyCompleteMotionGestureInputEvent AS _INTEGER64
     l_gameKeyCompleteMotionGestureInputEvent = p_gameKeyCompleteMotionGestureInputEvent
-    jdis = jm_add_1__hO(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this)), (l_gameKeyCompleteMotionGestureInputEvent))
-    IF (jexc <> 0) THEN
-        GameKeyCompleteMotionGestureInputEventFactory__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this)), (l_gameKeyCompleteMotionGestureInputEvent))
+        IF (jexc <> 0) THEN
+            GameKeyCompleteMotionGestureInputEventFactory__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GameKeyCompleteMotionGestureInputEventFactory__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,34 +97,35 @@ FUNCTION GameKeyCompleteMotionGestureInputEventFactory__m_updateAll_0&& (this AS
     DIM l_index AS _INTEGER64
     DIM jfirst_N68532 AS _INTEGER64
     DIM l_gameKeyCompleteMotionGestureInputEvent AS _INTEGER64
-    jdis = jm_putF_3__hSOS(GameKeyCompleteMotionGestureInputEventFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_size_0(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this))))), (this), jr_str("updateAll"))
-    IF (jexc <> 0) THEN
-        GameKeyCompleteMotionGestureInputEventFactory__m_updateAll_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = ji((jm_size_0(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this))) - 1))
-    jfirst_N68532 = -1
-    DO
-        IF (NOT jfirst_N68532) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N68532 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_gameKeyCompleteMotionGestureInputEvent = jr_aget(jgetf_objectArray(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this))), (l_index))
+        jdis = jm_putF_3__hSOS(GameKeyCompleteMotionGestureInputEventFactory__uget_logUtil((this)), jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jgetf_START_LABEL(CommonLabels__s_getInstance_0)), jm_size_0(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this))))), (this), jr_str("updateAll"))
         IF (jexc <> 0) THEN
-            EXIT DO
+            GameKeyCompleteMotionGestureInputEventFactory__m_updateAll_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_update_0((l_gameKeyCompleteMotionGestureInputEvent))
+        
+            l_index = ji((jm_size_0(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this))) - 1))
+            jfirst_N68532 = -1
+            DO
+                IF (NOT jfirst_N68532) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N68532 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_gameKeyCompleteMotionGestureInputEvent = jr_aget(jgetf_objectArray(GameKeyCompleteMotionGestureInputEventFactory__uget_eventList((this))), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_update_0((l_gameKeyCompleteMotionGestureInputEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            GameKeyCompleteMotionGestureInputEventFactory__m_updateAll_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        GameKeyCompleteMotionGestureInputEventFactory__m_updateAll_0 = 0
-        EXIT FUNCTION
-    END IF
     GameKeyCompleteMotionGestureInputEventFactory__m_updateAll_0 = 0
     EXIT FUNCTION
 END FUNCTION

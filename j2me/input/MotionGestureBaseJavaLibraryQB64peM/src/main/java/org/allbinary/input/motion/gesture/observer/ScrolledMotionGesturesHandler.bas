@@ -45,8 +45,8 @@ FUNCTION ScrolledMotionGesturesHandler__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ScrolledMotionGesturesHandler__s_getInstance_0&&
     jdis = ScrolledMotionGesturesHandler__clinit
-    ScrolledMotionGesturesHandler__s_getInstance_0 = ScrolledMotionGesturesHandler__sget_SINGLETON
-    EXIT FUNCTION
+        ScrolledMotionGesturesHandler__s_getInstance_0 = ScrolledMotionGesturesHandler__sget_SINGLETON
+        EXIT FUNCTION
     ScrolledMotionGesturesHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION ScrolledMotionGesturesHandler__m_process_2__pOO&& (this AS _INTEGER64, 
     DIM l_baseMotionGestureEventListener AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_baseMotionGestureEventListener = l_eventListenerInterface
-    jdis = jm_onScrolledMotionGestureEvent_1__hO((l_baseMotionGestureEventListener), (l_eventObject))
-    IF (jexc <> 0) THEN
-        ScrolledMotionGesturesHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_baseMotionGestureEventListener = l_eventListenerInterface
+        jdis = jm_onScrolledMotionGestureEvent_1__hO((l_baseMotionGestureEventListener), (l_eventObject))
+        IF (jexc <> 0) THEN
+            ScrolledMotionGesturesHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     ScrolledMotionGesturesHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

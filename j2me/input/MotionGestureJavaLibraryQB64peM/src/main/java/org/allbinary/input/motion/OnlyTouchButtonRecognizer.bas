@@ -43,11 +43,11 @@ FUNCTION OnlyTouchButtonRecognizer__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OnlyTouchButtonRecognizer__initFields((this))
-    jdis = OnlyTouchButtonRecognizer__uset_touchButtonRecognizer((this), TouchButtonRecognizer__new_0)
-    IF (jexc <> 0) THEN
-        OnlyTouchButtonRecognizer__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = OnlyTouchButtonRecognizer__uset_touchButtonRecognizer((this), TouchButtonRecognizer__new_0)
+        IF (jexc <> 0) THEN
+            OnlyTouchButtonRecognizer__init_0 = 0
+            EXIT FUNCTION
+        END IF
     OnlyTouchButtonRecognizer__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,9 +72,9 @@ FUNCTION OnlyTouchButtonRecognizer__m_processStartMotionEvent_4__pIIII&& (this A
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    IF (jm_pressTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) THEN
-        jdis = OnlyTouchButtonRecognizer__uset_touchButtonProcessing((this), 1)
-    END IF
+        IF (jm_pressTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) THEN
+            jdis = OnlyTouchButtonRecognizer__uset_touchButtonProcessing((this), 1)
+        END IF
     OnlyTouchButtonRecognizer__m_processStartMotionEvent_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,13 +87,13 @@ FUNCTION OnlyTouchButtonRecognizer__m_processEndMotionEvent_4__pIIII&& (this AS 
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    IF (OnlyTouchButtonRecognizer__uget_touchButtonProcessing((this)) <> 0) THEN
-        jdis = OnlyTouchButtonRecognizer__uset_touchButtonProcessing((this), 0)
-    END IF
-    IF (jm_releaseTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) THEN
-        OnlyTouchButtonRecognizer__m_processEndMotionEvent_4__pIIII = 0
-        EXIT FUNCTION
-    END IF
+        IF (OnlyTouchButtonRecognizer__uget_touchButtonProcessing((this)) <> 0) THEN
+            jdis = OnlyTouchButtonRecognizer__uset_touchButtonProcessing((this), 0)
+        END IF
+        IF (jm_releaseTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId)) <> 0) THEN
+            OnlyTouchButtonRecognizer__m_processEndMotionEvent_4__pIIII = 0
+            EXIT FUNCTION
+        END IF
     OnlyTouchButtonRecognizer__m_processEndMotionEvent_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,13 +106,13 @@ FUNCTION OnlyTouchButtonRecognizer__m_processDraggedMotionEvent_4__pIIII&& (this
     l_y = p_y
     l_deviceId = p_deviceId
     l_modifiers = p_modifiers
-    IF (OnlyTouchButtonRecognizer__uget_touchButtonProcessing((this)) <> 0) THEN
-        jdis = jm_pressTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId))
-        IF (jexc <> 0) THEN
-            OnlyTouchButtonRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
-            EXIT FUNCTION
+        IF (OnlyTouchButtonRecognizer__uget_touchButtonProcessing((this)) <> 0) THEN
+            jdis = jm_pressTouchButtonInput_3__hIII(OnlyTouchButtonRecognizer__uget_touchButtonRecognizer((this)), (l_x), (l_y), (l_deviceId))
+            IF (jexc <> 0) THEN
+                OnlyTouchButtonRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     OnlyTouchButtonRecognizer__m_processDraggedMotionEvent_4__pIIII = 0
     EXIT FUNCTION
 END FUNCTION

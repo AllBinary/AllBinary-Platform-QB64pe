@@ -67,7 +67,7 @@ FUNCTION AppletUtil__new_0&&
 END FUNCTION
 FUNCTION AppletUtil__s_setApplet_0&&
     jdis = AppletUtil__clinit
-    jdis = AppletUtil__sset_applet(1)
+        jdis = AppletUtil__sset_applet(1)
     AppletUtil__s_setApplet_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,8 +75,8 @@ FUNCTION AppletUtil__s_isAppletLoader_1__pO&& (p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     jdis = AppletUtil__clinit
     l_anyType = p_anyType
-    AppletUtil__s_isAppletLoader_1__pO = AppletUtil__sget_applet
-    EXIT FUNCTION
+        AppletUtil__s_isAppletLoader_1__pO = AppletUtil__sget_applet
+        EXIT FUNCTION
     AppletUtil__s_isAppletLoader_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

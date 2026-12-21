@@ -59,10 +59,10 @@ FUNCTION InputProbability__init_4&& (this AS _INTEGER64, p_likelyhoodIntegerArra
         EXIT FUNCTION
     END IF
     jdis = InputProbability__initFields((this))
-    jdis = InputProbability__uset_likelyhoodIntegerArray((this), (l_likelyhoodIntegerArray))
-    jdis = InputProbability__uset_repeatLikelyhoodIntegerArray((this), (l_repeatLikelyhoodIntegerArray))
-    jdis = InputProbability__uset_max((this), (l_max))
-    jdis = InputProbability__uset_timeDelayHelper((this), (l_timeDelayHelper))
+        jdis = InputProbability__uset_likelyhoodIntegerArray((this), (l_likelyhoodIntegerArray))
+        jdis = InputProbability__uset_repeatLikelyhoodIntegerArray((this), (l_repeatLikelyhoodIntegerArray))
+        jdis = InputProbability__uset_max((this), (l_max))
+        jdis = InputProbability__uset_timeDelayHelper((this), (l_timeDelayHelper))
     InputProbability__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -79,43 +79,43 @@ FUNCTION InputProbability__new_4&& (p_likelyhoodIntegerArray AS _INTEGER64, p_re
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputProbability__m_getLikelyhoodIntegerArray_0&& (this AS _INTEGER64)
-    InputProbability__m_getLikelyhoodIntegerArray_0 = InputProbability__uget_likelyhoodIntegerArray((this))
-    EXIT FUNCTION
+        InputProbability__m_getLikelyhoodIntegerArray_0 = InputProbability__uget_likelyhoodIntegerArray((this))
+        EXIT FUNCTION
     InputProbability__m_getLikelyhoodIntegerArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputProbability__m_getRepeatLikelyhoodIntegerArray_0&& (this AS _INTEGER64)
-    InputProbability__m_getRepeatLikelyhoodIntegerArray_0 = InputProbability__uget_repeatLikelyhoodIntegerArray((this))
-    EXIT FUNCTION
+        InputProbability__m_getRepeatLikelyhoodIntegerArray_0 = InputProbability__uget_repeatLikelyhoodIntegerArray((this))
+        EXIT FUNCTION
     InputProbability__m_getRepeatLikelyhoodIntegerArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputProbability__m_getMax_0&& (this AS _INTEGER64)
-    InputProbability__m_getMax_0 = InputProbability__uget_max((this))
-    EXIT FUNCTION
+        InputProbability__m_getMax_0 = InputProbability__uget_max((this))
+        EXIT FUNCTION
     InputProbability__m_getMax_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputProbability__m_getTimeDelayHelper_0&& (this AS _INTEGER64)
-    InputProbability__m_getTimeDelayHelper_0 = InputProbability__uget_timeDelayHelper((this))
-    EXIT FUNCTION
+        InputProbability__m_getTimeDelayHelper_0 = InputProbability__uget_timeDelayHelper((this))
+        EXIT FUNCTION
     InputProbability__m_getTimeDelayHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputProbability__m_toHashtable_0&& (this AS _INTEGER64)
     DIM l_hashtable AS _INTEGER64
-    l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        InputProbability__m_toHashtable_0 = 0
+        l_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            InputProbability__m_toHashtable_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hOO((l_hashtable), InputProbability__sget_INPUT_PROBABILITY, (this))
+        IF (jexc <> 0) THEN
+            InputProbability__m_toHashtable_0 = 0
+            EXIT FUNCTION
+        END IF
+        InputProbability__m_toHashtable_0 = l_hashtable
         EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hOO((l_hashtable), InputProbability__sget_INPUT_PROBABILITY, (this))
-    IF (jexc <> 0) THEN
-        InputProbability__m_toHashtable_0 = 0
-        EXIT FUNCTION
-    END IF
-    InputProbability__m_toHashtable_0 = l_hashtable
-    EXIT FUNCTION
     InputProbability__m_toHashtable_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -54,53 +54,53 @@ FUNCTION MotionRectangleConstraints__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_getMinDimension_0&& (this AS _INTEGER64)
-    MotionRectangleConstraints__m_getMinDimension_0 = MotionRectangleConstraints__uget_minDimension((this))
-    EXIT FUNCTION
+        MotionRectangleConstraints__m_getMinDimension_0 = MotionRectangleConstraints__uget_minDimension((this))
+        EXIT FUNCTION
     MotionRectangleConstraints__m_getMinDimension_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_getMaxDimension_0&& (this AS _INTEGER64)
-    MotionRectangleConstraints__m_getMaxDimension_0 = MotionRectangleConstraints__uget_maxDimension((this))
-    EXIT FUNCTION
+        MotionRectangleConstraints__m_getMaxDimension_0 = MotionRectangleConstraints__uget_maxDimension((this))
+        EXIT FUNCTION
     MotionRectangleConstraints__m_getMaxDimension_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_isTooSmall_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-    IF ((jgetf_width((l_rectangle)) < jgetf_width(jm_getMinDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) < jgetf_height(jm_getMinDimension_0((this))))) THEN
-        MotionRectangleConstraints__m_isTooSmall_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        MotionRectangleConstraints__m_isTooSmall_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF ((jgetf_width((l_rectangle)) < jgetf_width(jm_getMinDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) < jgetf_height(jm_getMinDimension_0((this))))) THEN
+            MotionRectangleConstraints__m_isTooSmall_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            MotionRectangleConstraints__m_isTooSmall_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MotionRectangleConstraints__m_isTooSmall_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_isAreaTooSmall_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-    IF (ji((jgetf_width((l_rectangle)) * jgetf_height((l_rectangle)))) < jm_getMinArea_0((this))) THEN
-        MotionRectangleConstraints__m_isAreaTooSmall_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        MotionRectangleConstraints__m_isAreaTooSmall_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF (ji((jgetf_width((l_rectangle)) * jgetf_height((l_rectangle)))) < jm_getMinArea_0((this))) THEN
+            MotionRectangleConstraints__m_isAreaTooSmall_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            MotionRectangleConstraints__m_isAreaTooSmall_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MotionRectangleConstraints__m_isAreaTooSmall_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_isTooBig_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-    IF ((jgetf_width((l_rectangle)) > jgetf_width(jm_getMaxDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) > jgetf_height(jm_getMaxDimension_0((this))))) THEN
-        MotionRectangleConstraints__m_isTooBig_1__pO = 1
-        EXIT FUNCTION
-    ELSE
-        MotionRectangleConstraints__m_isTooBig_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        IF ((jgetf_width((l_rectangle)) > jgetf_width(jm_getMaxDimension_0((this)))) _ORELSE (jgetf_height((l_rectangle)) > jgetf_height(jm_getMaxDimension_0((this))))) THEN
+            MotionRectangleConstraints__m_isTooBig_1__pO = 1
+            EXIT FUNCTION
+        ELSE
+            MotionRectangleConstraints__m_isTooBig_1__pO = 0
+            EXIT FUNCTION
+        END IF
     MotionRectangleConstraints__m_isTooBig_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -111,51 +111,51 @@ FUNCTION MotionRectangleConstraints__m_isValid_3__pOOO&& (this AS _INTEGER64, p_
     l_frame = p_frame
     l_bufferedImage = p_bufferedImage
     l_rectangle = p_rectangle
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        MotionRectangleConstraints__m_isValid_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            MotionRectangleConstraints__m_isValid_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     MotionRectangleConstraints__m_isValid_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_setMinDimension_1__pO&& (this AS _INTEGER64, p_minDimension AS _INTEGER64)
     DIM l_minDimension AS _INTEGER64
     l_minDimension = p_minDimension
-    jdis = MotionRectangleConstraints__uset_minDimension((this), (l_minDimension))
+        jdis = MotionRectangleConstraints__uset_minDimension((this), (l_minDimension))
     MotionRectangleConstraints__m_setMinDimension_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_setMaxDimension_1__pO&& (this AS _INTEGER64, p_maxDimension AS _INTEGER64)
     DIM l_maxDimension AS _INTEGER64
     l_maxDimension = p_maxDimension
-    jdis = MotionRectangleConstraints__uset_maxDimension((this), (l_maxDimension))
+        jdis = MotionRectangleConstraints__uset_maxDimension((this), (l_maxDimension))
     MotionRectangleConstraints__m_setMaxDimension_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_getMaxMotionRectangles_0&& (this AS _INTEGER64)
-    MotionRectangleConstraints__m_getMaxMotionRectangles_0 = MotionRectangleConstraints__uget_maxMotionRectangles((this))
-    EXIT FUNCTION
+        MotionRectangleConstraints__m_getMaxMotionRectangles_0 = MotionRectangleConstraints__uget_maxMotionRectangles((this))
+        EXIT FUNCTION
     MotionRectangleConstraints__m_getMaxMotionRectangles_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_setMaxMotionRectangles_1__pI&& (this AS _INTEGER64, p_maxMotionRectangles AS _INTEGER64)
     DIM l_maxMotionRectangles AS _INTEGER64
     l_maxMotionRectangles = p_maxMotionRectangles
-    jdis = MotionRectangleConstraints__uset_maxMotionRectangles((this), (l_maxMotionRectangles))
+        jdis = MotionRectangleConstraints__uset_maxMotionRectangles((this), (l_maxMotionRectangles))
     MotionRectangleConstraints__m_setMaxMotionRectangles_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_getMinArea_0&& (this AS _INTEGER64)
-    MotionRectangleConstraints__m_getMinArea_0 = MotionRectangleConstraints__uget_minArea((this))
-    EXIT FUNCTION
+        MotionRectangleConstraints__m_getMinArea_0 = MotionRectangleConstraints__uget_minArea((this))
+        EXIT FUNCTION
     MotionRectangleConstraints__m_getMinArea_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MotionRectangleConstraints__m_setMinArea_1__pI&& (this AS _INTEGER64, p_minArea AS _INTEGER64)
     DIM l_minArea AS _INTEGER64
     l_minArea = p_minArea
-    jdis = MotionRectangleConstraints__uset_minArea((this), (l_minArea))
+        jdis = MotionRectangleConstraints__uset_minArea((this), (l_minArea))
     MotionRectangleConstraints__m_setMinArea_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

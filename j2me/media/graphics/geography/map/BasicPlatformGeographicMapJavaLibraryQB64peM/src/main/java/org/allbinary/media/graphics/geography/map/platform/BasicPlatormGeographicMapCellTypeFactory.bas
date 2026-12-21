@@ -58,84 +58,84 @@ FUNCTION BasicPlatormGeographicMapCellTypeFactory__init_2&& (this AS _INTEGER64,
         EXIT FUNCTION
     END IF
     jdis = BasicPlatormGeographicMapCellTypeFactory__initFields((this))
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(BasicPlatormGeographicMapCellTypeFactory__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)))
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicPlatormGeographicMapCellTypeFactory__uset_maxTileId((this), (l_maxTileId))
-    jdis = GeographicMapCellType__new_2(0, 0)
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType__s_createType_1__hI(1)
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_JUMP_THRU_CELL_TYPE = l_BLOCK_CELL_TYPE
-    l_LADDER_CELL_TYPE = l_BLOCK_CELL_TYPE
-    l_PLATFORM = jr_str("Platform")
-    l_JUMP_TRHU = jr_str("JumpThru")
-    l_LADDER = jr_str("Ladder")
-    l_enumeration = jm_keys_0((l_tileTypeToTileIdsMap))
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_idsWithTypeList = 0
-    l_key = 0
-    l_basicPlatormGeographicMapCellType = 0
-    DO WHILE (jm_hasMoreElements_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
-        l_key = jm_nextElement_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(BasicPlatormGeographicMapCellTypeFactory__uget_logUtil((this)), (l_key), (this), jgetf_INIT((l_commonStrings)))
+        jdis = jm_putF_3__hSOS(BasicPlatormGeographicMapCellTypeFactory__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
-        l_idsWithTypeList = jm_get_1__hS((l_tileTypeToTileIdsMap), (l_key))
+        jdis = BasicPlatormGeographicMapCellTypeFactory__uset_maxTileId((this), (l_maxTileId))
+        jdis = GeographicMapCellType__new_2(0, 0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
-        l_basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType__new_1((l_idsWithTypeList))
+        l_BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType__s_createType_1__hI(1)
         IF (jexc <> 0) THEN
-            EXIT DO
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_equals_1__hS((l_key), (l_PLATFORM)) <> 0) THEN
-            l_BLOCK_CELL_TYPE = l_basicPlatormGeographicMapCellType
+        l_JUMP_THRU_CELL_TYPE = l_BLOCK_CELL_TYPE
+        l_LADDER_CELL_TYPE = l_BLOCK_CELL_TYPE
+        l_PLATFORM = jr_str("Platform")
+        l_JUMP_TRHU = jr_str("JumpThru")
+        l_LADDER = jr_str("Ladder")
+        l_enumeration = jm_keys_0((l_tileTypeToTileIdsMap))
+        IF (jexc <> 0) THEN
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_equals_1__hS((l_key), (l_JUMP_TRHU)) <> 0) THEN
-            l_JUMP_THRU_CELL_TYPE = l_basicPlatormGeographicMapCellType
+        l_idsWithTypeList = 0
+        l_key = 0
+        l_basicPlatormGeographicMapCellType = 0
+        DO WHILE (jm_hasMoreElements_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration)) <> 0)
+            l_key = jm_nextElement_1__hO(BasicPlatormGeographicMapCellTypeFactory__uget_enumerationUtil((this)), (l_enumeration))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_putF_3__hSOS(BasicPlatormGeographicMapCellTypeFactory__uget_logUtil((this)), (l_key), (this), jgetf_INIT((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_idsWithTypeList = jm_get_1__hS((l_tileTypeToTileIdsMap), (l_key))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType__new_1((l_idsWithTypeList))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_equals_1__hS((l_key), (l_PLATFORM)) <> 0) THEN
+                l_BLOCK_CELL_TYPE = l_basicPlatormGeographicMapCellType
+            END IF
+            IF (jm_equals_1__hS((l_key), (l_JUMP_TRHU)) <> 0) THEN
+                l_JUMP_THRU_CELL_TYPE = l_basicPlatormGeographicMapCellType
+            END IF
+            IF (jm_equals_1__hS((l_key), (l_LADDER)) <> 0) THEN
+                l_LADDER_CELL_TYPE = l_basicPlatormGeographicMapCellType
+            END IF
+        LOOP
+        IF (jexc <> 0) THEN
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_equals_1__hS((l_key), (l_LADDER)) <> 0) THEN
-            l_LADDER_CELL_TYPE = l_basicPlatormGeographicMapCellType
+        jdis = BasicPlatormGeographicMapCellTypeFactory__uset_BLOCK_CELL_TYPE((this), (l_BLOCK_CELL_TYPE))
+        jdis = BasicPlatormGeographicMapCellTypeFactory__uset_JUMP_THRU_CELL_TYPE((this), (l_JUMP_THRU_CELL_TYPE))
+        jdis = BasicPlatormGeographicMapCellTypeFactory__uset_LADDER_CELL_TYPE((this), (l_LADDER_CELL_TYPE))
+        jdis = GeographicMapCellType__new_2(ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 1)), 0)
+        IF (jexc <> 0) THEN
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicPlatormGeographicMapCellTypeFactory__uset_BLOCK_CELL_TYPE((this), (l_BLOCK_CELL_TYPE))
-    jdis = BasicPlatormGeographicMapCellTypeFactory__uset_JUMP_THRU_CELL_TYPE((this), (l_JUMP_THRU_CELL_TYPE))
-    jdis = BasicPlatormGeographicMapCellTypeFactory__uset_LADDER_CELL_TYPE((this), (l_LADDER_CELL_TYPE))
-    jdis = GeographicMapCellType__new_2(ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 1)), 0)
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GeographicMapCellType__new_2(ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 2)), 0)
-    IF (jexc <> 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GeographicMapCellType__new_2(ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 2)), 0)
+        IF (jexc <> 0) THEN
+            BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
+            EXIT FUNCTION
+        END IF
     BasicPlatormGeographicMapCellTypeFactory__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -152,32 +152,32 @@ FUNCTION BasicPlatormGeographicMapCellTypeFactory__new_2&& (p_tileTypeToTileIdsM
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlatormGeographicMapCellTypeFactory__m_getStartType_0&& (this AS _INTEGER64)
-    BasicPlatormGeographicMapCellTypeFactory__m_getStartType_0 = ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 1))
-    EXIT FUNCTION
+        BasicPlatormGeographicMapCellTypeFactory__m_getStartType_0 = ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 1))
+        EXIT FUNCTION
     BasicPlatormGeographicMapCellTypeFactory__m_getStartType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlatormGeographicMapCellTypeFactory__m_getEndType_0&& (this AS _INTEGER64)
-    BasicPlatormGeographicMapCellTypeFactory__m_getEndType_0 = ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 2))
-    EXIT FUNCTION
+        BasicPlatormGeographicMapCellTypeFactory__m_getEndType_0 = ji((BasicPlatormGeographicMapCellTypeFactory__uget_maxTileId((this)) - 2))
+        EXIT FUNCTION
     BasicPlatormGeographicMapCellTypeFactory__m_getEndType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0&& (this AS _INTEGER64)
-    BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0 = 0
-    EXIT FUNCTION
+        BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0 = 0
+        EXIT FUNCTION
     BasicPlatormGeographicMapCellTypeFactory__m_getEmptyType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO&& (this AS _INTEGER64, p_cellType AS _INTEGER64)
     DIM l_cellType AS _INTEGER64
     l_cellType = p_cellType
-    IF (jm_getType_0((l_cellType)) = 0) THEN
-        BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 1
+        IF (jm_getType_0((l_cellType)) = 0) THEN
+            BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 1
+            EXIT FUNCTION
+        END IF
+        BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 0
         EXIT FUNCTION
-    END IF
-    BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 0
-    EXIT FUNCTION
     BasicPlatormGeographicMapCellTypeFactory__m_isPath_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

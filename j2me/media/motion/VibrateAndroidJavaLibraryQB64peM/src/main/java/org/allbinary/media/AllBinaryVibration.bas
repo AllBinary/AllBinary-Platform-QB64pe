@@ -73,22 +73,22 @@ FUNCTION AllBinaryVibration__new_0&&
 END FUNCTION
 FUNCTION AllBinaryVibration__s_getInstance_0&&
     jdis = AllBinaryVibration__clinit
-    AllBinaryVibration__s_getInstance_0 = AllBinaryVibration__sget_VIBRATION
-    EXIT FUNCTION
+        AllBinaryVibration__s_getInstance_0 = AllBinaryVibration__sget_VIBRATION
+        EXIT FUNCTION
     AllBinaryVibration__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AllBinaryVibration__s_init_0&&
     jdis = AllBinaryVibration__clinit
-    IF (jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0))) = 0) THEN
-        jdis = AllBinaryVibration__sset_VIBRATION(AllBinaryNoVibration__sget_NO_VIBRATION)
-    ELSE
-        jdis = AllBinaryVibration__sset_VIBRATION(AllBinaryVibration__new_0)
-        IF (jexc <> 0) THEN
-            AllBinaryVibration__s_init_0 = 0
-            EXIT FUNCTION
+        IF (jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0))) = 0) THEN
+            jdis = AllBinaryVibration__sset_VIBRATION(AllBinaryNoVibration__sget_NO_VIBRATION)
+        ELSE
+            jdis = AllBinaryVibration__sset_VIBRATION(AllBinaryVibration__new_0)
+            IF (jexc <> 0) THEN
+                AllBinaryVibration__s_init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     AllBinaryVibration__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,11 +99,11 @@ FUNCTION AllBinaryVibration__m_vibrate_3__pIII&& (this AS _INTEGER64, p_duration
     l_duration = p_duration
     l_type = p_type
     l_volume = p_volume
-    jdis = jm_vibrate_1__hL(AllBinaryVibration__uget_vibrator((this)), (l_duration))
-    IF (jexc <> 0) THEN
-        AllBinaryVibration__m_vibrate_3__pIII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_vibrate_1__hL(AllBinaryVibration__uget_vibrator((this)), (l_duration))
+        IF (jexc <> 0) THEN
+            AllBinaryVibration__m_vibrate_3__pIII = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryVibration__m_vibrate_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION

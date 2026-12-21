@@ -57,9 +57,9 @@ FUNCTION GameKeyEventUtil__s_getKey_1__pO&& (p_anyType AS _INTEGER64)
     DIM l_gameKeyEvent AS _INTEGER64
     jdis = GameKeyEventUtil__clinit
     l_anyType = p_anyType
-    l_gameKeyEvent = l_anyType
-    GameKeyEventUtil__s_getKey_1__pO = jm_getKey_0((l_gameKeyEvent))
-    EXIT FUNCTION
+        l_gameKeyEvent = l_anyType
+        GameKeyEventUtil__s_getKey_1__pO = jm_getKey_0((l_gameKeyEvent))
+        EXIT FUNCTION
     GameKeyEventUtil__s_getKey_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

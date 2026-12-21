@@ -89,42 +89,42 @@ FUNCTION BasicGameResources__m_init_2__pSA&& (this AS _INTEGER64, p_ROOT AS _INT
     DIM l_commonStrings AS _INTEGER64
     l_ROOT = p_ROOT
     l_SIZE = p_SIZE
-    DO
-        l_scale = jm_intValue_0(jm_getValue_0(jgetf_SCALE(GameConfigurationCentral__s_getInstance_0)))
-        IF (jexc <> 0) THEN
+        DO
+            l_scale = jm_intValue_0(jm_getValue_0(jgetf_SCALE(GameConfigurationCentral__s_getInstance_0)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF ((l_scale > 1) _ANDALSO (ji((l_scale - 1)) < jr_alen((l_SIZE)))) THEN
+                jdis = jm_append_2__hSS((this), (l_ROOT), jr_aget((l_SIZE), ji((l_scale - 1))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSE
+                jdis = jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Invalid Value: ")), (l_scale)))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             EXIT DO
-        END IF
-        IF ((l_scale > 1) _ANDALSO (ji((l_scale - 1)) < jr_alen((l_SIZE)))) THEN
-            jdis = jm_append_2__hSS((this), (l_ROOT), jr_aget((l_SIZE), ji((l_scale - 1))))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                BasicGameResources__m_init_2__pSA = 0
+                EXIT FUNCTION
             END IF
-        ELSE
-            jdis = jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0, jr_str("Invalid Value: ")), (l_scale)))))
+            jdis = jm_put_4__hSOSU(BasicGameResources__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
+                BasicGameResources__m_init_2__pSA = 0
+                EXIT FUNCTION
             END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             BasicGameResources__m_init_2__pSA = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(BasicGameResources__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            BasicGameResources__m_init_2__pSA = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_init_2__pSA = 0
-        EXIT FUNCTION
-    END IF
     BasicGameResources__m_init_2__pSA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -135,73 +135,73 @@ FUNCTION BasicGameResources__m_append_2__pSS&& (this AS _INTEGER64, p_ROOT AS _I
     DIM l_string AS _INTEGER64
     l_ROOT = p_ROOT
     l_sizeString = p_sizeString
-    l_DESTROY = jr_str("_destroy")
-    l_string = jm_getString_0((this))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_sizeString))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicGameResources__uset_RESOURCE((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_DESTROY))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_sizeString))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicGameResources__uset_RESOURCE_DESTROY((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        BasicGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
+        l_DESTROY = jr_str("_destroy")
+        l_string = jm_getString_0((this))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_sizeString))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicGameResources__uset_RESOURCE((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_DESTROY))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_sizeString))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicGameResources__uset_RESOURCE_DESTROY((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            BasicGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
     BasicGameResources__m_append_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicGameResources__m_getString_0&& (this AS _INTEGER64)
-    BasicGameResources__m_getString_0 = jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0)
-    EXIT FUNCTION
+        BasicGameResources__m_getString_0 = jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0)
+        EXIT FUNCTION
     BasicGameResources__m_getString_0 = 0
     EXIT FUNCTION
 END FUNCTION

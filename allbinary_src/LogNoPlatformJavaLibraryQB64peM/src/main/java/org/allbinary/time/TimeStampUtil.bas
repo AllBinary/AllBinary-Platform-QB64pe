@@ -45,8 +45,8 @@ FUNCTION TimeStampUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TimeStampUtil__s_getInstance_0&&
     jdis = TimeStampUtil__clinit
-    TimeStampUtil__s_getInstance_0 = TimeStampUtil__sget_instance
-    EXIT FUNCTION
+        TimeStampUtil__s_getInstance_0 = TimeStampUtil__sget_instance
+        EXIT FUNCTION
     TimeStampUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,11 +73,11 @@ FUNCTION TimeStampUtil__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeStampUtil__m_getAsString_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TimeStampUtil__m_getAsString_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TimeStampUtil__m_getAsString_0 = 0
+            EXIT FUNCTION
+        END IF
     TimeStampUtil__m_getAsString_0 = 0
     EXIT FUNCTION
 END FUNCTION

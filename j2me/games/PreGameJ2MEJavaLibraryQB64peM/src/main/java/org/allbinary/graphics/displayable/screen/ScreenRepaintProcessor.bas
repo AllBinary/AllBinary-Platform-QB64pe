@@ -40,7 +40,7 @@ FUNCTION ScreenRepaintProcessor__init_1&& (this AS _INTEGER64, p_displayable AS 
         EXIT FUNCTION
     END IF
     jdis = ScreenRepaintProcessor__initFields((this))
-    jdis = ScreenRepaintProcessor__uset_displayable((this), (l_displayable))
+        jdis = ScreenRepaintProcessor__uset_displayable((this), (l_displayable))
     ScreenRepaintProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION ScreenRepaintProcessor__new_1&& (p_displayable AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ScreenRepaintProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = ScreenRepaintUtil__s_repaint_1__hO(ScreenRepaintProcessor__uget_displayable((this)))
-    IF (jexc <> 0) THEN
-        ScreenRepaintProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ScreenRepaintUtil__s_repaint_1__hO(ScreenRepaintProcessor__uget_displayable((this)))
+        IF (jexc <> 0) THEN
+            ScreenRepaintProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     ScreenRepaintProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -67,8 +67,8 @@ FUNCTION PickupLayerCircularStaticPool__new_0&&
 END FUNCTION
 FUNCTION PickupLayerCircularStaticPool__s_getInstance_0&&
     jdis = PickupLayerCircularStaticPool__clinit
-    PickupLayerCircularStaticPool__s_getInstance_0 = PickupLayerCircularStaticPool__sget_SINGLETON
-    EXIT FUNCTION
+        PickupLayerCircularStaticPool__s_getInstance_0 = PickupLayerCircularStaticPool__sget_SINGLETON
+        EXIT FUNCTION
     PickupLayerCircularStaticPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,23 +82,23 @@ FUNCTION PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII&& (this AS _IN
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    l_pickupLayer = jm_getNextInstance_0((this))
-    IF (jexc <> 0) THEN
-        PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = 0
+        l_pickupLayer = jm_getNextInstance_0((this))
+        IF (jexc <> 0) THEN
+            PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_initXYZ_3__hIII((l_pickupLayer), (l_x), (l_y), (l_z))
+        IF (jexc <> 0) THEN
+            PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_init_2__hOU((l_pickupLayer), (l_pickedUpLayerInterfaceFactoryInterface), jm_getAnimationInterface_0((l_pickedUpLayerInterfaceFactoryInterface)))
+        IF (jexc <> 0) THEN
+            PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = l_pickupLayer
         EXIT FUNCTION
-    END IF
-    jdis = jm_initXYZ_3__hIII((l_pickupLayer), (l_x), (l_y), (l_z))
-    IF (jexc <> 0) THEN
-        PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_init_2__hOU((l_pickupLayer), (l_pickedUpLayerInterfaceFactoryInterface), jm_getAnimationInterface_0((l_pickedUpLayerInterfaceFactoryInterface)))
-    IF (jexc <> 0) THEN
-        PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = 0
-        EXIT FUNCTION
-    END IF
-    PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = l_pickupLayer
-    EXIT FUNCTION
     PickupLayerCircularStaticPool__m_getInstanceXYZ_4__pOIII = 0
     EXIT FUNCTION
 END FUNCTION

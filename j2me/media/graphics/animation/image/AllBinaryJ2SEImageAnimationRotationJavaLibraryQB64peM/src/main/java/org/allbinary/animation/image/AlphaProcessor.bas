@@ -66,8 +66,8 @@ FUNCTION AlphaProcessor__new_0&&
 END FUNCTION
 FUNCTION AlphaProcessor__s_getInstance_0&&
     jdis = AlphaProcessor__clinit
-    AlphaProcessor__s_getInstance_0 = AlphaProcessor__sget_instanceC
-    EXIT FUNCTION
+        AlphaProcessor__s_getInstance_0 = AlphaProcessor__sget_instanceC
+        EXIT FUNCTION
     AlphaProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,11 +82,11 @@ FUNCTION AlphaProcessor__m_updateAlpha_5__pOOOII&& (this AS _INTEGER64, p_imageM
     l_imageToShow = p_imageToShow
     l_index = p_index
     l_alpha = p_alpha
-    jdis = jm_setAlpha_4__hOOII((l_imageModifierUtil), (l_originalImage), (l_imageToShow), (l_index), (l_alpha))
-    IF (jexc <> 0) THEN
-        AlphaProcessor__m_updateAlpha_5__pOOOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setAlpha_4__hOOII((l_imageModifierUtil), (l_originalImage), (l_imageToShow), (l_index), (l_alpha))
+        IF (jexc <> 0) THEN
+            AlphaProcessor__m_updateAlpha_5__pOOOII = 0
+            EXIT FUNCTION
+        END IF
     AlphaProcessor__m_updateAlpha_5__pOOOII = 0
     EXIT FUNCTION
 END FUNCTION

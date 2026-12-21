@@ -66,8 +66,8 @@ FUNCTION SecondaryPlayerQueueFactory__new_0&&
 END FUNCTION
 FUNCTION SecondaryPlayerQueueFactory__s_getInstance_0&&
     jdis = SecondaryPlayerQueueFactory__clinit
-    SecondaryPlayerQueueFactory__s_getInstance_0 = SecondaryPlayerQueueFactory__sget_SINGLETON
-    EXIT FUNCTION
+        SecondaryPlayerQueueFactory__s_getInstance_0 = SecondaryPlayerQueueFactory__sget_SINGLETON
+        EXIT FUNCTION
     SecondaryPlayerQueueFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

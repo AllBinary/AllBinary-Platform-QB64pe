@@ -62,47 +62,48 @@ FUNCTION ConstructorUtil__s_viewAll_2__pOS&& (p_myClass AS _INTEGER64, p_lineBre
     jdis = ConstructorUtil__clinit
     l_myClass = p_myClass
     l_lineBreak = p_lineBreak
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        ConstructorUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_constructor = jm_getConstructors_0((l_myClass))
-    IF (jexc <> 0) THEN
-        ConstructorUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Constructors: "))
-    IF (jexc <> 0) THEN
-        ConstructorUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-    IF (jexc <> 0) THEN
-        ConstructorUtil__s_viewAll_2__pOS = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N66843 = -1
-    DO
-        IF (NOT jfirst_N66843) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66843 = 0
-        IF (NOT (l_index < jr_alen((l_constructor)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_append_1__hU((l_stringBuffer), ConstructorUtil__s_view_2__hOS(jr_aget((l_constructor), (l_index)), (l_lineBreak)))
+        l_stringBuffer = StringMaker__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            ConstructorUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ConstructorUtil__s_viewAll_2__pOS = 0
+        l_constructor = jm_getConstructors_0((l_myClass))
+        IF (jexc <> 0) THEN
+            ConstructorUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Constructors: "))
+        IF (jexc <> 0) THEN
+            ConstructorUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+        IF (jexc <> 0) THEN
+            ConstructorUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N66843 = -1
+            DO
+                IF (NOT jfirst_N66843) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66843 = 0
+                IF (NOT (l_index < jr_alen((l_constructor)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_append_1__hU((l_stringBuffer), ConstructorUtil__s_view_2__hOS(jr_aget((l_constructor), (l_index)), (l_lineBreak)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ConstructorUtil__s_viewAll_2__pOS = 0
+            EXIT FUNCTION
+        END IF
+        ConstructorUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    ConstructorUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     ConstructorUtil__s_viewAll_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -117,69 +118,70 @@ FUNCTION ConstructorUtil__s_view_2__pOS&& (p_constructor AS _INTEGER64, p_lineBr
     jdis = ConstructorUtil__clinit
     l_constructor = p_constructor
     l_lineBreak = p_lineBreak
-    IF (l_constructor <> 0) THEN
-        l_commonSeps = CommonSeps__s_getInstance_0
-        IF (jexc <> 0) THEN
-            ConstructorUtil__s_view_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            ConstructorUtil__s_view_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_constructor)))
-        IF (jexc <> 0) THEN
-            ConstructorUtil__s_view_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        l_classes = jm_getParameterTypes_0((l_constructor))
-        IF (jexc <> 0) THEN
-            ConstructorUtil__s_view_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        l_index = 0
-        jfirst_N67322 = -1
-        DO
-            IF (NOT jfirst_N67322) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N67322 = 0
-            IF (NOT (l_index < jr_alen((l_classes)))) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+        IF (l_constructor <> 0) THEN
+            l_commonSeps = CommonSeps__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                ConstructorUtil__s_view_2__pOS = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
+            l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                ConstructorUtil__s_view_2__pOS = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON((l_commonSeps)))
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_constructor)))
             IF (jexc <> 0) THEN
-                EXIT DO
+                ConstructorUtil__s_view_2__pOS = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
+            l_classes = jm_getParameterTypes_0((l_constructor))
             IF (jexc <> 0) THEN
-                EXIT DO
+                ConstructorUtil__s_view_2__pOS = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            ConstructorUtil__s_view_2__pOS = 0
+            
+                l_index = 0
+                jfirst_N67322 = -1
+                DO
+                    IF (NOT jfirst_N67322) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N67322 = 0
+                    IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE((l_commonSeps)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jgetf_COLON((l_commonSeps)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_appendint_1__hI((l_stringBuffer), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                ConstructorUtil__s_view_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                ConstructorUtil__s_view_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            ConstructorUtil__s_view_2__pOS = jm_toString_0((l_stringBuffer))
             EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-        IF (jexc <> 0) THEN
-            ConstructorUtil__s_view_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        ConstructorUtil__s_view_2__pOS = jm_toString_0((l_stringBuffer))
+        ELSE
+            ConstructorUtil__s_view_2__pOS = jr_str("Constructor Null")
         EXIT FUNCTION
-    ELSE
-        ConstructorUtil__s_view_2__pOS = jr_str("Constructor Null")
-        EXIT FUNCTION
-    END IF
+        END IF
     ConstructorUtil__s_view_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION

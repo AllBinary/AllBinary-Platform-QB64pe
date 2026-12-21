@@ -59,11 +59,11 @@ FUNCTION LogFactory__s_getInstanceNoF_3__pSOO&& (p_specialMessage AS _INTEGER64,
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_exception = p_exception
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogFactory__s_getInstanceNoF_3__pSOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogFactory__s_getInstanceNoF_3__pSOO = 0
+            EXIT FUNCTION
+        END IF
     LogFactory__s_getInstanceNoF_3__pSOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,11 +77,11 @@ FUNCTION LogFactory__s_getInstance_4__pSOSO&& (p_specialMessage AS _INTEGER64, p
     l_anyType = p_anyType
     l_functionName = p_functionName
     l_exception = p_exception
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogFactory__s_getInstance_4__pSOSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogFactory__s_getInstance_4__pSOSO = 0
+            EXIT FUNCTION
+        END IF
     LogFactory__s_getInstance_4__pSOSO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -93,11 +93,11 @@ FUNCTION LogFactory__s_getInstanceF_3__pSOS&& (p_specialMessage AS _INTEGER64, p
     l_specialMessage = p_specialMessage
     l_anyType = p_anyType
     l_functionName = p_functionName
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        LogFactory__s_getInstanceF_3__pSOS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            LogFactory__s_getInstanceF_3__pSOS = 0
+            EXIT FUNCTION
+        END IF
     LogFactory__s_getInstanceF_3__pSOS = 0
     EXIT FUNCTION
 END FUNCTION

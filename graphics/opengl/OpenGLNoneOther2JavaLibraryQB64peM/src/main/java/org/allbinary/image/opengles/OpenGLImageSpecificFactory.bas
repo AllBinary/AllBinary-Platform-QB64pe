@@ -72,8 +72,8 @@ FUNCTION OpenGLImageSpecificFactory__new_0&&
 END FUNCTION
 FUNCTION OpenGLImageSpecificFactory__s_getInstance_0&&
     jdis = OpenGLImageSpecificFactory__clinit
-    OpenGLImageSpecificFactory__s_getInstance_0 = OpenGLImageSpecificFactory__sget_instance
-    EXIT FUNCTION
+        OpenGLImageSpecificFactory__s_getInstance_0 = OpenGLImageSpecificFactory__sget_instance
+        EXIT FUNCTION
     OpenGLImageSpecificFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

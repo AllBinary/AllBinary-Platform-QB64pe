@@ -47,16 +47,16 @@ FUNCTION OrderItemsRequestHelper__init_2&& (this AS _INTEGER64, p_hashMap AS _IN
         EXIT FUNCTION
     END IF
     jdis = OrderItemsRequestHelper__initFields((this))
-    jdis = OrderItemsRequestHelper__uset_request((this), jm_getRequest_0((l_pageContext)))
-    IF (jexc <> 0) THEN
-        OrderItemsRequestHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_getFormData_0((this))
-    IF (jexc <> 0) THEN
-        OrderItemsRequestHelper__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = OrderItemsRequestHelper__uset_request((this), jm_getRequest_0((l_pageContext)))
+        IF (jexc <> 0) THEN
+            OrderItemsRequestHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_getFormData_0((this))
+        IF (jexc <> 0) THEN
+            OrderItemsRequestHelper__init_2 = 0
+            EXIT FUNCTION
+        END IF
     OrderItemsRequestHelper__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,21 +73,21 @@ FUNCTION OrderItemsRequestHelper__new_2&& (p_hashMap AS _INTEGER64, p_pageContex
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrderItemsRequestHelper__m_getFormData_0&& (this AS _INTEGER64)
-    jdis = OrderItemsRequestHelper__uset_id((this), jm_getParameter_1__hS(OrderItemsRequestHelper__uget_request((this)), OrderData__sget_ID))
-    IF (jexc <> 0) THEN
-        OrderItemsRequestHelper__m_getFormData_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OrderItemsRequestHelper__uset_groupId((this), jm_getParameter_1__hS(OrderItemsRequestHelper__uget_request((this)), ShippingMethodData__sget_GROUP))
-    IF (jexc <> 0) THEN
-        OrderItemsRequestHelper__m_getFormData_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OrderItemsRequestHelper__uset_status((this), jm_getParameter_1__hS(OrderItemsRequestHelper__uget_request((this)), OrderHistoryData__sget_STATUS))
-    IF (jexc <> 0) THEN
-        OrderItemsRequestHelper__m_getFormData_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = OrderItemsRequestHelper__uset_id((this), jm_getParameter_1__hS(OrderItemsRequestHelper__uget_request((this)), OrderData__sget_ID))
+        IF (jexc <> 0) THEN
+            OrderItemsRequestHelper__m_getFormData_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OrderItemsRequestHelper__uset_groupId((this), jm_getParameter_1__hS(OrderItemsRequestHelper__uget_request((this)), ShippingMethodData__sget_GROUP))
+        IF (jexc <> 0) THEN
+            OrderItemsRequestHelper__m_getFormData_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OrderItemsRequestHelper__uset_status((this), jm_getParameter_1__hS(OrderItemsRequestHelper__uget_request((this)), OrderHistoryData__sget_STATUS))
+        IF (jexc <> 0) THEN
+            OrderItemsRequestHelper__m_getFormData_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderItemsRequestHelper__m_getFormData_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -97,43 +97,43 @@ FUNCTION OrderItemsRequestHelper__m_setOrderStatus_1__pS&& (this AS _INTEGER64, 
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
     l_newStatus = p_newStatus
-    DO
-        IF (l_newStatus = 0) THEN
-            l_newStatus = OrderItemsRequestHelper__uget_status((this))
-        END IF
-        l_success = jr_concat(jr_str("Status successfully set to: "), (l_newStatus))
-        jdis = jm_setStatus_3__hSSS(OrderItemsEntityFactory__s_getInstance_0, OrderItemsRequestHelper__uget_id((this)), OrderItemsRequestHelper__uget_groupId((this)), (l_newStatus))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(OrderItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("setOrderStatus(newStatus)"))
+        DO
+            IF (l_newStatus = 0) THEN
+                l_newStatus = OrderItemsRequestHelper__uget_status((this))
+            END IF
+            l_success = jr_concat(jr_str("Status successfully set to: "), (l_newStatus))
+            jdis = jm_setStatus_3__hSSS(OrderItemsEntityFactory__s_getInstance_0, OrderItemsRequestHelper__uget_id((this)), OrderItemsRequestHelper__uget_groupId((this)), (l_newStatus))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        OrderItemsRequestHelper__m_setOrderStatus_1__pS = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to view order table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(OrderItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus(newStatus)"), (l_e))
-            IF (jexc <> 0) THEN
-                OrderItemsRequestHelper__m_setOrderStatus_1__pS = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(OrderItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("setOrderStatus(newStatus)"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            OrderItemsRequestHelper__m_setOrderStatus_1__pS = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to view order table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(OrderItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus(newStatus)"), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderItemsRequestHelper__m_setOrderStatus_1__pS = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            OrderItemsRequestHelper__m_setOrderStatus_1__pS = l_error
+            EXIT FUNCTION
         END IF
-        OrderItemsRequestHelper__m_setOrderStatus_1__pS = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderItemsRequestHelper__m_setOrderStatus_1__pS = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderItemsRequestHelper__m_setOrderStatus_1__pS = 0
+            EXIT FUNCTION
+        END IF
     OrderItemsRequestHelper__m_setOrderStatus_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -141,40 +141,40 @@ FUNCTION OrderItemsRequestHelper__m_setOrderStatus_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_concat(jr_str("Status successfully set to: "), OrderItemsRequestHelper__uget_status((this)))
-        jdis = jm_setStatus_3__hSSS(OrderItemsEntityFactory__s_getInstance_0, OrderItemsRequestHelper__uget_id((this)), OrderItemsRequestHelper__uget_groupId((this)), OrderItemsRequestHelper__uget_status((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(OrderItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("setOrderStatus(newStatus)"))
+        DO
+            l_success = jr_concat(jr_str("Status successfully set to: "), OrderItemsRequestHelper__uget_status((this)))
+            jdis = jm_setStatus_3__hSSS(OrderItemsEntityFactory__s_getInstance_0, OrderItemsRequestHelper__uget_id((this)), OrderItemsRequestHelper__uget_groupId((this)), OrderItemsRequestHelper__uget_status((this)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        OrderItemsRequestHelper__m_setOrderStatus_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to view order table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(OrderItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus(newStatus)"), (l_e))
-            IF (jexc <> 0) THEN
-                OrderItemsRequestHelper__m_setOrderStatus_0 = 0
-                EXIT FUNCTION
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(OrderItemsRequestHelper__uget_logUtil((this)), (l_success), (this), jr_str("setOrderStatus(newStatus)"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
+            OrderItemsRequestHelper__m_setOrderStatus_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to view order table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(OrderItemsRequestHelper__uget_logUtil((this)), jgetf_EXCEPTION(OrderItemsRequestHelper__uget_commonStrings((this))), (this), jr_str("setOrderStatus(newStatus)"), (l_e))
+                IF (jexc <> 0) THEN
+                    OrderItemsRequestHelper__m_setOrderStatus_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            OrderItemsRequestHelper__m_setOrderStatus_0 = l_error
+            EXIT FUNCTION
         END IF
-        OrderItemsRequestHelper__m_setOrderStatus_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        OrderItemsRequestHelper__m_setOrderStatus_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            OrderItemsRequestHelper__m_setOrderStatus_0 = 0
+            EXIT FUNCTION
+        END IF
     OrderItemsRequestHelper__m_setOrderStatus_0 = 0
     EXIT FUNCTION
 END FUNCTION

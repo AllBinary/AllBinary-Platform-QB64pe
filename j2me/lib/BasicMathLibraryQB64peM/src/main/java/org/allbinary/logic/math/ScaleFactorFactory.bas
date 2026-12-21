@@ -77,8 +77,8 @@ FUNCTION ScaleFactorFactory__new_0&&
 END FUNCTION
 FUNCTION ScaleFactorFactory__s_getInstance_0&&
     jdis = ScaleFactorFactory__clinit
-    ScaleFactorFactory__s_getInstance_0 = ScaleFactorFactory__sget_instance
-    EXIT FUNCTION
+        ScaleFactorFactory__s_getInstance_0 = ScaleFactorFactory__sget_instance
+        EXIT FUNCTION
     ScaleFactorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

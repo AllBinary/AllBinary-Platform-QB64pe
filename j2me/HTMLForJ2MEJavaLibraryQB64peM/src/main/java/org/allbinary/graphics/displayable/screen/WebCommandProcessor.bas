@@ -82,8 +82,8 @@ FUNCTION WebCommandProcessor__new_0&&
 END FUNCTION
 FUNCTION WebCommandProcessor__s_getInstance_0&&
     jdis = WebCommandProcessor__clinit
-    WebCommandProcessor__s_getInstance_0 = WebCommandProcessor__sget_instance
-    EXIT FUNCTION
+        WebCommandProcessor__s_getInstance_0 = WebCommandProcessor__sget_instance
+        EXIT FUNCTION
     WebCommandProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,31 +96,31 @@ FUNCTION WebCommandProcessor__m_process_3__pOOO&& (this AS _INTEGER64, p_midletC
     l_midletCommandListener = p_midletCommandListener
     l_command = p_command
     l_canvas = p_canvas
-    DO
-        jdis = PlayN__s_openURL_1__hO(jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = PlayN__s_openURL_1__hO(jm_removeAt_1__hI(WebCommandProcessor__uget_list((this)), 0))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                WebCommandProcessor__m_process_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                WebCommandProcessor__m_process_3__pOOO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             WebCommandProcessor__m_process_3__pOOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(WebCommandProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            WebCommandProcessor__m_process_3__pOOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        WebCommandProcessor__m_process_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
     WebCommandProcessor__m_process_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -58,13 +58,13 @@ FUNCTION ClassUtil__s_viewAll_2__pOS&& (p_anyType AS _INTEGER64, p_lineBreak AS 
     jdis = ClassUtil__clinit
     l_anyType = p_anyType
     l_lineBreak = p_lineBreak
-    IF (l_anyType <> 0) THEN
-        ClassUtil__s_viewAll_2__pOS = ClassUtil__s_viewAll_2__hUS(jr_classNameOf((l_anyType)), (l_lineBreak))
+        IF (l_anyType <> 0) THEN
+            ClassUtil__s_viewAll_2__pOS = ClassUtil__s_viewAll_2__hUS(jr_classNameOf((l_anyType)), (l_lineBreak))
+            EXIT FUNCTION
+        ELSE
+            ClassUtil__s_viewAll_2__pOS = jr_str("Object Null")
         EXIT FUNCTION
-    ELSE
-        ClassUtil__s_viewAll_2__pOS = jr_str("Object Null")
-        EXIT FUNCTION
-    END IF
+        END IF
     ClassUtil__s_viewAll_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,125 +78,126 @@ FUNCTION ClassUtil__s_viewAll_2__pOS&& (p_myClass AS _INTEGER64, p_lineBreak AS 
     jdis = ClassUtil__clinit
     l_myClass = p_myClass
     l_lineBreak = p_lineBreak
-    IF (l_myClass <> 0) THEN
-        l_stringBuffer = StringMaker__new_0
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        l_classes = jm_getClasses_0((l_myClass))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Class: "))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_myClass)))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" uses "))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen((l_classes)))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" other classes"))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Classes: "))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        l_index = 0
-        jfirst_N67262 = -1
-        DO
-            IF (NOT jfirst_N67262) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N67262 = 0
-            IF (NOT (l_index < jr_alen((l_classes)))) THEN
-                EXIT DO
-            END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Class: "))
+        IF (l_myClass <> 0) THEN
+            l_stringBuffer = StringMaker__new_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
+            l_classes = jm_getClasses_0((l_myClass))
             IF (jexc <> 0) THEN
-                EXIT DO
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
             END IF
             jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
             IF (jexc <> 0) THEN
-                EXIT DO
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Class: "))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((l_myClass)))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" uses "))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_appendint_1__hI((l_stringBuffer), jr_alen((l_classes)))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str(" other classes"))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), jr_str("Classes: "))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            
+                l_index = 0
+                jfirst_N67262 = -1
+                DO
+                    IF (NOT jfirst_N67262) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N67262 = 0
+                    IF (NOT (l_index < jr_alen((l_classes)))) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jr_str("Class: "))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0(jr_aget((l_classes), (l_index))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hU((l_stringBuffer), InterfaceUtil__s_viewAll_2__hOS((l_myClass), (l_lineBreak)))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hU((l_stringBuffer), ConstructorUtil__s_viewAll_2__hOS((l_myClass), (l_lineBreak)))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_append_1__hU((l_stringBuffer), MethodUtil__s_viewAll_2__hOS((l_myClass), (l_lineBreak)))
+            IF (jexc <> 0) THEN
+                ClassUtil__s_viewAll_2__pOS = 0
+                EXIT FUNCTION
+            END IF
+            ClassUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
             EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hU((l_stringBuffer), InterfaceUtil__s_viewAll_2__hOS((l_myClass), (l_lineBreak)))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hU((l_stringBuffer), ConstructorUtil__s_viewAll_2__hOS((l_myClass), (l_lineBreak)))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hS((l_stringBuffer), (l_lineBreak))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        jdis = jm_append_1__hU((l_stringBuffer), MethodUtil__s_viewAll_2__hOS((l_myClass), (l_lineBreak)))
-        IF (jexc <> 0) THEN
-            ClassUtil__s_viewAll_2__pOS = 0
-            EXIT FUNCTION
-        END IF
-        ClassUtil__s_viewAll_2__pOS = jm_toString_0((l_stringBuffer))
+        ELSE
+            ClassUtil__s_viewAll_2__pOS = jr_str("Class Null")
         EXIT FUNCTION
-    ELSE
-        ClassUtil__s_viewAll_2__pOS = jr_str("Class Null")
-        EXIT FUNCTION
-    END IF
+        END IF
     ClassUtil__s_viewAll_2__pOS = 0
     EXIT FUNCTION
 END FUNCTION

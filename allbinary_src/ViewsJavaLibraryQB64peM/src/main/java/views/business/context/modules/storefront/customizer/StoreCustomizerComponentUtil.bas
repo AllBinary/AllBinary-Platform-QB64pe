@@ -51,8 +51,8 @@ FUNCTION StoreCustomizerComponentUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION StoreCustomizerComponentUtil__s_getInstance_0&&
     jdis = StoreCustomizerComponentUtil__clinit
-    StoreCustomizerComponentUtil__s_getInstance_0 = StoreCustomizerComponentUtil__sget_instance
-    EXIT FUNCTION
+        StoreCustomizerComponentUtil__s_getInstance_0 = StoreCustomizerComponentUtil__sget_instance
+        EXIT FUNCTION
     StoreCustomizerComponentUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,68 +85,69 @@ FUNCTION StoreCustomizerComponentUtil__m_generate_2__pOO&& (this AS _INTEGER64, 
     DIM l_allCustomizedViews AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70557 AS _INTEGER64
+    DIM jfirst_N70659 AS _INTEGER64
     DIM l_nextTransformInfoInterface AS _INTEGER64
     DIM l_allViewsToBeModified AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        jdis = jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil((this)), jr_concat(jr_str("Generating Modified Views For: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("generateModifiedViews()"))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            jdis = jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil((this)), jr_concat(jr_str("Generating Modified Views For: "), jm_getName_0((l_transformInfoInterface))), (this), jr_str("generateModifiedViews()"))
+            IF (jexc <> 0) THEN
+                StoreCustomizerComponentUtil__m_generate_2__pOO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        l_customizerUtil = CustomizerUtil__s_getInstance_0
         IF (jexc <> 0) THEN
             StoreCustomizerComponentUtil__m_generate_2__pOO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    l_customizerUtil = CustomizerUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        StoreCustomizerComponentUtil__m_generate_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_allCustomizedViews = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO((l_customizerUtil), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        StoreCustomizerComponentUtil__m_generate_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_allCustomizedViews))
-    IF (jexc <> 0) THEN
-        StoreCustomizerComponentUtil__m_generate_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N70557 = -1
-    DO
-        IF (NOT jfirst_N70557) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70557 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextTransformInfoInterface = jm_get_1__hI((l_allCustomizedViews), (l_index))
+        l_allCustomizedViews = jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO((l_customizerUtil), (l_transformInfoInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreCustomizerComponentUtil__m_generate_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        l_allViewsToBeModified = jm_getTransformInfoObjectConfigComponentNodesToCustomize_2__hOO((l_customizerUtil), (l_transformInfoInterface), (l_nextTransformInfoInterface))
+        l_size = jm_size_0((l_allCustomizedViews))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreCustomizerComponentUtil__m_generate_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil((this)), jr_concat(jr_str("View or component that was modified by a Customizer: "), jm_getName_0((l_nextTransformInfoInterface))), (this), jr_str("generateModifiedViews()"))
+        
+            l_index = 0
+            jfirst_N70659 = -1
+            DO
+                IF (NOT jfirst_N70659) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70659 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextTransformInfoInterface = jm_get_1__hI((l_allCustomizedViews), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        jdis = jm_generate_3__hOOO((this), (l_abeClientInformation), (l_transformInfoInterface), (l_allViewsToBeModified))
+            l_allViewsToBeModified = jm_getTransformInfoObjectConfigComponentNodesToCustomize_2__hOO((l_customizerUtil), (l_transformInfoInterface), (l_nextTransformInfoInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil((this)), jr_concat(jr_str("View or component that was modified by a Customizer: "), jm_getName_0((l_nextTransformInfoInterface))), (this), jr_str("generateModifiedViews()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            jdis = jm_generate_3__hOOO((this), (l_abeClientInformation), (l_transformInfoInterface), (l_allViewsToBeModified))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreCustomizerComponentUtil__m_generate_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StoreCustomizerComponentUtil__m_generate_2__pOO = 0
+        StoreCustomizerComponentUtil__m_generate_2__pOO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
         EXIT FUNCTION
-    END IF
-    StoreCustomizerComponentUtil__m_generate_2__pOO = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
     StoreCustomizerComponentUtil__m_generate_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -157,55 +158,56 @@ FUNCTION StoreCustomizerComponentUtil__m_generate_3__pOOO&& (this AS _INTEGER64,
     DIM l_customizerUtil AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71134 AS _INTEGER64
+    DIM jfirst_N71236 AS _INTEGER64
     DIM l_nextTransformInfoInterface AS _INTEGER64
     DIM l_specifiedTransformInfoInterface AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_allViewsToBeModifiedVector = p_allViewsToBeModifiedVector
-    l_customizerUtil = CustomizerUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        StoreCustomizerComponentUtil__m_generate_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_allViewsToBeModifiedVector))
-    IF (jexc <> 0) THEN
-        StoreCustomizerComponentUtil__m_generate_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N71134 = -1
-    DO
-        IF (NOT jfirst_N71134) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71134 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextTransformInfoInterface = jm_get_1__hI((l_allViewsToBeModifiedVector), (l_index))
+        l_customizerUtil = CustomizerUtil__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreCustomizerComponentUtil__m_generate_3__pOOO = 0
+            EXIT FUNCTION
         END IF
-        l_specifiedTransformInfoInterface = jm_getTransformInfoInterfaceToCustomize_2__hOO((l_customizerUtil), (l_transformInfoInterface), (l_nextTransformInfoInterface))
+        l_size = jm_size_0((l_allViewsToBeModifiedVector))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreCustomizerComponentUtil__m_generate_3__pOOO = 0
+            EXIT FUNCTION
         END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil((this)), jr_concat(jr_str("Retrieved: "), jm_getName_0((l_specifiedTransformInfoInterface))), (this), jr_str("generateModifiedViews()"))
+        
+            l_index = 0
+            jfirst_N71236 = -1
+            DO
+                IF (NOT jfirst_N71236) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71236 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextTransformInfoInterface = jm_get_1__hI((l_allViewsToBeModifiedVector), (l_index))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-        END IF
-        jdis = jm_generate_3__hOOO(TransformGeneratorUtil__s_getInstance_0, (l_abeClientInformation), (l_nextTransformInfoInterface), (l_specifiedTransformInfoInterface))
+            l_specifiedTransformInfoInterface = jm_getTransformInfoInterfaceToCustomize_2__hOO((l_customizerUtil), (l_transformInfoInterface), (l_nextTransformInfoInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(StoreCustomizerComponentUtil__uget_logUtil((this)), jr_concat(jr_str("Retrieved: "), jm_getName_0((l_specifiedTransformInfoInterface))), (this), jr_str("generateModifiedViews()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            jdis = jm_generate_3__hOOO(TransformGeneratorUtil__s_getInstance_0, (l_abeClientInformation), (l_nextTransformInfoInterface), (l_specifiedTransformInfoInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreCustomizerComponentUtil__m_generate_3__pOOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StoreCustomizerComponentUtil__m_generate_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
     StoreCustomizerComponentUtil__m_generate_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

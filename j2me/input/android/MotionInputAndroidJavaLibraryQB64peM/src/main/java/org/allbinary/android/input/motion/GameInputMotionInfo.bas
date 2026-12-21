@@ -42,8 +42,8 @@ FUNCTION GameInputMotionInfo__init_2&& (this AS _INTEGER64, p_maxApi AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = GameInputMotionInfo__initFields((this))
-    jdis = GameInputMotionInfo__uset_MAX_API((this), (l_maxApi))
-    jdis = GameInputMotionInfo__uset_MAX_POINTERS((this), (l_maxPointers))
+        jdis = GameInputMotionInfo__uset_MAX_API((this), (l_maxApi))
+        jdis = GameInputMotionInfo__uset_MAX_POINTERS((this), (l_maxPointers))
     GameInputMotionInfo__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -83,8 +83,8 @@ FUNCTION BodyData__new_0&&
 END FUNCTION
 FUNCTION BodyData__s_getInstance_0&&
     jdis = BodyData__clinit
-    BodyData__s_getInstance_0 = BodyData__sget_instance
-    EXIT FUNCTION
+        BodyData__s_getInstance_0 = BodyData__sget_instance
+        EXIT FUNCTION
     BodyData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

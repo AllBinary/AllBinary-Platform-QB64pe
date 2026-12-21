@@ -72,8 +72,8 @@ FUNCTION LicenseStrings__new_0&&
 END FUNCTION
 FUNCTION LicenseStrings__s_getInstance_0&&
     jdis = LicenseStrings__clinit
-    LicenseStrings__s_getInstance_0 = LicenseStrings__sget_instance
-    EXIT FUNCTION
+        LicenseStrings__s_getInstance_0 = LicenseStrings__sget_instance
+        EXIT FUNCTION
     LicenseStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

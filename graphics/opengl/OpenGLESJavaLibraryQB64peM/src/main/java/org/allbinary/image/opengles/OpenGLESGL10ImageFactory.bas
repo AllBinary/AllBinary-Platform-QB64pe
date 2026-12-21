@@ -58,8 +58,8 @@ FUNCTION OpenGLESGL10ImageFactory__m_getInstance_3__pOOO&& (this AS _INTEGER64, 
     l_image = p_image
     l_bitmapFactory = p_bitmapFactory
     l_textureFactory = p_textureFactory
-    OpenGLESGL10ImageFactory__m_getInstance_3__pOOO = OpenGLESGL10Image__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
-    EXIT FUNCTION
+        OpenGLESGL10ImageFactory__m_getInstance_3__pOOO = OpenGLESGL10Image__new_3((l_image), (l_bitmapFactory), (l_textureFactory))
+        EXIT FUNCTION
     OpenGLESGL10ImageFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

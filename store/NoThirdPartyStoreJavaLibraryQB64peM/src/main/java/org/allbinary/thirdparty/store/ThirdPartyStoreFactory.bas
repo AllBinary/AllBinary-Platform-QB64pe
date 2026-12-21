@@ -45,8 +45,8 @@ FUNCTION ThirdPartyStoreFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ThirdPartyStoreFactory__s_getInstance_0&&
     jdis = ThirdPartyStoreFactory__clinit
-    ThirdPartyStoreFactory__s_getInstance_0 = ThirdPartyStoreFactory__sget_instance
-    EXIT FUNCTION
+        ThirdPartyStoreFactory__s_getInstance_0 = ThirdPartyStoreFactory__sget_instance
+        EXIT FUNCTION
     ThirdPartyStoreFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

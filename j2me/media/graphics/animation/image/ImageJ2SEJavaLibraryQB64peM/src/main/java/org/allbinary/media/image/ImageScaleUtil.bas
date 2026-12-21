@@ -61,8 +61,8 @@ FUNCTION ImageScaleUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION ImageScaleUtil__s_getInstance_0&&
     jdis = ImageScaleUtil__clinit
-    ImageScaleUtil__s_getInstance_0 = ImageScaleUtil__sget_instance
-    EXIT FUNCTION
+        ImageScaleUtil__s_getInstance_0 = ImageScaleUtil__sget_instance
+        EXIT FUNCTION
     ImageScaleUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,8 +103,8 @@ FUNCTION ImageScaleUtil__m_createImage2_7__pOODDDDZ&& (this AS _INTEGER64, p_ima
     l_scaleNominatorY = p_scaleNominatorY
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
-    ImageScaleUtil__m_createImage2_7__pOODDDDZ = jm_createImage3_8__hOODDDDZZ((this), (l_imageCache), (l_originalImage), (l_scaleNominatorX), (l_scaleDenominatorX), (l_scaleNominatorY), (l_scaleDenominatorY), (l_cached), 1)
-    EXIT FUNCTION
+        ImageScaleUtil__m_createImage2_7__pOODDDDZ = jm_createImage3_8__hOODDDDZZ((this), (l_imageCache), (l_originalImage), (l_scaleNominatorX), (l_scaleDenominatorX), (l_scaleNominatorY), (l_scaleDenominatorY), (l_cached), 1)
+        EXIT FUNCTION
     ImageScaleUtil__m_createImage2_7__pOODDDDZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -130,39 +130,39 @@ FUNCTION ImageScaleUtil__m_createImage3_8__pOODDDDZZ&& (this AS _INTEGER64, p_im
     l_scaleDenominatorY = p_scaleDenominatorY
     l_cached = p_cached
     l_mutable = p_mutable
-    l_width = jm_getWidth_0((l_originalImage))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_height = jm_getHeight_0((l_originalImage))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
-        EXIT FUNCTION
-    END IF
-    l_scaleX = jd2f(jd((jf((l_scaleNominatorX)) / jf((l_scaleDenominatorX)))))
-    l_scaleY = jd2f(jd((jf((l_scaleNominatorY)) / jf((l_scaleDenominatorY)))))
-    l_image = 0
-    IF (l_cached <> 0) THEN
-        l_image = jm_get_3__hSII((l_imageCache), jr_classNameOf((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_scaleX))))))), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_scaleY))))))))
+        l_width = jm_getWidth_0((l_originalImage))
         IF (jexc <> 0) THEN
             ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        l_image = jm_get_3__hSII((l_imageCache), jr_str("createImage"), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_scaleX))))))), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_scaleY))))))))
+        l_height = jm_getHeight_0((l_originalImage))
         IF (jexc <> 0) THEN
             ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_scale_5__hOODDZ((this), (l_originalImage), (l_image), (l_scaleX), (l_scaleY), 1)
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
+        l_scaleX = jd2f(jd((jf((l_scaleNominatorX)) / jf((l_scaleDenominatorX)))))
+        l_scaleY = jd2f(jd((jf((l_scaleNominatorY)) / jf((l_scaleDenominatorY)))))
+        l_image = 0
+        IF (l_cached <> 0) THEN
+            l_image = jm_get_3__hSII((l_imageCache), jr_classNameOf((this)), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_scaleX))))))), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_scaleY))))))))
+            IF (jexc <> 0) THEN
+                ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            l_image = jm_get_3__hSII((l_imageCache), jr_str("createImage"), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_width)))) * jf((l_scaleX))))))), jr_d2i((jd2f(jd((jf(jd2f(jl2d((l_height)))) * jf((l_scaleY))))))))
+            IF (jexc <> 0) THEN
+                ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_scale_5__hOODDZ((this), (l_originalImage), (l_image), (l_scaleX), (l_scaleY), 1)
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
+            EXIT FUNCTION
+        END IF
+        ImageScaleUtil__m_createImage3_8__pOODDDDZZ = l_image
         EXIT FUNCTION
-    END IF
-    ImageScaleUtil__m_createImage3_8__pOODDDDZZ = l_image
-    EXIT FUNCTION
     ImageScaleUtil__m_createImage3_8__pOODDDDZZ = 0
     EXIT FUNCTION
 END FUNCTION
@@ -183,18 +183,18 @@ FUNCTION ImageScaleUtil__m_scale2_8__pOAAIDDDD&& (this AS _INTEGER64, p_original
     l_scaleY = p_scaleY
     l_maxScaleX = p_maxScaleX
     l_maxScaleY = p_maxScaleY
-    IF ((jf(jd2f(jd((jf((l_maxScaleX)) * jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getWidth_0(jr_aget((l_originalImageArray), 0)))))) _ORELSE (jf(jd2f(jd((jf((l_maxScaleY)) * jf(jd2f(jl2d(jm_getHeight_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getHeight_0(jr_aget((l_originalImageArray), 0))))))) THEN
-        jdis = jr_aset((l_originalImageArray), 0, jm_createImage_4__hIIDD(ImageScaleUtil__uget_imageCreationUtil((this)), jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)), (l_maxScaleX), (l_maxScaleY)))
+        IF ((jf(jd2f(jd((jf((l_maxScaleX)) * jf(jd2f(jl2d(jm_getWidth_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getWidth_0(jr_aget((l_originalImageArray), 0)))))) _ORELSE (jf(jd2f(jd((jf((l_maxScaleY)) * jf(jd2f(jl2d(jm_getHeight_0((l_originalImage))))))))) > jf(jd2f(jl2d(jm_getHeight_0(jr_aget((l_originalImageArray), 0))))))) THEN
+            jdis = jr_aset((l_originalImageArray), 0, jm_createImage_4__hIIDD(ImageScaleUtil__uget_imageCreationUtil((this)), jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)), (l_maxScaleX), (l_maxScaleY)))
+            IF (jexc <> 0) THEN
+                ImageScaleUtil__m_scale2_8__pOAAIDDDD = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_scale_5__hOODDZ((this), (l_originalImage), jr_aget((l_originalImageArray), 0), (l_scaleX), (l_scaleY), 0)
         IF (jexc <> 0) THEN
             ImageScaleUtil__m_scale2_8__pOAAIDDDD = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_scale_5__hOODDZ((this), (l_originalImage), jr_aget((l_originalImageArray), 0), (l_scaleX), (l_scaleY), 0)
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_scale2_8__pOAAIDDDD = 0
-        EXIT FUNCTION
-    END IF
     ImageScaleUtil__m_scale2_8__pOAAIDDDD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -213,48 +213,48 @@ FUNCTION ImageScaleUtil__m_scale_5__pOODDZ&& (this AS _INTEGER64, p_originalImag
     l_scaleX = p_scaleX
     l_scaleY = p_scaleY
     l_clear = p_clear
-    l_bufferedImage = jm_getBufferedImage_1__hO(ImageScaleUtil__uget_imageUtil((this)), (l_originalImage))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_scale_5__pOODDZ = 0
-        EXIT FUNCTION
-    END IF
-    l_newBufferedImage = jm_getBufferedImage_1__hO(ImageScaleUtil__uget_imageUtil((this)), (l_newMaxSizeImage))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_scale_5__pOODDZ = 0
-        EXIT FUNCTION
-    END IF
-    l_at = AffineTransform__s_getScaleInstance_2__hDD((l_scaleX), (l_scaleY))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_scale_5__pOODDZ = 0
-        EXIT FUNCTION
-    END IF
-    l_g = jm_createGraphics_0((l_newBufferedImage))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_scale_5__pOODDZ = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_clear <> 0) THEN
-        jdis = jm_setBackground_1__hU((l_g), jgetf_TRANSPARENT_COLOR(ImageScaleUtil__uget_imageJ2SEUtil((this))))
+        l_bufferedImage = jm_getBufferedImage_1__hO(ImageScaleUtil__uget_imageUtil((this)), (l_originalImage))
         IF (jexc <> 0) THEN
             ImageScaleUtil__m_scale_5__pOODDZ = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_clearRect_4__hIIII((l_g), 0, 0, jm_getWidth_0((l_newBufferedImage)), jm_getHeight_0((l_newBufferedImage)))
+        l_newBufferedImage = jm_getBufferedImage_1__hO(ImageScaleUtil__uget_imageUtil((this)), (l_newMaxSizeImage))
         IF (jexc <> 0) THEN
             ImageScaleUtil__m_scale_5__pOODDZ = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jm_drawRenderedImage_2__hOO((l_g), (l_bufferedImage), (l_at))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_scale_5__pOODDZ = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_dispose_0((l_g))
-    IF (jexc <> 0) THEN
-        ImageScaleUtil__m_scale_5__pOODDZ = 0
-        EXIT FUNCTION
-    END IF
+        l_at = AffineTransform__s_getScaleInstance_2__hDD((l_scaleX), (l_scaleY))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_scale_5__pOODDZ = 0
+            EXIT FUNCTION
+        END IF
+        l_g = jm_createGraphics_0((l_newBufferedImage))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_scale_5__pOODDZ = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_clear <> 0) THEN
+            jdis = jm_setBackground_1__hU((l_g), jgetf_TRANSPARENT_COLOR(ImageScaleUtil__uget_imageJ2SEUtil((this))))
+            IF (jexc <> 0) THEN
+                ImageScaleUtil__m_scale_5__pOODDZ = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_clearRect_4__hIIII((l_g), 0, 0, jm_getWidth_0((l_newBufferedImage)), jm_getHeight_0((l_newBufferedImage)))
+            IF (jexc <> 0) THEN
+                ImageScaleUtil__m_scale_5__pOODDZ = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jm_drawRenderedImage_2__hOO((l_g), (l_bufferedImage), (l_at))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_scale_5__pOODDZ = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_dispose_0((l_g))
+        IF (jexc <> 0) THEN
+            ImageScaleUtil__m_scale_5__pOODDZ = 0
+            EXIT FUNCTION
+        END IF
     ImageScaleUtil__m_scale_5__pOODDZ = 0
     EXIT FUNCTION
 END FUNCTION

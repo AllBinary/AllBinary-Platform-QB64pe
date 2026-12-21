@@ -35,12 +35,12 @@ FUNCTION ImageArrayRotationAnimationCacheable__init_2&& (this AS _INTEGER64, p_a
     DIM l_animationBehavior AS _INTEGER64
     l_anyType = p_anyType
     l_animationBehavior = p_animationBehavior
-    jdis = AdjustedImageArrayRotationAnimation__init_6((this), jm_getImageArray_0((l_anyType)), jm_getAngleInfoP_0((l_anyType)), jm_getTotalAngle_0((l_anyType)), jm_getDx_0((l_anyType)), jm_getDy_0((l_anyType)), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        ImageArrayRotationAnimationCacheable__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageArrayRotationAnimationCacheable__initFields((this))
+        jdis = AdjustedImageArrayRotationAnimation__init_6((this), jm_getImageArray_0((l_anyType)), jm_getAngleInfoP_0((l_anyType)), jm_getTotalAngle_0((l_anyType)), jm_getDx_0((l_anyType)), jm_getDy_0((l_anyType)), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            ImageArrayRotationAnimationCacheable__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageArrayRotationAnimationCacheable__initFields((this))
     ImageArrayRotationAnimationCacheable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,14 +57,14 @@ FUNCTION ImageArrayRotationAnimationCacheable__new_2&& (p_anyType AS _INTEGER64,
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayRotationAnimationCacheable__m_getKey_0&& (this AS _INTEGER64)
-    ImageArrayRotationAnimationCacheable__m_getKey_0 = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ImageArrayRotationAnimationCacheable__m_getKey_0 = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     ImageArrayRotationAnimationCacheable__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayRotationAnimationCacheable__m_toString_0&& (this AS _INTEGER64)
-    ImageArrayRotationAnimationCacheable__m_toString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        ImageArrayRotationAnimationCacheable__m_toString_0 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     ImageArrayRotationAnimationCacheable__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

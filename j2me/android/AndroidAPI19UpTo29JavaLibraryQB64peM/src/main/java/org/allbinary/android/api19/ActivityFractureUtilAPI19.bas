@@ -66,8 +66,8 @@ FUNCTION ActivityFractureUtilAPI19__new_0&&
 END FUNCTION
 FUNCTION ActivityFractureUtilAPI19__s_getInstance_0&&
     jdis = ActivityFractureUtilAPI19__clinit
-    ActivityFractureUtilAPI19__s_getInstance_0 = ActivityFractureUtilAPI19__sget_instance19
-    EXIT FUNCTION
+        ActivityFractureUtilAPI19__s_getInstance_0 = ActivityFractureUtilAPI19__sget_instance19
+        EXIT FUNCTION
     ActivityFractureUtilAPI19__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,17 +76,17 @@ FUNCTION ActivityFractureUtilAPI19__m_setFullScreen_1__pO&& (this AS _INTEGER64,
     DIM l_decorView AS _INTEGER64
     DIM l_visibility AS _INTEGER64
     l_activity = p_activity
-    l_decorView = jm_getDecorView_0(jm_getWindow_0((l_activity)))
-    IF (jexc <> 0) THEN
-        ActivityFractureUtilAPI19__m_setFullScreen_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_visibility = ((((View__sget_SYSTEM_UI_FLAG_IMMERSIVE_STICKY OR View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION)) OR View__sget_SYSTEM_UI_FLAG_FULLSCREEN))
-    jdis = jm_setSystemUiVisibility_1__hI((l_decorView), (l_visibility))
-    IF (jexc <> 0) THEN
-        ActivityFractureUtilAPI19__m_setFullScreen_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_decorView = jm_getDecorView_0(jm_getWindow_0((l_activity)))
+        IF (jexc <> 0) THEN
+            ActivityFractureUtilAPI19__m_setFullScreen_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_visibility = ((View__sget_SYSTEM_UI_FLAG_IMMERSIVE_STICKY OR View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION) OR View__sget_SYSTEM_UI_FLAG_FULLSCREEN)
+        jdis = jm_setSystemUiVisibility_1__hI((l_decorView), (l_visibility))
+        IF (jexc <> 0) THEN
+            ActivityFractureUtilAPI19__m_setFullScreen_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ActivityFractureUtilAPI19__m_setFullScreen_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

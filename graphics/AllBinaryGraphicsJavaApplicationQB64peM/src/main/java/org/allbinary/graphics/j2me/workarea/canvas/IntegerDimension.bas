@@ -42,16 +42,16 @@ FUNCTION IntegerDimension__init_2&& (this AS _INTEGER64, p_width AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = IntegerDimension__initFields((this))
-    jdis = jm_setWidth_1__hI((this), (l_width))
-    IF (jexc <> 0) THEN
-        IntegerDimension__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setHeight_1__hI((this), (l_height))
-    IF (jexc <> 0) THEN
-        IntegerDimension__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setWidth_1__hI((this), (l_width))
+        IF (jexc <> 0) THEN
+            IntegerDimension__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setHeight_1__hI((this), (l_height))
+        IF (jexc <> 0) THEN
+            IntegerDimension__init_2 = 0
+            EXIT FUNCTION
+        END IF
     IntegerDimension__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,28 +68,28 @@ FUNCTION IntegerDimension__new_2&& (p_width AS _INTEGER64, p_height AS _INTEGER6
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IntegerDimension__m_getWidth_0&& (this AS _INTEGER64)
-    IntegerDimension__m_getWidth_0 = IntegerDimension__uget_width((this))
-    EXIT FUNCTION
+        IntegerDimension__m_getWidth_0 = IntegerDimension__uget_width((this))
+        EXIT FUNCTION
     IntegerDimension__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IntegerDimension__m_setWidth_1__pI&& (this AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_width AS _INTEGER64
     l_width = p_width
-    jdis = IntegerDimension__uset_width((this), (l_width))
+        jdis = IntegerDimension__uset_width((this), (l_width))
     IntegerDimension__m_setWidth_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IntegerDimension__m_getHeight_0&& (this AS _INTEGER64)
-    IntegerDimension__m_getHeight_0 = IntegerDimension__uget_height((this))
-    EXIT FUNCTION
+        IntegerDimension__m_getHeight_0 = IntegerDimension__uget_height((this))
+        EXIT FUNCTION
     IntegerDimension__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION IntegerDimension__m_setHeight_1__pI&& (this AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_height AS _INTEGER64
     l_height = p_height
-    jdis = IntegerDimension__uset_height((this), (l_height))
+        jdis = IntegerDimension__uset_height((this), (l_height))
     IntegerDimension__m_setHeight_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

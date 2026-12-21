@@ -72,8 +72,8 @@ FUNCTION CommandUriAction__new_0&&
 END FUNCTION
 FUNCTION CommandUriAction__s_getInstance_0&&
     jdis = CommandUriAction__clinit
-    CommandUriAction__s_getInstance_0 = CommandUriAction__sget_instance
-    EXIT FUNCTION
+        CommandUriAction__s_getInstance_0 = CommandUriAction__sget_instance
+        EXIT FUNCTION
     CommandUriAction__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

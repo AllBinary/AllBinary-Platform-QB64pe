@@ -65,11 +65,11 @@ END FUNCTION
 FUNCTION SingleSensorGameUpdateProcessor__m_process_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_setNoSensors_0((this))
-    IF (jexc <> 0) THEN
-        SingleSensorGameUpdateProcessor__m_process_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setNoSensors_0((this))
+        IF (jexc <> 0) THEN
+            SingleSensorGameUpdateProcessor__m_process_1__pO = 0
+            EXIT FUNCTION
+        END IF
     SingleSensorGameUpdateProcessor__m_process_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

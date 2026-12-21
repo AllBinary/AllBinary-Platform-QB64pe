@@ -61,8 +61,8 @@ FUNCTION AdvertisementAreaData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION AdvertisementAreaData__s_getInstance_0&&
     jdis = AdvertisementAreaData__clinit
-    AdvertisementAreaData__s_getInstance_0 = AdvertisementAreaData__sget_instance
-    EXIT FUNCTION
+        AdvertisementAreaData__s_getInstance_0 = AdvertisementAreaData__sget_instance
+        EXIT FUNCTION
     AdvertisementAreaData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

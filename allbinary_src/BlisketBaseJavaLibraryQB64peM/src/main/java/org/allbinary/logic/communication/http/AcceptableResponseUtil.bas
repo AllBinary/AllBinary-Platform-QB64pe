@@ -37,11 +37,11 @@ FUNCTION AcceptableResponseUtil__clinit&&
     AcceptableResponseUtil__sinit = 1
     jdis = Object__clinit
     AcceptableResponseUtil__sv_instance = AcceptableResponseUtil__new_0
-    jdis = jm_hashCode_1__hU(TsUtil__s_getInstance_0, jgetf_HTML(AcceptableResponseFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        AcceptableResponseUtil__clinit = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_hashCode_1__hU(TsUtil__s_getInstance_0, jgetf_HTML(AcceptableResponseFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            AcceptableResponseUtil__clinit = 0
+            EXIT FUNCTION
+        END IF
     AcceptableResponseUtil__clinit = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,30 +82,30 @@ FUNCTION AcceptableResponseUtil__new_0&&
 END FUNCTION
 FUNCTION AcceptableResponseUtil__s_getInstance_0&&
     jdis = AcceptableResponseUtil__clinit
-    AcceptableResponseUtil__s_getInstance_0 = AcceptableResponseUtil__sget_instance
-    EXIT FUNCTION
+        AcceptableResponseUtil__s_getInstance_0 = AcceptableResponseUtil__sget_instance
+        EXIT FUNCTION
     AcceptableResponseUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AcceptableResponseUtil__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    AcceptableResponseUtil__m_get_1__pI = jm_get_1__hI(AcceptableResponseUtil__uget_candidateVector((this)), (l_index))
-    EXIT FUNCTION
+        AcceptableResponseUtil__m_get_1__pI = jm_get_1__hI(AcceptableResponseUtil__uget_candidateVector((this)), (l_index))
+        EXIT FUNCTION
     AcceptableResponseUtil__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AcceptableResponseUtil__m_getTagName_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    AcceptableResponseUtil__m_getTagName_1__pI = jm_get_1__hI(AcceptableResponseUtil__uget_tagNameVector((this)), (l_index))
-    EXIT FUNCTION
+        AcceptableResponseUtil__m_getTagName_1__pI = jm_get_1__hI(AcceptableResponseUtil__uget_tagNameVector((this)), (l_index))
+        EXIT FUNCTION
     AcceptableResponseUtil__m_getTagName_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AcceptableResponseUtil__m_size_0&& (this AS _INTEGER64)
-    AcceptableResponseUtil__m_size_0 = jm_size_0(AcceptableResponseUtil__uget_candidateVector((this)))
-    EXIT FUNCTION
+        AcceptableResponseUtil__m_size_0 = jm_size_0(AcceptableResponseUtil__uget_candidateVector((this)))
+        EXIT FUNCTION
     AcceptableResponseUtil__m_size_0 = 0
     EXIT FUNCTION
 END FUNCTION

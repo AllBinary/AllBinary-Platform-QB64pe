@@ -58,26 +58,26 @@ FUNCTION ForcedLogUtil__s_log_2__pSO&& (p_message AS _INTEGER64, p_anyType AS _I
     jdis = ForcedLogUtil__clinit
     l_message = p_message
     l_anyType = p_anyType
-    DO
-        jdis = jthrow(Exception__new_1((l_message)))
-        IF (jexc <> 0) THEN
+        DO
+            jdis = jthrow(Exception__new_1((l_message)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(CommonStrings__s_getInstance_0), (l_anyType), jr_str("log"), (l_e))
+            IF (jexc <> 0) THEN
+                ForcedLogUtil__s_log_2__pSO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(CommonStrings__s_getInstance_0), (l_anyType), jr_str("log"), (l_e))
         IF (jexc <> 0) THEN
             ForcedLogUtil__s_log_2__pSO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ForcedLogUtil__s_log_2__pSO = 0
-        EXIT FUNCTION
-    END IF
     ForcedLogUtil__s_log_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION

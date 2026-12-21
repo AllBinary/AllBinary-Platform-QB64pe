@@ -62,11 +62,11 @@ FUNCTION ImageTool__s_main_1__pA&& (p_args AS _INTEGER64)
     DIM l_args AS _INTEGER64
     jdis = ImageTool__clinit
     l_args = p_args
-    jdis = EventQueue__s_invokeLater_1__hO(ImageTool_1__new_1(0))
-    IF (jexc <> 0) THEN
-        ImageTool__s_main_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        jdis = EventQueue__s_invokeLater_1__hO(ImageTool_1__new_1(0))
+        IF (jexc <> 0) THEN
+            ImageTool__s_main_1__pA = 0
+            EXIT FUNCTION
+        END IF
     ImageTool__s_main_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,40 +102,40 @@ FUNCTION ImageTool_1__m_run_0&& (this AS _INTEGER64)
     DIM l_logUtil AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     DIM l_e AS _INTEGER64
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageTool_1__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ImageTool_1__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setVisible_1__hZ(ImageToolJFrame__new_0, 1)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            ImageTool_1__m_run_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        ImageTool_1__m_run_0 = 0
-        EXIT FUNCTION
-    END IF
+                l_logUtil = LogUtil__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    ImageTool_1__m_run_0 = 0
+                    EXIT FUNCTION
+                END IF
+                l_commonStrings = CommonStrings__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    ImageTool_1__m_run_0 = 0
+                    EXIT FUNCTION
+                END IF
+                DO
+                    jdis = jm_putF_3__hSOS((l_logUtil), jgetf_START((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_setVisible_1__hZ(ImageToolJFrame__new_0, 1)
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    EXIT DO
+                LOOP
+                IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+                    l_e = jexc
+                    jexc = 0
+                    jdis = jm_put_4__hSOSU((l_logUtil), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_RUN((l_commonStrings)), (l_e))
+                    IF (jexc <> 0) THEN
+                        ImageTool_1__m_run_0 = 0
+                        EXIT FUNCTION
+                    END IF
+                END IF
+                IF (jexc <> 0) THEN
+                    ImageTool_1__m_run_0 = 0
+                    EXIT FUNCTION
+                END IF
     ImageTool_1__m_run_0 = 0
     EXIT FUNCTION
 END FUNCTION

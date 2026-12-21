@@ -56,8 +56,8 @@ FUNCTION FontFamilyData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FontFamilyData__s_getInstance_0&&
     jdis = FontFamilyData__clinit
-    FontFamilyData__s_getInstance_0 = FontFamilyData__sget_instance
-    EXIT FUNCTION
+        FontFamilyData__s_getInstance_0 = FontFamilyData__sget_instance
+        EXIT FUNCTION
     FontFamilyData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

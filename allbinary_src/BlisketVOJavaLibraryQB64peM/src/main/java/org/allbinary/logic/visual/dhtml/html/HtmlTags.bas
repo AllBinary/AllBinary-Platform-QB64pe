@@ -38,11 +38,11 @@ FUNCTION HtmlTags__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = HtmlTags__initFields((this))
-    jdis = HtmlTags__uset_htmlTagVector((this), BasicArrayListD__new_0)
-    IF (jexc <> 0) THEN
-        HtmlTags__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HtmlTags__uset_htmlTagVector((this), BasicArrayListD__new_0)
+        IF (jexc <> 0) THEN
+            HtmlTags__init_0 = 0
+            EXIT FUNCTION
+        END IF
     HtmlTags__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,25 +61,25 @@ END FUNCTION
 FUNCTION HtmlTags__m_get_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    HtmlTags__m_get_1__pI = jm_get_1__hI(HtmlTags__uget_htmlTagVector((this)), (l_index))
-    EXIT FUNCTION
+        HtmlTags__m_get_1__pI = jm_get_1__hI(HtmlTags__uget_htmlTagVector((this)), (l_index))
+        EXIT FUNCTION
     HtmlTags__m_get_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlTags__m_add_1__pO&& (this AS _INTEGER64, p_htmlTag AS _INTEGER64)
     DIM l_htmlTag AS _INTEGER64
     l_htmlTag = p_htmlTag
-    jdis = jm_add_1__hO(HtmlTags__uget_htmlTagVector((this)), (l_htmlTag))
-    IF (jexc <> 0) THEN
-        HtmlTags__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(HtmlTags__uget_htmlTagVector((this)), (l_htmlTag))
+        IF (jexc <> 0) THEN
+            HtmlTags__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HtmlTags__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HtmlTags__m_size_0&& (this AS _INTEGER64)
-    HtmlTags__m_size_0 = jm_size_0(HtmlTags__uget_htmlTagVector((this)))
-    EXIT FUNCTION
+        HtmlTags__m_size_0 = jm_size_0(HtmlTags__uget_htmlTagVector((this)))
+        EXIT FUNCTION
     HtmlTags__m_size_0 = 0
     EXIT FUNCTION
 END FUNCTION

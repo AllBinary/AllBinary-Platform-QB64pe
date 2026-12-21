@@ -51,8 +51,8 @@ FUNCTION BackgroundColorData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BackgroundColorData__s_getInstance_0&&
     jdis = BackgroundColorData__clinit
-    BackgroundColorData__s_getInstance_0 = BackgroundColorData__sget_instance
-    EXIT FUNCTION
+        BackgroundColorData__s_getInstance_0 = BackgroundColorData__sget_instance
+        EXIT FUNCTION
     BackgroundColorData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

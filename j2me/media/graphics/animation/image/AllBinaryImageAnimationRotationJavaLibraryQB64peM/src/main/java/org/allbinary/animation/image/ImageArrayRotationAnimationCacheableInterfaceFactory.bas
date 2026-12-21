@@ -54,8 +54,8 @@ END FUNCTION
 FUNCTION ImageArrayRotationAnimationCacheableInterfaceFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    ImageArrayRotationAnimationCacheableInterfaceFactory__m_getInstance_1__pO = ImageArrayRotationAnimationCacheable__new_2((l_key), AnimationBehavior__s_getInstance_0)
-    EXIT FUNCTION
+        ImageArrayRotationAnimationCacheableInterfaceFactory__m_getInstance_1__pO = ImageArrayRotationAnimationCacheable__new_2((l_key), AnimationBehavior__s_getInstance_0)
+        EXIT FUNCTION
     ImageArrayRotationAnimationCacheableInterfaceFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

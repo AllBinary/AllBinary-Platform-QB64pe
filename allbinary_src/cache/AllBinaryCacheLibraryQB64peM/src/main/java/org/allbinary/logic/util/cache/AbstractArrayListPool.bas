@@ -50,7 +50,7 @@ FUNCTION AbstractArrayListPool__init_1&& (this AS _INTEGER64, p_cacheableInterfa
         EXIT FUNCTION
     END IF
     jdis = AbstractArrayListPool__initFields((this))
-    jdis = AbstractArrayListPool__uset_cacheableInterfaceFactoryInterface((this), (l_cacheableInterfaceFactoryInterface))
+        jdis = AbstractArrayListPool__uset_cacheableInterfaceFactoryInterface((this), (l_cacheableInterfaceFactoryInterface))
     AbstractArrayListPool__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,33 +67,33 @@ FUNCTION AbstractArrayListPool__new_1&& (p_cacheableInterfaceFactoryInterface AS
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractArrayListPool__m_clear_0&& (this AS _INTEGER64)
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbstractArrayListPool__m_clear_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbstractArrayListPool__m_clear_0 = 0
+            EXIT FUNCTION
+        END IF
     AbstractArrayListPool__m_clear_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractArrayListPool__m_remove_1__pO&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        AbstractArrayListPool__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbstractArrayListPool__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            AbstractArrayListPool__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AbstractArrayListPool__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AbstractArrayListPool__m_add_1__pO&& (this AS _INTEGER64, p_cacheableInterface AS _INTEGER64)
     DIM l_cacheableInterface AS _INTEGER64
     l_cacheableInterface = p_cacheableInterface
-    jdis = jm_add_1__hO(AbstractArrayListPool__uget_buffers((this)), (l_cacheableInterface))
-    IF (jexc <> 0) THEN
-        AbstractArrayListPool__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hO(AbstractArrayListPool__uget_buffers((this)), (l_cacheableInterface))
+        IF (jexc <> 0) THEN
+            AbstractArrayListPool__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AbstractArrayListPool__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,25 +102,26 @@ FUNCTION AbstractArrayListPool__m_addArray_1__pA&& (this AS _INTEGER64, p_cachea
     DIM l_index AS _INTEGER64
     DIM jfirst_N67341 AS _INTEGER64
     l_cacheableInterfaces = p_cacheableInterfaces
-    l_index = 0
-    jfirst_N67341 = -1
-    DO
-        IF (NOT jfirst_N67341) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N67341 = 0
-        IF (NOT (l_index < jr_alen((l_cacheableInterfaces)))) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hO(AbstractArrayListPool__uget_buffers((this)), jr_aget((l_cacheableInterfaces), (l_index)))
+        
+            l_index = 0
+            jfirst_N67341 = -1
+            DO
+                IF (NOT jfirst_N67341) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N67341 = 0
+                IF (NOT (l_index < jr_alen((l_cacheableInterfaces)))) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_add_1__hO(AbstractArrayListPool__uget_buffers((this)), jr_aget((l_cacheableInterfaces), (l_index)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            AbstractArrayListPool__m_addArray_1__pA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AbstractArrayListPool__m_addArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
     AbstractArrayListPool__m_addArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

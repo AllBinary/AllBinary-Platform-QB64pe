@@ -58,8 +58,8 @@ FUNCTION PoolTypeFactory__new_0&&
 END FUNCTION
 FUNCTION PoolTypeFactory__s_getInstance_0&&
     jdis = PoolTypeFactory__clinit
-    PoolTypeFactory__s_getInstance_0 = PoolTypeFactory__sget_instance
-    EXIT FUNCTION
+        PoolTypeFactory__s_getInstance_0 = PoolTypeFactory__sget_instance
+        EXIT FUNCTION
     PoolTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

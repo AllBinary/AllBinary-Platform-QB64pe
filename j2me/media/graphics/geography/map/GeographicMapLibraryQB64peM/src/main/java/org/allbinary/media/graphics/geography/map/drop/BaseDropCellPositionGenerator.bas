@@ -52,8 +52,8 @@ FUNCTION BaseDropCellPositionGenerator__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BaseDropCellPositionGenerator__m_getName_0&& (this AS _INTEGER64)
-    BaseDropCellPositionGenerator__m_getName_0 = jr_classNameOf((this))
-    EXIT FUNCTION
+        BaseDropCellPositionGenerator__m_getName_0 = jr_classNameOf((this))
+        EXIT FUNCTION
     BaseDropCellPositionGenerator__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,8 +68,8 @@ END FUNCTION
 FUNCTION BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO&& (this AS _INTEGER64, p_geographicMapCellPosition AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 1
-    EXIT FUNCTION
+        BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 1
+        EXIT FUNCTION
     BaseDropCellPositionGenerator__m_isDropAllowedAt_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

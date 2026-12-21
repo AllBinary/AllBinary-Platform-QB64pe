@@ -84,21 +84,21 @@ FUNCTION CustomLoaderHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, 
     DIM l_abeClientInformation AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    l_abeClientInformation = ServiceClientInformationInterfaceFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CustomLoaderHelperFactory__m_getInstance_2__pOO = 0
+        l_abeClientInformation = ServiceClientInformationInterfaceFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            CustomLoaderHelperFactory__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        CustomLoaderHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_5__hOSSOO((l_abeClientInformation), CustomLoaderHelperFactory__uget_FACTORYNAME((this)), CustomLoaderHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
         EXIT FUNCTION
-    END IF
-    CustomLoaderHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_5__hOSSOO((l_abeClientInformation), CustomLoaderHelperFactory__uget_FACTORYNAME((this)), CustomLoaderHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
-    EXIT FUNCTION
     CustomLoaderHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomLoaderHelperFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-    CustomLoaderHelperFactory__m_getInstance_1__pO = HelperFactory__s_getInstance_3__hOSS((l_abeClientInformation), CustomLoaderHelperFactory__uget_FACTORYNAME((this)), CustomLoaderHelperFactory__sget_CLASSNAME)
-    EXIT FUNCTION
+        CustomLoaderHelperFactory__m_getInstance_1__pO = HelperFactory__s_getInstance_3__hOSS((l_abeClientInformation), CustomLoaderHelperFactory__uget_FACTORYNAME((this)), CustomLoaderHelperFactory__sget_CLASSNAME)
+        EXIT FUNCTION
     CustomLoaderHelperFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

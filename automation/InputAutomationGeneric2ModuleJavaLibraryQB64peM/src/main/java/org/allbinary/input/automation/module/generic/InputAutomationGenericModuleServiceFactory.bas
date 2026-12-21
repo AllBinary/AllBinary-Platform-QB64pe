@@ -58,34 +58,34 @@ FUNCTION InputAutomationGenericModuleServiceFactory__init_0&& (this AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = InputAutomationGenericModuleServiceFactory__initFields((this))
-    DO
-        l_inputAutomationModuleInterfaceArray = jr_newArray(1)
-        IF (jexc <> 0) THEN
+        DO
+            l_inputAutomationModuleInterfaceArray = jr_newArray(1)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jr_aset((l_inputAutomationModuleInterfaceArray), 0, GenericModuleFactory__new_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_setInputAutomationModuleInterfaceArray_1__hA((this), (l_inputAutomationModuleInterfaceArray))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(InputAutomationGenericModuleServiceFactory__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationGenericModuleServiceFactory__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(InputAutomationGenericModuleServiceFactory__uget_commonStrings((this))), (l_e))
+            IF (jexc <> 0) THEN
+                InputAutomationGenericModuleServiceFactory__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = jr_aset((l_inputAutomationModuleInterfaceArray), 0, GenericModuleFactory__new_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_setInputAutomationModuleInterfaceArray_1__hA((this), (l_inputAutomationModuleInterfaceArray))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(InputAutomationGenericModuleServiceFactory__uget_logUtil((this)), jgetf_EXCEPTION(InputAutomationGenericModuleServiceFactory__uget_commonStrings((this))), (this), jgetf_CONSTRUCTOR(InputAutomationGenericModuleServiceFactory__uget_commonStrings((this))), (l_e))
         IF (jexc <> 0) THEN
             InputAutomationGenericModuleServiceFactory__init_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        InputAutomationGenericModuleServiceFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
     InputAutomationGenericModuleServiceFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,8 +103,8 @@ FUNCTION InputAutomationGenericModuleServiceFactory__new_0&&
 END FUNCTION
 FUNCTION InputAutomationGenericModuleServiceFactory__s_getInstance_0&&
     jdis = InputAutomationGenericModuleServiceFactory__clinit
-    InputAutomationGenericModuleServiceFactory__s_getInstance_0 = InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory
-    EXIT FUNCTION
+        InputAutomationGenericModuleServiceFactory__s_getInstance_0 = InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory
+        EXIT FUNCTION
     InputAutomationGenericModuleServiceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

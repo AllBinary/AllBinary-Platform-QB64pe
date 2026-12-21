@@ -35,12 +35,12 @@ FUNCTION BasicStoreWorkFlow__init_2&& (this AS _INTEGER64, p_propertiesHashMap A
     DIM l_pageContext AS _INTEGER64
     l_propertiesHashMap = p_propertiesHashMap
     l_pageContext = p_pageContext
-    jdis = BasicWorkFlow__init_2((this), (l_propertiesHashMap), (l_pageContext))
-    IF (jexc <> 0) THEN
-        BasicStoreWorkFlow__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = BasicStoreWorkFlow__initFields((this))
+        jdis = BasicWorkFlow__init_2((this), (l_propertiesHashMap), (l_pageContext))
+        IF (jexc <> 0) THEN
+            BasicStoreWorkFlow__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = BasicStoreWorkFlow__initFields((this))
     BasicStoreWorkFlow__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION BasicStoreWorkFlow__new_2&& (p_propertiesHashMap AS _INTEGER64, p_pageC
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicStoreWorkFlow__m_getStoreName_0&& (this AS _INTEGER64)
-    BasicStoreWorkFlow__m_getStoreName_0 = jm_get_1__hS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(StoreFrontData__s_getInstance_0))
-    EXIT FUNCTION
+        BasicStoreWorkFlow__m_getStoreName_0 = jm_get_1__hS(jm_getPropertiesHashMap_0((this)), jgetf_NAME(StoreFrontData__s_getInstance_0))
+        EXIT FUNCTION
     BasicStoreWorkFlow__m_getStoreName_0 = 0
     EXIT FUNCTION
 END FUNCTION

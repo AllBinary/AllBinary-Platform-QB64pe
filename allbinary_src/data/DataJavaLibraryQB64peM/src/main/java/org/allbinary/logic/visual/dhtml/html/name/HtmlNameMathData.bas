@@ -71,8 +71,8 @@ FUNCTION HtmlNameMathData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION HtmlNameMathData__s_getInstance_0&&
     jdis = HtmlNameMathData__clinit
-    HtmlNameMathData__s_getInstance_0 = HtmlNameMathData__sget_instance
-    EXIT FUNCTION
+        HtmlNameMathData__s_getInstance_0 = HtmlNameMathData__sget_instance
+        EXIT FUNCTION
     HtmlNameMathData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

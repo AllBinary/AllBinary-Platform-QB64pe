@@ -82,8 +82,8 @@ FUNCTION ItemColorFactory__new_0&&
 END FUNCTION
 FUNCTION ItemColorFactory__s_getInstance_0&&
     jdis = ItemColorFactory__clinit
-    ItemColorFactory__s_getInstance_0 = ItemColorFactory__sget_instance
-    EXIT FUNCTION
+        ItemColorFactory__s_getInstance_0 = ItemColorFactory__sget_instance
+        EXIT FUNCTION
     ItemColorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

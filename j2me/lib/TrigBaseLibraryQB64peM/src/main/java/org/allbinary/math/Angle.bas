@@ -40,7 +40,7 @@ FUNCTION Angle__init_1&& (this AS _INTEGER64, p_angle AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Angle__initFields((this))
-    jdis = Angle__uset_value((this), (l_angle))
+        jdis = Angle__uset_value((this), (l_angle))
     Angle__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,8 +57,8 @@ FUNCTION Angle__new_1&& (p_angle AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Angle__m_getValue_0&& (this AS _INTEGER64)
-    Angle__m_getValue_0 = Angle__uget_value((this))
-    EXIT FUNCTION
+        Angle__m_getValue_0 = Angle__uget_value((this))
+        EXIT FUNCTION
     Angle__m_getValue_0 = 0
     EXIT FUNCTION
 END FUNCTION

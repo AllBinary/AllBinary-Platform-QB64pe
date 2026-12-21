@@ -66,8 +66,8 @@ FUNCTION TiledLayerUtil__new_0&&
 END FUNCTION
 FUNCTION TiledLayerUtil__s_getInstance_0&&
     jdis = TiledLayerUtil__clinit
-    TiledLayerUtil__s_getInstance_0 = TiledLayerUtil__sget_instance
-    EXIT FUNCTION
+        TiledLayerUtil__s_getInstance_0 = TiledLayerUtil__sget_instance
+        EXIT FUNCTION
     TiledLayerUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,20 +82,20 @@ FUNCTION TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII&& (this AS _INTEGER64, p_t
     l_x = p_x
     l_width = p_width
     l_mapBorderBufferWidth = p_mapBorderBufferWidth
-    l_newX = l_x
-    l_maxRight = ji((ji((jm_getWidth_0((l_terrainTiledLayer)) - l_width)) - l_mapBorderBufferWidth))
-    IF (jexc <> 0) THEN
-        TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII = 0
+        l_newX = l_x
+        l_maxRight = ji((ji((jm_getWidth_0((l_terrainTiledLayer)) - l_width)) - l_mapBorderBufferWidth))
+        IF (jexc <> 0) THEN
+            TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        IF (ji((l_x + l_width)) > l_maxRight) THEN
+            l_newX = l_maxRight
+        END IF
+        IF (l_x < l_mapBorderBufferWidth) THEN
+            l_newX = l_mapBorderBufferWidth
+        END IF
+        TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII = l_newX
         EXIT FUNCTION
-    END IF
-    IF (ji((l_x + l_width)) > l_maxRight) THEN
-        l_newX = l_maxRight
-    END IF
-    IF (l_x < l_mapBorderBufferWidth) THEN
-        l_newX = l_mapBorderBufferWidth
-    END IF
-    TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII = l_newX
-    EXIT FUNCTION
     TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -110,20 +110,20 @@ FUNCTION TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII&& (this AS _INTEGER64, p_t
     l_y = p_y
     l_height = p_height
     l_mapBorderBufferHeight = p_mapBorderBufferHeight
-    l_newY = l_y
-    l_maxBottom = ji((ji((jm_getHeight_0((l_terrainTiledLayer)) - l_height)) - l_mapBorderBufferHeight))
-    IF (jexc <> 0) THEN
-        TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII = 0
+        l_newY = l_y
+        l_maxBottom = ji((ji((jm_getHeight_0((l_terrainTiledLayer)) - l_height)) - l_mapBorderBufferHeight))
+        IF (jexc <> 0) THEN
+            TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII = 0
+            EXIT FUNCTION
+        END IF
+        IF (ji((l_y + l_height)) > l_maxBottom) THEN
+            l_newY = l_maxBottom
+        END IF
+        IF (l_y < l_mapBorderBufferHeight) THEN
+            l_newY = l_mapBorderBufferHeight
+        END IF
+        TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII = l_newY
         EXIT FUNCTION
-    END IF
-    IF (ji((l_y + l_height)) > l_maxBottom) THEN
-        l_newY = l_maxBottom
-    END IF
-    IF (l_y < l_mapBorderBufferHeight) THEN
-        l_newY = l_mapBorderBufferHeight
-    END IF
-    TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII = l_newY
-    EXIT FUNCTION
     TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -136,20 +136,20 @@ FUNCTION TiledLayerUtil__m_keepOnMapX_3__pOII&& (this AS _INTEGER64, p_terrainTi
     l_terrainTiledLayer = p_terrainTiledLayer
     l_x = p_x
     l_width = p_width
-    l_newX = l_x
-    l_maxRight = ji((jm_getWidth_0((l_terrainTiledLayer)) - l_width))
-    IF (jexc <> 0) THEN
-        TiledLayerUtil__m_keepOnMapX_3__pOII = 0
+        l_newX = l_x
+        l_maxRight = ji((jm_getWidth_0((l_terrainTiledLayer)) - l_width))
+        IF (jexc <> 0) THEN
+            TiledLayerUtil__m_keepOnMapX_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_x >= l_maxRight) THEN
+            l_newX = l_maxRight
+        END IF
+        IF (l_x < 0) THEN
+            l_newX = 0
+        END IF
+        TiledLayerUtil__m_keepOnMapX_3__pOII = l_newX
         EXIT FUNCTION
-    END IF
-    IF (l_x >= l_maxRight) THEN
-        l_newX = l_maxRight
-    END IF
-    IF (l_x < 0) THEN
-        l_newX = 0
-    END IF
-    TiledLayerUtil__m_keepOnMapX_3__pOII = l_newX
-    EXIT FUNCTION
     TiledLayerUtil__m_keepOnMapX_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -162,20 +162,20 @@ FUNCTION TiledLayerUtil__m_keepOnMapY_3__pOII&& (this AS _INTEGER64, p_terrainTi
     l_terrainTiledLayer = p_terrainTiledLayer
     l_y = p_y
     l_height = p_height
-    l_newY = l_y
-    l_maxBottom = ji((jm_getHeight_0((l_terrainTiledLayer)) - l_height))
-    IF (jexc <> 0) THEN
-        TiledLayerUtil__m_keepOnMapY_3__pOII = 0
+        l_newY = l_y
+        l_maxBottom = ji((jm_getHeight_0((l_terrainTiledLayer)) - l_height))
+        IF (jexc <> 0) THEN
+            TiledLayerUtil__m_keepOnMapY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
+        IF (l_y >= l_maxBottom) THEN
+            l_newY = l_maxBottom
+        END IF
+        IF (l_y < 0) THEN
+            l_newY = 0
+        END IF
+        TiledLayerUtil__m_keepOnMapY_3__pOII = l_newY
         EXIT FUNCTION
-    END IF
-    IF (l_y >= l_maxBottom) THEN
-        l_newY = l_maxBottom
-    END IF
-    IF (l_y < 0) THEN
-        l_newY = 0
-    END IF
-    TiledLayerUtil__m_keepOnMapY_3__pOII = l_newY
-    EXIT FUNCTION
     TiledLayerUtil__m_keepOnMapY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

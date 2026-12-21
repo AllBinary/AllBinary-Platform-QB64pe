@@ -82,8 +82,8 @@ FUNCTION ThirdPartyMessageFactory__new_0&&
 END FUNCTION
 FUNCTION ThirdPartyMessageFactory__s_getInstance_0&&
     jdis = ThirdPartyMessageFactory__clinit
-    ThirdPartyMessageFactory__s_getInstance_0 = ThirdPartyMessageFactory__sget_instance
-    EXIT FUNCTION
+        ThirdPartyMessageFactory__s_getInstance_0 = ThirdPartyMessageFactory__sget_instance
+        EXIT FUNCTION
     ThirdPartyMessageFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

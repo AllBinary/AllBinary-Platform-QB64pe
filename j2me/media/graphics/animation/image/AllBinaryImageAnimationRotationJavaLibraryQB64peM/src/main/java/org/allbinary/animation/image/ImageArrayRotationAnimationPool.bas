@@ -46,12 +46,12 @@ END FUNCTION
 FUNCTION ImageArrayRotationAnimationPool__init_1&& (this AS _INTEGER64, p_cacheableInterfaceFactoryInterface AS _INTEGER64)
     DIM l_cacheableInterfaceFactoryInterface AS _INTEGER64
     l_cacheableInterfaceFactoryInterface = p_cacheableInterfaceFactoryInterface
-    jdis = BasicArrayListResetablePool__init_1((this), (l_cacheableInterfaceFactoryInterface))
-    IF (jexc <> 0) THEN
-        ImageArrayRotationAnimationPool__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageArrayRotationAnimationPool__initFields((this))
+        jdis = BasicArrayListResetablePool__init_1((this), (l_cacheableInterfaceFactoryInterface))
+        IF (jexc <> 0) THEN
+            ImageArrayRotationAnimationPool__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageArrayRotationAnimationPool__initFields((this))
     ImageArrayRotationAnimationPool__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,8 +69,8 @@ FUNCTION ImageArrayRotationAnimationPool__new_1&& (p_cacheableInterfaceFactoryIn
 END FUNCTION
 FUNCTION ImageArrayRotationAnimationPool__s_getInstance_0&&
     jdis = ImageArrayRotationAnimationPool__clinit
-    ImageArrayRotationAnimationPool__s_getInstance_0 = ImageArrayRotationAnimationPool__sget_IMAGE_ROTATION_ANIMATION_POOL
-    EXIT FUNCTION
+        ImageArrayRotationAnimationPool__s_getInstance_0 = ImageArrayRotationAnimationPool__sget_IMAGE_ROTATION_ANIMATION_POOL
+        EXIT FUNCTION
     ImageArrayRotationAnimationPool__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -80,20 +80,20 @@ FUNCTION ImageArrayRotationAnimationPool__m_remove_1__pO&& (this AS _INTEGER64, 
     DIM l_allBinaryImageRotationAnimationInfo AS _INTEGER64
     DIM l_imageArrayRotationAnimationCacheable AS _INTEGER64
     l_key = p_key
-    l_cacheableInterface = BasicArrayListResetablePool__m_remove_1__hO((this), (l_key))
-    IF (jexc <> 0) THEN
-        ImageArrayRotationAnimationPool__m_remove_1__pO = 0
+        l_cacheableInterface = BasicArrayListResetablePool__m_remove_1__hO((this), (l_key))
+        IF (jexc <> 0) THEN
+            ImageArrayRotationAnimationPool__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_allBinaryImageRotationAnimationInfo = l_key
+        l_imageArrayRotationAnimationCacheable = (l_cacheableInterface)
+        jdis = jm_setImageArray_1__hU((l_imageArrayRotationAnimationCacheable), jm_getImageArray_0((l_allBinaryImageRotationAnimationInfo)))
+        IF (jexc <> 0) THEN
+            ImageArrayRotationAnimationPool__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        ImageArrayRotationAnimationPool__m_remove_1__pO = l_cacheableInterface
         EXIT FUNCTION
-    END IF
-    l_allBinaryImageRotationAnimationInfo = l_key
-    l_imageArrayRotationAnimationCacheable = (l_cacheableInterface)
-    jdis = jm_setImageArray_1__hU((l_imageArrayRotationAnimationCacheable), jm_getImageArray_0((l_allBinaryImageRotationAnimationInfo)))
-    IF (jexc <> 0) THEN
-        ImageArrayRotationAnimationPool__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    ImageArrayRotationAnimationPool__m_remove_1__pO = l_cacheableInterface
-    EXIT FUNCTION
     ImageArrayRotationAnimationPool__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

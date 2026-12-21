@@ -53,16 +53,16 @@ FUNCTION GenericValidator__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericValidator__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    GenericValidator__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        GenericValidator__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     GenericValidator__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GenericValidator__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    GenericValidator__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        GenericValidator__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     GenericValidator__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

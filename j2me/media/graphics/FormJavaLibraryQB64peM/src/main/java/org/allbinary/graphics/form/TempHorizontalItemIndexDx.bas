@@ -40,7 +40,7 @@ FUNCTION TempHorizontalItemIndexDx__init_1&& (this AS _INTEGER64, p_scrollCurren
         EXIT FUNCTION
     END IF
     jdis = TempHorizontalItemIndexDx__initFields((this))
-    jdis = TempHorizontalItemIndexDx__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
+        jdis = TempHorizontalItemIndexDx__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
     TempHorizontalItemIndexDx__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ FUNCTION TempHorizontalItemIndexDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p_in
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    TempHorizontalItemIndexDx__m_getDx_4__pIOII = jm_getXTempHorizontalForm_4__hIOII(TempHorizontalItemIndexDx__uget_scrollCurrentSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
-    EXIT FUNCTION
+        TempHorizontalItemIndexDx__m_getDx_4__pIOII = jm_getXTempHorizontalForm_4__hIOII(TempHorizontalItemIndexDx__uget_scrollCurrentSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
+        EXIT FUNCTION
     TempHorizontalItemIndexDx__m_getDx_4__pIOII = 0
     EXIT FUNCTION
 END FUNCTION

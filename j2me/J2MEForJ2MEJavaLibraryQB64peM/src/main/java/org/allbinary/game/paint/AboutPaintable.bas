@@ -62,8 +62,8 @@ FUNCTION AboutPaintable__s_getInstance_2__pAA&& (p_info AS _INTEGER64, p_develop
     jdis = AboutPaintable__clinit
     l_info = p_info
     l_developers = p_developers
-    AboutPaintable__s_getInstance_2__pAA = AboutPaintable__new_2((l_info), (l_developers))
-    EXIT FUNCTION
+        AboutPaintable__s_getInstance_2__pAA = AboutPaintable__new_2((l_info), (l_developers))
+        EXIT FUNCTION
     AboutPaintable__s_getInstance_2__pAA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,18 +78,18 @@ FUNCTION AboutPaintable__init_2&& (this AS _INTEGER64, p_info AS _INTEGER64, p_d
         EXIT FUNCTION
     END IF
     jdis = AboutPaintable__initFields((this))
-    jdis = AboutPaintable__uset_info((this), (l_info))
-    jdis = AboutPaintable__uset_infoBeginWidth((this), jr_newArray(jr_alen(AboutPaintable__uget_info((this)))))
-    IF (jexc <> 0) THEN
-        AboutPaintable__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AboutPaintable__uset_developers((this), (l_developers))
-    jdis = AboutPaintable__uset_developersBeginWidth((this), jr_newArray(jr_alen(AboutPaintable__uget_developers((this)))))
-    IF (jexc <> 0) THEN
-        AboutPaintable__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AboutPaintable__uset_info((this), (l_info))
+        jdis = AboutPaintable__uset_infoBeginWidth((this), jr_newArray(jr_alen(AboutPaintable__uget_info((this)))))
+        IF (jexc <> 0) THEN
+            AboutPaintable__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AboutPaintable__uset_developers((this), (l_developers))
+        jdis = AboutPaintable__uset_developersBeginWidth((this), jr_newArray(jr_alen(AboutPaintable__uget_developers((this)))))
+        IF (jexc <> 0) THEN
+            AboutPaintable__init_2 = 0
+            EXIT FUNCTION
+        END IF
     AboutPaintable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -114,72 +114,74 @@ FUNCTION AboutPaintable__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_grap
     DIM l_size AS _INTEGER64
     DIM jfirst_N70593 AS _INTEGER64
     l_graphics = p_graphics
-    l_font = jm_getFont_0((l_graphics))
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AboutPaintable__uset_charHeight((this), jm_getHeight_0((l_font)))
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AboutPaintable__uset_aboutBeginWidth((this), (jishr(jm_stringWidth_1__hS((l_font), AboutPaintable__uget_ABOUT((this))), 1)))
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
-    l_index = 0
-    jfirst_N70383 = -1
-    DO
-        IF (NOT jfirst_N70383) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70383 = 0
-        IF (NOT (l_index < l_infoSize)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(AboutPaintable__uget_infoBeginWidth((this)), (l_index), (jishr(jm_stringWidth_1__hS((l_font), jr_aget(AboutPaintable__uget_info((this)), (l_index))), 1)))
+        l_font = jm_getFont_0((l_graphics))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AboutPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen(AboutPaintable__uget_developers((this)))
-    l_index = 0
-    jfirst_N70593 = -1
-    DO
-        IF (NOT jfirst_N70593) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70593 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jr_aset(AboutPaintable__uget_developersBeginWidth((this)), (l_index), (jishr(jm_stringWidth_1__hS((l_font), jr_aget(AboutPaintable__uget_developers((this)), (l_index))), 1)))
+        jdis = AboutPaintable__uset_charHeight((this), jm_getHeight_0((l_font)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AboutPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AboutPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AboutPaintable__uset_aboutBeginWidth((this), (jishr(jm_stringWidth_1__hS((l_font), AboutPaintable__uget_ABOUT((this))), 1)))
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
+        
+            l_index = 0
+            jfirst_N70383 = -1
+            DO
+                IF (NOT jfirst_N70383) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70383 = 0
+                IF (NOT (l_index < l_infoSize)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(AboutPaintable__uget_infoBeginWidth((this)), (l_index), (jishr(jm_stringWidth_1__hS((l_font), jr_aget(AboutPaintable__uget_info((this)), (l_index))), 1)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jr_alen(AboutPaintable__uget_developers((this)))
+        
+            l_index = 0
+            jfirst_N70593 = -1
+            DO
+                IF (NOT jfirst_N70593) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70593 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jr_aset(AboutPaintable__uget_developersBeginWidth((this)), (l_index), (jishr(jm_stringWidth_1__hS((l_font), jr_aget(AboutPaintable__uget_developers((this)), (l_index))), 1)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AboutPaintable__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AboutPaintable__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AboutPaintable__m_getPaintableArrayInstance_0&& (this AS _INTEGER64)
-    AboutPaintable__m_getPaintableArrayInstance_0 = AboutPaintable__uget_paintableArray((this))
-    EXIT FUNCTION
+        AboutPaintable__m_getPaintableArrayInstance_0 = AboutPaintable__uget_paintableArray((this))
+        EXIT FUNCTION
     AboutPaintable__m_getPaintableArrayInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -192,61 +194,63 @@ FUNCTION AboutPaintable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INT
     DIM l_size AS _INTEGER64
     DIM jfirst_N71377 AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_process_1__hO(AboutPaintable__uget_myFontProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_halfWidth = jm_getLastHalfWidth_0(AboutPaintable__uget_displayInfoSingleton((this)))
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIII((l_graphics), AboutPaintable__uget_ABOUT((this)), ji((l_halfWidth - AboutPaintable__uget_aboutBeginWidth((this)))), ji((2 * AboutPaintable__uget_charHeight((this)))), AboutPaintable__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
-    l_index = 0
-    jfirst_N71124 = -1
-    DO
-        IF (NOT jfirst_N71124) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71124 = 0
-        IF (NOT (l_index < l_infoSize)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_drawString_4__hSIII((l_graphics), jr_aget(AboutPaintable__uget_info((this)), (l_index)), ji((l_halfWidth - jr_aget(AboutPaintable__uget_infoBeginWidth((this)), (l_index)))), ji(((ji((4 + l_index))) * AboutPaintable__uget_charHeight((this)))), AboutPaintable__uget_anchor((this)))
+        jdis = jm_process_1__hO(AboutPaintable__uget_myFontProcessor((this)), (l_graphics))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AboutPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen(AboutPaintable__uget_developers((this)))
-    l_index = 0
-    jfirst_N71377 = -1
-    DO
-        IF (NOT jfirst_N71377) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71377 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_drawString_4__hSIII((l_graphics), jr_aget(AboutPaintable__uget_developers((this)), (l_index)), ji((l_halfWidth - jr_aget(AboutPaintable__uget_developersBeginWidth((this)), (l_index)))), ji(((ji((ji((5 + l_infoSize)) + l_index))) * AboutPaintable__uget_charHeight((this)))), AboutPaintable__uget_anchor((this)))
+        l_halfWidth = jm_getLastHalfWidth_0(AboutPaintable__uget_displayInfoSingleton((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            AboutPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        AboutPaintable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), AboutPaintable__uget_ABOUT((this)), ji((l_halfWidth - AboutPaintable__uget_aboutBeginWidth((this)))), ji((2 * AboutPaintable__uget_charHeight((this)))), AboutPaintable__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_infoSize = jr_alen(AboutPaintable__uget_info((this)))
+        
+            l_index = 0
+            jfirst_N71124 = -1
+            DO
+                IF (NOT jfirst_N71124) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71124 = 0
+                IF (NOT (l_index < l_infoSize)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_drawString_4__hSIII((l_graphics), jr_aget(AboutPaintable__uget_info((this)), (l_index)), ji((l_halfWidth - jr_aget(AboutPaintable__uget_infoBeginWidth((this)), (l_index)))), ji(((ji((4 + l_index))) * AboutPaintable__uget_charHeight((this)))), AboutPaintable__uget_anchor((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jr_alen(AboutPaintable__uget_developers((this)))
+        
+            l_index = 0
+            jfirst_N71377 = -1
+            DO
+                IF (NOT jfirst_N71377) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71377 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_drawString_4__hSIII((l_graphics), jr_aget(AboutPaintable__uget_developers((this)), (l_index)), ji((l_halfWidth - jr_aget(AboutPaintable__uget_developersBeginWidth((this)), (l_index)))), ji(((ji((ji((5 + l_infoSize)) + l_index))) * AboutPaintable__uget_charHeight((this)))), AboutPaintable__uget_anchor((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            AboutPaintable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AboutPaintable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

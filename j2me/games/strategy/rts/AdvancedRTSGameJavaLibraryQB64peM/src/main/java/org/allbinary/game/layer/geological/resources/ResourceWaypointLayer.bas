@@ -51,12 +51,12 @@ FUNCTION ResourceWaypointLayer__init_10&& (this AS _INTEGER64, p_remoteInfo AS _
     l_rectangle = p_rectangle
     l_x = p_x
     l_y = p_y
-    jdis = WaypointLayer__init_10((this), (l_remoteInfo), (l_parentLayer), (l_groupInterface), (l_rootName), (l_name), (l_animationInterfaceFactoryInterface), (l_proceduralAnimationInterfaceFactoryInterface), (l_rectangle), (l_x), (l_y))
-    IF (jexc <> 0) THEN
-        ResourceWaypointLayer__init_10 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ResourceWaypointLayer__initFields((this))
+        jdis = WaypointLayer__init_10((this), (l_remoteInfo), (l_parentLayer), (l_groupInterface), (l_rootName), (l_name), (l_animationInterfaceFactoryInterface), (l_proceduralAnimationInterfaceFactoryInterface), (l_rectangle), (l_x), (l_y))
+        IF (jexc <> 0) THEN
+            ResourceWaypointLayer__init_10 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ResourceWaypointLayer__initFields((this))
     ResourceWaypointLayer__init_10 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,35 +74,35 @@ FUNCTION ResourceWaypointLayer__new_10&& (p_remoteInfo AS _INTEGER64, p_parentLa
 END FUNCTION
 FUNCTION ResourceWaypointLayer__m_createHudPaintable_0&& (this AS _INTEGER64)
     DIM l_rtsLayerHudPaintable AS _INTEGER64
-    l_rtsLayerHudPaintable = GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ResourceWaypointLayer__m_createHudPaintable_0 = 0
+        l_rtsLayerHudPaintable = GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ResourceWaypointLayer__m_createHudPaintable_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setBasicColorP_1__hU((l_rtsLayerHudPaintable), jm_getForegroundBasicColor_0(ResourceWaypointLayer__uget_allBinaryGameLayerManagerP((this))))
+        IF (jexc <> 0) THEN
+            ResourceWaypointLayer__m_createHudPaintable_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setRtsLayer_1__hO((l_rtsLayerHudPaintable), (this))
+        IF (jexc <> 0) THEN
+            ResourceWaypointLayer__m_createHudPaintable_0 = 0
+            EXIT FUNCTION
+        END IF
+        ResourceWaypointLayer__m_createHudPaintable_0 = l_rtsLayerHudPaintable
         EXIT FUNCTION
-    END IF
-    jdis = jm_setBasicColorP_1__hU((l_rtsLayerHudPaintable), jm_getForegroundBasicColor_0(ResourceWaypointLayer__uget_allBinaryGameLayerManagerP((this))))
-    IF (jexc <> 0) THEN
-        ResourceWaypointLayer__m_createHudPaintable_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setRtsLayer_1__hO((l_rtsLayerHudPaintable), (this))
-    IF (jexc <> 0) THEN
-        ResourceWaypointLayer__m_createHudPaintable_0 = 0
-        EXIT FUNCTION
-    END IF
-    ResourceWaypointLayer__m_createHudPaintable_0 = l_rtsLayerHudPaintable
-    EXIT FUNCTION
     ResourceWaypointLayer__m_createHudPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ResourceWaypointLayer__m_getHudPaintable_0&& (this AS _INTEGER64)
     DIM l_rtsLayerHudPaintable AS _INTEGER64
-    l_rtsLayerHudPaintable = GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0
-    IF (jexc <> 0) THEN
-        ResourceWaypointLayer__m_getHudPaintable_0 = 0
+        l_rtsLayerHudPaintable = GeologicalResourceInfoHudPaintableSingleton__s_getInstance_0
+        IF (jexc <> 0) THEN
+            ResourceWaypointLayer__m_getHudPaintable_0 = 0
+            EXIT FUNCTION
+        END IF
+        ResourceWaypointLayer__m_getHudPaintable_0 = l_rtsLayerHudPaintable
         EXIT FUNCTION
-    END IF
-    ResourceWaypointLayer__m_getHudPaintable_0 = l_rtsLayerHudPaintable
-    EXIT FUNCTION
     ResourceWaypointLayer__m_getHudPaintable_0 = 0
     EXIT FUNCTION
 END FUNCTION

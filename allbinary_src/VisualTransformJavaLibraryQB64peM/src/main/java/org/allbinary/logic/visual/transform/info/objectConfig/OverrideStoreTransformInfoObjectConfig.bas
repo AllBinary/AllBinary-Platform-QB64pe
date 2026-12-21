@@ -35,12 +35,12 @@ FUNCTION OverrideStoreTransformInfoObjectConfig__init_2&& (this AS _INTEGER64, p
     DIM l_transformInfoInterface AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = GenericStoreTransformInfoObjectConfig__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        OverrideStoreTransformInfoObjectConfig__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OverrideStoreTransformInfoObjectConfig__initFields((this))
+        jdis = GenericStoreTransformInfoObjectConfig__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            OverrideStoreTransformInfoObjectConfig__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OverrideStoreTransformInfoObjectConfig__initFields((this))
     OverrideStoreTransformInfoObjectConfig__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,17 +63,17 @@ FUNCTION OverrideStoreTransformInfoObjectConfig__init_3&& (this AS _INTEGER64, p
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_document = p_document
-    jdis = GenericStoreTransformInfoObjectConfig__init_3((this), (l_abeClientInformation), (l_transformInfoInterface), (l_document))
-    IF (jexc <> 0) THEN
-        OverrideStoreTransformInfoObjectConfig__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OverrideStoreTransformInfoObjectConfig__initFields((this))
-    jdis = jm_setDocument_1__hO((this), jm_generate_1__hU((this), jm_toXmlDoc_0((this))))
-    IF (jexc <> 0) THEN
-        OverrideStoreTransformInfoObjectConfig__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GenericStoreTransformInfoObjectConfig__init_3((this), (l_abeClientInformation), (l_transformInfoInterface), (l_document))
+        IF (jexc <> 0) THEN
+            OverrideStoreTransformInfoObjectConfig__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OverrideStoreTransformInfoObjectConfig__initFields((this))
+        jdis = jm_setDocument_1__hO((this), jm_generate_1__hU((this), jm_toXmlDoc_0((this))))
+        IF (jexc <> 0) THEN
+            OverrideStoreTransformInfoObjectConfig__init_3 = 0
+            EXIT FUNCTION
+        END IF
     OverrideStoreTransformInfoObjectConfig__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -98,17 +98,17 @@ FUNCTION OverrideStoreTransformInfoObjectConfig__init_4&& (this AS _INTEGER64, p
     l_transformInfoInterface = p_transformInfoInterface
     l_name = p_name
     l_type = p_type
-    jdis = GenericStoreTransformInfoObjectConfig__init_4((this), (l_abeClientInformation), (l_transformInfoInterface), (l_name), (l_type))
-    IF (jexc <> 0) THEN
-        OverrideStoreTransformInfoObjectConfig__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = OverrideStoreTransformInfoObjectConfig__initFields((this))
-    jdis = jm_setDocument_1__hO((this), jm_generate_1__hU((this), jm_toXmlDoc_0((this))))
-    IF (jexc <> 0) THEN
-        OverrideStoreTransformInfoObjectConfig__init_4 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GenericStoreTransformInfoObjectConfig__init_4((this), (l_abeClientInformation), (l_transformInfoInterface), (l_name), (l_type))
+        IF (jexc <> 0) THEN
+            OverrideStoreTransformInfoObjectConfig__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = OverrideStoreTransformInfoObjectConfig__initFields((this))
+        jdis = jm_setDocument_1__hO((this), jm_generate_1__hU((this), jm_toXmlDoc_0((this))))
+        IF (jexc <> 0) THEN
+            OverrideStoreTransformInfoObjectConfig__init_4 = 0
+            EXIT FUNCTION
+        END IF
     OverrideStoreTransformInfoObjectConfig__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -128,13 +128,13 @@ FUNCTION OverrideStoreTransformInfoObjectConfig__m_generate_1__pO&& (this AS _IN
     DIM l_objectConfigDocument AS _INTEGER64
     DIM l_newObjectConfigDocument AS _INTEGER64
     l_objectConfigDocument = p_objectConfigDocument
-    l_newObjectConfigDocument = GenericStoreTransformInfoObjectConfig__m_generate_1__hO((this), (l_objectConfigDocument))
-    IF (jexc <> 0) THEN
-        OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = 0
+        l_newObjectConfigDocument = GenericStoreTransformInfoObjectConfig__m_generate_1__hO((this), (l_objectConfigDocument))
+        IF (jexc <> 0) THEN
+            OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = l_newObjectConfigDocument
         EXIT FUNCTION
-    END IF
-    OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = l_newObjectConfigDocument
-    EXIT FUNCTION
     OverrideStoreTransformInfoObjectConfig__m_generate_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,8 +66,8 @@ FUNCTION NullWaitGameRunnable__new_0&&
 END FUNCTION
 FUNCTION NullWaitGameRunnable__s_getInstance_0&&
     jdis = NullWaitGameRunnable__clinit
-    NullWaitGameRunnable__s_getInstance_0 = NullWaitGameRunnable__sget_instance
-    EXIT FUNCTION
+        NullWaitGameRunnable__s_getInstance_0 = NullWaitGameRunnable__sget_instance
+        EXIT FUNCTION
     NullWaitGameRunnable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

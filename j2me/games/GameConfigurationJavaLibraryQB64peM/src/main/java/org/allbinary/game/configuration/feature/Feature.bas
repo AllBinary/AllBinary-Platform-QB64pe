@@ -53,17 +53,17 @@ FUNCTION Feature__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = Feature__initFields((this))
-    jdis = Feature__uset_name((this), (l_name))
-    jdis = Feature__s_add_2__hSO((l_name), (this))
-    IF (jexc <> 0) THEN
-        Feature__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO(ChangedGameFeatureListener__s_getInstance_0, (this))
-    IF (jexc <> 0) THEN
-        Feature__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = Feature__uset_name((this), (l_name))
+        jdis = Feature__s_add_2__hSO((l_name), (this))
+        IF (jexc <> 0) THEN
+            Feature__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO(ChangedGameFeatureListener__s_getInstance_0, (this))
+        IF (jexc <> 0) THEN
+            Feature__init_1 = 0
+            EXIT FUNCTION
+        END IF
     Feature__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,8 +83,8 @@ FUNCTION Feature__s_getInstance_1__pS&& (p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     jdis = Feature__clinit
     l_name = p_name
-    Feature__s_getInstance_1__pS = jm_get_1__hS(Feature__sget_hashtable, (l_name))
-    EXIT FUNCTION
+        Feature__s_getInstance_1__pS = jm_get_1__hS(Feature__sget_hashtable, (l_name))
+        EXIT FUNCTION
     Feature__s_getInstance_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,23 +94,23 @@ FUNCTION Feature__s_add_2__pSO&& (p_name AS _INTEGER64, p_gameFeature AS _INTEGE
     jdis = Feature__clinit
     l_name = p_name
     l_gameFeature = p_gameFeature
-    jdis = jm_put_2__hSO(Feature__sget_hashtable, (l_name), (l_gameFeature))
-    IF (jexc <> 0) THEN
-        Feature__s_add_2__pSO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_put_2__hSO(Feature__sget_hashtable, (l_name), (l_gameFeature))
+        IF (jexc <> 0) THEN
+            Feature__s_add_2__pSO = 0
+            EXIT FUNCTION
+        END IF
     Feature__s_add_2__pSO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Feature__m_toString_0&& (this AS _INTEGER64)
-    Feature__m_toString_0 = jm_getName_0((this))
-    EXIT FUNCTION
+        Feature__m_toString_0 = jm_getName_0((this))
+        EXIT FUNCTION
     Feature__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Feature__m_getName_0&& (this AS _INTEGER64)
-    Feature__m_getName_0 = Feature__uget_name((this))
-    EXIT FUNCTION
+        Feature__m_getName_0 = Feature__uget_name((this))
+        EXIT FUNCTION
     Feature__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

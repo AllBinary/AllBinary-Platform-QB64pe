@@ -45,18 +45,18 @@ FUNCTION NoMenuInputProcessor__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NoMenuInputProcessor__s_getInstance_0&&
     jdis = NoMenuInputProcessor__clinit
-    NoMenuInputProcessor__s_getInstance_0 = NoMenuInputProcessor__sget_SINGLETON
-    EXIT FUNCTION
+        NoMenuInputProcessor__s_getInstance_0 = NoMenuInputProcessor__sget_SINGLETON
+        EXIT FUNCTION
     NoMenuInputProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoMenuInputProcessor__init_0&& (this AS _INTEGER64)
-    jdis = BasicMenuInputProcessor__init_3((this), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0), ((-1)), NullCanvas__sget_NULL_CANVAS)
-    IF (jexc <> 0) THEN
-        NoMenuInputProcessor__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoMenuInputProcessor__initFields((this))
+        jdis = BasicMenuInputProcessor__init_3((this), jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0), (-1), NullCanvas__sget_NULL_CANVAS)
+        IF (jexc <> 0) THEN
+            NoMenuInputProcessor__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoMenuInputProcessor__initFields((this))
     NoMenuInputProcessor__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

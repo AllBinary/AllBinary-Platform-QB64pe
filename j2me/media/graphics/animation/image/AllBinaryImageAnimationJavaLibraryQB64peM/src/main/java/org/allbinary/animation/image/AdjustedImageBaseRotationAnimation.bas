@@ -44,17 +44,17 @@ FUNCTION AdjustedImageBaseRotationAnimation__init_6&& (this AS _INTEGER64, p_ima
     l_dx = p_dx
     l_dy = p_dy
     l_animationBehavior = p_animationBehavior
-    jdis = ImageBaseRotationAnimation__init_4((this), (l_image), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        AdjustedImageBaseRotationAnimation__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AdjustedImageBaseRotationAnimation__initFields((this))
-    jdis = jm_init_2__hII((this), (l_dx), (l_dy))
-    IF (jexc <> 0) THEN
-        AdjustedImageBaseRotationAnimation__init_6 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageBaseRotationAnimation__init_4((this), (l_image), (l_angleInfo), (l_totalAngle), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            AdjustedImageBaseRotationAnimation__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AdjustedImageBaseRotationAnimation__initFields((this))
+        jdis = jm_init_2__hII((this), (l_dx), (l_dy))
+        IF (jexc <> 0) THEN
+            AdjustedImageBaseRotationAnimation__init_6 = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageBaseRotationAnimation__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,8 +75,8 @@ FUNCTION AdjustedImageBaseRotationAnimation__m_init_2__pII&& (this AS _INTEGER64
     DIM l_dy AS _INTEGER64
     l_dx = p_dx
     l_dy = p_dy
-    jdis = AdjustedImageBaseRotationAnimation__uset_dx((this), (l_dx))
-    jdis = AdjustedImageBaseRotationAnimation__uset_dy((this), (l_dy))
+        jdis = AdjustedImageBaseRotationAnimation__uset_dx((this), (l_dx))
+        jdis = AdjustedImageBaseRotationAnimation__uset_dy((this), (l_dy))
     AdjustedImageBaseRotationAnimation__m_init_2__pII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,11 +87,11 @@ FUNCTION AdjustedImageBaseRotationAnimation__m_paintXY_3__pOII&& (this AS _INTEG
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = ImageBaseRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedImageBaseRotationAnimation__uget_dx((this)))), ji((l_y + AdjustedImageBaseRotationAnimation__uget_dy((this)))))
-    IF (jexc <> 0) THEN
-        AdjustedImageBaseRotationAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageBaseRotationAnimation__m_paintXY_3__hOII((this), (l_graphics), ji((l_x + AdjustedImageBaseRotationAnimation__uget_dx((this)))), ji((l_y + AdjustedImageBaseRotationAnimation__uget_dy((this)))))
+        IF (jexc <> 0) THEN
+            AdjustedImageBaseRotationAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     AdjustedImageBaseRotationAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

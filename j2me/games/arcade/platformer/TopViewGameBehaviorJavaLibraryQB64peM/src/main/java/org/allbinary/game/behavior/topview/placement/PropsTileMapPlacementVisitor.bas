@@ -71,139 +71,141 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit_2__pOA&& (this AS _INTEGER64, p_l
     DIM l_size AS _INTEGER64
     DIM l_size2 AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70340 AS _INTEGER64
+    DIM jfirst_N70367 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N70348 AS _INTEGER64
+    DIM jfirst_N70375 AS _INTEGER64
     DIM l_randomInt AS _INTEGER64
     l_lastMap = p_lastMap
     l_mapData = p_mapData
-    l_layerIndex = 0
-    l_tileLayer = (jm_getLayer_1__hI((l_lastMap), (l_layerIndex)))
-    IF (jexc <> 0) THEN
-        PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    l_mapArray = jm_getMapArray_0((l_tileLayer))
-    IF (jexc <> 0) THEN
-        PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_mapData))
-    l_size2 = jr_alen(jr_aget((l_mapData), 0))
-    IF (jexc <> 0) THEN
-        PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N70340 = -1
-    DO
-        IF (NOT jfirst_N70340) THEN
-            l_index = ji((l_index + 1))
+        l_layerIndex = 0
+        l_tileLayer = (jm_getLayer_1__hI((l_lastMap), (l_layerIndex)))
+        IF (jexc <> 0) THEN
+            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N70340 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
+        l_mapArray = jm_getMapArray_0((l_tileLayer))
+        IF (jexc <> 0) THEN
+            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            EXIT FUNCTION
         END IF
-        l_index2 = 0
-        jfirst_N70348 = -1
-        DO
-            IF (NOT jfirst_N70348) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N70348 = 0
-            IF (NOT (l_index2 < l_size2)) THEN
-                EXIT DO
-            END IF
-            IF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 14) THEN
-            ELSE
-                jdis = jm_visit2_4__hAAII((this), (l_mapArray), (l_mapData), (l_index), (l_index2))
-                IF (jexc <> 0) THEN
+        l_size = jr_alen((l_mapData))
+        l_size2 = jr_alen(jr_aget((l_mapData), 0))
+        IF (jexc <> 0) THEN
+            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N70367 = -1
+            DO
+                IF (NOT jfirst_N70367) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70367 = 0
+                IF (NOT (l_index < l_size)) THEN
                     EXIT DO
                 END IF
-            END IF
-            IF (jirem((l_index), 7) = 0) THEN
-                IF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 19) THEN
-                    l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory((this)), 3)
+            
+                l_index2 = 0
+                jfirst_N70375 = -1
+                DO
+                    IF (NOT jfirst_N70375) THEN
+                        l_index2 = ji((l_index2 + 1))
+                    END IF
+                    jfirst_N70375 = 0
+                    IF (NOT (l_index2 < l_size2)) THEN
+                        EXIT DO
+                    END IF
+                IF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 14) THEN
+                ELSE
+                    jdis = jm_visit2_4__hAAII((this), (l_mapArray), (l_mapData), (l_index), (l_index2))
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                    IF (l_randomInt = 0) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 1)
+                END IF
+                IF (jirem((l_index), 7) = 0) THEN
+                    IF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 19) THEN
+                        l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory((this)), 3)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (l_randomInt = 1) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 81)
+                        IF (l_randomInt = 0) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 1)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        ELSEIF (l_randomInt = 1) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 81)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        ELSEIF (l_randomInt = 2) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 97)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        END IF
+                    ELSEIF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 17) THEN
+                        l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory((this)), 3)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (l_randomInt = 2) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 97)
-                        IF (jexc <> 0) THEN
-                            EXIT DO
-                        END IF
-                    END IF
-                ELSEIF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 17) THEN
-                    l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory((this)), 3)
-                    IF (jexc <> 0) THEN
-                        EXIT DO
-                    END IF
-                    IF (l_randomInt = 0) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 17)
-                        IF (jexc <> 0) THEN
-                            EXIT DO
-                        END IF
-                    ELSEIF (l_randomInt = 1) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 81)
-                        IF (jexc <> 0) THEN
-                            EXIT DO
-                        END IF
-                    ELSEIF (l_randomInt = 2) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 97)
-                        IF (jexc <> 0) THEN
-                            EXIT DO
+                        IF (l_randomInt = 0) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 17)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        ELSEIF (l_randomInt = 1) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 81)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        ELSEIF (l_randomInt = 2) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 97)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
                         END IF
                     END IF
                 END IF
-            END IF
-            IF (jirem((l_index2), 7) = 0) THEN
-                IF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 34) THEN
-                    l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory((this)), 4)
-                    IF (jexc <> 0) THEN
-                        EXIT DO
-                    END IF
-                    IF (l_randomInt = 0) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 33)
+                IF (jirem((l_index2), 7) = 0) THEN
+                    IF (jr_aget(jr_aget((l_mapArray), (l_index)), (l_index2)) = 34) THEN
+                        l_randomInt = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory((this)), 4)
                         IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                    ELSEIF (l_randomInt = 1) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 65)
-                        IF (jexc <> 0) THEN
-                            EXIT DO
-                        END IF
-                    ELSEIF (l_randomInt = 2) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 81)
-                        IF (jexc <> 0) THEN
-                            EXIT DO
-                        END IF
-                    ELSEIF (l_randomInt = 3) THEN
-                        jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 97)
-                        IF (jexc <> 0) THEN
-                            EXIT DO
+                        IF (l_randomInt = 0) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 33)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        ELSEIF (l_randomInt = 1) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 65)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        ELSEIF (l_randomInt = 2) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 81)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
+                        ELSEIF (l_randomInt = 3) THEN
+                            jdis = jr_aset(jr_aget((l_mapData), (l_index)), (l_index2), 97)
+                            IF (jexc <> 0) THEN
+                                EXIT DO
+                            END IF
                         END IF
                     END IF
                 END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
             END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
-        EXIT FUNCTION
-    END IF
     PropsTileMapPlacementVisitor__m_visit_2__pOA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -217,89 +219,92 @@ FUNCTION PropsTileMapPlacementVisitor__m_visit2_4__pAAII&& (this AS _INTEGER64, 
     DIM l_countY AS _INTEGER64
     DIM l_index3 AS _INTEGER64
     DIM l_index4 AS _INTEGER64
-    DIM jfirst_N71962 AS _INTEGER64
+    DIM jfirst_N71989 AS _INTEGER64
     DIM l_index5 AS _INTEGER64
-    DIM jfirst_N72182 AS _INTEGER64
+    DIM jfirst_N72209 AS _INTEGER64
     DIM l_index6 AS _INTEGER64
-    DIM jfirst_N72190 AS _INTEGER64
+    DIM jfirst_N72217 AS _INTEGER64
     DIM l_x AS _INTEGER64
     DIM l_y AS _INTEGER64
     l_mapArray = p_mapArray
     l_mapData = p_mapData
     l_index = p_index
     l_index2 = p_index2
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
-        EXIT FUNCTION
-    END IF
-    l_countX = 0
-    l_countY = 0
-    l_index3 = ji((l_index - 1))
-    l_index4 = ji((l_index2 - 1))
-    jfirst_N71962 = -1
-    DO
-        IF (NOT jfirst_N71962) THEN
-            l_index4 = ji((l_index4 - 1))
-        END IF
-        jfirst_N71962 = 0
-        IF (NOT (l_index4 > 0)) THEN
-            EXIT DO
-        END IF
-        l_index3 = ji((l_index3 - 1))
-        IF ((l_index3 < 0) _ORELSE (l_index4 < 0)) THEN
+        l_commonStrings = CommonStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
             PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
             EXIT FUNCTION
         END IF
-        IF ((jr_aget(jr_aget((l_mapArray), (l_index3)), (l_index4)) <> 14) _ORELSE (jr_aget(jr_aget((l_mapData), (l_index3)), (l_index4)) <> 0)) THEN
-            IF ((l_countX > 10) _ANDALSO (l_countY > 10)) THEN
-                l_index5 = ji((l_index3 + 1))
-                jfirst_N72182 = -1
-                DO
-                    IF (NOT jfirst_N72182) THEN
-                        l_index5 = ji((l_index5 + 1))
-                    END IF
-                    jfirst_N72182 = 0
-                    IF (NOT (l_index5 < ji((l_index - 1)))) THEN
-                        EXIT DO
-                    END IF
-                    l_index6 = ji((l_index4 + 1))
-                    jfirst_N72190 = -1
-                    DO
-                        IF (NOT jfirst_N72190) THEN
-                            l_index6 = ji((l_index6 + 1))
-                        END IF
-                        jfirst_N72190 = 0
-                        IF (NOT (l_index6 < ji((l_index2 - 1)))) THEN
+        l_countX = 0
+        l_countY = 0
+        l_index3 = ji((l_index - 1))
+        
+            l_index4 = ji((l_index2 - 1))
+            jfirst_N71989 = -1
+            DO
+                IF (NOT jfirst_N71989) THEN
+                    l_index4 = ji((l_index4 - 1))
+                END IF
+                jfirst_N71989 = 0
+                IF (NOT (l_index4 > 0)) THEN
+                    EXIT DO
+                END IF
+            l_index3 = ji((l_index3 - 1))
+            IF ((l_index3 < 0) _ORELSE (l_index4 < 0)) THEN
+                PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+                EXIT FUNCTION
+            END IF
+            IF ((jr_aget(jr_aget((l_mapArray), (l_index3)), (l_index4)) <> 14) _ORELSE (jr_aget(jr_aget((l_mapData), (l_index3)), (l_index4)) <> 0)) THEN
+                IF ((l_countX > 10) _ANDALSO (l_countY > 10)) THEN
+                    
+                        l_index5 = ji((l_index3 + 1))
+                        jfirst_N72209 = -1
+                        DO
+                            IF (NOT jfirst_N72209) THEN
+                                l_index5 = ji((l_index5 + 1))
+                            END IF
+                            jfirst_N72209 = 0
+                            IF (NOT (l_index5 < ji((l_index - 1)))) THEN
+                                EXIT DO
+                            END IF
+                        
+                            l_index6 = ji((l_index4 + 1))
+                            jfirst_N72217 = -1
+                            DO
+                                IF (NOT jfirst_N72217) THEN
+                                    l_index6 = ji((l_index6 + 1))
+                                END IF
+                                jfirst_N72217 = 0
+                                IF (NOT (l_index6 < ji((l_index2 - 1)))) THEN
+                                    EXIT DO
+                                END IF
+                            IF ((jr_aget(jr_aget((l_mapArray), (l_index5)), (l_index6)) <> 14) _ORELSE (jr_aget(jr_aget((l_mapData), (l_index5)), (l_index6)) <> 0)) THEN
+                                PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+                                EXIT FUNCTION
+                            END IF
+                            LOOP
+                        IF (jexc <> 0) THEN
                             EXIT DO
                         END IF
-                        IF ((jr_aget(jr_aget((l_mapArray), (l_index5)), (l_index6)) <> 14) _ORELSE (jr_aget(jr_aget((l_mapData), (l_index5)), (l_index6)) <> 0)) THEN
-                            PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
-                            EXIT FUNCTION
-                        END IF
-                    LOOP
+                        LOOP
                     IF (jexc <> 0) THEN
                         EXIT DO
                     END IF
-                LOOP
-                IF (jexc <> 0) THEN
-                    EXIT DO
+                    l_x = ji((l_index - (jidiv((l_countX), 2))))
+                    l_y = ji((l_index2 - (jidiv((l_countY), 2))))
+                    IF ((((l_x >= 0) _ANDALSO (l_y >= 0)) _ANDALSO (l_x < jr_alen((l_mapData)))) _ANDALSO (l_y < jr_alen(jr_aget((l_mapData), 0)))) THEN
+                    END IF
                 END IF
-                l_x = ji((l_index - (jidiv((l_countX), 2))))
-                l_y = ji((l_index2 - (jidiv((l_countY), 2))))
-                IF ((((l_x >= 0) _ANDALSO (l_y >= 0)) _ANDALSO (l_x < jr_alen((l_mapData)))) _ANDALSO (l_y < jr_alen(jr_aget((l_mapData), 0)))) THEN
-                END IF
+                PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
+                EXIT FUNCTION
             END IF
+            l_countY = ji((l_countY + 1))
+            l_countX = ji((l_countX + 1))
+            LOOP
+        IF (jexc <> 0) THEN
             PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
             EXIT FUNCTION
         END IF
-        l_countY = ji((l_countY + 1))
-        l_countX = ji((l_countX + 1))
-    LOOP
-    IF (jexc <> 0) THEN
-        PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
-        EXIT FUNCTION
-    END IF
     PropsTileMapPlacementVisitor__m_visit2_4__pAAII = 0
     EXIT FUNCTION
 END FUNCTION

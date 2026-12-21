@@ -40,7 +40,7 @@ FUNCTION GeologicalGeographicMapCellPositionFactory__init_1&& (this AS _INTEGER6
         EXIT FUNCTION
     END IF
     jdis = GeologicalGeographicMapCellPositionFactory__initFields((this))
-    jdis = GeologicalGeographicMapCellPositionFactory__uset_resourcePerMapCellType((this), (l_resourcePerMapCellType))
+        jdis = GeologicalGeographicMapCellPositionFactory__uset_resourcePerMapCellType((this), (l_resourcePerMapCellType))
     GeologicalGeographicMapCellPositionFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,18 +73,18 @@ FUNCTION GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII&&
     l_rows = p_rows
     l_width = p_width
     l_height = p_height
-    l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
-    IF (jexc <> 0) THEN
-        GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
+        l_tiledLayer = jm_getAllBinaryTiledLayer_0((l_geographicMapInterface))
+        IF (jexc <> 0) THEN
+            GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
+            EXIT FUNCTION
+        END IF
+        l_resources = ji((jr_aget(GeologicalGeographicMapCellPositionFactory__uget_resourcePerMapCellType((this)), jm_getCell_2__hII((l_tiledLayer), (l_i_column), (l_i_row))) + jm_getAbsoluteNextInt_1__hI(MyRandomFactory__s_getInstance_0, 1000)))
+        IF (jexc <> 0) THEN
+            GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
+            EXIT FUNCTION
+        END IF
+        GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = GeologicalGeographicMapCellPosition__new_7((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height), GeologicalResource__new_1((l_resources)))
         EXIT FUNCTION
-    END IF
-    l_resources = ji((jr_aget(GeologicalGeographicMapCellPositionFactory__uget_resourcePerMapCellType((this)), jm_getCell_2__hII((l_tiledLayer), (l_i_column), (l_i_row))) + jm_getAbsoluteNextInt_1__hI(MyRandomFactory__s_getInstance_0, 1000)))
-    IF (jexc <> 0) THEN
-        GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
-        EXIT FUNCTION
-    END IF
-    GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = GeologicalGeographicMapCellPosition__new_7((l_i_column), (l_i_row), (l_columns), (l_rows), (l_width), (l_height), GeologicalResource__new_1((l_resources)))
-    EXIT FUNCTION
     GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII = 0
     EXIT FUNCTION
 END FUNCTION

@@ -76,8 +76,8 @@ FUNCTION GameInfoData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION GameInfoData__s_getInstance_0&&
     jdis = GameInfoData__clinit
-    GameInfoData__s_getInstance_0 = GameInfoData__sget_instance
-    EXIT FUNCTION
+        GameInfoData__s_getInstance_0 = GameInfoData__sget_instance
+        EXIT FUNCTION
     GameInfoData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

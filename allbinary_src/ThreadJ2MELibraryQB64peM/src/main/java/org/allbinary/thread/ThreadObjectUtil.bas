@@ -58,30 +58,30 @@ FUNCTION ThreadObjectUtil__new_0&&
 END FUNCTION
 FUNCTION ThreadObjectUtil__s_getInstance_0&&
     jdis = ThreadObjectUtil__clinit
-    ThreadObjectUtil__s_getInstance_0 = ThreadObjectUtil__sget_instance
-    EXIT FUNCTION
+        ThreadObjectUtil__s_getInstance_0 = ThreadObjectUtil__sget_instance
+        EXIT FUNCTION
     ThreadObjectUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadObjectUtil__m_notifyObject_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_notify_0((l_anyType))
-    IF (jexc <> 0) THEN
-        ThreadObjectUtil__m_notifyObject_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_notify_0((l_anyType))
+        IF (jexc <> 0) THEN
+            ThreadObjectUtil__m_notifyObject_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ThreadObjectUtil__m_notifyObject_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ThreadObjectUtil__m_waitObject_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    jdis = jm_wait_0((l_anyType))
-    IF (jexc <> 0) THEN
-        ThreadObjectUtil__m_waitObject_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_wait_0((l_anyType))
+        IF (jexc <> 0) THEN
+            ThreadObjectUtil__m_waitObject_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ThreadObjectUtil__m_waitObject_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,11 +90,11 @@ FUNCTION ThreadObjectUtil__m_waitObjectFor_2__pOL&& (this AS _INTEGER64, p_anyTy
     DIM l_delay AS _INTEGER64
     l_anyType = p_anyType
     l_delay = p_delay
-    jdis = jm_waitFor_2__hOL(TsUtil__s_getInstance_0, (l_anyType), (l_delay))
-    IF (jexc <> 0) THEN
-        ThreadObjectUtil__m_waitObjectFor_2__pOL = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_waitFor_2__hOL(TsUtil__s_getInstance_0, (l_anyType), (l_delay))
+        IF (jexc <> 0) THEN
+            ThreadObjectUtil__m_waitObjectFor_2__pOL = 0
+            EXIT FUNCTION
+        END IF
     ThreadObjectUtil__m_waitObjectFor_2__pOL = 0
     EXIT FUNCTION
 END FUNCTION
@@ -102,16 +102,16 @@ FUNCTION ThreadObjectUtil__m_processThread_1__pO&& (this AS _INTEGER64, p_runnab
     DIM l_runnable AS _INTEGER64
     DIM l_thread AS _INTEGER64
     l_runnable = p_runnable
-    l_thread = Thread__new_1((l_runnable))
-    IF (jexc <> 0) THEN
-        ThreadObjectUtil__m_processThread_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_start_0((l_thread))
-    IF (jexc <> 0) THEN
-        ThreadObjectUtil__m_processThread_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_thread = Thread__new_1((l_runnable))
+        IF (jexc <> 0) THEN
+            ThreadObjectUtil__m_processThread_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_start_0((l_thread))
+        IF (jexc <> 0) THEN
+            ThreadObjectUtil__m_processThread_1__pO = 0
+            EXIT FUNCTION
+        END IF
     ThreadObjectUtil__m_processThread_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

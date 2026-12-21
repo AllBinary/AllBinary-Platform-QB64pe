@@ -54,16 +54,16 @@ END FUNCTION
 FUNCTION NoCrypt__m_encrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-    NoCrypt__m_encrypt_1__pA = l_array
-    EXIT FUNCTION
+        NoCrypt__m_encrypt_1__pA = l_array
+        EXIT FUNCTION
     NoCrypt__m_encrypt_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoCrypt__m_decrypt_1__pA&& (this AS _INTEGER64, p_array AS _INTEGER64)
     DIM l_array AS _INTEGER64
     l_array = p_array
-    NoCrypt__m_decrypt_1__pA = l_array
-    EXIT FUNCTION
+        NoCrypt__m_decrypt_1__pA = l_array
+        EXIT FUNCTION
     NoCrypt__m_decrypt_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

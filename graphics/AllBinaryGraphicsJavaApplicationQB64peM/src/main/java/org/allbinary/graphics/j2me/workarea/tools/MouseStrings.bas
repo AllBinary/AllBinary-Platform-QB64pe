@@ -117,8 +117,8 @@ FUNCTION MouseStrings__new_0&&
 END FUNCTION
 FUNCTION MouseStrings__s_getInstance_0&&
     jdis = MouseStrings__clinit
-    MouseStrings__s_getInstance_0 = MouseStrings__sget_instance
-    EXIT FUNCTION
+        MouseStrings__s_getInstance_0 = MouseStrings__sget_instance
+        EXIT FUNCTION
     MouseStrings__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

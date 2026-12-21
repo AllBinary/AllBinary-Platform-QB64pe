@@ -72,8 +72,8 @@ FUNCTION FileUnamedUtil__new_0&&
 END FUNCTION
 FUNCTION FileUnamedUtil__s_getInstance_0&&
     jdis = FileUnamedUtil__clinit
-    FileUnamedUtil__s_getInstance_0 = FileUnamedUtil__sget_instance
-    EXIT FUNCTION
+        FileUnamedUtil__s_getInstance_0 = FileUnamedUtil__sget_instance
+        EXIT FUNCTION
     FileUnamedUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,23 +81,23 @@ FUNCTION FileUnamedUtil__m_process_1__pS&& (this AS _INTEGER64, p_string AS _INT
     DIM l_string AS _INTEGER64
     DIM l_simplifiedString AS _INTEGER64
     l_string = p_string
-    l_simplifiedString = jm_toLowerCase_0((l_string))
-    IF (jexc <> 0) THEN
-        FileUnamedUtil__m_process_1__pS = 0
+        l_simplifiedString = jm_toLowerCase_0((l_string))
+        IF (jexc <> 0) THEN
+            FileUnamedUtil__m_process_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_simplifiedString = jm_replace_2__hSS((l_simplifiedString), jgetf_SPACE(FileUnamedUtil__uget_commonSeps((this))), jgetf_UNDERSCORE(FileUnamedUtil__uget_commonSeps((this))))
+        IF (jexc <> 0) THEN
+            FileUnamedUtil__m_process_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        l_simplifiedString = jm_replace_2__hSS((l_simplifiedString), jgetf_DASH(FileUnamedUtil__uget_commonSeps((this))), jgetf_UNDERSCORE(FileUnamedUtil__uget_commonSeps((this))))
+        IF (jexc <> 0) THEN
+            FileUnamedUtil__m_process_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        FileUnamedUtil__m_process_1__pS = l_simplifiedString
         EXIT FUNCTION
-    END IF
-    l_simplifiedString = jm_replace_2__hSS((l_simplifiedString), jgetf_SPACE(FileUnamedUtil__uget_commonSeps((this))), jgetf_UNDERSCORE(FileUnamedUtil__uget_commonSeps((this))))
-    IF (jexc <> 0) THEN
-        FileUnamedUtil__m_process_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    l_simplifiedString = jm_replace_2__hSS((l_simplifiedString), jgetf_DASH(FileUnamedUtil__uget_commonSeps((this))), jgetf_UNDERSCORE(FileUnamedUtil__uget_commonSeps((this))))
-    IF (jexc <> 0) THEN
-        FileUnamedUtil__m_process_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    FileUnamedUtil__m_process_1__pS = l_simplifiedString
-    EXIT FUNCTION
     FileUnamedUtil__m_process_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

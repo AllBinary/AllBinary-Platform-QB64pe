@@ -54,8 +54,8 @@ END FUNCTION
 FUNCTION LinesGraphicItemFactory__m_getInstance_1__pO&& (this AS _INTEGER64, p_canvasJPanel AS _INTEGER64)
     DIM l_canvasJPanel AS _INTEGER64
     l_canvasJPanel = p_canvasJPanel
-    LinesGraphicItemFactory__m_getInstance_1__pO = LinesGraphicItem__new_0
-    EXIT FUNCTION
+        LinesGraphicItemFactory__m_getInstance_1__pO = LinesGraphicItem__new_0
+        EXIT FUNCTION
     LinesGraphicItemFactory__m_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

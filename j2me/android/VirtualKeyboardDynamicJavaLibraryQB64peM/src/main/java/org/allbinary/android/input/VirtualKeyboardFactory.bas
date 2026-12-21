@@ -69,31 +69,31 @@ FUNCTION VirtualKeyboardFactory__s_init_1__pO&& (p_activity AS _INTEGER64)
     DIM l_SDK_VERSION AS _INTEGER64
     jdis = VirtualKeyboardFactory__clinit
     l_activity = p_activity
-    l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        VirtualKeyboardFactory__s_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_SDK_VERSION <= 2) THEN
-        jdis = VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1((l_activity)))
+        l_SDK_VERSION = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0)
         IF (jexc <> 0) THEN
             VirtualKeyboardFactory__s_init_1__pO = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1((l_activity)))
-        IF (jexc <> 0) THEN
-            VirtualKeyboardFactory__s_init_1__pO = 0
-            EXIT FUNCTION
+        IF (l_SDK_VERSION <= 2) THEN
+            jdis = VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI1__new_1((l_activity)))
+            IF (jexc <> 0) THEN
+                VirtualKeyboardFactory__s_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = VirtualKeyboardFactory__sset_virtualKeyboard(VirtualKeyboardAPI3__new_1((l_activity)))
+            IF (jexc <> 0) THEN
+                VirtualKeyboardFactory__s_init_1__pO = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     VirtualKeyboardFactory__s_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VirtualKeyboardFactory__s_getInstance_0&&
     jdis = VirtualKeyboardFactory__clinit
-    VirtualKeyboardFactory__s_getInstance_0 = VirtualKeyboardFactory__sget_virtualKeyboard
-    EXIT FUNCTION
+        VirtualKeyboardFactory__s_getInstance_0 = VirtualKeyboardFactory__sget_virtualKeyboard
+        EXIT FUNCTION
     VirtualKeyboardFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

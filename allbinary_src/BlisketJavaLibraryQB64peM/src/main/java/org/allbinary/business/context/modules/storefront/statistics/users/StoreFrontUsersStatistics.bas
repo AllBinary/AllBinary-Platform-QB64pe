@@ -37,7 +37,7 @@ FUNCTION StoreFrontUsersStatistics__init_1&& (this AS _INTEGER64, p_storeFrontIn
     DIM l_userVector AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N70029 AS _INTEGER64
+    DIM jfirst_N70131 AS _INTEGER64
     DIM l_userInterface AS _INTEGER64
     DIM l_nextUserRole AS _INTEGER64
     DIM l_currentNumberOfUsersForRole AS _INTEGER64
@@ -48,62 +48,63 @@ FUNCTION StoreFrontUsersStatistics__init_1&& (this AS _INTEGER64, p_storeFrontIn
         EXIT FUNCTION
     END IF
     jdis = StoreFrontUsersStatistics__initFields((this))
-    jdis = StoreFrontUsersStatistics__uset_totalUsersByRoleHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_userEntityInterface = UserEntityFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_userVector = jm_getCustomers_0((l_userEntityInterface))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = StoreFrontUsersStatistics__uset_totalNumberOfUsers((this), Long__new_1(jm_size_0((l_userVector))))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_userVector))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N70029 = -1
-    DO
-        IF (NOT jfirst_N70029) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N70029 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_userInterface = jm_get_1__hI((l_userVector), (l_index))
+        jdis = StoreFrontUsersStatistics__uset_totalUsersByRoleHashMap((this), jm_createHashMap_0(StdUtil__s_getInstance_0))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreFrontUsersStatistics__init_1 = 0
+            EXIT FUNCTION
         END IF
-        l_nextUserRole = jm_getRole_0((l_userInterface))
+        l_userEntityInterface = UserEntityFactory__s_getInstance_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreFrontUsersStatistics__init_1 = 0
+            EXIT FUNCTION
         END IF
-        l_currentNumberOfUsersForRole = jm_getNewTotal_1__hO((this), (l_nextUserRole))
+        l_userVector = jm_getCustomers_0((l_userEntityInterface))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreFrontUsersStatistics__init_1 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hOO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole), (l_currentNumberOfUsersForRole))
+        jdis = StoreFrontUsersStatistics__uset_totalNumberOfUsers((this), Long__new_1(jm_size_0((l_userVector))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreFrontUsersStatistics__init_1 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        l_size = jm_size_0((l_userVector))
+        IF (jexc <> 0) THEN
+            StoreFrontUsersStatistics__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N70131 = -1
+            DO
+                IF (NOT jfirst_N70131) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N70131 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_userInterface = jm_get_1__hI((l_userVector), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_nextUserRole = jm_getRole_0((l_userInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_currentNumberOfUsersForRole = jm_getNewTotal_1__hO((this), (l_nextUserRole))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_2__hOO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole), (l_currentNumberOfUsersForRole))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            StoreFrontUsersStatistics__init_1 = 0
+            EXIT FUNCTION
+        END IF
     StoreFrontUsersStatistics__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,26 +124,26 @@ FUNCTION StoreFrontUsersStatistics__m_getNewTotal_1__pO&& (this AS _INTEGER64, p
     DIM l_userRole AS _INTEGER64
     DIM l_numberOfUsersForRoleLong AS _INTEGER64
     l_userRole = p_userRole
-    l_numberOfUsersForRoleLong = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_userRole))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__m_getNewTotal_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (l_numberOfUsersForRoleLong = 0) THEN
-        l_numberOfUsersForRoleLong = Long__new_1(0)
+        l_numberOfUsersForRoleLong = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_userRole))
         IF (jexc <> 0) THEN
             StoreFrontUsersStatistics__m_getNewTotal_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
-    StoreFrontUsersStatistics__m_getNewTotal_1__pO = Long__new_1(jladd(jm_longValue_0((l_numberOfUsersForRoleLong)), 1))
-    EXIT FUNCTION
+        IF (l_numberOfUsersForRoleLong = 0) THEN
+            l_numberOfUsersForRoleLong = Long__new_1(0)
+            IF (jexc <> 0) THEN
+                StoreFrontUsersStatistics__m_getNewTotal_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        StoreFrontUsersStatistics__m_getNewTotal_1__pO = Long__new_1(jladd(jm_longValue_0((l_numberOfUsersForRoleLong)), 1))
+        EXIT FUNCTION
     StoreFrontUsersStatistics__m_getNewTotal_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontUsersStatistics__m_getNumberOfUsers_0&& (this AS _INTEGER64)
-    StoreFrontUsersStatistics__m_getNumberOfUsers_0 = StoreFrontUsersStatistics__uget_totalNumberOfUsers((this))
-    EXIT FUNCTION
+        StoreFrontUsersStatistics__m_getNumberOfUsers_0 = StoreFrontUsersStatistics__uget_totalNumberOfUsers((this))
+        EXIT FUNCTION
     StoreFrontUsersStatistics__m_getNumberOfUsers_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -150,13 +151,13 @@ FUNCTION StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS&& (this AS _I
     DIM l_role AS _INTEGER64
     DIM l_totalForRole AS _INTEGER64
     l_role = p_role
-    l_totalForRole = jm_get_1__hS(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_role))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS = 0
+        l_totalForRole = jm_get_1__hS(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_role))
+        IF (jexc <> 0) THEN
+            StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS = 0
+            EXIT FUNCTION
+        END IF
+        StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS = l_totalForRole
         EXIT FUNCTION
-    END IF
-    StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS = l_totalForRole
-    EXIT FUNCTION
     StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -167,71 +168,72 @@ FUNCTION StoreFrontUsersStatistics__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_userRoleArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N71049 AS _INTEGER64
+    DIM jfirst_N71151 AS _INTEGER64
     DIM l_totalForRole AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), jgetf_NUMBEROFUSERS(StoreFrontUsersStatisticsData__s_getInstance_0), jm_toString_0(jm_getNumberOfUsers_0((this))))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_setOfUserRoles = jm_keySet_0(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_nextUserRole = 0
-    l_userRoleArray = jm_toArray_0((l_setOfUserRoles))
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__m_toHashMap_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_userRoleArray))
-    l_index = 0
-    jfirst_N71049 = -1
-    DO
-        IF (NOT jfirst_N71049) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71049 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_nextUserRole = jr_aget((l_userRoleArray), (l_index))
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreFrontUsersStatistics__m_toHashMap_0 = 0
+            EXIT FUNCTION
         END IF
-        l_totalForRole = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole))
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_NUMBEROFUSERS(StoreFrontUsersStatisticsData__s_getInstance_0), jm_toString_0(jm_getNumberOfUsers_0((this))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreFrontUsersStatistics__m_toHashMap_0 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_put_2__hSS((l_hashMap), jm_toString_0((l_nextUserRole)), jm_toString_0((l_totalForRole)))
+        l_setOfUserRoles = jm_keySet_0(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StoreFrontUsersStatistics__m_toHashMap_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StoreFrontUsersStatistics__m_toHashMap_0 = 0
+        l_nextUserRole = 0
+        l_userRoleArray = jm_toArray_0((l_setOfUserRoles))
+        IF (jexc <> 0) THEN
+            StoreFrontUsersStatistics__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_size = jr_alen((l_userRoleArray))
+        
+            l_index = 0
+            jfirst_N71151 = -1
+            DO
+                IF (NOT jfirst_N71151) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71151 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_nextUserRole = jr_aget((l_userRoleArray), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_totalForRole = jm_get_1__hO(StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap((this)), (l_nextUserRole))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_put_2__hSS((l_hashMap), jm_toString_0((l_nextUserRole)), jm_toString_0((l_totalForRole)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            StoreFrontUsersStatistics__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        StoreFrontUsersStatistics__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    StoreFrontUsersStatistics__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     StoreFrontUsersStatistics__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontUsersStatistics__m_toVector_0&& (this AS _INTEGER64)
-    StoreFrontUsersStatistics__m_toVector_0 = 0
-    EXIT FUNCTION
+        StoreFrontUsersStatistics__m_toVector_0 = 0
+        EXIT FUNCTION
     StoreFrontUsersStatistics__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontUsersStatistics__m_getKey_0&& (this AS _INTEGER64)
-    StoreFrontUsersStatistics__m_getKey_0 = 0
-    EXIT FUNCTION
+        StoreFrontUsersStatistics__m_getKey_0 = 0
+        EXIT FUNCTION
     StoreFrontUsersStatistics__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION

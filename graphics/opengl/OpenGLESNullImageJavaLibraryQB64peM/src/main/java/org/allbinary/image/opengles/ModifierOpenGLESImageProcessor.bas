@@ -66,8 +66,8 @@ FUNCTION ModifierOpenGLESImageProcessor__new_0&&
 END FUNCTION
 FUNCTION ModifierOpenGLESImageProcessor__s_getInstance_0&&
     jdis = ModifierOpenGLESImageProcessor__clinit
-    ModifierOpenGLESImageProcessor__s_getInstance_0 = ModifierOpenGLESImageProcessor__sget_instanceC
-    EXIT FUNCTION
+        ModifierOpenGLESImageProcessor__s_getInstance_0 = ModifierOpenGLESImageProcessor__sget_instanceC
+        EXIT FUNCTION
     ModifierOpenGLESImageProcessor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

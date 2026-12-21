@@ -71,58 +71,58 @@ END FUNCTION
 FUNCTION Vertex__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_positionStrings AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_positionStrings = PositionStrings__s_getInstance_0
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Vertex__uget_x((this))))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Vertex__uget_y((this))))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Vertex__uget_z((this))))
+        IF (jexc <> 0) THEN
+            Vertex__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        Vertex__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    l_positionStrings = PositionStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_X_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Vertex__uget_x((this))))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_Y_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Vertex__uget_y((this))))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_SPACE(CommonSeps__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_Z_LABEL((l_positionStrings)))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_0(Vertex__uget_z((this))))
-    IF (jexc <> 0) THEN
-        Vertex__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    Vertex__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     Vertex__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

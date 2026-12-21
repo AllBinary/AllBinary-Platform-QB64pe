@@ -40,7 +40,7 @@ FUNCTION UserDomNode__init_1&& (this AS _INTEGER64, p_dataMappingInterface AS _I
         EXIT FUNCTION
     END IF
     jdis = UserDomNode__initFields((this))
-    jdis = UserDomNode__uset_dataMappingInterface((this), (l_dataMappingInterface))
+        jdis = UserDomNode__uset_dataMappingInterface((this), (l_dataMappingInterface))
     UserDomNode__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,45 +61,45 @@ FUNCTION UserDomNode__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _IN
     DIM l_EMPTY_STRING AS _INTEGER64
     DIM l_hashMap AS _INTEGER64
     l_document = p_document
-    l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        UserDomNode__m_toXmlNode_1__pO = 0
+        l_EMPTY_STRING = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            UserDomNode__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_hashMap = jm_toHashMap_0(UserDomNode__uget_dataMappingInterface((this)))
+        IF (jexc <> 0) THEN
+            UserDomNode__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_LASTMODIFIED(EntryData__s_getInstance_0), (l_EMPTY_STRING))
+        IF (jexc <> 0) THEN
+            UserDomNode__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), jgetf_ENCRYPTION(EntryData__s_getInstance_0), (l_EMPTY_STRING))
+        IF (jexc <> 0) THEN
+            UserDomNode__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_put_2__hSS((l_hashMap), UserData__sget_PASSWORD, (l_EMPTY_STRING))
+        IF (jexc <> 0) THEN
+            UserDomNode__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        UserDomNode__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), UserData__sget_NAME, (l_hashMap))
         EXIT FUNCTION
-    END IF
-    l_hashMap = jm_toHashMap_0(UserDomNode__uget_dataMappingInterface((this)))
-    IF (jexc <> 0) THEN
-        UserDomNode__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), jgetf_LASTMODIFIED(EntryData__s_getInstance_0), (l_EMPTY_STRING))
-    IF (jexc <> 0) THEN
-        UserDomNode__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), jgetf_ENCRYPTION(EntryData__s_getInstance_0), (l_EMPTY_STRING))
-    IF (jexc <> 0) THEN
-        UserDomNode__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_put_2__hSS((l_hashMap), UserData__sget_PASSWORD, (l_EMPTY_STRING))
-    IF (jexc <> 0) THEN
-        UserDomNode__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    UserDomNode__m_toXmlNode_1__pO = ModDomHelper__s_createNameValueNodes_3__hOSO((l_document), UserData__sget_NAME, (l_hashMap))
-    EXIT FUNCTION
     UserDomNode__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserDomNode__m_toXmlDoc_0&& (this AS _INTEGER64)
-    UserDomNode__m_toXmlDoc_0 = 0
-    EXIT FUNCTION
+        UserDomNode__m_toXmlDoc_0 = 0
+        EXIT FUNCTION
     UserDomNode__m_toXmlDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserDomNode__m_view_0&& (this AS _INTEGER64)
-    UserDomNode__m_view_0 = 0
-    EXIT FUNCTION
+        UserDomNode__m_view_0 = 0
+        EXIT FUNCTION
     UserDomNode__m_view_0 = 0
     EXIT FUNCTION
 END FUNCTION

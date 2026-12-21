@@ -84,11 +84,11 @@ FUNCTION GameMode__init_1&& (this AS _INTEGER64, p_name AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = GameMode__initFields((this))
-    jdis = jm_setName_1__hS((this), (l_name))
-    IF (jexc <> 0) THEN
-        GameMode__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setName_1__hS((this), (l_name))
+        IF (jexc <> 0) THEN
+            GameMode__init_1 = 0
+            EXIT FUNCTION
+        END IF
     GameMode__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -107,19 +107,19 @@ END FUNCTION
 FUNCTION GameMode__m_setName_1__pS&& (this AS _INTEGER64, p_name AS _INTEGER64)
     DIM l_name AS _INTEGER64
     l_name = p_name
-    jdis = GameMode__uset_name((this), (l_name))
+        jdis = GameMode__uset_name((this), (l_name))
     GameMode__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameMode__m_getName_0&& (this AS _INTEGER64)
-    GameMode__m_getName_0 = GameMode__uget_name((this))
-    EXIT FUNCTION
+        GameMode__m_getName_0 = GameMode__uget_name((this))
+        EXIT FUNCTION
     GameMode__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameMode__m_toString_0&& (this AS _INTEGER64)
-    GameMode__m_toString_0 = jm_getName_0((this))
-    EXIT FUNCTION
+        GameMode__m_toString_0 = jm_getName_0((this))
+        EXIT FUNCTION
     GameMode__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

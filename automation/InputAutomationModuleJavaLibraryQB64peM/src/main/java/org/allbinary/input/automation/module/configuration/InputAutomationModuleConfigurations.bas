@@ -48,7 +48,7 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
     DIM l_nodeList AS _INTEGER64
     DIM l_nameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78286 AS _INTEGER64
+    DIM jfirst_N78409 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_file = p_file
@@ -58,81 +58,82 @@ FUNCTION InputAutomationModuleConfigurations__init_2&& (this AS _INTEGER64, p_ab
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-    jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_bytes = jr_newArray(100000&&)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_idFile = FileInputStream__new_1((l_file))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_length = jm_read_1__hA((l_idFile), (l_bytes))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_data = jr_newString1((l_bytes))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_endIndex = String__m_lastIndexOfChar_1((l_data), 62)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII((l_data), 0, ji((l_endIndex + 1))))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_nodeList = jm_getElementsByTagName_1__hS((l_document), NewInputAutomationModulesData__sget_NAME)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_getLength_0((l_nodeList)) > 0) THEN
-        l_nameNodeList = jm_getElementsByTagName_1__hS((l_document), InputAutomationModuleData__sget_NAME)
+        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
         IF (jexc <> 0) THEN
             InputAutomationModuleConfigurations__init_2 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil((this)), jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOf(jm_getLength_0((l_nameNodeList)))), (this), jr_str("Contructor"))
+        l_bytes = jr_newArray(100000&&)
         IF (jexc <> 0) THEN
             InputAutomationModuleConfigurations__init_2 = 0
             EXIT FUNCTION
         END IF
-        l_index = 0
-        jfirst_N78286 = -1
-        DO
-            IF (NOT jfirst_N78286) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N78286 = 0
-            IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
-                EXIT DO
-            END IF
-            l_node = jm_item_1__hI((l_nameNodeList), (l_index))
+        l_idFile = FileInputStream__new_1((l_file))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        l_length = jm_read_1__hA((l_idFile), (l_bytes))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        l_data = jr_newString1((l_bytes))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        l_endIndex = String__m_lastIndexOfChar_1((l_data), 62)
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        l_document = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII((l_data), 0, ji((l_endIndex + 1))))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        l_nodeList = jm_getElementsByTagName_1__hS((l_document), NewInputAutomationModulesData__sget_NAME)
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        IF (jm_getLength_0((l_nodeList)) > 0) THEN
+            l_nameNodeList = jm_getElementsByTagName_1__hS((l_document), InputAutomationModuleData__sget_NAME)
             IF (jexc <> 0) THEN
-                EXIT DO
+                InputAutomationModuleConfigurations__init_2 = 0
+                EXIT FUNCTION
             END IF
-            jdis = jm_add_1__hO((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
+            jdis = jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil((this)), jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOf(jm_getLength_0((l_nameNodeList)))), (this), jr_str("Contructor"))
             IF (jexc <> 0) THEN
-                EXIT DO
+                InputAutomationModuleConfigurations__init_2 = 0
+                EXIT FUNCTION
             END IF
-        LOOP
-        IF (jexc <> 0) THEN
-            InputAutomationModuleConfigurations__init_2 = 0
-            EXIT FUNCTION
+            
+                l_index = 0
+                jfirst_N78409 = -1
+                DO
+                    IF (NOT jfirst_N78409) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N78409 = 0
+                    IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
+                        EXIT DO
+                    END IF
+                l_node = jm_item_1__hI((l_nameNodeList), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_1__hO((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                InputAutomationModuleConfigurations__init_2 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     InputAutomationModuleConfigurations__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -153,7 +154,7 @@ FUNCTION InputAutomationModuleConfigurations__init_b_2&& (this AS _INTEGER64, p_
     DIM l_document AS _INTEGER64
     DIM l_nameNodeList AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N78722 AS _INTEGER64
+    DIM jfirst_N78845 AS _INTEGER64
     DIM l_node AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_document = p_document
@@ -163,44 +164,45 @@ FUNCTION InputAutomationModuleConfigurations__init_b_2&& (this AS _INTEGER64, p_
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-    jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_b_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_nameNodeList = jm_getElementsByTagName_1__hS((l_document), InputAutomationModuleData__sget_NAME)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_b_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil((this)), jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOf(jm_getLength_0((l_nameNodeList)))), (this), jr_str("Contructor"))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_b_2 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N78722 = -1
-    DO
-        IF (NOT jfirst_N78722) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N78722 = 0
-        IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
-            EXIT DO
-        END IF
-        l_node = jm_item_1__hI((l_nameNodeList), (l_index))
+        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InputAutomationModuleConfigurations__init_b_2 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
+        l_nameNodeList = jm_getElementsByTagName_1__hS((l_document), InputAutomationModuleData__sget_NAME)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InputAutomationModuleConfigurations__init_b_2 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_b_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(InputAutomationModuleConfigurations__uget_logUtil((this)), jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOf(jm_getLength_0((l_nameNodeList)))), (this), jr_str("Contructor"))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_b_2 = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N78845 = -1
+            DO
+                IF (NOT jfirst_N78845) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N78845 = 0
+                IF (NOT (l_index < jm_getLength_0((l_nameNodeList)))) THEN
+                    EXIT DO
+                END IF
+            l_node = jm_item_1__hI((l_nameNodeList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO((this), InputAutomationModuleConfiguration__new_2((l_abeClientInformation), (l_node)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_b_2 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationModuleConfigurations__init_b_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -221,7 +223,7 @@ FUNCTION InputAutomationModuleConfigurations__init_1&& (this AS _INTEGER64, p_in
     DIM l_size AS _INTEGER64
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N79094 AS _INTEGER64
+    DIM jfirst_N79217 AS _INTEGER64
     l_inputAutomationModuleConfigurationList = p_inputAutomationModuleConfigurationList
     jdis = Object__init_0((this))
     IF (jexc <> 0) THEN
@@ -229,40 +231,41 @@ FUNCTION InputAutomationModuleConfigurations__init_1&& (this AS _INTEGER64, p_in
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-    jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_inputAutomationModuleConfigurationList))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_inputAutomationModuleConfiguration = 0
-    l_index = 0
-    jfirst_N79094 = -1
-    DO
-        IF (NOT jfirst_N79094) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N79094 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_inputAutomationModuleConfiguration = jm_get_1__hI((l_inputAutomationModuleConfigurationList), (l_index))
+        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
         IF (jexc <> 0) THEN
-            EXIT DO
+            InputAutomationModuleConfigurations__init_1 = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((this), (l_inputAutomationModuleConfiguration))
+        l_size = jm_size_0((l_inputAutomationModuleConfigurationList))
         IF (jexc <> 0) THEN
-            EXIT DO
+            InputAutomationModuleConfigurations__init_1 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        l_inputAutomationModuleConfiguration = 0
+        
+            l_index = 0
+            jfirst_N79217 = -1
+            DO
+                IF (NOT jfirst_N79217) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N79217 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_inputAutomationModuleConfiguration = jm_get_1__hI((l_inputAutomationModuleConfigurationList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO((this), (l_inputAutomationModuleConfiguration))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_1 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationModuleConfigurations__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -285,11 +288,11 @@ FUNCTION InputAutomationModuleConfigurations__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleConfigurations__initFields((this))
-    jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setHashMap_1__hO((this), HashMap__new_0)
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__init_0 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationModuleConfigurations__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -308,35 +311,35 @@ END FUNCTION
 FUNCTION InputAutomationModuleConfigurations__m_add_1__pO&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
-    jdis = jm_put_2__hSO(jm_getHashMap_0((this)), jm_getClassName_0((l_inputAutomationModuleConfiguration)), (l_inputAutomationModuleConfiguration))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_put_2__hSO(jm_getHashMap_0((this)), jm_getClassName_0((l_inputAutomationModuleConfiguration)), (l_inputAutomationModuleConfiguration))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationModuleConfigurations__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleConfigurations__m_remove_1__pO&& (this AS _INTEGER64, p_inputAutomationModuleConfiguration AS _INTEGER64)
     DIM l_inputAutomationModuleConfiguration AS _INTEGER64
     l_inputAutomationModuleConfiguration = p_inputAutomationModuleConfiguration
-    jdis = jm_remove_1__hS(jm_getHashMap_0((this)), jm_getClassName_0((l_inputAutomationModuleConfiguration)))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleConfigurations__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_remove_1__hS(jm_getHashMap_0((this)), jm_getClassName_0((l_inputAutomationModuleConfiguration)))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleConfigurations__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationModuleConfigurations__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleConfigurations__m_getHashMap_0&& (this AS _INTEGER64)
-    InputAutomationModuleConfigurations__m_getHashMap_0 = InputAutomationModuleConfigurations__uget_hashMap((this))
-    EXIT FUNCTION
+        InputAutomationModuleConfigurations__m_getHashMap_0 = InputAutomationModuleConfigurations__uget_hashMap((this))
+        EXIT FUNCTION
     InputAutomationModuleConfigurations__m_getHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleConfigurations__m_setHashMap_1__pO&& (this AS _INTEGER64, p_hashMap AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
     l_hashMap = p_hashMap
-    jdis = InputAutomationModuleConfigurations__uset_hashMap((this), (l_hashMap))
+        jdis = InputAutomationModuleConfigurations__uset_hashMap((this), (l_hashMap))
     InputAutomationModuleConfigurations__m_setHashMap_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

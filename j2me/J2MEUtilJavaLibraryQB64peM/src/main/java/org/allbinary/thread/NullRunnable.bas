@@ -45,8 +45,8 @@ FUNCTION NullRunnable__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NullRunnable__s_getInstance_0&&
     jdis = NullRunnable__clinit
-    NullRunnable__s_getInstance_0 = NullRunnable__sget_instance
-    EXIT FUNCTION
+        NullRunnable__s_getInstance_0 = NullRunnable__sget_instance
+        EXIT FUNCTION
     NullRunnable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,18 +45,18 @@ FUNCTION TouchButtonBlankResource__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchButtonBlankResource__s_getInstance_0&&
     jdis = TouchButtonBlankResource__clinit
-    TouchButtonBlankResource__s_getInstance_0 = TouchButtonBlankResource__sget_instance
-    EXIT FUNCTION
+        TouchButtonBlankResource__s_getInstance_0 = TouchButtonBlankResource__sget_instance
+        EXIT FUNCTION
     TouchButtonBlankResource__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButtonBlankResource__init_0&& (this AS _INTEGER64)
-    jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_64_by_64.png"), jr_str("/touch_button_hint_64_by_64.png"))
-    IF (jexc <> 0) THEN
-        TouchButtonBlankResource__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = TouchButtonBlankResource__initFields((this))
+        jdis = TouchButtonResource__init_2((this), jr_str("/touch_button_64_by_64.png"), jr_str("/touch_button_hint_64_by_64.png"))
+        IF (jexc <> 0) THEN
+            TouchButtonBlankResource__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = TouchButtonBlankResource__initFields((this))
     TouchButtonBlankResource__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

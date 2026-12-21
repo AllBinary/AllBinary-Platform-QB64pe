@@ -44,8 +44,8 @@ FUNCTION SwtOpenGLESImageBridge__s_addImage_2__pOO&& (p_util AS _INTEGER64, p_im
     jdis = SwtOpenGLESImageBridge__clinit
     l_util = p_util
     l_image = p_image
-    SwtOpenGLESImageBridge__s_addImage_2__pOO = jm_addImage_1__hO((l_util), (l_image))
-    EXIT FUNCTION
+        SwtOpenGLESImageBridge__s_addImage_2__pOO = jm_addImage_1__hO((l_util), (l_image))
+        EXIT FUNCTION
     SwtOpenGLESImageBridge__s_addImage_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,8 +55,8 @@ FUNCTION SwtOpenGLESImageBridge__s_isCustomScaling_2__pOO&& (p_util AS _INTEGER6
     jdis = SwtOpenGLESImageBridge__clinit
     l_util = p_util
     l_image = p_image
-    SwtOpenGLESImageBridge__s_isCustomScaling_2__pOO = jm_isCustomScaling_1__hO((l_util), (l_image))
-    EXIT FUNCTION
+        SwtOpenGLESImageBridge__s_isCustomScaling_2__pOO = jm_isCustomScaling_1__hO((l_util), (l_image))
+        EXIT FUNCTION
     SwtOpenGLESImageBridge__s_isCustomScaling_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,8 +64,8 @@ FUNCTION SwtOpenGLESImageBridge__s_getOpenGLESImage_1__pO&& (p_image AS _INTEGER
     DIM l_image AS _INTEGER64
     jdis = SwtOpenGLESImageBridge__clinit
     l_image = p_image
-    SwtOpenGLESImageBridge__s_getOpenGLESImage_1__pO = l_image
-    EXIT FUNCTION
+        SwtOpenGLESImageBridge__s_getOpenGLESImage_1__pO = l_image
+        EXIT FUNCTION
     SwtOpenGLESImageBridge__s_getOpenGLESImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,8 +73,8 @@ FUNCTION SwtOpenGLESImageBridge__s_getBitmapImage_1__pO&& (p_image AS _INTEGER64
     DIM l_image AS _INTEGER64
     jdis = SwtOpenGLESImageBridge__clinit
     l_image = p_image
-    SwtOpenGLESImageBridge__s_getBitmapImage_1__pO = jm_getImage_0(jgetf_openGLBitmap((l_image)))
-    EXIT FUNCTION
+        SwtOpenGLESImageBridge__s_getBitmapImage_1__pO = jm_getImage_0(jgetf_openGLBitmap((l_image)))
+        EXIT FUNCTION
     SwtOpenGLESImageBridge__s_getBitmapImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,8 +82,8 @@ FUNCTION SwtOpenGLESImageBridge__s_asImage_1__pO&& (p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     jdis = SwtOpenGLESImageBridge__clinit
     l_image = p_image
-    SwtOpenGLESImageBridge__s_asImage_1__pO = l_image
-    EXIT FUNCTION
+        SwtOpenGLESImageBridge__s_asImage_1__pO = l_image
+        EXIT FUNCTION
     SwtOpenGLESImageBridge__s_asImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

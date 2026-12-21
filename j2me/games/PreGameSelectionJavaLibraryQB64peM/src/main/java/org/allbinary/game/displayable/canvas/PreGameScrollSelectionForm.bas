@@ -41,12 +41,12 @@ FUNCTION PreGameScrollSelectionForm__init_5&& (this AS _INTEGER64, p_title AS _I
     l_formPaintableFactory = p_formPaintableFactory
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = ScrollCurrentSelectionForm__init_8((this), (l_title), (l_items), (l_formPaintableFactory), 0, 3, 0, (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        PreGameScrollSelectionForm__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PreGameScrollSelectionForm__initFields((this))
+        jdis = ScrollCurrentSelectionForm__init_8((this), (l_title), (l_items), (l_formPaintableFactory), 0, 3, 0, (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            PreGameScrollSelectionForm__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PreGameScrollSelectionForm__initFields((this))
     PreGameScrollSelectionForm__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,11 +65,11 @@ END FUNCTION
 FUNCTION PreGameScrollSelectionForm__m_init_1__pO&& (this AS _INTEGER64, p_rectangle AS _INTEGER64)
     DIM l_rectangle AS _INTEGER64
     l_rectangle = p_rectangle
-    jdis = ScrollCurrentSelectionForm__m_init_2__hOU((this), (l_rectangle), jgetf_TEMP_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        PreGameScrollSelectionForm__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ScrollCurrentSelectionForm__m_init_2__hOU((this), (l_rectangle), jgetf_TEMP_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            PreGameScrollSelectionForm__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     PreGameScrollSelectionForm__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

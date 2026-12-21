@@ -36,17 +36,17 @@ FUNCTION ImageIconUnique__init_2&& (this AS _INTEGER64, p_bufferedImage AS _INTE
     DIM l_index AS _INTEGER64
     l_bufferedImage = p_bufferedImage
     l_index = p_index
-    jdis = ImageIcon__init_1((this), (l_bufferedImage))
-    IF (jexc <> 0) THEN
-        ImageIconUnique__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageIconUnique__initFields((this))
-    jdis = jm_setId_1__hI((this), (l_index))
-    IF (jexc <> 0) THEN
-        ImageIconUnique__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageIcon__init_1((this), (l_bufferedImage))
+        IF (jexc <> 0) THEN
+            ImageIconUnique__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageIconUnique__initFields((this))
+        jdis = jm_setId_1__hI((this), (l_index))
+        IF (jexc <> 0) THEN
+            ImageIconUnique__init_2 = 0
+            EXIT FUNCTION
+        END IF
     ImageIconUnique__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,15 +63,15 @@ FUNCTION ImageIconUnique__new_2&& (p_bufferedImage AS _INTEGER64, p_index AS _IN
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageIconUnique__m_getId_0&& (this AS _INTEGER64)
-    ImageIconUnique__m_getId_0 = ImageIconUnique__uget_id((this))
-    EXIT FUNCTION
+        ImageIconUnique__m_getId_0 = ImageIconUnique__uget_id((this))
+        EXIT FUNCTION
     ImageIconUnique__m_getId_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageIconUnique__m_setId_1__pI&& (this AS _INTEGER64, p_id AS _INTEGER64)
     DIM l_id AS _INTEGER64
     l_id = p_id
-    jdis = ImageIconUnique__uset_id((this), (l_id))
+        jdis = ImageIconUnique__uset_id((this), (l_id))
     ImageIconUnique__m_setId_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

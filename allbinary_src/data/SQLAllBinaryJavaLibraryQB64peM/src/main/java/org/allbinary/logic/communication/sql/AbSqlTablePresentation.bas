@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION AbSqlTablePresentation__init_1&& (this AS _INTEGER64, p_databaseConnectionInfoInterface AS _INTEGER64)
     DIM l_databaseConnectionInfoInterface AS _INTEGER64
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
-    jdis = AbSqlBasic__init_1((this), (l_databaseConnectionInfoInterface))
-    IF (jexc <> 0) THEN
-        AbSqlTablePresentation__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbSqlTablePresentation__initFields((this))
+        jdis = AbSqlBasic__init_1((this), (l_databaseConnectionInfoInterface))
+        IF (jexc <> 0) THEN
+            AbSqlTablePresentation__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbSqlTablePresentation__initFields((this))
     AbSqlTablePresentation__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

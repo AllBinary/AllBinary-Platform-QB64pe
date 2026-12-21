@@ -73,45 +73,45 @@ FUNCTION BasicWeightShippingModule__m_getCost_1__pO&& (this AS _INTEGER64, p_ord
     DIM l_basket AS _INTEGER64
     DIM l_money AS _INTEGER64
     l_order = p_order
-    l_basket = jm_getBasket_0((l_order))
-    IF (jexc <> 0) THEN
-        BasicWeightShippingModule__m_getCost_1__pO = 0
+        l_basket = jm_getBasket_0((l_order))
+        IF (jexc <> 0) THEN
+            BasicWeightShippingModule__m_getCost_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        l_money = Money__new_0
+        IF (jexc <> 0) THEN
+            BasicWeightShippingModule__m_getCost_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_money), jm_getTotalWeight_0((l_basket)))
+        IF (jexc <> 0) THEN
+            BasicWeightShippingModule__m_getCost_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_multiply_1__hI((l_money), 1)
+        IF (jexc <> 0) THEN
+            BasicWeightShippingModule__m_getCost_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hS((l_money), jr_str("3.50"))
+        IF (jexc <> 0) THEN
+            BasicWeightShippingModule__m_getCost_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        BasicWeightShippingModule__m_getCost_1__pO = l_money
         EXIT FUNCTION
-    END IF
-    l_money = Money__new_0
-    IF (jexc <> 0) THEN
-        BasicWeightShippingModule__m_getCost_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_money), jm_getTotalWeight_0((l_basket)))
-    IF (jexc <> 0) THEN
-        BasicWeightShippingModule__m_getCost_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_multiply_1__hI((l_money), 1)
-    IF (jexc <> 0) THEN
-        BasicWeightShippingModule__m_getCost_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hS((l_money), jr_str("3.50"))
-    IF (jexc <> 0) THEN
-        BasicWeightShippingModule__m_getCost_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    BasicWeightShippingModule__m_getCost_1__pO = l_money
-    EXIT FUNCTION
     BasicWeightShippingModule__m_getCost_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeightShippingModule__m_getDescription_0&& (this AS _INTEGER64)
-    BasicWeightShippingModule__m_getDescription_0 = BasicWeightShippingModule__uget_description((this))
-    EXIT FUNCTION
+        BasicWeightShippingModule__m_getDescription_0 = BasicWeightShippingModule__uget_description((this))
+        EXIT FUNCTION
     BasicWeightShippingModule__m_getDescription_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicWeightShippingModule__m_getName_0&& (this AS _INTEGER64)
-    BasicWeightShippingModule__m_getName_0 = BasicWeightShippingModule__uget_name((this))
-    EXIT FUNCTION
+        BasicWeightShippingModule__m_getName_0 = BasicWeightShippingModule__uget_name((this))
+        EXIT FUNCTION
     BasicWeightShippingModule__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -42,8 +42,8 @@ FUNCTION VehicleProperties__init_2&& (this AS _INTEGER64, p_velocityProperties A
         EXIT FUNCTION
     END IF
     jdis = VehicleProperties__initFields((this))
-    jdis = VehicleProperties__uset_velocityProperties((this), (l_velocityProperties))
-    jdis = VehicleProperties__uset_vehicleFrictionProperties((this), (l_vehicleFrictionProperties))
+        jdis = VehicleProperties__uset_velocityProperties((this), (l_velocityProperties))
+        jdis = VehicleProperties__uset_vehicleFrictionProperties((this), (l_vehicleFrictionProperties))
     VehicleProperties__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -60,21 +60,21 @@ FUNCTION VehicleProperties__new_2&& (p_velocityProperties AS _INTEGER64, p_vehic
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleProperties__m_getVehicleFrictionProperties_0&& (this AS _INTEGER64)
-    VehicleProperties__m_getVehicleFrictionProperties_0 = VehicleProperties__uget_vehicleFrictionProperties((this))
-    EXIT FUNCTION
+        VehicleProperties__m_getVehicleFrictionProperties_0 = VehicleProperties__uget_vehicleFrictionProperties((this))
+        EXIT FUNCTION
     VehicleProperties__m_getVehicleFrictionProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleProperties__m_setVehicleFrictionProperties_1__pO&& (this AS _INTEGER64, p_vehicleFrictionProperties AS _INTEGER64)
     DIM l_vehicleFrictionProperties AS _INTEGER64
     l_vehicleFrictionProperties = p_vehicleFrictionProperties
-    jdis = VehicleProperties__uset_vehicleFrictionProperties((this), (l_vehicleFrictionProperties))
+        jdis = VehicleProperties__uset_vehicleFrictionProperties((this), (l_vehicleFrictionProperties))
     VehicleProperties__m_setVehicleFrictionProperties_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VehicleProperties__m_getVelocityProperties_0&& (this AS _INTEGER64)
-    VehicleProperties__m_getVelocityProperties_0 = VehicleProperties__uget_velocityProperties((this))
-    EXIT FUNCTION
+        VehicleProperties__m_getVelocityProperties_0 = VehicleProperties__uget_velocityProperties((this))
+        EXIT FUNCTION
     VehicleProperties__m_getVelocityProperties_0 = 0
     EXIT FUNCTION
 END FUNCTION

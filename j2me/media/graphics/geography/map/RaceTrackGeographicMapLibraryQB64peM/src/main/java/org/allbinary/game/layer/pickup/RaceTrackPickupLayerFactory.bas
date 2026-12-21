@@ -52,8 +52,8 @@ FUNCTION RaceTrackPickupLayerFactory__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RaceTrackPickupLayerFactory__m_getInstance_0&& (this AS _INTEGER64)
-    RaceTrackPickupLayerFactory__m_getInstance_0 = RaceTrackPickupLayer__new_0
-    EXIT FUNCTION
+        RaceTrackPickupLayerFactory__m_getInstance_0 = RaceTrackPickupLayer__new_0
+        EXIT FUNCTION
     RaceTrackPickupLayerFactory__m_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

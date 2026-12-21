@@ -66,8 +66,8 @@ FUNCTION ServiceClientInformationInterfaceFactory__new_0&&
 END FUNCTION
 FUNCTION ServiceClientInformationInterfaceFactory__s_getInstance_0&&
     jdis = ServiceClientInformationInterfaceFactory__clinit
-    ServiceClientInformationInterfaceFactory__s_getInstance_0 = ServiceClientInformationInterfaceFactory__sget_instance
-    EXIT FUNCTION
+        ServiceClientInformationInterfaceFactory__s_getInstance_0 = ServiceClientInformationInterfaceFactory__sget_instance
+        EXIT FUNCTION
     ServiceClientInformationInterfaceFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

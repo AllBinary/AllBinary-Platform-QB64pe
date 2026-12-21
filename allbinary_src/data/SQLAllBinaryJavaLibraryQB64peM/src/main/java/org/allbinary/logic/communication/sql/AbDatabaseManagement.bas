@@ -126,12 +126,12 @@ END FUNCTION
 FUNCTION AbDatabaseManagement__init_1&& (this AS _INTEGER64, p_databaseConnectionInfoInterface AS _INTEGER64)
     DIM l_databaseConnectionInfoInterface AS _INTEGER64
     l_databaseConnectionInfoInterface = p_databaseConnectionInfoInterface
-    jdis = AbSqlBean__init_1((this), (l_databaseConnectionInfoInterface))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbDatabaseManagement__initFields((this))
+        jdis = AbSqlBean__init_1((this), (l_databaseConnectionInfoInterface))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbDatabaseManagement__initFields((this))
     AbDatabaseManagement__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -150,12 +150,12 @@ END FUNCTION
 FUNCTION AbDatabaseManagement__init_b_1&& (this AS _INTEGER64, p_connectionInfo AS _INTEGER64)
     DIM l_connectionInfo AS _INTEGER64
     l_connectionInfo = p_connectionInfo
-    jdis = AbSqlBean__init_1((this), (l_connectionInfo))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbDatabaseManagement__initFields((this))
+        jdis = AbSqlBean__init_1((this), (l_connectionInfo))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbDatabaseManagement__initFields((this))
     AbDatabaseManagement__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -174,30 +174,30 @@ END FUNCTION
 FUNCTION AbDatabaseManagement__m_getHostName_0&& (this AS _INTEGER64)
     DIM l_addr AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_addr = InetAddress__s_getLocalHost_0
-        IF (jexc <> 0) THEN
+        DO
+            l_addr = InetAddress__s_getLocalHost_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            AbDatabaseManagement__m_getHostName_0 = jm_getHostName_0((l_addr))
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil((this)), AbDatabaseManagement__uget_FAILED((this)), (this), AbDatabaseManagement__uget_GET_HOST_NAME((this)), (l_e))
+            IF (jexc <> 0) THEN
+                AbDatabaseManagement__m_getHostName_0 = 0
+                EXIT FUNCTION
+            END IF
+            AbDatabaseManagement__m_getHostName_0 = 0
+            EXIT FUNCTION
         END IF
-        AbDatabaseManagement__m_getHostName_0 = jm_getHostName_0((l_addr))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil((this)), AbDatabaseManagement__uget_FAILED((this)), (this), AbDatabaseManagement__uget_GET_HOST_NAME((this)), (l_e))
         IF (jexc <> 0) THEN
             AbDatabaseManagement__m_getHostName_0 = 0
             EXIT FUNCTION
         END IF
-        AbDatabaseManagement__m_getHostName_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_getHostName_0 = 0
-        EXIT FUNCTION
-    END IF
     AbDatabaseManagement__m_getHostName_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -212,78 +212,78 @@ FUNCTION AbDatabaseManagement__m_addDbUser_4__pSSSS&& (this AS _INTEGER64, p_hos
     l_db = p_db
     l_userName = p_userName
     l_password = p_password
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_GRANT_ALL((this)))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_db))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_DOT_STAR((this)))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_TO((this)))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_userName))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_hostName))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_IDENTIFIED_BY((this)))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), (l_password))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_WITH_GRANT_OPTION((this)))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        l_sqlStatement = jm_toString_0((l_stringBuffer))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), (l_sqlStatement))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps((this))))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AbSqlBean__m_executeSQLStatement_1__hS((this), (l_sqlStatement))
+        IF (jexc <> 0) THEN
+            AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
+            EXIT FUNCTION
+        END IF
+        AbDatabaseManagement__m_addDbUser_4__pSSSS = 1
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_GRANT_ALL((this)))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_db))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_DOT_STAR((this)))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_TO((this)))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_userName))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_hostName))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_IDENTIFIED_BY((this)))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), (l_password))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), AbDatabaseManagement__uget_WITH_GRANT_OPTION((this)))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    l_sqlStatement = jm_toString_0((l_stringBuffer))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), (l_sqlStatement))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps((this))))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AbSqlBean__m_executeSQLStatement_1__hS((this), (l_sqlStatement))
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
-        EXIT FUNCTION
-    END IF
-    AbDatabaseManagement__m_addDbUser_4__pSSSS = 1
-    EXIT FUNCTION
     AbDatabaseManagement__m_addDbUser_4__pSSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -296,40 +296,40 @@ FUNCTION AbDatabaseManagement__m_addDbUser_3__pSSS&& (this AS _INTEGER64, p_db A
     l_db = p_db
     l_userName = p_userName
     l_password = p_password
-    DO
-        jdis = jm_addDbUser_4__hSSSS((this), AbDatabaseManagement__uget_AT_LOCALHOST((this)), (l_db), (l_userName), (l_password))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_hostName = jm_getHostName_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_hostName <> 0) THEN
-            jdis = jm_addDbUser_4__hSSSS((this), (l_hostName), (l_db), (l_userName), (l_password))
+        DO
+            jdis = jm_addDbUser_4__hSSSS((this), AbDatabaseManagement__uget_AT_LOCALHOST((this)), (l_db), (l_userName), (l_password))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
+            l_hostName = jm_getHostName_0((this))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_hostName <> 0) THEN
+                jdis = jm_addDbUser_4__hSSSS((this), (l_hostName), (l_db), (l_userName), (l_password))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            AbDatabaseManagement__m_addDbUser_3__pSSS = 1
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil((this)), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_USER((this)), (l_userName)), (this), AbDatabaseManagement__uget_METHOD_ADD_USER((this)), (l_e))
+            IF (jexc <> 0) THEN
+                AbDatabaseManagement__m_addDbUser_3__pSSS = 0
+                EXIT FUNCTION
+            END IF
+            AbDatabaseManagement__m_addDbUser_3__pSSS = 0
+            EXIT FUNCTION
         END IF
-        AbDatabaseManagement__m_addDbUser_3__pSSS = 1
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil((this)), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_USER((this)), (l_userName)), (this), AbDatabaseManagement__uget_METHOD_ADD_USER((this)), (l_e))
         IF (jexc <> 0) THEN
             AbDatabaseManagement__m_addDbUser_3__pSSS = 0
             EXIT FUNCTION
         END IF
-        AbDatabaseManagement__m_addDbUser_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDbUser_3__pSSS = 0
-        EXIT FUNCTION
-    END IF
     AbDatabaseManagement__m_addDbUser_3__pSSS = 0
     EXIT FUNCTION
 END FUNCTION
@@ -338,39 +338,39 @@ FUNCTION AbDatabaseManagement__m_addDb_1__pS&& (this AS _INTEGER64, p_db AS _INT
     DIM l_sqlStatement AS _INTEGER64
     DIM l_e AS _INTEGER64
     l_db = p_db
-    DO
-        l_sqlStatement = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings((this))), (l_db))
-        jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), (l_sqlStatement))
-        IF (jexc <> 0) THEN
+        DO
+            l_sqlStatement = jr_concat(jgetf_CREATE_DATABASE(AbDatabaseManagement__uget_sqlStrings((this))), (l_db))
+            jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), (l_sqlStatement))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps((this))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = AbSqlBean__m_executeSQLStatement_1__hS((this), (l_sqlStatement))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            AbDatabaseManagement__m_addDb_1__pS = 1
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil((this)), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_DATABASE((this)), (l_db)), (this), AbDatabaseManagement__uget_METHOD_ADD_DB((this)), (l_e))
+            IF (jexc <> 0) THEN
+                AbDatabaseManagement__m_addDb_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            AbDatabaseManagement__m_addDb_1__pS = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_append_1__hS(AbDatabaseManagement__uget_sqlCommandLog((this)), jgetf_NEW_LINE(AbDatabaseManagement__uget_commonSeps((this))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = AbSqlBean__m_executeSQLStatement_1__hS((this), (l_sqlStatement))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        AbDatabaseManagement__m_addDb_1__pS = 1
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(AbDatabaseManagement__uget_logUtil((this)), jr_concat(AbDatabaseManagement__uget_UNABLE_TO_CREATE_DATABASE((this)), (l_db)), (this), AbDatabaseManagement__uget_METHOD_ADD_DB((this)), (l_e))
         IF (jexc <> 0) THEN
             AbDatabaseManagement__m_addDb_1__pS = 0
             EXIT FUNCTION
         END IF
-        AbDatabaseManagement__m_addDb_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AbDatabaseManagement__m_addDb_1__pS = 0
-        EXIT FUNCTION
-    END IF
     AbDatabaseManagement__m_addDb_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

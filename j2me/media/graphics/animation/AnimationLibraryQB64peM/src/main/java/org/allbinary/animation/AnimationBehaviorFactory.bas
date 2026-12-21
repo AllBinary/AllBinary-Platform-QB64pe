@@ -66,14 +66,14 @@ FUNCTION AnimationBehaviorFactory__new_0&&
 END FUNCTION
 FUNCTION AnimationBehaviorFactory__s_getInstance_0&&
     jdis = AnimationBehaviorFactory__clinit
-    AnimationBehaviorFactory__s_getInstance_0 = AnimationBehaviorFactory__sget_instance
-    EXIT FUNCTION
+        AnimationBehaviorFactory__s_getInstance_0 = AnimationBehaviorFactory__sget_instance
+        EXIT FUNCTION
     AnimationBehaviorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AnimationBehaviorFactory__m_getOrCreateInstance_0&& (this AS _INTEGER64)
-    AnimationBehaviorFactory__m_getOrCreateInstance_0 = AnimationBehavior__s_getInstance_0
-    EXIT FUNCTION
+        AnimationBehaviorFactory__m_getOrCreateInstance_0 = AnimationBehavior__s_getInstance_0
+        EXIT FUNCTION
     AnimationBehaviorFactory__m_getOrCreateInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

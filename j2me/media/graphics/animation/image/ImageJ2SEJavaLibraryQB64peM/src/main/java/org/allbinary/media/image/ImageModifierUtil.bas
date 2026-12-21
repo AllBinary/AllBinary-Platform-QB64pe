@@ -77,8 +77,8 @@ FUNCTION ImageModifierUtil__new_0&&
 END FUNCTION
 FUNCTION ImageModifierUtil__s_getInstanceOrCreate_0&&
     jdis = ImageModifierUtil__clinit
-    ImageModifierUtil__s_getInstanceOrCreate_0 = ImageModifierUtil__sget_instance
-    EXIT FUNCTION
+        ImageModifierUtil__s_getInstanceOrCreate_0 = ImageModifierUtil__sget_instance
+        EXIT FUNCTION
     ImageModifierUtil__s_getInstanceOrCreate_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -106,96 +106,98 @@ FUNCTION ImageModifierUtil__m_setColor_4__pOOIO&& (this AS _INTEGER64, p_unusedO
     DIM l_gx AS _INTEGER64
     DIM l_bx AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N72282 AS _INTEGER64
+    DIM jfirst_N72309 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N72290 AS _INTEGER64
+    DIM jfirst_N72317 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    l_newBufferedImage = jm_getBufferedImage_1__hO(ImageModifierUtil__uget_imageUtil((this)), (l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
-    l_r = jgetf_red((l_basicColor))
-    l_g = jgetf_green((l_basicColor))
-    l_b = jgetf_blue((l_basicColor))
-    l_width = jm_getWidth_0((l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
-    l_height = jm_getHeight_0((l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
-    l_colorModel = 0
-    l_dataElements = 0
-    l_ax = 0
-    l_rx = 0
-    l_gx = 0
-    l_bx = 0
-    l_index = 0
-    jfirst_N72282 = -1
-    DO
-        IF (NOT jfirst_N72282) THEN
-            l_index = ji((l_index + 1))
+        l_newBufferedImage = jm_getBufferedImage_1__hO(ImageModifierUtil__uget_imageUtil((this)), (l_image))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO = 0
+            EXIT FUNCTION
         END IF
-        jfirst_N72282 = 0
-        IF (NOT (l_index < l_width)) THEN
-            EXIT DO
+        l_r = jgetf_red((l_basicColor))
+        l_g = jgetf_green((l_basicColor))
+        l_b = jgetf_blue((l_basicColor))
+        l_width = jm_getWidth_0((l_image))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO = 0
+            EXIT FUNCTION
         END IF
-        l_index2 = 0
-        jfirst_N72290 = -1
-        DO
-            IF (NOT jfirst_N72290) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N72290 = 0
-            IF (NOT (l_index2 < l_height)) THEN
-                EXIT DO
-            END IF
-            l_colorModel = jm_getColorModel_0((l_newBufferedImage))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_dataElements = jm_getDataElements_3__hIIN(jm_getRaster_0((l_newBufferedImage)), (l_index), (l_index2), 0)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_ax = jm_getAlpha_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_rx = jm_getRed_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_gx = jm_getGreen_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_bx = jm_getBlue_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (((l_rx <> 0) _ORELSE (l_gx <> 0)) _ORELSE (l_bx <> 0)) THEN
-                jdis = jm_setRGB_3__hIII((l_newBufferedImage), (l_index), (l_index2), (((((((jishl((l_ax), 24)) OR (jishl((l_r), 16)))) OR (jishl((l_g), 8)))) OR (l_b))))
+        l_height = jm_getHeight_0((l_image))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setColor_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
+        l_colorModel = 0
+        l_dataElements = 0
+        l_ax = 0
+        l_rx = 0
+        l_gx = 0
+        l_bx = 0
+        
+            l_index = 0
+            jfirst_N72309 = -1
+            DO
+                IF (NOT jfirst_N72309) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N72309 = 0
+                IF (NOT (l_index < l_width)) THEN
+                    EXIT DO
+                END IF
+            
+                l_index2 = 0
+                jfirst_N72317 = -1
+                DO
+                    IF (NOT jfirst_N72317) THEN
+                        l_index2 = ji((l_index2 + 1))
+                    END IF
+                    jfirst_N72317 = 0
+                    IF (NOT (l_index2 < l_height)) THEN
+                        EXIT DO
+                    END IF
+                l_colorModel = jm_getColorModel_0((l_newBufferedImage))
                 IF (jexc <> 0) THEN
                     EXIT DO
                 END IF
+                l_dataElements = jm_getDataElements_3__hIIN(jm_getRaster_0((l_newBufferedImage)), (l_index), (l_index2), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_ax = jm_getAlpha_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_rx = jm_getRed_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_gx = jm_getGreen_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_bx = jm_getBlue_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (((l_rx <> 0) _ORELSE (l_gx <> 0)) _ORELSE (l_bx <> 0)) THEN
+                    jdis = jm_setRGB_3__hIII((l_newBufferedImage), (l_index), (l_index2), ((((jishl((l_ax), 24)) OR (jishl((l_r), 16))) OR (jishl((l_g), 8))) OR (l_b)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
             END IF
-        LOOP
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageModifierUtil__m_setColor_4__pOOIO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
     ImageModifierUtil__m_setColor_4__pOOIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -218,98 +220,100 @@ FUNCTION ImageModifierUtil__m_changeColor_4__pOOIO&& (this AS _INTEGER64, p_unus
     DIM l_gx AS _INTEGER64
     DIM l_bx AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N73576 AS _INTEGER64
+    DIM jfirst_N73603 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N73584 AS _INTEGER64
+    DIM jfirst_N73611 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_basicColor = p_basicColor
-    l_newBufferedImage = jm_getBufferedImage_1__hO(ImageModifierUtil__uget_imageUtil((this)), (l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_changeColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
-    l_MAX = jd(255.0#)
-    l_r = jd2f(jd((jf((jd2f(jl2d(jgetf_red((l_basicColor)))))) / jf((l_MAX)))))
-    l_g = jd2f(jd((jf((jd2f(jl2d(jgetf_green((l_basicColor)))))) / jf((l_MAX)))))
-    l_b = jd2f(jd((jf((jd2f(jl2d(jgetf_blue((l_basicColor)))))) / jf((l_MAX)))))
-    l_width = jm_getWidth_0((l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_changeColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
-    l_height = jm_getHeight_0((l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_changeColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
-    l_colorModel = 0
-    l_dataElements = 0
-    l_ax = 0
-    l_rx = 0
-    l_gx = 0
-    l_bx = 0
-    l_index = 0
-    jfirst_N73576 = -1
-    DO
-        IF (NOT jfirst_N73576) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N73576 = 0
-        IF (NOT (l_index < l_width)) THEN
-            EXIT DO
-        END IF
-        l_index2 = 0
-        jfirst_N73584 = -1
-        DO
-            IF (NOT jfirst_N73584) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N73584 = 0
-            IF (NOT (l_index2 < l_height)) THEN
-                EXIT DO
-            END IF
-            l_colorModel = jm_getColorModel_0((l_newBufferedImage))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_dataElements = jm_getDataElements_3__hIIN(jm_getRaster_0((l_newBufferedImage)), (l_index), (l_index2), 0)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_ax = jm_getAlpha_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_rx = jm_getRed_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_gx = jm_getGreen_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_bx = jm_getBlue_1__hO((l_colorModel), (l_dataElements))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_rx = jr_d2i(jd2f(jd((jf((l_rx)) * jf((l_r))))))
-            l_gx = jr_d2i(jd2f(jd((jf((l_gx)) * jf((l_g))))))
-            l_bx = jr_d2i(jd2f(jd((jf((l_bx)) * jf((l_b))))))
-            jdis = jm_setRGB_3__hIII((l_newBufferedImage), (l_index), (l_index2), (((((((jishl((l_ax), 24)) OR (jishl((l_rx), 16)))) OR (jishl((l_gx), 8)))) OR (l_bx))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
+        l_newBufferedImage = jm_getBufferedImage_1__hO(ImageModifierUtil__uget_imageUtil((this)), (l_image))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageModifierUtil__m_changeColor_4__pOOIO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_changeColor_4__pOOIO = 0
-        EXIT FUNCTION
-    END IF
+        l_MAX = jd(255.0#)
+        l_r = jd2f(jd((jf((jd2f(jl2d(jgetf_red((l_basicColor)))))) / jf((l_MAX)))))
+        l_g = jd2f(jd((jf((jd2f(jl2d(jgetf_green((l_basicColor)))))) / jf((l_MAX)))))
+        l_b = jd2f(jd((jf((jd2f(jl2d(jgetf_blue((l_basicColor)))))) / jf((l_MAX)))))
+        l_width = jm_getWidth_0((l_image))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
+        l_height = jm_getHeight_0((l_image))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
+        l_colorModel = 0
+        l_dataElements = 0
+        l_ax = 0
+        l_rx = 0
+        l_gx = 0
+        l_bx = 0
+        
+            l_index = 0
+            jfirst_N73603 = -1
+            DO
+                IF (NOT jfirst_N73603) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N73603 = 0
+                IF (NOT (l_index < l_width)) THEN
+                    EXIT DO
+                END IF
+            
+                l_index2 = 0
+                jfirst_N73611 = -1
+                DO
+                    IF (NOT jfirst_N73611) THEN
+                        l_index2 = ji((l_index2 + 1))
+                    END IF
+                    jfirst_N73611 = 0
+                    IF (NOT (l_index2 < l_height)) THEN
+                        EXIT DO
+                    END IF
+                l_colorModel = jm_getColorModel_0((l_newBufferedImage))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_dataElements = jm_getDataElements_3__hIIN(jm_getRaster_0((l_newBufferedImage)), (l_index), (l_index2), 0)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_ax = jm_getAlpha_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_rx = jm_getRed_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_gx = jm_getGreen_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_bx = jm_getBlue_1__hO((l_colorModel), (l_dataElements))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_rx = jr_d2i(jd2f(jd((jf((l_rx)) * jf((l_r))))))
+                l_gx = jr_d2i(jd2f(jd((jf((l_gx)) * jf((l_g))))))
+                l_bx = jr_d2i(jd2f(jd((jf((l_bx)) * jf((l_b))))))
+                jdis = jm_setRGB_3__hIII((l_newBufferedImage), (l_index), (l_index2), ((((jishl((l_ax), 24)) OR (jishl((l_rx), 16))) OR (jishl((l_gx), 8))) OR (l_bx)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_changeColor_4__pOOIO = 0
+            EXIT FUNCTION
+        END IF
     ImageModifierUtil__m_changeColor_4__pOOIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -324,75 +328,77 @@ FUNCTION ImageModifierUtil__m_setAlpha_4__pOOII&& (this AS _INTEGER64, p_unusedO
     DIM l_height AS _INTEGER64
     DIM l_raster AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N74573 AS _INTEGER64
+    DIM jfirst_N74600 AS _INTEGER64
     DIM l_index2 AS _INTEGER64
-    DIM jfirst_N74581 AS _INTEGER64
+    DIM jfirst_N74608 AS _INTEGER64
     l_unusedOriginalImage = p_unusedOriginalImage
     l_image = p_image
     l_imageIndex = p_imageIndex
     l_alphaInt = p_alphaInt
-    l_alpha = jr_i8((l_alphaInt))
-    l_newBufferedImage = jm_getBufferedImage_1__hO(ImageModifierUtil__uget_imageUtil((this)), (l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setAlpha_4__pOOII = 0
-        EXIT FUNCTION
-    END IF
-    l_width = jm_getWidth_0((l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setAlpha_4__pOOII = 0
-        EXIT FUNCTION
-    END IF
-    l_height = jm_getHeight_0((l_image))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setAlpha_4__pOOII = 0
-        EXIT FUNCTION
-    END IF
-    l_raster = jm_getAlphaRaster_0((l_newBufferedImage))
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setAlpha_4__pOOII = 0
-        EXIT FUNCTION
-    END IF
-    l_index = 0
-    jfirst_N74573 = -1
-    DO
-        IF (NOT jfirst_N74573) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N74573 = 0
-        IF (NOT (l_index < l_width)) THEN
-            EXIT DO
-        END IF
-        l_index2 = 0
-        jfirst_N74581 = -1
-        DO
-            IF (NOT jfirst_N74581) THEN
-                l_index2 = ji((l_index2 + 1))
-            END IF
-            jfirst_N74581 = 0
-            IF (NOT (l_index2 < l_height)) THEN
-                EXIT DO
-            END IF
-            jdis = jm_getPixel_3__hIIA((l_raster), (l_index), (l_index2), ImageModifierUtil__uget_colorArray((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset(ImageModifierUtil__uget_colorArray((this)), 0, ((l_alpha AND jr_aget(ImageModifierUtil__uget_colorArray((this)), 0))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_setPixel_3__hIIA((l_raster), (l_index), (l_index2), ImageModifierUtil__uget_colorArray((this)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
+        l_alpha = jr_i8((l_alphaInt))
+        l_newBufferedImage = jm_getBufferedImage_1__hO(ImageModifierUtil__uget_imageUtil((this)), (l_image))
         IF (jexc <> 0) THEN
-            EXIT DO
+            ImageModifierUtil__m_setAlpha_4__pOOII = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_setAlpha_4__pOOII = 0
-        EXIT FUNCTION
-    END IF
+        l_width = jm_getWidth_0((l_image))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlpha_4__pOOII = 0
+            EXIT FUNCTION
+        END IF
+        l_height = jm_getHeight_0((l_image))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlpha_4__pOOII = 0
+            EXIT FUNCTION
+        END IF
+        l_raster = jm_getAlphaRaster_0((l_newBufferedImage))
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlpha_4__pOOII = 0
+            EXIT FUNCTION
+        END IF
+        
+            l_index = 0
+            jfirst_N74600 = -1
+            DO
+                IF (NOT jfirst_N74600) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N74600 = 0
+                IF (NOT (l_index < l_width)) THEN
+                    EXIT DO
+                END IF
+            
+                l_index2 = 0
+                jfirst_N74608 = -1
+                DO
+                    IF (NOT jfirst_N74608) THEN
+                        l_index2 = ji((l_index2 + 1))
+                    END IF
+                    jfirst_N74608 = 0
+                    IF (NOT (l_index2 < l_height)) THEN
+                        EXIT DO
+                    END IF
+                jdis = jm_getPixel_3__hIIA((l_raster), (l_index), (l_index2), ImageModifierUtil__uget_colorArray((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset(ImageModifierUtil__uget_colorArray((this)), 0, (l_alpha AND jr_aget(ImageModifierUtil__uget_colorArray((this)), 0)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_setPixel_3__hIIA((l_raster), (l_index), (l_index2), ImageModifierUtil__uget_colorArray((this)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_setAlpha_4__pOOII = 0
+            EXIT FUNCTION
+        END IF
     ImageModifierUtil__m_setAlpha_4__pOOII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -402,72 +408,73 @@ FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_origi
     DIM l_size AS _INTEGER64
     DIM l_originalImage AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N75156 AS _INTEGER64
+    DIM jfirst_N75183 AS _INTEGER64
     DIM l_image AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
     l_originalImageArray = p_originalImageArray
-    DO
-        l_newImageArray = jr_newArray(jr_alen((l_originalImageArray)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_size = jr_alen((l_newImageArray))
-        l_originalImage = 0
-        l_index = 0
-        jfirst_N75156 = -1
         DO
-            IF (NOT jfirst_N75156) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N75156 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_originalImage = jr_aget((l_originalImageArray), (l_index))
+            l_newImageArray = jr_newArray(jr_alen((l_originalImageArray)))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0, jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
+            l_size = jr_alen((l_newImageArray))
+            l_originalImage = 0
+            
+                l_index = 0
+                jfirst_N75183 = -1
+                DO
+                    IF (NOT jfirst_N75183) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N75183 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_originalImage = jr_aget((l_originalImageArray), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_image = jm_createImageWH_2__hII(ImageCreationUtil__s_getInstance_0, jm_getWidth_0((l_originalImage)), jm_getHeight_0((l_originalImage)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_drawImage_4__hOIII(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, Anchor__sget_TOP_LEFT)
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jr_aset((l_newImageArray), (l_index), (l_image))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                LOOP
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            jdis = jm_drawImage_4__hOIII(jm_getGraphics_0((l_image)), (l_originalImage), 0, 0, Anchor__sget_TOP_LEFT)
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jr_aset((l_newImageArray), (l_index), (l_image))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        LOOP
-        IF (jexc <> 0) THEN
+            ImageModifierUtil__m_getImageArray_1__pA = l_newImageArray
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                ImageModifierUtil__m_getImageArray_1__pA = 0
+                EXIT FUNCTION
+            END IF
+            jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getImageArray"), (l_e))
+            IF (jexc <> 0) THEN
+                ImageModifierUtil__m_getImageArray_1__pA = 0
+                EXIT FUNCTION
+            END IF
+            ImageModifierUtil__m_getImageArray_1__pA = l_originalImageArray
+            EXIT FUNCTION
         END IF
-        ImageModifierUtil__m_getImageArray_1__pA = l_newImageArray
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             ImageModifierUtil__m_getImageArray_1__pA = 0
             EXIT FUNCTION
         END IF
-        jdis = PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION((l_commonStrings)), (this), jr_str("getImageArray"), (l_e))
-        IF (jexc <> 0) THEN
-            ImageModifierUtil__m_getImageArray_1__pA = 0
-            EXIT FUNCTION
-        END IF
-        ImageModifierUtil__m_getImageArray_1__pA = l_originalImageArray
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        ImageModifierUtil__m_getImageArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
     ImageModifierUtil__m_getImageArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

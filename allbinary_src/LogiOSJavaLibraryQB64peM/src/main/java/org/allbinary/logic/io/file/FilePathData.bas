@@ -56,8 +56,8 @@ FUNCTION FilePathData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FilePathData__s_getInstance_0&&
     jdis = FilePathData__clinit
-    FilePathData__s_getInstance_0 = FilePathData__sget_instance
-    EXIT FUNCTION
+        FilePathData__s_getInstance_0 = FilePathData__sget_instance
+        EXIT FUNCTION
     FilePathData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,9 +68,9 @@ FUNCTION FilePathData__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = FilePathData__initFields((this))
-    IF (File__sget_separatorChar = 92) THEN
-        jdis = FilePathData__uset_PATH_START((this), jr_concat(File__sget_separator, File__sget_separator))
-    END IF
+        IF (File__sget_separatorChar = 92) THEN
+            jdis = FilePathData__uset_PATH_START((this), jr_concat(File__sget_separator, File__sget_separator))
+        END IF
     FilePathData__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

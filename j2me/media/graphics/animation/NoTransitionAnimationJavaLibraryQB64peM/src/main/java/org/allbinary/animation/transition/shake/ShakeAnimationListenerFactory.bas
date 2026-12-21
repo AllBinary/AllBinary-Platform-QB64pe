@@ -53,8 +53,8 @@ FUNCTION ShakeAnimationListenerFactory__new_0&&
 END FUNCTION
 FUNCTION ShakeAnimationListenerFactory__s_getInstance_0&&
     jdis = ShakeAnimationListenerFactory__clinit
-    ShakeAnimationListenerFactory__s_getInstance_0 = NoShakeAnimationListener__new_0
-    EXIT FUNCTION
+        ShakeAnimationListenerFactory__s_getInstance_0 = NoShakeAnimationListener__new_0
+        EXIT FUNCTION
     ShakeAnimationListenerFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

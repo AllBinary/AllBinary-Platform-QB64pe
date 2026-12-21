@@ -28,12 +28,12 @@ FUNCTION InventorySearchLoopInfo__clinit&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InventorySearchLoopInfo__initFields&& (this AS _INTEGER64)
-    jdis = InventorySearchLoopInfo__uset_lastPage((this), ((-1)))
+    jdis = InventorySearchLoopInfo__uset_lastPage((this), (-1))
     IF (jexc <> 0) THEN
         InventorySearchLoopInfo__initFields = 0
         EXIT FUNCTION
     END IF
-    jdis = InventorySearchLoopInfo__uset_currentPage((this), ((-1)))
+    jdis = InventorySearchLoopInfo__uset_currentPage((this), (-1))
     IF (jexc <> 0) THEN
         InventorySearchLoopInfo__initFields = 0
         EXIT FUNCTION
@@ -89,43 +89,43 @@ FUNCTION InventorySearchLoopInfo__new_0&&
 END FUNCTION
 FUNCTION InventorySearchLoopInfo__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        InventorySearchLoopInfo__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            InventorySearchLoopInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), InventorySearchLoopInfo__uget_CURRENT((this)))
+        IF (jexc <> 0) THEN
+            InventorySearchLoopInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), InventorySearchLoopInfo__uget_currentPage((this)))
+        IF (jexc <> 0) THEN
+            InventorySearchLoopInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), InventorySearchLoopInfo__uget_NUM((this)))
+        IF (jexc <> 0) THEN
+            InventorySearchLoopInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), InventorySearchLoopInfo__uget_numberOfResults((this)))
+        IF (jexc <> 0) THEN
+            InventorySearchLoopInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), InventorySearchLoopInfo__uget_LAST((this)))
+        IF (jexc <> 0) THEN
+            InventorySearchLoopInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), InventorySearchLoopInfo__uget_lastPage((this)))
+        IF (jexc <> 0) THEN
+            InventorySearchLoopInfo__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        InventorySearchLoopInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), InventorySearchLoopInfo__uget_CURRENT((this)))
-    IF (jexc <> 0) THEN
-        InventorySearchLoopInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), InventorySearchLoopInfo__uget_currentPage((this)))
-    IF (jexc <> 0) THEN
-        InventorySearchLoopInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), InventorySearchLoopInfo__uget_NUM((this)))
-    IF (jexc <> 0) THEN
-        InventorySearchLoopInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), InventorySearchLoopInfo__uget_numberOfResults((this)))
-    IF (jexc <> 0) THEN
-        InventorySearchLoopInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), InventorySearchLoopInfo__uget_LAST((this)))
-    IF (jexc <> 0) THEN
-        InventorySearchLoopInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), InventorySearchLoopInfo__uget_lastPage((this)))
-    IF (jexc <> 0) THEN
-        InventorySearchLoopInfo__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    InventorySearchLoopInfo__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     InventorySearchLoopInfo__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

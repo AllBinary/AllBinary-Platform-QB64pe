@@ -40,11 +40,11 @@ FUNCTION TimeLastModifiedView__init_1&& (this AS _INTEGER64, p_timeLastModified 
         EXIT FUNCTION
     END IF
     jdis = TimeLastModifiedView__initFields((this))
-    jdis = jm_setTimeLastModified_1__hO((this), (l_timeLastModified))
-    IF (jexc <> 0) THEN
-        TimeLastModifiedView__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTimeLastModified_1__hO((this), (l_timeLastModified))
+        IF (jexc <> 0) THEN
+            TimeLastModifiedView__init_1 = 0
+            EXIT FUNCTION
+        END IF
     TimeLastModifiedView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -69,11 +69,11 @@ FUNCTION TimeLastModifiedView__init_b_1&& (this AS _INTEGER64, p_node AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = TimeLastModifiedView__initFields((this))
-    jdis = jm_setTimeLastModified_1__hO((this), TimeLastModified__new_1(DomNodeHelper__s_getTextNodeValue_1__hO((l_node))))
-    IF (jexc <> 0) THEN
-        TimeLastModifiedView__init_b_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTimeLastModified_1__hO((this), TimeLastModified__new_1(DomNodeHelper__s_getTextNodeValue_1__hO((l_node))))
+        IF (jexc <> 0) THEN
+            TimeLastModifiedView__init_b_1 = 0
+            EXIT FUNCTION
+        END IF
     TimeLastModifiedView__init_b_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,21 +92,21 @@ END FUNCTION
 FUNCTION TimeLastModifiedView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    TimeLastModifiedView__m_toXmlNode_1__pO = ModDomHelper__s_createTextNode_3__hOSS((l_document), jgetf_TIMECREATED(EntryData__s_getInstance_0), jm_toString_0(jm_getTimeLastModified_0((this))))
-    EXIT FUNCTION
+        TimeLastModifiedView__m_toXmlNode_1__pO = ModDomHelper__s_createTextNode_3__hOSS((l_document), jgetf_TIMECREATED(EntryData__s_getInstance_0), jm_toString_0(jm_getTimeLastModified_0((this))))
+        EXIT FUNCTION
     TimeLastModifiedView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeLastModifiedView__m_getTimeLastModified_0&& (this AS _INTEGER64)
-    TimeLastModifiedView__m_getTimeLastModified_0 = TimeLastModifiedView__uget_timeLastModified((this))
-    EXIT FUNCTION
+        TimeLastModifiedView__m_getTimeLastModified_0 = TimeLastModifiedView__uget_timeLastModified((this))
+        EXIT FUNCTION
     TimeLastModifiedView__m_getTimeLastModified_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TimeLastModifiedView__m_setTimeLastModified_1__pO&& (this AS _INTEGER64, p_timeLastModified AS _INTEGER64)
     DIM l_timeLastModified AS _INTEGER64
     l_timeLastModified = p_timeLastModified
-    jdis = TimeLastModifiedView__uset_timeLastModified((this), (l_timeLastModified))
+        jdis = TimeLastModifiedView__uset_timeLastModified((this), (l_timeLastModified))
     TimeLastModifiedView__m_setTimeLastModified_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

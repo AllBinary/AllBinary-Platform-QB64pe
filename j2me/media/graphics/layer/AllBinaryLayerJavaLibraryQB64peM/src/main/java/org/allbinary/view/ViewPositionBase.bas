@@ -50,12 +50,12 @@ FUNCTION ViewPositionBase__init_3&& (this AS _INTEGER64, p_x AS _INTEGER64, p_y 
     l_x = p_x
     l_y = p_y
     l_z = p_z
-    jdis = GPoint__init_3((this), (l_x), (l_y), (l_z))
-    IF (jexc <> 0) THEN
-        ViewPositionBase__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ViewPositionBase__initFields((this))
+        jdis = GPoint__init_3((this), (l_x), (l_y), (l_z))
+        IF (jexc <> 0) THEN
+            ViewPositionBase__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ViewPositionBase__initFields((this))
     ViewPositionBase__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -72,20 +72,20 @@ FUNCTION ViewPositionBase__new_3&& (p_x AS _INTEGER64, p_y AS _INTEGER64, p_z AS
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewPositionBase__m_getX2_0&& (this AS _INTEGER64)
-    ViewPositionBase__m_getX2_0 = jm_getX_0((this))
-    EXIT FUNCTION
+        ViewPositionBase__m_getX2_0 = jm_getX_0((this))
+        EXIT FUNCTION
     ViewPositionBase__m_getX2_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewPositionBase__m_getY2_0&& (this AS _INTEGER64)
-    ViewPositionBase__m_getY2_0 = jm_getY_0((this))
-    EXIT FUNCTION
+        ViewPositionBase__m_getY2_0 = jm_getY_0((this))
+        EXIT FUNCTION
     ViewPositionBase__m_getY2_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ViewPositionBase__m_getZ2_0&& (this AS _INTEGER64)
-    ViewPositionBase__m_getZ2_0 = jm_getZ_0((this))
-    EXIT FUNCTION
+        ViewPositionBase__m_getZ2_0 = jm_getZ_0((this))
+        EXIT FUNCTION
     ViewPositionBase__m_getZ2_0 = 0
     EXIT FUNCTION
 END FUNCTION

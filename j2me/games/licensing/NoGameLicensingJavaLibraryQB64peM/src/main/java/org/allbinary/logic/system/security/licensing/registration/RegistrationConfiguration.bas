@@ -78,8 +78,8 @@ FUNCTION RegistrationConfiguration__new_0&&
 END FUNCTION
 FUNCTION RegistrationConfiguration__s_getInstance_0&&
     jdis = RegistrationConfiguration__clinit
-    RegistrationConfiguration__s_getInstance_0 = RegistrationConfiguration__sget_SINGLETON
-    EXIT FUNCTION
+        RegistrationConfiguration__s_getInstance_0 = RegistrationConfiguration__sget_SINGLETON
+        EXIT FUNCTION
     RegistrationConfiguration__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,21 +92,21 @@ FUNCTION RegistrationConfiguration__m_write_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RegistrationConfiguration__m_toString_0&& (this AS _INTEGER64)
-    RegistrationConfiguration__m_toString_0 = jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0, jr_str("Registration Code: ")), jr_strOf(jm_getRegistrationCode_0((this)))))
-    EXIT FUNCTION
+        RegistrationConfiguration__m_toString_0 = jm_toString_0(jm_append_1(jm_append_1__hS(StringMaker__new_0, jr_str("Registration Code: ")), jr_strOf(jm_getRegistrationCode_0((this)))))
+        EXIT FUNCTION
     RegistrationConfiguration__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RegistrationConfiguration__m_setRegistrationCode_1__pS&& (this AS _INTEGER64, p_registrationCode AS _INTEGER64)
     DIM l_registrationCode AS _INTEGER64
     l_registrationCode = p_registrationCode
-    jdis = RegistrationConfiguration__uset_registrationCode((this), (l_registrationCode))
+        jdis = RegistrationConfiguration__uset_registrationCode((this), (l_registrationCode))
     RegistrationConfiguration__m_setRegistrationCode_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RegistrationConfiguration__m_getRegistrationCode_0&& (this AS _INTEGER64)
-    RegistrationConfiguration__m_getRegistrationCode_0 = RegistrationConfiguration__uget_registrationCode((this))
-    EXIT FUNCTION
+        RegistrationConfiguration__m_getRegistrationCode_0 = RegistrationConfiguration__uget_registrationCode((this))
+        EXIT FUNCTION
     RegistrationConfiguration__m_getRegistrationCode_0 = 0
     EXIT FUNCTION
 END FUNCTION

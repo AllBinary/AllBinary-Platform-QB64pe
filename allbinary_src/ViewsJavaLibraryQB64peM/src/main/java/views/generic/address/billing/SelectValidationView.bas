@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION SelectValidationView__init_1&& (this AS _INTEGER64, p_transformInfoInterface AS _INTEGER64)
     DIM l_transformInfoInterface AS _INTEGER64
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = BillingAddressView__init_1((this), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        SelectValidationView__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SelectValidationView__initFields((this))
+        jdis = BillingAddressView__init_1((this), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            SelectValidationView__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SelectValidationView__initFields((this))
     SelectValidationView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,34 +55,34 @@ FUNCTION SelectValidationView__new_1&& (p_transformInfoInterface AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectValidationView__m_isValid_0&& (this AS _INTEGER64)
-    SelectValidationView__m_isValid_0 = 1
-    EXIT FUNCTION
+        SelectValidationView__m_isValid_0 = 1
+        EXIT FUNCTION
     SelectValidationView__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectValidationView__m_validationInfo_0&& (this AS _INTEGER64)
-    SelectValidationView__m_validationInfo_0 = MESSAGES__sget_CONTACTADMIN
-    EXIT FUNCTION
+        SelectValidationView__m_validationInfo_0 = MESSAGES__sget_CONTACTADMIN
+        EXIT FUNCTION
     SelectValidationView__m_validationInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectValidationView__m_toValidationInfoDoc_0&& (this AS _INTEGER64)
-    SelectValidationView__m_toValidationInfoDoc_0 = 0
-    EXIT FUNCTION
+        SelectValidationView__m_toValidationInfoDoc_0 = 0
+        EXIT FUNCTION
     SelectValidationView__m_toValidationInfoDoc_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectValidationView__m_toValidationInfoNode_1__pO&& (this AS _INTEGER64, p_document AS _INTEGER64)
     DIM l_document AS _INTEGER64
     l_document = p_document
-    SelectValidationView__m_toValidationInfoNode_1__pO = 0
-    EXIT FUNCTION
+        SelectValidationView__m_toValidationInfoNode_1__pO = 0
+        EXIT FUNCTION
     SelectValidationView__m_toValidationInfoNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SelectValidationView__m_getTransformInfoInterface_0&& (this AS _INTEGER64)
-    SelectValidationView__m_getTransformInfoInterface_0 = BillingAddressView__m_getTransformInfoInterface_0((this))
-    EXIT FUNCTION
+        SelectValidationView__m_getTransformInfoInterface_0 = BillingAddressView__m_getTransformInfoInterface_0((this))
+        EXIT FUNCTION
     SelectValidationView__m_getTransformInfoInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION

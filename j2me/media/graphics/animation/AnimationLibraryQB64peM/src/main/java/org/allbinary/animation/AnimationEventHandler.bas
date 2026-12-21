@@ -67,8 +67,8 @@ FUNCTION AnimationEventHandler__new_0&&
 END FUNCTION
 FUNCTION AnimationEventHandler__s_getInstance_0&&
     jdis = AnimationEventHandler__clinit
-    AnimationEventHandler__s_getInstance_0 = AnimationEventHandler__sget_eventHandler
-    EXIT FUNCTION
+        AnimationEventHandler__s_getInstance_0 = AnimationEventHandler__sget_eventHandler
+        EXIT FUNCTION
     AnimationEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -17,12 +17,12 @@ FUNCTION AppNameLicensingAdConfiguration__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AppNameLicensingAdConfiguration__init_0&& (this AS _INTEGER64)
-    jdis = AdConfiguration__init_1((this), jr_ain4(jr_newArray(3), 0, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), 0))
-    IF (jexc <> 0) THEN
-        AppNameLicensingAdConfiguration__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AppNameLicensingAdConfiguration__initFields((this))
+        jdis = AdConfiguration__init_1((this), jr_ain4(jr_newArray(3), 0, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), 0))
+        IF (jexc <> 0) THEN
+            AppNameLicensingAdConfiguration__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AppNameLicensingAdConfiguration__initFields((this))
     AppNameLicensingAdConfiguration__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

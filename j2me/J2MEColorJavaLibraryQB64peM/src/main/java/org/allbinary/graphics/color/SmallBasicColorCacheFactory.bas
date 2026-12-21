@@ -66,8 +66,8 @@ FUNCTION SmallBasicColorCacheFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION SmallBasicColorCacheFactory__s_getInstance_0&&
     jdis = SmallBasicColorCacheFactory__clinit
-    SmallBasicColorCacheFactory__s_getInstance_0 = SmallBasicColorCacheFactory__sget_instance
-    EXIT FUNCTION
+        SmallBasicColorCacheFactory__s_getInstance_0 = SmallBasicColorCacheFactory__sget_instance
+        EXIT FUNCTION
     SmallBasicColorCacheFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -96,17 +96,17 @@ END FUNCTION
 FUNCTION SmallBasicColorCacheFactory__m_add_1__pO&& (this AS _INTEGER64, p_basicDefaultColor AS _INTEGER64)
     DIM l_basicDefaultColor AS _INTEGER64
     l_basicDefaultColor = p_basicDefaultColor
-    jdis = jr_aset(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY((this)), SmallBasicColorCacheFactory__uget_colorIndex((this)), (l_basicDefaultColor))
-    IF (jexc <> 0) THEN
-        SmallBasicColorCacheFactory__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jr_aset(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR((this)), SmallBasicColorCacheFactory__uget_colorIndex((this)), jm_intValue_0((l_basicDefaultColor)))
-    IF (jexc <> 0) THEN
-        SmallBasicColorCacheFactory__m_add_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = SmallBasicColorCacheFactory__uset_colorIndex((this), ji((SmallBasicColorCacheFactory__uget_colorIndex((this)) + 1)))
+        jdis = jr_aset(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY((this)), SmallBasicColorCacheFactory__uget_colorIndex((this)), (l_basicDefaultColor))
+        IF (jexc <> 0) THEN
+            SmallBasicColorCacheFactory__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jr_aset(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR((this)), SmallBasicColorCacheFactory__uget_colorIndex((this)), jm_intValue_0((l_basicDefaultColor)))
+        IF (jexc <> 0) THEN
+            SmallBasicColorCacheFactory__m_add_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = SmallBasicColorCacheFactory__uset_colorIndex((this), ji((SmallBasicColorCacheFactory__uget_colorIndex((this)) + 1)))
     SmallBasicColorCacheFactory__m_add_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -117,39 +117,40 @@ FUNCTION SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI&& (this AS _INTEGER
     DIM jfirst_N66862 AS _INTEGER64
     DIM l_ALPHA_MASK AS _INTEGER64
     l_colorAsInt = p_colorAsInt
-    l_basicColor = 0
-    l_index = 0
-    jfirst_N66862 = -1
-    DO
-        IF (NOT jfirst_N66862) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N66862 = 0
-        IF (NOT (l_index < SmallBasicColorCacheFactory__uget_SIZE((this)))) THEN
-            EXIT DO
-        END IF
-        IF (jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR((this)), (l_index)) = l_colorAsInt) THEN
-            SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY((this)), (l_index))
+        l_basicColor = 0
+        
+            l_index = 0
+            jfirst_N66862 = -1
+            DO
+                IF (NOT jfirst_N66862) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N66862 = 0
+                IF (NOT (l_index < SmallBasicColorCacheFactory__uget_SIZE((this)))) THEN
+                    EXIT DO
+                END IF
+            IF (jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR((this)), (l_index)) = l_colorAsInt) THEN
+                SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY((this)), (l_index))
+                EXIT FUNCTION
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
             EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
+        l_ALPHA_MASK = ji(&HFF000000&&)
+        l_basicColor = jm_createInstanceAN_3__hIIS(BasicColorFactory__s_getInstance_0, (l_colorAsInt AND l_ALPHA_MASK), (l_colorAsInt AND &H00FFFFFF&&), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_add_1__hO((this), (l_basicColor))
+        IF (jexc <> 0) THEN
+            SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
+            EXIT FUNCTION
+        END IF
+        SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = l_basicColor
         EXIT FUNCTION
-    END IF
-    l_ALPHA_MASK = ji(&HFF000000&&)
-    l_basicColor = jm_createInstanceAN_3__hIIS(BasicColorFactory__s_getInstance_0, ((l_colorAsInt AND l_ALPHA_MASK)), ((l_colorAsInt AND &H00FFFFFF&&)), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_add_1__hO((this), (l_basicColor))
-    IF (jexc <> 0) THEN
-        SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = l_basicColor
-    EXIT FUNCTION
     SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

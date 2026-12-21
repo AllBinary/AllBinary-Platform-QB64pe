@@ -64,11 +64,11 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pO
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_objectConfigFileAbPath = p_objectConfigFileAbPath
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,11 +77,11 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pO
     DIM l_transformInfoInterface AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,11 +92,11 @@ FUNCTION TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pO
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
     l_document = p_document
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     TransformInfoObjectConfigAndManipulatorFactoryBase__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -58,8 +58,8 @@ FUNCTION SteeringVisitor__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SteeringVisitor__m_getList_0&& (this AS _INTEGER64)
-    SteeringVisitor__m_getList_0 = SteeringVisitor__uget_list((this))
-    EXIT FUNCTION
+        SteeringVisitor__m_getList_0 = SteeringVisitor__uget_list((this))
+        EXIT FUNCTION
     SteeringVisitor__m_getList_0 = 0
     EXIT FUNCTION
 END FUNCTION

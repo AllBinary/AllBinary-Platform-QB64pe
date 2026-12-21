@@ -40,7 +40,7 @@ FUNCTION CollisionHelper__init_1&& (this AS _INTEGER64, p_sourceLayerInterface A
         EXIT FUNCTION
     END IF
     jdis = CollisionHelper__initFields((this))
-    jdis = CollisionHelper__uset_sourceLayerInterface((this), (l_sourceLayerInterface))
+        jdis = CollisionHelper__uset_sourceLayerInterface((this), (l_sourceLayerInterface))
     CollisionHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,21 +59,21 @@ END FUNCTION
 FUNCTION CollisionHelper__m_isCollidable_1__pO&& (this AS _INTEGER64, p_layerInterface AS _INTEGER64)
     DIM l_layerInterface AS _INTEGER64
     l_layerInterface = p_layerInterface
-    CollisionHelper__m_isCollidable_1__pO = 1
-    EXIT FUNCTION
+        CollisionHelper__m_isCollidable_1__pO = 1
+        EXIT FUNCTION
     CollisionHelper__m_isCollidable_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollisionHelper__m_getOwnerLayerInterface_0&& (this AS _INTEGER64)
-    CollisionHelper__m_getOwnerLayerInterface_0 = CollisionHelper__uget_sourceLayerInterface((this))
-    EXIT FUNCTION
+        CollisionHelper__m_getOwnerLayerInterface_0 = CollisionHelper__uget_sourceLayerInterface((this))
+        EXIT FUNCTION
     CollisionHelper__m_getOwnerLayerInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CollisionHelper__m_setOwnerLayerInterface_1__pO&& (this AS _INTEGER64, p_sourceLayerInterface AS _INTEGER64)
     DIM l_sourceLayerInterface AS _INTEGER64
     l_sourceLayerInterface = p_sourceLayerInterface
-    jdis = CollisionHelper__uset_sourceLayerInterface((this), (l_sourceLayerInterface))
+        jdis = CollisionHelper__uset_sourceLayerInterface((this), (l_sourceLayerInterface))
     CollisionHelper__m_setOwnerLayerInterface_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

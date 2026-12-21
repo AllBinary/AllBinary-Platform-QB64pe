@@ -63,29 +63,29 @@ FUNCTION ModifyTable__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ModifyTable__m_insert_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ModifyTable__m_insert_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ModifyTable__m_insert_0 = 0
+            EXIT FUNCTION
+        END IF
     ModifyTable__m_insert_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ModifyTable__m_delete_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ModifyTable__m_delete_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ModifyTable__m_delete_0 = 0
+            EXIT FUNCTION
+        END IF
     ModifyTable__m_delete_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ModifyTable__m_update_0&& (this AS _INTEGER64)
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        ModifyTable__m_update_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            ModifyTable__m_update_0 = 0
+            EXIT FUNCTION
+        END IF
     ModifyTable__m_update_0 = 0
     EXIT FUNCTION
 END FUNCTION

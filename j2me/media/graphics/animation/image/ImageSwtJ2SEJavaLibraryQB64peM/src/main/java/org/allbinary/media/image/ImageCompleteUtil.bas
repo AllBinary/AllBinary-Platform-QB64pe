@@ -66,8 +66,8 @@ FUNCTION ImageCompleteUtil__new_0&&
 END FUNCTION
 FUNCTION ImageCompleteUtil__s_getInstance_0&&
     jdis = ImageCompleteUtil__clinit
-    ImageCompleteUtil__s_getInstance_0 = ImageCompleteUtil__sget_instance
-    EXIT FUNCTION
+        ImageCompleteUtil__s_getInstance_0 = ImageCompleteUtil__sget_instance
+        EXIT FUNCTION
     ImageCompleteUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

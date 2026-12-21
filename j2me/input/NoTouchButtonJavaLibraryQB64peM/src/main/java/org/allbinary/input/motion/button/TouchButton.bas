@@ -65,22 +65,22 @@ FUNCTION TouchButton__init_6&& (this AS _INTEGER64, p_touchButtonInput AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = TouchButton__initFields((this))
-    jdis = TouchButton__uset_touchButtonInput((this), (l_touchButtonInput))
-    jdis = TouchButton__uset_animationInterface((this), (l_animationInterface))
-    jdis = TouchButton__uset_rawRectangle((this), (l_rawRectangle))
-    jdis = TouchButton__uset_cellPosition((this), (l_cellPosition))
-    jdis = TouchButton__uset_xBorder((this), (l_xBorder))
-    jdis = TouchButton__uset_yBorder((this), (l_yBorder))
-    jdis = jm_updateRectangle_0((this))
-    IF (jexc <> 0) THEN
-        TouchButton__init_6 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS(TouchButton__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Created: ")), jm_toString_0((this)))), (this), jgetf_CONSTRUCTOR(TouchButton__uget_commonStrings((this))))
-    IF (jexc <> 0) THEN
-        TouchButton__init_6 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = TouchButton__uset_touchButtonInput((this), (l_touchButtonInput))
+        jdis = TouchButton__uset_animationInterface((this), (l_animationInterface))
+        jdis = TouchButton__uset_rawRectangle((this), (l_rawRectangle))
+        jdis = TouchButton__uset_cellPosition((this), (l_cellPosition))
+        jdis = TouchButton__uset_xBorder((this), (l_xBorder))
+        jdis = TouchButton__uset_yBorder((this), (l_yBorder))
+        jdis = jm_updateRectangle_0((this))
+        IF (jexc <> 0) THEN
+            TouchButton__init_6 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS(TouchButton__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Created: ")), jm_toString_0((this)))), (this), jgetf_CONSTRUCTOR(TouchButton__uget_commonStrings((this))))
+        IF (jexc <> 0) THEN
+            TouchButton__init_6 = 0
+            EXIT FUNCTION
+        END IF
     TouchButton__init_6 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,11 +99,11 @@ END FUNCTION
 FUNCTION TouchButton__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paintXY_3__hOII(TouchButton__uget_animationInterface((this)), (l_graphics), TouchButton__uget_animationX((this)), TouchButton__uget_animationY((this)))
-    IF (jexc <> 0) THEN
-        TouchButton__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paintXY_3__hOII(TouchButton__uget_animationInterface((this)), (l_graphics), TouchButton__uget_animationX((this)), TouchButton__uget_animationY((this)))
+        IF (jexc <> 0) THEN
+            TouchButton__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     TouchButton__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -113,126 +113,126 @@ FUNCTION TouchButton__m_updateRectangle_0&& (this AS _INTEGER64)
     DIM l_pointFactory AS _INTEGER64
     DIM l_point AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_x = ji((jm_getWidth_0(TouchButton__uget_rawRectangle((this))) * jm_getColumn_0(TouchButton__uget_cellPosition((this)))))
-        IF (jexc <> 0) THEN
+        DO
+            l_x = ji((jm_getWidth_0(TouchButton__uget_rawRectangle((this))) * jm_getColumn_0(TouchButton__uget_cellPosition((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_y = ji((jm_getHeight_0(TouchButton__uget_rawRectangle((this))) * jm_getRow_0(TouchButton__uget_cellPosition((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_pointFactory = PointFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = TouchButton__uset_rectangle((this), Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), ji((l_x + TouchButton__uget_xBorder((this)))), ji((l_y + TouchButton__uget_yBorder((this))))), jm_getWidth_0(TouchButton__uget_rawRectangle((this))), jm_getHeight_0(TouchButton__uget_rawRectangle((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_point = jm_getPoint_0(TouchButton__uget_rectangle((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = TouchButton__uset_animationX((this), jm_getX_0((l_point)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = TouchButton__uset_animationY((this), jm_getY_0((l_point)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(TouchButton__uget_logUtil((this)), jgetf_EXCEPTION(TouchButton__uget_commonStrings((this))), (this), jr_str("updateRectangle"), (l_e))
+            IF (jexc <> 0) THEN
+                TouchButton__m_updateRectangle_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        l_y = ji((jm_getHeight_0(TouchButton__uget_rawRectangle((this))) * jm_getRow_0(TouchButton__uget_cellPosition((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_pointFactory = PointFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = TouchButton__uset_rectangle((this), Rectangle__new_3(jm_createXY_2__hII((l_pointFactory), ji((l_x + TouchButton__uget_xBorder((this)))), ji((l_y + TouchButton__uget_yBorder((this))))), jm_getWidth_0(TouchButton__uget_rawRectangle((this))), jm_getHeight_0(TouchButton__uget_rawRectangle((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_point = jm_getPoint_0(TouchButton__uget_rectangle((this)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = TouchButton__uset_animationX((this), jm_getX_0((l_point)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = TouchButton__uset_animationY((this), jm_getY_0((l_point)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(TouchButton__uget_logUtil((this)), jgetf_EXCEPTION(TouchButton__uget_commonStrings((this))), (this), jr_str("updateRectangle"), (l_e))
         IF (jexc <> 0) THEN
             TouchButton__m_updateRectangle_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        TouchButton__m_updateRectangle_0 = 0
-        EXIT FUNCTION
-    END IF
     TouchButton__m_updateRectangle_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButton__m_getCellPositionP_0&& (this AS _INTEGER64)
-    TouchButton__m_getCellPositionP_0 = TouchButton__uget_cellPosition((this))
-    EXIT FUNCTION
+        TouchButton__m_getCellPositionP_0 = TouchButton__uget_cellPosition((this))
+        EXIT FUNCTION
     TouchButton__m_getCellPositionP_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButton__m_getRectangleP_0&& (this AS _INTEGER64)
-    TouchButton__m_getRectangleP_0 = TouchButton__uget_rectangle((this))
-    EXIT FUNCTION
+        TouchButton__m_getRectangleP_0 = TouchButton__uget_rectangle((this))
+        EXIT FUNCTION
     TouchButton__m_getRectangleP_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButton__m_getTouchButtonInput_0&& (this AS _INTEGER64)
-    TouchButton__m_getTouchButtonInput_0 = TouchButton__uget_touchButtonInput((this))
-    EXIT FUNCTION
+        TouchButton__m_getTouchButtonInput_0 = TouchButton__uget_touchButtonInput((this))
+        EXIT FUNCTION
     TouchButton__m_getTouchButtonInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION TouchButton__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
     DIM l_stringUtil AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_stringUtil = StringUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("TouchButton: "))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), TouchButton__uget_rectangle((this))))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" CellPosition: "))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), TouchButton__uget_cellPosition((this))))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" xBorder: "))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), TouchButton__uget_xBorder((this)))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" yBorder: "))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendint_1__hI((l_stringBuffer), TouchButton__uget_yBorder((this)))
+        IF (jexc <> 0) THEN
+            TouchButton__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        TouchButton__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    l_stringUtil = StringUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("TouchButton: "))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), TouchButton__uget_rectangle((this))))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" CellPosition: "))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_toString_1__hO((l_stringUtil), TouchButton__uget_cellPosition((this))))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" xBorder: "))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), TouchButton__uget_xBorder((this)))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" yBorder: "))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendint_1__hI((l_stringBuffer), TouchButton__uget_yBorder((this)))
-    IF (jexc <> 0) THEN
-        TouchButton__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    TouchButton__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     TouchButton__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION InputAutomationRobotServiceConsumer__init_1&& (this AS _INTEGER64, p_bundleContext AS _INTEGER64)
     DIM l_bundleContext AS _INTEGER64
     l_bundleContext = p_bundleContext
-    jdis = InputAutomationServiceConsumer__init_3((this), jm_getName_0(jr_str("InputAutomationRobotServiceInterface")), (l_bundleContext), InputAutomationRobotOSGIServiceVisitor__new_0)
-    IF (jexc <> 0) THEN
-        InputAutomationRobotServiceConsumer__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = InputAutomationRobotServiceConsumer__initFields((this))
+        jdis = InputAutomationServiceConsumer__init_3((this), jm_getName_0(jr_str("InputAutomationRobotServiceInterface")), (l_bundleContext), InputAutomationRobotOSGIServiceVisitor__new_0)
+        IF (jexc <> 0) THEN
+            InputAutomationRobotServiceConsumer__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = InputAutomationRobotServiceConsumer__initFields((this))
     InputAutomationRobotServiceConsumer__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

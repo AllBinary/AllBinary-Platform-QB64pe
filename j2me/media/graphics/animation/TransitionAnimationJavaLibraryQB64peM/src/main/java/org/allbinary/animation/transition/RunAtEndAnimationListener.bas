@@ -40,7 +40,7 @@ FUNCTION RunAtEndAnimationListener__init_1&& (this AS _INTEGER64, p_runnable AS 
         EXIT FUNCTION
     END IF
     jdis = RunAtEndAnimationListener__initFields((this))
-    jdis = RunAtEndAnimationListener__uset_runnable((this), (l_runnable))
+        jdis = RunAtEndAnimationListener__uset_runnable((this), (l_runnable))
     RunAtEndAnimationListener__init_1 = 0
     EXIT FUNCTION
 END FUNCTION

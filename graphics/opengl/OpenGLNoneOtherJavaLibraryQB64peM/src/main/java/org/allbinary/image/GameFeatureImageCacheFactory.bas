@@ -53,28 +53,28 @@ FUNCTION GameFeatureImageCacheFactory__new_0&&
 END FUNCTION
 FUNCTION GameFeatureImageCacheFactory__s_getInstance_0&&
     jdis = GameFeatureImageCacheFactory__clinit
-    GameFeatureImageCacheFactory__s_getInstance_0 = ImageCacheFactory__s_getInstance_0
-    EXIT FUNCTION
+        GameFeatureImageCacheFactory__s_getInstance_0 = ImageCacheFactory__s_getInstance_0
+        EXIT FUNCTION
     GameFeatureImageCacheFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameFeatureImageCacheFactory__s_init_0&&
     jdis = GameFeatureImageCacheFactory__clinit
-    jdis = ImageCacheFactory__s_init_0
-    IF (jexc <> 0) THEN
-        GameFeatureImageCacheFactory__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageCacheFactory__s_init_0
+        IF (jexc <> 0) THEN
+            GameFeatureImageCacheFactory__s_init_0 = 0
+            EXIT FUNCTION
+        END IF
     GameFeatureImageCacheFactory__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameFeatureImageCacheFactory__s_releaseAll_0&&
     jdis = GameFeatureImageCacheFactory__clinit
-    jdis = jm_releaseAll_0(ImageCacheFactory__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        GameFeatureImageCacheFactory__s_releaseAll_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_releaseAll_0(ImageCacheFactory__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            GameFeatureImageCacheFactory__s_releaseAll_0 = 0
+            EXIT FUNCTION
+        END IF
     GameFeatureImageCacheFactory__s_releaseAll_0 = 0
     EXIT FUNCTION
 END FUNCTION

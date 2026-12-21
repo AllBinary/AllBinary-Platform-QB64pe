@@ -66,8 +66,8 @@ FUNCTION LicenseInterfaceSingleton__new_0&&
 END FUNCTION
 FUNCTION LicenseInterfaceSingleton__s_getInstance_0&&
     jdis = LicenseInterfaceSingleton__clinit
-    LicenseInterfaceSingleton__s_getInstance_0 = LicenseInterfaceSingleton__sget_licenseInterface
-    EXIT FUNCTION
+        LicenseInterfaceSingleton__s_getInstance_0 = LicenseInterfaceSingleton__sget_licenseInterface
+        EXIT FUNCTION
     LicenseInterfaceSingleton__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,9 +75,9 @@ FUNCTION LicenseInterfaceSingleton__s_init_1__pO&& (p_licenseInterface AS _INTEG
     DIM l_licenseInterface AS _INTEGER64
     jdis = LicenseInterfaceSingleton__clinit
     l_licenseInterface = p_licenseInterface
-    IF (l_licenseInterface <> 0) THEN
-        jdis = LicenseInterfaceSingleton__sset_licenseInterface((l_licenseInterface))
-    END IF
+        IF (l_licenseInterface <> 0) THEN
+            jdis = LicenseInterfaceSingleton__sset_licenseInterface((l_licenseInterface))
+        END IF
     LicenseInterfaceSingleton__s_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

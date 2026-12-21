@@ -41,12 +41,12 @@ FUNCTION MultiPlayerGameLayer__init_5&& (this AS _INTEGER64, p_remoteInfo AS _IN
     l_name = p_name
     l_layerInfo = p_layerInfo
     l_viewPosition = p_viewPosition
-    jdis = CollidableDestroyableDamageableLayer__init_4((this), (l_groupInterface), (l_name), (l_layerInfo), (l_viewPosition))
-    IF (jexc <> 0) THEN
-        MultiPlayerGameLayer__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = MultiPlayerGameLayer__initFields((this))
+        jdis = CollidableDestroyableDamageableLayer__init_4((this), (l_groupInterface), (l_name), (l_layerInfo), (l_viewPosition))
+        IF (jexc <> 0) THEN
+            MultiPlayerGameLayer__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = MultiPlayerGameLayer__initFields((this))
     MultiPlayerGameLayer__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -63,8 +63,8 @@ FUNCTION MultiPlayerGameLayer__new_5&& (p_remoteInfo AS _INTEGER64, p_groupInter
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiPlayerGameLayer__m_getMultiplayerBehavior_0&& (this AS _INTEGER64)
-    MultiPlayerGameLayer__m_getMultiplayerBehavior_0 = MultiplayerBehavior__sget_NULL_MULTIPLAYER_BEHAVIOR
-    EXIT FUNCTION
+        MultiPlayerGameLayer__m_getMultiplayerBehavior_0 = MultiplayerBehavior__sget_NULL_MULTIPLAYER_BEHAVIOR
+        EXIT FUNCTION
     MultiPlayerGameLayer__m_getMultiplayerBehavior_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,8 +81,8 @@ FUNCTION MultiPlayerGameLayer__m_setFiring_1__pI&& (this AS _INTEGER64, p_firing
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MultiPlayerGameLayer__m_getFiring_0&& (this AS _INTEGER64)
-    MultiPlayerGameLayer__m_getFiring_0 = 0
-    EXIT FUNCTION
+        MultiPlayerGameLayer__m_getFiring_0 = 0
+        EXIT FUNCTION
     MultiPlayerGameLayer__m_getFiring_0 = 0
     EXIT FUNCTION
 END FUNCTION

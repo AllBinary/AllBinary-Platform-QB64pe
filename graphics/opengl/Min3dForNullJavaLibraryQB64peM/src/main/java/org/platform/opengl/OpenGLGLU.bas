@@ -52,8 +52,8 @@ FUNCTION OpenGLGLU__new_0&&
 END FUNCTION
 FUNCTION OpenGLGLU__s_getInstance_0&&
     jdis = OpenGLGLU__clinit
-    OpenGLGLU__s_getInstance_0 = OpenGLGLU__sget_instance
-    EXIT FUNCTION
+        OpenGLGLU__s_getInstance_0 = OpenGLGLU__sget_instance
+        EXIT FUNCTION
     OpenGLGLU__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,11 +78,11 @@ FUNCTION OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD&& (this AS _INTEGER64, p_gl AS _
     l_upX = p_upX
     l_upY = p_upY
     l_upZ = p_upZ
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD = 0
+            EXIT FUNCTION
+        END IF
     OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD = 0
     EXIT FUNCTION
 END FUNCTION
@@ -111,11 +111,11 @@ FUNCTION OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI&& (this AS _INTEGER64, p_gl A
     l_viewOffset = p_viewOffset
     l_win = p_win
     l_winOffset = p_winOffset
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI = 0
+            EXIT FUNCTION
+        END IF
     OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -144,11 +144,11 @@ FUNCTION OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI&& (this AS _INTEGER64, p_gl
     l_viewOffset = p_viewOffset
     l_obj = p_obj
     l_objOffset = p_objOffset
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI = 0
+            EXIT FUNCTION
+        END IF
     OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI = 0
     EXIT FUNCTION
 END FUNCTION
@@ -167,11 +167,11 @@ FUNCTION OpenGLGLU__m_glFrustumf_7__pODDDDDD&& (this AS _INTEGER64, p_gl AS _INT
     l_top = p_top
     l_zNear = p_zNear
     l_zFar = p_zFar
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        OpenGLGLU__m_glFrustumf_7__pODDDDDD = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            OpenGLGLU__m_glFrustumf_7__pODDDDDD = 0
+            EXIT FUNCTION
+        END IF
     OpenGLGLU__m_glFrustumf_7__pODDDDDD = 0
     EXIT FUNCTION
 END FUNCTION

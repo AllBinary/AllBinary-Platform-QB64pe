@@ -46,10 +46,10 @@ FUNCTION VectorInfo__init_4&& (this AS _INTEGER64, p_width AS _INTEGER64, p_heig
         EXIT FUNCTION
     END IF
     jdis = VectorInfo__initFields((this))
-    jdis = VectorInfo__uset_width((this), (l_width))
-    jdis = VectorInfo__uset_height((this), (l_height))
-    jdis = VectorInfo__uset_points((this), (l_points))
-    jdis = VectorInfo__uset_totalFrames((this), (l_totalFrames))
+        jdis = VectorInfo__uset_width((this), (l_width))
+        jdis = VectorInfo__uset_height((this), (l_height))
+        jdis = VectorInfo__uset_points((this), (l_points))
+        jdis = VectorInfo__uset_totalFrames((this), (l_totalFrames))
     VectorInfo__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,54 +66,54 @@ FUNCTION VectorInfo__new_4&& (p_width AS _INTEGER64, p_height AS _INTEGER64, p_p
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_getWidth_0&& (this AS _INTEGER64)
-    VectorInfo__m_getWidth_0 = VectorInfo__uget_width((this))
-    EXIT FUNCTION
+        VectorInfo__m_getWidth_0 = VectorInfo__uget_width((this))
+        EXIT FUNCTION
     VectorInfo__m_getWidth_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_setWidth_1__pI&& (this AS _INTEGER64, p_width AS _INTEGER64)
     DIM l_width AS _INTEGER64
     l_width = p_width
-    jdis = VectorInfo__uset_width((this), (l_width))
+        jdis = VectorInfo__uset_width((this), (l_width))
     VectorInfo__m_setWidth_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_getHeight_0&& (this AS _INTEGER64)
-    VectorInfo__m_getHeight_0 = VectorInfo__uget_height((this))
-    EXIT FUNCTION
+        VectorInfo__m_getHeight_0 = VectorInfo__uget_height((this))
+        EXIT FUNCTION
     VectorInfo__m_getHeight_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_setHeight_1__pI&& (this AS _INTEGER64, p_height AS _INTEGER64)
     DIM l_height AS _INTEGER64
     l_height = p_height
-    jdis = VectorInfo__uset_height((this), (l_height))
+        jdis = VectorInfo__uset_height((this), (l_height))
     VectorInfo__m_setHeight_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_getPoints_0&& (this AS _INTEGER64)
-    VectorInfo__m_getPoints_0 = VectorInfo__uget_points((this))
-    EXIT FUNCTION
+        VectorInfo__m_getPoints_0 = VectorInfo__uget_points((this))
+        EXIT FUNCTION
     VectorInfo__m_getPoints_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_setPoints_1__pA&& (this AS _INTEGER64, p_points AS _INTEGER64)
     DIM l_points AS _INTEGER64
     l_points = p_points
-    jdis = VectorInfo__uset_points((this), (l_points))
+        jdis = VectorInfo__uset_points((this), (l_points))
     VectorInfo__m_setPoints_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_getTotalFrames_0&& (this AS _INTEGER64)
-    VectorInfo__m_getTotalFrames_0 = VectorInfo__uget_totalFrames((this))
-    EXIT FUNCTION
+        VectorInfo__m_getTotalFrames_0 = VectorInfo__uget_totalFrames((this))
+        EXIT FUNCTION
     VectorInfo__m_getTotalFrames_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION VectorInfo__m_setTotalFrames_1__pI&& (this AS _INTEGER64, p_totalFrames AS _INTEGER64)
     DIM l_totalFrames AS _INTEGER64
     l_totalFrames = p_totalFrames
-    jdis = VectorInfo__uset_totalFrames((this), (l_totalFrames))
+        jdis = VectorInfo__uset_totalFrames((this), (l_totalFrames))
     VectorInfo__m_setTotalFrames_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

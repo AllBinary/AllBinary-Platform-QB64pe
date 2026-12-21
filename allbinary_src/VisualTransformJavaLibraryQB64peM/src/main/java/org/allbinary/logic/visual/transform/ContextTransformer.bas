@@ -35,17 +35,17 @@ FUNCTION ContextTransformer__init_2&& (this AS _INTEGER64, p_abeClientInformatio
     DIM l_transformInfoInterface AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
     l_transformInfoInterface = p_transformInfoInterface
-    jdis = BasicTransformer__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
-    IF (jexc <> 0) THEN
-        ContextTransformer__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ContextTransformer__initFields((this))
-    jdis = jm_setURIResolver_1__hO((this), ContextUriResolver__new_1(jm_getURIResolver_0((this))))
-    IF (jexc <> 0) THEN
-        ContextTransformer__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicTransformer__init_2((this), (l_abeClientInformation), (l_transformInfoInterface))
+        IF (jexc <> 0) THEN
+            ContextTransformer__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ContextTransformer__initFields((this))
+        jdis = jm_setURIResolver_1__hO((this), ContextUriResolver__new_1(jm_getURIResolver_0((this))))
+        IF (jexc <> 0) THEN
+            ContextTransformer__init_2 = 0
+            EXIT FUNCTION
+        END IF
     ContextTransformer__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

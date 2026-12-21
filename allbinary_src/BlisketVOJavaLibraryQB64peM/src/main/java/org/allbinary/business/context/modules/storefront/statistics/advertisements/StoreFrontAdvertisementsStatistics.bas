@@ -56,25 +56,25 @@ FUNCTION StoreFrontAdvertisementsStatistics__new_1&& (p_storeFrontInterface AS _
 END FUNCTION
 FUNCTION StoreFrontAdvertisementsStatistics__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        StoreFrontAdvertisementsStatistics__m_toHashMap_0 = 0
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            StoreFrontAdvertisementsStatistics__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        StoreFrontAdvertisementsStatistics__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    StoreFrontAdvertisementsStatistics__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     StoreFrontAdvertisementsStatistics__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontAdvertisementsStatistics__m_toVector_0&& (this AS _INTEGER64)
-    StoreFrontAdvertisementsStatistics__m_toVector_0 = 0
-    EXIT FUNCTION
+        StoreFrontAdvertisementsStatistics__m_toVector_0 = 0
+        EXIT FUNCTION
     StoreFrontAdvertisementsStatistics__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreFrontAdvertisementsStatistics__m_getKey_0&& (this AS _INTEGER64)
-    StoreFrontAdvertisementsStatistics__m_getKey_0 = 0
-    EXIT FUNCTION
+        StoreFrontAdvertisementsStatistics__m_getKey_0 = 0
+        EXIT FUNCTION
     StoreFrontAdvertisementsStatistics__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION

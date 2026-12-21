@@ -77,8 +77,8 @@ FUNCTION PartnerIdentifierFileUtil__new_0&&
 END FUNCTION
 FUNCTION PartnerIdentifierFileUtil__s_getInstance_0&&
     jdis = PartnerIdentifierFileUtil__clinit
-    PartnerIdentifierFileUtil__s_getInstance_0 = PartnerIdentifierFileUtil__sget_instance
-    EXIT FUNCTION
+        PartnerIdentifierFileUtil__s_getInstance_0 = PartnerIdentifierFileUtil__sget_instance
+        EXIT FUNCTION
     PartnerIdentifierFileUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,39 +87,39 @@ FUNCTION PartnerIdentifierFileUtil__m_get_0&& (this AS _INTEGER64)
     DIM l_partnerString AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        l_resourceUtil = ResourceUtil__s_getInstance_0
-        IF (jexc <> 0) THEN
+        DO
+            l_resourceUtil = ResourceUtil__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_partnerString = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            PartnerIdentifierFileUtil__m_get_0 = l_partnerString
+            EXIT FUNCTION
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                PartnerIdentifierFileUtil__m_get_0 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(PartnerIdentifierFileUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                PartnerIdentifierFileUtil__m_get_0 = 0
+                EXIT FUNCTION
+            END IF
+            PartnerIdentifierFileUtil__m_get_0 = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
+            EXIT FUNCTION
         END IF
-        l_partnerString = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        PartnerIdentifierFileUtil__m_get_0 = l_partnerString
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             PartnerIdentifierFileUtil__m_get_0 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(PartnerIdentifierFileUtil__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            PartnerIdentifierFileUtil__m_get_0 = 0
-            EXIT FUNCTION
-        END IF
-        PartnerIdentifierFileUtil__m_get_0 = jgetf_NULL_STRING(StringUtil__s_getInstance_0)
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        PartnerIdentifierFileUtil__m_get_0 = 0
-        EXIT FUNCTION
-    END IF
     PartnerIdentifierFileUtil__m_get_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -46,8 +46,8 @@ FUNCTION RaceTrackGeographicMapCellTypes__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION RaceTrackGeographicMapCellTypes__s_getInstance_0&&
     jdis = RaceTrackGeographicMapCellTypes__clinit
-    RaceTrackGeographicMapCellTypes__s_getInstance_0 = RaceTrackGeographicMapCellTypes__sget_instance
-    EXIT FUNCTION
+        RaceTrackGeographicMapCellTypes__s_getInstance_0 = RaceTrackGeographicMapCellTypes__sget_instance
+        EXIT FUNCTION
     RaceTrackGeographicMapCellTypes__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,46 +58,46 @@ FUNCTION RaceTrackGeographicMapCellTypes__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = RaceTrackGeographicMapCellTypes__initFields((this))
-    jdis = RaceTrackGeographicMapCellTypes__uset_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Bottom Left Turn"), 1, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellTypes__uset_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Bottom Right Turn"), 2, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellTypes__uset_TOP_LEFT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Top Left Turn"), 3, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellTypes__uset_TOP_RIGHT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Top Right Turne"), 4, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellTypes__uset_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Horizontal Straight"), 5, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellTypes__uset_VERTICAL_STRAIGHT_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Vertical Straight"), 6, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellTypes__uset_START_LINE_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Start Line"), 7, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = RaceTrackGeographicMapCellTypes__uset_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Finish Line"), 8, 1, 0))
-    IF (jexc <> 0) THEN
-        RaceTrackGeographicMapCellTypes__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_BOTTOM_LEFT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Bottom Left Turn"), 1, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Bottom Right Turn"), 2, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_TOP_LEFT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Top Left Turn"), 3, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_TOP_RIGHT_TURN_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Top Right Turne"), 4, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Horizontal Straight"), 5, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_VERTICAL_STRAIGHT_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Vertical Straight"), 6, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_START_LINE_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Start Line"), 7, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = RaceTrackGeographicMapCellTypes__uset_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE((this), RaceTrackGeographicMapCellType__new_4(jr_str("Finish Line"), 8, 1, 0))
+        IF (jexc <> 0) THEN
+            RaceTrackGeographicMapCellTypes__init_0 = 0
+            EXIT FUNCTION
+        END IF
     RaceTrackGeographicMapCellTypes__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

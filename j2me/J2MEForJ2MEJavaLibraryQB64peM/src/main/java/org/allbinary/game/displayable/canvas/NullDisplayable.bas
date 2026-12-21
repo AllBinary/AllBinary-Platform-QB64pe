@@ -37,8 +37,8 @@ FUNCTION NullDisplayable__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NullDisplayable__s_getInstance_0&&
     jdis = NullDisplayable__clinit
-    NullDisplayable__s_getInstance_0 = NullDisplayable__sget_SINGLETON
-    EXIT FUNCTION
+        NullDisplayable__s_getInstance_0 = NullDisplayable__sget_SINGLETON
+        EXIT FUNCTION
     NullDisplayable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,11 +67,11 @@ END FUNCTION
 FUNCTION NullDisplayable__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_nextRefresh_0(NullDisplayable__uget_baseGameStatistics((this)))
-    IF (jexc <> 0) THEN
-        NullDisplayable__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_nextRefresh_0(NullDisplayable__uget_baseGameStatistics((this)))
+        IF (jexc <> 0) THEN
+            NullDisplayable__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullDisplayable__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -82,52 +82,52 @@ FUNCTION DirectionalAnalogLocationInputProcessor__init_1&& (this AS _INTEGER64, 
         EXIT FUNCTION
     END IF
     jdis = DirectionalAnalogLocationInputProcessor__initFields((this))
-    jdis = DirectionalAnalogLocationInputProcessor__uset_inputProcessorArray((this), (l_inputProcessorArray))
-    DO
-        jdis = DirectionalAnalogLocationInputProcessor__uset_leftGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_LEFT(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
-        IF (jexc <> 0) THEN
+        jdis = DirectionalAnalogLocationInputProcessor__uset_inputProcessorArray((this), (l_inputProcessorArray))
+        DO
+            jdis = DirectionalAnalogLocationInputProcessor__uset_leftGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_LEFT(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = DirectionalAnalogLocationInputProcessor__uset_rightGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_RIGHT(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = DirectionalAnalogLocationInputProcessor__uset_upGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_UP(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = DirectionalAnalogLocationInputProcessor__uset_downGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_DOWN(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = DirectionalAnalogLocationInputProcessor__uset_leftTriggerGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_KEY_NUM0(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = DirectionalAnalogLocationInputProcessor__uset_rightTriggerGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_KEY_NUM5(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
             EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                DirectionalAnalogLocationInputProcessor__init_1 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_put_4__hSOSU(DirectionalAnalogLocationInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                DirectionalAnalogLocationInputProcessor__init_1 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-        jdis = DirectionalAnalogLocationInputProcessor__uset_rightGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_RIGHT(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = DirectionalAnalogLocationInputProcessor__uset_upGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_UP(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = DirectionalAnalogLocationInputProcessor__uset_downGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_DOWN(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = DirectionalAnalogLocationInputProcessor__uset_leftTriggerGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_KEY_NUM0(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = DirectionalAnalogLocationInputProcessor__uset_rightTriggerGameKeyEvent((this), jm_getInstanceForInput_2__hOU(GameKeyEventFactory__s_getInstance_0, (this), jgetf_KEY_NUM5(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory((this)))))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             DirectionalAnalogLocationInputProcessor__init_1 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(DirectionalAnalogLocationInputProcessor__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            DirectionalAnalogLocationInputProcessor__init_1 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        DirectionalAnalogLocationInputProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
     DirectionalAnalogLocationInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -155,88 +155,88 @@ FUNCTION DirectionalAnalogLocationInputProcessor__m_process_2__pOO&& (this AS _I
     DIM l_commonStrings AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_analogLocationInput = p_analogLocationInput
-    DO
-        l_customGPoint = 0
-        l_customGPoint = jm_getCustomGPoint_0((l_analogLocationInput))
-        IF (jexc <> 0) THEN
+        DO
+            l_customGPoint = 0
+            l_customGPoint = jm_getCustomGPoint_0((l_analogLocationInput))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_x = jm_getX_0((l_customGPoint))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_y = jm_getY_0((l_customGPoint))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_leftTrigger = jm_getLeftTrigger_0((l_analogLocationInput))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_rightTrigger = jm_getRightTrigger_0((l_analogLocationInput))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_x < 0) THEN
+                jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent((this)), (l_x))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSEIF (l_x > 0) THEN
+                jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent((this)), (l_x))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            IF (l_y < 0) THEN
+                jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent((this)), (l_y))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            ELSEIF (l_y > 0) THEN
+                jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent((this)), (l_y))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            IF (l_leftTrigger > 0) THEN
+                jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent((this)), (l_leftTrigger))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            IF (l_rightTrigger > 0) THEN
+                jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent((this)), (l_rightTrigger))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
             EXIT DO
-        END IF
-        l_x = jm_getX_0((l_customGPoint))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_y = jm_getY_0((l_customGPoint))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_leftTrigger = jm_getLeftTrigger_0((l_analogLocationInput))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_rightTrigger = jm_getRightTrigger_0((l_analogLocationInput))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_x < 0) THEN
-            jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent((this)), (l_x))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
-                EXIT DO
+                DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
+                EXIT FUNCTION
             END IF
-        ELSEIF (l_x > 0) THEN
-            jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent((this)), (l_x))
+            jdis = jm_put_4__hSOSU(DirectionalAnalogLocationInputProcessor__uget_logUtil((this)), jr_str("Unable to process analog input"), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
+                DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
+                EXIT FUNCTION
             END IF
         END IF
-        IF (l_y < 0) THEN
-            jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent((this)), (l_y))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        ELSEIF (l_y > 0) THEN
-            jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent((this)), (l_y))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-        IF (l_leftTrigger > 0) THEN
-            jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent((this)), (l_leftTrigger))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-        IF (l_rightTrigger > 0) THEN
-            jdis = jm_processAnalog_3__hOOI(jr_aget(DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray((this)), jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent((this)))), (l_allbinaryLayerManager), DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent((this)), (l_rightTrigger))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_put_4__hSOSU(DirectionalAnalogLocationInputProcessor__uget_logUtil((this)), jr_str("Unable to process analog input"), (this), jgetf_PROCESS((l_commonStrings)), (l_e))
-        IF (jexc <> 0) THEN
-            DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
-            EXIT FUNCTION
-        END IF
-    END IF
-    IF (jexc <> 0) THEN
-        DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
     DirectionalAnalogLocationInputProcessor__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION DirectionalAnalogLocationInputProcessor__m_getSourceId_0&& (this AS _INTEGER64)
-    DirectionalAnalogLocationInputProcessor__m_getSourceId_0 = 0
-    EXIT FUNCTION
+        DirectionalAnalogLocationInputProcessor__m_getSourceId_0 = 0
+        EXIT FUNCTION
     DirectionalAnalogLocationInputProcessor__m_getSourceId_0 = 0
     EXIT FUNCTION
 END FUNCTION

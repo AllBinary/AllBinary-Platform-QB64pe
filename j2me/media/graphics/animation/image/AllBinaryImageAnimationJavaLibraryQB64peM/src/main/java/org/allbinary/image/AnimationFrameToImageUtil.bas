@@ -66,8 +66,8 @@ FUNCTION AnimationFrameToImageUtil__new_0&&
 END FUNCTION
 FUNCTION AnimationFrameToImageUtil__s_getInstance_0&&
     jdis = AnimationFrameToImageUtil__clinit
-    AnimationFrameToImageUtil__s_getInstance_0 = AnimationFrameToImageUtil__sget_instance
-    EXIT FUNCTION
+        AnimationFrameToImageUtil__s_getInstance_0 = AnimationFrameToImageUtil__sget_instance
+        EXIT FUNCTION
     AnimationFrameToImageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -82,35 +82,35 @@ FUNCTION AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO&& (this AS _I
     l_width = p_width
     l_height = p_height
     l_animationInterface = p_animationInterface
-    l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf(AnimationFrameToImageUtil__sget_instance), (jishr((ji((l_width * 3))), 1)), (jishr((ji((l_height * 3))), 1)))
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
+        l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf(AnimationFrameToImageUtil__sget_instance), (jishr((ji((l_width * 3))), 1)), (jishr((ji((l_height * 3))), 1)))
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        l_graphics = jm_getGraphics_0((l_image))
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        l_tranlateX = (jishr((l_width), 2))
+        l_tranlateY = (jishr((l_height), 2))
+        jdis = jm_translate_2__hII((l_graphics), (l_tranlateX), (l_tranlateY))
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paintXY_3__hOII((l_animationInterface), (l_graphics), 0, 0)
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_translate_2__hII((l_graphics), ji((0 - l_tranlateX)), ji((0 - l_tranlateY)))
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = l_image
         EXIT FUNCTION
-    END IF
-    l_graphics = jm_getGraphics_0((l_image))
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    l_tranlateX = (jishr((l_width), 2))
-    l_tranlateY = (jishr((l_height), 2))
-    jdis = jm_translate_2__hII((l_graphics), (l_tranlateX), (l_tranlateY))
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paintXY_3__hOII((l_animationInterface), (l_graphics), 0, 0)
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_translate_2__hII((l_graphics), ji((0 - l_tranlateX)), ji((0 - l_tranlateY)))
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = l_image
-    EXIT FUNCTION
     AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -123,23 +123,23 @@ FUNCTION AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO&& (this AS _INTEGER6
     l_width = p_width
     l_height = p_height
     l_animationInterface = p_animationInterface
-    l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf(AnimationFrameToImageUtil__sget_instance), (l_width), (l_height))
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = 0
+        l_image = jm_get_3__hSII(GameFeatureImageCacheFactory__s_getInstance_0, jr_classNameOf(AnimationFrameToImageUtil__sget_instance), (l_width), (l_height))
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        l_graphics = jm_getGraphics_0((l_image))
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_paintXY_3__hOII((l_animationInterface), (l_graphics), 0, 0)
+        IF (jexc <> 0) THEN
+            AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = 0
+            EXIT FUNCTION
+        END IF
+        AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = l_image
         EXIT FUNCTION
-    END IF
-    l_graphics = jm_getGraphics_0((l_image))
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_paintXY_3__hOII((l_animationInterface), (l_graphics), 0, 0)
-    IF (jexc <> 0) THEN
-        AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = 0
-        EXIT FUNCTION
-    END IF
-    AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = l_image
-    EXIT FUNCTION
     AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO = 0
     EXIT FUNCTION
 END FUNCTION

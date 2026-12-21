@@ -42,16 +42,16 @@ FUNCTION BasicAccelerationProperties__init_2&& (this AS _INTEGER64, p_forward AS
         EXIT FUNCTION
     END IF
     jdis = BasicAccelerationProperties__initFields((this))
-    jdis = jm_setForward_1__hI((this), (l_forward))
-    IF (jexc <> 0) THEN
-        BasicAccelerationProperties__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setReverse_1__hI((this), (l_reverse))
-    IF (jexc <> 0) THEN
-        BasicAccelerationProperties__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setForward_1__hI((this), (l_forward))
+        IF (jexc <> 0) THEN
+            BasicAccelerationProperties__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setReverse_1__hI((this), (l_reverse))
+        IF (jexc <> 0) THEN
+            BasicAccelerationProperties__init_2 = 0
+            EXIT FUNCTION
+        END IF
     BasicAccelerationProperties__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,26 +70,26 @@ END FUNCTION
 FUNCTION BasicAccelerationProperties__m_setReverse_1__pI&& (this AS _INTEGER64, p_reverse AS _INTEGER64)
     DIM l_reverse AS _INTEGER64
     l_reverse = p_reverse
-    jdis = BasicAccelerationProperties__uset_reverse((this), (l_reverse))
+        jdis = BasicAccelerationProperties__uset_reverse((this), (l_reverse))
     BasicAccelerationProperties__m_setReverse_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAccelerationProperties__m_getReverse_0&& (this AS _INTEGER64)
-    BasicAccelerationProperties__m_getReverse_0 = BasicAccelerationProperties__uget_reverse((this))
-    EXIT FUNCTION
+        BasicAccelerationProperties__m_getReverse_0 = BasicAccelerationProperties__uget_reverse((this))
+        EXIT FUNCTION
     BasicAccelerationProperties__m_getReverse_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAccelerationProperties__m_setForward_1__pI&& (this AS _INTEGER64, p_forward AS _INTEGER64)
     DIM l_forward AS _INTEGER64
     l_forward = p_forward
-    jdis = BasicAccelerationProperties__uset_forward((this), (l_forward))
+        jdis = BasicAccelerationProperties__uset_forward((this), (l_forward))
     BasicAccelerationProperties__m_setForward_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAccelerationProperties__m_getForward_0&& (this AS _INTEGER64)
-    BasicAccelerationProperties__m_getForward_0 = BasicAccelerationProperties__uget_forward((this))
-    EXIT FUNCTION
+        BasicAccelerationProperties__m_getForward_0 = BasicAccelerationProperties__uget_forward((this))
+        EXIT FUNCTION
     BasicAccelerationProperties__m_getForward_0 = 0
     EXIT FUNCTION
 END FUNCTION

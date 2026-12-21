@@ -66,8 +66,8 @@ FUNCTION ImageModifierUtil__new_0&&
 END FUNCTION
 FUNCTION ImageModifierUtil__s_getInstanceOrCreate_0&&
     jdis = ImageModifierUtil__clinit
-    ImageModifierUtil__s_getInstanceOrCreate_0 = ImageModifierUtil__sget_instance
-    EXIT FUNCTION
+        ImageModifierUtil__s_getInstanceOrCreate_0 = ImageModifierUtil__sget_instance
+        EXIT FUNCTION
     ImageModifierUtil__s_getInstanceOrCreate_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -110,8 +110,8 @@ END FUNCTION
 FUNCTION ImageModifierUtil__m_getImageArray_1__pA&& (this AS _INTEGER64, p_originalImageArray AS _INTEGER64)
     DIM l_originalImageArray AS _INTEGER64
     l_originalImageArray = p_originalImageArray
-    ImageModifierUtil__m_getImageArray_1__pA = l_originalImageArray
-    EXIT FUNCTION
+        ImageModifierUtil__m_getImageArray_1__pA = l_originalImageArray
+        EXIT FUNCTION
     ImageModifierUtil__m_getImageArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

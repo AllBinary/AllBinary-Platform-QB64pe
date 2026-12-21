@@ -43,19 +43,19 @@ FUNCTION OrientationToGameKeyEvent__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = OrientationToGameKeyEvent__initFields((this))
-    IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0)) <> 0) THEN
-        jdis = OrientationToGameKeyEvent__uset_allBinaryGyroSensor((this), NoGyroSensor__new_0)
-        IF (jexc <> 0) THEN
-            OrientationToGameKeyEvent__init_0 = 0
-            EXIT FUNCTION
+        IF (jm_isFeature_1__hU(Features__s_getInstance_0, jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0)) <> 0) THEN
+            jdis = OrientationToGameKeyEvent__uset_allBinaryGyroSensor((this), NoGyroSensor__new_0)
+            IF (jexc <> 0) THEN
+                OrientationToGameKeyEvent__init_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jthrow(Exception__new_1(jr_str("Not Such Feature")))
+            IF (jexc <> 0) THEN
+                OrientationToGameKeyEvent__init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_str("Not Such Feature")))
-        IF (jexc <> 0) THEN
-            OrientationToGameKeyEvent__init_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     OrientationToGameKeyEvent__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,13 +74,13 @@ END FUNCTION
 FUNCTION OrientationToGameKeyEvent__m_setAllBinaryGyroSensor_1__pO&& (this AS _INTEGER64, p_allBinaryGyroSensor AS _INTEGER64)
     DIM l_allBinaryGyroSensor AS _INTEGER64
     l_allBinaryGyroSensor = p_allBinaryGyroSensor
-    jdis = OrientationToGameKeyEvent__uset_allBinaryGyroSensor((this), (l_allBinaryGyroSensor))
+        jdis = OrientationToGameKeyEvent__uset_allBinaryGyroSensor((this), (l_allBinaryGyroSensor))
     OrientationToGameKeyEvent__m_setAllBinaryGyroSensor_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OrientationToGameKeyEvent__m_getAllBinaryGyroSensor_0&& (this AS _INTEGER64)
-    OrientationToGameKeyEvent__m_getAllBinaryGyroSensor_0 = OrientationToGameKeyEvent__uget_allBinaryGyroSensor((this))
-    EXIT FUNCTION
+        OrientationToGameKeyEvent__m_getAllBinaryGyroSensor_0 = OrientationToGameKeyEvent__uget_allBinaryGyroSensor((this))
+        EXIT FUNCTION
     OrientationToGameKeyEvent__m_getAllBinaryGyroSensor_0 = 0
     EXIT FUNCTION
 END FUNCTION

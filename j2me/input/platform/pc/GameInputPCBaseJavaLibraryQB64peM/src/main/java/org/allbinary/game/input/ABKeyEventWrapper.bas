@@ -1012,8 +1012,8 @@ FUNCTION ABKeyEventWrapper__new_0&&
 END FUNCTION
 FUNCTION ABKeyEventWrapper__s_getInstance_0&&
     jdis = ABKeyEventWrapper__clinit
-    ABKeyEventWrapper__s_getInstance_0 = ABKeyEventWrapper__sget_instance
-    EXIT FUNCTION
+        ABKeyEventWrapper__s_getInstance_0 = ABKeyEventWrapper__sget_instance
+        EXIT FUNCTION
     ABKeyEventWrapper__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

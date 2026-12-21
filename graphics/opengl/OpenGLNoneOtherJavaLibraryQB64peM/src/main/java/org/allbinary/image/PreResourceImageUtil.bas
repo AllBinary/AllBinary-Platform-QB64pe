@@ -66,16 +66,16 @@ FUNCTION PreResourceImageUtil__new_0&&
 END FUNCTION
 FUNCTION PreResourceImageUtil__s_getInstance_0&&
     jdis = PreResourceImageUtil__clinit
-    PreResourceImageUtil__s_getInstance_0 = PreResourceImageUtil__sget_instance
-    EXIT FUNCTION
+        PreResourceImageUtil__s_getInstance_0 = PreResourceImageUtil__sget_instance
+        EXIT FUNCTION
     PreResourceImageUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION PreResourceImageUtil__m_encapsulate_1__pO&& (this AS _INTEGER64, p_image AS _INTEGER64)
     DIM l_image AS _INTEGER64
     l_image = p_image
-    PreResourceImageUtil__m_encapsulate_1__pO = l_image
-    EXIT FUNCTION
+        PreResourceImageUtil__m_encapsulate_1__pO = l_image
+        EXIT FUNCTION
     PreResourceImageUtil__m_encapsulate_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

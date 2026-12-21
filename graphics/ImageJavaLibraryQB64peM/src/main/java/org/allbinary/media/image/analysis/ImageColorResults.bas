@@ -38,46 +38,46 @@ FUNCTION ImageColorResults__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = ImageColorResults__initFields((this))
-    jdis = jm_setColorRange_1__hO((this), ColorRange__new_0)
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMaxRed_1__hI(jm_getColorRange_0((this)), ((-1)))
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMaxGreen_1__hI(jm_getColorRange_0((this)), ((-1)))
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMaxBlue_1__hI(jm_getColorRange_0((this)), ((-1)))
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMinRed_1__hI(jm_getColorRange_0((this)), 256)
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMinGreen_1__hI(jm_getColorRange_0((this)), 256)
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setMinBlue_1__hI(jm_getColorRange_0((this)), 256)
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setColorAverage_1__hO((this), ColorAverage__new_0)
-    IF (jexc <> 0) THEN
-        ImageColorResults__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setColorRange_1__hO((this), ColorRange__new_0)
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMaxRed_1__hI(jm_getColorRange_0((this)), (-1))
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMaxGreen_1__hI(jm_getColorRange_0((this)), (-1))
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMaxBlue_1__hI(jm_getColorRange_0((this)), (-1))
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMinRed_1__hI(jm_getColorRange_0((this)), 256)
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMinGreen_1__hI(jm_getColorRange_0((this)), 256)
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setMinBlue_1__hI(jm_getColorRange_0((this)), 256)
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setColorAverage_1__hO((this), ColorAverage__new_0)
+        IF (jexc <> 0) THEN
+            ImageColorResults__init_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageColorResults__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -94,28 +94,28 @@ FUNCTION ImageColorResults__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageColorResults__m_getColorRange_0&& (this AS _INTEGER64)
-    ImageColorResults__m_getColorRange_0 = ImageColorResults__uget_colorRange((this))
-    EXIT FUNCTION
+        ImageColorResults__m_getColorRange_0 = ImageColorResults__uget_colorRange((this))
+        EXIT FUNCTION
     ImageColorResults__m_getColorRange_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageColorResults__m_setColorRange_1__pO&& (this AS _INTEGER64, p_colorRange AS _INTEGER64)
     DIM l_colorRange AS _INTEGER64
     l_colorRange = p_colorRange
-    jdis = ImageColorResults__uset_colorRange((this), (l_colorRange))
+        jdis = ImageColorResults__uset_colorRange((this), (l_colorRange))
     ImageColorResults__m_setColorRange_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageColorResults__m_getColorAverage_0&& (this AS _INTEGER64)
-    ImageColorResults__m_getColorAverage_0 = ImageColorResults__uget_colorAverage((this))
-    EXIT FUNCTION
+        ImageColorResults__m_getColorAverage_0 = ImageColorResults__uget_colorAverage((this))
+        EXIT FUNCTION
     ImageColorResults__m_getColorAverage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageColorResults__m_setColorAverage_1__pO&& (this AS _INTEGER64, p_colorAverage AS _INTEGER64)
     DIM l_colorAverage AS _INTEGER64
     l_colorAverage = p_colorAverage
-    jdis = ImageColorResults__uset_colorAverage((this), (l_colorAverage))
+        jdis = ImageColorResults__uset_colorAverage((this), (l_colorAverage))
     ImageColorResults__m_setColorAverage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

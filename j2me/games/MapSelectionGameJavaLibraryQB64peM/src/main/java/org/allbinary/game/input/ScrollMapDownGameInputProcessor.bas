@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION ScrollMapDownGameInputProcessor__init_1&& (this AS _INTEGER64, p_scrollMapPlayerGameInput AS _INTEGER64)
     DIM l_scrollMapPlayerGameInput AS _INTEGER64
     l_scrollMapPlayerGameInput = p_scrollMapPlayerGameInput
-    jdis = ScrollMapGameInputProcessor__init_1((this), (l_scrollMapPlayerGameInput))
-    IF (jexc <> 0) THEN
-        ScrollMapDownGameInputProcessor__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ScrollMapDownGameInputProcessor__initFields((this))
+        jdis = ScrollMapGameInputProcessor__init_1((this), (l_scrollMapPlayerGameInput))
+        IF (jexc <> 0) THEN
+            ScrollMapDownGameInputProcessor__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ScrollMapDownGameInputProcessor__initFields((this))
     ScrollMapDownGameInputProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,11 +59,11 @@ FUNCTION ScrollMapDownGameInputProcessor__m_processEvent_2__pOO&& (this AS _INTE
     DIM l_gameKeyEvent AS _INTEGER64
     l_allbinaryLayerManager = p_allbinaryLayerManager
     l_gameKeyEvent = p_gameKeyEvent
-    jdis = jm_down_0(ScrollMapDownGameInputProcessor__uget_scrollMapPlayerGameInput((this)))
-    IF (jexc <> 0) THEN
-        ScrollMapDownGameInputProcessor__m_processEvent_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_down_0(ScrollMapDownGameInputProcessor__uget_scrollMapPlayerGameInput((this)))
+        IF (jexc <> 0) THEN
+            ScrollMapDownGameInputProcessor__m_processEvent_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     ScrollMapDownGameInputProcessor__m_processEvent_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

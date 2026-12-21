@@ -69,16 +69,16 @@ FUNCTION AllBinaryMediaManagerShutdown__s_shutdown_1__pO&& (p_soundsFactoryInter
     DIM l_logUtil AS _INTEGER64
     jdis = AllBinaryMediaManagerShutdown__clinit
     l_soundsFactoryInterface = p_soundsFactoryInterface
-    l_logUtil = LogUtil__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_putF_3__hSOS((l_logUtil), jr_str("No Media Shutdown for Android Process"), AllBinaryMediaManagerShutdown__sget_instance, jr_str("shutdown"))
-    IF (jexc <> 0) THEN
-        AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_logUtil = LogUtil__s_getInstance_0
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_putF_3__hSOS((l_logUtil), jr_str("No Media Shutdown for Android Process"), AllBinaryMediaManagerShutdown__sget_instance, jr_str("shutdown"))
+        IF (jexc <> 0) THEN
+            AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
+            EXIT FUNCTION
+        END IF
     AllBinaryMediaManagerShutdown__s_shutdown_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

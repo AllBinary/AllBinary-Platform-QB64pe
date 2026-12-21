@@ -40,7 +40,7 @@ FUNCTION UserEmailEventsConfigurationMapping__init_1&& (this AS _INTEGER64, p_us
         EXIT FUNCTION
     END IF
     jdis = UserEmailEventsConfigurationMapping__initFields((this))
-    jdis = UserEmailEventsConfigurationMapping__uset_userEmailEventsConfigurationInterface((this), (l_userEmailEventsConfigurationInterface))
+        jdis = UserEmailEventsConfigurationMapping__uset_userEmailEventsConfigurationInterface((this), (l_userEmailEventsConfigurationInterface))
     UserEmailEventsConfigurationMapping__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,31 +58,31 @@ FUNCTION UserEmailEventsConfigurationMapping__new_1&& (p_userEmailEventsConfigur
 END FUNCTION
 FUNCTION UserEmailEventsConfigurationMapping__m_toHashMap_0&& (this AS _INTEGER64)
     DIM l_hashMap AS _INTEGER64
-    l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        UserEmailEventsConfigurationMapping__m_toHashMap_0 = 0
+        l_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            UserEmailEventsConfigurationMapping__m_toHashMap_0 = 0
+            EXIT FUNCTION
+        END IF
+        UserEmailEventsConfigurationMapping__m_toHashMap_0 = l_hashMap
         EXIT FUNCTION
-    END IF
-    UserEmailEventsConfigurationMapping__m_toHashMap_0 = l_hashMap
-    EXIT FUNCTION
     UserEmailEventsConfigurationMapping__m_toHashMap_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventsConfigurationMapping__m_getKey_0&& (this AS _INTEGER64)
-    UserEmailEventsConfigurationMapping__m_getKey_0 = UserEmailEventsConfigurationData__sget_NAME
-    EXIT FUNCTION
+        UserEmailEventsConfigurationMapping__m_getKey_0 = UserEmailEventsConfigurationData__sget_NAME
+        EXIT FUNCTION
     UserEmailEventsConfigurationMapping__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserEmailEventsConfigurationMapping__m_toVector_0&& (this AS _INTEGER64)
     DIM l_vector AS _INTEGER64
-    l_vector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        UserEmailEventsConfigurationMapping__m_toVector_0 = 0
+        l_vector = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            UserEmailEventsConfigurationMapping__m_toVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        UserEmailEventsConfigurationMapping__m_toVector_0 = l_vector
         EXIT FUNCTION
-    END IF
-    UserEmailEventsConfigurationMapping__m_toVector_0 = l_vector
-    EXIT FUNCTION
     UserEmailEventsConfigurationMapping__m_toVector_0 = 0
     EXIT FUNCTION
 END FUNCTION

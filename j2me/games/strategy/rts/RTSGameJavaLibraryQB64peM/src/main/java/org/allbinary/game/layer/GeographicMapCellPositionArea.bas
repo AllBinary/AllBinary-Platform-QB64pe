@@ -80,7 +80,7 @@ FUNCTION GeographicMapCellPositionArea__init_1&& (this AS _INTEGER64, p_layerInt
         EXIT FUNCTION
     END IF
     jdis = GeographicMapCellPositionArea__initFields((this))
-    jdis = GeographicMapCellPositionArea__uset_layerInterface((this), (l_layerInterface))
+        jdis = GeographicMapCellPositionArea__uset_layerInterface((this), (l_layerInterface))
     GeographicMapCellPositionArea__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -99,50 +99,50 @@ END FUNCTION
 FUNCTION GeographicMapCellPositionArea__m_update_1__pO&& (this AS _INTEGER64, p_geographicMapInterface AS _INTEGER64)
     DIM l_geographicMapInterface AS _INTEGER64
     l_geographicMapInterface = p_geographicMapInterface
-    jdis = GeographicMapCellPositionArea__uset_occupyingGeographicMapCellPositionList((this), jm_getAllXY_5__hOOIIO(GeographicMapCellPositionArea__uget_layerCoveringCellPositionsUtil((this)), (l_geographicMapInterface), GeographicMapCellPositionArea__uget_layerInterface((this)), jm_getXP_0(GeographicMapCellPositionArea__uget_layerInterface((this))), jm_getYP_0(GeographicMapCellPositionArea__uget_layerInterface((this))), GeographicMapCellPositionArea__uget_reusableOccupyingGeographicMapCellPositionList((this))))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionArea__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GeographicMapCellPositionArea__uset_surroundingGeographicMapCellPositionList((this), jm_getAllSurrounding_3__hOOO(GeographicMapCellPositionArea__uget_cellPositionsUtil((this)), (l_geographicMapInterface), GeographicMapCellPositionArea__uget_occupyingGeographicMapCellPositionList((this)), GeographicMapCellPositionArea__uget_reusableSurroundingGeographicMapCellPositionList((this))))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionArea__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setSize_1__hI(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil((this)), jm_size_0(GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList((this))))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionArea__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GeographicMapCellPositionArea__uset_occupyingGeographicMapCellPositionList((this), jm_getAllXY_5__hOOIIO(GeographicMapCellPositionArea__uget_layerCoveringCellPositionsUtil((this)), (l_geographicMapInterface), GeographicMapCellPositionArea__uget_layerInterface((this)), jm_getXP_0(GeographicMapCellPositionArea__uget_layerInterface((this))), jm_getYP_0(GeographicMapCellPositionArea__uget_layerInterface((this))), GeographicMapCellPositionArea__uget_reusableOccupyingGeographicMapCellPositionList((this))))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionArea__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GeographicMapCellPositionArea__uset_surroundingGeographicMapCellPositionList((this), jm_getAllSurrounding_3__hOOO(GeographicMapCellPositionArea__uget_cellPositionsUtil((this)), (l_geographicMapInterface), GeographicMapCellPositionArea__uget_occupyingGeographicMapCellPositionList((this)), GeographicMapCellPositionArea__uget_reusableSurroundingGeographicMapCellPositionList((this))))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionArea__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setSize_1__hI(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil((this)), jm_size_0(GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList((this))))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionArea__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionArea__m_update_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionArea__m_getOccupyingGeographicMapCellPositionList_0&& (this AS _INTEGER64)
-    GeographicMapCellPositionArea__m_getOccupyingGeographicMapCellPositionList_0 = GeographicMapCellPositionArea__uget_occupyingGeographicMapCellPositionList((this))
-    EXIT FUNCTION
+        GeographicMapCellPositionArea__m_getOccupyingGeographicMapCellPositionList_0 = GeographicMapCellPositionArea__uget_occupyingGeographicMapCellPositionList((this))
+        EXIT FUNCTION
     GeographicMapCellPositionArea__m_getOccupyingGeographicMapCellPositionList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionArea__m_getSurroundingGeographicMapCellPositionList_0&& (this AS _INTEGER64)
-    GeographicMapCellPositionArea__m_getSurroundingGeographicMapCellPositionList_0 = GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList((this))
-    EXIT FUNCTION
+        GeographicMapCellPositionArea__m_getSurroundingGeographicMapCellPositionList_0 = GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList((this))
+        EXIT FUNCTION
     GeographicMapCellPositionArea__m_getSurroundingGeographicMapCellPositionList_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0&& (this AS _INTEGER64)
     DIM l_geographicMapCellPosition AS _INTEGER64
-    l_geographicMapCellPosition = jm_get_1__hI(GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList((this)), jm_getIndex_0(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil((this))))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0 = 0
+        l_geographicMapCellPosition = jm_get_1__hI(GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList((this)), jm_getIndex_0(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil((this))))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_next_0(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0 = 0
+            EXIT FUNCTION
+        END IF
+        GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0 = l_geographicMapCellPosition
         EXIT FUNCTION
-    END IF
-    jdis = jm_next_0(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0 = 0
-        EXIT FUNCTION
-    END IF
-    GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0 = l_geographicMapCellPosition
-    EXIT FUNCTION
     GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0 = 0
     EXIT FUNCTION
 END FUNCTION

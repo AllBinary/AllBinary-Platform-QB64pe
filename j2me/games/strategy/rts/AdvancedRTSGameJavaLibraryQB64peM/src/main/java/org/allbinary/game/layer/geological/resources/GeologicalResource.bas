@@ -40,12 +40,12 @@ FUNCTION GeologicalResource__init_1&& (this AS _INTEGER64, p_initTotal AS _INTEG
         EXIT FUNCTION
     END IF
     jdis = GeologicalResource__initFields((this))
-    jdis = GeologicalResource__uset_initTotal((this), (l_initTotal))
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        GeologicalResource__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GeologicalResource__uset_initTotal((this), (l_initTotal))
+        jdis = jm_init_0((this))
+        IF (jexc <> 0) THEN
+            GeologicalResource__init_1 = 0
+            EXIT FUNCTION
+        END IF
     GeologicalResource__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,11 +62,11 @@ FUNCTION GeologicalResource__new_1&& (p_initTotal AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalResource__m_init_0&& (this AS _INTEGER64)
-    jdis = jm_setTotal_1__hI((this), GeologicalResource__uget_initTotal((this)))
-    IF (jexc <> 0) THEN
-        GeologicalResource__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setTotal_1__hI((this), GeologicalResource__uget_initTotal((this)))
+        IF (jexc <> 0) THEN
+            GeologicalResource__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     GeologicalResource__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -74,52 +74,52 @@ FUNCTION GeologicalResource__m_add_1__pI&& (this AS _INTEGER64, p_value AS _INTE
     DIM l_value AS _INTEGER64
     DIM l_max AS _INTEGER64
     l_value = p_value
-    l_max = Integer__sget_MAX_VALUE
-    IF (ji((jm_getTotal_0((this)) + l_value)) > l_max) THEN
-        jdis = jm_setTotal_1__hI((this), (l_max))
-        IF (jexc <> 0) THEN
-            GeologicalResource__m_add_1__pI = 0
-            EXIT FUNCTION
+        l_max = Integer__sget_MAX_VALUE
+        IF (ji((jm_getTotal_0((this)) + l_value)) > l_max) THEN
+            jdis = jm_setTotal_1__hI((this), (l_max))
+            IF (jexc <> 0) THEN
+                GeologicalResource__m_add_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_setTotal_1__hI((this), ji((jm_getTotal_0((this)) + l_value)))
+            IF (jexc <> 0) THEN
+                GeologicalResource__m_add_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jm_setTotal_1__hI((this), ji((jm_getTotal_0((this)) + l_value)))
-        IF (jexc <> 0) THEN
-            GeologicalResource__m_add_1__pI = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     GeologicalResource__m_add_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalResource__m_remove_1__pI&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    IF (ji((jm_getTotal_0((this)) - l_value)) < 0) THEN
-        jdis = jm_setTotal_1__hI((this), 0)
-        IF (jexc <> 0) THEN
-            GeologicalResource__m_remove_1__pI = 0
-            EXIT FUNCTION
+        IF (ji((jm_getTotal_0((this)) - l_value)) < 0) THEN
+            jdis = jm_setTotal_1__hI((this), 0)
+            IF (jexc <> 0) THEN
+                GeologicalResource__m_remove_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jm_setTotal_1__hI((this), ji((jm_getTotal_0((this)) - l_value)))
+            IF (jexc <> 0) THEN
+                GeologicalResource__m_remove_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jm_setTotal_1__hI((this), ji((jm_getTotal_0((this)) - l_value)))
-        IF (jexc <> 0) THEN
-            GeologicalResource__m_remove_1__pI = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     GeologicalResource__m_remove_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalResource__m_getTotal_0&& (this AS _INTEGER64)
-    GeologicalResource__m_getTotal_0 = GeologicalResource__uget_total((this))
-    EXIT FUNCTION
+        GeologicalResource__m_getTotal_0 = GeologicalResource__uget_total((this))
+        EXIT FUNCTION
     GeologicalResource__m_getTotal_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeologicalResource__m_setTotal_1__pI&& (this AS _INTEGER64, p_total AS _INTEGER64)
     DIM l_total AS _INTEGER64
     l_total = p_total
-    jdis = GeologicalResource__uset_total((this), (l_total))
+        jdis = GeologicalResource__uset_total((this), (l_total))
     GeologicalResource__m_setTotal_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

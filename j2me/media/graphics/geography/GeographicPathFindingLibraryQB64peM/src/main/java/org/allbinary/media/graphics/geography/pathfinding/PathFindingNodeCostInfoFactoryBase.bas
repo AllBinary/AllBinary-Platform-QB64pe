@@ -75,11 +75,11 @@ FUNCTION PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL&& (this AS _INTE
     l_geographicMapCellPosition = p_geographicMapCellPosition
     l_costFromStart = p_costFromStart
     l_costToEnd = p_costToEnd
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL = 0
+            EXIT FUNCTION
+        END IF
     PathFindingNodeCostInfoFactoryBase__m_create_5__pOOOLL = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,11 +90,11 @@ FUNCTION PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO&& (this AS _
     l_geographicMapInterface = p_geographicMapInterface
     l_comingFromGeographicMapCellPosition = p_comingFromGeographicMapCellPosition
     l_geographicMapCellPosition = p_geographicMapCellPosition
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO = 0
+            EXIT FUNCTION
+        END IF
     PathFindingNodeCostInfoFactoryBase__m_getTotalCost_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

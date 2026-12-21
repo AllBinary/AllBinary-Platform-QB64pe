@@ -44,12 +44,12 @@ FUNCTION GameBeginSound__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameBeginSound__init_0&& (this AS _INTEGER64)
-    jdis = CompositeSound__init_1((this), jr_str("resource:/wav/begin.wav"))
-    IF (jexc <> 0) THEN
-        GameBeginSound__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = GameBeginSound__initFields((this))
+        jdis = CompositeSound__init_1((this), jr_str("resource:/wav/begin.wav"))
+        IF (jexc <> 0) THEN
+            GameBeginSound__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = GameBeginSound__initFields((this))
     GameBeginSound__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -67,8 +67,8 @@ FUNCTION GameBeginSound__new_0&&
 END FUNCTION
 FUNCTION GameBeginSound__s_getInstance_0&&
     jdis = GameBeginSound__clinit
-    GameBeginSound__s_getInstance_0 = GameBeginSound__sget_soundInterface
-    EXIT FUNCTION
+        GameBeginSound__s_getInstance_0 = GameBeginSound__sget_soundInterface
+        EXIT FUNCTION
     GameBeginSound__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,7 +40,7 @@ FUNCTION CategoriesView__init_1&& (this AS _INTEGER64, p_categoryInterface AS _I
         EXIT FUNCTION
     END IF
     jdis = CategoriesView__initFields((this))
-    jdis = CategoriesView__uset_categoryInterface((this), (l_categoryInterface))
+        jdis = CategoriesView__uset_categoryInterface((this), (l_categoryInterface))
     CategoriesView__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -62,50 +62,51 @@ FUNCTION CategoriesView__m_toXmlNode_1__pO&& (this AS _INTEGER64, p_document AS 
     DIM l_childArray AS _INTEGER64
     DIM l_size AS _INTEGER64
     DIM l_i AS _INTEGER64
-    DIM jfirst_N67865 AS _INTEGER64
+    DIM jfirst_N68993 AS _INTEGER64
     DIM l_childCategoryInterface AS _INTEGER64
     DIM l_childCategoryNode AS _INTEGER64
     l_document = p_document
-    l_node = jm_toXmlNode_1__hO(CategoryView__new_1(CategoriesView__uget_categoryInterface((this))), (l_document))
-    IF (jexc <> 0) THEN
-        CategoriesView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_childArray = jm_toArray_0(jm_getChildNodes_0(CategoriesView__uget_categoryInterface((this))))
-    IF (jexc <> 0) THEN
-        CategoriesView__m_toXmlNode_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jr_alen((l_childArray))
-    l_i = 0
-    jfirst_N67865 = -1
-    DO
-        IF (NOT jfirst_N67865) THEN
-            l_i = ji((l_i + 1))
-        END IF
-        jfirst_N67865 = 0
-        IF (NOT (l_i < l_size)) THEN
-            EXIT DO
-        END IF
-        l_childCategoryInterface = jr_aget((l_childArray), (l_i))
+        l_node = jm_toXmlNode_1__hO(CategoryView__new_1(CategoriesView__uget_categoryInterface((this))), (l_document))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CategoriesView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_childCategoryNode = jm_toXmlNode_1__hO(CategoriesView__new_1((l_childCategoryInterface)), (l_document))
+        l_childArray = jm_toArray_0(jm_getChildNodes_0(CategoriesView__uget_categoryInterface((this))))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CategoriesView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_appendChild_1__hO((l_node), (l_childCategoryNode))
+        l_size = jr_alen((l_childArray))
+        
+            l_i = 0
+            jfirst_N68993 = -1
+            DO
+                IF (NOT jfirst_N68993) THEN
+                    l_i = ji((l_i + 1))
+                END IF
+                jfirst_N68993 = 0
+                IF (NOT (l_i < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_childCategoryInterface = jr_aget((l_childArray), (l_i))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_childCategoryNode = jm_toXmlNode_1__hO(CategoriesView__new_1((l_childCategoryInterface)), (l_document))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_appendChild_1__hO((l_node), (l_childCategoryNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CategoriesView__m_toXmlNode_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CategoriesView__m_toXmlNode_1__pO = 0
+        CategoriesView__m_toXmlNode_1__pO = l_node
         EXIT FUNCTION
-    END IF
-    CategoriesView__m_toXmlNode_1__pO = l_node
-    EXIT FUNCTION
     CategoriesView__m_toXmlNode_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

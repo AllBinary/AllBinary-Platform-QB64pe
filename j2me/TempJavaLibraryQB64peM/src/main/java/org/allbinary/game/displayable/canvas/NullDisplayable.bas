@@ -31,8 +31,8 @@ FUNCTION NullDisplayable__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NullDisplayable__s_getInstance_0&&
     jdis = NullDisplayable__clinit
-    NullDisplayable__s_getInstance_0 = NullDisplayable__sget_SINGLETON
-    EXIT FUNCTION
+        NullDisplayable__s_getInstance_0 = NullDisplayable__sget_SINGLETON
+        EXIT FUNCTION
     NullDisplayable__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

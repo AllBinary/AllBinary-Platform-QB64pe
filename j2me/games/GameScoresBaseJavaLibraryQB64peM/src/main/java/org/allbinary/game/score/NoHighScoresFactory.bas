@@ -56,8 +56,8 @@ FUNCTION NoHighScoresFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION NoHighScoresFactory__s_getInstance_0&&
     jdis = NoHighScoresFactory__clinit
-    NoHighScoresFactory__s_getInstance_0 = NoHighScoresFactory__sget_instance
-    EXIT FUNCTION
+        NoHighScoresFactory__s_getInstance_0 = NoHighScoresFactory__sget_instance
+        EXIT FUNCTION
     NoHighScoresFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -88,22 +88,22 @@ FUNCTION NoHighScoresFactory__m_fetchHighScores_2__pOO&& (this AS _INTEGER64, p_
     DIM l_highScoresResultsListener AS _INTEGER64
     l_gameInfo = p_gameInfo
     l_highScoresResultsListener = p_highScoresResultsListener
-    jdis = jm_putF_3__hSOS(NoHighScoresFactory__uget_logUtil((this)), jr_str("Getting No HighScores"), (this), jr_str("fetchHighScores"))
-    IF (jexc <> 0) THEN
-        NoHighScoresFactory__m_fetchHighScores_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setHighScoresArray_1__hA((l_highScoresResultsListener), NoHighScoresFactory__uget_NO_HIGH_SCORES((this)))
-    IF (jexc <> 0) THEN
-        NoHighScoresFactory__m_fetchHighScores_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_putF_3__hSOS(NoHighScoresFactory__uget_logUtil((this)), jr_str("Getting No HighScores"), (this), jr_str("fetchHighScores"))
+        IF (jexc <> 0) THEN
+            NoHighScoresFactory__m_fetchHighScores_2__pOO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setHighScoresArray_1__hA((l_highScoresResultsListener), NoHighScoresFactory__uget_NO_HIGH_SCORES((this)))
+        IF (jexc <> 0) THEN
+            NoHighScoresFactory__m_fetchHighScores_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     NoHighScoresFactory__m_fetchHighScores_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoHighScoresFactory__m_createHighScoresHelper_0&& (this AS _INTEGER64)
-    NoHighScoresFactory__m_createHighScoresHelper_0 = HighScoresHelperBase__new_0
-    EXIT FUNCTION
+        NoHighScoresFactory__m_createHighScoresHelper_0 = HighScoresHelperBase__new_0
+        EXIT FUNCTION
     NoHighScoresFactory__m_createHighScoresHelper_0 = 0
     EXIT FUNCTION
 END FUNCTION

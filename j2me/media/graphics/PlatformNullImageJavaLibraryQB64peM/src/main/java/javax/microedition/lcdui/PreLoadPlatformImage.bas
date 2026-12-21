@@ -66,8 +66,8 @@ FUNCTION PreLoadPlatformImage__new_0&&
 END FUNCTION
 FUNCTION PreLoadPlatformImage__s_getInstance_0&&
     jdis = PreLoadPlatformImage__clinit
-    PreLoadPlatformImage__s_getInstance_0 = PreLoadPlatformImage__sget_instance
-    EXIT FUNCTION
+        PreLoadPlatformImage__s_getInstance_0 = PreLoadPlatformImage__sget_instance
+        EXIT FUNCTION
     PreLoadPlatformImage__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

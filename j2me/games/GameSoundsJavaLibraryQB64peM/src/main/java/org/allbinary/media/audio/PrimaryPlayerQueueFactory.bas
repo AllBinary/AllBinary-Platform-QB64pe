@@ -66,8 +66,8 @@ FUNCTION PrimaryPlayerQueueFactory__new_0&&
 END FUNCTION
 FUNCTION PrimaryPlayerQueueFactory__s_getInstance_0&&
     jdis = PrimaryPlayerQueueFactory__clinit
-    PrimaryPlayerQueueFactory__s_getInstance_0 = PrimaryPlayerQueueFactory__sget_SINGLETON
-    EXIT FUNCTION
+        PrimaryPlayerQueueFactory__s_getInstance_0 = PrimaryPlayerQueueFactory__sget_SINGLETON
+        EXIT FUNCTION
     PrimaryPlayerQueueFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

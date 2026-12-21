@@ -82,8 +82,8 @@ FUNCTION GameGlobalsFactory__new_0&&
 END FUNCTION
 FUNCTION GameGlobalsFactory__s_getInstance_0&&
     jdis = GameGlobalsFactory__clinit
-    GameGlobalsFactory__s_getInstance_0 = GameGlobalsFactory__sget_instance
-    EXIT FUNCTION
+        GameGlobalsFactory__s_getInstance_0 = GameGlobalsFactory__sget_instance
+        EXIT FUNCTION
     GameGlobalsFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -63,95 +63,95 @@ FUNCTION XmlValidationTransformTag__m_isValid_0&& (this AS _INTEGER64)
     DIM l_method AS _INTEGER64
     DIM l_result AS _INTEGER64
     DIM l_e AS _INTEGER64
-    DO
-        l_helperClass = jr_classNameOf(jm_getHelper_0((this)))
-        IF (jexc <> 0) THEN
+        DO
+            l_helperClass = jr_classNameOf(jm_getHelper_0((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_method = jm_getMethod_2__hSN((l_helperClass), jgetf_IS_VALID(XmlValidationTransformTag__uget_commonStrings((this))), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_result = jm_invoke_2__hUN((l_method), jm_getHelper_0((this)), 0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            XmlValidationTransformTag__m_isValid_0 = jm_booleanValue_0((l_result))
+            EXIT FUNCTION
             EXIT DO
-        END IF
-        l_method = jm_getMethod_2__hSN((l_helperClass), jgetf_IS_VALID(XmlValidationTransformTag__uget_commonStrings((this))), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_result = jm_invoke_2__hUN((l_method), jm_getHelper_0((this)), 0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        XmlValidationTransformTag__m_isValid_0 = jm_booleanValue_0((l_result))
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(XmlValidationTransformTag__uget_logUtil((this)), jgetf_EXCEPTION(XmlValidationTransformTag__uget_commonStrings((this))), (this), jgetf_IS_VALID(XmlValidationTransformTag__uget_commonStrings((this))), (l_e))
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(XmlValidationTransformTag__uget_logUtil((this)), jgetf_EXCEPTION(XmlValidationTransformTag__uget_commonStrings((this))), (this), jgetf_IS_VALID(XmlValidationTransformTag__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    XmlValidationTransformTag__m_isValid_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            jdis = jthrow((l_e))
             IF (jexc <> 0) THEN
                 XmlValidationTransformTag__m_isValid_0 = 0
                 EXIT FUNCTION
             END IF
         END IF
-        jdis = jthrow((l_e))
         IF (jexc <> 0) THEN
             XmlValidationTransformTag__m_isValid_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        XmlValidationTransformTag__m_isValid_0 = 0
-        EXIT FUNCTION
-    END IF
     XmlValidationTransformTag__m_isValid_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION XmlValidationTransformTag__m_doStartTag_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
-    DO
-        jdis = jm_setHelper_0((this))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (jm_isValid_0((this)) <> 0) THEN
-            jdis = TransformTag__m_doStartTag_0((this))
+        DO
+            jdis = jm_setHelper_0((this))
             IF (jexc <> 0) THEN
                 EXIT DO
             END IF
-            XmlValidationTransformTag__m_doStartTag_0 = XmlValidationTransformTag__uget_EVAL_BODY_INCLUDE((this))
-            EXIT FUNCTION
-        ELSE
-            jdis = TransformTag__m_doStartTag_0((this))
+            IF (jm_isValid_0((this)) <> 0) THEN
+                jdis = TransformTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                XmlValidationTransformTag__m_doStartTag_0 = XmlValidationTransformTag__uget_EVAL_BODY_INCLUDE((this))
+                EXIT FUNCTION
+            ELSE
+                jdis = TransformTag__m_doStartTag_0((this))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                XmlValidationTransformTag__m_doStartTag_0 = XmlValidationTransformTag__uget_SKIP_BODY((this))
+                EXIT FUNCTION
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(XmlValidationTransformTag__uget_pageContext((this)), (l_e))
             IF (jexc <> 0) THEN
-                EXIT DO
+                XmlValidationTransformTag__m_doStartTag_0 = 0
+                EXIT FUNCTION
+            END IF
+            XmlValidationTransformTag__m_doStartTag_0 = XmlValidationTransformTag__uget_SKIP_BODY((this))
+            EXIT FUNCTION
+        ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = AbResponseHandler__s_sendJspTagRedirect_2__hUU(XmlValidationTransformTag__uget_pageContext((this)), (l_e))
+            IF (jexc <> 0) THEN
+                XmlValidationTransformTag__m_doStartTag_0 = 0
+                EXIT FUNCTION
             END IF
             XmlValidationTransformTag__m_doStartTag_0 = XmlValidationTransformTag__uget_SKIP_BODY((this))
             EXIT FUNCTION
         END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_LicensingException)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(XmlValidationTransformTag__uget_pageContext((this)), (l_e))
         IF (jexc <> 0) THEN
             XmlValidationTransformTag__m_doStartTag_0 = 0
             EXIT FUNCTION
         END IF
-        XmlValidationTransformTag__m_doStartTag_0 = XmlValidationTransformTag__uget_SKIP_BODY((this))
-        EXIT FUNCTION
-    ELSEIF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = AbResponseHandler__s_sendJspTagRedirect_2__hUU(XmlValidationTransformTag__uget_pageContext((this)), (l_e))
-        IF (jexc <> 0) THEN
-            XmlValidationTransformTag__m_doStartTag_0 = 0
-            EXIT FUNCTION
-        END IF
-        XmlValidationTransformTag__m_doStartTag_0 = XmlValidationTransformTag__uget_SKIP_BODY((this))
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        XmlValidationTransformTag__m_doStartTag_0 = 0
-        EXIT FUNCTION
-    END IF
     XmlValidationTransformTag__m_doStartTag_0 = 0
     EXIT FUNCTION
 END FUNCTION

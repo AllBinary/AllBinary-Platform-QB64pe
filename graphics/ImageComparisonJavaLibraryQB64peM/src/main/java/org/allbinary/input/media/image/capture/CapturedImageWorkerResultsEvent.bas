@@ -38,18 +38,18 @@ FUNCTION CapturedImageWorkerResultsEvent__init_3&& (this AS _INTEGER64, p_anyTyp
     l_anyType = p_anyType
     l_frame = p_frame
     l_bufferedImage = p_bufferedImage
-    jdis = AllBinaryEventObject__init_1((this), (l_anyType))
-    IF (jexc <> 0) THEN
-        CapturedImageWorkerResultsEvent__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CapturedImageWorkerResultsEvent__initFields((this))
-    jdis = CapturedImageWorkerResultsEvent__uset_frame((this), (l_frame))
-    jdis = jm_setBufferedImage_1__hO((this), (l_bufferedImage))
-    IF (jexc <> 0) THEN
-        CapturedImageWorkerResultsEvent__init_3 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = AllBinaryEventObject__init_1((this), (l_anyType))
+        IF (jexc <> 0) THEN
+            CapturedImageWorkerResultsEvent__init_3 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CapturedImageWorkerResultsEvent__initFields((this))
+        jdis = CapturedImageWorkerResultsEvent__uset_frame((this), (l_frame))
+        jdis = jm_setBufferedImage_1__hO((this), (l_bufferedImage))
+        IF (jexc <> 0) THEN
+            CapturedImageWorkerResultsEvent__init_3 = 0
+            EXIT FUNCTION
+        END IF
     CapturedImageWorkerResultsEvent__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -66,21 +66,21 @@ FUNCTION CapturedImageWorkerResultsEvent__new_3&& (p_anyType AS _INTEGER64, p_fr
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CapturedImageWorkerResultsEvent__m_getBufferedImage_0&& (this AS _INTEGER64)
-    CapturedImageWorkerResultsEvent__m_getBufferedImage_0 = CapturedImageWorkerResultsEvent__uget_bufferedImage((this))
-    EXIT FUNCTION
+        CapturedImageWorkerResultsEvent__m_getBufferedImage_0 = CapturedImageWorkerResultsEvent__uget_bufferedImage((this))
+        EXIT FUNCTION
     CapturedImageWorkerResultsEvent__m_getBufferedImage_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CapturedImageWorkerResultsEvent__m_setBufferedImage_1__pO&& (this AS _INTEGER64, p_bufferedImage AS _INTEGER64)
     DIM l_bufferedImage AS _INTEGER64
     l_bufferedImage = p_bufferedImage
-    jdis = CapturedImageWorkerResultsEvent__uset_bufferedImage((this), (l_bufferedImage))
+        jdis = CapturedImageWorkerResultsEvent__uset_bufferedImage((this), (l_bufferedImage))
     CapturedImageWorkerResultsEvent__m_setBufferedImage_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CapturedImageWorkerResultsEvent__m_getFrame_0&& (this AS _INTEGER64)
-    CapturedImageWorkerResultsEvent__m_getFrame_0 = CapturedImageWorkerResultsEvent__uget_frame((this))
-    EXIT FUNCTION
+        CapturedImageWorkerResultsEvent__m_getFrame_0 = CapturedImageWorkerResultsEvent__uget_frame((this))
+        EXIT FUNCTION
     CapturedImageWorkerResultsEvent__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION

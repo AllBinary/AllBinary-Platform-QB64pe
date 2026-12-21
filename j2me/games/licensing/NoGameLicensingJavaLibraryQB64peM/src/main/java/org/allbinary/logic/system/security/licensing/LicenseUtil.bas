@@ -66,8 +66,8 @@ FUNCTION LicenseUtil__new_0&&
 END FUNCTION
 FUNCTION LicenseUtil__s_getInstance_0&&
     jdis = LicenseUtil__clinit
-    LicenseUtil__s_getInstance_0 = LicenseUtil__sget_instance
-    EXIT FUNCTION
+        LicenseUtil__s_getInstance_0 = LicenseUtil__sget_instance
+        EXIT FUNCTION
     LicenseUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,8 +76,8 @@ FUNCTION LicenseUtil__m_init_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LicenseUtil__m_isRunning_0&& (this AS _INTEGER64)
-    LicenseUtil__m_isRunning_0 = 0
-    EXIT FUNCTION
+        LicenseUtil__m_isRunning_0 = 0
+        EXIT FUNCTION
     LicenseUtil__m_isRunning_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -90,8 +90,8 @@ END FUNCTION
 FUNCTION LicenseUtil__m_shouldWait_1__pO&& (this AS _INTEGER64, p_commandListener AS _INTEGER64)
     DIM l_commandListener AS _INTEGER64
     l_commandListener = p_commandListener
-    LicenseUtil__m_shouldWait_1__pO = jm_isRunning_0((this))
-    EXIT FUNCTION
+        LicenseUtil__m_shouldWait_1__pO = jm_isRunning_0((this))
+        EXIT FUNCTION
     LicenseUtil__m_shouldWait_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

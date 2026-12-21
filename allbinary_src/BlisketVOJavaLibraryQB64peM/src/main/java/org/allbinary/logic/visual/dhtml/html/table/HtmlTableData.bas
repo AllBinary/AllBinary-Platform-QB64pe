@@ -127,8 +127,8 @@ FUNCTION HtmlTableData__new_0&&
 END FUNCTION
 FUNCTION HtmlTableData__s_getInstance_0&&
     jdis = HtmlTableData__clinit
-    HtmlTableData__s_getInstance_0 = HtmlTableData__sget_instance
-    EXIT FUNCTION
+        HtmlTableData__s_getInstance_0 = HtmlTableData__sget_instance
+        EXIT FUNCTION
     HtmlTableData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -33,12 +33,12 @@ END FUNCTION
 FUNCTION CollidableNeverCollideBehavior__init_1&& (this AS _INTEGER64, p_isCollidable AS _INTEGER64)
     DIM l_isCollidable AS _INTEGER64
     l_isCollidable = p_isCollidable
-    jdis = CollidableBaseBehavior__init_1((this), (l_isCollidable))
-    IF (jexc <> 0) THEN
-        CollidableNeverCollideBehavior__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CollidableNeverCollideBehavior__initFields((this))
+        jdis = CollidableBaseBehavior__init_1((this), (l_isCollidable))
+        IF (jexc <> 0) THEN
+            CollidableNeverCollideBehavior__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CollidableNeverCollideBehavior__initFields((this))
     CollidableNeverCollideBehavior__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,8 +59,8 @@ FUNCTION CollidableNeverCollideBehavior__m_isCollision_2__pOO&& (this AS _INTEGE
     DIM l_allbinaryCollidableLayer AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_allbinaryCollidableLayer = p_allbinaryCollidableLayer
-    CollidableNeverCollideBehavior__m_isCollision_2__pOO = 0
-    EXIT FUNCTION
+        CollidableNeverCollideBehavior__m_isCollision_2__pOO = 0
+        EXIT FUNCTION
     CollidableNeverCollideBehavior__m_isCollision_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -85,8 +85,8 @@ FUNCTION CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO&& (this A
     DIM l_collidableInterfaceCompositeInterface AS _INTEGER64
     l_ownerLayer = p_ownerLayer
     l_collidableInterfaceCompositeInterface = p_collidableInterfaceCompositeInterface
-    CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO = 0
-    EXIT FUNCTION
+        CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO = 0
+        EXIT FUNCTION
     CollidableNeverCollideBehavior__m_isCollisionInterface_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

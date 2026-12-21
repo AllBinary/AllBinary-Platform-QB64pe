@@ -66,8 +66,8 @@ FUNCTION WorkFlowData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION WorkFlowData__s_getInstance_0&&
     jdis = WorkFlowData__clinit
-    WorkFlowData__s_getInstance_0 = WorkFlowData__sget_instance
-    EXIT FUNCTION
+        WorkFlowData__s_getInstance_0 = WorkFlowData__sget_instance
+        EXIT FUNCTION
     WorkFlowData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

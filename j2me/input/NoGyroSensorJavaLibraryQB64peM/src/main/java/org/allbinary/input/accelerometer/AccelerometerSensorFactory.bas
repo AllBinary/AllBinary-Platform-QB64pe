@@ -68,48 +68,48 @@ FUNCTION AccelerometerSensorFactory__s_init_0&&
     DIM l_features AS _INTEGER64
     DIM l_sensorFeatureFactory AS _INTEGER64
     jdis = AccelerometerSensorFactory__clinit
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AccelerometerSensorFactory__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_sensorFeatureFactory = SensorFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        AccelerometerSensorFactory__s_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_isFeature_1__hU((l_features), jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
-        jdis = jthrow(Exception__new_1(jr_str("No Orientation Sensors")))
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             AccelerometerSensorFactory__s_init_0 = 0
             EXIT FUNCTION
         END IF
-    ELSEIF (jm_isFeature_1__hU((l_features), jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
-        jdis = jthrow(Exception__new_1(jr_str("No Simulation Sensors")))
+        l_sensorFeatureFactory = SensorFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             AccelerometerSensorFactory__s_init_0 = 0
             EXIT FUNCTION
         END IF
-    ELSEIF (jm_isFeature_1__hU((l_features), jgetf_NO_ORIENTATION((l_sensorFeatureFactory))) <> 0) THEN
-        jdis = AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0)
-        IF (jexc <> 0) THEN
-            AccelerometerSensorFactory__s_init_0 = 0
-            EXIT FUNCTION
+        IF (jm_isFeature_1__hU((l_features), jgetf_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
+            jdis = jthrow(Exception__new_1(jr_str("No Orientation Sensors")))
+            IF (jexc <> 0) THEN
+                AccelerometerSensorFactory__s_init_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_SIMULATED_ORIENTATION_SENSORS((l_sensorFeatureFactory))) <> 0) THEN
+            jdis = jthrow(Exception__new_1(jr_str("No Simulation Sensors")))
+            IF (jexc <> 0) THEN
+                AccelerometerSensorFactory__s_init_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSEIF (jm_isFeature_1__hU((l_features), jgetf_NO_ORIENTATION((l_sensorFeatureFactory))) <> 0) THEN
+            jdis = AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor(NoAccelerometerSensor__new_0)
+            IF (jexc <> 0) THEN
+                AccelerometerSensorFactory__s_init_0 = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = jthrow(Exception__new_1(jr_str("Not Such SensorFeature")))
+            IF (jexc <> 0) THEN
+                AccelerometerSensorFactory__s_init_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_str("Not Such SensorFeature")))
-        IF (jexc <> 0) THEN
-            AccelerometerSensorFactory__s_init_0 = 0
-            EXIT FUNCTION
-        END IF
-    END IF
     AccelerometerSensorFactory__s_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION AccelerometerSensorFactory__s_getInstance_0&&
     jdis = AccelerometerSensorFactory__clinit
-    AccelerometerSensorFactory__s_getInstance_0 = AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor
-    EXIT FUNCTION
+        AccelerometerSensorFactory__s_getInstance_0 = AccelerometerSensorFactory__sget_allBinaryAccelerometerSensor
+        EXIT FUNCTION
     AccelerometerSensorFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -56,8 +56,8 @@ FUNCTION CompositeShaderUpdater__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CompositeShaderUpdater__s_getInstance_0&&
     jdis = CompositeShaderUpdater__clinit
-    CompositeShaderUpdater__s_getInstance_0 = CompositeShaderUpdater__sget_instanceC
-    EXIT FUNCTION
+        CompositeShaderUpdater__s_getInstance_0 = CompositeShaderUpdater__sget_instanceC
+        EXIT FUNCTION
     CompositeShaderUpdater__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,20 +76,20 @@ FUNCTION CompositeShaderUpdater__init_4&& (this AS _INTEGER64, p_uniformBlockArr
         EXIT FUNCTION
     END IF
     jdis = CompositeShaderUpdater__initFields((this))
-    jdis = CompositeShaderUpdater__uset_uniformBlockArray((this), (l_uniformBlockArray))
-    jdis = CompositeShaderUpdater__uset_uniformBlockHandleArray((this), jr_newArray(jr_alen(CompositeShaderUpdater__uget_uniformBlockArray((this)))))
-    IF (jexc <> 0) THEN
-        CompositeShaderUpdater__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CompositeShaderUpdater__uset_uniformArray((this), (l_uniformArray))
-    jdis = CompositeShaderUpdater__uset_uniformHandleArray((this), jr_newArray(jr_alen(CompositeShaderUpdater__uget_uniformArray((this)))))
-    IF (jexc <> 0) THEN
-        CompositeShaderUpdater__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CompositeShaderUpdater__uset_attributeArray((this), (l_attributeArray))
-    jdis = CompositeShaderUpdater__uset_attributeHandleArray((this), (l_attributeHandleArray))
+        jdis = CompositeShaderUpdater__uset_uniformBlockArray((this), (l_uniformBlockArray))
+        jdis = CompositeShaderUpdater__uset_uniformBlockHandleArray((this), jr_newArray(jr_alen(CompositeShaderUpdater__uget_uniformBlockArray((this)))))
+        IF (jexc <> 0) THEN
+            CompositeShaderUpdater__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CompositeShaderUpdater__uset_uniformArray((this), (l_uniformArray))
+        jdis = CompositeShaderUpdater__uset_uniformHandleArray((this), jr_newArray(jr_alen(CompositeShaderUpdater__uget_uniformArray((this)))))
+        IF (jexc <> 0) THEN
+            CompositeShaderUpdater__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CompositeShaderUpdater__uset_attributeArray((this), (l_attributeArray))
+        jdis = CompositeShaderUpdater__uset_attributeHandleArray((this), (l_attributeHandleArray))
     CompositeShaderUpdater__init_4 = 0
     EXIT FUNCTION
 END FUNCTION

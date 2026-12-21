@@ -57,21 +57,21 @@ FUNCTION GraphicItemBuilder__s_getInstance_1__pO&& (p_node AS _INTEGER64)
     DIM l_graphicItemName AS _INTEGER64
     jdis = GraphicItemBuilder__clinit
     l_node = p_node
-    l_graphicItemName = jm_getNodeName_0((l_node))
-    IF (jexc <> 0) THEN
-        GraphicItemBuilder__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    IF (jm_compareTo_1__hS((l_graphicItemName), jgetf_LINES(PointsDomUtil__s_getInstance_0)) = 0) THEN
-        GraphicItemBuilder__s_getInstance_1__pO = LinesGraphicItem__new_1((l_node))
-        EXIT FUNCTION
-    ELSE
-        jdis = jthrow(Exception__new_1(jr_concat(jr_str("Graphic Item Does Not Exist: "), (l_graphicItemName))))
+        l_graphicItemName = jm_getNodeName_0((l_node))
         IF (jexc <> 0) THEN
             GraphicItemBuilder__s_getInstance_1__pO = 0
             EXIT FUNCTION
         END IF
-    END IF
+        IF (jm_compareTo_1__hS((l_graphicItemName), jgetf_LINES(PointsDomUtil__s_getInstance_0)) = 0) THEN
+            GraphicItemBuilder__s_getInstance_1__pO = LinesGraphicItem__new_1((l_node))
+            EXIT FUNCTION
+        ELSE
+            jdis = jthrow(Exception__new_1(jr_concat(jr_str("Graphic Item Does Not Exist: "), (l_graphicItemName))))
+            IF (jexc <> 0) THEN
+                GraphicItemBuilder__s_getInstance_1__pO = 0
+                EXIT FUNCTION
+            END IF
+        END IF
     GraphicItemBuilder__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

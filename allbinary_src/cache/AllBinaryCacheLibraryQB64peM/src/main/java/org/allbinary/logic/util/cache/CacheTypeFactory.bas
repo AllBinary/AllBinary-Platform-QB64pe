@@ -73,8 +73,8 @@ FUNCTION CacheTypeFactory__new_0&&
 END FUNCTION
 FUNCTION CacheTypeFactory__s_getInstance_0&&
     jdis = CacheTypeFactory__clinit
-    CacheTypeFactory__s_getInstance_0 = CacheTypeFactory__sget_instance
-    EXIT FUNCTION
+        CacheTypeFactory__s_getInstance_0 = CacheTypeFactory__sget_instance
+        EXIT FUNCTION
     CacheTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -31,12 +31,12 @@ FUNCTION LifeLayer__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LifeLayer__init_0&& (this AS _INTEGER64)
-    jdis = AllBinaryLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), ViewPosition__s_getInstanceD_0)
-    IF (jexc <> 0) THEN
-        LifeLayer__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LifeLayer__initFields((this))
+        jdis = AllBinaryLayer__init_3((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0), Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0), 0, 0), ViewPosition__s_getInstanceD_0)
+        IF (jexc <> 0) THEN
+            LifeLayer__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LifeLayer__initFields((this))
     LifeLayer__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,11 +61,11 @@ END FUNCTION
 FUNCTION LifeLayer__m_visit_1__pO&& (this AS _INTEGER64, p_lifeInterface AS _INTEGER64)
     DIM l_lifeInterface AS _INTEGER64
     l_lifeInterface = p_lifeInterface
-    jdis = jm_add_1__hI((l_lifeInterface), jr_i16(1))
-    IF (jexc <> 0) THEN
-        LifeLayer__m_visit_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_add_1__hI((l_lifeInterface), jr_i16(1))
+        IF (jexc <> 0) THEN
+            LifeLayer__m_visit_1__pO = 0
+            EXIT FUNCTION
+        END IF
     LifeLayer__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -42,13 +42,13 @@ FUNCTION CommandTextItem__init_5&& (this AS _INTEGER64, p_command AS _INTEGER64,
     l_altText = p_altText
     l_backgroundBasicColor = p_backgroundBasicColor
     l_foregroundBasicColor = p_foregroundBasicColor
-    jdis = ABTextItem__init_5((this), jm_getLabel_0((l_command)), (l_layout), (l_altText), (l_backgroundBasicColor), (l_foregroundBasicColor))
-    IF (jexc <> 0) THEN
-        CommandTextItem__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CommandTextItem__initFields((this))
-    jdis = CommandTextItem__uset_command((this), (l_command))
+        jdis = ABTextItem__init_5((this), jm_getLabel_0((l_command)), (l_layout), (l_altText), (l_backgroundBasicColor), (l_foregroundBasicColor))
+        IF (jexc <> 0) THEN
+            CommandTextItem__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CommandTextItem__initFields((this))
+        jdis = CommandTextItem__uset_command((this), (l_command))
     CommandTextItem__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,14 +65,14 @@ FUNCTION CommandTextItem__new_5&& (p_command AS _INTEGER64, p_layout AS _INTEGER
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CommandTextItem__m_isFocusable_0&& (this AS _INTEGER64)
-    CommandTextItem__m_isFocusable_0 = 1
-    EXIT FUNCTION
+        CommandTextItem__m_isFocusable_0 = 1
+        EXIT FUNCTION
     CommandTextItem__m_isFocusable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CommandTextItem__m_getCommand_0&& (this AS _INTEGER64)
-    CommandTextItem__m_getCommand_0 = CommandTextItem__uget_command((this))
-    EXIT FUNCTION
+        CommandTextItem__m_getCommand_0 = CommandTextItem__uget_command((this))
+        EXIT FUNCTION
     CommandTextItem__m_getCommand_0 = 0
     EXIT FUNCTION
 END FUNCTION

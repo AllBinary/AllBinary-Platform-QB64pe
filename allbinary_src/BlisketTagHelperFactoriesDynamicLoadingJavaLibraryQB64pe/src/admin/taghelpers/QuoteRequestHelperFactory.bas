@@ -83,8 +83,8 @@ FUNCTION QuoteRequestHelperFactory__m_getInstance_2__pOO&& (this AS _INTEGER64, 
     DIM l_pageContext AS _INTEGER64
     l_hashMap = p_hashMap
     l_pageContext = p_pageContext
-    QuoteRequestHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(QuoteRequestHelperFactory__uget_FACTORYNAME((this)), QuoteRequestHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
-    EXIT FUNCTION
+        QuoteRequestHelperFactory__m_getInstance_2__pOO = HelperFactory__s_getInstance_4__hSSOO(QuoteRequestHelperFactory__uget_FACTORYNAME((this)), QuoteRequestHelperFactory__uget_CLASSNAME((this)), (l_hashMap), (l_pageContext))
+        EXIT FUNCTION
     QuoteRequestHelperFactory__m_getInstance_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

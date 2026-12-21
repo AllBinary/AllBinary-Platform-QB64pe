@@ -40,7 +40,7 @@ FUNCTION SingletonAnimationInterfaceFactory__init_1&& (this AS _INTEGER64, p_ani
         EXIT FUNCTION
     END IF
     jdis = SingletonAnimationInterfaceFactory__initFields((this))
-    jdis = SingletonAnimationInterfaceFactory__uset_animationInterface((this), (l_animationInterface))
+        jdis = SingletonAnimationInterfaceFactory__uset_animationInterface((this), (l_animationInterface))
     SingletonAnimationInterfaceFactory__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -59,16 +59,16 @@ END FUNCTION
 FUNCTION SingletonAnimationInterfaceFactory__m_getInstance_1__pI&& (this AS _INTEGER64, p_instanceId AS _INTEGER64)
     DIM l_instanceId AS _INTEGER64
     l_instanceId = p_instanceId
-    SingletonAnimationInterfaceFactory__m_getInstance_1__pI = SingletonAnimationInterfaceFactory__uget_animationInterface((this))
-    EXIT FUNCTION
+        SingletonAnimationInterfaceFactory__m_getInstance_1__pI = SingletonAnimationInterfaceFactory__uget_animationInterface((this))
+        EXIT FUNCTION
     SingletonAnimationInterfaceFactory__m_getInstance_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO&& (this AS _INTEGER64, p_animationInterface AS _INTEGER64)
     DIM l_animationInterface AS _INTEGER64
     l_animationInterface = p_animationInterface
-    SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = SingletonAnimationInterfaceFactory__uget_animationInterface((this))
-    EXIT FUNCTION
+        SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = SingletonAnimationInterfaceFactory__uget_animationInterface((this))
+        EXIT FUNCTION
     SingletonAnimationInterfaceFactory__m_getInstanceAnimation_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

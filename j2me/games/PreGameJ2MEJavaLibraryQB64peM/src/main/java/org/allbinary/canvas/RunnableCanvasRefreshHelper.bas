@@ -40,7 +40,7 @@ FUNCTION RunnableCanvasRefreshHelper__init_1&& (this AS _INTEGER64, p_runnableCa
         EXIT FUNCTION
     END IF
     jdis = RunnableCanvasRefreshHelper__initFields((this))
-    jdis = RunnableCanvasRefreshHelper__uset_runnableCanvas((this), (l_runnableCanvas))
+        jdis = RunnableCanvasRefreshHelper__uset_runnableCanvas((this), (l_runnableCanvas))
     RunnableCanvasRefreshHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION RunnableCanvasRefreshHelper__new_1&& (p_runnableCanvas AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION RunnableCanvasRefreshHelper__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_repaint_0(RunnableCanvasRefreshHelper__uget_runnableCanvas((this)))
-    IF (jexc <> 0) THEN
-        RunnableCanvasRefreshHelper__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_repaint_0(RunnableCanvasRefreshHelper__uget_runnableCanvas((this)))
+        IF (jexc <> 0) THEN
+            RunnableCanvasRefreshHelper__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     RunnableCanvasRefreshHelper__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

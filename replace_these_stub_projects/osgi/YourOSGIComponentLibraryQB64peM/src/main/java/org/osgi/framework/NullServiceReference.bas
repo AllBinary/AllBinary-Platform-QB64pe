@@ -54,25 +54,25 @@ END FUNCTION
 FUNCTION NullServiceReference__m_getProperty_1__pS&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    NullServiceReference__m_getProperty_1__pS = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NullServiceReference__m_getProperty_1__pS = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     NullServiceReference__m_getProperty_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullServiceReference__m_getPropertyKeys_0&& (this AS _INTEGER64)
-    NullServiceReference__m_getPropertyKeys_0 = jm_getArrayInstance_0(StringUtil__s_getInstance_0)
-    EXIT FUNCTION
+        NullServiceReference__m_getPropertyKeys_0 = jm_getArrayInstance_0(StringUtil__s_getInstance_0)
+        EXIT FUNCTION
     NullServiceReference__m_getPropertyKeys_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullServiceReference__m_compareTo_1__pO&& (this AS _INTEGER64, p_o AS _INTEGER64)
     DIM l_o AS _INTEGER64
     l_o = p_o
-    jdis = jthrow(RuntimeException__new_0)
-    IF (jexc <> 0) THEN
-        NullServiceReference__m_compareTo_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(RuntimeException__new_0)
+        IF (jexc <> 0) THEN
+            NullServiceReference__m_compareTo_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NullServiceReference__m_compareTo_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

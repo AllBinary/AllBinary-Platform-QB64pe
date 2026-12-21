@@ -40,7 +40,7 @@ FUNCTION HorizontalItemIndexDx__init_1&& (this AS _INTEGER64, p_scrollCurrentSel
         EXIT FUNCTION
     END IF
     jdis = HorizontalItemIndexDx__initFields((this))
-    jdis = HorizontalItemIndexDx__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
+        jdis = HorizontalItemIndexDx__uset_scrollCurrentSelectionForm((this), (l_scrollCurrentSelectionForm))
     HorizontalItemIndexDx__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ FUNCTION HorizontalItemIndexDx__m_getDx_4__pIOII&& (this AS _INTEGER64, p_index 
     l_item = p_item
     l_dx = p_dx
     l_dy = p_dy
-    HorizontalItemIndexDx__m_getDx_4__pIOII = jm_getXHorizontalForm_4__hIOII(HorizontalItemIndexDx__uget_scrollCurrentSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
-    EXIT FUNCTION
+        HorizontalItemIndexDx__m_getDx_4__pIOII = jm_getXHorizontalForm_4__hIOII(HorizontalItemIndexDx__uget_scrollCurrentSelectionForm((this)), (l_index), (l_item), (l_dx), (l_dy))
+        EXIT FUNCTION
     HorizontalItemIndexDx__m_getDx_4__pIOII = 0
     EXIT FUNCTION
 END FUNCTION

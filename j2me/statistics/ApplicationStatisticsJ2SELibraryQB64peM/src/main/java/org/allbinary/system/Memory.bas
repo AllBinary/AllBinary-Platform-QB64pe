@@ -54,43 +54,43 @@ END FUNCTION
 FUNCTION Memory__s_getInfo_0&&
     DIM l_stringBuffer AS _INTEGER64
     jdis = Memory__clinit
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str("Memory: Free: "))
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hL((l_stringBuffer), jm_freeMemory_0(Runtime__s_getRuntime_0))
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Max: "))
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hL((l_stringBuffer), jm_maxMemory_0(Runtime__s_getRuntime_0))
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Total: "))
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hL((l_stringBuffer), jm_totalMemory_0(Runtime__s_getRuntime_0))
+        IF (jexc <> 0) THEN
+            Memory__s_getInfo_0 = 0
+            EXIT FUNCTION
+        END IF
+        Memory__s_getInfo_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str("Memory: Free: "))
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hL((l_stringBuffer), jm_freeMemory_0(Runtime__s_getRuntime_0))
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Max: "))
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hL((l_stringBuffer), jm_maxMemory_0(Runtime__s_getRuntime_0))
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Total: "))
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hL((l_stringBuffer), jm_totalMemory_0(Runtime__s_getRuntime_0))
-    IF (jexc <> 0) THEN
-        Memory__s_getInfo_0 = 0
-        EXIT FUNCTION
-    END IF
-    Memory__s_getInfo_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     Memory__s_getInfo_0 = 0
     EXIT FUNCTION
 END FUNCTION

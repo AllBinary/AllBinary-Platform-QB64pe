@@ -44,30 +44,30 @@ FUNCTION StoreEmailInfo__init_3&& (this AS _INTEGER64, p_storeFrontInterface AS 
     l_storeFrontInterface = p_storeFrontInterface
     l_subject = p_subject
     l_textBody = p_textBody
-    jdis = BasicEmailInfo__init_2((this), (l_subject), (l_textBody))
-    IF (jexc <> 0) THEN
-        StoreEmailInfo__init_3 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = StoreEmailInfo__initFields((this))
-    IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-        l_commonStrings = CommonStrings__s_getInstance_0
+        jdis = BasicEmailInfo__init_2((this), (l_subject), (l_textBody))
         IF (jexc <> 0) THEN
             StoreEmailInfo__init_3 = 0
             EXIT FUNCTION
         END IF
-        jdis = jm_putF_3__hSOS(StoreEmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+        jdis = StoreEmailInfo__initFields((this))
+        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+            l_commonStrings = CommonStrings__s_getInstance_0
+            IF (jexc <> 0) THEN
+                StoreEmailInfo__init_3 = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jm_putF_3__hSOS(StoreEmailInfo__uget_logUtil((this)), jgetf_START((l_commonStrings)), (this), jgetf_CONSTRUCTOR((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                StoreEmailInfo__init_3 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = StoreEmailInfo__uset_storeFrontInterface((this), (l_storeFrontInterface))
+        jdis = jm_init_0((this))
         IF (jexc <> 0) THEN
             StoreEmailInfo__init_3 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = StoreEmailInfo__uset_storeFrontInterface((this), (l_storeFrontInterface))
-    jdis = jm_init_0((this))
-    IF (jexc <> 0) THEN
-        StoreEmailInfo__init_3 = 0
-        EXIT FUNCTION
-    END IF
     StoreEmailInfo__init_3 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -86,21 +86,21 @@ END FUNCTION
 FUNCTION StoreEmailInfo__m_init_0&& (this AS _INTEGER64)
     DIM l_contextConfigurationInterface AS _INTEGER64
     DIM l_emailServerConfigurationInterface AS _INTEGER64
-    l_contextConfigurationInterface = jm_getContextConfigurationInterface_0(StoreEmailInfo__uget_storeFrontInterface((this)))
-    IF (jexc <> 0) THEN
-        StoreEmailInfo__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_emailServerConfigurationInterface = jm_getEmailServerConfigurationInterface_0((l_contextConfigurationInterface))
-    IF (jexc <> 0) THEN
-        StoreEmailInfo__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setEmailServerConfigurationInterface_1__hO((this), (l_emailServerConfigurationInterface))
-    IF (jexc <> 0) THEN
-        StoreEmailInfo__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_contextConfigurationInterface = jm_getContextConfigurationInterface_0(StoreEmailInfo__uget_storeFrontInterface((this)))
+        IF (jexc <> 0) THEN
+            StoreEmailInfo__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        l_emailServerConfigurationInterface = jm_getEmailServerConfigurationInterface_0((l_contextConfigurationInterface))
+        IF (jexc <> 0) THEN
+            StoreEmailInfo__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setEmailServerConfigurationInterface_1__hO((this), (l_emailServerConfigurationInterface))
+        IF (jexc <> 0) THEN
+            StoreEmailInfo__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     StoreEmailInfo__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -45,8 +45,8 @@ FUNCTION BasicColorSetUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION BasicColorSetUtil__s_getInstance_0&&
     jdis = BasicColorSetUtil__clinit
-    BasicColorSetUtil__s_getInstance_0 = BasicColorSetUtil__sget_instance
-    EXIT FUNCTION
+        BasicColorSetUtil__s_getInstance_0 = BasicColorSetUtil__sget_instance
+        EXIT FUNCTION
     BasicColorSetUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -77,11 +77,11 @@ FUNCTION BasicColorSetUtil__m_setBasicColorP_2__pOO&& (this AS _INTEGER64, p_gra
     DIM l_basicColor AS _INTEGER64
     l_graphics = p_graphics
     l_basicColor = p_basicColor
-    jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0((l_basicColor)))
-    IF (jexc <> 0) THEN
-        BasicColorSetUtil__m_setBasicColorP_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setColor_1__hI((l_graphics), jm_intValue_0((l_basicColor)))
+        IF (jexc <> 0) THEN
+            BasicColorSetUtil__m_setBasicColorP_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     BasicColorSetUtil__m_setBasicColorP_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,11 +92,11 @@ FUNCTION BasicColorSetUtil__m_setBasicColorP3_3__pOOI&& (this AS _INTEGER64, p_g
     l_graphics = p_graphics
     l_basicColor = p_basicColor
     l_value = p_value
-    jdis = jm_setColor_1__hI((l_graphics), (l_value))
-    IF (jexc <> 0) THEN
-        BasicColorSetUtil__m_setBasicColorP3_3__pOOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setColor_1__hI((l_graphics), (l_value))
+        IF (jexc <> 0) THEN
+            BasicColorSetUtil__m_setBasicColorP3_3__pOOI = 0
+            EXIT FUNCTION
+        END IF
     BasicColorSetUtil__m_setBasicColorP3_3__pOOI = 0
     EXIT FUNCTION
 END FUNCTION

@@ -72,8 +72,8 @@ FUNCTION LockedResources__new_0&&
 END FUNCTION
 FUNCTION LockedResources__s_getInstance_0&&
     jdis = LockedResources__clinit
-    LockedResources__s_getInstance_0 = LockedResources__sget_instance
-    EXIT FUNCTION
+        LockedResources__s_getInstance_0 = LockedResources__sget_instance
+        EXIT FUNCTION
     LockedResources__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

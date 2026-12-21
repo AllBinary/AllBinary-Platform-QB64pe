@@ -58,8 +58,8 @@ FUNCTION HorizontalScreenPatrolFiringAIFactory__m_getInstance_3__pOOO&& (this AS
     l_hashtable = p_hashtable
     l_ownerLayerInterface = p_ownerLayerInterface
     l_gameInput = p_gameInput
-    HorizontalScreenPatrolFiringAIFactory__m_getInstance_3__pOOO = HorizontalScreenPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
-    EXIT FUNCTION
+        HorizontalScreenPatrolFiringAIFactory__m_getInstance_3__pOOO = HorizontalScreenPatrolAI__new_3((l_hashtable), (l_ownerLayerInterface), (l_gameInput))
+        EXIT FUNCTION
     HorizontalScreenPatrolFiringAIFactory__m_getInstance_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

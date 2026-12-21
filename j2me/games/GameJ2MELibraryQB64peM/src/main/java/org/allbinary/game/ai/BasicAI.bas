@@ -69,7 +69,7 @@ FUNCTION BasicAI__initFields&& (this AS _INTEGER64)
         BasicAI__initFields = 0
         EXIT FUNCTION
     END IF
-    jdis = BasicAI__uset_lastKey((this), ((-1)))
+    jdis = BasicAI__uset_lastKey((this), (-1))
     IF (jexc <> 0) THEN
         BasicAI__initFields = 0
         EXIT FUNCTION
@@ -88,8 +88,8 @@ FUNCTION BasicAI__init_2&& (this AS _INTEGER64, p_ownerLayerInterface AS _INTEGE
         EXIT FUNCTION
     END IF
     jdis = BasicAI__initFields((this))
-    jdis = BasicAI__uset_ownerLayerInterface((this), (l_ownerLayerInterface))
-    jdis = BasicAI__uset_gameInput((this), (l_gameInput))
+        jdis = BasicAI__uset_ownerLayerInterface((this), (l_ownerLayerInterface))
+        jdis = BasicAI__uset_gameInput((this), (l_gameInput))
     BasicAI__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -108,93 +108,93 @@ END FUNCTION
 FUNCTION BasicAI__m_processAI_1__pO&& (this AS _INTEGER64, p_allBinaryLayerManager AS _INTEGER64)
     DIM l_allBinaryLayerManager AS _INTEGER64
     l_allBinaryLayerManager = p_allBinaryLayerManager
-    jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings((this)))))
-    IF (jexc <> 0) THEN
-        BasicAI__m_processAI_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings((this)))))
+        IF (jexc <> 0) THEN
+            BasicAI__m_processAI_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BasicAI__m_processAI_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_processKeyAI_1__pI&& (this AS _INTEGER64, p_key AS _INTEGER64)
     DIM l_key AS _INTEGER64
     l_key = p_key
-    IF (l_key <> ((-1))) THEN
-        jdis = jm_add_1__hU(BasicAI__uget_gameInput((this)), jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
-        IF (jexc <> 0) THEN
-            BasicAI__m_processKeyAI_1__pI = 0
-            EXIT FUNCTION
+        IF (l_key <> (-1)) THEN
+            jdis = jm_add_1__hU(BasicAI__uget_gameInput((this)), jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory((this)), (this), (l_key)))
+            IF (jexc <> 0) THEN
+                BasicAI__m_processKeyAI_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     BasicAI__m_processKeyAI_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_setLastKey_1__pI&& (this AS _INTEGER64, p_lastKey AS _INTEGER64)
     DIM l_lastKey AS _INTEGER64
     l_lastKey = p_lastKey
-    jdis = BasicAI__uset_lastKey((this), (l_lastKey))
+        jdis = BasicAI__uset_lastKey((this), (l_lastKey))
     BasicAI__m_setLastKey_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_getLastKey_0&& (this AS _INTEGER64)
-    BasicAI__m_getLastKey_0 = BasicAI__uget_lastKey((this))
-    EXIT FUNCTION
+        BasicAI__m_getLastKey_0 = BasicAI__uget_lastKey((this))
+        EXIT FUNCTION
     BasicAI__m_getLastKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_getOwnerLayerInterface_0&& (this AS _INTEGER64)
-    BasicAI__m_getOwnerLayerInterface_0 = BasicAI__uget_ownerLayerInterface((this))
-    EXIT FUNCTION
+        BasicAI__m_getOwnerLayerInterface_0 = BasicAI__uget_ownerLayerInterface((this))
+        EXIT FUNCTION
     BasicAI__m_getOwnerLayerInterface_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_getGameInput_0&& (this AS _INTEGER64)
-    BasicAI__m_getGameInput_0 = BasicAI__uget_gameInput((this))
-    EXIT FUNCTION
+        BasicAI__m_getGameInput_0 = BasicAI__uget_gameInput((this))
+        EXIT FUNCTION
     BasicAI__m_getGameInput_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_getName_0&& (this AS _INTEGER64)
-    BasicAI__m_getName_0 = jr_classNameOf((this))
-    EXIT FUNCTION
+        BasicAI__m_getName_0 = jr_classNameOf((this))
+        EXIT FUNCTION
     BasicAI__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        BasicAI__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            BasicAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            BasicAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((this)))
+        IF (jexc <> 0) THEN
+            BasicAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" LastKey: "))
+        IF (jexc <> 0) THEN
+            BasicAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), CanvasUtil__s_getKeyName_1__hI(jm_getLastKey_0((this))))
+        IF (jexc <> 0) THEN
+            BasicAI__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        BasicAI__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jgetf_NEW_LINE(CommonSeps__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        BasicAI__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jm_getName_0((this)))
-    IF (jexc <> 0) THEN
-        BasicAI__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" LastKey: "))
-    IF (jexc <> 0) THEN
-        BasicAI__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), CanvasUtil__s_getKeyName_1__hI(jm_getLastKey_0((this))))
-    IF (jexc <> 0) THEN
-        BasicAI__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    BasicAI__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     BasicAI__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION BasicAI__m_getSourceId_0&& (this AS _INTEGER64)
-    BasicAI__m_getSourceId_0 = 1
-    EXIT FUNCTION
+        BasicAI__m_getSourceId_0 = 1
+        EXIT FUNCTION
     BasicAI__m_getSourceId_0 = 0
     EXIT FUNCTION
 END FUNCTION

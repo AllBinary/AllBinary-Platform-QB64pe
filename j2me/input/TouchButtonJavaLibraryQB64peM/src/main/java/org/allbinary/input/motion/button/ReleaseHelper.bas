@@ -40,7 +40,7 @@ FUNCTION ReleaseHelper__init_1&& (this AS _INTEGER64, p_touchButtonRecognizer AS
         EXIT FUNCTION
     END IF
     jdis = ReleaseHelper__initFields((this))
-    jdis = ReleaseHelper__uset_touchButtonRecognizer((this), (l_touchButtonRecognizer))
+        jdis = ReleaseHelper__uset_touchButtonRecognizer((this), (l_touchButtonRecognizer))
     ReleaseHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,43 +65,44 @@ FUNCTION ReleaseHelper__m_release_2__pOI&& (this AS _INTEGER64, p_touchButtonInp
     DIM jfirst_N67207 AS _INTEGER64
     l_touchButtonInput = p_touchButtonInput
     l_deviceId = p_deviceId
-    l_nextTouchButtonInput = 0
-    l_gameKeyEvent = 0
-    l_index = ji((jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer((this)))) - 1))
-    jfirst_N67207 = -1
-    DO
-        IF (NOT jfirst_N67207) THEN
-            l_index = ji((l_index - 1))
-        END IF
-        jfirst_N67207 = 0
-        IF (NOT (l_index >= 0)) THEN
-            EXIT DO
-        END IF
-        l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_index))
+        l_nextTouchButtonInput = 0
+        l_gameKeyEvent = 0
+        
+            l_index = ji((jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer((this)))) - 1))
+            jfirst_N67207 = -1
+            DO
+                IF (NOT jfirst_N67207) THEN
+                    l_index = ji((l_index - 1))
+                END IF
+                jfirst_N67207 = 0
+                IF (NOT (l_index >= 0)) THEN
+                    EXIT DO
+                END IF
+            l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_gameKeyEvent = jm_getGameKeyEvent_0((l_nextTouchButtonInput))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_gameKeyEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_deviceId)), (l_gameKeyEvent))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            ReleaseHelper__m_release_2__pOI = 0
+            EXIT FUNCTION
         END IF
-        l_gameKeyEvent = jm_getGameKeyEvent_0((l_nextTouchButtonInput))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_gameKeyEvent))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_deviceId)), (l_gameKeyEvent))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer((this))), (l_index))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        ReleaseHelper__m_release_2__pOI = 0
-        EXIT FUNCTION
-    END IF
     ReleaseHelper__m_release_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION

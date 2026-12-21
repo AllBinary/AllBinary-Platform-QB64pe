@@ -51,8 +51,8 @@ FUNCTION CssElementData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CssElementData__s_getInstance_0&&
     jdis = CssElementData__clinit
-    CssElementData__s_getInstance_0 = CssElementData__sget_instance
-    EXIT FUNCTION
+        CssElementData__s_getInstance_0 = CssElementData__sget_instance
+        EXIT FUNCTION
     CssElementData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

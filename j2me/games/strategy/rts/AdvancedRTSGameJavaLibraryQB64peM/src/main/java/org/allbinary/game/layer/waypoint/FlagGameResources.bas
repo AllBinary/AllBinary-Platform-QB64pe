@@ -136,126 +136,126 @@ FUNCTION FlagGameResources__m_append_2__pSS&& (this AS _INTEGER64, p_ROOT AS _IN
     DIM l_string AS _INTEGER64
     l_ROOT = p_ROOT
     l_sizeString = p_sizeString
-    jdis = BasicGameResources__m_append_2__hSS((this), (l_ROOT), (l_sizeString))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    l_string = jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_DESTROY)
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_sizeString))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FlagGameResources__uset_RESOURCE_DESTROY((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_ICON)
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FlagGameResources__uset_RESOURCE_ICON_ANIMATION((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_ICON)
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__uget_ICON_SIZE((this)))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FlagGameResources__uset_RESOURCE_ICON((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_ICON_BUILD)
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__uget_ICON_SIZE((this)))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
-    jdis = FlagGameResources__uset_RESOURCE_ICON_BUILD((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
-    IF (jexc <> 0) THEN
-        FlagGameResources__m_append_2__pSS = 0
-        EXIT FUNCTION
-    END IF
+        jdis = BasicGameResources__m_append_2__hSS((this), (l_ROOT), (l_sizeString))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        l_string = jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_DESTROY)
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_sizeString))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FlagGameResources__uset_RESOURCE_DESTROY((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_ICON)
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FlagGameResources__uset_RESOURCE_ICON_ANIMATION((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_ICON)
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__uget_ICON_SIZE((this)))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FlagGameResources__uset_RESOURCE_ICON((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_delete_2__hII(BasicGameResources__sget_stringBuffer, 0, jm_length_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_ROOT))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__sget_ICON_BUILD)
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, (l_string))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS(BasicGameResources__sget_stringBuffer, FlagGameResources__uget_ICON_SIZE((this)))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
+        jdis = FlagGameResources__uset_RESOURCE_ICON_BUILD((this), jm_toString_0(BasicGameResources__sget_stringBuffer))
+        IF (jexc <> 0) THEN
+            FlagGameResources__m_append_2__pSS = 0
+            EXIT FUNCTION
+        END IF
     FlagGameResources__m_append_2__pSS = 0
     EXIT FUNCTION
 END FUNCTION

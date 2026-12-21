@@ -42,12 +42,12 @@ FUNCTION ImageComparisonResultFrameCacheable__init_2&& (this AS _INTEGER64, p_im
         EXIT FUNCTION
     END IF
     jdis = ImageComparisonResultFrameCacheable__initFields((this))
-    jdis = jm_setImageComparisonResult_1__hO((this), (l_imageComparisonResult))
-    IF (jexc <> 0) THEN
-        ImageComparisonResultFrameCacheable__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageComparisonResultFrameCacheable__uset_frame((this), (l_frame))
+        jdis = jm_setImageComparisonResult_1__hO((this), (l_imageComparisonResult))
+        IF (jexc <> 0) THEN
+            ImageComparisonResultFrameCacheable__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageComparisonResultFrameCacheable__uset_frame((this), (l_frame))
     ImageComparisonResultFrameCacheable__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -64,61 +64,61 @@ FUNCTION ImageComparisonResultFrameCacheable__new_2&& (p_imageComparisonResult A
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_getKey_0&& (this AS _INTEGER64)
-    ImageComparisonResultFrameCacheable__m_getKey_0 = ImageComparisonResultFrameCacheable__uget_frame((this))
-    EXIT FUNCTION
+        ImageComparisonResultFrameCacheable__m_getKey_0 = ImageComparisonResultFrameCacheable__uget_frame((this))
+        EXIT FUNCTION
     ImageComparisonResultFrameCacheable__m_getKey_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_getFrame_0&& (this AS _INTEGER64)
-    ImageComparisonResultFrameCacheable__m_getFrame_0 = ImageComparisonResultFrameCacheable__uget_frame((this))
-    EXIT FUNCTION
+        ImageComparisonResultFrameCacheable__m_getFrame_0 = ImageComparisonResultFrameCacheable__uget_frame((this))
+        EXIT FUNCTION
     ImageComparisonResultFrameCacheable__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_setFrame_1__pO&& (this AS _INTEGER64, p_frame AS _INTEGER64)
     DIM l_frame AS _INTEGER64
     l_frame = p_frame
-    jdis = ImageComparisonResultFrameCacheable__uset_frame((this), (l_frame))
+        jdis = ImageComparisonResultFrameCacheable__uset_frame((this), (l_frame))
     ImageComparisonResultFrameCacheable__m_setFrame_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_getImageComparisonResult_0&& (this AS _INTEGER64)
-    ImageComparisonResultFrameCacheable__m_getImageComparisonResult_0 = ImageComparisonResultFrameCacheable__uget_imageComparisonResult((this))
-    EXIT FUNCTION
+        ImageComparisonResultFrameCacheable__m_getImageComparisonResult_0 = ImageComparisonResultFrameCacheable__uget_imageComparisonResult((this))
+        EXIT FUNCTION
     ImageComparisonResultFrameCacheable__m_getImageComparisonResult_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_setImageComparisonResult_1__pO&& (this AS _INTEGER64, p_imageComparisonResult AS _INTEGER64)
     DIM l_imageComparisonResult AS _INTEGER64
     l_imageComparisonResult = p_imageComparisonResult
-    jdis = ImageComparisonResultFrameCacheable__uset_imageComparisonResult((this), (l_imageComparisonResult))
+        jdis = ImageComparisonResultFrameCacheable__uset_imageComparisonResult((this), (l_imageComparisonResult))
     ImageComparisonResultFrameCacheable__m_setImageComparisonResult_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageComparisonResultFrameCacheable__m_toString_0&& (this AS _INTEGER64)
     DIM l_stringBuffer AS _INTEGER64
-    l_stringBuffer = StringMaker__new_0
-    IF (jexc <> 0) THEN
-        ImageComparisonResultFrameCacheable__m_toString_0 = 0
+        l_stringBuffer = StringMaker__new_0
+        IF (jexc <> 0) THEN
+            ImageComparisonResultFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
+        IF (jexc <> 0) THEN
+            ImageComparisonResultFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Frame: "))
+        IF (jexc <> 0) THEN
+            ImageComparisonResultFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_appendlong_1__hO((l_stringBuffer), jm_getFrame_0((this)))
+        IF (jexc <> 0) THEN
+            ImageComparisonResultFrameCacheable__m_toString_0 = 0
+            EXIT FUNCTION
+        END IF
+        ImageComparisonResultFrameCacheable__m_toString_0 = jm_toString_0((l_stringBuffer))
         EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_classNameOf((this)))
-    IF (jexc <> 0) THEN
-        ImageComparisonResultFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_append_1__hS((l_stringBuffer), jr_str(" Frame: "))
-    IF (jexc <> 0) THEN
-        ImageComparisonResultFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_appendlong_1__hO((l_stringBuffer), jm_getFrame_0((this)))
-    IF (jexc <> 0) THEN
-        ImageComparisonResultFrameCacheable__m_toString_0 = 0
-        EXIT FUNCTION
-    END IF
-    ImageComparisonResultFrameCacheable__m_toString_0 = jm_toString_0((l_stringBuffer))
-    EXIT FUNCTION
     ImageComparisonResultFrameCacheable__m_toString_0 = 0
     EXIT FUNCTION
 END FUNCTION

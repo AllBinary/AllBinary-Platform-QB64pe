@@ -39,11 +39,11 @@ FUNCTION DynamicInitDb__init_1&& (this AS _INTEGER64, p_abeClientInformation AS 
         EXIT FUNCTION
     END IF
     jdis = DynamicInitDb__initFields((this))
-    jdis = jm_setHelper_1__hU((this), InitDbHelperFactory__s_getInstance_1__hO((l_abeClientInformation)))
-    IF (jexc <> 0) THEN
-        DynamicInitDb__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setHelper_1__hU((this), InitDbHelperFactory__s_getInstance_1__hO((l_abeClientInformation)))
+        IF (jexc <> 0) THEN
+            DynamicInitDb__init_1 = 0
+            EXIT FUNCTION
+        END IF
     DynamicInitDb__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -70,11 +70,11 @@ FUNCTION DynamicInitDb__init_2&& (this AS _INTEGER64, p_abeClientInformation AS 
         EXIT FUNCTION
     END IF
     jdis = DynamicInitDb__initFields((this))
-    jdis = jm_setHelper_1__hU((this), InitDbHelperFactory__s_getInstance_2__hOO((l_abeClientInformation), (l_databaseConnectionInfoInterface)))
-    IF (jexc <> 0) THEN
-        DynamicInitDb__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setHelper_1__hU((this), InitDbHelperFactory__s_getInstance_2__hOO((l_abeClientInformation), (l_databaseConnectionInfoInterface)))
+        IF (jexc <> 0) THEN
+            DynamicInitDb__init_2 = 0
+            EXIT FUNCTION
+        END IF
     DynamicInitDb__init_2 = 0
     EXIT FUNCTION
 END FUNCTION

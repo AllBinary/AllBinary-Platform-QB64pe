@@ -55,8 +55,8 @@ FUNCTION TouchButtonsPaintableFactory__s_getInstance_1__pO&& (p_basicColor AS _I
     DIM l_basicColor AS _INTEGER64
     jdis = TouchButtonsPaintableFactory__clinit
     l_basicColor = p_basicColor
-    TouchButtonsPaintableFactory__s_getInstance_1__pO = TouchButtonsPaintable__new_1((l_basicColor))
-    EXIT FUNCTION
+        TouchButtonsPaintableFactory__s_getInstance_1__pO = TouchButtonsPaintable__new_1((l_basicColor))
+        EXIT FUNCTION
     TouchButtonsPaintableFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

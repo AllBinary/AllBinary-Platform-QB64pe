@@ -45,8 +45,8 @@ FUNCTION TouchScreenTypeFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION TouchScreenTypeFactory__s_getInstance_0&&
     jdis = TouchScreenTypeFactory__clinit
-    TouchScreenTypeFactory__s_getInstance_0 = TouchScreenTypeFactory__sget_instance
-    EXIT FUNCTION
+        TouchScreenTypeFactory__s_getInstance_0 = TouchScreenTypeFactory__sget_instance
+        EXIT FUNCTION
     TouchScreenTypeFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,16 +58,16 @@ FUNCTION TouchScreenTypeFactory__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = TouchScreenTypeFactory__initFields((this))
-    l_touchScreenFactory = TouchScreenFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        TouchScreenTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setTouch_1__hZ((l_touchScreenFactory), 0)
-    IF (jexc <> 0) THEN
-        TouchScreenTypeFactory__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        l_touchScreenFactory = TouchScreenFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            TouchScreenTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setTouch_1__hZ((l_touchScreenFactory), 0)
+        IF (jexc <> 0) THEN
+            TouchScreenTypeFactory__init_0 = 0
+            EXIT FUNCTION
+        END IF
     TouchScreenTypeFactory__init_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -66,36 +66,36 @@ FUNCTION AdminConfigurationHelper__m_create_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("No Imp")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(AdminConfigurationHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        DO
+            l_success = jr_str("No Imp")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(AdminConfigurationHelper__uget_logUtil((this)), (l_success), (this), jr_str("create()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-        END IF
-        AdminConfigurationHelper__m_create_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to create table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
-            IF (jexc <> 0) THEN
-                AdminConfigurationHelper__m_create_0 = 0
-                EXIT FUNCTION
+            AdminConfigurationHelper__m_create_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to create table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jr_str("create()"), (l_e))
+                IF (jexc <> 0) THEN
+                    AdminConfigurationHelper__m_create_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            AdminConfigurationHelper__m_create_0 = l_error
+            EXIT FUNCTION
         END IF
-        AdminConfigurationHelper__m_create_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AdminConfigurationHelper__m_create_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            AdminConfigurationHelper__m_create_0 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfigurationHelper__m_create_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -103,36 +103,36 @@ FUNCTION AdminConfigurationHelper__m_drop_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("No Imp")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(AdminConfigurationHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(AdminConfigurationHelper__uget_commonStrings((this))))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        DO
+            l_success = jr_str("No Imp")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(AdminConfigurationHelper__uget_logUtil((this)), (l_success), (this), jgetf_DROP(AdminConfigurationHelper__uget_commonStrings((this))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-        END IF
-        AdminConfigurationHelper__m_drop_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to drop table")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jgetf_DROP(AdminConfigurationHelper__uget_commonStrings((this))), (l_e))
-            IF (jexc <> 0) THEN
-                AdminConfigurationHelper__m_drop_0 = 0
-                EXIT FUNCTION
+            AdminConfigurationHelper__m_drop_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to drop table")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jgetf_DROP(AdminConfigurationHelper__uget_commonStrings((this))), (l_e))
+                IF (jexc <> 0) THEN
+                    AdminConfigurationHelper__m_drop_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            AdminConfigurationHelper__m_drop_0 = l_error
+            EXIT FUNCTION
         END IF
-        AdminConfigurationHelper__m_drop_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AdminConfigurationHelper__m_drop_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            AdminConfigurationHelper__m_drop_0 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfigurationHelper__m_drop_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -140,30 +140,30 @@ FUNCTION AdminConfigurationHelper__m_restore_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("No Imp")
-        AdminConfigurationHelper__m_restore_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to restore backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
-            IF (jexc <> 0) THEN
-                AdminConfigurationHelper__m_restore_0 = 0
-                EXIT FUNCTION
+        DO
+            l_success = jr_str("No Imp")
+            AdminConfigurationHelper__m_restore_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to restore backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jr_str("restore()"), (l_e))
+                IF (jexc <> 0) THEN
+                    AdminConfigurationHelper__m_restore_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            AdminConfigurationHelper__m_restore_0 = l_error
+            EXIT FUNCTION
         END IF
-        AdminConfigurationHelper__m_restore_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AdminConfigurationHelper__m_restore_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            AdminConfigurationHelper__m_restore_0 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfigurationHelper__m_restore_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -171,36 +171,36 @@ FUNCTION AdminConfigurationHelper__m_backup_0&& (this AS _INTEGER64)
     DIM l_success AS _INTEGER64
     DIM l_e AS _INTEGER64
     DIM l_error AS _INTEGER64
-    DO
-        l_success = jr_str("Backup Successful")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_putF_3__hSOS(AdminConfigurationHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
-            IF (jexc <> 0) THEN
-                EXIT DO
+        DO
+            l_success = jr_str("Backup Successful")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_putF_3__hSOS(AdminConfigurationHelper__uget_logUtil((this)), (l_success), (this), jr_str("backup()"))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
             END IF
-        END IF
-        AdminConfigurationHelper__m_backup_0 = l_success
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_error = jr_str("Failed to make backup")
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
-            IF (jexc <> 0) THEN
-                AdminConfigurationHelper__m_backup_0 = 0
-                EXIT FUNCTION
+            AdminConfigurationHelper__m_backup_0 = l_success
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_error = jr_str("Failed to make backup")
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(AdminConfigurationHelper__uget_logUtil((this)), jgetf_EXCEPTION(AdminConfigurationHelper__uget_commonStrings((this))), (this), jr_str("backup()"), (l_e))
+                IF (jexc <> 0) THEN
+                    AdminConfigurationHelper__m_backup_0 = 0
+                    EXIT FUNCTION
+                END IF
             END IF
+            AdminConfigurationHelper__m_backup_0 = l_error
+            EXIT FUNCTION
         END IF
-        AdminConfigurationHelper__m_backup_0 = l_error
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        AdminConfigurationHelper__m_backup_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            AdminConfigurationHelper__m_backup_0 = 0
+            EXIT FUNCTION
+        END IF
     AdminConfigurationHelper__m_backup_0 = 0
     EXIT FUNCTION
 END FUNCTION

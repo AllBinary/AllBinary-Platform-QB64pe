@@ -48,11 +48,11 @@ FUNCTION StaticPathGenerator__init_0&& (this AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = StaticPathGenerator__initFields((this))
-    jdis = PreLogUtil__s_put_3__hSOS(jr_str("Using Static Path Finding"), (this), jgetf_CONSTRUCTOR(CommonStrings__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        StaticPathGenerator__init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = PreLogUtil__s_put_3__hSOS(jr_str("Using Static Path Finding"), (this), jgetf_CONSTRUCTOR(CommonStrings__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            StaticPathGenerator__init_0 = 0
+            EXIT FUNCTION
+        END IF
     StaticPathGenerator__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -87,47 +87,48 @@ FUNCTION StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeograp
     DIM jfirst_N71604 AS _INTEGER64
     l_geographicMapCellPositionFactory = p_geographicMapCellPositionFactory
     l_pathList = p_pathList
-    l_list = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_pathList))
-    IF (jexc <> 0) THEN
-        StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = 0
-        EXIT FUNCTION
-    END IF
-    l_basicGeographicMapCellPosition = 0
-    l_geographicMapCellPosition = 0
-    l_index = 0
-    jfirst_N71604 = -1
-    DO
-        IF (NOT jfirst_N71604) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N71604 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_basicGeographicMapCellPosition = jm_get_1__hI((l_pathList), (l_index))
+        l_list = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        l_geographicMapCellPosition = jm_getAt_2__hII((l_geographicMapCellPositionFactory), jm_getColumn_0((l_basicGeographicMapCellPosition)), jm_getRow_0((l_basicGeographicMapCellPosition)))
+        l_size = jm_size_0((l_pathList))
         IF (jexc <> 0) THEN
-            EXIT DO
+            StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_list), (l_geographicMapCellPosition))
+        l_basicGeographicMapCellPosition = 0
+        l_geographicMapCellPosition = 0
+        
+            l_index = 0
+            jfirst_N71604 = -1
+            DO
+                IF (NOT jfirst_N71604) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N71604 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_basicGeographicMapCellPosition = jm_get_1__hI((l_pathList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_geographicMapCellPosition = jm_getAt_2__hII((l_geographicMapCellPositionFactory), jm_getColumn_0((l_basicGeographicMapCellPosition)), jm_getRow_0((l_basicGeographicMapCellPosition)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO((l_list), (l_geographicMapCellPosition))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = 0
+        StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = l_list
         EXIT FUNCTION
-    END IF
-    StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = l_list
-    EXIT FUNCTION
     StaticPathGenerator__m_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -153,104 +154,105 @@ FUNCTION StaticPathGenerator__m_createList_4__pOOOI&& (this AS _INTEGER64, p_geo
     l_geographicMapCellHistory = p_geographicMapCellHistory
     l_pathFindingInfo = p_pathFindingInfo
     l_totalPaths = p_totalPaths
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        StaticPathGenerator__m_createList_4__pOOOI = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        l_pathCacheFactory = PathCacheFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_mapIdInteger = jm_getDataId_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = jm_getOrCreate_1__hO((l_pathCacheFactory), (l_mapIdInteger))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        IF (l_list = jm_getImmutableInstance_0(StaticPathGenerator__uget_basicArrayListUtil((this)))) THEN
-            l_list = BasicArrayListD__new_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_id = ji((jgetf_OFFSET(PathData__s_getInstance_0) + jm_intValue_0((l_mapIdInteger))))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_basicList = jm_getOrCreate_1__hU((l_pathCacheFactory), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_size = jm_size_0((l_basicList))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            l_pathList = 0
-            l_index = 0
-            jfirst_N72558 = -1
-            DO
-                IF (NOT jfirst_N72558) THEN
-                    l_index = ji((l_index + 1))
-                END IF
-                jfirst_N72558 = 0
-                IF (NOT (l_index < l_size)) THEN
-                    EXIT DO
-                END IF
-                l_pathList = jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__hOO((this), (l_geographicMapCellPositionFactory), jm_get_1__hI((l_basicList), (l_index)))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-                jdis = jm_add_1__hO((l_list), (l_pathList))
-                IF (jexc <> 0) THEN
-                    EXIT DO
-                END IF
-            LOOP
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_add_2__hOO((l_pathCacheFactory), (l_mapIdInteger), (l_list))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            jdis = jm_remove_1__hU((l_pathCacheFactory), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
-            IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-        END IF
-        jdis = jm_putF_3__hSOS(StaticPathGenerator__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Using Cached Path(s): ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_list)))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        StaticPathGenerator__m_createList_4__pOOOI = l_list
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(StaticPathGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             StaticPathGenerator__m_createList_4__pOOOI = 0
             EXIT FUNCTION
         END IF
-        StaticPathGenerator__m_createList_4__pOOOI = BasicArrayListD__new_0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        StaticPathGenerator__m_createList_4__pOOOI = 0
-        EXIT FUNCTION
-    END IF
+        DO
+            l_pathCacheFactory = PathCacheFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_mapIdInteger = jm_getDataId_0(jm_getAllBinaryTiledLayer_0((l_geographicMapInterface)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = jm_getOrCreate_1__hO((l_pathCacheFactory), (l_mapIdInteger))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            IF (l_list = jm_getImmutableInstance_0(StaticPathGenerator__uget_basicArrayListUtil((this)))) THEN
+                l_list = BasicArrayListD__new_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory__s_getInstance_0
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_geographicMapCellPositionFactory = jm_getGeographicMapCellPositionFactory_0((l_geographicMapInterface))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_id = ji((jgetf_OFFSET(PathData__s_getInstance_0) + jm_intValue_0((l_mapIdInteger))))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_basicList = jm_getOrCreate_1__hU((l_pathCacheFactory), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_size = jm_size_0((l_basicList))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                l_pathList = 0
+                
+                    l_index = 0
+                    jfirst_N72558 = -1
+                    DO
+                        IF (NOT jfirst_N72558) THEN
+                            l_index = ji((l_index + 1))
+                        END IF
+                        jfirst_N72558 = 0
+                        IF (NOT (l_index < l_size)) THEN
+                            EXIT DO
+                        END IF
+                    l_pathList = jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList_2__hOO((this), (l_geographicMapCellPositionFactory), jm_get_1__hI((l_basicList), (l_index)))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    jdis = jm_add_1__hO((l_list), (l_pathList))
+                    IF (jexc <> 0) THEN
+                        EXIT DO
+                    END IF
+                    LOOP
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_add_2__hOO((l_pathCacheFactory), (l_mapIdInteger), (l_list))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                jdis = jm_remove_1__hU((l_pathCacheFactory), jm_getAt_1__hI((l_smallIntegerSingletonFactory), (l_id)))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+            END IF
+            jdis = jm_putF_3__hSOS(StaticPathGenerator__uget_logUtil((this)), jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0, jr_str("Using Cached Path(s): ")), jm_toString_1__hO(StringUtil__s_getInstance_0, (l_list)))), (this), jgetf_GET_INSTANCE((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            StaticPathGenerator__m_createList_4__pOOOI = l_list
+            EXIT FUNCTION
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(StaticPathGenerator__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                StaticPathGenerator__m_createList_4__pOOOI = 0
+                EXIT FUNCTION
+            END IF
+            StaticPathGenerator__m_createList_4__pOOOI = BasicArrayListD__new_0
+            EXIT FUNCTION
+        END IF
+        IF (jexc <> 0) THEN
+            StaticPathGenerator__m_createList_4__pOOOI = 0
+            EXIT FUNCTION
+        END IF
     StaticPathGenerator__m_createList_4__pOOOI = 0
     EXIT FUNCTION
 END FUNCTION

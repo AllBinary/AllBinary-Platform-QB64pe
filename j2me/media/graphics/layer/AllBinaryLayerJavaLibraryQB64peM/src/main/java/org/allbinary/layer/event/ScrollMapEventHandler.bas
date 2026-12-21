@@ -67,8 +67,8 @@ FUNCTION ScrollMapEventHandler__new_0&&
 END FUNCTION
 FUNCTION ScrollMapEventHandler__s_getInstance_0&&
     jdis = ScrollMapEventHandler__clinit
-    ScrollMapEventHandler__s_getInstance_0 = ScrollMapEventHandler__sget_SINGLETON
-    EXIT FUNCTION
+        ScrollMapEventHandler__s_getInstance_0 = ScrollMapEventHandler__sget_SINGLETON
+        EXIT FUNCTION
     ScrollMapEventHandler__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,12 +78,12 @@ FUNCTION ScrollMapEventHandler__m_process_2__pOO&& (this AS _INTEGER64, p_eventO
     DIM l_scrollMapEventListenerInterface AS _INTEGER64
     l_eventObject = p_eventObject
     l_eventListenerInterface = p_eventListenerInterface
-    l_scrollMapEventListenerInterface = (l_eventListenerInterface)
-    jdis = jm_onMoveEvent_1__hO((l_scrollMapEventListenerInterface), (l_eventObject))
-    IF (jexc <> 0) THEN
-        ScrollMapEventHandler__m_process_2__pOO = 0
-        EXIT FUNCTION
-    END IF
+        l_scrollMapEventListenerInterface = (l_eventListenerInterface)
+        jdis = jm_onMoveEvent_1__hO((l_scrollMapEventListenerInterface), (l_eventObject))
+        IF (jexc <> 0) THEN
+            ScrollMapEventHandler__m_process_2__pOO = 0
+            EXIT FUNCTION
+        END IF
     ScrollMapEventHandler__m_process_2__pOO = 0
     EXIT FUNCTION
 END FUNCTION

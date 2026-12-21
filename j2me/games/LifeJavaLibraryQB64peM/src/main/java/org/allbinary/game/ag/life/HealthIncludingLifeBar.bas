@@ -43,8 +43,8 @@ FUNCTION HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII&& (p_l
     l_healthInterface = p_healthInterface
     l_location = p_location
     l_direction = p_direction
-    HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII = HealthIncludingLifeBar__new_5((l_layerInterface), (l_life), (l_healthInterface), HealthBarTwodAnimation__new_2((l_layerInterface), (l_location)), (l_direction))
-    EXIT FUNCTION
+        HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII = HealthIncludingLifeBar__new_5((l_layerInterface), (l_life), (l_healthInterface), HealthBarTwodAnimation__new_2((l_layerInterface), (l_location)), (l_direction))
+        EXIT FUNCTION
     HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,20 +65,20 @@ FUNCTION HealthIncludingLifeBar__init_5&& (this AS _INTEGER64, p_layerInterface 
         EXIT FUNCTION
     END IF
     jdis = HealthIncludingLifeBar__initFields((this))
-    jdis = HealthIncludingLifeBar__uset_allbinaryLayer((this), (l_layerInterface))
-    jdis = HealthIncludingLifeBar__uset_animationInterface((this), (l_animationInterface))
-    jdis = HealthIncludingLifeBar__uset_life((this), (l_life))
-    jdis = HealthIncludingLifeBar__uset_healthInterface((this), (l_healthInterface))
-    jdis = jm_addListener_1__hO(HealthIncludingLifeBar__uget_healthInterface((this)), (this))
-    IF (jexc <> 0) THEN
-        HealthIncludingLifeBar__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_onHealthChange_0((this))
-    IF (jexc <> 0) THEN
-        HealthIncludingLifeBar__init_5 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = HealthIncludingLifeBar__uset_allbinaryLayer((this), (l_layerInterface))
+        jdis = HealthIncludingLifeBar__uset_animationInterface((this), (l_animationInterface))
+        jdis = HealthIncludingLifeBar__uset_life((this), (l_life))
+        jdis = HealthIncludingLifeBar__uset_healthInterface((this), (l_healthInterface))
+        jdis = jm_addListener_1__hO(HealthIncludingLifeBar__uget_healthInterface((this)), (this))
+        IF (jexc <> 0) THEN
+            HealthIncludingLifeBar__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_onHealthChange_0((this))
+        IF (jexc <> 0) THEN
+            HealthIncludingLifeBar__init_5 = 0
+            EXIT FUNCTION
+        END IF
     HealthIncludingLifeBar__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -95,33 +95,33 @@ FUNCTION HealthIncludingLifeBar__new_5&& (p_layerInterface AS _INTEGER64, p_life
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthIncludingLifeBar__m_onHealthChange_0&& (this AS _INTEGER64)
-    jdis = jm_onHealthChange_1__hI(HealthIncludingLifeBar__uget_animationInterface((this)), jidiv((ji(((ji((jm_getHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) + (ji((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) * jm_get_0(HealthIncludingLifeBar__uget_life((this))))))))) * jm_getWidth_0(HealthIncludingLifeBar__uget_allbinaryLayer((this)))))), (ji((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) + (ji((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) * jm_getStartLives_0(HealthIncludingLifeBar__uget_life((this)))))))))))
-    IF (jexc <> 0) THEN
-        HealthIncludingLifeBar__m_onHealthChange_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_onHealthChange_1__hI(HealthIncludingLifeBar__uget_animationInterface((this)), jidiv((ji(((ji((jm_getHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) + (ji((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) * jm_get_0(HealthIncludingLifeBar__uget_life((this))))))))) * jm_getWidth_0(HealthIncludingLifeBar__uget_allbinaryLayer((this)))))), (ji((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) + (ji((jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface((this))) * jm_getStartLives_0(HealthIncludingLifeBar__uget_life((this)))))))))))
+        IF (jexc <> 0) THEN
+            HealthIncludingLifeBar__m_onHealthChange_0 = 0
+            EXIT FUNCTION
+        END IF
     HealthIncludingLifeBar__m_onHealthChange_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthIncludingLifeBar__m_paint_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paintXY_3__hOII(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0)
-    IF (jexc <> 0) THEN
-        HealthIncludingLifeBar__m_paint_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paintXY_3__hOII(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0)
+        IF (jexc <> 0) THEN
+            HealthIncludingLifeBar__m_paint_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HealthIncludingLifeBar__m_paint_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION HealthIncludingLifeBar__m_paintThreed_1__pO&& (this AS _INTEGER64, p_graphics AS _INTEGER64)
     DIM l_graphics AS _INTEGER64
     l_graphics = p_graphics
-    jdis = jm_paintThreedXYZ_4__hOIII(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
-    IF (jexc <> 0) THEN
-        HealthIncludingLifeBar__m_paintThreed_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_paintThreedXYZ_4__hOIII(HealthIncludingLifeBar__uget_animationInterface((this)), (l_graphics), 0, 0, 0)
+        IF (jexc <> 0) THEN
+            HealthIncludingLifeBar__m_paintThreed_1__pO = 0
+            EXIT FUNCTION
+        END IF
     HealthIncludingLifeBar__m_paintThreed_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

@@ -40,11 +40,11 @@ FUNCTION InputAutomationModuleService__init_1&& (this AS _INTEGER64, p_inputAuto
         EXIT FUNCTION
     END IF
     jdis = InputAutomationModuleService__initFields((this))
-    jdis = jm_setInputAutomationModuleInterfaceArray_1__hA((this), (l_inputAutomationModuleInterfaceArray))
-    IF (jexc <> 0) THEN
-        InputAutomationModuleService__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setInputAutomationModuleInterfaceArray_1__hA((this), (l_inputAutomationModuleInterfaceArray))
+        IF (jexc <> 0) THEN
+            InputAutomationModuleService__init_1 = 0
+            EXIT FUNCTION
+        END IF
     InputAutomationModuleService__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -61,15 +61,15 @@ FUNCTION InputAutomationModuleService__new_1&& (p_inputAutomationModuleInterface
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleService__m_getInputAutomationModuleInterfaceArray_0&& (this AS _INTEGER64)
-    InputAutomationModuleService__m_getInputAutomationModuleInterfaceArray_0 = InputAutomationModuleService__uget_inputAutomationModuleInterfaceArray((this))
-    EXIT FUNCTION
+        InputAutomationModuleService__m_getInputAutomationModuleInterfaceArray_0 = InputAutomationModuleService__uget_inputAutomationModuleInterfaceArray((this))
+        EXIT FUNCTION
     InputAutomationModuleService__m_getInputAutomationModuleInterfaceArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION InputAutomationModuleService__m_setInputAutomationModuleInterfaceArray_1__pA&& (this AS _INTEGER64, p_inputAutomationModuleInterfaceArray AS _INTEGER64)
     DIM l_inputAutomationModuleInterfaceArray AS _INTEGER64
     l_inputAutomationModuleInterfaceArray = p_inputAutomationModuleInterfaceArray
-    jdis = InputAutomationModuleService__uset_inputAutomationModuleInterfaceArray((this), (l_inputAutomationModuleInterfaceArray))
+        jdis = InputAutomationModuleService__uset_inputAutomationModuleInterfaceArray((this), (l_inputAutomationModuleInterfaceArray))
     InputAutomationModuleService__m_setInputAutomationModuleInterfaceArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION

@@ -51,8 +51,8 @@ FUNCTION PaymentEntityFactory__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION PaymentEntityFactory__s_getInstance_0&&
     jdis = PaymentEntityFactory__clinit
-    PaymentEntityFactory__s_getInstance_0 = PaymentEntityFactory__sget_instance
-    EXIT FUNCTION
+        PaymentEntityFactory__s_getInstance_0 = PaymentEntityFactory__sget_instance
+        EXIT FUNCTION
     PaymentEntityFactory__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,33 +81,33 @@ END FUNCTION
 FUNCTION PaymentEntityFactory__m_getPaymentEntityInstance_0&& (this AS _INTEGER64)
     DIM l_e AS _INTEGER64
     DIM l_commonStrings AS _INTEGER64
-    DO
-        PaymentEntityFactory__m_getPaymentEntityInstance_0 = PaymentEntity__new_0
-        EXIT FUNCTION
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        l_commonStrings = CommonStrings__s_getInstance_0
-        IF (jexc <> 0) THEN
-            PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
+        DO
+            PaymentEntityFactory__m_getPaymentEntityInstance_0 = PaymentEntity__new_0
             EXIT FUNCTION
-        END IF
-        IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
-            jdis = jm_put_4__hSOSU(PaymentEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            l_commonStrings = CommonStrings__s_getInstance_0
             IF (jexc <> 0) THEN
                 PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
                 EXIT FUNCTION
             END IF
+            IF (jm_contains_1__hU(LogConfigTypes__sget_LOGGING, jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0)) <> 0) THEN
+                jdis = jm_put_4__hSOSU(PaymentEntityFactory__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_GET_INSTANCE((l_commonStrings)), (l_e))
+                IF (jexc <> 0) THEN
+                    PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
+                    EXIT FUNCTION
+                END IF
+            END IF
+            PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
+            EXIT FUNCTION
         END IF
-        PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
-    IF (jexc <> 0) THEN
-        PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
-        EXIT FUNCTION
-    END IF
+        IF (jexc <> 0) THEN
+            PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
+            EXIT FUNCTION
+        END IF
     PaymentEntityFactory__m_getPaymentEntityInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

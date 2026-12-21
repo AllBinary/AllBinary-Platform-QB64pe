@@ -73,15 +73,15 @@ END FUNCTION
 FUNCTION Visitor__m_visit_1__pO&& (this AS _INTEGER64, p_anyType AS _INTEGER64)
     DIM l_anyType AS _INTEGER64
     l_anyType = p_anyType
-    Visitor__m_visit_1__pO = jgetf_NULL_OBJECT(Visitor__uget_nullUtil((this)))
-    EXIT FUNCTION
+        Visitor__m_visit_1__pO = jgetf_NULL_OBJECT(Visitor__uget_nullUtil((this)))
+        EXIT FUNCTION
     Visitor__m_visit_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Visitor__s_getInstance_0&&
     jdis = Visitor__clinit
-    Visitor__s_getInstance_0 = Visitor__sget_instance
-    EXIT FUNCTION
+        Visitor__s_getInstance_0 = Visitor__sget_instance
+        EXIT FUNCTION
     Visitor__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

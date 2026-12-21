@@ -52,14 +52,14 @@ FUNCTION NullPriorityRunnable__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPriorityRunnable__m_getPriority_0&& (this AS _INTEGER64)
-    NullPriorityRunnable__m_getPriority_0 = 0
-    EXIT FUNCTION
+        NullPriorityRunnable__m_getPriority_0 = 0
+        EXIT FUNCTION
     NullPriorityRunnable__m_getPriority_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NullPriorityRunnable__m_isDone_0&& (this AS _INTEGER64)
-    NullPriorityRunnable__m_isDone_0 = 1
-    EXIT FUNCTION
+        NullPriorityRunnable__m_isDone_0 = 1
+        EXIT FUNCTION
     NullPriorityRunnable__m_isDone_0 = 0
     EXIT FUNCTION
 END FUNCTION

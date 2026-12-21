@@ -52,8 +52,8 @@ FUNCTION KeyValueDrawString__init_2&& (this AS _INTEGER64, p_label AS _INTEGER64
         EXIT FUNCTION
     END IF
     jdis = KeyValueDrawString__initFields((this))
-    jdis = KeyValueDrawString__uset_LABEL((this), (l_label))
-    jdis = KeyValueDrawString__uset_labelX((this), (l_x))
+        jdis = KeyValueDrawString__uset_LABEL((this), (l_label))
+        jdis = KeyValueDrawString__uset_labelX((this), (l_x))
     KeyValueDrawString__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,17 +73,17 @@ FUNCTION KeyValueDrawString__m_updateMeasurement_1__pO&& (this AS _INTEGER64, p_
     DIM l_graphics AS _INTEGER64
     DIM l_labelWidth AS _INTEGER64
     l_graphics = p_graphics
-    l_labelWidth = ji((jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), KeyValueDrawString__uget_LABEL((this))) - jm_length_0(KeyValueDrawString__uget_LABEL((this)))))
-    IF (jexc <> 0) THEN
-        KeyValueDrawString__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = KeyValueDrawString__uset_valueX((this), ji((l_labelWidth + KeyValueDrawString__uget_labelX((this)))))
-    jdis = KeyValueDrawString__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        KeyValueDrawString__m_updateMeasurement_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_labelWidth = ji((jm_stringWidth_1__hS(jm_getFont_0((l_graphics)), KeyValueDrawString__uget_LABEL((this))) - jm_length_0(KeyValueDrawString__uget_LABEL((this)))))
+        IF (jexc <> 0) THEN
+            KeyValueDrawString__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = KeyValueDrawString__uset_valueX((this), ji((l_labelWidth + KeyValueDrawString__uget_labelX((this)))))
+        jdis = KeyValueDrawString__uset_myFontProcessor((this), MyFontProcessor__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            KeyValueDrawString__m_updateMeasurement_1__pO = 0
+            EXIT FUNCTION
+        END IF
     KeyValueDrawString__m_updateMeasurement_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -92,28 +92,28 @@ FUNCTION KeyValueDrawString__m_paint_2__pOI&& (this AS _INTEGER64, p_graphics AS
     DIM l_y AS _INTEGER64
     l_graphics = p_graphics
     l_y = p_y
-    jdis = jm_process_1__hO(KeyValueDrawString__uget_myFontProcessor((this)), (l_graphics))
-    IF (jexc <> 0) THEN
-        KeyValueDrawString__m_paint_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawString__uget_LABEL((this)), KeyValueDrawString__uget_labelX((this)), (l_y), 0)
-    IF (jexc <> 0) THEN
-        KeyValueDrawString__m_paint_2__pOI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawString__uget_value((this)), KeyValueDrawString__uget_valueX((this)), (l_y), 0)
-    IF (jexc <> 0) THEN
-        KeyValueDrawString__m_paint_2__pOI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_process_1__hO(KeyValueDrawString__uget_myFontProcessor((this)), (l_graphics))
+        IF (jexc <> 0) THEN
+            KeyValueDrawString__m_paint_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawString__uget_LABEL((this)), KeyValueDrawString__uget_labelX((this)), (l_y), 0)
+        IF (jexc <> 0) THEN
+            KeyValueDrawString__m_paint_2__pOI = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_drawString_4__hSIII((l_graphics), KeyValueDrawString__uget_value((this)), KeyValueDrawString__uget_valueX((this)), (l_y), 0)
+        IF (jexc <> 0) THEN
+            KeyValueDrawString__m_paint_2__pOI = 0
+            EXIT FUNCTION
+        END IF
     KeyValueDrawString__m_paint_2__pOI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION KeyValueDrawString__m_update_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = KeyValueDrawString__uset_value((this), (l_value))
+        jdis = KeyValueDrawString__uset_value((this), (l_value))
     KeyValueDrawString__m_update_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

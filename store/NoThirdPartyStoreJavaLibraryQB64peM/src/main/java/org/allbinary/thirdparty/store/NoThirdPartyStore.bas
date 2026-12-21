@@ -31,12 +31,12 @@ FUNCTION NoThirdPartyStore__initFields&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION NoThirdPartyStore__init_0&& (this AS _INTEGER64)
-    jdis = ThirdPartyStore__init_1((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
-    IF (jexc <> 0) THEN
-        NoThirdPartyStore__init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = NoThirdPartyStore__initFields((this))
+        jdis = ThirdPartyStore__init_1((this), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0))
+        IF (jexc <> 0) THEN
+            NoThirdPartyStore__init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = NoThirdPartyStore__initFields((this))
     NoThirdPartyStore__init_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -55,11 +55,11 @@ END FUNCTION
 FUNCTION NoThirdPartyStore__m_authorize_1__pO&& (this AS _INTEGER64, p_clientInformationInterface AS _INTEGER64)
     DIM l_clientInformationInterface AS _INTEGER64
     l_clientInformationInterface = p_clientInformationInterface
-    jdis = jm_setAuthorized_1__hZ((this), 1)
-    IF (jexc <> 0) THEN
-        NoThirdPartyStore__m_authorize_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setAuthorized_1__hZ((this), 1)
+        IF (jexc <> 0) THEN
+            NoThirdPartyStore__m_authorize_1__pO = 0
+            EXIT FUNCTION
+        END IF
     NoThirdPartyStore__m_authorize_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

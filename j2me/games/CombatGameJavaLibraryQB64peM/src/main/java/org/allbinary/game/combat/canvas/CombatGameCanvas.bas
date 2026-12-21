@@ -54,12 +54,12 @@ FUNCTION CombatGameCanvas__init_5&& (this AS _INTEGER64, p_cmdListener AS _INTEG
     l_highScoresFactoryInterface = p_highScoresFactoryInterface
     l_gameInitializationInterfaceFactoryInterface = p_gameInitializationInterfaceFactoryInterface
     l_buffered = p_buffered
-    jdis = AllBinaryGameCanvas__init_5((this), (l_cmdListener), (l_gameLayerManager), (l_highScoresFactoryInterface), (l_gameInitializationInterfaceFactoryInterface), (l_buffered))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = CombatGameCanvas__initFields((this))
+        jdis = AllBinaryGameCanvas__init_5((this), (l_cmdListener), (l_gameLayerManager), (l_highScoresFactoryInterface), (l_gameInitializationInterfaceFactoryInterface), (l_buffered))
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = CombatGameCanvas__initFields((this))
     CombatGameCanvas__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -76,32 +76,32 @@ FUNCTION CombatGameCanvas__new_5&& (p_cmdListener AS _INTEGER64, p_gameLayerMana
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatGameCanvas__m_CombatGameCanvas_init_0&& (this AS _INTEGER64)
-    jdis = jm_init_1__hO(DestroyEventCircularStaticPool__s_getInstance_0, (this))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_CombatGameCanvas_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0, 50, jr_str("Destroy Events"))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_CombatGameCanvas_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_init_1__hO(DestroyEventCircularStaticPool__s_getInstance_0, (this))
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_CombatGameCanvas_init_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0, 50, jr_str("Destroy Events"))
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_CombatGameCanvas_init_0 = 0
+            EXIT FUNCTION
+        END IF
     CombatGameCanvas__m_CombatGameCanvas_init_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatGameCanvas__m_initApp_1__pO&& (this AS _INTEGER64, p_abeClientInformation AS _INTEGER64)
     DIM l_abeClientInformation AS _INTEGER64
     l_abeClientInformation = p_abeClientInformation
-    jdis = jm_CombatGameCanvas_init_0((this))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_initApp_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = AllBinaryGameCanvas__m_initApp_1__hO((this), (l_abeClientInformation))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_initApp_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_CombatGameCanvas_init_0((this))
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_initApp_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = AllBinaryGameCanvas__m_initApp_1__hO((this), (l_abeClientInformation))
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_initApp_1__pO = 0
+            EXIT FUNCTION
+        END IF
     CombatGameCanvas__m_initApp_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -110,137 +110,139 @@ FUNCTION CombatGameCanvas__m_initConfigurablePortion_1__pI&& (this AS _INTEGER64
     DIM l_features AS _INTEGER64
     DIM l_gameFeatureFactory AS _INTEGER64
     l_portion = p_portion
-    jdis = DestroyedLayerProcessor__s_init_0
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0, (l_portion), jr_str("Basic Processors"))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_features = Features__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
-        EXIT FUNCTION
-    END IF
-    IF ((jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS((l_gameFeatureFactory))) <> 0) _ANDALSO (jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS_FROM_DEATH((l_gameFeatureFactory))) <> 0)) THEN
-        jdis = CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(2))
+        jdis = DestroyedLayerProcessor__s_init_0
         IF (jexc <> 0) THEN
             CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset(CombatGameCanvas__sget_basicLayerProcessor, 0, DestroyedLayerProcessor__s_getInstance_0)
+        jdis = jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0, (l_portion), jr_str("Basic Processors"))
         IF (jexc <> 0) THEN
             CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset(CombatGameCanvas__sget_basicLayerProcessor, 1, DropLayerProcessor__s_getInstance_0)
+        l_features = Features__s_getInstance_0
         IF (jexc <> 0) THEN
             CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
             EXIT FUNCTION
         END IF
-    ELSE
-        jdis = CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(1))
+        l_gameFeatureFactory = GameFeatureFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
             EXIT FUNCTION
         END IF
-        jdis = jr_aset(CombatGameCanvas__sget_basicLayerProcessor, 0, DestroyedLayerProcessor__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
-            EXIT FUNCTION
+        IF ((jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS((l_gameFeatureFactory))) <> 0) _ANDALSO (jm_isFeature_1__hU((l_features), jgetf_DROPPED_ITEMS_FROM_DEATH((l_gameFeatureFactory))) <> 0)) THEN
+            jdis = CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(2))
+            IF (jexc <> 0) THEN
+                CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_aset(CombatGameCanvas__sget_basicLayerProcessor, 0, DestroyedLayerProcessor__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_aset(CombatGameCanvas__sget_basicLayerProcessor, 1, DropLayerProcessor__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
+                EXIT FUNCTION
+            END IF
+        ELSE
+            jdis = CombatGameCanvas__sset_basicLayerProcessor(jr_newArray(1))
+            IF (jexc <> 0) THEN
+                CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
+                EXIT FUNCTION
+            END IF
+            jdis = jr_aset(CombatGameCanvas__sget_basicLayerProcessor, 0, DestroyedLayerProcessor__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     CombatGameCanvas__m_initConfigurablePortion_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatGameCanvas__m_processPlayingGame_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84425 AS _INTEGER64
-    jdis = AllBinaryGameCanvas__m_processPlayingGame_0((this))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_processPlayingGame_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = jr_alen(CombatGameCanvas__sget_basicLayerProcessor)
-    jfirst_N84425 = -1
-    DO
-        jfirst_N84425 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_process_1__hU(jr_aget(CombatGameCanvas__sget_basicLayerProcessor, (l_index)), CombatGameCanvas__uget_gameLayerManager((this)))
+    DIM jfirst_N84503 AS _INTEGER64
+        jdis = AllBinaryGameCanvas__m_processPlayingGame_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CombatGameCanvas__m_processPlayingGame_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_processPlayingGame_0 = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_index = jr_alen(CombatGameCanvas__sget_basicLayerProcessor)
+            jfirst_N84503 = -1
+            DO
+                jfirst_N84503 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_process_1__hU(jr_aget(CombatGameCanvas__sget_basicLayerProcessor, (l_index)), CombatGameCanvas__uget_gameLayerManager((this)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_processPlayingGame_0 = 0
+            EXIT FUNCTION
+        END IF
     CombatGameCanvas__m_processPlayingGame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatGameCanvas__m_cleanupGame_0&& (this AS _INTEGER64)
     DIM l_index AS _INTEGER64
-    DIM jfirst_N84620 AS _INTEGER64
-    jdis = AllBinaryGameCanvas__m_cleanupGame_0((this))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_cleanupGame_0 = 0
-        EXIT FUNCTION
-    END IF
-    l_index = jr_alen(CombatGameCanvas__sget_basicLayerProcessor)
-    jfirst_N84620 = -1
-    DO
-        jfirst_N84620 = 0
-        IF (NOT (jr_predec(l_index) >= 0)) THEN
-            EXIT DO
-        END IF
-        jdis = jm_clear_0(jm_getList_0(jr_aget(CombatGameCanvas__sget_basicLayerProcessor, (l_index))))
+    DIM jfirst_N84698 AS _INTEGER64
+        jdis = AllBinaryGameCanvas__m_cleanupGame_0((this))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CombatGameCanvas__m_cleanupGame_0 = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_cleanupGame_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_clear_0(GroupLayerManagerListener__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_cleanupGame_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_log_0(GroupLayerManagerListener__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_cleanupGame_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_removeAllListeners_0(DestroyedEventHandler__s_getInstance_0)
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_cleanupGame_0 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_cleanupManager_0((this))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_cleanupGame_0 = 0
-        EXIT FUNCTION
-    END IF
+        
+            l_index = jr_alen(CombatGameCanvas__sget_basicLayerProcessor)
+            jfirst_N84698 = -1
+            DO
+                jfirst_N84698 = 0
+                IF (NOT (jr_predec(l_index) >= 0)) THEN
+                    EXIT DO
+                END IF
+            jdis = jm_clear_0(jm_getList_0(jr_aget(CombatGameCanvas__sget_basicLayerProcessor, (l_index))))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_cleanupGame_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_clear_0(GroupLayerManagerListener__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_cleanupGame_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_log_0(GroupLayerManagerListener__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_cleanupGame_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_removeAllListeners_0(DestroyedEventHandler__s_getInstance_0)
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_cleanupGame_0 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_cleanupManager_0((this))
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_cleanupGame_0 = 0
+            EXIT FUNCTION
+        END IF
     CombatGameCanvas__m_cleanupGame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CombatGameCanvas__m_cleanupManager_0&& (this AS _INTEGER64)
-    jdis = jm_cleanup_0(CombatGameCanvas__uget_gameLayerManager((this)))
-    IF (jexc <> 0) THEN
-        CombatGameCanvas__m_cleanupManager_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_cleanup_0(CombatGameCanvas__uget_gameLayerManager((this)))
+        IF (jexc <> 0) THEN
+            CombatGameCanvas__m_cleanupManager_0 = 0
+            EXIT FUNCTION
+        END IF
     CombatGameCanvas__m_cleanupManager_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -39,12 +39,12 @@ FUNCTION PasswordValidator__init_4&& (this AS _INTEGER64, p_textFieldItem AS _IN
     l_min = p_min
     l_max = p_max
     l_allowOnEmpty = p_allowOnEmpty
-    jdis = TextFieldItemValidator__init_4((this), (l_textFieldItem), (l_min), (l_max), (l_allowOnEmpty))
-    IF (jexc <> 0) THEN
-        PasswordValidator__init_4 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = PasswordValidator__initFields((this))
+        jdis = TextFieldItemValidator__init_4((this), (l_textFieldItem), (l_min), (l_max), (l_allowOnEmpty))
+        IF (jexc <> 0) THEN
+            PasswordValidator__init_4 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = PasswordValidator__initFields((this))
     PasswordValidator__init_4 = 0
     EXIT FUNCTION
 END FUNCTION

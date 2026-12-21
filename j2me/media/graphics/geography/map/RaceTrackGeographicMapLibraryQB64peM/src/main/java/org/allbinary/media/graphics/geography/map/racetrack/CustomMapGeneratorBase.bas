@@ -56,8 +56,8 @@ FUNCTION CustomMapGeneratorBase__m_copyMapIntoCustomMap_0&& (this AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION CustomMapGeneratorBase__m_getCustomMapArray_0&& (this AS _INTEGER64)
-    CustomMapGeneratorBase__m_getCustomMapArray_0 = jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0)
-    EXIT FUNCTION
+        CustomMapGeneratorBase__m_getCustomMapArray_0 = jgetf_NULL_INT_ARRAY_ARRAY(NullUtil__s_getInstance_0)
+        EXIT FUNCTION
     CustomMapGeneratorBase__m_getCustomMapArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,8 +68,8 @@ FUNCTION CustomMapGeneratorBase__m_getCustomType_3__pIII&& (this AS _INTEGER64, 
     l_column = p_column
     l_row = p_row
     l_currentType = p_currentType
-    CustomMapGeneratorBase__m_getCustomType_3__pIII = ((-1))
-    EXIT FUNCTION
+        CustomMapGeneratorBase__m_getCustomType_3__pIII = (-1)
+        EXIT FUNCTION
     CustomMapGeneratorBase__m_getCustomType_3__pIII = 0
     EXIT FUNCTION
 END FUNCTION

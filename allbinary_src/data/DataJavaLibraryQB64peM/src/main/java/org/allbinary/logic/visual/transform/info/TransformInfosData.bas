@@ -93,8 +93,8 @@ FUNCTION TransformInfosData__new_0&&
 END FUNCTION
 FUNCTION TransformInfosData__s_getInstance_0&&
     jdis = TransformInfosData__clinit
-    TransformInfosData__s_getInstance_0 = TransformInfosData__sget_instance
-    EXIT FUNCTION
+        TransformInfosData__s_getInstance_0 = TransformInfosData__sget_instance
+        EXIT FUNCTION
     TransformInfosData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -53,8 +53,8 @@ FUNCTION Subscription__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION Subscription__m_isSubscribed_0&& (this AS _INTEGER64)
-    Subscription__m_isSubscribed_0 = 1
-    EXIT FUNCTION
+        Subscription__m_isSubscribed_0 = 1
+        EXIT FUNCTION
     Subscription__m_isSubscribed_0 = 0
     EXIT FUNCTION
 END FUNCTION

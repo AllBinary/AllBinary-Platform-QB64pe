@@ -59,50 +59,51 @@ FUNCTION CssElementsValidationFactory__s_getInstance_1__pO&& (p_cssElementStyleN
     DIM l_cssElementStyleNode AS _INTEGER64
     DIM l_cssValidationInterface AS _INTEGER64
     DIM l_index AS _INTEGER64
-    DIM jfirst_N68173 AS _INTEGER64
+    DIM jfirst_N69471 AS _INTEGER64
     jdis = CssElementsValidationFactory__clinit
     l_cssElementStyleNodeList = p_cssElementStyleNodeList
-    l_styles = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        CssElementsValidationFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_size = jm_size_0((l_cssElementStyleNodeList))
-    IF (jexc <> 0) THEN
-        CssElementsValidationFactory__s_getInstance_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    l_cssElementStyleNode = 0
-    l_cssValidationInterface = 0
-    l_index = 0
-    jfirst_N68173 = -1
-    DO
-        IF (NOT jfirst_N68173) THEN
-            l_index = ji((l_index + 1))
-        END IF
-        jfirst_N68173 = 0
-        IF (NOT (l_index < l_size)) THEN
-            EXIT DO
-        END IF
-        l_cssElementStyleNode = jm_get_1__hI((l_cssElementStyleNodeList), (l_index))
+        l_styles = BasicArrayListD__new_0
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
-        l_cssValidationInterface = CssElementValidationFactory__s_getInstance_1__hO((l_cssElementStyleNode))
+        l_size = jm_size_0((l_cssElementStyleNodeList))
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
-        jdis = jm_add_1__hO((l_styles), (l_cssValidationInterface))
+        l_cssElementStyleNode = 0
+        l_cssValidationInterface = 0
+        
+            l_index = 0
+            jfirst_N69471 = -1
+            DO
+                IF (NOT jfirst_N69471) THEN
+                    l_index = ji((l_index + 1))
+                END IF
+                jfirst_N69471 = 0
+                IF (NOT (l_index < l_size)) THEN
+                    EXIT DO
+                END IF
+            l_cssElementStyleNode = jm_get_1__hI((l_cssElementStyleNodeList), (l_index))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_cssValidationInterface = CssElementValidationFactory__s_getInstance_1__hO((l_cssElementStyleNode))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hO((l_styles), (l_cssValidationInterface))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            LOOP
         IF (jexc <> 0) THEN
-            EXIT DO
+            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
         END IF
-    LOOP
-    IF (jexc <> 0) THEN
-        CssElementsValidationFactory__s_getInstance_1__pO = 0
+        CssElementsValidationFactory__s_getInstance_1__pO = l_styles
         EXIT FUNCTION
-    END IF
-    CssElementsValidationFactory__s_getInstance_1__pO = l_styles
-    EXIT FUNCTION
     CssElementsValidationFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
@@ -111,13 +112,13 @@ FUNCTION CssElementsValidationFactory__s_getInstance_1__pO&& (p_hashMap AS _INTE
     DIM l_styles AS _INTEGER64
     jdis = CssElementsValidationFactory__clinit
     l_hashMap = p_hashMap
-    l_styles = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        CssElementsValidationFactory__s_getInstance_1__pO = 0
+        l_styles = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            CssElementsValidationFactory__s_getInstance_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        CssElementsValidationFactory__s_getInstance_1__pO = l_styles
         EXIT FUNCTION
-    END IF
-    CssElementsValidationFactory__s_getInstance_1__pO = l_styles
-    EXIT FUNCTION
     CssElementsValidationFactory__s_getInstance_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

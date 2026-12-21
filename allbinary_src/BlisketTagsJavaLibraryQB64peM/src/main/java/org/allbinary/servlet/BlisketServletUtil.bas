@@ -66,8 +66,8 @@ FUNCTION BlisketServletUtil__new_0&&
 END FUNCTION
 FUNCTION BlisketServletUtil__s_getInstance_0&&
     jdis = BlisketServletUtil__clinit
-    BlisketServletUtil__s_getInstance_0 = BlisketServletUtil__sget_instance
-    EXIT FUNCTION
+        BlisketServletUtil__s_getInstance_0 = BlisketServletUtil__sget_instance
+        EXIT FUNCTION
     BlisketServletUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -75,26 +75,26 @@ FUNCTION BlisketServletUtil__m_init_1__pO&& (this AS _INTEGER64, p_request AS _I
     DIM l_request AS _INTEGER64
     DIM l_urlGlobals AS _INTEGER64
     l_request = p_request
-    l_urlGlobals = AppUrlGlobals__new_0
-    IF (jexc <> 0) THEN
-        BlisketServletUtil__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_setWebappPath_1__hU((l_urlGlobals), jm_getRealPath_1__hS(jm_getServletContext_0((l_request)), jgetf_SEPARATOR(AbPathData__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        BlisketServletUtil__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = URLGLOBALS__s_init_1__hO((l_urlGlobals))
-    IF (jexc <> 0) THEN
-        BlisketServletUtil__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = WebappClassLoaderInfo__s_setLoader_1__hU(jm_getClassLoader_0(BlisketServletUtil__u_getClass_0((this))))
-    IF (jexc <> 0) THEN
-        BlisketServletUtil__m_init_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        l_urlGlobals = AppUrlGlobals__new_0
+        IF (jexc <> 0) THEN
+            BlisketServletUtil__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_setWebappPath_1__hU((l_urlGlobals), jm_getRealPath_1__hS(jm_getServletContext_0((l_request)), jgetf_SEPARATOR(AbPathData__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            BlisketServletUtil__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = URLGLOBALS__s_init_1__hO((l_urlGlobals))
+        IF (jexc <> 0) THEN
+            BlisketServletUtil__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = WebappClassLoaderInfo__s_setLoader_1__hU(jm_getClassLoader_0(BlisketServletUtil__u_getClass_0((this))))
+        IF (jexc <> 0) THEN
+            BlisketServletUtil__m_init_1__pO = 0
+            EXIT FUNCTION
+        END IF
     BlisketServletUtil__m_init_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

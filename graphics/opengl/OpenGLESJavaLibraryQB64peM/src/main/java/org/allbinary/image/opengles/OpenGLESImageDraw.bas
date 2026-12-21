@@ -66,8 +66,8 @@ FUNCTION OpenGLESImageDraw__new_0&&
 END FUNCTION
 FUNCTION OpenGLESImageDraw__s_getInstance_0&&
     jdis = OpenGLESImageDraw__clinit
-    OpenGLESImageDraw__s_getInstance_0 = OpenGLESImageDraw__sget_instance
-    EXIT FUNCTION
+        OpenGLESImageDraw__s_getInstance_0 = OpenGLESImageDraw__sget_instance
+        EXIT FUNCTION
     OpenGLESImageDraw__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

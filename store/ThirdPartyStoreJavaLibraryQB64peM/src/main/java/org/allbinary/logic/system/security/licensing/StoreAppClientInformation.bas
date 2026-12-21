@@ -42,13 +42,13 @@ FUNCTION StoreAppClientInformation__init_5&& (this AS _INTEGER64, p_name AS _INT
     l_specialName = p_specialName
     l_shortName = p_shortName
     l_longArrayIdentifier = p_longArrayIdentifier
-    jdis = AbeClientInformation__init_4((this), (l_name), (l_version), (l_specialName), (l_shortName))
-    IF (jexc <> 0) THEN
-        StoreAppClientInformation__init_5 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = StoreAppClientInformation__initFields((this))
-    jdis = StoreAppClientInformation__uset_longArrayIdentifier((this), (l_longArrayIdentifier))
+        jdis = AbeClientInformation__init_4((this), (l_name), (l_version), (l_specialName), (l_shortName))
+        IF (jexc <> 0) THEN
+            StoreAppClientInformation__init_5 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = StoreAppClientInformation__initFields((this))
+        jdis = StoreAppClientInformation__uset_longArrayIdentifier((this), (l_longArrayIdentifier))
     StoreAppClientInformation__init_5 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -65,8 +65,8 @@ FUNCTION StoreAppClientInformation__new_5&& (p_name AS _INTEGER64, p_version AS 
     EXIT FUNCTION
 END FUNCTION
 FUNCTION StoreAppClientInformation__m_getLongArrayIdentifier_0&& (this AS _INTEGER64)
-    StoreAppClientInformation__m_getLongArrayIdentifier_0 = StoreAppClientInformation__uget_longArrayIdentifier((this))
-    EXIT FUNCTION
+        StoreAppClientInformation__m_getLongArrayIdentifier_0 = StoreAppClientInformation__uget_longArrayIdentifier((this))
+        EXIT FUNCTION
     StoreAppClientInformation__m_getLongArrayIdentifier_0 = 0
     EXIT FUNCTION
 END FUNCTION

@@ -55,8 +55,8 @@ FUNCTION ExceptionFactory__s_createThrowable_1__pS&& (p_message AS _INTEGER64)
     DIM l_message AS _INTEGER64
     jdis = ExceptionFactory__clinit
     l_message = p_message
-    ExceptionFactory__s_createThrowable_1__pS = Throwable__new_1((l_message))
-    EXIT FUNCTION
+        ExceptionFactory__s_createThrowable_1__pS = Throwable__new_1((l_message))
+        EXIT FUNCTION
     ExceptionFactory__s_createThrowable_1__pS = 0
     EXIT FUNCTION
 END FUNCTION

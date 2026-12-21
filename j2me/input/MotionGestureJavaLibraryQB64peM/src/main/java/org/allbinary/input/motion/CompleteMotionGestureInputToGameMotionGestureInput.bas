@@ -72,8 +72,8 @@ FUNCTION CompleteMotionGestureInputToGameMotionGestureInput__new_0&&
 END FUNCTION
 FUNCTION CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0&&
     jdis = CompleteMotionGestureInputToGameMotionGestureInput__clinit
-    CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = CompleteMotionGestureInputToGameMotionGestureInput__sget_instance
-    EXIT FUNCTION
+        CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = CompleteMotionGestureInputToGameMotionGestureInput__sget_instance
+        EXIT FUNCTION
     CompleteMotionGestureInputToGameMotionGestureInput__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,147 +83,147 @@ FUNCTION CompleteMotionGestureInputToGameMotionGestureInput__m_init_0&& (this AS
     DIM l_touchMotionGestureFactory AS _INTEGER64
     DIM l_list AS _INTEGER64
     DIM l_e AS _INTEGER64
-    l_commonStrings = CommonStrings__s_getInstance_0
-    IF (jexc <> 0) THEN
-        CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
-    DO
-        jdis = PreLogUtil__s_put_3__hSOS(jr_str("Compound Motion Gestures"), (this), jgetf_INIT((l_commonStrings)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_motionGestureConfiguration = MotionGestureConfigurationFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_DOWN_LEFT((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalDownLeftTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_DOWN_RIGHT((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_UP_LEFT((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_UP_RIGHT((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalUpRightTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_LEFT((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), LeftTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_RIGHT((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), RightTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_DOWN((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DownTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_UP((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), UpTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        l_list = BasicArrayListD__new_0
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_add_1__hU((l_list), jgetf_RELEASED((l_touchMotionGestureFactory)))
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), ReleaseTouchInputToGameKeyEventAction__s_getInstance_0)
-        IF (jexc <> 0) THEN
-            EXIT DO
-        END IF
-        EXIT DO
-    LOOP
-    IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
-        l_e = jexc
-        jexc = 0
-        jdis = jm_put_4__hSOSU(CompleteMotionGestureInputToGameMotionGestureInput__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
+        l_commonStrings = CommonStrings__s_getInstance_0
         IF (jexc <> 0) THEN
             CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
             EXIT FUNCTION
         END IF
-    END IF
-    IF (jexc <> 0) THEN
-        CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
-        EXIT FUNCTION
-    END IF
+        DO
+            jdis = PreLogUtil__s_put_3__hSOS(jr_str("Compound Motion Gestures"), (this), jgetf_INIT((l_commonStrings)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_motionGestureConfiguration = MotionGestureConfigurationFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_touchMotionGestureFactory = TouchMotionGestureFactory__s_getInstance_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_DOWN_LEFT((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalDownLeftTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_DOWN_RIGHT((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalDownRightTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_UP_LEFT((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalUpLeftTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_DIAGONAL_UP_RIGHT((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DiagonalUpRightTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_LEFT((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), LeftTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_RIGHT((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), RightTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_DOWN((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), DownTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_UP((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), UpTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            l_list = BasicArrayListD__new_0
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_add_1__hU((l_list), jgetf_RELEASED((l_touchMotionGestureFactory)))
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            jdis = jm_addMotionGestureAction_2__hOU((l_motionGestureConfiguration), (l_list), ReleaseTouchInputToGameKeyEventAction__s_getInstance_0)
+            IF (jexc <> 0) THEN
+                EXIT DO
+            END IF
+            EXIT DO
+        LOOP
+        IF ((jexc <> 0) _ANDALSO (jr_catch((jcid_Exception)))) THEN
+            l_e = jexc
+            jexc = 0
+            jdis = jm_put_4__hSOSU(CompleteMotionGestureInputToGameMotionGestureInput__uget_logUtil((this)), jgetf_EXCEPTION((l_commonStrings)), (this), jgetf_INIT((l_commonStrings)), (l_e))
+            IF (jexc <> 0) THEN
+                CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        IF (jexc <> 0) THEN
+            CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
+            EXIT FUNCTION
+        END IF
     CompleteMotionGestureInputToGameMotionGestureInput__m_init_0 = 0
     EXIT FUNCTION
 END FUNCTION

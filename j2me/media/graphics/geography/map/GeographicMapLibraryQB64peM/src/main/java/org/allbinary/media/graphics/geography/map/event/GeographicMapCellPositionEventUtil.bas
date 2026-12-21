@@ -45,11 +45,11 @@ FUNCTION GeographicMapCellPositionEventUtil__init_1&& (this AS _INTEGER64, p_any
         EXIT FUNCTION
     END IF
     jdis = GeographicMapCellPositionEventUtil__initFields((this))
-    jdis = GeographicMapCellPositionEventUtil__uset_geographicMapCellPositionEvent((this), GeographicMapCellPositionEvent__new_2((l_anyType), jgetf_NONE(CellPositionFactory__s_getInstance_0)))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionEventUtil__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = GeographicMapCellPositionEventUtil__uset_geographicMapCellPositionEvent((this), GeographicMapCellPositionEvent__new_2((l_anyType), jgetf_NONE(CellPositionFactory__s_getInstance_0)))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionEventUtil__init_1 = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionEventUtil__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -68,32 +68,32 @@ END FUNCTION
 FUNCTION GeographicMapCellPositionEventUtil__m_update_1__pO&& (this AS _INTEGER64, p_geographicMapCellPositionTracking AS _INTEGER64)
     DIM l_geographicMapCellPositionTracking AS _INTEGER64
     l_geographicMapCellPositionTracking = p_geographicMapCellPositionTracking
-    jdis = jm_setGeographicMapCellPosition_1__hU(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)), jm_getCurrentGeographicMapCellPosition_0((l_geographicMapCellPositionTracking)))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionEventUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fireEvent_1__hO(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEventHandler((this)), GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionEventUtil__m_update_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setGeographicMapCellPosition_1__hU(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)), jm_getCurrentGeographicMapCellPosition_0((l_geographicMapCellPositionTracking)))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionEventUtil__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fireEvent_1__hO(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEventHandler((this)), GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionEventUtil__m_update_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionEventUtil__m_update_1__pO = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GeographicMapCellPositionEventUtil__m_remove_1__pO&& (this AS _INTEGER64, p_geographicMapCellPositionTracking AS _INTEGER64)
     DIM l_geographicMapCellPositionTracking AS _INTEGER64
     l_geographicMapCellPositionTracking = p_geographicMapCellPositionTracking
-    jdis = jm_setGeographicMapCellPosition_1__hU(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)), jm_getCurrentGeographicMapCellPosition_0((l_geographicMapCellPositionTracking)))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
-    jdis = jm_fireRemoveEvent_1__hO(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEventHandler((this)), GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)))
-    IF (jexc <> 0) THEN
-        GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setGeographicMapCellPosition_1__hU(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)), jm_getCurrentGeographicMapCellPosition_0((l_geographicMapCellPositionTracking)))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
+        jdis = jm_fireRemoveEvent_1__hO(GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEventHandler((this)), GeographicMapCellPositionEventUtil__uget_geographicMapCellPositionEvent((this)))
+        IF (jexc <> 0) THEN
+            GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
+            EXIT FUNCTION
+        END IF
     GeographicMapCellPositionEventUtil__m_remove_1__pO = 0
     EXIT FUNCTION
 END FUNCTION

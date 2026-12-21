@@ -40,7 +40,7 @@ FUNCTION MidletExitProcessor__init_1&& (this AS _INTEGER64, p_midlet AS _INTEGER
         EXIT FUNCTION
     END IF
     jdis = MidletExitProcessor__initFields((this))
-    jdis = MidletExitProcessor__uset_midlet((this), (l_midlet))
+        jdis = MidletExitProcessor__uset_midlet((this), (l_midlet))
     MidletExitProcessor__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,11 +57,11 @@ FUNCTION MidletExitProcessor__new_1&& (p_midlet AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION MidletExitProcessor__m_process_0&& (this AS _INTEGER64)
-    jdis = jm_exit_0(MidletExitProcessor__uget_midlet((this)))
-    IF (jexc <> 0) THEN
-        MidletExitProcessor__m_process_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_exit_0(MidletExitProcessor__uget_midlet((this)))
+        IF (jexc <> 0) THEN
+            MidletExitProcessor__m_process_0 = 0
+            EXIT FUNCTION
+        END IF
     MidletExitProcessor__m_process_0 = 0
     EXIT FUNCTION
 END FUNCTION

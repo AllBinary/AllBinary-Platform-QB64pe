@@ -56,8 +56,8 @@ FUNCTION CssPropertyData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION CssPropertyData__s_getInstance_0&&
     jdis = CssPropertyData__clinit
-    CssPropertyData__s_getInstance_0 = CssPropertyData__sget_instance
-    EXIT FUNCTION
+        CssPropertyData__s_getInstance_0 = CssPropertyData__sget_instance
+        EXIT FUNCTION
     CssPropertyData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

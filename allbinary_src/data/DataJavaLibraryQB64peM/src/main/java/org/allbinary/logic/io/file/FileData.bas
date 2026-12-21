@@ -126,8 +126,8 @@ FUNCTION FileData__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION FileData__s_getInstance_0&&
     jdis = FileData__clinit
-    FileData__s_getInstance_0 = FileData__sget_instance
-    EXIT FUNCTION
+        FileData__s_getInstance_0 = FileData__sget_instance
+        EXIT FUNCTION
     FileData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

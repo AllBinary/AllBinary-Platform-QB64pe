@@ -66,8 +66,8 @@ FUNCTION PointsUtil__new_0&&
 END FUNCTION
 FUNCTION PointsUtil__s_getInstance_0&&
     jdis = PointsUtil__clinit
-    PointsUtil__s_getInstance_0 = PointsUtil__sget_instance
-    EXIT FUNCTION
+        PointsUtil__s_getInstance_0 = PointsUtil__sget_instance
+        EXIT FUNCTION
     PointsUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,8 +78,8 @@ FUNCTION PointsUtil__m_doTransforms_3__pOOO&& (this AS _INTEGER64, p_pointVector
     l_pointVector = p_pointVector
     l_angle = p_angle
     l_fulcrumPoint = p_fulcrumPoint
-    PointsUtil__m_doTransforms_3__pOOO = jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0, jm_getX_0((l_fulcrumPoint)), jm_getY_0((l_fulcrumPoint)), (l_pointVector), jm_getAt_1__hI(AngleFactory__s_getInstance_0, jm_intValue_0((l_angle))))
-    EXIT FUNCTION
+        PointsUtil__m_doTransforms_3__pOOO = jm_getListAtAngle_4__hIIOU(VectorRotationGenerator__s_getInstance_0, jm_getX_0((l_fulcrumPoint)), jm_getY_0((l_fulcrumPoint)), (l_pointVector), jm_getAt_1__hI(AngleFactory__s_getInstance_0, jm_intValue_0((l_angle))))
+        EXIT FUNCTION
     PointsUtil__m_doTransforms_3__pOOO = 0
     EXIT FUNCTION
 END FUNCTION

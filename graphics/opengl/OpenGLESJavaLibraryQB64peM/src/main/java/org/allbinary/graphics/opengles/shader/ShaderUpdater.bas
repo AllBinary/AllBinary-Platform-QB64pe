@@ -77,8 +77,8 @@ FUNCTION ShaderUpdater__new_0&&
 END FUNCTION
 FUNCTION ShaderUpdater__s_getInstance_0&&
     jdis = ShaderUpdater__clinit
-    ShaderUpdater__s_getInstance_0 = ShaderUpdater__sget_instance
-    EXIT FUNCTION
+        ShaderUpdater__s_getInstance_0 = ShaderUpdater__sget_instance
+        EXIT FUNCTION
     ShaderUpdater__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

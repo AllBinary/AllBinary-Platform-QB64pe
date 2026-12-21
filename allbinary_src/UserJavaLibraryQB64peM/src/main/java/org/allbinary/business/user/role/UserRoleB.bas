@@ -48,17 +48,17 @@ FUNCTION UserRoleB__init_2&& (this AS _INTEGER64, p_aBasicUserRole AS _INTEGER64
     DIM l_aUserFactoryInterface AS _INTEGER64
     l_aBasicUserRole = p_aBasicUserRole
     l_aUserFactoryInterface = p_aUserFactoryInterface
-    jdis = UserRole__init_2((this), (l_aBasicUserRole), (l_aUserFactoryInterface))
-    IF (jexc <> 0) THEN
-        UserRoleB__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = UserRoleB__initFields((this))
-    jdis = jm_add_1__hO(UserRoleB__sget_roleVector, (this))
-    IF (jexc <> 0) THEN
-        UserRoleB__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = UserRole__init_2((this), (l_aBasicUserRole), (l_aUserFactoryInterface))
+        IF (jexc <> 0) THEN
+            UserRoleB__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = UserRoleB__initFields((this))
+        jdis = jm_add_1__hO(UserRoleB__sget_roleVector, (this))
+        IF (jexc <> 0) THEN
+            UserRoleB__init_2 = 0
+            EXIT FUNCTION
+        END IF
     UserRoleB__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -83,63 +83,64 @@ FUNCTION UserRoleB__s_getRole_1__pS&& (p_role AS _INTEGER64)
     DIM l_userRole AS _INTEGER64
     jdis = UserRoleB__clinit
     l_role = p_role
-    jdis = UserRoleFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        UserRoleB__s_getRole_1__pS = 0
-        EXIT FUNCTION
-    END IF
-    IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_role))) <> 0) THEN
-        l_roleVector = UserRoleB__s_getAll_0
+        jdis = UserRoleFactory__s_getInstance_0
         IF (jexc <> 0) THEN
             UserRoleB__s_getRole_1__pS = 0
             EXIT FUNCTION
         END IF
-        l_size = jm_size_0((l_roleVector))
-        IF (jexc <> 0) THEN
-            UserRoleB__s_getRole_1__pS = 0
-            EXIT FUNCTION
-        END IF
-        l_index = 0
-        jfirst_N68735 = -1
-        DO
-            IF (NOT jfirst_N68735) THEN
-                l_index = ji((l_index + 1))
-            END IF
-            jfirst_N68735 = 0
-            IF (NOT (l_index < l_size)) THEN
-                EXIT DO
-            END IF
-            l_userRole = jm_get_1__hI((l_roleVector), (l_index))
+        IF (jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0, (l_role))) <> 0) THEN
+            l_roleVector = UserRoleB__s_getAll_0
             IF (jexc <> 0) THEN
-                EXIT DO
-            END IF
-            IF (jm_compareTo_1__hS((l_role), jm_toString_0((l_userRole))) = 0) THEN
-                UserRoleB__s_getRole_1__pS = l_userRole
+                UserRoleB__s_getRole_1__pS = 0
                 EXIT FUNCTION
             END IF
-        LOOP
+            l_size = jm_size_0((l_roleVector))
+            IF (jexc <> 0) THEN
+                UserRoleB__s_getRole_1__pS = 0
+                EXIT FUNCTION
+            END IF
+            
+                l_index = 0
+                jfirst_N68735 = -1
+                DO
+                    IF (NOT jfirst_N68735) THEN
+                        l_index = ji((l_index + 1))
+                    END IF
+                    jfirst_N68735 = 0
+                    IF (NOT (l_index < l_size)) THEN
+                        EXIT DO
+                    END IF
+                l_userRole = jm_get_1__hI((l_roleVector), (l_index))
+                IF (jexc <> 0) THEN
+                    EXIT DO
+                END IF
+                IF (jm_compareTo_1__hS((l_role), jm_toString_0((l_userRole))) = 0) THEN
+                    UserRoleB__s_getRole_1__pS = l_userRole
+                    EXIT FUNCTION
+                END IF
+                LOOP
+            IF (jexc <> 0) THEN
+                UserRoleB__s_getRole_1__pS = 0
+                EXIT FUNCTION
+            END IF
+        END IF
+        jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to get role - Unknown Role = "), (l_role))))
         IF (jexc <> 0) THEN
             UserRoleB__s_getRole_1__pS = 0
             EXIT FUNCTION
         END IF
-    END IF
-    jdis = jthrow(Exception__new_1(jr_concat(jr_str("Unable to get role - Unknown Role = "), (l_role))))
-    IF (jexc <> 0) THEN
-        UserRoleB__s_getRole_1__pS = 0
-        EXIT FUNCTION
-    END IF
     UserRoleB__s_getRole_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION UserRoleB__s_getAll_0&&
     jdis = UserRoleB__clinit
-    jdis = UserRoleFactory__s_getInstance_0
-    IF (jexc <> 0) THEN
-        UserRoleB__s_getAll_0 = 0
+        jdis = UserRoleFactory__s_getInstance_0
+        IF (jexc <> 0) THEN
+            UserRoleB__s_getAll_0 = 0
+            EXIT FUNCTION
+        END IF
+        UserRoleB__s_getAll_0 = UserRoleB__sget_roleVector
         EXIT FUNCTION
-    END IF
-    UserRoleB__s_getAll_0 = UserRoleB__sget_roleVector
-    EXIT FUNCTION
     UserRoleB__s_getAll_0 = 0
     EXIT FUNCTION
 END FUNCTION

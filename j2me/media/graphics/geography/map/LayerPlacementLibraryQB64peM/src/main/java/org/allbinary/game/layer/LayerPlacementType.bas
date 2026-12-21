@@ -40,7 +40,7 @@ FUNCTION LayerPlacementType__init_1&& (this AS _INTEGER64, p_type AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LayerPlacementType__initFields((this))
-    jdis = LayerPlacementType__uset_type((this), (l_type))
+        jdis = LayerPlacementType__uset_type((this), (l_type))
     LayerPlacementType__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -57,15 +57,15 @@ FUNCTION LayerPlacementType__new_1&& (p_type AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerPlacementType__m_getType_0&& (this AS _INTEGER64)
-    LayerPlacementType__m_getType_0 = LayerPlacementType__uget_type((this))
-    EXIT FUNCTION
+        LayerPlacementType__m_getType_0 = LayerPlacementType__uget_type((this))
+        EXIT FUNCTION
     LayerPlacementType__m_getType_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LayerPlacementType__m_setType_1__pI&& (this AS _INTEGER64, p_type AS _INTEGER64)
     DIM l_type AS _INTEGER64
     l_type = p_type
-    jdis = LayerPlacementType__uset_type((this), (l_type))
+        jdis = LayerPlacementType__uset_type((this), (l_type))
     LayerPlacementType__m_setType_1__pI = 0
     EXIT FUNCTION
 END FUNCTION

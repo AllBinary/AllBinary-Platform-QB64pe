@@ -97,8 +97,8 @@ FUNCTION RemoteHighScoresData__new_0&&
 END FUNCTION
 FUNCTION RemoteHighScoresData__s_getInstance_0&&
     jdis = RemoteHighScoresData__clinit
-    RemoteHighScoresData__s_getInstance_0 = RemoteHighScoresData__sget_SINGLETON
-    EXIT FUNCTION
+        RemoteHighScoresData__s_getInstance_0 = RemoteHighScoresData__sget_SINGLETON
+        EXIT FUNCTION
     RemoteHighScoresData__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION

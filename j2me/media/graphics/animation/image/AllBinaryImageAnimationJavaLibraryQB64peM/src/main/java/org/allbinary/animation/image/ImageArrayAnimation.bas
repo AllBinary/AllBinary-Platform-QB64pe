@@ -51,17 +51,17 @@ FUNCTION ImageArrayAnimation__init_2&& (this AS _INTEGER64, p_imageArray AS _INT
     DIM l_animationBehavior AS _INTEGER64
     l_imageArray = p_imageArray
     l_animationBehavior = p_animationBehavior
-    jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
-    IF (jexc <> 0) THEN
-        ImageArrayAnimation__init_2 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = ImageArrayAnimation__initFields((this))
-    jdis = jm_setImageArray_1__hA((this), (l_imageArray))
-    IF (jexc <> 0) THEN
-        ImageArrayAnimation__init_2 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = IndexedAnimation__init_1((this), (l_animationBehavior))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__init_2 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = ImageArrayAnimation__initFields((this))
+        jdis = jm_setImageArray_1__hA((this), (l_imageArray))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__init_2 = 0
+            EXIT FUNCTION
+        END IF
     ImageArrayAnimation__init_2 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -78,49 +78,49 @@ FUNCTION ImageArrayAnimation__new_2&& (p_imageArray AS _INTEGER64, p_animationBe
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_getAnimationSize_0&& (this AS _INTEGER64)
-    ImageArrayAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
-    EXIT FUNCTION
+        ImageArrayAnimation__m_getAnimationSize_0 = jm_getSize_0((this))
+        EXIT FUNCTION
     ImageArrayAnimation__m_getAnimationSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_nextFrame_0&& (this AS _INTEGER64)
-    jdis = jm_next_0(ImageArrayAnimation__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        ImageArrayAnimation__m_nextFrame_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_next_0(ImageArrayAnimation__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__m_nextFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageArrayAnimation__m_nextFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_previousFrame_0&& (this AS _INTEGER64)
-    jdis = jm_previous_0(ImageArrayAnimation__uget_circularIndexUtil((this)))
-    IF (jexc <> 0) THEN
-        ImageArrayAnimation__m_previousFrame_0 = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_previous_0(ImageArrayAnimation__uget_circularIndexUtil((this)))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__m_previousFrame_0 = 0
+            EXIT FUNCTION
+        END IF
     ImageArrayAnimation__m_previousFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_setFrame_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    jdis = jm_setIndex_1__hI(ImageArrayAnimation__uget_circularIndexUtil((this)), (l_index))
-    IF (jexc <> 0) THEN
-        ImageArrayAnimation__m_setFrame_1__pI = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_setIndex_1__hI(ImageArrayAnimation__uget_circularIndexUtil((this)), (l_index))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__m_setFrame_1__pI = 0
+            EXIT FUNCTION
+        END IF
     ImageArrayAnimation__m_setFrame_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_getFrame_0&& (this AS _INTEGER64)
-    ImageArrayAnimation__m_getFrame_0 = jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil((this)))
-    EXIT FUNCTION
+        ImageArrayAnimation__m_getFrame_0 = jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil((this)))
+        EXIT FUNCTION
     ImageArrayAnimation__m_getFrame_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_getSize_0&& (this AS _INTEGER64)
-    ImageArrayAnimation__m_getSize_0 = ImageArrayAnimation__uget_totalFrames((this))
-    EXIT FUNCTION
+        ImageArrayAnimation__m_getSize_0 = ImageArrayAnimation__uget_totalFrames((this))
+        EXIT FUNCTION
     ImageArrayAnimation__m_getSize_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -131,35 +131,35 @@ FUNCTION ImageArrayAnimation__m_setSequence_1__pA&& (this AS _INTEGER64, p_seque
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_getSequence_0&& (this AS _INTEGER64)
-    ImageArrayAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
-    EXIT FUNCTION
+        ImageArrayAnimation__m_getSequence_0 = PrimitiveIntUtil__s_getArrayInstance_0
+        EXIT FUNCTION
     ImageArrayAnimation__m_getSequence_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_getImage_1__pI&& (this AS _INTEGER64, p_index AS _INTEGER64)
     DIM l_index AS _INTEGER64
     l_index = p_index
-    ImageArrayAnimation__m_getImage_1__pI = jr_aget(ImageArrayAnimation__uget_imageArray((this)), (l_index))
-    EXIT FUNCTION
+        ImageArrayAnimation__m_getImage_1__pI = jr_aget(ImageArrayAnimation__uget_imageArray((this)), (l_index))
+        EXIT FUNCTION
     ImageArrayAnimation__m_getImage_1__pI = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_getImageArray_0&& (this AS _INTEGER64)
-    ImageArrayAnimation__m_getImageArray_0 = ImageArrayAnimation__uget_imageArray((this))
-    EXIT FUNCTION
+        ImageArrayAnimation__m_getImageArray_0 = ImageArrayAnimation__uget_imageArray((this))
+        EXIT FUNCTION
     ImageArrayAnimation__m_getImageArray_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION ImageArrayAnimation__m_setImageArray_1__pA&& (this AS _INTEGER64, p_imageArray AS _INTEGER64)
     DIM l_imageArray AS _INTEGER64
     l_imageArray = p_imageArray
-    jdis = ImageArrayAnimation__uset_imageArray((this), (l_imageArray))
-    jdis = ImageArrayAnimation__uset_totalFrames((this), jr_alen((l_imageArray)))
-    jdis = ImageArrayAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(ImageArrayAnimation__uget_totalFrames((this))))
-    IF (jexc <> 0) THEN
-        ImageArrayAnimation__m_setImageArray_1__pA = 0
-        EXIT FUNCTION
-    END IF
+        jdis = ImageArrayAnimation__uset_imageArray((this), (l_imageArray))
+        jdis = ImageArrayAnimation__uset_totalFrames((this), jr_alen((l_imageArray)))
+        jdis = ImageArrayAnimation__uset_circularIndexUtil((this), CircularIndexUtil__s_createInstance_1__hI(ImageArrayAnimation__uget_totalFrames((this))))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__m_setImageArray_1__pA = 0
+            EXIT FUNCTION
+        END IF
     ImageArrayAnimation__m_setImageArray_1__pA = 0
     EXIT FUNCTION
 END FUNCTION
@@ -170,11 +170,11 @@ FUNCTION ImageArrayAnimation__m_paintXY_3__pOII&& (this AS _INTEGER64, p_graphic
     l_graphics = p_graphics
     l_x = p_x
     l_y = p_y
-    jdis = jm_drawImage_4__hOIII((l_graphics), jr_aget(ImageArrayAnimation__uget_imageArray((this)), jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil((this)))), (l_x), (l_y), ImageArrayAnimation__uget_anchor((this)))
-    IF (jexc <> 0) THEN
-        ImageArrayAnimation__m_paintXY_3__pOII = 0
-        EXIT FUNCTION
-    END IF
+        jdis = jm_drawImage_4__hOIII((l_graphics), jr_aget(ImageArrayAnimation__uget_imageArray((this)), jm_getIndex_0(ImageArrayAnimation__uget_circularIndexUtil((this)))), (l_x), (l_y), ImageArrayAnimation__uget_anchor((this)))
+        IF (jexc <> 0) THEN
+            ImageArrayAnimation__m_paintXY_3__pOII = 0
+            EXIT FUNCTION
+        END IF
     ImageArrayAnimation__m_paintXY_3__pOII = 0
     EXIT FUNCTION
 END FUNCTION

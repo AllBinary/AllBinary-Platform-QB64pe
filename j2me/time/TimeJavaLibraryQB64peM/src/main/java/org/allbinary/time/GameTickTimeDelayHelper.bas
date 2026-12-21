@@ -40,8 +40,8 @@ FUNCTION GameTickTimeDelayHelper__init_1&& (this AS _INTEGER64, p_startTime AS _
         EXIT FUNCTION
     END IF
     jdis = GameTickTimeDelayHelper__initFields((this))
-    jdis = GameTickTimeDelayHelper__uset_startTime((this), (l_startTime))
-    jdis = GameTickTimeDelayHelper__uset_lastStartTime((this), 0)
+        jdis = GameTickTimeDelayHelper__uset_startTime((this), (l_startTime))
+        jdis = GameTickTimeDelayHelper__uset_lastStartTime((this), 0)
     GameTickTimeDelayHelper__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -58,32 +58,32 @@ FUNCTION GameTickTimeDelayHelper__new_1&& (p_startTime AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickTimeDelayHelper__m_setStartTime_0&& (this AS _INTEGER64)
-    jdis = GameTickTimeDelayHelper__uset_startTime((this), System__s_currentTimeMillis_0)
-    IF (jexc <> 0) THEN
-        GameTickTimeDelayHelper__m_setStartTime_0 = 0
+        jdis = GameTickTimeDelayHelper__uset_startTime((this), System__s_currentTimeMillis_0)
+        IF (jexc <> 0) THEN
+            GameTickTimeDelayHelper__m_setStartTime_0 = 0
+            EXIT FUNCTION
+        END IF
+        GameTickTimeDelayHelper__m_setStartTime_0 = GameTickTimeDelayHelper__uget_startTime((this))
         EXIT FUNCTION
-    END IF
-    GameTickTimeDelayHelper__m_setStartTime_0 = GameTickTimeDelayHelper__uget_startTime((this))
-    EXIT FUNCTION
     GameTickTimeDelayHelper__m_setStartTime_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickTimeDelayHelper__m_loop_0&& (this AS _INTEGER64)
-    IF (GameTickTimeDelayHelper__uget_lastStartTime((this)) = Long__sget_MIN_VALUE) THEN
-        jdis = GameTickTimeDelayHelper__uset_timeDelta((this), 0)
-    ELSE
-        jdis = GameTickTimeDelayHelper__uset_timeDelta((this), jlsub(System__s_currentTimeMillis_0, GameTickTimeDelayHelper__uget_lastStartTime((this))))
-        IF (jexc <> 0) THEN
-            GameTickTimeDelayHelper__m_loop_0 = 0
-            EXIT FUNCTION
+        IF (GameTickTimeDelayHelper__uget_lastStartTime((this)) = Long__sget_MIN_VALUE) THEN
+            jdis = GameTickTimeDelayHelper__uset_timeDelta((this), 0)
+        ELSE
+            jdis = GameTickTimeDelayHelper__uset_timeDelta((this), jlsub(System__s_currentTimeMillis_0, GameTickTimeDelayHelper__uget_lastStartTime((this))))
+            IF (jexc <> 0) THEN
+                GameTickTimeDelayHelper__m_loop_0 = 0
+                EXIT FUNCTION
+            END IF
         END IF
-    END IF
     GameTickTimeDelayHelper__m_loop_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION GameTickTimeDelayHelper__m_getTimeFromStart_0&& (this AS _INTEGER64)
-    GameTickTimeDelayHelper__m_getTimeFromStart_0 = jlsub(GameTickTimeDelayHelper__uget_startTime((this)), GameTickTimeDelayHelper__uget_lastStartTime((this)))
-    EXIT FUNCTION
+        GameTickTimeDelayHelper__m_getTimeFromStart_0 = jlsub(GameTickTimeDelayHelper__uget_startTime((this)), GameTickTimeDelayHelper__uget_lastStartTime((this)))
+        EXIT FUNCTION
     GameTickTimeDelayHelper__m_getTimeFromStart_0 = 0
     EXIT FUNCTION
 END FUNCTION

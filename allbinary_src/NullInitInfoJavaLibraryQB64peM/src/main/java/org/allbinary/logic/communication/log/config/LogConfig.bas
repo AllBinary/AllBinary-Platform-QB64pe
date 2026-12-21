@@ -46,11 +46,11 @@ FUNCTION LogConfig__init_4&& (this AS _INTEGER64, p_aName AS _INTEGER64, p_aDesc
         EXIT FUNCTION
     END IF
     jdis = LogConfig__initFields((this))
-    jdis = LogConfig__uset_isEnabled((this), 0)
-    jdis = LogConfig__uset_name((this), (l_aName))
-    jdis = LogConfig__uset_description((this), (l_aDescription))
-    jdis = LogConfig__uset_path((this), (l_aPath))
-    jdis = LogConfig__uset_fileName((this), (l_aFileName))
+        jdis = LogConfig__uset_isEnabled((this), 0)
+        jdis = LogConfig__uset_name((this), (l_aName))
+        jdis = LogConfig__uset_description((this), (l_aDescription))
+        jdis = LogConfig__uset_path((this), (l_aPath))
+        jdis = LogConfig__uset_fileName((this), (l_aFileName))
     LogConfig__init_4 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -81,56 +81,56 @@ FUNCTION LogConfig__init_1&& (this AS _INTEGER64, p_node AS _INTEGER64)
         EXIT FUNCTION
     END IF
     jdis = LogConfig__initFields((this))
-    l_enabledValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_ENABLE(EntryData__s_getInstance_0), jm_getChildNodes_0((l_node)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_isEnabledString = DomNodeHelper__s_getTextNodeValue_1__hO((l_enabledValueNode))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LogConfig__uset_isEnabled((this), jm_getFromString_1__hS(BooleanUtil__s_getInstance_0, (l_isEnabledString)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_logConfigData = LogConfigData__s_getInstance_0
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_nameValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME((l_logConfigData)), jm_getChildNodes_0((l_node)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LogConfig__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_nameValueNode)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_descriptionValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_DESCRIPTION((l_logConfigData)), jm_getChildNodes_0((l_node)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LogConfig__uset_description((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_descriptionValueNode)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    l_fileValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_FILE((l_logConfigData)), jm_getChildNodes_0((l_node)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
-    jdis = LogConfig__uset_fileName((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_fileValueNode)))
-    IF (jexc <> 0) THEN
-        LogConfig__init_1 = 0
-        EXIT FUNCTION
-    END IF
+        l_enabledValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_ENABLE(EntryData__s_getInstance_0), jm_getChildNodes_0((l_node)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_isEnabledString = DomNodeHelper__s_getTextNodeValue_1__hO((l_enabledValueNode))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LogConfig__uset_isEnabled((this), jm_getFromString_1__hS(BooleanUtil__s_getInstance_0, (l_isEnabledString)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_logConfigData = LogConfigData__s_getInstance_0
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_nameValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_NAME((l_logConfigData)), jm_getChildNodes_0((l_node)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LogConfig__uset_name((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_nameValueNode)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_descriptionValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_DESCRIPTION((l_logConfigData)), jm_getChildNodes_0((l_node)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LogConfig__uset_description((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_descriptionValueNode)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        l_fileValueNode = DomSearchHelper__s_getNode_2__hSU(jgetf_FILE((l_logConfigData)), jm_getChildNodes_0((l_node)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
+        jdis = LogConfig__uset_fileName((this), DomNodeHelper__s_getTextNodeValue_1__hO((l_fileValueNode)))
+        IF (jexc <> 0) THEN
+            LogConfig__init_1 = 0
+            EXIT FUNCTION
+        END IF
     LogConfig__init_1 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -147,76 +147,76 @@ FUNCTION LogConfig__new_1&& (p_node AS _INTEGER64)
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_getName_0&& (this AS _INTEGER64)
-    LogConfig__m_getName_0 = LogConfig__uget_name((this))
-    EXIT FUNCTION
+        LogConfig__m_getName_0 = LogConfig__uget_name((this))
+        EXIT FUNCTION
     LogConfig__m_getName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_isEnabled_0&& (this AS _INTEGER64)
-    LogConfig__m_isEnabled_0 = LogConfig__uget_isEnabled((this))
-    EXIT FUNCTION
+        LogConfig__m_isEnabled_0 = LogConfig__uget_isEnabled((this))
+        EXIT FUNCTION
     LogConfig__m_isEnabled_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_enable_0&& (this AS _INTEGER64)
-    jdis = LogConfig__uset_isEnabled((this), 1)
+        jdis = LogConfig__uset_isEnabled((this), 1)
     LogConfig__m_enable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_disable_0&& (this AS _INTEGER64)
-    jdis = LogConfig__uset_isEnabled((this), 0)
+        jdis = LogConfig__uset_isEnabled((this), 0)
     LogConfig__m_disable_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_getDescription_0&& (this AS _INTEGER64)
-    LogConfig__m_getDescription_0 = LogConfig__uget_description((this))
-    EXIT FUNCTION
+        LogConfig__m_getDescription_0 = LogConfig__uget_description((this))
+        EXIT FUNCTION
     LogConfig__m_getDescription_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_getFileName_0&& (this AS _INTEGER64)
-    LogConfig__m_getFileName_0 = LogConfig__uget_fileName((this))
-    EXIT FUNCTION
+        LogConfig__m_getFileName_0 = LogConfig__uget_fileName((this))
+        EXIT FUNCTION
     LogConfig__m_getFileName_0 = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_setName_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = LogConfig__uset_name((this), (l_value))
+        jdis = LogConfig__uset_name((this), (l_value))
     LogConfig__m_setName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_setDescription_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = LogConfig__uset_description((this), (l_value))
+        jdis = LogConfig__uset_description((this), (l_value))
     LogConfig__m_setDescription_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_setPath_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = LogConfig__uset_path((this), (l_value))
+        jdis = LogConfig__uset_path((this), (l_value))
     LogConfig__m_setPath_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_setFileName_1__pS&& (this AS _INTEGER64, p_value AS _INTEGER64)
     DIM l_value AS _INTEGER64
     l_value = p_value
-    jdis = LogConfig__uset_fileName((this), (l_value))
+        jdis = LogConfig__uset_fileName((this), (l_value))
     LogConfig__m_setFileName_1__pS = 0
     EXIT FUNCTION
 END FUNCTION
 FUNCTION LogConfig__m_getTypeVector_0&& (this AS _INTEGER64)
     DIM l_logKeyVector AS _INTEGER64
-    l_logKeyVector = BasicArrayListD__new_0
-    IF (jexc <> 0) THEN
-        LogConfig__m_getTypeVector_0 = 0
+        l_logKeyVector = BasicArrayListD__new_0
+        IF (jexc <> 0) THEN
+            LogConfig__m_getTypeVector_0 = 0
+            EXIT FUNCTION
+        END IF
+        LogConfig__m_getTypeVector_0 = l_logKeyVector
         EXIT FUNCTION
-    END IF
-    LogConfig__m_getTypeVector_0 = l_logKeyVector
-    EXIT FUNCTION
     LogConfig__m_getTypeVector_0 = 0
     EXIT FUNCTION
 END FUNCTION

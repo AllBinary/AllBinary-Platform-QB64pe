@@ -45,8 +45,8 @@ FUNCTION OpenGLFeatureUtil__initFields&& (this AS _INTEGER64)
 END FUNCTION
 FUNCTION OpenGLFeatureUtil__s_getInstance_0&&
     jdis = OpenGLFeatureUtil__clinit
-    OpenGLFeatureUtil__s_getInstance_0 = OpenGLFeatureUtil__sget_instance
-    EXIT FUNCTION
+        OpenGLFeatureUtil__s_getInstance_0 = OpenGLFeatureUtil__sget_instance
+        EXIT FUNCTION
     OpenGLFeatureUtil__s_getInstance_0 = 0
     EXIT FUNCTION
 END FUNCTION
@@ -73,8 +73,8 @@ FUNCTION OpenGLFeatureUtil__new_0&&
     EXIT FUNCTION
 END FUNCTION
 FUNCTION OpenGLFeatureUtil__m_isAnyThreed_0&& (this AS _INTEGER64)
-    OpenGLFeatureUtil__m_isAnyThreed_0 = 0
-    EXIT FUNCTION
+        OpenGLFeatureUtil__m_isAnyThreed_0 = 0
+        EXIT FUNCTION
     OpenGLFeatureUtil__m_isAnyThreed_0 = 0
     EXIT FUNCTION
 END FUNCTION
